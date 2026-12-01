@@ -1,0 +1,30 @@
+{
+    "name": "Glasswright.Editor",
+    "rootNamespace": "Glasswright.Editor",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Glasswright.Audio",
+        "Glasswright.Persistence",
+        "Glasswright.UI",
+        "Glasswright.Bench",
+        "Glasswright.House",
+        "Glasswright.Characters",
+        "Glasswright.Platform",
+        "Glasswright.App",
+        "Unity.Mathematics",
+        "Unity.Localization",
+        "Unity.Localization.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

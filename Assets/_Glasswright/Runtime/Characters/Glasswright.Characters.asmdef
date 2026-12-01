@@ -1,0 +1,21 @@
+{
+    "name": "Glasswright.Characters",
+    "rootNamespace": "Glasswright.Characters",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Unity.Mathematics",
+        "Unity.InputSystem",
+        "MoreMountains.Tools",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
