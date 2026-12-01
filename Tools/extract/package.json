@@ -1,0 +1,16 @@
+{
+  "name": "glasswright-extract",
+  "private": true,
+  "type": "module",
+  "description": "Extrai dados, textos, assets e valores dourados do HTML de referência (Ref/26-nova-demo-v10.3.html).",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "probe": "node probe.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "1.49.1",
+    "wawoff2": "2.0.1"
+  }
+}

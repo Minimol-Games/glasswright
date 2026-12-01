@@ -1,0 +1,481 @@
+{
+  "titulo": {
+    "source": "bancada · window.__gwX.f.titulo",
+    "cases": [
+      {
+        "args": [0],
+        "result": {
+          "nome": "Aprendiz",
+          "pontos": 0,
+          "prox": {
+            "nome": "Oficial de vitrais",
+            "pontos": 20
+          }
+        }
+      },
+      {
+        "args": [5],
+        "result": {
+          "nome": "Aprendiz",
+          "pontos": 0,
+          "prox": {
+            "nome": "Oficial de vitrais",
+            "pontos": 20
+          }
+        }
+      },
+      {
+        "args": [10],
+        "result": {
+          "nome": "Aprendiz",
+          "pontos": 0,
+          "prox": {
+            "nome": "Oficial de vitrais",
+            "pontos": 20
+          }
+        }
+      },
+      {
+        "args": [15],
+        "result": {
+          "nome": "Aprendiz",
+          "pontos": 0,
+          "prox": {
+            "nome": "Oficial de vitrais",
+            "pontos": 20
+          }
+        }
+      },
+      {
+        "args": [20],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [25],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [30],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [35],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [40],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [45],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [50],
+        "result": {
+          "nome": "Oficial de vitrais",
+          "pontos": 20,
+          "prox": {
+            "nome": "Vitralista de bairro",
+            "pontos": 55
+          }
+        }
+      },
+      {
+        "args": [55],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [60],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [65],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [70],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [75],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [80],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [85],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [90],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [95],
+        "result": {
+          "nome": "Vitralista de bairro",
+          "pontos": 55,
+          "prox": {
+            "nome": "Vitralista da cidade",
+            "pontos": 100
+          }
+        }
+      },
+      {
+        "args": [100],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [105],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [110],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [115],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [120],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [125],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [130],
+        "result": {
+          "nome": "Vitralista da cidade",
+          "pontos": 100,
+          "prox": {
+            "nome": "Vitralista de renome",
+            "pontos": 135
+          }
+        }
+      },
+      {
+        "args": [135],
+        "result": {
+          "nome": "Vitralista de renome",
+          "pontos": 135,
+          "prox": {
+            "nome": "Mestra vitralista",
+            "pontos": 150
+          }
+        }
+      },
+      {
+        "args": [140],
+        "result": {
+          "nome": "Vitralista de renome",
+          "pontos": 135,
+          "prox": {
+            "nome": "Mestra vitralista",
+            "pontos": 150
+          }
+        }
+      },
+      {
+        "args": [145],
+        "result": {
+          "nome": "Vitralista de renome",
+          "pontos": 135,
+          "prox": {
+            "nome": "Mestra vitralista",
+            "pontos": 150
+          }
+        }
+      },
+      {
+        "args": [150],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [155],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [160],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [165],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [170],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [175],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [180],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [185],
+        "result": {
+          "nome": "Mestra vitralista",
+          "pontos": 150,
+          "prox": {
+            "nome": "Mestra da catedral",
+            "pontos": 190
+          }
+        }
+      },
+      {
+        "args": [190],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [195],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [200],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [205],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [210],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [215],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      },
+      {
+        "args": [220],
+        "result": {
+          "nome": "Mestra da catedral",
+          "pontos": 190,
+          "prox": null
+        }
+      }
+    ]
+  }
+}
