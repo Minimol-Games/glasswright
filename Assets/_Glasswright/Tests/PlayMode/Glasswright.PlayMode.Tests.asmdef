@@ -1,0 +1,32 @@
+{
+    "name": "Glasswright.PlayMode.Tests",
+    "rootNamespace": "Glasswright.PlayMode.Tests",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Glasswright.Audio",
+        "Glasswright.Persistence",
+        "Glasswright.UI",
+        "Glasswright.Bench",
+        "Glasswright.House",
+        "Glasswright.Characters",
+        "Glasswright.Platform",
+        "Glasswright.App",
+        "Unity.InputSystem",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
