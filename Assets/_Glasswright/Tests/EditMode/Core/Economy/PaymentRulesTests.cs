@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+using Glasswright.Core.Economy;
+using Glasswright.Core.Tests.Support;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace Glasswright.Core.Tests.Economy
+{
+    /// <summary>B05 · pagamento. Compara PaymentRules com f.pagamento (A0) e f.pagamentoPedido (Xa) da bancada.</summary>
+    public sealed class PaymentRulesTests
+    {
+        private static IEnumerable<GoldenCase> OrderCases() => Golden.Cases("payment", "pagamento");
+        private static IEnumerable<GoldenCase> RequestCases() => Golden.Cases("payment", "pagamentoPedido");
+
+        private static OrderTerms Terms(string orderId)
+        {
+            var o = HtmlData.Orders[orderId]!;
+            return new OrderTerms(
+                letterCoins: o["moedas"]!.Value<int>(),
+                level: o["nivel"]!.Value<int>(),
+                dirtySheets: o["sujas"]!.Value<int>(),
+                partialPercent: o["parcial"]!.Value<int>());
+        }
+
+        [TestCaseSource(nameof(OrderCases))]
+        public void OrderPayment_FreshGame_MatchesHtml(GoldenCase c)
+        {
+            var terms = Terms(c.Args[0].Value<string>());
+            var piecesArg = c.Args[1];
+
+            // f.pagamento sem peças, num jogo novo: o registro da encomenda já existe com o tamanho nominal (M2.tamanho)
+            // e escala real, então a conta usa esse tamanho, com o desconto de restauro parcial.
+            var nominalSize = HtmlData.Orders[c.Args[0].Value<string>()]!["tamanho"]!.Value<int>();
+            var payment = piecesArg.Type == JTokenType.Null
+                ? PaymentRules.QuotePayment(terms, tablePieces: null, recordSize: nominalSize, shortScale: false)
+                : PaymentRules.OrderPayment(terms, piecesArg.Value<int>(), terms.DirtySheets);
+
+            var r = (JObject)c.Result;
+            var parts = (JObject)r["partes"]!;
+            Assert.AreEqual(r["total"]!.Value<int>(), payment.Total, "total");
+            Assert.AreEqual(parts["carta"]!.Value<int>(), payment.Letter, "carta");
+            Assert.AreEqual(parts["pecas"]!.Value<int>(), payment.Pieces, "peças");
+            Assert.AreEqual(parts["sujas"]!.Value<int>(), payment.Dirty, "sujas");
+            Assert.AreEqual(parts["nivel"]!.Value<int>(), payment.Level, "nível");
+            Assert.AreEqual(r["n"]!.Value<int>(), payment.PieceCount, "n");
+        }
+
+        [TestCaseSource(nameof(RequestCases))]
+        public void RequestPayment_MatchesHtml(GoldenCase c)
+        {
+            int? size = c.Args[0].Type == JTokenType.Null ? (int?)null : c.Args[0].Value<int>();
+            Assert.AreEqual(c.Result.Value<int>(), PaymentRules.RequestPayment(size));
+        }
+
+        [Test]
+        public void QuotePayment_WithTablePieces_IgnoresPartialRestoration()
+        {
+            // HTML: f.pagamento — com peças na mesa, A0({...t, parcial: 0}, r.pecas)
+            var terms = new OrderTerms(70, 3, 0, 25);
+            var quote = PaymentRules.QuotePayment(terms, tablePieces: 108, recordSize: 108, shortScale: false);
+            Assert.AreEqual(PaymentRules.OrderPayment(terms.WithoutPartial(), 108, 0).Total, quote.Total);
+        }
+
+        [Test]
+        public void QuotePayment_WithoutRecordOrShortScale_EstimatesFromLetter()
+        {
+            // HTML: f.pagamento — sem tamanho real, Math.round((moedas || 60) × 1,6)
+            var terms = new OrderTerms(30, 1, 0, 0);
+            Assert.AreEqual(48, PaymentRules.QuotePayment(terms, null, null, false).PieceCount);
+            Assert.AreEqual(48, PaymentRules.QuotePayment(terms, null, 30, shortScale: true).PieceCount);
+            Assert.AreEqual(96, PaymentRules.QuotePayment(new OrderTerms(0, 1, 0, 0), null, null, false).PieceCount);
+        }
+
+        [Test]
+        public void OrderPayment_PartsAlwaysSumToTotal()
+        {
+            var p = PaymentRules.OrderPayment(new OrderTerms(70, 3, 0, 25), 49, 0);
+            Assert.AreEqual(p.Total, p.Letter + p.Pieces + p.Dirty + p.Level);
+            Assert.AreEqual(0, p.Total % 5);
+        }
+    }
+}
