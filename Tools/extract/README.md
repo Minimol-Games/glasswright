@@ -14,6 +14,7 @@ node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
 node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
 node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
 node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
+node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
 Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`: mudança na saída sem mudança no HTML é bug do extrator.
@@ -36,6 +37,10 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
 `<lang>` é `pt-BR`, `en` e `es`: cada língua roda o jogo com `?lang=`, porque parte dos dados vem traduzida.
+
+## Galeria de referência
+
+`capture-gallery.mjs` joga a demo inteira com o roteiro automático da v10.3 (`flows/auto3-v10.cjs`, cópia de `tests/v10/auto3.js` do repositório do HTML) e tira um print em 1920×1080 a cada passo em que a tela muda (cômodo, tela, passo, legenda, banner). A saída fica **fora do repositório**, em `../Ref/galeria/pt-BR/`, com um `index.json` que liga cada print ao estado do jogo (dia, tela, passo, xelins). O roteiro usa textos em PT, então a jogada completa é só em pt-BR. Ele pula a bancada (chama `benchDone`) e usa atalhos de vidro (`vidCheat`), como o teste original; prints da bancada e de EN/ES ficam para quando as fases correspondentes precisarem.
 
 ## Garantias
 
