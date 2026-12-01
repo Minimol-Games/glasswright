@@ -1,0 +1,100 @@
+# Glasswright · Correspondência HTML → Kenney
+
+Liga cada estação e peça de cenário da casa 3D do HTML a um modelo Kenney (ou a um objeto procedural, quando não há equivalente), para a Fase 4 (C01–C04). Decisão 1 do plano: a paridade é de **layout, escala, câmera, luz e interação**, não de geometria (CONVENCOES §13).
+
+- **Fonte dos números:** `Assets/_Glasswright/Data/Html/scene/<cômodo>.json`, gerado por `Tools/extract/extract-scene.mjs` (câmera, ambientes por hora, estações com caixa de mundo, luzes e todas as malhas). Unidades em metros, eixo Y para cima, como no three.js; tamanhos abaixo em L×A×P (x×y×z).
+- **Kenney:** `Assets/Prototype_Assets/Kenney_<Kit>/Models/*.fbx`; tamanhos medidos no Editor (bounds do modelo importado).
+- **Regra de encaixe:** o modelo é posicionado e escalado para ocupar a caixa da estação do HTML. Escala não uniforme até ~1,5× por eixo é aceitável; acima disso, preferir outro modelo, compor vários, ou procedural. A **caixa de clique** é sempre a do HTML (o `proxy`), nunca a do modelo.
+- **Procedural** = recriar o objeto do HTML (primitivas e números do JSON), com material URP nosso. Obrigatório para o que é mecânica (decisão 1): janela com a silhueta do vitral, massa, pano, lençóis, cookie e feixe de luz, painéis, caixote/palha/pregos.
+- Kits disponíveis: Furniture (140), Building (79), Modular Buildings (108), Prototype (145), City Kit Roads (95). O Furniture é contemporâneo; peças anacrônicas para 1907 (TV, micro-ondas, computador) não entram.
+
+Status: **proposta da Fase 0**. Validar cada linha olhando os prints de referência antes da montagem (Fase 4); mudanças voltam para esta tabela.
+
+---
+
+## Casca dos cômodos (paredes, piso, portas, janelas)
+
+| Elemento | Kenney | Observação |
+|---|---|---|
+| Parede lisa | Building `wall` (0,1×2,4×2) | Escalar Y até o pé-direito do HTML (frente e oficina ~3,3 m). Lambri até 1,0 m é shader (CONVENCOES/plano C05), não modelo |
+| Parede com porta em arco | Building `wall-doorway-round` / `wall-doorway-wide-round` | Portas entre cômodos (frente↔oficina, oficina↔pátio) |
+| Janelão em arco da loja / janela da oficina | Building `wall-window-round` como casca | **O vão e o vitral são procedurais** (silhueta real, cookie de luz) |
+| Piso | Building `floor` (2×0,1×2) | Tábuas: material nosso |
+| Lambri decorativo | Furniture `paneling` (1×1,19×0,06) | Opcional, se o shader não bastar |
+| Fachada do pátio (oficina vista de fora) | Modular `building-door-window`, `building-window`, `building-corner`, `roof-slanted` | Módulos de 1×0,625×1: escalar ×~3,3 |
+| Muro do pátio | Building `wall-low` / `border-high` | |
+
+---
+
+## Loja da frente (V02 · `frente`)
+
+Câmera `(0,55; 3,1; 6,9)`, fov 50. 15 estações, 7 luzes (spot com cookie, hemisférica, direcional, 4 pontuais), 172 malhas de cenário sem estação.
+
+| Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
+|---|---|---|---|---|
+| `ofi` | Porta da Oficina | 1,42×3,03×2,04 @ (-3,58; 1,52; -3,00) | Building `wall-doorway-round` + Furniture `doorwayOpen` | |
+| `vit` | Gramofone | 1,72×1,86×1,83 @ (-3,83; 1,80; -0,05) | Furniture `sideTableDrawers` (gabinete) | **Corneta, prato e braço procedurais** (C17 anima prato e agulha) |
+| `porta` | Porta da rua · Mapa | 1,46×3,10×0,20 @ (2,60; 1,55; -4,30) | Furniture `doorwayFront` | Escala Y ~1,5 |
+| `quadro` | Quadro de encomendas | 0,06×1,24×1,56 @ (3,95; 2,05; -3,25) | procedural | Cortiça com papéis (texturas em canvas) |
+| `placa` | Placa da porta | 0,92×0,59×0,01 @ (1,22; 1,69; -4,30) | procedural | Texto ABERTO/FECHADO em textura |
+| `cal` | Calendário | 0,04×0,95×0,75 @ (3,95; 2,30; -2,02) | procedural | Folha em canvas, "balançar" |
+| `mem` | Parede de memórias | 1,45×1,19×0,06 @ (-3,00; 2,00; -4,33) | procedural | 6 molduras (C16) |
+| `prat` | Prateleira de ferramentas | 0,50×1,50×1,50 @ (3,76; 0,75; 1,90) | Furniture `bookcaseOpen` (girado) | Ferramentas compradas aparecem nela |
+| `foto` | Foto de 1889 | 0,96×0,80×0,04 @ (-3,00; 3,62; -4,34) | procedural | Vira para o verso |
+| `cor` | Correspondência | 0,93×0,08×0,70 @ (-1,45; 1,02; 1,60) | procedural (pilha de cartas) | Fica sobre o balcão |
+| `vidi` | Desenho da encomenda | 1,10×0,44×1,07 @ (0,16; 1,20; 1,22) | procedural | Croqui em canvas |
+| `cad` | Caderno | 0,61×0,06×0,40 @ (1,49; 1,01; 1,50) | Furniture `books` | |
+| `lata` | Lata de xelins | 0,17×0,18×0,17 @ (2,00; 1,07; 1,25) | procedural (cilindro) + Prototype `coin` | Moedas 0/5/11/18 conforme o saldo |
+| `vitr` | Vitrine da loja | 0,74×1,34×0,08 @ (-0,75; 2,85; -4,36) | procedural | Vitral aceso |
+| `gato` | Gato | 0,81×0,29×0,75 @ (-0,55; 0,14; -2,43) | procedural | Não há gato no Kenney; muda de lugar por hora |
+| (cenário) | Balcão | ver malhas sem estação | Furniture `kitchenBar` ×N ou `sideTable` | Os objetos de `cor`, `vidi`, `cad`, `lata` estão a ~1,0 m: o balcão tem essa altura |
+| (cenário) | Lâmpada de querosene | — | Furniture `lampRoundTable` | Vidro emissivo controlado pela hora |
+| (cenário) | Presentes dos clientes | — | procedural / Furniture `pottedPlant`, `books` | Pão, livro, concha, coroa, desenho, postal |
+
+---
+
+## Oficina (V20 · `oficina`)
+
+Câmera `(-3,3; 3,7; 8,2)`, fov 44, alvo `(0,35; 1,0; -1,6)`. 7 estações, 8 luzes, 134 malhas de cenário.
+
+| Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
+|---|---|---|---|---|
+| `mesa` | Mesa de montagem | 2,40×0,95×3,41 @ (-0,50; 0,47; 1,39) | Furniture `table` escalado, ou procedural | Tampo 2,4×2,3 a 0,86 m; abre a bancada (câmera desce até ela). Escala não uniforme alta: provável procedural |
+| `vidros` | Estante de vidro | 0,81×2,70×4,16 @ (4,08; 1,43; -1,95) | Furniture `bookcaseOpen` ×5 em fila | **Folhas de vidro procedurais** (até 8 níveis por família) |
+| `cav` | Estante de pranchas | 1,25×1,24×0,96 @ (-1,76; 0,62; -2,90) | Furniture `bookcaseOpenLow` | Tábuas da encomenda e da galeria (v10.3) |
+| `quadro` | Quadro de ferramentas | 0,03×0,95×1,50 @ (4,46; 1,75; -0,60) | Furniture `paneling` | Prateleirinha com as compras |
+| `forno` | Fogão a lenha | 1,42×5,60×1,37 @ (-3,75; 2,80; -3,77) | Furniture `kitchenStove` + Building `gutter-vertical` (chaminé) | Brasa, chaleira e vapor procedurais |
+| `loja` | Porta para a Loja | 0,89×2,79×1,16 @ (4,06; 1,40; 1,00) | Furniture `doorwayOpen` | |
+| `patio` | Porta para o Pátio | 2,20×3,22×0,99 @ (3,15; 1,61; -4,03) | Building `wall-doorway-wide-round` | |
+| (cenário) | Escada (referência de escala) | — | Prototype `ladder` | |
+| (cenário) | Janela com o vitral no chão | — | Building `wall-window-round` (casca) | Cookie `lightK` procedural |
+
+---
+
+## Pátio de expedição (V21 · `patio`)
+
+Câmera `(3,6; 1,8; 6,4)`, fov 42. 6 estações, 5 luzes, 228 malhas de cenário (inclui o fundo da rua).
+
+| Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
+|---|---|---|---|---|
+| `oficina` | Porta da Oficina | 1,21×3,46×4,20 @ (-4,08; 1,73; -1,55) | Modular `building-door` + `building-window` | Fachada |
+| `portao` | Portão da rua · Mapa | 3,47×4,69×1,90 @ (-0,60; 2,39; -4,53) | Building `wall-doorway-wide-round` + `column` | Vão do portão também é clicável |
+| `carroca` | Charrete do Sr. Tobin | 5,81×2,29×2,66 @ (0,47; 1,14; -2,03) | procedural | Não há charrete; entra 2,2 s, sai 1,6 s; carga de vidro e caixote |
+| `egua` | A égua do Sr. Tobin | 2,64×1,70×1,34 @ (-1,13; 1,25; -1,33) | Prototype `animal-horse` (2,52×2,22×0,78) | Escala ~0,77 na altura; balanço de 2 s |
+| `caixote` | Caixote · expedição | 1,90×0,92×0,84 @ (-0,20; 0,46; 1,20) | Prototype `crate` como casca | **Divisórias, tampa, pregos e palha procedurais** (C15) |
+| `muro` | Muro dos despachos | 2,60×0,90×0,00 @ (2,75; 1,85; -4,38) | (parede do muro) | Etiquetas em canvas, até 12 |
+| (cenário) | Lâmpadas do portão e da porta | — | City `light-curved` (escala ×~4) | Intensidade por hora |
+| (cenário) | Rua ao fundo | — | City `road-straight`, `tile-low` + Modular `building-sample-house-*` | Só fundo; escalar ×~3 |
+| (cenário) | Cavalete de painéis | — | procedural | Painéis montados esperando o caixote |
+
+---
+
+## Sem equivalente no Kenney (procedural, ou modelo próprio depois)
+
+Gato, gramofone (corneta, prato, braço), charrete, lata de xelins, folhas de vidro, caixote com divisórias e palha, quadros de cortiça, calendário, placa, foto, croqui da encomenda, vitrais e janelas com silhueta, lençóis, massa, pano, feixes e poeira.
+
+## Pendências
+
+- Cômodos dos clientes (cozinha da Lucy, sala dos Ellery, capela da Irene; C07) são montados a partir da encomenda; exportar a cena da tela `visita` por encomenda e mapear aqui na Fase 4.
+- As 534 malhas de cenário sem estação precisam ser identificadas pelos prints de referência e somadas às tabelas acima.
+- Tons e materiais: os modelos Kenney usam atlas de cor; definir material URP próprio por cômodo para chegar na paleta do HTML (`GWPAL`).
