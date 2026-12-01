@@ -13,7 +13,8 @@ namespace Glasswright.Core.Tests
     {
         private static readonly string[] AllowedPrefixes =
         {
-            "mscorlib", "netstandard", "System", "Unity.Mathematics"
+            // Na Unity 6.6 o pacote Mathematics é o módulo UnityEngine.MathematicsModule.
+            "mscorlib", "netstandard", "System", "Unity.Mathematics", "UnityEngine.MathematicsModule"
         };
 
         [Test]
