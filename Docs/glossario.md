@@ -1,0 +1,45 @@
+# Glasswright · Glossário PT → código
+
+Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadores em inglês). Termo novo entra aqui **antes** de virar código. A coluna "HTML" mostra como aparece no código de referência, para cruzar com o `app.js` e a bancada.
+
+| Termo (PT) | Código (EN) | HTML | Nota |
+|---|---|---|---|
+| Encomenda | `Order` | `enc`, `M2[eid]`, `E01`… | id `E01`–`E12` |
+| Vitral (o desenho) | `StainedGlass` | `vitral`, `Z2[V01]` | id `V01`–`V10`, `B01`, `B02` |
+| Janela (o vão do cliente) | `Window` | `janela`, silhueta | |
+| Vidro (recurso) | `Glass` | `vid`, `NV.vid*` | |
+| Família de vidro | `GlassFamily` | `az`, `rb`, `am`, `vd`, `cl` | Azuis, Rubis, Âmbares, Verdes, Claros; o código guarda o id do HTML |
+| Folha de vidro | `GlassSheet` | folha | 14 no catálogo da Glass Co. |
+| Necessidade de vidro | `GlassNeed` | `vidNeed` | m² por família |
+| Estoque / a caminho | `GlassStock` / `GlassOrder` | `vid.stock` / `vid.pedido`, `vid.carga` | |
+| Repartição (das cores) | `GlassSplit` | `VIDSPLIT` | fração por família |
+| Metro quadrado | `SquareMeters` | `m²` | |
+| Xelim | `Shilling` | `coins`, `moedas` | |
+| Lata (de xelins) | `CoinTin` | `lata` | |
+| Pagamento | `Payment` | `pagamento`, `A0` | |
+| Pedido (avulso, modo livre) | `CommissionRequest` | `pedido`, `P01`…, `Xa` | |
+| Galeria (de Bath) / Pembroke | `Gallery` | `gal`, `galValor` | |
+| Prancha | `Board` | `prs`, `gal` | encomenda (fita vermelha) ou galeria (fita verde) |
+| Estante de pranchas | `BoardRack` | `PRS_MAX` | |
+| Bancada | `Bench` | iframe `T06` | |
+| Mesa (de montagem) | `Table` | `mesa` | |
+| Peça | `Piece` | `peca`, `pecas` | |
+| Corte | `Cut` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
+| Tamanho | `Size` | `tamanho` | número de peças nominal |
+| Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
+| Chumbo | `Lead` | `chumbo` | |
+| Solda | `Solder` | `solda` | |
+| Massa | `Putty` | `massa` | |
+| Polir | `Polish` | `polir` | |
+| Medição / cota | `Measurement` / `Dimension` | `medicao`, `cotas` | |
+| Calendário / dia | `Calendar` / `Day` | `NV.dia`, `dataD` | dia 1 = qua 03/04/1907 |
+| Agenda / batida | `Agenda` / `Beat` | `AGENDA`, `beat` | |
+| Correspondência / carta | `Mail` / `Letter` | `mail`, `carta` | |
+| Título / prestígio | `Title` / `Prestige` | `titulos`, `prestigio` | |
+| Ferramenta | `Tool` | `ferramentas`, `FERR` | |
+| Disco / gramofone | `Record` / `Gramophone` | `discos`, `vitrola` | |
+| Caixote / charrete | `Crate` / `Cart` | `caixote`, `carroca` | |
+| Caderno | `Notebook` | `cad` | |
+| Glass Co. (Merrowby Glass Co.) | `GlassCo` | `forn`, `loja` | |
+| Próximo passo | `NextStep` | `proximoPasso` | |
+| Estado do jogo | `GameState` | `de` + `f.s` | |
