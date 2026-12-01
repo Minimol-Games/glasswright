@@ -1,0 +1,453 @@
+{
+  "CAVOFF": true,
+  "ordem": ["E01","E02","E03","E05","E06","E09"],
+  "cidade": {
+    "E01": "cozinha",
+    "E02": "sala",
+    "E05": "capela"
+  },
+  "who": {
+    "E01": "lucy",
+    "E02": "ellery",
+    "E05": "irene"
+  },
+  "meses": ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"],
+  "semana": ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],
+  "BX": {
+    "x.cavalete": "Antes de embalar, levanta el panel en el caballete. Lo que la mesa esconde, la ventana lo cuenta.",
+    "ada.nome.x.cavalete": "Caballete"
+  },
+  "FDS": ["El fin de semana pasó a la orilla del mar.","Sábado de mercado, domingo de campanas. El taller descansó.","Dos días de viento y marea. El taller descansó."],
+  "RECIBO": {
+    "E01": "Para la vitralista: {total} chelines, que conté dos veces, con la mano llena de harina. El bollo dulce va aparte de la cuenta, ¿eh? Lucy",
+    "E02": "Por la ventana de la sala van {total} chelines. Quince son por los vidrios que salvaste de la pintura. Davy insistió en llevar él mismo el sobre, y pide perdón una vez más. Señora Ellery",
+    "E03": "Le envío un giro postal de {total} chelines, que puede cobrar en el correo de Merrowby. Ada eligió bien. Con aprecio, Agatha Penrose",
+    "E06": "Adjunto un cheque de {total} chelines, de la cuenta del Hotel Belvedere, con el sincero agradecimiento de la casa. Felix Arden, gerente",
+    "E09": "Le mandamos un giro postal de {total} chelines. El dinero salió de la lata del faro, moneda a moneda. Los Treloar",
+    "E05": "Aquí van {total} chelines, de la colecta del domingo. Cada familia puso lo que pudo, y nadie quedó fuera. Irene"
+  },
+  "FALAS": {
+    "cav": ["La luz pasa limpia. <b>Color revisado</b>: cada vidrio en su tono.","Contra el ventanal, nada desentona. <b>Color revisado</b>.","<b>Color revisado</b>. El azul es azul, el ámbar es ámbar.","La luz del día no miente. <b>Color revisado</b>, del borde al centro.","Ningún tono fuera de lugar. <b>Color revisado</b>, y el plomo firme.","<b>Color revisado</b>. Ada daría un paso atrás y sonreiría."],
+    "cam": ["La marea está baja, hasta se oyen las campanas de las boyas. Vamos despacio, que la yegua no tiene prisa.","Ese viento es del suroeste. Huele a lluvia, pero no llega hasta la noche.","No hagas caso a la niebla, que antes de las diez se levanta. Y la yegua se sabe esta cuesta de memoria.","Marea alta en el muelle. Los barcos salieron tempranito, y eso es buena señal.","El sol de abril no calienta a nadie, pero adorna el camino. Sujeta bien ese cajón.","Llovió de madrugada, ¿ves? El camino quedó blando, y el vidrio lo agradece."],
+    "cli": {
+      "E01": "¡Mira mi mesa, toda de colores! Y el gato ya no sale de ese cuadrado de luz.",
+      "E02": "Mamá dice que ahora la pelota vive en el patio de atrás.",
+      "E03": "Las niñas dejaron de leer solo para mirar la lechuza. Esta vez, las dejé.",
+      "E06": "Mira nada más, la alfombra de la entrada tiene un arco de color.",
+      "E09": "Hoy encendimos el farol más temprano, solo para ver.",
+      "E05": "Quédate un poco más, para oír la campana. Hoy suena con luz."
+    }
+  },
+  "KEYS": ["coins","accepted","measured","built","panels","lit","shipped","installed","stock","disc","wound","visited","cur","kind","mail","mailDone","o","pend","thanksQ","wall","bil","sheets","ftue","hour","fim","cacoSeen","reps","measuredDia","medG","justas","cxStamp","vid","ped","pacote","pacoteMail","discos","lista8","ferrNova","caixa","cadCar","cadLido","ferrCard","ferrNiv","beat","gal","galLib","galN","galBil","galSeg","galDotDia","haleCartao","haleLido","catalogo","ocioN","ocioDia","ocioPrim"],
+  "OFKEY": {
+    "med": "medicao",
+    "medicao": "medicao",
+    "vis": "visita",
+    "visita": "visita",
+    "inst": "instalacao",
+    "instal": "instalacao",
+    "cav": "cavalete",
+    "cx": "caixote",
+    "caixote": "caixote",
+    "massa": "massa",
+    "pano": "pano",
+    "corte": "corte",
+    "desc": "descarga",
+    "descarga": "descarga"
+  },
+  "ETAPA": {
+    "vis": "{cliente} contó lo que quiere. Falta medir.",
+    "med": "Medida anotada: {dim}.",
+    "cx": "Paneles en la paja, tapa clavada.",
+    "desc": "El señor Tobin ayudó a guardar las láminas.",
+    "inst": "El panel quedó asentado en el vano.",
+    "massa": "La masilla quedó pasada alrededor del vidrio."
+  },
+  "T7TX": {
+    "caco.legenda1": "Un azul de bordes lijados, cortado para caber en algún lugar. Todavía no es su hora.",
+    "caco.legenda2": "Es el azul que sostienes en la foto de 1889. Y en el corazón del rosetón del escaparate falta un vidrio, con esta forma.",
+    "caco.legenda3": "Ahora es su hora. El lugar esperó dieciocho años, en el corazón del rosetón del escaparate.",
+    "caco.verbo": "Llevar al escaparate",
+    "caco.noLugar": "El azul entra en el corazón del rosetón. Dieciocho años después, el escaparate está entero.",
+    "caco.balcaoVazio": "El platillo quedó vacío. El azul está en el escaparate, donde debía.",
+    "postal.final.lugar": "Estrasburgo · abril de 1907",
+    "postal.final.texto": "Supe de las seis ventanas, y no me sorprendí ni un poco. Cuando el sol de la tarde dé en el escaparate, quédate un minuto mirando el suelo de la tienda: por esa mancha de luz me hice vitralista. Ahora el taller es tuyo.",
+    "foto.verso": "La mejor aprendiz que tuve.",
+    "foto.zoom": "En el corazón del rosetón del escaparate, detrás de ustedes, falta un vidrio. Tiene la forma del azul que está en tus manos.",
+    "caco.erguido": "A contraluz del escaparate, el fragmento cubre justito el corazón del rosetón.",
+    "caco.verboVitr": "Poner el fragmento azul",
+    "caco.onde": "El fragmento azul espera en el <b>platillo</b>, sobre el mostrador. Su lugar es el corazón del rosetón, en el <b>escaparate</b>.",
+    "vitr.vao1": "Tres paneles colgados contra la calle. En el corazón del rosetón del medio, un hueco tapado con papel de estraza.",
+    "vitr.vao2": "En el corazón del rosetón, un hueco tapado con papel de estraza. El plomo alrededor está listo, a la espera de un vidrio. Tiene la forma del fragmento azul.",
+    "vitr.hora": "El papel de estraza esperó dieciocho años. El azul cabe aquí.",
+    "vitr.inteira": "El escaparate de Ada, entero. Cuando le da el sol de la tarde, el suelo de la tienda se enciende.",
+    "postal.final.ps": "P.D.: Ya no distingo el azul, pero sé que se encendió. Quédate un minuto mirando el suelo de la tienda. Por esa mancha de luz me hice vitralista. Ahora es tuya.",
+    "postal.final.assina": "Ada",
+    "postal.final.guardar": "Guardar la postal",
+    "foto.zoomPosto": "Detrás de ustedes, el escaparate de la tienda, el mismo de hoy.",
+    "foto.verso2": "El azul es el del medio del escaparate. Todavía espera su lugar.",
+    "foto.verso3": "El taller siempre fue un poco tuyo."
+  },
+  "BIL": {
+    "vitrola": "ada.vitrola",
+    "caderno": "ada.caderno",
+    "mapa": "ada.porta",
+    "memorias": "ada.fotos",
+    "mesa": "ada.referencia",
+    "cavalete": "x.cavalete",
+    "loja": "ada.prateleira"
+  },
+  "SHEETS": {
+    "vit": "frente",
+    "quadro": "frente",
+    "mem": "frente",
+    "mesa": "oficina",
+    "cav": "oficina"
+  },
+  "BILCASA": {
+    "mapa": 1,
+    "caderno": 1,
+    "loja": 1
+  },
+  "FAMS": ["az","rb","am","vd","cl"],
+  "FAMCOR": {
+    "az": "#2F56C8",
+    "rb": "#A8232E",
+    "am": "#D99A2B",
+    "vd": "#3F8A4A",
+    "cl": "#E8E4D4"
+  },
+  "FAMPRECO": {
+    "az": 60,
+    "rb": 100,
+    "am": 70,
+    "vd": 55,
+    "cl": 40
+  },
+  "VIDSPLIT": {
+    "E01": {
+      "am": 0.5,
+      "cl": 0.3,
+      "vd": 0.2
+    },
+    "E02": {
+      "az": 0.5,
+      "vd": 0.3,
+      "cl": 0.2
+    },
+    "E03": {
+      "am": 0.4,
+      "az": 0.35,
+      "rb": 0.25
+    },
+    "E06": {
+      "az": 0.5,
+      "cl": 0.3,
+      "am": 0.2
+    },
+    "E09": {
+      "az": 0.45,
+      "vd": 0.3,
+      "cl": 0.25
+    },
+    "E05": {
+      "rb": 0.3,
+      "am": 0.4,
+      "az": 0.3
+    }
+  },
+  "FAMOF": ["rb","am","am","vd","az","az","az","rb","cl","az","am","vd","rb","cl"],
+  "CORTES20": [
+    ["classico","Clásico","M3 12 38 8M12 2 17 38M27 3 24 38M2 27 38 30M33 2 36 38"],
+    ["chumbo","Por el plomo","M0 20H40M20 0V40M0 0 40 40M40 0 0 40"],
+    ["estrutura","Primero la estructura","M4 4H36V36H4ZM4 20H36M20 4V36"],
+    ["radial","Radial","M20 20 20 0M20 20 40 12M20 20 40 32M20 20 20 40M20 20 0 32M20 20 0 12M20 20 8 0M20 20 32 0"],
+    ["losangos","Rombos","M20 0 40 20 20 40 0 20ZM20 0V40M0 20H40"],
+    ["escamas","Escamas","M0 10a10 10 0 0 0 20 0a10 10 0 0 0 20 0M0 24a10 10 0 0 0 20 0a10 10 0 0 0 20 0M0 38a10 10 0 0 0 20 0a10 10 0 0 0 20 0"],
+    ["favo","Panal","M10 2 20 8V20L10 26 0 20V8ZM30 14 40 20V32L30 38 20 32V20Z"],
+    ["espinha","Espiga","M0 8 10 0 20 8 30 0 40 8M0 20 10 12 20 20 30 12 40 20M0 32 10 24 20 32 30 24 40 32"],
+    ["tijolinho","Ladrillo","M0 10H40M0 20H40M0 30H40M10 0V10M30 10V20M10 20V30M30 30V40"],
+    ["mosaico","Mosaico menudo","M0 8H40M0 16H40M0 24H40M0 32H40M8 0V40M16 0V40M24 0V40M32 0V40"],
+    ["leque","Abanico","M20 38 2 6M20 38 11 4M20 38 20 2M20 38 29 4M20 38 38 6M4 14Q20 0 36 14"],
+    ["espiral","Espiral","M20 20a3 3 0 0 1 6 0a6 6 0 0 1-12 0a9 9 0 0 1 18 0a12 12 0 0 1-24 0a15 15 0 0 1 30 0"],
+    ["ondas","Ondas","M0 8Q10 0 20 8T40 8M0 20Q10 12 20 20T40 20M0 32Q10 24 20 32T40 32"],
+    ["faixas","Franjas","M0 10 10 0M0 24 24 0M0 38 38 0M12 40 40 12M26 40 40 26"],
+    ["xadrez","Ajedrezado","M0 0H20V20H0ZM20 20H40V40H20Z"],
+    ["estrela","Estrella","M20 2 24 16 38 16 27 24 31 38 20 29 9 38 13 24 2 16 16 16Z"],
+    ["teia","Telaraña","M20 20 20 0M20 20 38 8M20 20 38 32M20 20 20 40M20 20 2 32M20 20 2 8M20 8 31 14 31 26 20 32 9 26 9 14Z"],
+    ["rosacea","Rosetón","M20 4a8 8 0 0 1 0 16a8 8 0 0 1 0-16M20 20a8 8 0 0 1 0 16a8 8 0 0 1 0-16M4 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0M20 20a8 8 0 0 1 16 0a8 8 0 0 1-16 0"],
+    ["craquele","Craquelado","M5 0 12 14 3 28 10 40M12 14 28 10 40 22M28 10 34 0M3 28 24 30 22 40M24 30 40 22"],
+    ["caco","Fragmento libre","M2 6 18 2 14 20ZM22 4 38 10 28 22ZM4 26 20 24 16 38ZM26 28 38 24 36 38Z"]
+  ],
+  "PEDFATOR": 0.5,
+  "DISCOS": [
+    {
+      "tema": "oficina",
+      "preco": 0,
+      "cor": "#e9e4d9",
+      "id": "oficina",
+      "titulo": "Mañana en el Taller",
+      "formacao": "piano solo",
+      "selo": "Ángel Escribiente · n.º 1041",
+      "capa": "Sobre pardo, gastado en las esquinas. A lápiz, con la letra de Ada: “para empezar el día”.",
+      "descricao": "El disco de Ada. Piano sin prisa, bueno para la primera hora de luz."
+    },
+    {
+      "id": "padaria",
+      "cor": "#e7b24c",
+      "demo": true,
+      "n": 1,
+      "titulo": "Vals de las Siete",
+      "formacao": "piano y violín",
+      "tema": "padaria",
+      "preco": 15,
+      "selo": "Ángel Escribiente · n.º 2207 · etiqueta ámbar",
+      "capa": "Sobre crema, con un reloj de pared marcando las siete.",
+      "descricao": "Vals de salón, de esos que se silban sin darse cuenta."
+    },
+    {
+      "id": "sala",
+      "cor": "#8fbf8a",
+      "demo": true,
+      "n": 2,
+      "titulo": "Los Pájaros de la Mañana",
+      "formacao": "flauta y piano",
+      "tema": "sala",
+      "preco": 15,
+      "selo": "Ángel Escribiente · n.º 2214 · etiqueta verde",
+      "capa": "Sobre verde claro, con dos pájaros en una rama.",
+      "descricao": "Flauta y piano. Bueno para las mañanas de corte."
+    },
+    {
+      "id": "biblioteca",
+      "cor": "#3a4f8f",
+      "demo": true,
+      "n": 3,
+      "titulo": "Nocturno en Re",
+      "formacao": "piano y violonchelo",
+      "tema": "biblioteca",
+      "preco": 20,
+      "selo": "Ángel Escribiente · n.º 3052 · etiqueta azul oscuro",
+      "capa": "Sobre azul, con una lámpara de mesa y un libro abierto.",
+      "descricao": "Nocturno lento. Bueno para la soldadura."
+    },
+    {
+      "id": "capela",
+      "cor": "#d8d2c2",
+      "demo": false,
+      "n": 4,
+      "titulo": "Himno de la Tarde",
+      "formacao": "armonio y coro",
+      "tema": "capela",
+      "preco": 20,
+      "selo": "Ángel Escribiente · n.º 3068 · etiqueta blanca",
+      "capa": "Sobre color paja, con una ventana ojival en trazo fino.",
+      "descricao": "Armonio y coro. Para el final de la tarde."
+    },
+    {
+      "id": "teatro",
+      "cor": "#b8423c",
+      "demo": false,
+      "n": 5,
+      "titulo": "Obertura de Gala",
+      "formacao": "pequeña orquesta",
+      "tema": "teatro",
+      "preco": 25,
+      "selo": "Ángel Escribiente · n.º 4110 · etiqueta rubí",
+      "capa": "Sobre rojo, con un telón entreabierto y letras doradas.",
+      "descricao": "Obertura de teatro, con platillos y todo."
+    },
+    {
+      "id": "farol",
+      "cor": "#5f93b8",
+      "demo": false,
+      "n": 6,
+      "titulo": "Barcarola",
+      "formacao": "arpa y flauta",
+      "tema": "farol",
+      "preco": 25,
+      "selo": "Ángel Escribiente · n.º 4126 · etiqueta azul mar",
+      "capa": "Sobre gris azulado, con un barco pequeño y una línea de olas.",
+      "descricao": "Arpa y flauta, al vaivén de un barco."
+    },
+    {
+      "id": "cais",
+      "cor": "#c98a3c",
+      "demo": false,
+      "n": 7,
+      "titulo": "Serenata del Muelle",
+      "formacao": "mandolina y guitarra",
+      "tema": "cais",
+      "preco": 20,
+      "selo": "Ángel Escribiente · n.º 4133 · etiqueta ámbar oscuro",
+      "capa": "Sobre pardo, con la punta de un muelle y un farol.",
+      "descricao": "Mandolina y guitarra. Para el final de una tarde de viento."
+    },
+    {
+      "id": "coreto",
+      "cor": "#a8352e",
+      "demo": false,
+      "n": 8,
+      "titulo": "Marcha del Quiosco",
+      "formacao": "banda de metales",
+      "tema": "coreto",
+      "preco": 25,
+      "selo": "Ángel Escribiente · n.º 4150 · etiqueta carmín",
+      "capa": "Sobre rojo oscuro, con un quiosco de música y banderines.",
+      "descricao": "Metales y tambor, como el quiosco de la plaza, los domingos."
+    },
+    {
+      "id": "ninar",
+      "cor": "#d9a5b3",
+      "demo": false,
+      "n": 9,
+      "titulo": "Canción de Cuna",
+      "formacao": "voz y arpa",
+      "tema": "ninar",
+      "preco": 15,
+      "selo": "Ángel Escribiente · n.º 2231 · etiqueta rosa",
+      "capa": "Sobre rosado, con una luna pequeña y una cunita.",
+      "descricao": "Una voz baja y un arpa. Dura poco, a propósito."
+    },
+    {
+      "id": "polca",
+      "cor": "#6f9a5a",
+      "demo": false,
+      "n": 10,
+      "titulo": "Polca del Mercado",
+      "formacao": "concertina y violín",
+      "tema": "polca",
+      "preco": 15,
+      "selo": "Ángel Escribiente · n.º 2240 · etiqueta verde hoja",
+      "capa": "Sobre verde, con un puesto de frutas.",
+      "descricao": "Polca rápida, buena para el día de mercado."
+    },
+    {
+      "id": "noite",
+      "cor": "#4a3a6f",
+      "demo": false,
+      "n": 11,
+      "titulo": "Aria de la Noche",
+      "formacao": "soprano y piano",
+      "tema": "noite",
+      "preco": 25,
+      "selo": "Ángel Escribiente · n.º 4172 · etiqueta violeta",
+      "capa": "Sobre morado, con una estrella y un telón de teatro.",
+      "descricao": "Un aria de ópera, corta, para escuchar con poca luz."
+    },
+    {
+      "id": "tempestade",
+      "cor": "#2f5f6f",
+      "demo": false,
+      "n": 12,
+      "titulo": "Tormenta en el Canal",
+      "formacao": "órgano de tubos",
+      "tema": "tempestade",
+      "preco": 30,
+      "selo": "Ángel Escribiente · n.º 5004 · etiqueta verde mar",
+      "capa": "Sobre gris azulado, con olas y un rayo.",
+      "descricao": "Órgano de iglesia imitando el temporal. Disco pesado, de coleccionista."
+    }
+  ],
+  "DISCOPRAZO": 2,
+  "PRS_MAX": 3,
+  "mapaRuas": [
+    [
+      [-0.75,0.2],
+      [-0.3,0.17],
+      [0.1,0.21],
+      [0.5,0.2],
+      [0.75,0.22]
+    ],
+    [
+      [-0.75,-0.08],
+      [-0.4,-0.04],
+      [0,-0.1],
+      [0.46,-0.14],
+      [0.75,-0.1]
+    ],
+    [
+      [-0.75,-0.33],
+      [-0.2,-0.3],
+      [0.3,-0.36],
+      [0.75,-0.32]
+    ],
+    [
+      [-0.4,-0.46],
+      [-0.4,0.18]
+    ],
+    [
+      [-0.1,-0.46],
+      [-0.06,-0.1],
+      [-0.1,0.2]
+    ],
+    [
+      [0.2,-0.46],
+      [0.2,0.2]
+    ],
+    [
+      [0.46,-0.46],
+      [0.46,-0.14],
+      [0.5,0.2]
+    ]
+  ],
+  "PEDOFF": true,
+  "AGENDA": [
+    {
+      "t": "hist",
+      "e": "E01",
+      "s": 1,
+      "c": "1907-04-03"
+    },
+    {
+      "t": "hist",
+      "e": "E02",
+      "s": 1,
+      "c": "1907-04-04"
+    },
+    {
+      "t": "livre",
+      "s": 1,
+      "c": "1907-04-05"
+    },
+    {
+      "t": "hist",
+      "e": "E03",
+      "s": 1,
+      "c": "1907-04-08"
+    },
+    {
+      "t": "hist",
+      "e": "E05",
+      "s": 1,
+      "c": "1907-04-09"
+    },
+    {
+      "t": "livre",
+      "s": 1,
+      "c": "1907-04-10"
+    },
+    {
+      "t": "hist",
+      "e": "E06",
+      "s": 1,
+      "c": "1907-04-11"
+    },
+    {
+      "t": "livre",
+      "s": 1,
+      "c": "1907-04-12"
+    },
+    {
+      "t": "hist",
+      "e": "E09",
+      "s": 1,
+      "c": "1907-04-15"
+    },
+    {
+      "t": "fim",
+      "s": 1,
+      "c": "1907-04-16"
+    }
+  ]
+}
