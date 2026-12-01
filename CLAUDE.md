@@ -11,3 +11,4 @@ Lembretes rápidos:
 - Juice com Feel; DOTween só em componente configurável; UI só com UI Toolkit.
 - Save só pelo adaptador do Platform Toolkit (`Glasswright.Persistence`).
 - Código em inglês, comentários/commits em português, citando o ID da feature.
+- Git: @Docs/FLUXO-GIT.md (Git flow a partir da `develop`, Conventional Commits com `Feature: <ID>`, PR para tudo; agentes nunca fazem merge).
