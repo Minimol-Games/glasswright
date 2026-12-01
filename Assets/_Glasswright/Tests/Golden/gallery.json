@@ -1,0 +1,7990 @@
+{
+  "galArea": {
+    "source": "app.js (casa) · window.__blk.NV: galArea",
+    "cases": [
+      {
+        "args": [0],
+        "result": 0.25
+      },
+      {
+        "args": [1],
+        "result": 0.25
+      },
+      {
+        "args": [12],
+        "result": 0.25
+      },
+      {
+        "args": [24],
+        "result": 0.25
+      },
+      {
+        "args": [47],
+        "result": 0.25
+      },
+      {
+        "args": [48],
+        "result": 0.25
+      },
+      {
+        "args": [49],
+        "result": 0.25
+      },
+      {
+        "args": [60],
+        "result": 0.25
+      },
+      {
+        "args": [61],
+        "result": 0.55
+      },
+      {
+        "args": [100],
+        "result": 0.55
+      },
+      {
+        "args": [120],
+        "result": 0.55
+      },
+      {
+        "args": [121],
+        "result": 0.95
+      },
+      {
+        "args": [192],
+        "result": 0.95
+      },
+      {
+        "args": [200],
+        "result": 0.95
+      },
+      {
+        "args": [201],
+        "result": 1.5
+      },
+      {
+        "args": [300],
+        "result": 1.5
+      },
+      {
+        "args": [320],
+        "result": 1.5
+      },
+      {
+        "args": [321],
+        "result": 2.2
+      },
+      {
+        "args": [432],
+        "result": 2.2
+      },
+      {
+        "args": [450],
+        "result": 2.2
+      },
+      {
+        "args": [451],
+        "result": 3.2
+      },
+      {
+        "args": [600],
+        "result": 3.2
+      },
+      {
+        "args": [800],
+        "result": 3.2
+      },
+      {
+        "args": [1000],
+        "result": 3.2
+      }
+    ]
+  },
+  "galTamNome": {
+    "source": "app.js (casa) · window.__blk.NV: galTamNome (pt-BR)",
+    "cases": [
+      {
+        "args": [0],
+        "result": "Bandeira"
+      },
+      {
+        "args": [1],
+        "result": "Bandeira"
+      },
+      {
+        "args": [12],
+        "result": "Bandeira"
+      },
+      {
+        "args": [24],
+        "result": "Bandeira"
+      },
+      {
+        "args": [47],
+        "result": "Bandeira"
+      },
+      {
+        "args": [48],
+        "result": "Bandeira"
+      },
+      {
+        "args": [49],
+        "result": "Bandeira"
+      },
+      {
+        "args": [60],
+        "result": "Bandeira"
+      },
+      {
+        "args": [61],
+        "result": "Meia janela"
+      },
+      {
+        "args": [100],
+        "result": "Meia janela"
+      },
+      {
+        "args": [120],
+        "result": "Meia janela"
+      },
+      {
+        "args": [121],
+        "result": "Janela"
+      },
+      {
+        "args": [192],
+        "result": "Janela"
+      },
+      {
+        "args": [200],
+        "result": "Janela"
+      },
+      {
+        "args": [201],
+        "result": "Janela larga"
+      },
+      {
+        "args": [300],
+        "result": "Janela larga"
+      },
+      {
+        "args": [320],
+        "result": "Janela larga"
+      },
+      {
+        "args": [321],
+        "result": "Janela grande"
+      },
+      {
+        "args": [432],
+        "result": "Janela grande"
+      },
+      {
+        "args": [450],
+        "result": "Janela grande"
+      },
+      {
+        "args": [451],
+        "result": "Vitral de igreja"
+      },
+      {
+        "args": [600],
+        "result": "Vitral de igreja"
+      },
+      {
+        "args": [800],
+        "result": "Vitral de igreja"
+      },
+      {
+        "args": [1000],
+        "result": "Vitral de igreja"
+      }
+    ]
+  },
+  "galNeed": {
+    "source": "app.js (casa) · window.__blk.NV: galNeed",
+    "cases": [
+      {
+        "args": ["V01",48],
+        "result": {
+          "am": 0.1,
+          "cl": 0.1,
+          "vd": 0.1
+        }
+      },
+      {
+        "args": ["V01",108],
+        "result": {
+          "am": 0.3,
+          "cl": 0.2,
+          "vd": 0.1
+        }
+      },
+      {
+        "args": ["V01",192],
+        "result": {
+          "am": 0.5,
+          "cl": 0.3,
+          "vd": 0.2
+        }
+      },
+      {
+        "args": ["V01",300],
+        "result": {
+          "am": 0.8,
+          "cl": 0.5,
+          "vd": 0.3
+        }
+      },
+      {
+        "args": ["V01",432],
+        "result": {
+          "am": 1.1,
+          "cl": 0.7,
+          "vd": 0.4
+        }
+      },
+      {
+        "args": ["V02",48],
+        "result": {
+          "az": 0.1,
+          "vd": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V02",108],
+        "result": {
+          "az": 0.3,
+          "vd": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V02",192],
+        "result": {
+          "az": 0.5,
+          "vd": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V02",300],
+        "result": {
+          "az": 0.8,
+          "vd": 0.5,
+          "cl": 0.3
+        }
+      },
+      {
+        "args": ["V02",432],
+        "result": {
+          "az": 1.1,
+          "vd": 0.7,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V03",48],
+        "result": {
+          "am": 0.1,
+          "az": 0.1,
+          "rb": 0.1
+        }
+      },
+      {
+        "args": ["V03",108],
+        "result": {
+          "am": 0.2,
+          "az": 0.2,
+          "rb": 0.1
+        }
+      },
+      {
+        "args": ["V03",192],
+        "result": {
+          "am": 0.4,
+          "az": 0.3,
+          "rb": 0.2
+        }
+      },
+      {
+        "args": ["V03",300],
+        "result": {
+          "am": 0.6,
+          "az": 0.5,
+          "rb": 0.4
+        }
+      },
+      {
+        "args": ["V03",432],
+        "result": {
+          "am": 0.9,
+          "az": 0.8,
+          "rb": 0.6
+        }
+      },
+      {
+        "args": ["V04",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V04",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V04",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V04",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V04",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["V05",48],
+        "result": {
+          "rb": 0.1,
+          "am": 0.1,
+          "az": 0.1
+        }
+      },
+      {
+        "args": ["V05",108],
+        "result": {
+          "rb": 0.2,
+          "am": 0.2,
+          "az": 0.2
+        }
+      },
+      {
+        "args": ["V05",192],
+        "result": {
+          "rb": 0.3,
+          "am": 0.4,
+          "az": 0.3
+        }
+      },
+      {
+        "args": ["V05",300],
+        "result": {
+          "rb": 0.5,
+          "am": 0.6,
+          "az": 0.5
+        }
+      },
+      {
+        "args": ["V05",432],
+        "result": {
+          "rb": 0.7,
+          "am": 0.9,
+          "az": 0.7
+        }
+      },
+      {
+        "args": ["V06",48],
+        "result": {
+          "az": 0.1,
+          "cl": 0.1,
+          "am": 0.1
+        }
+      },
+      {
+        "args": ["V06",108],
+        "result": {
+          "az": 0.3,
+          "cl": 0.2,
+          "am": 0.1
+        }
+      },
+      {
+        "args": ["V06",192],
+        "result": {
+          "az": 0.5,
+          "cl": 0.3,
+          "am": 0.2
+        }
+      },
+      {
+        "args": ["V06",300],
+        "result": {
+          "az": 0.8,
+          "cl": 0.5,
+          "am": 0.3
+        }
+      },
+      {
+        "args": ["V06",432],
+        "result": {
+          "az": 1.1,
+          "cl": 0.7,
+          "am": 0.4
+        }
+      },
+      {
+        "args": ["V07",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V07",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V07",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V07",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V07",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["V08",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V08",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V08",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V08",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V08",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["V09",48],
+        "result": {
+          "az": 0.1,
+          "vd": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V09",108],
+        "result": {
+          "az": 0.2,
+          "vd": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V09",192],
+        "result": {
+          "az": 0.4,
+          "vd": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V09",300],
+        "result": {
+          "az": 0.7,
+          "vd": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V09",432],
+        "result": {
+          "az": 1,
+          "vd": 0.7,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["V10",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V10",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["V10",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["V10",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["V10",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["B01",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["B01",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["B01",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["B01",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["B01",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      },
+      {
+        "args": ["B02",48],
+        "result": {
+          "az": 0.1,
+          "am": 0.1,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["B02",108],
+        "result": {
+          "az": 0.2,
+          "am": 0.2,
+          "cl": 0.1
+        }
+      },
+      {
+        "args": ["B02",192],
+        "result": {
+          "az": 0.4,
+          "am": 0.3,
+          "cl": 0.2
+        }
+      },
+      {
+        "args": ["B02",300],
+        "result": {
+          "az": 0.6,
+          "am": 0.5,
+          "cl": 0.4
+        }
+      },
+      {
+        "args": ["B02",432],
+        "result": {
+          "az": 0.9,
+          "am": 0.8,
+          "cl": 0.6
+        }
+      }
+    ]
+  },
+  "galValor": {
+    "source": "bancada · window.__gwX.f.galValor (gw103_galValor)",
+    "cases": [
+      {
+        "args": ["V01","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V01","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V01","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V01","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V01","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V01","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V01","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V01","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V01","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V01","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V01","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V01","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V01","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V01","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V01","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V01","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V01","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V01","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V01","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V01","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V01","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V01","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V01","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V01","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V01","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V01","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V02","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V02","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V02","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V02","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V02","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V02","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V02","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V02","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V02","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V02","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V02","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V02","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V02","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V02","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V02","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V02","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V02","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V02","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V02","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V02","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V02","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V02","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V02","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V02","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V02","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V03","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V03","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V03","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V03","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V03","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V03","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V03","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V03","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V03","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V03","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V03","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V03","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V03","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V03","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V03","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V03","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V03","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V03","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V03","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V03","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V03","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V03","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V03","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V03","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V03","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V04","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V04","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V04","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V04","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V04","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V04","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V04","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V04","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V04","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V04","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V04","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V04","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V04","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V04","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V04","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V04","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V04","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V04","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V04","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V04","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V04","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V04","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V04","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V04","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V04","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V05","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V05","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V05","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V05","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V05","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V05","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V05","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V05","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V05","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V05","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V05","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V05","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V05","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V05","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V05","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V05","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V05","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V05","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V05","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V05","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V05","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V05","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V05","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V05","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V05","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V06","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V06","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V06","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V06","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V06","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V06","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V06","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V06","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V06","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V06","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V06","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V06","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V06","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V06","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V06","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V06","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V06","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V06","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V06","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V06","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V06","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V06","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V06","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V06","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V06","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V07","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V07","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V07","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V07","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V07","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V07","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V07","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V07","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V07","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V07","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V07","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V07","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V07","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V07","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V07","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V07","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V07","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V07","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V07","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V07","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V07","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V07","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V07","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V07","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V07","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V08","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V08","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V08","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V08","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V08","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V08","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V08","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V08","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V08","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V08","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V08","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V08","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V08","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V08","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V08","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V08","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V08","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V08","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V08","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V08","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V08","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V08","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V08","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V08","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V08","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V09","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V09","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V09","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V09","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V09","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V09","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V09","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V09","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V09","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V09","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V09","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V09","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V09","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V09","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V09","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V09","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V09","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V09","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V09","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V09","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V09","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V09","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V09","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V09","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V09","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V10","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V10","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V10","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["V10","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V10","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V10","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["V10","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V10","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V10","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["V10","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V10","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V10","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["V10","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V10","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V10","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["V10","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V10","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V10","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["V10","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["V10","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["V10","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["V10","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["V10","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["V10","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["V10","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B01","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B01","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B01","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B01","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B01","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B01","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B01","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B01","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B01","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B01","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B01","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B01","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B01","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B01","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B01","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B01","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B01","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B01","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B01","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B01","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B01","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B01","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B01","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B01","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B01","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","classico",12],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B02","classico",24],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B02","classico",48],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B02","classico",60],
+        "result": {
+          "estreia": 55,
+          "exposto": 45,
+          "copia": 27
+        }
+      },
+      {
+        "args": ["B02","classico",61],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B02","classico",108],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B02","classico",120],
+        "result": {
+          "estreia": 110,
+          "exposto": 100,
+          "copia": 60
+        }
+      },
+      {
+        "args": ["B02","classico",121],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B02","classico",192],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B02","classico",200],
+        "result": {
+          "estreia": 180,
+          "exposto": 170,
+          "copia": 102
+        }
+      },
+      {
+        "args": ["B02","classico",201],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B02","classico",300],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B02","classico",320],
+        "result": {
+          "estreia": 280,
+          "exposto": 270,
+          "copia": 162
+        }
+      },
+      {
+        "args": ["B02","classico",321],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B02","classico",432],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B02","classico",450],
+        "result": {
+          "estreia": 410,
+          "exposto": 400,
+          "copia": 240
+        }
+      },
+      {
+        "args": ["B02","classico",451],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B02","classico",600],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B02","classico",1000],
+        "result": {
+          "estreia": 570,
+          "exposto": 560,
+          "copia": 336
+        }
+      },
+      {
+        "args": ["B02","radial",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","radial",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","radial",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","radial",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","radial",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","radial",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","radial",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","radial",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","radial",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","radial",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","radial",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","radial",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","radial",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","radial",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","radial",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","radial",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","radial",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","radial",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","radial",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","chumbo",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","chumbo",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","chumbo",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","chumbo",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","chumbo",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","chumbo",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","chumbo",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","chumbo",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","chumbo",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","chumbo",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","chumbo",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","chumbo",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","chumbo",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","chumbo",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","chumbo",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","chumbo",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","chumbo",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","chumbo",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","chumbo",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","estrutura",12],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","estrutura",24],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","estrutura",48],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","estrutura",60],
+        "result": {
+          "estreia": 60,
+          "exposto": 50,
+          "copia": 30
+        }
+      },
+      {
+        "args": ["B02","estrutura",61],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","estrutura",108],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","estrutura",120],
+        "result": {
+          "estreia": 120,
+          "exposto": 110,
+          "copia": 66
+        }
+      },
+      {
+        "args": ["B02","estrutura",121],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","estrutura",192],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","estrutura",200],
+        "result": {
+          "estreia": 197,
+          "exposto": 187,
+          "copia": 112
+        }
+      },
+      {
+        "args": ["B02","estrutura",201],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","estrutura",300],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","estrutura",320],
+        "result": {
+          "estreia": 307,
+          "exposto": 297,
+          "copia": 178
+        }
+      },
+      {
+        "args": ["B02","estrutura",321],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","estrutura",432],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","estrutura",450],
+        "result": {
+          "estreia": 450,
+          "exposto": 440,
+          "copia": 264
+        }
+      },
+      {
+        "args": ["B02","estrutura",451],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","estrutura",600],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      },
+      {
+        "args": ["B02","estrutura",1000],
+        "result": {
+          "estreia": 626,
+          "exposto": 616,
+          "copia": 370
+        }
+      }
+    ]
+  }
+}
