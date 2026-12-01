@@ -64,7 +64,7 @@ Assets/
       Platform/            Glasswright.Platform        código específico de plataforma
     Editor/                Glasswright.Editor          (includePlatforms: Editor) importadores, inspetores, validadores
     Data/                  JSON extraído do HTML e ScriptableObjects gerados
-    Art/                   Kenney/, Materials/, Shaders/, Textures/, Fonts/, Vector/
+    Art/                   Materials/, Shaders/, Textures/, Fonts/, Vector/
     UI/                    UXML, USS, PanelSettings, temas
     Audio/                 Recipes/ (receitas extraídas), Baked/ (wavs gerados), mixers, configurações do MMSoundManager
     Localization/          tabelas e locales
@@ -74,6 +74,7 @@ Assets/
       EditMode/            Glasswright.Core.Tests, Glasswright.Framework.Tests …  (includePlatforms: Editor)
       PlayMode/            Glasswright.PlayMode.Tests
   Feel/, Plugins/Demigiant/   plugins de terceiros, nas pastas onde se instalam (não mover)
+  Prototype_Assets/Kenney_*/  kits Kenney, importados como vieram
 Tools/extract/             scripts Node que extraem dados e valores dourados do HTML
 Docs/                      desvios.md, glossário, decisões
 ```
@@ -171,7 +172,17 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 - `PlayerPrefs` só para preferências de máquina que não são progresso (ex.: última resolução), e mesmo assim via o mesmo adaptador.
 - Pontos de save = os mesmos do HTML (fim de cada etapa, virar o dia, compras, opções) + ao sair/pausar.
 - Todo o estado é salvo (desvio intencional R5). Teste PlayMode: salvar e recarregar em cada passo do dia 1 sem perda.
-- Disponibilidade do Platform Toolkit por plataforma (Steam, mobile, Web) é verificada na Fase 0; onde faltar, o adaptador tem implementação alternativa com a mesma interface.
+- **Implementação por plataforma** (verificado na Fase 0, Platform Toolkit 1.3.0; o time tem Unity Pro, exigido pelos pacotes de plataforma):
+
+  | Plataforma | Save | Pacote |
+  |---|---|---|
+  | Editor, Windows, macOS, Linux (sem Steam) | Local Saving do Platform Toolkit | `com.unity.platformtoolkit` |
+  | Steam | Saving da conta Steam | `com.unity.platformtoolkit.steam` |
+  | Android | Play Games Services + Local Saving quando o jogador não entra na conta | `com.unity.platformtoolkit.playgamesservices` |
+  | iOS | GameKit + Local Saving quando o jogador não entra na conta | `com.unity.platformtoolkit.gamekit` |
+  | Web | **não suportado pelo Platform Toolkit**: implementação própria em `Glasswright.Platform` (arquivo em `Application.persistentDataPath`, que no Web é o IndexedDB), com a mesma interface | — |
+
+- O código de jogo vê só uma interface (`ISaveStore` no `Glasswright.Persistence`); o `App` escolhe a implementação pela plataforma. Os pacotes de plataforma entram quando a persistência for implementada (Fase 1), configurados por build profile.
 
 ---
 
@@ -220,7 +231,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## 13. Arte (Kenney)
 
-- Modelos Kenney em `Art/Kenney/<kit>/`, importados como estão; variações em prefabs/materiais nossos, nunca editando o original.
+- Modelos Kenney em `Assets/Prototype_Assets/Kenney_<Kit>/`, importados como estão; variações em prefabs/materiais nossos, nunca editando o original.
 - `Docs/correspondencia-kenney.md`: tabela estação/objeto do HTML → modelo Kenney (ou procedural), com posição, escala e caixa de clique do HTML.
 - Materiais URP próprios em `Art/Materials/`; luz e câmera por cômodo seguem os números do three.js.
 
@@ -255,6 +266,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## Histórico
 
+- 01/12/2026 · save por plataforma no §8: Platform Toolkit (local no PC, Steam, Play Games Services, GameKit; time com Unity Pro) e implementação própria só no Web.
 - 01/12/2026 · regra de animação em `Docs/ANIMACAO.md` (os 12 princípios de animação aplicados ao projeto, com checklist de PR), referenciada no §6.
 - 01/12/2026 · fluxo do Git em `Docs/FLUXO-GIT.md`: Git flow (`main`/`develop`/branches de tarefa) e Conventional Commits em português com rodapé `Feature:`, no lugar das branches por fase.
 - 01/12/2026 · Unity alvo passa a ser a 6000.6.11f1 (6.6), a versão do projeto.
