@@ -33,7 +33,7 @@ Documentos irmãos: [CONVENCOES.md §6](CONVENCOES.md#6-juice-e-animação) (fer
 | 9 | **Tempo** (*timing*) | Quantos quadros uma ação dura define a velocidade, o peso aparente e a emoção. Leve reage rápido; pesado, devagar. | Durações vêm do HTML, em segundos, **independentes de frame rate** (tempo real, `Time.unscaledDeltaTime` onde o HTML não pausa; ver R7). Peso coerente: caco e carta rápidos, painel e caixote lentos. Feedback de input em ≤100 ms. Não alongar animação que o jogador vai ver centenas de vezes (encaixe da peça, D04). |
 | 10 | **Exagero** (*exaggeration*) | Imitação perfeita da realidade parece parada; exagerar, mas fiel à realidade e **em equilíbrio** entre os elementos da cena. | Tom do jogo: aconchegante e artesanal, exagero **contido**. Respeitar os tetos do HTML (tremor ≤0,012, hit-stop ≤90 ms, ≤120 partículas 2D). Exagerar mais nos momentos raros (selo final, promoção na Gazeta, revelação na instalação), menos no que repete. Nunca dois exageros fortes ao mesmo tempo. |
 | 11 | **Desenho sólido** (*solid drawing*) | Formas com volume, peso, equilíbrio, luz e sombra. Evitar os "gêmeos": lados espelhados e sincronizados parecem sem vida. | Na casa 3D: rotações e escalas a partir do pivô certo (dobradiça, base), sombras e luz por hora coerentes (C04), nada atravessando malha. **Quebrar a simetria e a sincronia:** objetos iguais com fase/atraso diferentes (piscar com 25% duplo, poeira com semente, moedas em cascata). Figuras de papel (F02) mantêm o pé no chão. |
-| 12 | **Apelo** (*appeal*) | O equivalente ao carisma: o que se vê é real e interessante; pose, desenho ou movimento confuso perde apelo. | Silhuetas e poses legíveis em qualquer resolução (mobile incluído); movimentos com intenção, nenhum "porque sim". O objeto mais importante da tela é o mais agradável de olhar. Na dúvida entre "mais" e "mais claro", escolha mais claro. |
+| 12 | **Apelo** (*appeal*) | O equivalente ao carisma: o que se vê é real e interessante; pose, desenho ou movimento confuso perde apelo. | Silhuetas e poses legíveis em qualquer resolução (Steam Deck incluído); movimentos com intenção, nenhum "porque sim". O objeto mais importante da tela é o mais agradável de olhar. Na dúvida entre "mais" e "mais claro", escolha mais claro. |
 
 ---
 
@@ -68,7 +68,7 @@ Copie no PR de toda mudança que cria ou altera animação e responda cada item:
 - [ ] **Sem gêmeos:** elementos repetidos têm fase ou atraso variados.
 - [ ] **Movimento reduzido:** versão curta ou pulada, ligada à opção global, testada.
 - [ ] Não bloqueia input além do que o HTML bloqueia; completa no flush ao sair da tela.
-- [ ] Funciona em mouse+teclado, gamepad e toque, e roda bem no mobile e na Web.
+- [ ] Funciona em mouse+teclado e gamepad, e roda bem no Steam Deck.
 
 ---
 

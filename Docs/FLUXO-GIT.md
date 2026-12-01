@@ -41,7 +41,7 @@ Ninguém faz commit direto na `main` nem na `develop`. Tudo chega a elas por pul
 
 **Fases do porte não são branches.** As fases do [plano](PORTE-UNITY-PLANO.md) (0 a 9) organizam as tarefas; o trabalho de cada fase entra na `develop` tarefa por tarefa. O checkpoint de uma fase vira uma release ([seção 5.1](#51-versões)).
 
-**Plataformas não são branches.** PC (Steam), Mobile e Web saem do mesmo código da `develop`/`main`. Código de plataforma fica na `develop`, atrás de símbolos de compilação (`#if` do símbolo da plataforma) e só na pasta `Platform/` ([CONVENCOES §3](CONVENCOES.md#3-plataformas)). Assim uma correção entra uma vez para todas as plataformas. Configuração específica de loja é um *build profile*, não uma branch.
+**Plataformas não são branches.** PC, Steam e Steam Deck (e, no futuro, Mobile e Web) saem do mesmo código da `develop`/`main`. Código de plataforma fica na `develop`, atrás de símbolos de compilação (`#if` do símbolo da plataforma) e só na pasta `Platform/` ([CONVENCOES §3](CONVENCOES.md#3-plataformas)). Assim uma correção entra uma vez para todas as plataformas. Configuração específica de loja é um *build profile*, não uma branch.
 
 ## 2. Nomes de branch
 
@@ -236,7 +236,7 @@ Uma base de código, uma versão, uma release para todas as lojas. Uma plataform
 
 | Peça | Onde mora | Como o build escolhe |
 | ---- | --------- | -------------------- |
-| Código de plataforma (Steam, mobile, Web) | `Assets/_Glasswright/Runtime/Platform/`, na `develop` | Compilado só com o símbolo da plataforma. O `App` escolhe a implementação pelo símbolo; nenhuma cena muda entre plataformas. |
+| Código de plataforma (Steam; no futuro mobile e Web) | `Assets/_Glasswright/Runtime/Platform/`, na `develop` | Compilado só com o símbolo da plataforma. O `App` escolhe a implementação pelo símbolo; nenhuma cena muda entre plataformas. |
 | Persistência por plataforma | Adaptador em `Glasswright.Persistence` ([CONVENCOES §8](CONVENCOES.md#8-persistência-platform-toolkit)) | Platform Toolkit com a implementação da plataforma; onde faltar, implementação alternativa com a mesma interface. |
 | Pacotes (Platform Toolkit e afins) | `Packages/manifest.json`, para todos os builds | Instalados uma vez; só agem quando o build os seleciona. |
 | Diferenças de build | Build profiles da Unity | Cada profile define os símbolos da plataforma, sem mudar `ProjectSettings` no repositório. |
