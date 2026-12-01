@@ -2,7 +2,7 @@
 
 Valem para todo o trabalho no porte, feito por pessoas ou por agentes. Em caso de dúvida, este arquivo vence o hábito. Mudanças aqui são decididas com o time e registradas no fim (Histórico).
 
-Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de features com IDs e fases).
+Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de features com IDs e fases) e [FLUXO-GIT.md](FLUXO-GIT.md) (branches, commits, PRs e releases).
 
 ---
 
@@ -232,8 +232,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 - Documentos do projeto ficam em `Docs/` (este arquivo, o plano, desvios, glossário); `CLAUDE.md` na raiz.
 - `.meta` sempre commitados; Unity com *Visible Meta Files* e *Force Text*.
 - **Plugins de terceiros (Feel, DOTween) commitados** nas pastas onde se instalam. Atualização de plugin = commit próprio.
-- **Branches:** `main` estável; uma branch por fase (`fase/0-fundacao`, `fase/1-core`…); features dentro da fase em `fase-1/b06-vidro`. Merge na branch da fase; a fase entra na `main` ao fechar o checkpoint.
-- **Commits** em português, imperativo, com ID: `B06: custo do vidro arredonda a 0,2 m²`.
+- **Branches, commits, PRs e releases:** seguem o [FLUXO-GIT.md](FLUXO-GIT.md). Resumo: Git flow (`main` só com releases, `develop` com a próxima versão, uma branch por tarefa como `feature/b06-custo-do-vidro`, merge por PR em squash); commits em Conventional Commits com descrição em português e rodapé `Feature: <ID>` (`fix(economy): arredonda o custo do vidro a 0,2 m²`); cada checkpoint de fase vira uma release `v0.x.0`.
 - Nunca commitar com testes vermelhos ou erro de compilação.
 
 ---
@@ -254,6 +253,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## Histórico
 
+- 01/12/2026 · fluxo do Git em `Docs/FLUXO-GIT.md`: Git flow (`main`/`develop`/branches de tarefa) e Conventional Commits em português com rodapé `Feature:`, no lugar das branches por fase.
 - 01/12/2026 · Unity alvo passa a ser a 6000.6.11f1 (6.6), a versão do projeto.
 - 01/12/2026 · sem Git LFS por enquanto (binários como `binary` no Git normal); documentos movidos para `Docs/` dentro do projeto; demos do Feel e pacotes não usados removidos.
 - 01/12/2026 · matemática só com bibliotecas da Unity (`Unity.Mathematics`/`Mathf`); áudio híbrido (receitas assadas em wav no editor + Feel em runtime), substituindo o sintetizador em runtime.
