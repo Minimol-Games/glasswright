@@ -130,6 +130,8 @@ Editor → qualquer um        Tests → o assembly testado
 
 **Ordem de escolha:** Feel → DOTween em componente → AnimationClip/Animator.
 
+**Regra de animação:** toda animação (objeto, câmera, UI, personagem, partícula, feedback) segue os 12 princípios de animação conforme [ANIMACAO.md](ANIMACAO.md), e o PR traz a checklist de lá. Os números do HTML continuam mandando; os princípios decidem o que o HTML não diz.
+
 ### Feel
 - Todo feedback (pop, squash, tremor de câmera, partículas, flash, som de feedback, hit-stop, vibração) é um `MMF_Player` no prefab, com nome descritivo (`Feedback_PieceSnap`).
 - O código só chama `PlayFeedbacks()`/`StopFeedbacks()`; parâmetros ficam no Inspector.
@@ -253,6 +255,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## Histórico
 
+- 01/12/2026 · regra de animação em `Docs/ANIMACAO.md` (os 12 princípios de animação aplicados ao projeto, com checklist de PR), referenciada no §6.
 - 01/12/2026 · fluxo do Git em `Docs/FLUXO-GIT.md`: Git flow (`main`/`develop`/branches de tarefa) e Conventional Commits em português com rodapé `Feature:`, no lugar das branches por fase.
 - 01/12/2026 · Unity alvo passa a ser a 6000.6.11f1 (6.6), a versão do projeto.
 - 01/12/2026 · sem Git LFS por enquanto (binários como `binary` no Git normal); documentos movidos para `Docs/` dentro do projeto; demos do Feel e pacotes não usados removidos.

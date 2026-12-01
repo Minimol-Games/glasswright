@@ -9,6 +9,7 @@ Lembretes rápidos:
 - Interação com o Editor pelo Unity CLI (carregue a skill `unity-cli`); script de editor só nos casos de CONVENCOES §9.
 - TDD: teste primeiro, EditMode para o Core, PlayMode para integração.
 - Juice com Feel; DOTween só em componente configurável; UI só com UI Toolkit.
+- Antes de criar ou ajustar qualquer animação, leia e siga @Docs/ANIMACAO.md (12 princípios + checklist no PR).
 - Save só pelo adaptador do Platform Toolkit (`Glasswright.Persistence`).
 - Código em inglês, comentários/commits em português, citando o ID da feature.
 - Git: @Docs/FLUXO-GIT.md (Git flow a partir da `develop`, Conventional Commits com `Feature: <ID>`, PR para tudo; agentes nunca fazem merge).
