@@ -1,0 +1,3710 @@
+{
+  "meta": {
+    "jogo": "Glasswright",
+    "documento": "Dados do protótipo de game design",
+    "versao": 1,
+    "gerado": "2026-10-01",
+    "tela": [1920,1080],
+    "unidades": "Pixels da tela de 1920×1080; vitrais em coordenadas próprias (W×H), y para baixo.",
+    "regra": "Números e geometria valem por este arquivo; comportamento vale pelo deck."
+  },
+  "tamanhos": [
+    {
+      "id": 9,
+      "nome": "Pequeno",
+      "jogo_final": 48,
+      "radial": 9
+    },
+    {
+      "id": 12,
+      "nome": "Médio",
+      "jogo_final": 108,
+      "radial": 13
+    },
+    {
+      "id": 16,
+      "nome": "Grande",
+      "jogo_final": 192,
+      "radial": 19
+    },
+    {
+      "id": 20,
+      "nome": "Muito grande",
+      "jogo_final": 300,
+      "radial": 25
+    },
+    {
+      "id": 25,
+      "nome": "Enorme",
+      "jogo_final": 432,
+      "radial": 31
+    }
+  ],
+  "cortes_info": [
+    {
+      "id": "classico",
+      "nome": "Clássico",
+      "resumo": "Grade com encaixes sobre o desenho. O jigsaw de sempre.",
+      "regra": "Qualquer peça encaixa em qualquer ordem.",
+      "tamanhos": "9, 12, 16, 20 ou 25 peças"
+    },
+    {
+      "id": "chumbo",
+      "nome": "Pelo chumbo",
+      "resumo": "Cada painel de vidro é uma peça, com forma única.",
+      "regra": "Qualquer ordem; a forma é a pista principal.",
+      "tamanhos": "Fixo por vitral: 10 a 16 peças"
+    },
+    {
+      "id": "estrutura",
+      "nome": "Estrutura primeiro",
+      "resumo": "Monta a rede de chumbo e depois preenche o vidro.",
+      "regra": "Os vidros só entram depois dos 6 pedaços de chumbo.",
+      "tamanhos": "6 de chumbo mais os painéis"
+    },
+    {
+      "id": "radial",
+      "nome": "Radial",
+      "resumo": "Anéis montados de dentro para fora.",
+      "regra": "Uma peça só encaixa quando o anel de dentro está completo.",
+      "tamanhos": "9, 13, 19, 25 ou 31 peças"
+    }
+  ],
+  "vidros": [
+    {
+      "id": "catedral",
+      "nome": "Catedral",
+      "efeito": "Transparente e saturado; a cor guia a montagem.",
+      "render": "Cor chapada com leve gradiente vertical (+8% de luz no topo) e um reflexo diagonal fino."
+    },
+    {
+      "id": "opalescente",
+      "nome": "Opalescente",
+      "efeito": "Leitoso; muda com a luz e a hora do dia.",
+      "render": "Mistura a cor com branco em nuvens de ruído (35%); com mesa de luz, brilha mais no centro."
+    },
+    {
+      "id": "martelado",
+      "nome": "Martelado",
+      "efeito": "Textura de pontos que orienta a peça.",
+      "render": "Pontos de realce em grade torta (passo 9 px), cada um com brilho e sombra de 1 px."
+    },
+    {
+      "id": "pintado",
+      "nome": "Pintado",
+      "efeito": "Detalhes em grisalha viram âncoras.",
+      "render": "Cor clara com as linhas de pintura do vitral por cima, em marrom (#3A2A20, 85%)."
+    },
+    {
+      "id": "joia",
+      "nome": "Joia",
+      "efeito": "Peça redonda com volume e brilho.",
+      "render": "Gradiente radial (claro no alto à esquerda), borda escura e um ponto de brilho branco."
+    },
+    {
+      "id": "dupla_face",
+      "nome": "Dupla face",
+      "efeito": "A peça pode vir virada; opcional.",
+      "render": "O verso é a arte espelhada e 45% mais escura; clique duplo vira a peça."
+    }
+  ],
+  "modificadores": [
+    {
+      "id": "sujas",
+      "nome": "Peças sujas",
+      "efeito": "Um véu marrom esconde a arte; limpar revela a cor.",
+      "onde": "E02, E05, E10"
+    },
+    {
+      "id": "parcial",
+      "nome": "Restauro parcial",
+      "efeito": "Parte da janela chega montada e presa no lugar.",
+      "onde": "E04 (25%), E08 (50%)"
+    },
+    {
+      "id": "baixo_contraste",
+      "nome": "Baixo contraste",
+      "efeito": "Cores vizinhas parecidas; sobe 1 nível.",
+      "onde": "E07"
+    },
+    {
+      "id": "rotacao",
+      "nome": "Rotação",
+      "efeito": "Peças chegam giradas 90°, 180° ou 270°.",
+      "onde": "Opção da mesa; ligada no Mestre"
+    },
+    {
+      "id": "viradas",
+      "nome": "Peças viradas",
+      "efeito": "Peças podem vir de verso; clique duplo vira.",
+      "onde": "Opção da mesa; desligada"
+    }
+  ],
+  "clientes": [
+    {
+      "id": "C01",
+      "nome": "Lucy Bunting",
+      "papel": "a padeira",
+      "comodos": ["cozinha","vitrine"]
+    },
+    {
+      "id": "C02",
+      "nome": "Família Ellery",
+      "papel": "pais e duas crianças",
+      "comodos": ["sala"]
+    },
+    {
+      "id": "C03",
+      "nome": "Agatha Penrose",
+      "papel": "a diretora da escola de Brackenford",
+      "comodos": ["biblioteca"]
+    },
+    {
+      "id": "C04",
+      "nome": "Cecily Ashworth",
+      "papel": "a dona da mansão",
+      "comodos": ["escadaria"]
+    },
+    {
+      "id": "C05",
+      "nome": "Irene Pascoe",
+      "papel": "a zeladora da capela",
+      "comodos": ["capela"]
+    },
+    {
+      "id": "C06",
+      "nome": "Felix Arden",
+      "papel": "o gerente do Hotel Belvedere, em Lowhaven",
+      "comodos": ["foyer"]
+    },
+    {
+      "id": "C07",
+      "nome": "Helen Marsh",
+      "papel": "a botânica do jardim",
+      "comodos": ["estufa"]
+    },
+    {
+      "id": "C08",
+      "nome": "Família Treloar",
+      "papel": "os faroleiros de Porthwenna",
+      "comodos": ["lanterna"]
+    },
+    {
+      "id": "C09",
+      "nome": "Cabido da catedral",
+      "papel": "a cidade",
+      "comodos": ["nave"]
+    }
+  ],
+  "comodos": [
+    {
+      "id": "cozinha",
+      "nome": "Cozinha da padaria",
+      "cliente": "C01",
+      "parede": "#E9D8B4",
+      "chao": "#9C6B43",
+      "janela": [700,150,520,416],
+      "objetos": "Fogão a lenha à esquerda; mesa com pães, jarra e farinha; prateleira com potes; gato laranja dormindo numa cadeira.",
+      "quebrada": "Tábua pregada em X e dois cacos presos no caixilho.",
+      "reacao": "O gato desce da cadeira e deita no feixe colorido do chão.",
+      "ambiente": "Relógio de parede e passarinhos lá fora.",
+      "musica": "padaria"
+    },
+    {
+      "id": "sala",
+      "nome": "Sala da família",
+      "cliente": "C02",
+      "parede": "#C9D6C2",
+      "chao": "#B88B5E",
+      "janela": [770,110,380,482],
+      "objetos": "Sofá, tapete, bola e carrinho no chão, estante com retratos da família.",
+      "quebrada": "Buraco redondo de bola no meio; cacos no tapete.",
+      "reacao": "As duas crianças correm até a janela e apontam os pássaros.",
+      "ambiente": "Rua ao longe e risadas de criança.",
+      "musica": "sala"
+    },
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca da escola, em Brackenford",
+      "cliente": "C03",
+      "parede": "#5B4636",
+      "chao": "#3E2C20",
+      "janela": [790,100,340,432],
+      "objetos": "Estantes do chão ao teto, poltrona com o professor em silhueta, mesa com abajur e livros abertos, globo.",
+      "quebrada": "Rachaduras em teia e papelão colado por trás.",
+      "reacao": "O professor fecha o livro e olha a janela; a luz azul cobre a mesa.",
+      "ambiente": "Lareira crepitando e relógio.",
+      "musica": "biblioteca"
+    },
+    {
+      "id": "escadaria",
+      "nome": "Escadaria da mansão",
+      "cliente": "C04",
+      "parede": "#E8D9C8",
+      "chao": "#7A4A23",
+      "janela": [810,60,300,557],
+      "objetos": "Escada em curva com corrimão, lustre, quadro de retrato, cachorro no patamar.",
+      "quebrada": "Metade de baixo intacta, metade de cima vazia com cacos.",
+      "reacao": "O lustre balança de leve e a cor sobe os degraus; o cachorro deita no patamar.",
+      "ambiente": "Casa grande em silêncio, eco.",
+      "musica": "mansao"
+    },
+    {
+      "id": "capela",
+      "nome": "Capela de Merrowby",
+      "cliente": "C05",
+      "parede": "#CFC6B8",
+      "chao": "#8C7B66",
+      "janela": [840,40,240,518],
+      "objetos": "Bancos de madeira, altar simples com flores do campo, corda do sino.",
+      "quebrada": "Tábuas do inverno cobrindo a janela inteira.",
+      "reacao": "O sino toca uma vez e a luz percorre os bancos.",
+      "ambiente": "Vento e pássaros.",
+      "musica": "capela"
+    },
+    {
+      "id": "foyer",
+      "nome": "Porta do Hotel Belvedere, em Lowhaven",
+      "cliente": "C06",
+      "parede": "#5A1E2B",
+      "chao": "#2A1A1E",
+      "janela": [660,90,600,300],
+      "objetos": "Porta dupla sob a bandeira em meia-lua, cartazes Art Nouveau, cordão de veludo, bilheteria.",
+      "quebrada": "Bandeira vazia com a moldura de ferro à mostra.",
+      "reacao": "As luzes do foyer baixam, a porta abre e o leque de luz se desenha no tapete.",
+      "ambiente": "Plateia murmurando.",
+      "musica": "teatro"
+    },
+    {
+      "id": "estufa",
+      "nome": "Estufa do jardim botânico",
+      "cliente": "C07",
+      "parede": "#DDE8D0",
+      "chao": "#8A9A7A",
+      "janela": [800,90,320,480],
+      "objetos": "Estrutura de ferro, samambaias, vasos, mesa de mudas, regador.",
+      "quebrada": "Vitral solto, apoiado no chão, com folhas por cima.",
+      "reacao": "As plantas balançam e uma libélula atravessa o feixe.",
+      "ambiente": "Gotas e pássaros.",
+      "musica": "estufa"
+    },
+    {
+      "id": "vitrine",
+      "nome": "Vitrine da padaria",
+      "cliente": "C01",
+      "parede": "#F0DDC0",
+      "chao": "#9C6B43",
+      "janela": [560,120,800,463],
+      "objetos": "A padaria cresceu: balcão com bolos, três mesas com clientes em silhueta, lousa de preços, o mesmo gato.",
+      "quebrada": "Só a parte de cima da vitrine trincada.",
+      "reacao": "Forma-se uma fila na calçada e o gato dorme na vitrine colorida.",
+      "ambiente": "Conversa e xícaras.",
+      "musica": "padaria"
+    },
+    {
+      "id": "lanterna",
+      "nome": "Farol de Porthwenna",
+      "cliente": "C08",
+      "parede": "#D8DDE3",
+      "chao": "#6E7A86",
+      "janela": [760,120,400,400],
+      "objetos": "Lente grande do farol, mapa náutico na parede, luneta, mar ao fundo.",
+      "quebrada": "Óculo vazio com o vento entrando (cortina batendo).",
+      "reacao": "O feixe do farol gira e pinta o mar de cores.",
+      "ambiente": "Ondas e gaivotas.",
+      "musica": "farol"
+    },
+    {
+      "id": "nave",
+      "nome": "Nave da catedral",
+      "cliente": "C09",
+      "parede": "#BDB3A3",
+      "chao": "#8C8273",
+      "janela": [720,40,480,480],
+      "objetos": "Colunas, arcos, nave longa com bancos, altar ao fundo, órgão.",
+      "quebrada": "Rosácea vazia, com andaimes.",
+      "reacao": "O órgão toca e a luz da rosácea percorre a nave até o altar.",
+      "ambiente": "Eco e coro distante.",
+      "musica": "catedral"
+    },
+    {
+      "id": "atelie",
+      "nome": "Ateliê no sótão",
+      "cliente": "C04",
+      "parede": "#E8DFCF",
+      "chao": "#8C6446",
+      "janela": [780,120,380,380],
+      "objetos": "Cavalete com uma tela em branco, mesa de tintas, telas encostadas na parede.",
+      "quebrada": "Papel pardo colado com fita no vidro comum.",
+      "reacao": "A luz colorida cai na tela e a pintura aparece, pincelada por pincelada.",
+      "ambiente": "Pássaros no telhado e o rangido do assoalho.",
+      "musica": "mansao"
+    },
+    {
+      "id": "estacao",
+      "nome": "Saguão da estação",
+      "cliente": "C09",
+      "parede": "#D9CFBF",
+      "chao": "#9B948A",
+      "janela": [610,90,700,520],
+      "objetos": "Bancos de madeira, a bilheteria, um carrinho de malas e um viajante.",
+      "quebrada": "Tábuas sobre os vidros que sobraram.",
+      "reacao": "O relógio bate meio-dia, o viajante pousa a mala e olha a luz.",
+      "ambiente": "Trem ao longe, vozes no saguão.",
+      "musica": "teatro"
+    }
+  ],
+  "encomendas": [
+    {
+      "id": "E01",
+      "titulo": "A janela da cozinha",
+      "cliente": "C01",
+      "comodo": "cozinha",
+      "vitral": "v01",
+      "corte": "chumbo",
+      "tamanho": 30,
+      "vidro": "catedral",
+      "sujas": 0,
+      "parcial": 0,
+      "contraste": "alto",
+      "nivel": 1,
+      "moedas": 30,
+      "prestigio": 10,
+      "libera": {
+        "inicio": true
+      },
+      "ensina": "Encaixe, mesa de luz, solda e instalação: o ciclo inteiro.",
+      "presente": null,
+      "minutos": 2,
+      "carta": "Vitralista, aqui é a Lucy, da padaria. O vento de ontem arrancou a janela da minha cozinha, acredita? Agora a farinha voa pela cozinha inteira e a luz da manhã entra sem cor nenhuma. Você me faz uma nova? Quando vier, a chaleira já vai estar no fogo.",
+      "assinatura": "Lucy, da padaria da esquina"
+    },
+    {
+      "id": "E02",
+      "titulo": "Pássaros na sala",
+      "cliente": "C02",
+      "comodo": "sala",
+      "vitral": "v02",
+      "corte": "chumbo",
+      "tamanho": 48,
+      "vidro": "catedral",
+      "sujas": 3,
+      "parcial": 0,
+      "contraste": "medio",
+      "nivel": 2,
+      "moedas": 65,
+      "prestigio": 10,
+      "libera": {
+        "entregue": "E01"
+      },
+      "ensina": "Peças sujas e o gesto de limpar.",
+      "presente": null,
+      "minutos": 3,
+      "carta": "Vitralista, sinto muito incomodar, mas a bola do Davy atravessou a janela da nossa sala. Ele mesmo escreveu o pedido de desculpas, que vai junto com esta carta. Eu guardei os vidros que sobraram, só que estão sujos de tinta. Será que ainda servem? A Lucy, da padaria, anda dizendo para todo mundo que você faz milagre com vidro.",
+      "assinatura": "Família Ellery"
+    },
+    {
+      "id": "E03",
+      "titulo": "A coruja de Brackenford",
+      "cliente": "C03",
+      "comodo": "biblioteca",
+      "vitral": "v03",
+      "corte": "chumbo",
+      "tamanho": 10,
+      "vidro": "catedral",
+      "sujas": 0,
+      "parcial": 0,
+      "contraste": "medio",
+      "nivel": 2,
+      "moedas": 60,
+      "prestigio": 15,
+      "libera": {
+        "entregue": "E02"
+      },
+      "ensina": "O corte pelo chumbo: montar pela forma.",
+      "presente": null,
+      "minutos": 3,
+      "carta": "Prezada vitralista, a minha prima Ada me escreveu antes de embarcar. Contou que a oficina agora é sua, e que em Merrowby só se fala da janela da padaria. A biblioteca da nossa escola tem um arco vazio desde o incêndio, e as meninas leem de costas para ele. Envio a planta do arquiteto, com todas as medidas. Pode mandar pelo trem, que aqui nós instalamos.",
+      "assinatura": "Agatha Penrose, diretora"
+    },
+    {
+      "id": "E05",
+      "titulo": "A capela de Merrowby",
+      "cliente": "C05",
+      "comodo": "capela",
+      "vitral": "v05",
+      "corte": "chumbo",
+      "tamanho": 108,
+      "vidro": "opalescente",
+      "sujas": 4,
+      "parcial": 0,
+      "contraste": "medio",
+      "nivel": 4,
+      "moedas": 110,
+      "prestigio": 25,
+      "libera": {
+        "entregue": "E03"
+      },
+      "ensina": "Vidro opalescente e a grande luz.",
+      "presente": null,
+      "minutos": 5,
+      "carta": "Vitralista, quem escreve é a Irene, que cuida da capela. A nossa janela está fechada com tábuas desde o inverno, e a cidade juntou o que pôde para pagar. Dizem que os seus vitrais já viajam de trem, mas a luz que nos falta é aqui mesmo, antes da festa da colheita.",
+      "assinatura": "Irene, zeladora"
+    },
+    {
+      "id": "E06",
+      "titulo": "O leque do Hotel Belvedere",
+      "cliente": "C06",
+      "comodo": "foyer",
+      "vitral": "v06",
+      "corte": "chumbo",
+      "tamanho": 18,
+      "vidro": "martelado",
+      "sujas": 0,
+      "parcial": 0,
+      "contraste": "alto",
+      "nivel": 3,
+      "moedas": 85,
+      "prestigio": 20,
+      "libera": {
+        "entregue": "E05"
+      },
+      "ensina": "Estrutura primeiro: a rede de chumbo, depois o vidro.",
+      "presente": null,
+      "minutos": 4,
+      "carta": "Respeitável vitralista, permita que eu me apresente: sou Felix Arden, gerente do Hotel Belvedere. A casa reabre no verão, e a bandeira sobre a nossa porta continua vazia. Em Brackenford só se fala da sua coruja. Envio a planta com esta carta. Peço que comece pela estrutura de chumbo, como manda a boa escola.",
+      "assinatura": "Felix Arden, gerente"
+    },
+    {
+      "id": "E09",
+      "titulo": "O óculo de Porthwenna",
+      "cliente": "C08",
+      "comodo": "lanterna",
+      "vitral": "v09",
+      "corte": "chumbo",
+      "tamanho": 60,
+      "vidro": "martelado",
+      "sujas": 2,
+      "parcial": 0,
+      "contraste": "medio",
+      "nivel": 3,
+      "moedas": 90,
+      "prestigio": 15,
+      "libera": {
+        "entregue": "E06"
+      },
+      "ensina": "O corte radial: de dentro para fora.",
+      "presente": null,
+      "minutos": 3,
+      "carta": "À oficina de vitrais de Merrowby: aqui somos os Treloar, do farol de Porthwenna. O óculo do nosso farol quebrou com a maresia, e um hóspede do Belvedere nos deu o seu endereço. A planta vai junto, feita pelo engenheiro do porto. Ele é redondo, feito um olho. A gente acha melhor começar pelo centro.",
+      "assinatura": "Família Treloar, faroleiros"
+    },
+    {
+      "id": "E04",
+      "titulo": "O pavão da escadaria",
+      "cliente": "C04",
+      "comodo": "escadaria",
+      "vitral": "v04",
+      "corte": "classico",
+      "tamanho": 108,
+      "vidro": "catedral",
+      "sujas": 0,
+      "parcial": 25,
+      "contraste": "medio",
+      "nivel": 3,
+      "moedas": 70,
+      "prestigio": 20,
+      "libera": {
+        "entregue": "E03"
+      },
+      "ensina": "Restauro parcial: só repor o que quebrou.",
+      "presente": "L01",
+      "minutos": 4,
+      "carta": "Boa tarde, vitralista. Meu pavão perdeu parte das penas; o resto ainda está firme na moldura. Mando as peças que achei no jardim e, junto, um presente para a sua bancada. O professor Thorne me garantiu que a coruja ficou idêntica.",
+      "assinatura": "Cecily Ashworth"
+    },
+    {
+      "id": "E07",
+      "titulo": "Íris na estufa",
+      "cliente": "C07",
+      "comodo": "estufa",
+      "vitral": "v07",
+      "corte": "classico",
+      "tamanho": 16,
+      "vidro": "pintado",
+      "sujas": 3,
+      "parcial": 0,
+      "contraste": "baixo",
+      "nivel": 4,
+      "moedas": 130,
+      "prestigio": 20,
+      "libera": {
+        "titulo": 4
+      },
+      "ensina": "Baixo contraste: a mesa de luz e os montes fazem diferença.",
+      "presente": null,
+      "minutos": 5,
+      "carta": "Vitralista, a estufa ficou úmida demais e o vitral das íris se soltou. É todo em verdes, eu sei, difícil de distinguir. Confio nos seus olhos. Fui ao Teatro Aurora só para ver o leque. Fiquei para a peça.",
+      "assinatura": "Helen, do jardim botânico"
+    },
+    {
+      "id": "E08",
+      "titulo": "A vitrine da padaria",
+      "cliente": "C01",
+      "comodo": "vitrine",
+      "vitral": "v08",
+      "corte": "chumbo",
+      "tamanho": 12,
+      "vidro": "catedral",
+      "sujas": 0,
+      "parcial": 50,
+      "contraste": "alto",
+      "nivel": 1,
+      "moedas": 55,
+      "prestigio": 15,
+      "libera": {
+        "titulo": 4
+      },
+      "ensina": "O cliente volta e o cômodo mudou. Vitral de descanso depois do pico.",
+      "presente": null,
+      "minutos": 2,
+      "carta": "Vitralista! A padaria cresceu: agora tem vitrine, mesas e fila no sábado. Só a parte de cima da vitrine trincou. Desenhei bolos, porque é o que mais sai. A janela da cozinha continua pintando a farinha de cor todo dia.",
+      "assinatura": "Lucy"
+    },
+    {
+      "id": "E10",
+      "titulo": "A rosácea da catedral",
+      "cliente": "C09",
+      "comodo": "nave",
+      "vitral": "v10",
+      "corte": "radial",
+      "tamanho": 31,
+      "vidro": "joia",
+      "sujas": 5,
+      "parcial": 0,
+      "contraste": "medio",
+      "nivel": 4,
+      "moedas": 170,
+      "prestigio": 40,
+      "libera": {
+        "titulo": 6
+      },
+      "ensina": "Tudo junto, e a maior luz do jogo. Fecha a campanha.",
+      "presente": null,
+      "minutos": 6,
+      "carta": "À oficina de vitrais da cidade: da cozinha da Lucy ao óculo do Tom, a cidade inteira fala do seu trabalho. A rosácea da catedral espera há cem anos por mãos firmes. O cabido aceita o seu preço.",
+      "assinatura": "Cabido da catedral"
+    },
+    {
+      "id": "E11",
+      "titulo": "O ateliê da Cecily",
+      "cliente": "C04",
+      "comodo": "atelie",
+      "vitral": "b01",
+      "corte": "classico",
+      "tamanho": 16,
+      "vidro": "catedral",
+      "sujas": 0,
+      "parcial": 0,
+      "contraste": "alto",
+      "nivel": 3,
+      "moedas": 90,
+      "prestigio": 20,
+      "libera": {
+        "epilogo": true
+      },
+      "ensina": "Epílogo: um vitral bônus como encomenda.",
+      "presente": null,
+      "minutos": 4,
+      "carta": "Boa tarde, vitralista! Voltei a pintar. O sótão da mansão virou ateliê, mas a claraboia é de vidro comum e a luz chega cinza. Faria uma janela de cores para mim? Foi a rosácea que me deu coragem.",
+      "assinatura": "Cecily Ashworth"
+    },
+    {
+      "id": "E12",
+      "titulo": "A estação reaberta",
+      "cliente": "C09",
+      "comodo": "estacao",
+      "vitral": "b02",
+      "corte": "radial",
+      "tamanho": 25,
+      "vidro": "catedral",
+      "sujas": 3,
+      "parcial": 0,
+      "contraste": "alto",
+      "nivel": 4,
+      "moedas": 120,
+      "prestigio": 20,
+      "libera": {
+        "epilogo": true
+      },
+      "ensina": "Epílogo: o relógio da estação, do centro para fora.",
+      "presente": null,
+      "minutos": 5,
+      "carta": "À oficina de vitrais da cidade: a estação vai reabrir depois de trinta anos, e o primeiro trem chega na primavera. O vitral do saguão está coberto de fuligem e falta metade. Queremos que quem desembarca veja logo o que você fez pela cidade.",
+      "assinatura": "Cabido da catedral, agora também da estação"
+    }
+  ],
+  "titulos": [
+    {
+      "n": 1,
+      "nome": "Aprendiz",
+      "pontos": 0,
+      "abre": "E01; E02 depois da E01"
+    },
+    {
+      "n": 2,
+      "nome": "Oficial de vitrais",
+      "pontos": 20,
+      "abre": "E03 e E04"
+    },
+    {
+      "n": 3,
+      "nome": "Vitralista de bairro",
+      "pontos": 55,
+      "abre": "E05 e E06"
+    },
+    {
+      "n": 4,
+      "nome": "Vitralista da cidade",
+      "pontos": 100,
+      "abre": "E07 e E08"
+    },
+    {
+      "n": 5,
+      "nome": "Vitralista de renome",
+      "pontos": 135,
+      "abre": "E09"
+    },
+    {
+      "n": 6,
+      "nome": "Mestre vitralista",
+      "pontos": 150,
+      "abre": "E10"
+    },
+    {
+      "n": 7,
+      "nome": "Mestre da catedral",
+      "pontos": 190,
+      "abre": "Fim da campanha"
+    }
+  ],
+  "ferramentas": [
+    {
+      "id": "F01",
+      "nome": "Borda",
+      "tecla": "B",
+      "faz": "Mostra só as peças de borda; as outras ficam a 25%.",
+      "origem": "Kit",
+      "opcao": null
+    },
+    {
+      "id": "F02",
+      "nome": "Referência",
+      "tecla": "Q",
+      "faz": "O desenho na mesa (a 25%) ou numa janela que se arrasta.",
+      "origem": "Kit",
+      "opcao": "mesa.referencia"
+    },
+    {
+      "id": "F03",
+      "nome": "Zoom e seleção",
+      "tecla": "Roda · Shift",
+      "faz": "Roda aproxima de 0,6× a 2,5×; Shift + arrastar seleciona um grupo.",
+      "origem": "Kit",
+      "opcao": null
+    },
+    {
+      "id": "F04",
+      "nome": "Espalhar e juntar",
+      "tecla": "E · J",
+      "faz": "Espalha as peças soltas em grade ou junta tudo num monte.",
+      "origem": "Kit",
+      "opcao": null
+    },
+    {
+      "id": "F05",
+      "nome": "Encaixe ajustável",
+      "tecla": "—",
+      "faz": "Distância do encaixe: 36, 22 ou 10 px.",
+      "origem": "Opção",
+      "opcao": "mesa.encaixe"
+    },
+    {
+      "id": "F06",
+      "nome": "Mesa de luz",
+      "tecla": "—",
+      "faz": "Acende o vidro por trás: a cor verdadeira aparece antes de pegar.",
+      "origem": "Kit",
+      "opcao": "mesa.luz"
+    },
+    {
+      "id": "F07",
+      "nome": "Montes pela cor",
+      "tecla": "T",
+      "faz": "Sugere montes pela paleta do próprio vitral, com as peças de duas cores à parte.",
+      "origem": "Loja (presente da Cecily)",
+      "opcao": "mesa.bandejas"
+    },
+    {
+      "id": "F08",
+      "nome": "Montes pela forma",
+      "tecla": "T",
+      "faz": "Sugere cantos, bordas, abas, anéis, chumbo e detalhes.",
+      "origem": "Loja L02",
+      "opcao": "mesa.bandejas"
+    },
+    {
+      "id": "F09",
+      "nome": "Filtro de chumbo",
+      "tecla": "K",
+      "faz": "Destaca as peças com mais linha de chumbo.",
+      "origem": "Kit",
+      "opcao": null
+    },
+    {
+      "id": "F10",
+      "nome": "Localizador",
+      "tecla": "F",
+      "faz": "Região do alvo da peça: quadrante, depois nono, depois o ponto.",
+      "origem": "Loja L03",
+      "opcao": "mesa.localizador"
+    },
+    {
+      "id": "F11",
+      "nome": "Lupa",
+      "tecla": "L",
+      "faz": "Círculo de 260 px que aumenta 2,5× sem mudar o zoom.",
+      "origem": "Loja L04",
+      "opcao": "mesa.lupa"
+    },
+    {
+      "id": "F12",
+      "nome": "Peça contra a luz",
+      "tecla": "Espaço (segurar)",
+      "faz": "Ergue a peça sob o cursor: 2× maior, com luz e textura.",
+      "origem": "Kit",
+      "opcao": null
+    }
+  ],
+  "loja": [
+    {
+      "id": "L01",
+      "tipo": "ferramenta",
+      "nome": "Montes pela cor",
+      "preco": 120,
+      "aparece": 2,
+      "desc": "Sugere montes pela paleta real de cada vitral, em tons com nome."
+    },
+    {
+      "id": "L02",
+      "tipo": "ferramenta",
+      "nome": "Montes pela forma",
+      "preco": 90,
+      "aparece": 2,
+      "desc": "Sugere cantos, bordas, abas (Clássico), anéis (Radial), chumbo e detalhes."
+    },
+    {
+      "id": "L03",
+      "tipo": "ferramenta",
+      "nome": "Localizador",
+      "preco": 180,
+      "aparece": 3,
+      "desc": "Mostra a região da peça em três passos."
+    },
+    {
+      "id": "L04",
+      "tipo": "ferramenta",
+      "nome": "Lupa",
+      "preco": 100,
+      "aparece": 2,
+      "desc": "Aproxima sem mudar o zoom da mesa."
+    },
+    {
+      "id": "L05",
+      "tipo": "ferramenta",
+      "nome": "Pano macio",
+      "preco": 80,
+      "aparece": 1,
+      "desc": "O pano da limpeza fica 1,5× maior."
+    },
+    {
+      "id": "L10",
+      "tipo": "disco",
+      "nome": "Disco: Padaria",
+      "preco": 20,
+      "aparece": "E01",
+      "desc": "Tema da Lucy, para o gramofone."
+    },
+    {
+      "id": "L11",
+      "tipo": "disco",
+      "nome": "Disco: Sala",
+      "preco": 20,
+      "aparece": "E02",
+      "desc": "Tema da família Ellery."
+    },
+    {
+      "id": "L12",
+      "tipo": "disco",
+      "nome": "Disco: Biblioteca",
+      "preco": 20,
+      "aparece": "E03",
+      "desc": "Tema do professor."
+    },
+    {
+      "id": "L13",
+      "tipo": "disco",
+      "nome": "Disco: Mansão",
+      "preco": 20,
+      "aparece": "E04",
+      "desc": "Tema da Cecily."
+    },
+    {
+      "id": "L14",
+      "tipo": "disco",
+      "nome": "Disco: Capela",
+      "preco": 20,
+      "aparece": "E05",
+      "desc": "Tema da capela."
+    },
+    {
+      "id": "L15",
+      "tipo": "disco",
+      "nome": "Disco: Teatro",
+      "preco": 20,
+      "aparece": "E06",
+      "desc": "Tema do Teatro Aurora."
+    },
+    {
+      "id": "L16",
+      "tipo": "disco",
+      "nome": "Disco: Estufa",
+      "preco": 20,
+      "aparece": "E07",
+      "desc": "Tema da Helen."
+    },
+    {
+      "id": "L17",
+      "tipo": "disco",
+      "nome": "Disco: Farol",
+      "preco": 20,
+      "aparece": "E09",
+      "desc": "Tema do Tom."
+    },
+    {
+      "id": "L18",
+      "tipo": "disco",
+      "nome": "Disco: Catedral",
+      "preco": 20,
+      "aparece": "E10",
+      "desc": "Tema da catedral."
+    },
+    {
+      "id": "L20",
+      "tipo": "decoracao",
+      "nome": "Tapete persa",
+      "preco": 50,
+      "aparece": 1,
+      "desc": "Slot Tapete."
+    },
+    {
+      "id": "L21",
+      "tipo": "decoracao",
+      "nome": "Tapete listrado",
+      "preco": 40,
+      "aparece": 1,
+      "desc": "Slot Tapete."
+    },
+    {
+      "id": "L22",
+      "tipo": "decoracao",
+      "nome": "Samambaia",
+      "preco": 40,
+      "aparece": 1,
+      "desc": "Slot Planta."
+    },
+    {
+      "id": "L23",
+      "tipo": "decoracao",
+      "nome": "Limoeiro no vaso",
+      "preco": 60,
+      "aparece": 3,
+      "desc": "Slot Planta."
+    },
+    {
+      "id": "L24",
+      "tipo": "decoracao",
+      "nome": "Abajur verde",
+      "preco": 50,
+      "aparece": 2,
+      "desc": "Slot Luminária."
+    },
+    {
+      "id": "L25",
+      "tipo": "decoracao",
+      "nome": "Gato da oficina",
+      "preco": 70,
+      "aparece": 2,
+      "desc": "Slot Gato. Dorme na bancada e acorda quando você chega perto."
+    },
+    {
+      "id": "L26",
+      "tipo": "decoracao",
+      "nome": "Papel de parede azul",
+      "preco": 60,
+      "aparece": 3,
+      "desc": "Slot Parede."
+    }
+  ],
+  "decoracao": [
+    {
+      "slot": "janela",
+      "nome": "Janela da oficina",
+      "gratis": "Vidro liso",
+      "opcoes": "Qualquer vitral já entregue (grátis)"
+    },
+    {
+      "slot": "tapete",
+      "nome": "Tapete",
+      "gratis": "Esteira",
+      "opcoes": "L20, L21"
+    },
+    {
+      "slot": "planta",
+      "nome": "Planta",
+      "gratis": "Nenhuma",
+      "opcoes": "L22, L23"
+    },
+    {
+      "slot": "luminaria",
+      "nome": "Luminária",
+      "gratis": "Lampião",
+      "opcoes": "L24"
+    },
+    {
+      "slot": "gato",
+      "nome": "Gato",
+      "gratis": "Sem gato",
+      "opcoes": "L25"
+    },
+    {
+      "slot": "parede",
+      "nome": "Parede",
+      "gratis": "Tijolo",
+      "opcoes": "L26"
+    }
+  ],
+  "presets": [
+    {
+      "id": "aconchego",
+      "nome": "Relaxar",
+      "cartao": "Relaxar",
+      "frase": "A história inteira, sem pressa e com ajuda."
+    },
+    {
+      "id": "oficina",
+      "nome": "A oficina completa",
+      "cartao": "A oficina completa",
+      "frase": "A história e o ofício inteiros. As ferramentas extras vêm da loja."
+    },
+    {
+      "id": "purista",
+      "nome": "Só montar",
+      "cartao": "Só montar",
+      "frase": "Só as peças e a mesa: sem cenas, com todos os vitrais abertos."
+    }
+  ],
+  "opcoes": [
+    {
+      "id": "oficio.chegada",
+      "aba": "Ofício",
+      "nome": "Chegada do cliente",
+      "valores": ["cena","carta","pular"],
+      "descricao": "Cena no cômodo, só a carta no caderno, ou direto para a bancada.",
+      "presets": {
+        "purista": "pular",
+        "aconchego": "cena",
+        "oficina": "cena"
+      }
+    },
+    {
+      "id": "oficio.limpeza",
+      "aba": "Ofício",
+      "nome": "Limpeza dos vidros",
+      "valores": ["completa","pular"],
+      "descricao": "Tirar o pó e a fuligem das peças antigas.",
+      "presets": {
+        "purista": "pular",
+        "aconchego": "completa",
+        "oficina": "completa"
+      }
+    },
+    {
+      "id": "oficio.separacao",
+      "aba": "Ofício",
+      "nome": "Separação",
+      "valores": ["automatica","manual"],
+      "descricao": "Peças espalhadas com a face para cima, ou num monte na caixa.",
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "automatica",
+        "oficina": "automatica"
+      }
+    },
+    {
+      "id": "oficio.solda",
+      "aba": "Ofício",
+      "nome": "Solda",
+      "valores": ["gesto","automatica"],
+      "descricao": "Fechar as junções do chumbo com o ferro.",
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "gesto",
+        "oficina": "gesto"
+      }
+    },
+    {
+      "id": "oficio.polimento",
+      "aba": "Ofício",
+      "valores": ["gesto","rapido","pular"],
+      "padrao": "gesto",
+      "presets": {
+        "oficina": "gesto",
+        "aconchego": "gesto",
+        "purista": "pular",
+        "mestre": "gesto"
+      },
+      "nome": "Polimento",
+      "descricao": "Depois da solda, o vitral vem coberto de pó de giz; escovar revela o brilho. Com calma, num gesto, ou a casa faz."
+    },
+    {
+      "id": "oficio.visita",
+      "aba": "Ofício",
+      "nome": "Conversa na visita",
+      "valores": ["completa","automatica"],
+      "descricao": "Ouvir o cliente, fala por fala, na casa dele.",
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "completa",
+        "oficina": "completa"
+      }
+    },
+    {
+      "id": "oficio.medicao",
+      "aba": "Ofício",
+      "nome": "Medição",
+      "valores": ["completa","automatica"],
+      "descricao": "Tirar a medida do vão com a fita.",
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "completa",
+        "oficina": "completa"
+      }
+    },
+    {
+      "id": "oficio.caixote",
+      "aba": "-",
+      "nome": "Caixote",
+      "valores": ["automatica"],
+      "descricao": "Deitar os painéis na palha e pregar a tampa.",
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "automatica",
+        "oficina": "automatica",
+        "mestre": "automatica"
+      }
+    },
+    {
+      "id": "oficio.instalacao",
+      "aba": "Ofício",
+      "nome": "Instalação na casa do cliente",
+      "valores": ["completa","pular"],
+      "descricao": "Assentar o vitral no vão, antes de a luz entrar.",
+      "presets": {
+        "purista": "pular",
+        "aconchego": "completa",
+        "oficina": "completa"
+      }
+    },
+    {
+      "id": "oficio.entrega",
+      "aba": "Ofício",
+      "nome": "Entrega",
+      "valores": ["resumo","pular"],
+      "descricao": "Tela de resumo, ou só um aviso no canto. A recompensa é a mesma.",
+      "presets": {
+        "purista": "pular",
+        "aconchego": "resumo",
+        "oficina": "resumo"
+      }
+    },
+    {
+      "id": "oficio.orientacao",
+      "aba": "Ofício",
+      "nome": "Orientação na oficina",
+      "valores": ["completa","bilhetes","nenhuma"],
+      "descricao": "Brilho no próximo passo e bilhetes da Ada quando você fica parado.",
+      "presets": {
+        "purista": "nenhuma",
+        "aconchego": "completa",
+        "oficina": "completa"
+      }
+    },
+    {
+      "id": "mesa.luz",
+      "aba": "Mesa",
+      "nome": "Mesa de luz",
+      "valores": ["ligada","desligada"],
+      "descricao": "Acende o vidro por trás em toda a mesa.",
+      "presets": {
+        "purista": "ligada",
+        "aconchego": "ligada",
+        "oficina": "ligada"
+      }
+    },
+    {
+      "id": "mesa.referencia",
+      "aba": "Mesa",
+      "nome": "Referência",
+      "valores": ["mesa","janela","desligada"],
+      "descricao": "O desenho a 25% no tabuleiro, numa janela, ou nenhum.",
+      "mesas": {
+        "tranquila": "mesa",
+        "normal": "janela",
+        "desafio": "desligada"
+      }
+    },
+    {
+      "id": "mesa.encaixe",
+      "aba": "Mesa",
+      "nome": "Encaixe",
+      "valores": ["tolerante","normal","exato"],
+      "descricao": "Distância para a peça encaixar: 36, 22 ou 10 px.",
+      "mesas": {
+        "tranquila": "tolerante",
+        "normal": "normal",
+        "desafio": "exato"
+      }
+    },
+    {
+      "id": "mesa.blocos",
+      "aba": "Mesa",
+      "valores": ["ligados","desligados"],
+      "padrao": "desligados",
+      "presets": {
+        "purista": "ligados",
+        "aconchego": "desligados",
+        "oficina": "desligados",
+        "mestre": "ligados"
+      },
+      "nome": "Blocos fora da moldura",
+      "descricao": "Duas peças vizinhas encostadas na posição certa grudam e andam juntas; quando uma chega no lugar, o bloco inteiro encaixa. Shift + clique duplo solta um bloco."
+    },
+    {
+      "id": "mesa.figuras",
+      "aba": "Mesa",
+      "valores": ["ligadas","desligadas"],
+      "padrao": "ligadas",
+      "nome": "Peças figurativas",
+      "descricao": "No corte Clássico, uma a três peças por vitral têm forma de figura: gaivota, chave, coruja… Vale para mesas novas."
+    },
+    {
+      "id": "mesa.brilho",
+      "aba": "Mesa",
+      "nome": "Brilho de acerto",
+      "valores": ["ligado","desligado"],
+      "descricao": "O lugar certo brilha antes de soltar a peça.",
+      "mesas": {
+        "tranquila": "ligado",
+        "normal": "ligado",
+        "desafio": "desligado"
+      }
+    },
+    {
+      "id": "mesa.rotacao",
+      "aba": "Mesa",
+      "nome": "Rotação de peças",
+      "valores": ["ligada","desligada"],
+      "descricao": "Peças chegam giradas; R ou botão direito gira 90°.",
+      "mesas": {
+        "tranquila": "desligada",
+        "normal": "desligada",
+        "desafio": "ligada"
+      }
+    },
+    {
+      "id": "mesa.viradas",
+      "aba": "Mesa",
+      "nome": "Peças viradas",
+      "valores": ["ligada","desligada"],
+      "descricao": "Peças de dupla face podem vir de verso.",
+      "mesas": {
+        "tranquila": "desligada",
+        "normal": "desligada",
+        "desafio": "desligada"
+      }
+    },
+    {
+      "id": "mesa.bandejas",
+      "aba": "Mesa",
+      "nome": "Sugestões de montes",
+      "valores": ["ligadas","compradas","desligadas"],
+      "descricao": "Os montes livres valem sempre. As sugestões: sempre, só se compradas na loja, ou nunca.",
+      "presets": {
+        "purista": "ligadas",
+        "aconchego": "ligadas",
+        "oficina": "compradas"
+      }
+    },
+    {
+      "id": "mesa.localizador",
+      "aba": "Mesa",
+      "nome": "Localizador",
+      "valores": ["ligado","comprado","desligado"],
+      "descricao": "Sempre, só se comprado, ou nunca.",
+      "presets": {
+        "purista": "desligado",
+        "aconchego": "ligado",
+        "oficina": "comprado"
+      }
+    },
+    {
+      "id": "mesa.lupa",
+      "aba": "Mesa",
+      "nome": "Lupa",
+      "valores": ["ligada","comprada","desligada"],
+      "descricao": "Sempre, só se comprada, ou nunca.",
+      "presets": {
+        "purista": "desligada",
+        "aconchego": "ligada",
+        "oficina": "comprada"
+      }
+    },
+    {
+      "id": "mesa.mao_guia",
+      "aba": "Mesa",
+      "nome": "Mão-guia",
+      "valores": ["ligada","desligada"],
+      "descricao": "Mostra o gesto se nada for pego em 5 s, uma vez por corte novo.",
+      "presets": {
+        "purista": "desligada",
+        "aconchego": "ligada",
+        "oficina": "ligada"
+      }
+    },
+    {
+      "id": "mesa.contador",
+      "aba": "Mesa",
+      "nome": "Contador de peças",
+      "valores": ["ligado","desligado"],
+      "descricao": "Mostra “7 de 16” no alto da bancada.",
+      "presets": {
+        "purista": "ligado",
+        "aconchego": "ligado",
+        "oficina": "ligado"
+      }
+    },
+    {
+      "id": "mesa.legiveis",
+      "aba": "Mesa",
+      "valores": ["ligadas","desligadas"],
+      "padrao": "ligadas",
+      "nome": "Peças legíveis",
+      "descricao": "Em vitrais com muitas peças, a mesa fica maior que a tela e a câmera abre mais perto, para cada peça ter um bom tamanho. Leve uma peça até a borda para rolar a mesa; o mapa no canto mostra onde você está."
+    },
+    {
+      "id": "mesa.silhueta",
+      "aba": "Mesa",
+      "nome": "Contorno da janela",
+      "valores": ["visivel","escondido"],
+      "descricao": "O desenho da janela, tracejado, no tabuleiro. Escondido na mesa de Desafio.",
+      "mesas": {
+        "tranquila": "visivel",
+        "normal": "visivel",
+        "desafio": "escondido"
+      }
+    },
+    {
+      "id": "mesa.radial_foco",
+      "aba": "Mesa",
+      "nome": "Radial com foco",
+      "valores": ["ligado","desligado"],
+      "descricao": "No corte Radial, as peças dos anéis que ainda não estão ativos ficam esmaecidas.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "campanha.vitrais",
+      "aba": "Mesa",
+      "nome": "Vitrais no modo livre",
+      "valores": ["campanha","todos"],
+      "descricao": "Abrem ao entregar, ou todos abertos desde o início.",
+      "presets": {
+        "purista": "todos",
+        "aconchego": "campanha",
+        "oficina": "campanha"
+      }
+    },
+    {
+      "id": "acesso.texto",
+      "aba": "Acessibilidade",
+      "nome": "Tamanho do texto",
+      "valores": ["100","125","150","175","200"],
+      "descricao": "Aumenta todo o texto do jogo: menus, legendas, cartas e caderno.",
+      "padrao": "100",
+      "_en": {
+        "nome": "Text size",
+        "descricao": "Makes all text in the game bigger: menus, captions, letters and notebook."
+      },
+      "_es": {
+        "nome": "Tamaño del texto",
+        "descricao": "Agranda todo el texto del juego: menús, subtítulos, cartas y cuaderno."
+      },
+      "_pt": {
+        "nome": "Tamanho do texto",
+        "descricao": "Aumenta todo o texto do jogo: menus, legendas, cartas e caderno."
+      }
+    },
+    {
+      "id": "acesso.fonte_legivel",
+      "aba": "Acessibilidade",
+      "nome": "Letra de forma nas cartas",
+      "valores": ["desligada","ligada"],
+      "padrao": "desligada",
+      "descricao": "Troca a letra de mão das cartas, bilhetes e etiquetas por uma letra de forma, mais fácil de ler.",
+      "_en": {
+        "nome": "Print lettering in letters",
+        "descricao": "Swaps the handwriting in letters, notes and labels for a plain print font that is easier to read."
+      },
+      "_es": {
+        "nome": "Letra de imprenta en las cartas",
+        "descricao": "Cambia la letra manuscrita de cartas, notas y etiquetas por una letra de imprenta, más fácil de leer."
+      },
+      "_pt": {
+        "nome": "Letra de forma nas cartas",
+        "descricao": "Troca a letra de mão das cartas, bilhetes e etiquetas por uma letra de forma, mais fácil de ler."
+      }
+    },
+    {
+      "id": "acesso.espaco",
+      "aba": "Acessibilidade",
+      "nome": "Espaço entre letras e linhas",
+      "valores": ["normal","amplo"],
+      "padrao": "normal",
+      "descricao": "Amplo abre um pouco as letras e as linhas dos textos longos.",
+      "_en": {
+        "nome": "Letter and line spacing",
+        "descricao": "Wide opens up the letters and lines of long texts a little."
+      },
+      "_es": {
+        "nome": "Espacio entre letras y líneas",
+        "descricao": "Amplio separa un poco las letras y las líneas de los textos largos."
+      },
+      "_pt": {
+        "nome": "Espaço entre letras e linhas",
+        "descricao": "Amplo abre um pouco as letras e as linhas dos textos longos."
+      }
+    },
+    {
+      "id": "acesso.fundo_texto",
+      "aba": "Acessibilidade",
+      "nome": "Fundo atrás do texto",
+      "valores": ["suave","opaco"],
+      "padrao": "suave",
+      "descricao": "Opaco põe um fundo chapado atrás das legendas, falas e dicas, para ler sobre qualquer cena.",
+      "_en": {
+        "nome": "Background behind text",
+        "descricao": "Solid puts a flat background behind captions, speech and tips, so they read over any scene."
+      },
+      "_es": {
+        "nome": "Fondo detrás del texto",
+        "descricao": "Opaco pone un fondo liso detrás de subtítulos, diálogos y pistas, para leer sobre cualquier escena."
+      },
+      "_pt": {
+        "nome": "Fundo atrás do texto",
+        "descricao": "Opaco põe um fundo chapado atrás das legendas, falas e dicas, para ler sobre qualquer cena."
+      }
+    },
+    {
+      "id": "acesso.contraste_ui",
+      "aba": "Acessibilidade",
+      "nome": "Interface em alto contraste",
+      "valores": ["ligado","desligado"],
+      "descricao": "Bordas mais grossas e texto sobre fundo chapado.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "acesso.daltonismo",
+      "aba": "Acessibilidade",
+      "nome": "Correção de cor (daltonismo)",
+      "valores": ["nenhum","protan","deutan","tritan"],
+      "padrao": "nenhum",
+      "descricao": "Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os símbolos de cor.",
+      "_en": {
+        "nome": "Colour correction (colour blindness)",
+        "descricao": "Adjusts screen colours to tell hues apart. Protanopia and deuteranopia: red and green. Tritanopia: blue and yellow. Pair it with colour symbols."
+      },
+      "_es": {
+        "nome": "Corrección de color (daltonismo)",
+        "descricao": "Ajusta los colores de la pantalla para distinguir mejor los tonos. Protanopía y deuteranopía: rojo y verde. Tritanopía: azul y amarillo. Combínalo con los símbolos de color."
+      },
+      "_pt": {
+        "nome": "Correção de cor (daltonismo)",
+        "descricao": "Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os símbolos de cor."
+      }
+    },
+    {
+      "id": "acesso.simbolos",
+      "aba": "Acessibilidade",
+      "nome": "Símbolos de cor",
+      "valores": ["ligados","desligados"],
+      "descricao": "Um símbolo por família de cor nas bandejas e ao segurar Alt.",
+      "padrao": "desligados"
+    },
+    {
+      "id": "acesso.legendas",
+      "aba": "Acessibilidade",
+      "valores": ["desligadas","ligadas"],
+      "padrao": "desligadas",
+      "nome": "Legendas de som",
+      "descricao": "Uma legenda curta no pé da tela para sons que contam algo: sino, carimbo, mar, ronrom, acorde do vidro."
+    },
+    {
+      "id": "acesso.movimento",
+      "aba": "Acessibilidade",
+      "nome": "Movimento reduzido",
+      "valores": ["ligado","desligado"],
+      "descricao": "Sem tremores, poeira nem câmera; transições viram cortes.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "acesso.cursor",
+      "aba": "Acessibilidade",
+      "nome": "Tamanho do cursor",
+      "valores": ["normal","grande","enorme"],
+      "padrao": "normal",
+      "descricao": "Um cursor maior e de alto contraste, mais fácil de achar na mesa.",
+      "_en": {
+        "nome": "Cursor size",
+        "descricao": "A bigger, high-contrast cursor that is easier to find on the table."
+      },
+      "_es": {
+        "nome": "Tamaño del cursor",
+        "descricao": "Un cursor más grande y de alto contraste, más fácil de encontrar en la mesa."
+      },
+      "_pt": {
+        "nome": "Tamanho do cursor",
+        "descricao": "Um cursor maior e de alto contraste, mais fácil de achar na mesa."
+      }
+    },
+    {
+      "id": "acesso.tempo_gestos",
+      "aba": "Acessibilidade",
+      "nome": "Tempo dos gestos",
+      "valores": ["normal","folgado","sem_pressa"],
+      "padrao": "normal",
+      "descricao": "Gestos com tempo, como a solda, ficam mais lentos e com a faixa certa mais larga. Sem pressa: quase qualquer momento serve.",
+      "_en": {
+        "nome": "Gesture timing",
+        "descricao": "Timed gestures, like soldering, get slower with a wider sweet spot. No rush: almost any moment works."
+      },
+      "_es": {
+        "nome": "Tiempo de los gestos",
+        "descricao": "Los gestos con tiempo, como la soldadura, son más lentos y con la franja correcta más ancha. Sin prisa: casi cualquier momento sirve."
+      },
+      "_pt": {
+        "nome": "Tempo dos gestos",
+        "descricao": "Gestos com tempo, como a solda, ficam mais lentos e com a faixa certa mais larga. Sem pressa: quase qualquer momento serve."
+      }
+    },
+    {
+      "id": "acesso.alternar",
+      "aba": "Acessibilidade",
+      "nome": "Alternar em vez de segurar",
+      "valores": ["ligado","desligado"],
+      "descricao": "Um toque pega a peça e outro solta; a peça contra a luz liga e desliga com um toque.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "acesso.gestos_clique",
+      "aba": "Acessibilidade",
+      "nome": "Gestos por clique",
+      "valores": ["ligado","desligado"],
+      "descricao": "Limpeza e solda por clique, sem arrastar.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "acesso.baixo_consumo",
+      "aba": "Visual e acesso",
+      "nome": "Modo de baixo consumo",
+      "valores": ["ligado","desligado"],
+      "descricao": "Menos brilho e partículas; 30 quadros por segundo.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "oficina.clima",
+      "aba": "Visual e acesso",
+      "valores": ["muda","dia","noite"],
+      "padrao": "muda",
+      "nome": "Tempo na janela",
+      "descricao": "A janela da oficina muda com o dia do jogo: sol, chuva, neblina do mar ou fim de tarde. Ou fica sempre de dia, ou sempre de noite."
+    },
+    {
+      "id": "streamer.modo",
+      "aba": "Visual e acesso",
+      "valores": ["desligado","ligado"],
+      "padrao": "desligado",
+      "nome": "Modo streamer",
+      "descricao": "Esconde a aba Feedback, o painel de revisão, os códigos de teste e “Relatar um problema”; aumenta papéis e avisos e deixa um canto livre para a câmera. O aviso de arte provisória continua."
+    },
+    {
+      "id": "streamer.canto",
+      "aba": "Visual e acesso",
+      "valores": ["nenhum","inf_dir","inf_esq","sup_dir"],
+      "padrao": "nenhum",
+      "nome": "Canto da câmera",
+      "descricao": "Um canto da mesa onde as peças nunca caem, para a câmera da transmissão."
+    },
+    {
+      "id": "acesso.idioma",
+      "aba": "Idioma",
+      "nome": "Idioma do jogo",
+      "valores": ["pt-BR","en","es"],
+      "descricao": "Muda todos os textos. O jogo recarrega para trocar as cartas e o caderno; o progresso fica.",
+      "padrao": "pt-BR",
+      "_en": {
+        "nome": "Game language",
+        "descricao": "Changes all text. The game reloads to swap letters and notebook; your progress stays."
+      },
+      "_es": {
+        "nome": "Idioma del juego",
+        "descricao": "Cambia todos los textos. El juego se recarga para cambiar cartas y cuaderno; tu progreso se mantiene."
+      },
+      "_pt": {
+        "nome": "Idioma do jogo",
+        "descricao": "Muda todos os textos. O jogo recarrega para trocar as cartas e o caderno; o progresso fica."
+      }
+    },
+    {
+      "id": "acesso.registro",
+      "aba": "Visual e acesso",
+      "nome": "Registro de jogo",
+      "valores": ["ligado","desligado"],
+      "descricao": "Guarda no seu save, sem nome, os tempos por etapa e as ajudas usadas, para você exportar.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "audio.geral",
+      "aba": "Áudio",
+      "nome": "Volume geral",
+      "valores": ["0–100"],
+      "descricao": "Padrão 80.",
+      "padrao": 80
+    },
+    {
+      "id": "audio.musica",
+      "aba": "Áudio",
+      "nome": "Música",
+      "valores": ["0–100"],
+      "descricao": "Padrão 70.",
+      "padrao": 70
+    },
+    {
+      "id": "audio.efeitos",
+      "aba": "Áudio",
+      "nome": "Efeitos",
+      "valores": ["0–100"],
+      "descricao": "Padrão 80.",
+      "padrao": 80
+    },
+    {
+      "id": "audio.ambiente",
+      "aba": "Áudio",
+      "nome": "Ambiente",
+      "valores": ["0–100"],
+      "descricao": "Padrão 60.",
+      "padrao": 60
+    },
+    {
+      "id": "audio.mudo_fora",
+      "aba": "Áudio",
+      "nome": "Mudo fora de foco",
+      "valores": ["ligado","desligado"],
+      "descricao": "Silencia quando a aba perde o foco.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "audio.nome_faixa",
+      "aba": "Áudio",
+      "nome": "Nome da faixa",
+      "valores": ["ligado","desligado"],
+      "descricao": "O nome do tema aparece num canto quando a música muda.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "audio.estereo",
+      "aba": "Áudio",
+      "nome": "Estéreo",
+      "valores": ["ligado","mono"],
+      "descricao": "Os sons das peças vêm do lado da tela onde elas estão.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "controles.inverter_roda",
+      "aba": "Controles",
+      "nome": "Inverter a roda do zoom",
+      "valores": ["ligado","desligado"],
+      "descricao": "Para quem prefere o sentido contrário.",
+      "padrao": "desligado"
+    },
+    {
+      "id": "controles.atalhos",
+      "aba": "Controles",
+      "nome": "Atalhos de teclado",
+      "valores": ["remapear"],
+      "descricao": "Lista com as teclas; clique e aperte a nova tecla.",
+      "padrao": "padrao"
+    },
+    {
+      "id": "controles.controle",
+      "aba": "Controles",
+      "nome": "Controle (gamepad)",
+      "valores": ["ligado","desligado"],
+      "descricao": "Ligado, o jogo responde ao controle quando ele é usado, com os botões na tela.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "controles.vibracao",
+      "aba": "Controles",
+      "nome": "Vibração do controle",
+      "valores": ["ligada","desligada"],
+      "descricao": "Um toque curto no encaixe e um zumbido leve na solda e no pano.",
+      "padrao": "ligada"
+    },
+    {
+      "id": "testes.feedback",
+      "aba": "Testes",
+      "nome": "Botão de feedback",
+      "valores": ["ligado","desligado"],
+      "descricao": "O botão no canto (e a tecla F2) para escrever melhorias, problemas e o que agradou.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "testes.codigos",
+      "aba": "Testes",
+      "nome": "Códigos de teste",
+      "valores": ["ligado","desligado"],
+      "descricao": "Teclas para completar o vitral, ganhar xelins, entregar a encomenda e mais.",
+      "padrao": "ligado"
+    },
+    {
+      "id": "oficio.corte",
+      "aba": "Ofício",
+      "nome": "Mesa de corte",
+      "valores": ["completa","automatica"],
+      "descricao": "Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre.",
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "_en": {
+        "nome": "Cutting table",
+        "descricao": "Choose the sheet for each colour and score the patterns. The house does it: pieces arrive cut, in the usual sheets."
+      },
+      "_pt": {
+        "nome": "Mesa de corte",
+        "descricao": "Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre."
+      }
+    },
+    {
+      "id": "oficio.cavalete",
+      "aba": "Ofício",
+      "nome": "Conferir contra a luz",
+      "valores": ["completa","automatica"],
+      "descricao": "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada.",
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "_en": {
+        "nome": "Check against the light",
+        "descricao": "Take the window to the light easel before packing or installing. The house does it: the check is noted."
+      },
+      "_pt": {
+        "nome": "Conferir contra a luz",
+        "descricao": "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada."
+      }
+    },
+    {
+      "id": "oficio.massa",
+      "aba": "Ofício",
+      "nome": "Massa de vidraceiro",
+      "valores": ["completa","automatica"],
+      "descricao": "Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha.",
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "_en": {
+        "nome": "Glazing putty",
+        "descricao": "Run the knife with putty around the glass, at the client's house. The house does it: the putty goes on by itself."
+      },
+      "_pt": {
+        "nome": "Massa de vidraceiro",
+        "descricao": "Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha."
+      }
+    },
+    {
+      "id": "visual.brilho",
+      "aba": "Visual e acesso",
+      "nome": "Brilho",
+      "valores": ["80","90","100","110","120"],
+      "padrao": "100",
+      "descricao": "Clareia ou escurece a imagem do jogo, sem mexer no texto.",
+      "_en": {
+        "nome": "Brightness",
+        "descricao": "Brightens or darkens the game image without touching the text."
+      },
+      "_es": {
+        "nome": "Brillo",
+        "descricao": "Aclara u oscurece la imagen del juego, sin tocar el texto."
+      },
+      "_pt": {
+        "nome": "Brilho",
+        "descricao": "Clareia ou escurece a imagem do jogo, sem mexer no texto."
+      }
+    },
+    {
+      "id": "visual.tela_cheia",
+      "aba": "Visual e acesso",
+      "nome": "Tela cheia",
+      "valores": ["desligada","ligada"],
+      "padrao": "desligada",
+      "descricao": "Ocupa a tela inteira. F11 também funciona.",
+      "_en": {
+        "nome": "Full screen",
+        "descricao": "Fills the whole screen. F11 also works."
+      },
+      "_es": {
+        "nome": "Pantalla completa",
+        "descricao": "Ocupa toda la pantalla. F11 también funciona."
+      },
+      "_pt": {
+        "nome": "Tela cheia",
+        "descricao": "Ocupa a tela inteira. F11 também funciona."
+      }
+    }
+  ],
+  "atalhos": [
+    {
+      "acao": "Pegar e soltar",
+      "tecla": "Botão esquerdo",
+      "id": "arrastar"
+    },
+    {
+      "acao": "Girar 90°",
+      "tecla": "R ou botão direito",
+      "id": "girar"
+    },
+    {
+      "acao": "Virar a peça",
+      "tecla": "Clique duplo",
+      "id": "virar"
+    },
+    {
+      "acao": "Selecionar grupo",
+      "tecla": "Shift ou Ctrl + clique; Shift + arrastar (retângulo); Alt + arrastar (laço)",
+      "id": "selecao"
+    },
+    {
+      "acao": "Novo monte com a seleção",
+      "tecla": "N",
+      "id": "novo_monte"
+    },
+    {
+      "acao": "Zoom",
+      "tecla": "Roda do mouse, + e −",
+      "id": "zoom"
+    },
+    {
+      "acao": "Mover a mesa",
+      "tecla": "Botão do meio, ou Espaço + arrastar no vazio",
+      "id": "pan"
+    },
+    {
+      "acao": "Peça contra a luz",
+      "tecla": "Segurar Espaço sobre a peça",
+      "id": "contra_luz"
+    },
+    {
+      "acao": "Borda",
+      "tecla": "B",
+      "id": "borda"
+    },
+    {
+      "acao": "Referência",
+      "tecla": "Q",
+      "id": "referencia"
+    },
+    {
+      "acao": "Espalhar · Juntar",
+      "tecla": "E · J",
+      "id": "espalhar"
+    },
+    {
+      "acao": "Montes",
+      "tecla": "T",
+      "id": "bandejas"
+    },
+    {
+      "acao": "Filtro de chumbo",
+      "tecla": "K",
+      "id": "chumbo"
+    },
+    {
+      "acao": "Localizador",
+      "tecla": "F",
+      "id": "localizador"
+    },
+    {
+      "acao": "Lupa",
+      "tecla": "L",
+      "id": "lupa"
+    },
+    {
+      "acao": "Pano",
+      "tecla": "C",
+      "id": "pano"
+    },
+    {
+      "acao": "Pausa",
+      "tecla": "Esc",
+      "id": "pausa"
+    },
+    {
+      "acao": "Painel de revisão",
+      "tecla": "` (crase) ou F9",
+      "id": "revisao"
+    }
+  ],
+  "sons": [
+    {
+      "id": "A01",
+      "nome": "Pegar peça",
+      "quando": "Ao levantar uma peça",
+      "receita": "Seno 2.200 Hz + 3.300 Hz, ataque 2 ms, queda 120 ms; altura varia ±3%."
+    },
+    {
+      "id": "A02",
+      "nome": "Soltar na mesa",
+      "quando": "Ao soltar fora do lugar",
+      "receita": "Ruído filtrado (passa-baixa 1.200 Hz), 60 ms, volume baixo."
+    },
+    {
+      "id": "A03",
+      "nome": "Encaixe",
+      "quando": "Peça entra no lugar",
+      "receita": "Quinta justa de vidro (seno + 2º harmônico), 250 ms, mais um baque grave de 80 Hz."
+    },
+    {
+      "id": "A04",
+      "nome": "Última peça",
+      "quando": "Vitral completo",
+      "receita": "Acorde grave de vidro, 600 ms, com brilho de seno agudo subindo."
+    },
+    {
+      "id": "A05",
+      "nome": "Pano",
+      "quando": "Enquanto limpa (loop)",
+      "receita": "Ruído rosa em passa-banda de 800 Hz; volume segue a velocidade do mouse; corta em 30 ms ao soltar."
+    },
+    {
+      "id": "A06",
+      "nome": "Peça limpa",
+      "quando": "Peça chega a 95%",
+      "receita": "Três notas agudas em arpejo rápido, 200 ms."
+    },
+    {
+      "id": "A07",
+      "nome": "Solda",
+      "quando": "Enquanto solda (loop)",
+      "receita": "Ruído passa-alta de 3 kHz com estalos aleatórios; corta ao soltar."
+    },
+    {
+      "id": "A08",
+      "nome": "Instalação",
+      "quando": "O vitral encaixa na parede",
+      "receita": "Baque de madeira (seno 110 Hz caindo) + anel de vidro."
+    },
+    {
+      "id": "A09",
+      "nome": "A luz entra",
+      "quando": "Aos 10 s da instalação",
+      "receita": "Stinger: acorde da tônica do cliente crescendo em 2 s, com sino."
+    },
+    {
+      "id": "A10",
+      "nome": "Moedas",
+      "quando": "Contagem da entrega",
+      "receita": "Três pings metálicos (FM), 40 ms cada."
+    },
+    {
+      "id": "A11",
+      "nome": "Prestígio",
+      "quando": "O selo enche",
+      "receita": "Sino FM grave, 900 ms."
+    },
+    {
+      "id": "A12",
+      "nome": "Carta chega",
+      "quando": "Envelope sob a porta",
+      "receita": "Varredura de ruído (papel) + sino suave."
+    },
+    {
+      "id": "A13",
+      "nome": "Clique",
+      "quando": "Botões da interface",
+      "receita": "Tique curto de 15 ms."
+    },
+    {
+      "id": "A14",
+      "nome": "Página",
+      "quando": "Trocar de carta ou aba",
+      "receita": "Ruído com envelope de 120 ms (papel)."
+    },
+    {
+      "id": "A15",
+      "nome": "Compra",
+      "quando": "Comprar na loja",
+      "receita": "Ding de caixa: duas notas, 300 ms."
+    },
+    {
+      "id": "A16",
+      "nome": "Foto",
+      "quando": "Tirar foto",
+      "receita": "Dois estalos de ruído, 30 ms cada."
+    },
+    {
+      "id": "A17",
+      "nome": "Girar",
+      "quando": "Girar a peça",
+      "receita": "Raspado de vidro: ruído passa-banda subindo, 90 ms."
+    }
+  ],
+  "musicas": [
+    {
+      "id": "oficina",
+      "nome": "Oficina",
+      "tom": "Fá maior",
+      "bpm": 80,
+      "compasso": "4/4",
+      "acordes": "I – vi – IV – V",
+      "timbres": "Piano dedilhado e pad; chuva fina"
+    },
+    {
+      "id": "padaria",
+      "nome": "Padaria",
+      "tom": "Ré maior",
+      "bpm": 96,
+      "compasso": "3/4",
+      "acordes": "I – IV – V – I",
+      "timbres": "Acordeão (quadrada filtrada) e pluck"
+    },
+    {
+      "id": "sala",
+      "nome": "Sala",
+      "tom": "Sol maior",
+      "bpm": 104,
+      "compasso": "4/4",
+      "acordes": "I – V – vi – IV",
+      "timbres": "Marimba e pad"
+    },
+    {
+      "id": "biblioteca",
+      "nome": "Biblioteca",
+      "tom": "Lá menor",
+      "bpm": 72,
+      "compasso": "4/4",
+      "acordes": "i – VI – III – VII",
+      "timbres": "Celesta e cordas graves"
+    },
+    {
+      "id": "mansao",
+      "nome": "Mansão",
+      "tom": "Mi♭ maior",
+      "bpm": 84,
+      "compasso": "3/4",
+      "acordes": "I – vi – ii – V",
+      "timbres": "Harpa em arpejos"
+    },
+    {
+      "id": "capela",
+      "nome": "Capela",
+      "tom": "Fá maior",
+      "bpm": 66,
+      "compasso": "4/4",
+      "acordes": "I – IV – I – V",
+      "timbres": "Órgão e sino"
+    },
+    {
+      "id": "teatro",
+      "nome": "Teatro",
+      "tom": "Si♭ maior",
+      "bpm": 116,
+      "compasso": "4/4 swing",
+      "acordes": "I – vi – ii – V",
+      "timbres": "Baixo andante e metal abafado"
+    },
+    {
+      "id": "estufa",
+      "nome": "Estufa",
+      "tom": "Mi maior",
+      "bpm": 90,
+      "compasso": "6/8",
+      "acordes": "I – iii – IV – I",
+      "timbres": "Marimba e flauta"
+    },
+    {
+      "id": "farol",
+      "nome": "Farol",
+      "tom": "Ré menor",
+      "bpm": 76,
+      "compasso": "6/8",
+      "acordes": "i – VII – VI – V",
+      "timbres": "Pad e sino; ondas"
+    },
+    {
+      "id": "catedral",
+      "nome": "Catedral",
+      "tom": "Dó maior",
+      "bpm": 60,
+      "compasso": "4/4",
+      "acordes": "I – V – vi – iii – IV – I – IV – V",
+      "timbres": "Órgão e coro sintetizado"
+    }
+  ],
+  "telas": [
+    {
+      "id": "T01",
+      "nome": "Abertura",
+      "tipo": "tela",
+      "vem_de": "Início do app",
+      "leva_a": "T02"
+    },
+    {
+      "id": "T02",
+      "nome": "Menu principal",
+      "tipo": "tela",
+      "vem_de": "T01, S02, T11",
+      "leva_a": "T03, T07, T10, T11"
+    },
+    {
+      "id": "T03",
+      "nome": "Oficina",
+      "tipo": "tela",
+      "vem_de": "T02, S03, T07, T08, T09",
+      "leva_a": "T04, T06, T07, T08, T09, S04, S05"
+    },
+    {
+      "id": "T04",
+      "nome": "Caderno de encomendas",
+      "tipo": "tela",
+      "vem_de": "T03",
+      "leva_a": "T05, T06"
+    },
+    {
+      "id": "T05",
+      "nome": "Cômodo do cliente",
+      "tipo": "tela",
+      "vem_de": "T04, T06, T09",
+      "leva_a": "T06, S03, T09"
+    },
+    {
+      "id": "T06",
+      "nome": "Bancada",
+      "tipo": "tela",
+      "vem_de": "T03, T04, T05, T07",
+      "leva_a": "T05, S02, T07"
+    },
+    {
+      "id": "T07",
+      "nome": "Modo livre",
+      "tipo": "tela",
+      "vem_de": "T02, T03, T09",
+      "leva_a": "T06"
+    },
+    {
+      "id": "T08",
+      "nome": "Loja de ferramentas",
+      "tipo": "tela",
+      "vem_de": "T03",
+      "leva_a": "T03"
+    },
+    {
+      "id": "T09",
+      "nome": "Galeria",
+      "tipo": "tela",
+      "vem_de": "T03",
+      "leva_a": "T05, T07"
+    },
+    {
+      "id": "T10",
+      "nome": "Opções",
+      "tipo": "tela",
+      "vem_de": "T02, S02",
+      "leva_a": "volta à origem"
+    },
+    {
+      "id": "T11",
+      "nome": "Créditos",
+      "tipo": "tela",
+      "vem_de": "T02, fim da campanha",
+      "leva_a": "T02 ou T03"
+    },
+    {
+      "id": "S01",
+      "nome": "Escolha de preset",
+      "tipo": "sobreposição",
+      "vem_de": "1ª encomenda, antes da bancada",
+      "leva_a": "T06"
+    },
+    {
+      "id": "S02",
+      "nome": "Pausa",
+      "tipo": "sobreposição",
+      "vem_de": "Esc em T05 e T06",
+      "leva_a": "T10, T03, T02"
+    },
+    {
+      "id": "S03",
+      "nome": "Entrega",
+      "tipo": "sobreposição",
+      "vem_de": "Fim da instalação",
+      "leva_a": "T03"
+    },
+    {
+      "id": "S04",
+      "nome": "Vitrola",
+      "tipo": "sobreposição",
+      "vem_de": "T03",
+      "leva_a": "T03"
+    },
+    {
+      "id": "S05",
+      "nome": "Personalizar oficina",
+      "tipo": "sobreposição",
+      "vem_de": "T03",
+      "leva_a": "T03"
+    },
+    {
+      "id": "S06",
+      "nome": "Confirmação",
+      "tipo": "sobreposição",
+      "vem_de": "Ações destrutivas",
+      "leva_a": "origem"
+    },
+    {
+      "id": "D01",
+      "nome": "Fim da demo",
+      "tipo": "só na build demo",
+      "vem_de": "S03 da E05",
+      "leva_a": "D02, T02"
+    },
+    {
+      "id": "D02",
+      "nome": "Pesquisa",
+      "tipo": "só na build demo",
+      "vem_de": "D01",
+      "leva_a": "T02"
+    },
+    {
+      "id": "R01",
+      "nome": "Painel de revisão",
+      "tipo": "ferramenta interna",
+      "vem_de": "` ou F9, em qualquer tela",
+      "leva_a": "qualquer tela"
+    }
+  ],
+  "familias_cor": ["vermelhos","amarelos","verdes","azuis","roxos","neutros"],
+  "wireframes": {
+    "T01": {
+      "nome": "Abertura",
+      "fundo": "#13111B",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Logo Minimol",
+          "x": 760,
+          "y": 400,
+          "w": 400,
+          "h": 140,
+          "tipo": "texto",
+          "comportamento": "Logo do estúdio: entra em 0,6 s, fica 1,5 s, sai em 0,6 s."
+        },
+        {
+          "n": 2,
+          "nome": "Título Glasswright",
+          "x": 560,
+          "y": 330,
+          "w": 800,
+          "h": 220,
+          "tipo": "area",
+          "comportamento": "Depois do logo: o nome acende como vidro com luz por trás."
+        },
+        {
+          "n": 3,
+          "nome": "Clique para começar",
+          "x": 760,
+          "y": 640,
+          "w": 400,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Libera o áudio do navegador; Enter ou clique."
+        },
+        {
+          "n": 4,
+          "nome": "Aviso de salvamento",
+          "x": 560,
+          "y": 930,
+          "w": 800,
+          "h": 56,
+          "tipo": "texto",
+          "comportamento": "“O jogo salva sozinho.” Fica 2 s."
+        }
+      ]
+    },
+    "T02": {
+      "nome": "Menu principal",
+      "fundo": "#1C1926",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Janela da oficina",
+          "x": 1080,
+          "y": 100,
+          "w": 680,
+          "h": 860,
+          "tipo": "area",
+          "comportamento": "O vitral escolhido na oficina, com luz e chuva fina."
+        },
+        {
+          "n": 2,
+          "nome": "Logotipo",
+          "x": 160,
+          "y": 140,
+          "w": 700,
+          "h": 160,
+          "tipo": "texto",
+          "comportamento": "Glasswright em serifa, com brilho de vidro."
+        },
+        {
+          "n": 3,
+          "nome": "Continuar",
+          "x": 160,
+          "y": 380,
+          "w": 440,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Só com save. Mostra a última encomenda e o tempo de jogo."
+        },
+        {
+          "n": 4,
+          "nome": "Novo jogo",
+          "x": 160,
+          "y": 476,
+          "w": 440,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Com save: pede confirmação (S06)."
+        },
+        {
+          "n": 5,
+          "nome": "Modo livre",
+          "x": 160,
+          "y": 572,
+          "w": 440,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Vai para T07."
+        },
+        {
+          "n": 6,
+          "nome": "Opções",
+          "x": 160,
+          "y": 668,
+          "w": 440,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Vai para T10."
+        },
+        {
+          "n": 7,
+          "nome": "Créditos",
+          "x": 160,
+          "y": 764,
+          "w": 440,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Vai para T11."
+        },
+        {
+          "n": 8,
+          "nome": "Versão e Revisão",
+          "x": 40,
+          "y": 1000,
+          "w": 480,
+          "h": 48,
+          "tipo": "hud",
+          "comportamento": "Texto da versão e botão do painel de revisão (R01)."
+        }
+      ]
+    },
+    "T03": {
+      "nome": "Oficina",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Janela da oficina",
+          "x": 760,
+          "y": 80,
+          "w": 400,
+          "h": 420,
+          "tipo": "hotspot",
+          "comportamento": "O vitral do jogador. Abre Personalizar (S05)."
+        },
+        {
+          "n": 2,
+          "nome": "Prateleira",
+          "x": 100,
+          "y": 140,
+          "w": 520,
+          "h": 330,
+          "tipo": "hotspot",
+          "comportamento": "Ferramentas compradas à mostra. Abre a Loja (T08)."
+        },
+        {
+          "n": 3,
+          "nome": "Parede de fotos",
+          "x": 1240,
+          "y": 130,
+          "w": 440,
+          "h": 300,
+          "tipo": "hotspot",
+          "comportamento": "Fotos dos vitrais entregues. Abre a Galeria (T09)."
+        },
+        {
+          "n": 4,
+          "nome": "Bancada",
+          "x": 600,
+          "y": 560,
+          "w": 720,
+          "h": 330,
+          "tipo": "hotspot",
+          "comportamento": "Abre a encomenda em andamento (T06) ou o Caderno."
+        },
+        {
+          "n": 5,
+          "nome": "Caderno",
+          "x": 1380,
+          "y": 610,
+          "w": 260,
+          "h": 190,
+          "tipo": "hotspot",
+          "comportamento": "Selo com o número de cartas novas. Abre T04."
+        },
+        {
+          "n": 6,
+          "nome": "Caixote de vidros",
+          "x": 140,
+          "y": 720,
+          "w": 360,
+          "h": 250,
+          "tipo": "hotspot",
+          "comportamento": "Abre o Modo livre (T07)."
+        },
+        {
+          "n": 7,
+          "nome": "Vitrola",
+          "x": 1680,
+          "y": 470,
+          "w": 200,
+          "h": 300,
+          "tipo": "hotspot",
+          "comportamento": "Abre a Vitrola (S04)."
+        },
+        {
+          "n": 8,
+          "nome": "Porta e cartas",
+          "x": 1700,
+          "y": 860,
+          "w": 200,
+          "h": 120,
+          "tipo": "area",
+          "comportamento": "O envelope desliza por baixo da porta e brilha."
+        },
+        {
+          "n": 9,
+          "nome": "Moedas",
+          "x": 40,
+          "y": 28,
+          "w": 240,
+          "h": 64,
+          "tipo": "hud",
+          "comportamento": "Ícone e número; conta para cima ao ganhar."
+        },
+        {
+          "n": 10,
+          "nome": "Prestígio",
+          "x": 300,
+          "y": 28,
+          "w": 560,
+          "h": 64,
+          "tipo": "hud",
+          "comportamento": "Selo, título atual e barra até o próximo."
+        },
+        {
+          "n": 11,
+          "nome": "Opções",
+          "x": 1816,
+          "y": 28,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Engrenagem: abre T10. Esc abre S02."
+        }
+      ]
+    },
+    "T04": {
+      "nome": "Caderno de encomendas",
+      "fundo": "#3A2A20",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Página da esquerda",
+          "x": 180,
+          "y": 120,
+          "w": 760,
+          "h": 840,
+          "tipo": "painel",
+          "comportamento": "Lista de cartas, com selos Nova, Em andamento e Entregue."
+        },
+        {
+          "n": 2,
+          "nome": "Carta",
+          "x": 980,
+          "y": 140,
+          "w": 760,
+          "h": 330,
+          "tipo": "painel",
+          "comportamento": "Texto da carta em letra cursiva e a assinatura."
+        },
+        {
+          "n": 3,
+          "nome": "Esboço da janela",
+          "x": 1520,
+          "y": 170,
+          "w": 190,
+          "h": 270,
+          "tipo": "area",
+          "comportamento": "Silhueta da janela desenhada a lápis."
+        },
+        {
+          "n": 4,
+          "nome": "Ficha",
+          "x": 980,
+          "y": 490,
+          "w": 760,
+          "h": 280,
+          "tipo": "painel",
+          "comportamento": "Cliente, cômodo, peças, vidro, modificadores, nível, tempo, recompensa."
+        },
+        {
+          "n": 5,
+          "nome": "Corte e tamanho",
+          "x": 980,
+          "y": 790,
+          "w": 500,
+          "h": 150,
+          "tipo": "botao",
+          "comportamento": "Chips dos 4 cortes; chips de tamanho no Clássico e no Radial."
+        },
+        {
+          "n": 6,
+          "nome": "Aceitar",
+          "x": 1500,
+          "y": 830,
+          "w": 240,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Aceitar, ou Continuar se já começou."
+        },
+        {
+          "n": 7,
+          "nome": "Fechar",
+          "x": 1760,
+          "y": 100,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Volta à oficina. Esc também."
+        }
+      ]
+    },
+    "T05a": {
+      "nome": "Cômodo · chegada",
+      "fundo": "#E9D8B4",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Janela quebrada",
+          "x": 700,
+          "y": 150,
+          "w": 520,
+          "h": 416,
+          "tipo": "area",
+          "comportamento": "Tábuas ou cacos; a posição vem do cômodo."
+        },
+        {
+          "n": 2,
+          "nome": "Objetos do cliente",
+          "x": 120,
+          "y": 520,
+          "w": 520,
+          "h": 400,
+          "tipo": "area",
+          "comportamento": "Contam quem é o cliente, sem texto."
+        },
+        {
+          "n": 3,
+          "nome": "Cliente em silhueta",
+          "x": 1300,
+          "y": 440,
+          "w": 300,
+          "h": 480,
+          "tipo": "area",
+          "comportamento": "Só em alguns cômodos; animação de espera."
+        },
+        {
+          "n": 4,
+          "nome": "Carta na mesa",
+          "x": 1180,
+          "y": 780,
+          "w": 220,
+          "h": 120,
+          "tipo": "hotspot",
+          "comportamento": "Pulsa devagar; clicar abre a carta por cima."
+        },
+        {
+          "n": 5,
+          "nome": "Começar",
+          "x": 1620,
+          "y": 960,
+          "w": 240,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Leva à bancada (T06), ou à escolha de preset na 1ª vez."
+        },
+        {
+          "n": 6,
+          "nome": "Pular",
+          "x": 1700,
+          "y": 40,
+          "w": 180,
+          "h": 52,
+          "tipo": "botao",
+          "comportamento": "Some depois de 3 s sem mexer o mouse."
+        }
+      ]
+    },
+    "T05b": {
+      "nome": "Cômodo · instalação",
+      "fundo": "#E9D8B4",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Vitral instalado",
+          "x": 700,
+          "y": 150,
+          "w": 520,
+          "h": 416,
+          "tipo": "area",
+          "comportamento": "Encaixa aos 7 s; o vidro acende aos 10 s."
+        },
+        {
+          "n": 2,
+          "nome": "Feixe no chão",
+          "x": 420,
+          "y": 600,
+          "w": 1080,
+          "h": 420,
+          "tipo": "area",
+          "comportamento": "O vitral projetado em perspectiva, com mistura aditiva."
+        },
+        {
+          "n": 3,
+          "nome": "Poeira no ar",
+          "x": 640,
+          "y": 120,
+          "w": 640,
+          "h": 760,
+          "tipo": "area",
+          "comportamento": "Partículas dentro do feixe; some no movimento reduzido."
+        },
+        {
+          "n": 4,
+          "nome": "Reação do cômodo",
+          "x": 1240,
+          "y": 600,
+          "w": 420,
+          "h": 360,
+          "tipo": "area",
+          "comportamento": "Animação curta do cômodo (gato, crianças, sino)."
+        },
+        {
+          "n": 5,
+          "nome": "Pular",
+          "x": 1700,
+          "y": 40,
+          "w": 180,
+          "h": 52,
+          "tipo": "botao",
+          "comportamento": "Pula para a reação, depois para a entrega."
+        }
+      ]
+    },
+    "T05c": {
+      "nome": "Cômodo · depois da luz",
+      "fundo": "#E9D8B4",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Vitral e cômodo",
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 920,
+          "tipo": "area",
+          "comportamento": "O cômodo com a janela nova, na hora do dia escolhida."
+        },
+        {
+          "n": 2,
+          "nome": "Hora do dia",
+          "x": 480,
+          "y": 960,
+          "w": 760,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Controle deslizante: manhã, tarde, pôr do sol, noite."
+        },
+        {
+          "n": 3,
+          "nome": "Foto",
+          "x": 1280,
+          "y": 960,
+          "w": 160,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Salva um PNG e uma miniatura na galeria."
+        },
+        {
+          "n": 4,
+          "nome": "Continuar",
+          "x": 1480,
+          "y": 960,
+          "w": 360,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Abre a entrega (S03). Na galeria: Voltar."
+        }
+      ]
+    },
+    "T06a": {
+      "nome": "Bancada · montar",
+      "fundo": "#4A3527",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Mesa de luz",
+          "x": 560,
+          "y": 140,
+          "w": 800,
+          "h": 800,
+          "tipo": "area",
+          "comportamento": "O tabuleiro: silhueta da janela sobre luz quente."
+        },
+        {
+          "n": 2,
+          "nome": "Superfície da mesa",
+          "x": 130,
+          "y": 110,
+          "w": 1560,
+          "h": 950,
+          "tipo": "fundo",
+          "comportamento": "Peças soltas espalhadas em volta do tabuleiro."
+        },
+        {
+          "n": 3,
+          "nome": "Ferramentas",
+          "x": 24,
+          "y": 170,
+          "w": 88,
+          "h": 720,
+          "tipo": "painel",
+          "comportamento": "Botões verticais; só aparecem as ferramentas disponíveis."
+        },
+        {
+          "n": 4,
+          "nome": "Bandejas",
+          "x": 1712,
+          "y": 160,
+          "w": 184,
+          "h": 780,
+          "tipo": "painel",
+          "comportamento": "Abas Cor e Forma; cada bandeja mostra quantas peças tem."
+        },
+        {
+          "n": 5,
+          "nome": "Barra do topo",
+          "x": 24,
+          "y": 24,
+          "w": 1872,
+          "h": 72,
+          "tipo": "hud",
+          "comportamento": "Pausa, nome da encomenda, contador 7 de 16, opções."
+        },
+        {
+          "n": 6,
+          "nome": "Referência em janela",
+          "x": 1380,
+          "y": 720,
+          "w": 300,
+          "h": 220,
+          "tipo": "painel",
+          "comportamento": "Miniatura do vitral; arrasta e minimiza."
+        },
+        {
+          "n": 7,
+          "nome": "Fases",
+          "x": 660,
+          "y": 990,
+          "w": 600,
+          "h": 56,
+          "tipo": "hud",
+          "comportamento": "Preparar · Montar · Soldar; a atual acesa."
+        }
+      ]
+    },
+    "T06b": {
+      "nome": "Bancada · preparar",
+      "fundo": "#4A3527",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Bandeja de limpeza",
+          "x": 560,
+          "y": 200,
+          "w": 800,
+          "h": 560,
+          "tipo": "area",
+          "comportamento": "As peças sujas sobre a luz, em grade."
+        },
+        {
+          "n": 2,
+          "nome": "Pano",
+          "x": 1000,
+          "y": 420,
+          "w": 120,
+          "h": 90,
+          "tipo": "area",
+          "comportamento": "O cursor vira pano; a sujeira sai no sentido do gesto."
+        },
+        {
+          "n": 3,
+          "nome": "Limpar tudo",
+          "x": 660,
+          "y": 800,
+          "w": 260,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Limpa todas com uma passada animada de 0,8 s."
+        },
+        {
+          "n": 4,
+          "nome": "Montar já",
+          "x": 1000,
+          "y": 800,
+          "w": 260,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Vai para a montagem com as sujas ainda sujas."
+        },
+        {
+          "n": 5,
+          "nome": "Peças limpas",
+          "x": 130,
+          "y": 200,
+          "w": 380,
+          "h": 560,
+          "tipo": "painel",
+          "comportamento": "As limpas saltam para cá, com brilho curto."
+        },
+        {
+          "n": 6,
+          "nome": "Caixa das peças",
+          "x": 1410,
+          "y": 560,
+          "w": 280,
+          "h": 300,
+          "tipo": "painel",
+          "comportamento": "Na separação manual: o monte, e o botão Espalhar."
+        }
+      ]
+    },
+    "T06c": {
+      "nome": "Bancada · soldar",
+      "fundo": "#4A3527",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Vitral completo",
+          "x": 560,
+          "y": 140,
+          "w": 800,
+          "h": 800,
+          "tipo": "area",
+          "comportamento": "Toda a mesa acende ao entrar a última peça."
+        },
+        {
+          "n": 2,
+          "nome": "Traço da solda",
+          "x": 640,
+          "y": 300,
+          "w": 640,
+          "h": 480,
+          "tipo": "area",
+          "comportamento": "Curva pontilhada de um ponto inicial a um final."
+        },
+        {
+          "n": 3,
+          "nome": "Ferro de solda",
+          "x": 600,
+          "y": 720,
+          "w": 120,
+          "h": 120,
+          "tipo": "hotspot",
+          "comportamento": "Ponto inicial; arrastar ao longo do traço."
+        },
+        {
+          "n": 4,
+          "nome": "Fases",
+          "x": 660,
+          "y": 990,
+          "w": 600,
+          "h": 56,
+          "tipo": "hud",
+          "comportamento": "Soldar aceso."
+        }
+      ]
+    },
+    "T07": {
+      "nome": "Modo livre",
+      "fundo": "#1C1926",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Filtro",
+          "x": 120,
+          "y": 110,
+          "w": 640,
+          "h": 60,
+          "tipo": "botao",
+          "comportamento": "Todos, Campanha, Bônus."
+        },
+        {
+          "n": 2,
+          "nome": "Grade de vitrais",
+          "x": 120,
+          "y": 200,
+          "w": 1080,
+          "h": 780,
+          "tipo": "painel",
+          "comportamento": "Cartões 4 × 3; bloqueados aparecem como silhueta."
+        },
+        {
+          "n": 3,
+          "nome": "Vitral escolhido",
+          "x": 1260,
+          "y": 110,
+          "w": 540,
+          "h": 460,
+          "tipo": "area",
+          "comportamento": "Prévia grande, nome e marcas dos cortes já feitos."
+        },
+        {
+          "n": 4,
+          "nome": "Corte",
+          "x": 1260,
+          "y": 600,
+          "w": 540,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Clássico, Pelo chumbo, Estrutura, Radial."
+        },
+        {
+          "n": 5,
+          "nome": "Tamanho",
+          "x": 1260,
+          "y": 700,
+          "w": 540,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "5 tamanhos no Clássico e no Radial; fixo nos outros."
+        },
+        {
+          "n": 6,
+          "nome": "Montar",
+          "x": 1260,
+          "y": 820,
+          "w": 540,
+          "h": 80,
+          "tipo": "botao",
+          "comportamento": "Abre a bancada (T06) em modo livre."
+        },
+        {
+          "n": 7,
+          "nome": "Voltar",
+          "x": 24,
+          "y": 24,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Volta à oficina ou ao menu."
+        }
+      ]
+    },
+    "T08": {
+      "nome": "Loja de ferramentas",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Abas",
+          "x": 160,
+          "y": 110,
+          "w": 900,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Ferramentas, Discos, Decoração."
+        },
+        {
+          "n": 2,
+          "nome": "Moedas",
+          "x": 1540,
+          "y": 110,
+          "w": 240,
+          "h": 64,
+          "tipo": "hud",
+          "comportamento": "Saldo atual."
+        },
+        {
+          "n": 3,
+          "nome": "Grade de itens",
+          "x": 160,
+          "y": 210,
+          "w": 1120,
+          "h": 780,
+          "tipo": "painel",
+          "comportamento": "Cartões com ícone, nome, preço e estado."
+        },
+        {
+          "n": 4,
+          "nome": "Detalhe do item",
+          "x": 1340,
+          "y": 210,
+          "w": 440,
+          "h": 560,
+          "tipo": "painel",
+          "comportamento": "Descrição de uma linha e o que muda no jogo."
+        },
+        {
+          "n": 5,
+          "nome": "Comprar",
+          "x": 1340,
+          "y": 800,
+          "w": 440,
+          "h": 80,
+          "tipo": "botao",
+          "comportamento": "Comprar, Comprado ou Bloqueado (falta título)."
+        },
+        {
+          "n": 6,
+          "nome": "Voltar",
+          "x": 24,
+          "y": 24,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Volta à oficina."
+        }
+      ]
+    },
+    "T09": {
+      "nome": "Galeria",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Parede de vitrais",
+          "x": 120,
+          "y": 120,
+          "w": 1080,
+          "h": 820,
+          "tipo": "painel",
+          "comportamento": "Molduras 4 × 3, uma por vitral entregue."
+        },
+        {
+          "n": 2,
+          "nome": "Vitral no cômodo",
+          "x": 1260,
+          "y": 120,
+          "w": 560,
+          "h": 620,
+          "tipo": "area",
+          "comportamento": "O cômodo do cliente com a janela instalada."
+        },
+        {
+          "n": 3,
+          "nome": "Hora do dia",
+          "x": 1260,
+          "y": 770,
+          "w": 560,
+          "h": 60,
+          "tipo": "botao",
+          "comportamento": "O mesmo controle do cômodo."
+        },
+        {
+          "n": 4,
+          "nome": "Ações",
+          "x": 1260,
+          "y": 860,
+          "w": 560,
+          "h": 80,
+          "tipo": "botao",
+          "comportamento": "Ver no cômodo, Foto, Montar de novo."
+        },
+        {
+          "n": 5,
+          "nome": "Fotos",
+          "x": 120,
+          "y": 970,
+          "w": 1080,
+          "h": 70,
+          "tipo": "painel",
+          "comportamento": "Faixa com as fotos tiradas (até 12)."
+        },
+        {
+          "n": 6,
+          "nome": "Voltar",
+          "x": 24,
+          "y": 24,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Volta à oficina."
+        }
+      ]
+    },
+    "T10": {
+      "nome": "Opções",
+      "fundo": "#1C1926",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Abas",
+          "x": 120,
+          "y": 140,
+          "w": 320,
+          "h": 600,
+          "tipo": "botao",
+          "comportamento": "Presets, Ofício, Mesa, Visual e acesso, Áudio, Controles."
+        },
+        {
+          "n": 2,
+          "nome": "Lista de opções",
+          "x": 480,
+          "y": 140,
+          "w": 900,
+          "h": 800,
+          "tipo": "painel",
+          "comportamento": "Uma linha por opção: nome, seletor e frase do que muda."
+        },
+        {
+          "n": 3,
+          "nome": "Preset atual",
+          "x": 1420,
+          "y": 140,
+          "w": 380,
+          "h": 300,
+          "tipo": "painel",
+          "comportamento": "Nome do preset ou Personalizado, e Restaurar."
+        },
+        {
+          "n": 4,
+          "nome": "Ajuda da opção",
+          "x": 1420,
+          "y": 480,
+          "w": 380,
+          "h": 300,
+          "tipo": "painel",
+          "comportamento": "Explica a opção em foco em duas linhas."
+        },
+        {
+          "n": 5,
+          "nome": "Voltar",
+          "x": 24,
+          "y": 24,
+          "w": 64,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Volta para onde estava; aplica na hora."
+        }
+      ]
+    },
+    "T11": {
+      "nome": "Créditos",
+      "fundo": "#13111B",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Rolagem",
+          "x": 560,
+          "y": 80,
+          "w": 800,
+          "h": 920,
+          "tipo": "painel",
+          "comportamento": "Nomes sobem devagar; música da oficina."
+        },
+        {
+          "n": 2,
+          "nome": "Vitral ao fundo",
+          "x": 760,
+          "y": 300,
+          "w": 400,
+          "h": 400,
+          "tipo": "area",
+          "comportamento": "A rosácea, se a campanha acabou; senão, o da oficina."
+        },
+        {
+          "n": 3,
+          "nome": "Pular",
+          "x": 1700,
+          "y": 40,
+          "w": 180,
+          "h": 52,
+          "tipo": "botao",
+          "comportamento": "Volta ao menu, ou à oficina no fim da campanha."
+        }
+      ]
+    },
+    "S01": {
+      "nome": "Escolha de preset",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 220,
+          "y": 160,
+          "w": 1480,
+          "h": 760,
+          "tipo": "painel",
+          "comportamento": "Escurece a cena atrás em 60%."
+        },
+        {
+          "n": 2,
+          "nome": "Só montar",
+          "x": 280,
+          "y": 260,
+          "w": 420,
+          "h": 520,
+          "tipo": "botao",
+          "comportamento": "Preset Purista. Ilustração: só a mesa e as peças."
+        },
+        {
+          "n": 3,
+          "nome": "Relaxar",
+          "x": 750,
+          "y": 260,
+          "w": 420,
+          "h": 520,
+          "tipo": "botao",
+          "comportamento": "Preset Aconchego. Ilustração: a mesa com chá e gato."
+        },
+        {
+          "n": 4,
+          "nome": "A oficina completa",
+          "x": 1220,
+          "y": 260,
+          "w": 420,
+          "h": 520,
+          "tipo": "botao",
+          "comportamento": "Preset Oficina, já destacado como sugestão."
+        },
+        {
+          "n": 5,
+          "nome": "Rodapé",
+          "x": 280,
+          "y": 820,
+          "w": 1360,
+          "h": 56,
+          "tipo": "texto",
+          "comportamento": "“Dá para mudar quando quiser. O Mestre está nas opções.”"
+        }
+      ]
+    },
+    "S02": {
+      "nome": "Pausa",
+      "fundo": "#4A3527",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 660,
+          "y": 220,
+          "w": 600,
+          "h": 640,
+          "tipo": "painel",
+          "comportamento": "Fundo desfocado; a mesa congelada atrás."
+        },
+        {
+          "n": 2,
+          "nome": "Continuar",
+          "x": 720,
+          "y": 300,
+          "w": 480,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Volta ao jogo. Esc também."
+        },
+        {
+          "n": 3,
+          "nome": "Opções",
+          "x": 720,
+          "y": 396,
+          "w": 480,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Abre T10 por cima e volta para cá."
+        },
+        {
+          "n": 4,
+          "nome": "Recomeçar vitral",
+          "x": 720,
+          "y": 492,
+          "w": 480,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Pede confirmação (S06); limpa a mesa desta encomenda."
+        },
+        {
+          "n": 5,
+          "nome": "Voltar à oficina",
+          "x": 720,
+          "y": 588,
+          "w": 480,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Salva e vai para T03."
+        },
+        {
+          "n": 6,
+          "nome": "Menu principal",
+          "x": 720,
+          "y": 684,
+          "w": 480,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Salva e vai para T02."
+        }
+      ]
+    },
+    "S03": {
+      "nome": "Entrega",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 460,
+          "y": 140,
+          "w": 1000,
+          "h": 800,
+          "tipo": "painel",
+          "comportamento": "Entra subindo; o cômodo continua atrás."
+        },
+        {
+          "n": 2,
+          "nome": "Vitral",
+          "x": 520,
+          "y": 200,
+          "w": 300,
+          "h": 340,
+          "tipo": "area",
+          "comportamento": "Miniatura do vitral entregue."
+        },
+        {
+          "n": 3,
+          "nome": "Moedas",
+          "x": 880,
+          "y": 210,
+          "w": 520,
+          "h": 80,
+          "tipo": "hud",
+          "comportamento": "Conta de 0 até o valor com som A10."
+        },
+        {
+          "n": 4,
+          "nome": "Prestígio",
+          "x": 880,
+          "y": 310,
+          "w": 520,
+          "h": 110,
+          "tipo": "hud",
+          "comportamento": "O selo enche; faixa de título novo, se houver."
+        },
+        {
+          "n": 5,
+          "nome": "Desbloqueios",
+          "x": 520,
+          "y": 580,
+          "w": 880,
+          "h": 220,
+          "tipo": "painel",
+          "comportamento": "Modo livre, disco na loja, carta nova, presente."
+        },
+        {
+          "n": 6,
+          "nome": "Continuar",
+          "x": 1100,
+          "y": 840,
+          "w": 300,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Volta à oficina, onde a carta nova desliza."
+        }
+      ]
+    },
+    "S04": {
+      "nome": "Vitrola",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 1280,
+          "y": 180,
+          "w": 560,
+          "h": 720,
+          "tipo": "painel",
+          "comportamento": "Desliza da direita; a oficina continua visível."
+        },
+        {
+          "n": 2,
+          "nome": "Tocando agora",
+          "x": 1320,
+          "y": 220,
+          "w": 480,
+          "h": 120,
+          "tipo": "hud",
+          "comportamento": "Nome do disco, botão tocar ou parar."
+        },
+        {
+          "n": 3,
+          "nome": "Discos",
+          "x": 1320,
+          "y": 360,
+          "w": 480,
+          "h": 440,
+          "tipo": "painel",
+          "comportamento": "Lista dos discos comprados; o da oficina vem de graça."
+        },
+        {
+          "n": 4,
+          "nome": "Aleatório",
+          "x": 1320,
+          "y": 820,
+          "w": 230,
+          "h": 56,
+          "tipo": "botao",
+          "comportamento": "Toca os discos em ordem aleatória."
+        },
+        {
+          "n": 5,
+          "nome": "Fechar",
+          "x": 1570,
+          "y": 820,
+          "w": 230,
+          "h": 56,
+          "tipo": "botao",
+          "comportamento": "Fecha. A música continua na oficina."
+        }
+      ]
+    },
+    "S05": {
+      "nome": "Personalizar oficina",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Oficina ao vivo",
+          "x": 0,
+          "y": 0,
+          "w": 1920,
+          "h": 680,
+          "tipo": "area",
+          "comportamento": "A oficina muda na hora a cada escolha."
+        },
+        {
+          "n": 2,
+          "nome": "Slots",
+          "x": 160,
+          "y": 720,
+          "w": 1600,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Janela, Tapete, Planta, Luminária, Gato, Parede."
+        },
+        {
+          "n": 3,
+          "nome": "Opções do slot",
+          "x": 160,
+          "y": 810,
+          "w": 1400,
+          "h": 200,
+          "tipo": "painel",
+          "comportamento": "Miniaturas do que o jogador tem; o resto com cadeado e preço."
+        },
+        {
+          "n": 4,
+          "nome": "Pronto",
+          "x": 1600,
+          "y": 900,
+          "w": 160,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Fecha e salva."
+        }
+      ]
+    },
+    "S06": {
+      "nome": "Confirmação",
+      "fundo": "#2A2026",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 660,
+          "y": 380,
+          "w": 600,
+          "h": 320,
+          "tipo": "painel",
+          "comportamento": "Título, uma frase e dois botões."
+        },
+        {
+          "n": 2,
+          "nome": "Cancelar",
+          "x": 700,
+          "y": 600,
+          "w": 250,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Padrão do Enter; Esc também cancela."
+        },
+        {
+          "n": 3,
+          "nome": "Confirmar",
+          "x": 970,
+          "y": 600,
+          "w": 250,
+          "h": 64,
+          "tipo": "botao",
+          "comportamento": "Em cor de alerta suave."
+        }
+      ]
+    },
+    "D01": {
+      "nome": "Fim da demo",
+      "fundo": "#13111B",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Rosácea",
+          "x": 660,
+          "y": 100,
+          "w": 600,
+          "h": 600,
+          "tipo": "area",
+          "comportamento": "A rosácea acende devagar; não é jogável na demo."
+        },
+        {
+          "n": 2,
+          "nome": "Obrigado",
+          "x": 460,
+          "y": 730,
+          "w": 1000,
+          "h": 80,
+          "tipo": "texto",
+          "comportamento": "“Obrigado por jogar a demo.”"
+        },
+        {
+          "n": 3,
+          "nome": "Lista de desejos",
+          "x": 560,
+          "y": 840,
+          "w": 380,
+          "h": 80,
+          "tipo": "botao",
+          "comportamento": "Botão de mentira: mostra um aviso e conta o clique."
+        },
+        {
+          "n": 4,
+          "nome": "Três perguntas",
+          "x": 980,
+          "y": 840,
+          "w": 380,
+          "h": 80,
+          "tipo": "botao",
+          "comportamento": "Abre a pesquisa (D02)."
+        }
+      ]
+    },
+    "D02": {
+      "nome": "Pesquisa",
+      "fundo": "#13111B",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel",
+          "x": 460,
+          "y": 160,
+          "w": 1000,
+          "h": 760,
+          "tipo": "painel",
+          "comportamento": "Três perguntas de múltipla escolha."
+        },
+        {
+          "n": 2,
+          "nome": "Pergunta 1",
+          "x": 520,
+          "y": 240,
+          "w": 880,
+          "h": 160,
+          "tipo": "botao",
+          "comportamento": "Qual jeito você usou? (os 4 presets e Personalizado)"
+        },
+        {
+          "n": 3,
+          "nome": "Pergunta 2",
+          "x": 520,
+          "y": 420,
+          "w": 880,
+          "h": 160,
+          "tipo": "botao",
+          "comportamento": "O que mais gostou? (montar, limpar, a luz, a música, os cômodos)"
+        },
+        {
+          "n": 4,
+          "nome": "Pergunta 3",
+          "x": 520,
+          "y": 600,
+          "w": 880,
+          "h": 160,
+          "tipo": "botao",
+          "comportamento": "Compraria o jogo completo? (sim, talvez, não)"
+        },
+        {
+          "n": 5,
+          "nome": "Enviar",
+          "x": 1160,
+          "y": 800,
+          "w": 240,
+          "h": 72,
+          "tipo": "botao",
+          "comportamento": "Guarda no save e volta ao menu."
+        }
+      ]
+    },
+    "R01": {
+      "nome": "Painel de revisão",
+      "fundo": "#4A3527",
+      "elementos": [
+        {
+          "n": 1,
+          "nome": "Painel lateral",
+          "x": 1400,
+          "y": 0,
+          "w": 520,
+          "h": 1080,
+          "tipo": "painel",
+          "comportamento": "Por cima de tudo; não pausa o jogo."
+        },
+        {
+          "n": 2,
+          "nome": "Ir para tela",
+          "x": 1430,
+          "y": 40,
+          "w": 460,
+          "h": 150,
+          "tipo": "botao",
+          "comportamento": "Lista T01 a T11, S01 a S06, D01, D02."
+        },
+        {
+          "n": 3,
+          "nome": "Ir para encomenda",
+          "x": 1430,
+          "y": 210,
+          "w": 460,
+          "h": 200,
+          "tipo": "botao",
+          "comportamento": "E01 a E10 e a etapa: carta, chegada, bancada, instalação, entrega."
+        },
+        {
+          "n": 4,
+          "nome": "Atalhos de teste",
+          "x": 1430,
+          "y": 430,
+          "w": 460,
+          "h": 260,
+          "tipo": "botao",
+          "comportamento": "Montar tudo, 1 peça, +100 moedas, +prestígio, abrir tudo."
+        },
+        {
+          "n": 5,
+          "nome": "Mostrar",
+          "x": 1430,
+          "y": 710,
+          "w": 460,
+          "h": 150,
+          "tipo": "botao",
+          "comportamento": "Id da tela, contorno das peças, tempos por etapa."
+        },
+        {
+          "n": 6,
+          "nome": "Build e save",
+          "x": 1430,
+          "y": 880,
+          "w": 460,
+          "h": 160,
+          "tipo": "botao",
+          "comportamento": "Jogo completo ou demo; exportar e apagar o save."
+        }
+      ]
+    }
+  }
+}
