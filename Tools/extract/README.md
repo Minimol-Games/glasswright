@@ -12,6 +12,7 @@ npm ci
 node extract-data.mjs     # dados do jogo rodando → Assets/_Glasswright/Data/Html/
 node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
 node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
+node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
 ```
 
 Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`: mudança na saída sem mudança no HTML é bug do extrator.
@@ -28,6 +29,7 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Data/Html/<lang>/catalog.json` | `__gwX.f2` | catálogo, sem `vitrais` (versão de design; os vitrais em uso são o Z2) |
 | `Data/Html/<lang>/rooms.json` | `__gwX.F3` | cômodos dos clientes |
 | `Data/Html/<lang>/house.json` | casa `__blk.NV` | constantes da casa (ordem, agenda, vidro, discos, falas, lençóis, cortes…) |
+| `Data/Html/scene/<cômodo>.json` | casa `__blk.ROOMS` | frente, oficina e pátio: câmera, ambientes por hora, estações com caixa de mundo, luzes e malhas (base de `Docs/correspondencia-kenney.md`) |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
