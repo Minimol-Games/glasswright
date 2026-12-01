@@ -1,0 +1,125 @@
+# Glasswright · .gitattributes (CONVENCOES §14)
+# Texto normalizado para LF no repositório; binários marcados como binary (sem LFS por enquanto);
+# YAML da Unity com o UnityYAMLMerge (configurar o driver local, ver README).
+
+* text=auto
+
+# --- Código e texto ---
+*.cs        text diff=csharp
+*.asmdef    text
+*.asmref    text
+*.json      text
+*.md        text
+*.txt       text
+*.xml       text
+*.uxml      text
+*.uss       text
+*.tss       text
+*.shader    text
+*.hlsl      text
+*.cginc     text
+*.compute   text
+*.js        text
+*.mjs       text
+*.html      text
+*.inputactions text
+*.haptic    text
+*.yml       text
+*.yaml      text
+*.sh        text eol=lf
+*.bat       text eol=crlf
+*.ps1       text eol=crlf
+
+# --- YAML da Unity (Force Text): sempre LF, merge semântico ---
+*.unity               text eol=lf merge=unityyamlmerge
+*.prefab              text eol=lf merge=unityyamlmerge
+*.asset               text eol=lf merge=unityyamlmerge
+*.mat                 text eol=lf merge=unityyamlmerge
+*.anim                text eol=lf merge=unityyamlmerge
+*.controller          text eol=lf merge=unityyamlmerge
+*.overrideController  text eol=lf merge=unityyamlmerge
+*.playable            text eol=lf merge=unityyamlmerge
+*.mask                text eol=lf merge=unityyamlmerge
+*.physicMaterial      text eol=lf merge=unityyamlmerge
+*.physicsMaterial2D   text eol=lf merge=unityyamlmerge
+*.lighting            text eol=lf merge=unityyamlmerge
+*.renderTexture       text eol=lf merge=unityyamlmerge
+*.flare               text eol=lf merge=unityyamlmerge
+*.guiskin             text eol=lf merge=unityyamlmerge
+*.fontsettings        text eol=lf merge=unityyamlmerge
+*.cubemap             text eol=lf merge=unityyamlmerge
+*.mixer               text eol=lf merge=unityyamlmerge
+*.spriteatlas         text eol=lf merge=unityyamlmerge
+*.spriteatlasv2       text eol=lf merge=unityyamlmerge
+*.terrainlayer        text eol=lf merge=unityyamlmerge
+*.signal              text eol=lf merge=unityyamlmerge
+*.preset              text eol=lf merge=unityyamlmerge
+*.brush               text eol=lf merge=unityyamlmerge
+*.curves              text eol=lf merge=unityyamlmerge
+*.shadergraph         text eol=lf
+*.shadersubgraph      text eol=lf
+*.vfx                 text eol=lf
+*.meta                text eol=lf merge=unityyamlmerge
+
+# LightingData é binário mesmo com Force Text
+LightingData.asset    binary
+
+# --- Binários: modelos 3D ---
+*.fbx    binary
+*.FBX    binary
+*.obj    binary
+*.glb    binary
+*.gltf   binary
+*.blend  binary
+*.dae    binary
+*.3ds    binary
+
+# --- Binários: imagens e texturas ---
+*.png    binary
+*.jpg    binary
+*.jpeg   binary
+*.webp   binary
+*.tga    binary
+*.tif    binary
+*.tiff   binary
+*.psd    binary
+*.exr    binary
+*.hdr    binary
+*.gif    binary
+*.bmp    binary
+*.ai     binary
+# SVG fica como texto (Vector Graphics; diff legível)
+*.svg    text
+
+# --- Binários: áudio e vídeo ---
+*.wav    binary
+*.ogg    binary
+*.mp3    binary
+*.aif    binary
+*.aiff   binary
+*.flac   binary
+*.mp4    binary
+*.mov    binary
+*.webm   binary
+
+# --- Binários: fontes ---
+*.ttf    binary
+*.otf    binary
+*.woff   binary
+*.woff2  binary
+
+# --- Binários: binários nativos e pacotes ---
+*.dll          binary
+*.mdb          binary
+*.so           binary
+*.a            binary
+*.dylib        binary
+*.aar          binary
+*.jar          binary
+*.bundle       binary
+*.unitypackage binary
+*.zip          binary
+*.7z           binary
+*.pdf          binary
+# Binário sem extensão do framework iOS do Nice Vibrations (Feel)
+Assets/Feel/NiceVibrations/Plugins/iOS/LofeltHaptics.framework/LofeltHaptics binary

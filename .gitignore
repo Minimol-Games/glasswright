@@ -1,0 +1,77 @@
+# Glasswright · .gitignore do projeto Unity (CONVENCOES §14)
+
+# --- Pastas geradas pela Unity (nunca versionar) ---
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Pp]rofiler[Cc]aptures/
+
+# Builds e artefatos
+*.apk
+*.aab
+*.unitypackage.tmp
+*.app
+/WebGL*/
+crashlytics-build.properties
+
+# Asset Store tools e cache local
+/[Aa]ssets/AssetStoreTools*
+/[Aa]ssets/[Ss]treamingAssets/aa.meta
+/[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Metadados de pastas que não versionamos (evita .meta órfão)
+/[Aa]ssets/Plugins/Editor/JetBrains*
+
+# --- IDEs (gerados pela Unity ao abrir o projeto) ---
+.vs/
+.vscode/
+.idea/
+.gradle/
+ExportedObj/
+.consulo/
+*.csproj
+*.unityproj
+*.sln
+*.slnx
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.opendb
+*.VC.db
+*.pidb.meta
+*.pdb.meta
+# (*.mdb não é ignorado: o DOTween traz DOTween.dll.mdb como parte do plugin)
+
+# Gerados por ferramentas de debug/compilação
+sysinfo.txt
+mono_crash.*
+*.stackdump
+
+# --- Testes ---
+/TestResults*/
+*-results.xml
+/CodeCoverage/
+
+# --- Ferramentas Node (Tools/extract) ---
+node_modules/
+/Tools/**/out/
+
+# --- Referência do HTML fica fora do repo (CONVENCOES §14) ---
+/Ref/
+
+# --- Sistema operacional ---
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.orig
