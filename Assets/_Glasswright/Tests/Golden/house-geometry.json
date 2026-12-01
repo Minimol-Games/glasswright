@@ -1,0 +1,403 @@
+{
+  "geometry": {
+    "source": "app.js (casa) · window.__blk.NV: cm, geo, cotas, arcoNome, dimTxt(v, true), redondo",
+    "cases": [
+      {
+        "args": ["V01"],
+        "result": {
+          "cm": [90,72],
+          "geo": {
+            "W": 600,
+            "H": 480,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 90
+            },
+            {
+              "k": "h",
+              "rot": "altura",
+              "inst": "fita",
+              "real": 72
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "90 × 72 cm"
+        }
+      },
+      {
+        "args": ["V02"],
+        "result": {
+          "cm": [78,99],
+          "geo": {
+            "W": 520,
+            "H": 660,
+            "ys": 260,
+            "arc": true,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 78
+            },
+            {
+              "k": "n",
+              "rot": "nascente",
+              "inst": "fita",
+              "real": 60
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 39
+            }
+          ],
+          "arcoNome": "arco pleno",
+          "dimTxt": "78 × 99 cm · arco pleno"
+        }
+      },
+      {
+        "args": ["V03"],
+        "result": {
+          "cm": [78,99],
+          "geo": {
+            "W": 520,
+            "H": 660,
+            "ys": 260,
+            "arc": true,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 78
+            },
+            {
+              "k": "n",
+              "rot": "nascente",
+              "inst": "fita",
+              "real": 60
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 39
+            }
+          ],
+          "arcoNome": "arco pleno",
+          "dimTxt": "78 × 99 cm · arco pleno"
+        }
+      },
+      {
+        "args": ["V04"],
+        "result": {
+          "cm": [63,117],
+          "geo": {
+            "W": 420,
+            "H": 780,
+            "ys": 210,
+            "arc": true,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 63
+            },
+            {
+              "k": "n",
+              "rot": "nascente",
+              "inst": "fita",
+              "real": 85
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 32
+            }
+          ],
+          "arcoNome": "arco pleno",
+          "dimTxt": "63 × 117 cm · arco pleno"
+        }
+      },
+      {
+        "args": ["V05"],
+        "result": {
+          "cm": [57,123],
+          "geo": {
+            "W": 380,
+            "H": 820,
+            "ys": 328.6,
+            "arc": true,
+            "lan": true
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 57
+            },
+            {
+              "k": "n",
+              "rot": "nascente",
+              "inst": "fita",
+              "real": 74
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 49
+            },
+            {
+              "k": "r",
+              "rot": "raio",
+              "inst": "compasso",
+              "real": 57
+            }
+          ],
+          "arcoNome": "ogiva · raio 57",
+          "dimTxt": "57 × 123 cm · ogiva"
+        }
+      },
+      {
+        "args": ["V06"],
+        "result": {
+          "cm": [114,57],
+          "geo": {
+            "W": 760,
+            "H": 380,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "corda",
+              "inst": "fita",
+              "real": 114
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 57
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "114 × 57 cm"
+        }
+      },
+      {
+        "args": ["V07"],
+        "result": {
+          "cm": [72,108],
+          "geo": {
+            "W": 480,
+            "H": 720,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 72
+            },
+            {
+              "k": "h",
+              "rot": "altura",
+              "inst": "fita",
+              "real": 108
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "72 × 108 cm"
+        }
+      },
+      {
+        "args": ["V08"],
+        "result": {
+          "cm": [114,66],
+          "geo": {
+            "W": 760,
+            "H": 440,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 114
+            },
+            {
+              "k": "h",
+              "rot": "altura",
+              "inst": "fita",
+              "real": 66
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "114 × 66 cm"
+        }
+      },
+      {
+        "args": ["V09"],
+        "result": {
+          "cm": [90,90],
+          "geo": {
+            "W": 600,
+            "H": 600,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": true,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "diâmetro",
+              "inst": "fita",
+              "real": 90
+            },
+            {
+              "k": "h",
+              "rot": "diâmetro",
+              "inst": "fita",
+              "real": 90
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "Ø 90 cm"
+        }
+      },
+      {
+        "args": ["V10"],
+        "result": {
+          "cm": [108,108],
+          "geo": {
+            "W": 720,
+            "H": 720,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": true,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "diâmetro",
+              "inst": "fita",
+              "real": 108
+            },
+            {
+              "k": "h",
+              "rot": "diâmetro",
+              "inst": "fita",
+              "real": 108
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "Ø 108 cm"
+        }
+      },
+      {
+        "args": ["B01"],
+        "result": {
+          "cm": [84,84],
+          "geo": {
+            "W": 560,
+            "H": 560,
+            "ys": 0,
+            "arc": false,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 84
+            },
+            {
+              "k": "h",
+              "rot": "altura",
+              "inst": "fita",
+              "real": 84
+            }
+          ],
+          "arcoNome": "",
+          "dimTxt": "84 × 84 cm"
+        }
+      },
+      {
+        "args": ["B02"],
+        "result": {
+          "cm": [105,78],
+          "geo": {
+            "W": 700,
+            "H": 520,
+            "ys": 170,
+            "arc": true,
+            "lan": false
+          },
+          "redondo": false,
+          "cotas": [
+            {
+              "k": "w",
+              "rot": "largura",
+              "inst": "fita",
+              "real": 105
+            },
+            {
+              "k": "n",
+              "rot": "nascente",
+              "inst": "fita",
+              "real": 52
+            },
+            {
+              "k": "f",
+              "rot": "flecha",
+              "inst": "regua",
+              "real": 26
+            }
+          ],
+          "arcoNome": "arco abatido · raio 66",
+          "dimTxt": "105 × 78 cm · arco abatido"
+        }
+      }
+    ]
+  }
+}
