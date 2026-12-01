@@ -258,7 +258,7 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 | R6 | Desempenho da bancada (432–1000 peças com sombra, brilho e bloom) | Atlas/instancing, render das peças em lote, perfil cedo na Fase 3 |
 | R7 | Input fino (tolerâncias em px, janelas de ritmo em ms) | Testes de input; medir tempos em `Time.realtimeSinceStartupAsDouble` |
 | R8 | Escopo grande de acessibilidade | Fase própria; opções desde o início no modelo de estado |
-| R9 | Divergência 170 × 180 na 1ª Janela clássica da galeria | Seguir o código até o Raphael decidir |
+| R9 | ~~Divergência 170 × 180 na 1ª Janela clássica da galeria~~ | Resolvido na Fase 0: a base é 170 e a estreia do desenho em Bath soma +10, então a 1ª venda paga 180, como as notas descrevem (Golden/gallery.json, `GalleryRules`) |
 
 ---
 
@@ -270,4 +270,4 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 4. **Persistência corrigida, via Unity Platform Toolkit.** Todo o estado (incluindo `prs`, `desp`, `vidHale`, `recibos`, `wish`… que o HTML não salva) entra no save. Um save único, versionado, com migração. Sem importador do save do HTML.
 5. **Repositório novo**, separado do bundle. O HTML e o bundle ficam como referência fora do repo (ou só o `.html` em `Ref/`).
 
-Questão ainda aberta: a divergência 170 × 180 na 1ª Janela clássica da galeria (R9), com o Raphael.
+A divergência 170 × 180 (R9) não existe: 170 é a base e a estreia soma +10.
