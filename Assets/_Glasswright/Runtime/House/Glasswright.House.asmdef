@@ -1,0 +1,21 @@
+{
+    "name": "Glasswright.House",
+    "rootNamespace": "Glasswright.House",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Unity.Mathematics",
+        "Unity.InputSystem",
+        "MoreMountains.Tools",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

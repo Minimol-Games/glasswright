@@ -1,0 +1,29 @@
+{
+    "name": "Glasswright.App",
+    "rootNamespace": "Glasswright.App",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Glasswright.Audio",
+        "Glasswright.Persistence",
+        "Glasswright.UI",
+        "Glasswright.Bench",
+        "Glasswright.House",
+        "Glasswright.Characters",
+        "Glasswright.Platform",
+        "Unity.PlatformToolkit",
+        "Unity.Localization",
+        "Unity.InputSystem",
+        "MoreMountains.Tools",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

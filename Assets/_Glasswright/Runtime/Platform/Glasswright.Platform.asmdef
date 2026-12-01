@@ -1,0 +1,17 @@
+{
+    "name": "Glasswright.Platform",
+    "rootNamespace": "Glasswright.Platform",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,92 @@
+{
+  "oficina": {
+    "id": "oficina",
+    "nome": "Workshop",
+    "tom": "Fá maior",
+    "bpm": 80,
+    "compasso": "4/4",
+    "acordes": "I – vi – IV – V",
+    "timbres": "Fingered piano and pad; light rain"
+  },
+  "padaria": {
+    "id": "padaria",
+    "nome": "Bakery",
+    "tom": "Ré maior",
+    "bpm": 96,
+    "compasso": "3/4",
+    "acordes": "I – IV – V – I",
+    "timbres": "Accordion (filtered square) and pluck"
+  },
+  "sala": {
+    "id": "sala",
+    "nome": "Living room",
+    "tom": "Sol maior",
+    "bpm": 104,
+    "compasso": "4/4",
+    "acordes": "I – V – vi – IV",
+    "timbres": "Marimba and pad"
+  },
+  "biblioteca": {
+    "id": "biblioteca",
+    "nome": "Library",
+    "tom": "Lá menor",
+    "bpm": 72,
+    "compasso": "4/4",
+    "acordes": "i – VI – III – VII",
+    "timbres": "Celesta and low strings"
+  },
+  "mansao": {
+    "id": "mansao",
+    "nome": "Manor",
+    "tom": "Mi♭ maior",
+    "bpm": 84,
+    "compasso": "3/4",
+    "acordes": "I – vi – ii – V",
+    "timbres": "Harp in arpeggios"
+  },
+  "capela": {
+    "id": "capela",
+    "nome": "Chapel",
+    "tom": "Fá maior",
+    "bpm": 66,
+    "compasso": "4/4",
+    "acordes": "I – IV – I – V",
+    "timbres": "Organ and bell"
+  },
+  "teatro": {
+    "id": "teatro",
+    "nome": "Theater",
+    "tom": "Si♭ maior",
+    "bpm": 116,
+    "compasso": "4/4 swing",
+    "acordes": "I – vi – ii – V",
+    "timbres": "Walking bass and muted brass"
+  },
+  "estufa": {
+    "id": "estufa",
+    "nome": "Greenhouse",
+    "tom": "Mi maior",
+    "bpm": 90,
+    "compasso": "6/8",
+    "acordes": "I – iii – IV – I",
+    "timbres": "Marimba and flute"
+  },
+  "farol": {
+    "id": "farol",
+    "nome": "Lighthouse",
+    "tom": "Ré menor",
+    "bpm": 76,
+    "compasso": "6/8",
+    "acordes": "i – VII – VI – V",
+    "timbres": "Pad and bell; waves"
+  },
+  "catedral": {
+    "id": "catedral",
+    "nome": "Cathedral",
+    "tom": "Dó maior",
+    "bpm": 60,
+    "compasso": "4/4",
+    "acordes": "I – V – vi – iii – IV – I – IV – V",
+    "timbres": "Organ and synthesized choir"
+  }
+}

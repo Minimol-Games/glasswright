@@ -1,0 +1,50 @@
+# Tools/extract · extração do HTML de referência
+
+Scripts Node que abrem o jogo HTML (`../Ref/26-nova-demo-v10.3.html`, fora do repositório) num navegador headless e exportam dados, textos e assets para dentro do projeto Unity. A saída é **gerada**: nunca editar à mão, sempre rodar de novo (CONVENCOES §10).
+
+O navegador é o Edge ou o Chrome já instalados, via `playwright-core` (nada de navegador é baixado). Para outro caminho, defina `GW_BROWSER`. Para outro HTML, `GW_HTML`.
+
+## Uso
+
+```powershell
+cd Tools/extract
+npm ci
+node extract-data.mjs     # dados do jogo rodando → Assets/_Glasswright/Data/Html/
+node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
+node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
+node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
+node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
+node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
+```
+
+Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`: mudança na saída sem mudança no HTML é bug do extrator.
+
+## O que sai
+
+| Arquivo | Origem no HTML | Conteúdo |
+|---|---|---|
+| `Data/Html/common/windows.json` | bancada `__gwX.Z2` | os 12 vitrais em uso (silhueta, regiões, pintura), já com os desenhos da v10.2 |
+| `Data/Html/common/ftue.json` | bancada `__gwX.Ftue` | bilhetes e textos do tutorial (pt/en/es) |
+| `Data/Html/common/house-texts.json` | casa `GWt`/`GWf` + `GW_TX` + `GW_DOM` | textos da casa por hash, com pt/en/es; 42 existem só em PT no próprio HTML |
+| `Data/Html/common/bench-texts.json` | bancada `GWD().txt` | textos de interface da bancada (pt/en/es) |
+| `Data/Html/<lang>/orders.json` | `__gwX.M2` | encomendas E01–E12 |
+| `Data/Html/<lang>/catalog.json` | `__gwX.f2` | catálogo, sem `vitrais` (versão de design; os vitrais em uso são o Z2) |
+| `Data/Html/<lang>/rooms.json` | `__gwX.F3` | cômodos dos clientes |
+| `Data/Html/<lang>/house.json` | casa `__blk.NV` | constantes da casa (ordem, agenda, vidro, discos, falas, lençóis, cortes…) |
+| `Data/Html/scene/<cômodo>.json` | casa `__blk.ROOMS` | frente, oficina e pátio: câmera, ambientes por hora, estações com caixa de mundo, luzes e malhas (base de `Docs/correspondencia-kenney.md`) |
+| `Tests/Golden/*.json` | funções reais da casa (`NV.*`) e da bancada (`f.*`, `z1`) | casos `{ args, result }` para os testes do Core: geometria e cotas, calendário, vidro, galeria, pagamento, títulos e número de peças |
+| `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
+| `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
+
+`<lang>` é `pt-BR`, `en` e `es`: cada língua roda o jogo com `?lang=`, porque parte dos dados vem traduzida.
+
+## Galeria de referência
+
+`capture-gallery.mjs` joga a demo inteira com o roteiro automático da v10.3 (`flows/auto3-v10.cjs`, cópia de `tests/v10/auto3.js` do repositório do HTML) e tira um print em 1920×1080 a cada passo em que a tela muda (cômodo, tela, passo, legenda, banner). A saída fica **fora do repositório**, em `../Ref/galeria/pt-BR/`, com um `index.json` que liga cada print ao estado do jogo (dia, tela, passo, xelins). O roteiro usa textos em PT, então a jogada completa é só em pt-BR. Ele pula a bancada (chama `benchDone`) e usa atalhos de vidro (`vidCheat`), como o teste original; prints da bancada e de EN/ES ficam para quando as fases correspondentes precisarem.
+
+## Garantias
+
+- **Determinístico:** duas execuções seguidas produzem arquivos idênticos (estado de runtime como contadores fica de fora).
+- **Ordem de chaves preservada** (a ordem aparece na tela; CONVENCOES §5).
+- Literais JS lidos estaticamente do HTML são avaliados num `vm` isolado, sem acesso ao Node.
+- `probe.mjs` mostra a forma dos objetos expostos pelo jogo (`window.__blk` na casa, `window.__gwX` na bancada), para orientar extratores novos.
