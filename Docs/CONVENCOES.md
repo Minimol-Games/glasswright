@@ -28,7 +28,7 @@ Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de
 | Animação autoral (sequências, personagens) | **Animator + AnimationClip** | Quando a animação é desenhada à mão ou precisa de timeline |
 | Qualquer UI (HUD, telas de papel, menus, opções, balões) | **UI Toolkit** (UXML + USS) | uGUI e IMGUI proibidos em runtime |
 | Textos e línguas | **Unity Localization** | PT-BR, EN, ES. Nenhuma string visível fixa no código |
-| Input | **Input System** | Teclado, mouse, gamepad e toque, por Input Actions |
+| Input | **Input System** | Teclado, mouse e gamepad (Steam Deck incluído), por Input Actions |
 | Personagens e desenhos SVG | **Vector Graphics** | SVGs exportados do HTML |
 | Testes | **Unity Test Framework** | EditMode e PlayMode, rodados pelo CLI |
 
@@ -36,13 +36,13 @@ Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de
 
 ## 3. Plataformas
 
-Alvos: **PC Windows (Steam)**, **Mobile (iOS/Android)** e **Web (WebGL/Web)**.
+Alvos atuais: **PC Windows**, **Steam** e **Steam Deck**. Mobile (iOS/Android) e Web ficam **adiados**: nada de código, pacote ou teste específico para eles por enquanto, mas também nada que os impeça (código de plataforma isolado, como abaixo).
 
-- **Input:** tudo jogável com mouse+teclado, gamepad e **toque**. Gestos do HTML (segurar, arrastar, círculo) têm versão por toque. Hover (fichas, etiquetas) precisa de alternativa por toque (toque longo ou foco).
-- **Resolução:** referência 1920×1080 (bancada) e 1600×900 (telas de papel), escaladas. Suportar de 4:3 a 21:9 e retrato no mobile só se for decidido depois (por ora, paisagem fixa).
-- **Web:** sem threads e sem síntese de áudio em runtime (ver §7). Tamanho de download e memória contam: texturas comprimidas, sem assets não usados.
-- **Mobile:** orçamento de desempenho na bancada (432–1000 peças) medido cedo; modo "baixo consumo" do HTML vira o perfil padrão no mobile.
-- **Código de plataforma** só em adaptadores (`#if UNITY_WEBGL` etc. restrito à pasta `Platform/`).
+- **Input:** tudo jogável com **mouse+teclado** e **gamepad** (o Steam Deck é gamepad). Gestos do HTML (segurar, arrastar, círculo) têm versão no gamepad; hover (fichas, etiquetas) tem alternativa por foco. Glifos de botão seguem o dispositivo ativo (teclado, Xbox, PlayStation, Steam Deck).
+- **Steam Deck:** tela 1280×800 (16:10). Texto legível nessa resolução (alvo do selo *Steam Deck Verified*: menor texto ≥ 9 px a 1280×800), teclado virtual da Steam onde houver entrada de texto, 30 fps estáveis na bancada com as maiores mesas. Roda o build Windows pelo Proton; build Linux nativo só se o Proton der problema.
+- **Resolução:** referência 1920×1080 (bancada) e 1600×900 (telas de papel), escaladas. Suportar de 16:10 (Deck) a 21:9.
+- **Desempenho:** orçamento da bancada (432–1000 peças) medido cedo no Steam Deck; o modo "baixo consumo" do HTML é o perfil de bateria do Deck.
+- **Código de plataforma** só em adaptadores na pasta `Platform/` (Steam atrás do símbolo da Steam).
 
 ---
 
@@ -178,11 +178,11 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
   |---|---|---|
   | Editor, Windows, macOS, Linux (sem Steam) | Local Saving do Platform Toolkit | `com.unity.platformtoolkit` |
   | Steam | Saving da conta Steam | `com.unity.platformtoolkit.steam` |
-  | Android | Play Games Services + Local Saving quando o jogador não entra na conta | `com.unity.platformtoolkit.playgamesservices` |
-  | iOS | GameKit + Local Saving quando o jogador não entra na conta | `com.unity.platformtoolkit.gamekit` |
-  | Web | **não suportado pelo Platform Toolkit**: implementação própria em `Glasswright.Platform` (arquivo em `Application.persistentDataPath`, que no Web é o IndexedDB), com a mesma interface | — |
+  | Steam Deck | o mesmo da Steam (build Windows pelo Proton) | `com.unity.platformtoolkit.steam` |
+  | *Adiado:* Android / iOS | Play Games Services / GameKit + Local Saving | `…playgamesservices` / `…gamekit` |
+  | *Adiado:* Web | não suportado pelo Platform Toolkit; exigiria implementação própria com a mesma interface | — |
 
-- O código de jogo vê só uma interface (`ISaveStore` no `Glasswright.Persistence`); o `App` escolhe a implementação pela plataforma. Os pacotes de plataforma entram quando a persistência for implementada (Fase 1), configurados por build profile.
+- O código de jogo vê só uma interface (`ISaveStore` no `Glasswright.Persistence`); o `App` escolhe a implementação pela plataforma. O pacote da Steam entra quando a persistência for implementada (Fase 1), configurado por build profile.
 
 ---
 
@@ -215,7 +215,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 - `PanelSettings` com referência 1600×900 (telas de papel) e 1920×1080 (HUD da bancada), modo *Scale With Screen Size*.
 - Desenhos do HTML em SVG/canvas → `VectorImage` ou `generateVisualContent`/`Painter2D`.
 - Textos sempre por Localization (binding de `LocalizedString`), fonte por tema (Caveat, Cormorant Garamond, DM Sans) com fallback para a opção "letra de forma".
-- Navegação por teclado/gamepad e foco visível em toda tela; tamanhos mínimos de toque (44 px de referência).
+- Navegação por teclado/gamepad e foco visível em toda tela; legível no Steam Deck (1280×800).
 - Camadas de input (o `GWINPUT` do HTML) implementadas num serviço do `Framework` que a UI respeita.
 
 ---
@@ -254,7 +254,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 - [ ] Testes (EditMode e/ou PlayMode) escritos antes e verdes
 - [ ] Números e textos conferidos com o HTML (golden ou print de referência)
-- [ ] Funciona com mouse+teclado, gamepad e toque
+- [ ] Funciona com mouse+teclado e gamepad, e roda no Steam Deck
 - [ ] Textos via Localization nas 3 línguas
 - [ ] Respeita movimento reduzido e opções de acessibilidade relevantes
 - [ ] Estado salvo e recarregado corretamente
@@ -266,7 +266,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## Histórico
 
-- 01/12/2026 · save por plataforma no §8: Platform Toolkit (local no PC, Steam, Play Games Services, GameKit; time com Unity Pro) e implementação própria só no Web.
+- 01/12/2026 · plataformas atuais: PC Windows, Steam e Steam Deck (§3); Mobile e Web adiados. Save por plataforma no §8 (Platform Toolkit local no PC e Steam; time com Unity Pro).
 - 01/12/2026 · regra de animação em `Docs/ANIMACAO.md` (os 12 princípios de animação aplicados ao projeto, com checklist de PR), referenciada no §6.
 - 01/12/2026 · fluxo do Git em `Docs/FLUXO-GIT.md`: Git flow (`main`/`develop`/branches de tarefa) e Conventional Commits em português com rodapé `Feature:`, no lugar das branches por fase.
 - 01/12/2026 · Unity alvo passa a ser a 6000.6.11f1 (6.6), a versão do projeto.

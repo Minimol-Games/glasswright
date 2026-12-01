@@ -162,13 +162,13 @@ Decisões técnicas recomendadas:
 - **Dados tirados do jogo rodando, não do design.** Um script Node/Playwright abre o HTML e exporta `M2`, `Z2`, `f2`, os desenhos v10.2, os cortes pré-calculados e as tabelas de texto. Depois chama as funções reais (`f.pagamento`, `galValor`, geradores de corte) para gerar valores dourados.
 - **Bancada em 2D dentro da Unity.** Usar câmera ortográfica e espaço lógico de 1920×1080. Peças são malhas trianguladas dos polígonos. O vidro usa shader por tipo; o chumbo, malha de linha com nós. Sujeira e giz são máscaras em RenderTexture, com a cobertura lida por compute/AsyncGPUReadback.
 - **Casa 3D com Kenney.** Os cômodos viram prefabs montados com os kits Kenney (já importados em `Assets/Prototype_Assets/Kenney_*`). Uma **tabela de correspondência** liga cada estação/objeto do three.js ao modelo Kenney (ou a um procedural, se não houver equivalente), com a posição, escala e caixa de clique do HTML. Câmeras, luzes por hora e tempos vêm dos números do three.js. Cookie do vitral em RenderTexture; outline por Renderer Feature do URP; lambri em Shader Graph (se combinar com o Kenney).
-- **Save com Platform Toolkit.** O Core serializa o estado (JSON versionado); a camada de runtime grava e lê pelo Platform Toolkit no PC, Steam, Android e iOS, e por uma implementação própria no Web, que o pacote não suporta (CONVENCOES §8).
+- **Save com Platform Toolkit.** O Core serializa o estado (JSON versionado); a camada de runtime grava e lê pelo Platform Toolkit (local no PC, conta Steam na Steam e no Steam Deck; CONVENCOES §8).
 - **Texturas de canvas** (cartas, mapa, calendário, etiquetas, caderno) com uma pequena API estilo Canvas2D sobre `Painter2D` + o texto do UI Toolkit, renderizada em RenderTexture. O mapa mantém o LCG `9301/49297/233280`.
 - **UI em UI Toolkit**, no palco lógico de 1600×900 escalado. Os SVGs (estante, vãos) viram `VectorImage`/Painter2D.
 - **Personagens:** pacote `com.unity.vectorgraphics` importa os SVGs gerados (exportados do HTML); expressões são camadas ligadas e desligadas; piscar e respirar por script.
 - **Áudio:** receitas do HTML renderizadas em wav no editor; Feel em runtime para tocar e mixar; player próprio de camadas com `PlayScheduled` (CONVENCOES §7).
 - **Juice:** Feel (`MMF_Player`) para todo feedback; DOTween só em componentes configuráveis; Animator/AnimationClip para sequências autorais (CONVENCOES §6).
-- **Plataformas:** PC Windows (Steam), Mobile e Web — todo gesto tem versão por toque.
+- **Plataformas:** PC Windows, Steam e Steam Deck (mouse+teclado e gamepad); Mobile e Web adiados (CONVENCOES §3).
 - Assemblies, pastas, TDD, Git e definição de pronto: ver [CONVENCOES.md](CONVENCOES.md).
 - **Localização:** Unity Localization, com chave = hash do `GW_TX`; formato com Smart Strings.
 - **Input:** Input System, com camadas de consumo replicando o `GWINPUT`.
@@ -252,7 +252,7 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 | R2 | Arredondamento JS × C# (`Math.round` 2,5 → 3), ordem de chaves, `-0`, defaults escondidos (`+pecas \|\| 48`) | `Unity.Mathematics` em `double` com `math.floor(x + 0.5)` (CONVENCOES §5), listas ordenadas, testes golden |
 | R3 | Áudio e música 100% procedurais | Bake das receitas no editor + Feel; comparar evento a evento com o HTML; desvios (corda muda o tom, variações congeladas) em `Docs/desvios.md` |
 | R10 | Kenney muda o visual e pode não ter equivalentes (gramofone, charrete, égua, lata, caixote, estante de vidro) | Tabela de correspondência na Fase 0; o que faltar fica procedural ou vira modelo próprio |
-| R11 | Platform Toolkit: o pacote base só tem save local no PC; Steam, Android e iOS exigem pacotes com Unity Pro; Web não é suportado | Verificado na Fase 0: o time tem Pro; Web usa implementação própria atrás da mesma interface (CONVENCOES §8) |
+| R11 | Platform Toolkit: o pacote base só tem save local no PC; Steam exige pacote com Unity Pro; Web não é suportado | Verificado na Fase 0: o time tem Pro; alvo atual é PC/Steam/Steam Deck, Mobile e Web adiados (CONVENCOES §3, §8) |
 | R4 | Muitas texturas desenhadas em Canvas2D com texto | Mini-API Canvas2D em Painter2D + texto do UI Toolkit → RT; comparar com prints |
 | R5 | **Persistência**: `de.prs`, `de.desp`, `de.vidHale`, `de.recibos` etc. não estão em `NV.KEYS` no HTML | Decidido: corrigir; o save do porte guarda todo o estado (teste: salvar/recarregar em cada passo do dia) |
 | R6 | Desempenho da bancada (432–1000 peças com sombra, brilho e bloom) | Atlas/instancing, render das peças em lote, perfil cedo na Fase 3 |

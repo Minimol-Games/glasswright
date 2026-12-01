@@ -16,7 +16,7 @@ Porte do jogo HTML *Glasswright* (demo v10.3) para Unity 6 + URP. Uma vidraceira
 | Git | 2.40+ |
 | Unity CLI | 1.x (opcional, usado pelos agentes e pela automação) |
 
-Plataformas alvo: PC Windows (Steam), Mobile (iOS/Android) e Web.
+Plataformas alvo: PC Windows, Steam e Steam Deck. Mobile e Web estão adiados.
 
 ## Primeira vez
 
