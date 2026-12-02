@@ -1,0 +1,131 @@
+using System;
+using Glasswright.Framework.Input;
+using Glasswright.Framework.Picking;
+using Glasswright.Framework.Reading;
+using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.UIElements;
+
+namespace Glasswright.UI.Hud
+{
+    /// <summary>
+    /// Fala/legenda aberta no avanço de leitura (A05), com a dica "… para continuar", e o verbo do hotspot com o foco.
+    /// Só mostra: quem abre e fecha o texto é o <see cref="ReadingAdvance"/>. Textos pela Localization (tabela UI).
+    /// </summary>
+    public sealed class CaptionView : MonoBehaviour
+    {
+        [SerializeField] private UIDocument _document;
+
+        [Header("Dicas (HTML: GWDLG)")]
+        [SerializeField] private LocalizedString _hintClick;
+        [SerializeField] private LocalizedString _hintEnter;
+        [SerializeField] private LocalizedString _hintButtonA;
+        [SerializeField] private LocalizedString _hintTap;
+        [SerializeField] private LocalizedString _hintClose;
+        [SerializeField] private LocalizedString _hintCaption;
+
+        private const string HintSymbol = " ▾";
+
+        private readonly string[] _hints = new string[Enum.GetValues(typeof(ReadingHint)).Length];
+        private ReadingAdvance _reading;
+        private SceneInputDriver _input;
+        private VisualElement _box;
+        private Label _text;
+        private Label _hint;
+        private Label _verb;
+        private ReadingText _shown;
+        private LocalizedString _shownBody;
+        private LocalizedString _shownVerb;
+
+        /// <summary>Texto que está na tela agora (para os testes).</summary>
+        internal string CurrentText => _text?.text;
+
+        internal string CurrentHint => _hint != null && _hint.style.display != DisplayStyle.None ? _hint.text : null;
+
+        internal string CurrentVerb => _verb?.text;
+
+        public void Init(ReadingAdvance reading, SceneInputDriver input)
+        {
+            _reading = reading ?? throw new ArgumentNullException(nameof(reading));
+            _input = input;
+            if (_input != null) _input.FocusChanged += OnFocusChanged;
+        }
+
+        private void OnEnable()
+        {
+            var root = _document.rootVisualElement;
+            _box = root.Q("caption");
+            _text = root.Q<Label>("caption-text");
+            _hint = root.Q<Label>("caption-hint");
+            _verb = root.Q<Label>("verb");
+            Watch(_hintClick, ReadingHint.Click);
+            Watch(_hintEnter, ReadingHint.Enter);
+            Watch(_hintButtonA, ReadingHint.ButtonA);
+            Watch(_hintTap, ReadingHint.Tap);
+            Watch(_hintClose, ReadingHint.Close);
+            Watch(_hintCaption, ReadingHint.Caption);
+            OnVerb("");
+            Show(null);
+        }
+
+        private void OnDisable()
+        {
+            SetBody(null);
+            SetVerb(null);
+            if (_input != null) _input.FocusChanged -= OnFocusChanged;
+        }
+
+        private void Watch(LocalizedString s, ReadingHint hint)
+        {
+            if (s == null || s.IsEmpty) return;
+            s.StringChanged += value => _hints[(int)hint] = value;
+        }
+
+        private void Update()
+        {
+            if (_reading == null) return;
+            if (_reading.Active != _shown) Show(_reading.Active);
+            if (_shown == null) return;
+            var hint = _hints[(int)_reading.Hint];
+            _hint.text = (hint ?? "") + HintSymbol;
+            _hint.style.display = _reading.HintVisible ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        private void Show(ReadingText text)
+        {
+            _shown = text;
+            SetBody(text?.Body);
+            if (text == null) _text.text = "";
+            _box.style.display = text == null ? DisplayStyle.None : DisplayStyle.Flex;
+            _box.EnableInClassList("gw-caption--modal", text != null && text.Modal);
+            // Legenda não modal deixa o clique atravessar até a cena (A05).
+            _box.pickingMode = text != null && text.Modal ? PickingMode.Position : PickingMode.Ignore;
+            _hint.style.display = DisplayStyle.None;
+        }
+
+        private void SetBody(LocalizedString body)
+        {
+            if (_shownBody != null) _shownBody.StringChanged -= OnBody;
+            _shownBody = body;
+            if (body != null && !body.IsEmpty) body.StringChanged += OnBody;
+        }
+
+        private void OnBody(string value) => _text.text = value;
+
+        private void OnFocusChanged(Hotspot h) => SetVerb(h != null ? h.Verb : null);
+
+        private void SetVerb(LocalizedString verb)
+        {
+            if (_shownVerb != null) _shownVerb.StringChanged -= OnVerb;
+            _shownVerb = verb;
+            if (verb != null && !verb.IsEmpty) verb.StringChanged += OnVerb;
+            else if (_verb != null) OnVerb("");
+        }
+
+        private void OnVerb(string value)
+        {
+            _verb.text = value;
+            _verb.style.display = string.IsNullOrEmpty(value) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+    }
+}

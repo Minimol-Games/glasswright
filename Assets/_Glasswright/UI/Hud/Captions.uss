@@ -1,0 +1,52 @@
+/* Fala/legenda da cena de teste (A05). HTML: .gwDica (pílula escura da dica). */
+.gw-hud {
+    flex-grow: 1;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 48px;
+}
+
+.gw-verb {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    font-size: 22px;
+    color: var(--gw-papel-claro);
+    background-color: rgba(43, 28, 17, 0.75);
+    border-radius: 999px;
+    padding: 4px 18px;
+    margin-bottom: 16px;
+}
+
+.gw-caption {
+    width: 900px;
+    max-width: 90%;
+    padding: 20px 28px;
+    background-color: var(--gw-papel);
+    border-color: var(--gw-papel-sombra);
+    border-width: 1px;
+    border-radius: 6px;
+}
+
+.gw-caption--modal {
+    background-color: var(--gw-papel-claro);
+}
+
+.gw-caption__text {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+    font-size: 30px;
+    color: var(--gw-tinta);
+    white-space: normal;
+}
+
+.gw-caption__hint {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+    font-size: 15px;
+    align-self: flex-end;
+    margin-top: 8px;
+    color: var(--gw-papel-claro);
+    background-color: rgba(43, 28, 17, 0.92);
+    border-color: rgba(226, 184, 102, 0.45);
+    border-width: 1px;
+    border-radius: 999px;
+    padding: 4px 14px;
+}
