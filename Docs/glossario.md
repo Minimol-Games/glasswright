@@ -43,6 +43,11 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Chumbo | `Lead` | `chumbo` | |
 | Rede de chumbo | `LeadNetwork` | `Ns`, `_rede` | as linhas de chumbo do desenho (silhueta e bordas das regiões), sem trechos repetidos |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
+| Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
+| Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |
+| Forma da peça | `PieceShape` | `pequenas`, `alongadas`, `largas` (`_7`) | `Small`, `Elongated`, `Wide`, para os montes por forma |
+| Vizinha (peça) | `Neighbors` | `viz` | peças que encostam nesta |
+| Pintura (grisalha) | `PaintStroke` | `pintura[]` = `{ w, pts }` | traço pintado sobre o vidro do desenho |
 | Solda | `Solder` | `solda` | |
 | Massa | `Putty` | `massa` | |
 | Polir | `Polish` | `polir` | |
