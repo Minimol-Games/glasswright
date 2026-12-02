@@ -13,4 +13,4 @@ Lembretes rápidos:
 - Antes de criar ou ajustar qualquer animação, leia e siga @Docs/ANIMACAO.md (12 princípios + checklist no PR).
 - Save só pelo adaptador do Platform Toolkit (`Glasswright.Persistence`).
 - Código em inglês, comentários/commits em português, citando o ID da feature.
-- Git: @Docs/FLUXO-GIT.md (Git flow a partir da `develop`, Conventional Commits com `Feature: <ID>`, PR para tudo; agentes nunca fazem merge).
+- Git: @Docs/FLUXO-GIT.md (Git flow a partir da `develop`, Conventional Commits com `Feature: <ID>`, PR para tudo; agentes nunca fazem merge, salvo o merge de volta da `main` na `develop` depois de release ou hotfix, que é automático).
