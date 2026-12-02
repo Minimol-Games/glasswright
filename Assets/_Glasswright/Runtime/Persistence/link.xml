@@ -1,0 +1,5 @@
+<!-- A11: o save lê e grava o GameState por reflexão (Newtonsoft); o corte de código do build não pode tirar
+     tipos nem propriedades do Core. -->
+<linker>
+    <assembly fullname="Glasswright.Core" preserve="all"/>
+</linker>
