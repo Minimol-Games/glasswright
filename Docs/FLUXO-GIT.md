@@ -150,7 +150,8 @@ Comece um jogo novo.
 
 - Uma tarefa, uma branch, um PR. Tarefa grande é dividida em vários PRs (várias branches com slugs diferentes).
 - **Título:** o cabeçalho Conventional Commits da mudança inteira: `fix(economy): arredonda o custo do vidro a 0,2 m²`. Ele vira o commit na `develop` quando o PR é feito em squash, então segue a [seção 3](#3-mensagens-de-commit).
-- **Corpo:** começa com `Closes #N` (se houver issue), `Feature: <ID>` e `Refs: CU-<id>` (se houver card). Depois, o que a mudança precisa explicar e como foi verificada, seguindo a [definição de pronto](CONVENCOES.md#15-definição-de-pronto-por-feature): testes, números conferidos com o HTML, desvio registrado em `Docs/desvios.md`.
+- **Corpo:** começa com `Closes #N` (se houver issue), `Feature: <ID>` e `Refs: CU-<id>` (se houver card). Depois, o que a mudança precisa explicar e como foi verificada, seguindo a [definição de pronto](CONVENCOES.md#16-definição-de-pronto-por-feature): testes, números conferidos com o HTML, desvio registrado em `Docs/desvios.md`.
+- **Cenas e prefabs:** uma seção `## Cenas e prefabs` listando cada cena e prefab que o PR edita e os overrides de instância que não sejam transform ou referência, com o motivo ([CONVENCOES §10](CONVENCOES.md#10-cenas-e-prefabs)). Dois PRs abertos não editam o mesmo arquivo da lista.
 - **Para o jogador:** uma seção `## Para o jogador` com uma linha curta, em português e sem termos técnicos, para cada mudança que quem joga vai notar. Vazia quando não houver nada. Ela alimenta as notas da release.
 - Abra como rascunho (*draft*) enquanto o trabalho não estiver pronto para revisão.
 - Uma pessoa revisa e faz o merge. Ninguém faz merge do próprio PR sem revisão, e agentes nunca fazem merge.
@@ -272,7 +273,7 @@ Quando os dois lados mudaram o **mesmo campo**, o merge para com conflito e o ar
 
 - `git status` e `git diff --stat` antes de todo commit. Commite só os arquivos da tarefa: a Unity mexe em arquivos sem relação (`ProjectSettings/`, assets de fonte, `packages-lock.json`, `.meta`). Desfaça esses com `git checkout -- <caminho>`.
 - Todo asset novo vai com o seu `.meta`, e todo asset apagado vai com a remoção do `.meta`.
-- Commits pequenos, cada um compilando e com os testes verdes ([CONVENCOES §10](CONVENCOES.md#10-tdd-e-testes)). Código e documentação em commits separados. O teste pode vir no mesmo commit do código que ele cobre, ou antes.
+- Commits pequenos, cada um compilando e com os testes verdes ([CONVENCOES §11](CONVENCOES.md#11-tdd-e-testes)). Código e documentação em commits separados. O teste pode vir no mesmo commit do código que ele cobre, ou antes.
 - Nunca commitar `Library/`, `Temp/`, `Logs/`, `UserSettings/`, builds, capturas, logs, segredos ou caminhos locais. O HTML de referência (`Ref/`) fica fora do repositório.
 - Uma cena por PR, sempre que possível: conflito em cena custa caro para todo mundo. Combine antes de mexer numa cena que outra pessoa está editando.
 - Atualize antes de começar (`git fetch` e crie a branch a partir de `origin/develop`, não de uma `develop` local antiga).

@@ -1,6 +1,6 @@
 # Glasswright · Correspondência HTML → Kenney
 
-Liga cada estação e peça de cenário da casa 3D do HTML a um modelo Kenney (ou a um objeto procedural, quando não há equivalente), para a Fase 4 (C01–C04). Decisão 1 do plano: a paridade é de **layout, escala, câmera, luz e interação**, não de geometria (CONVENCOES §13).
+Liga cada estação e peça de cenário da casa 3D do HTML a um modelo Kenney (ou a um objeto procedural, quando não há equivalente), para a Fase 4 (C01–C04). Decisão 1 do plano: a paridade é de **layout, escala, câmera, luz e interação**, não de geometria (CONVENCOES §14).
 
 - **Fonte dos números:** `Assets/_Glasswright/Data/Html/scene/<cômodo>.json`, gerado por `Tools/extract/extract-scene.mjs` (câmera, ambientes por hora, estações com caixa de mundo, luzes e todas as malhas). Unidades em metros, eixo Y para cima, como no three.js; tamanhos abaixo em L×A×P (x×y×z).
 - **Kenney:** `Assets/Prototype_Assets/Kenney_<Kit>/Models/*.fbx`; tamanhos medidos no Editor (bounds do modelo importado).
