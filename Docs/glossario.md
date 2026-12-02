@@ -41,6 +41,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Figura (peça figurativa) | `Figure`, `FigureSet` | `figura`, `FTQ_FIG`, `ftq_figPts`, `FTQ_FIG_VITRAL` | estrela, folha, coração…; no clássico com mesa.figuras ligada, um bloco 2×2 vira 3 peças em volta da figura |
 | Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
 | Chumbo | `Lead` | `chumbo` | |
+| Rede de chumbo | `LeadNetwork` | `Ns`, `_rede` | as linhas de chumbo do desenho (silhueta e bordas das regiões), sem trechos repetidos |
+| Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Solda | `Solder` | `solda` | |
 | Massa | `Putty` | `massa` | |
 | Polir | `Polish` | `polir` | |
