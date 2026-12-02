@@ -50,6 +50,27 @@ namespace Glasswright.Core.Bench.Cuts
             return new double2(o / (3 * a), t / (3 * a));
         }
 
+        /// <summary>Distância do ponto (x, y) ao segmento (ax, ay)–(bx, by). HTML: C4.</summary>
+        public static double DistanceToSegment(double x, double y, double ax, double ay, double bx, double by)
+        {
+            double i = bx - ax, n = by - ay, c = i * i + n * n;
+            var l = c != 0 ? ((x - ax) * i + (y - ay) * n) / c : 0;
+            l = l < 0 ? 0 : l > 1 ? 1 : l;
+            return Hypot(x - (ax + l * i), y - (ay + l * n));
+        }
+
+        /// <summary>Ponto dentro do polígono, pela regra par-ímpar. HTML: o3.</summary>
+        public static bool Contains(IReadOnlyList<double2> p, double x, double y)
+        {
+            var inside = false;
+            for (int r = 0, s = p.Count - 1; r < p.Count; s = r++)
+            {
+                double i = p[r].x, n = p[r].y, c = p[s].x, l = p[s].y;
+                if (n > y != l > y && x < (c - i) * (y - n) / (l - n) + i) inside = !inside;
+            }
+            return inside;
+        }
+
         /// <summary>Comprimento do vetor. HTML: Math.hypot(x, y).</summary>
         public static double Hypot(double x, double y) => math.sqrt(x * x + y * y);
 

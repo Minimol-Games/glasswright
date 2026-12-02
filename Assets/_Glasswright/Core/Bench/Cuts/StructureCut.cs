@@ -76,7 +76,7 @@ namespace Glasswright.Core.Bench.Cuts
                     for (var g = -1; g <= 1; g++)
                         if (index.TryGetValue((d + h, m + g), out var list))
                             foreach (var b in list)
-                                if (DistanceToSegment(x, y, b.x, b.y, b.z, b.w) < 1.4) return true;
+                                if (Polygons.DistanceToSegment(x, y, b.x, b.y, b.z, b.w) < 1.4) return true;
                 return false;
             }
 
@@ -140,16 +140,6 @@ namespace Glasswright.Core.Bench.Cuts
             if (l - c < 1e-9) return false;
             clipped = new double4(e + d * c, a + m * c, e + d * l, a + m * l);
             return true;
-        }
-
-        /// <summary>Distância do ponto (e, a) ao segmento (o, t)–(r, s). HTML: C4.</summary>
-        private static double DistanceToSegment(double e, double a, double o, double t, double r, double s)
-        {
-            double i = r - o, n = s - t, c = i * i + n * n;
-            var l = c != 0 ? ((e - o) * i + (a - t) * n) / c : 0;
-            l = l < 0 ? 0 : l > 1 ? 1 : l;
-            double d = o + l * i, m = t + l * n;
-            return Polygons.Hypot(e - d, a - m);
         }
     }
 }
