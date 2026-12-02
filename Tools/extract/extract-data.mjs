@@ -7,6 +7,7 @@
 //                              sem f2.vitrais, que é a versão de design; os vitrais em uso são o Z2 (windows.json)
 //   <lang>/rooms.json          F3: cômodos dos clientes (bancada)
 //   <lang>/house.json          constantes da casa (NV.*: ordem, agenda, vidro, discos, falas, lençóis…)
+//   <lang>/glassco.json        ferramentas da Glass Co. e do estojo da Ada, com o preço de venda (GWL8.FERR)
 //
 // Uso: node extract-data.mjs [pt-BR en es]
 import { resolve } from "node:path";
@@ -41,6 +42,8 @@ for (const [i, lang] of langs.entries()) {
       for (const k of Object.keys(NV)) if (typeof NV[k] !== "function" && !skip.has(k)) out[k] = safe(NV[k]);
       return out;
     })()`);
+    // A Glass Co. vende pela tabela da loja (GWL8.FERR); o f2.loja só recebe esses preços quando a loja abre.
+    const glassCo = await page.evaluate(`(() => (${safeJson.toString()})({ tools: window.__blk.GWL8.FERR }))()`);
 
     delete b.f2.vitrais;
     if (i === 0) {
@@ -51,6 +54,7 @@ for (const [i, lang] of langs.entries()) {
     write(resolve(outRoot, lang, "catalog.json"), b.f2);
     write(resolve(outRoot, lang, "rooms.json"), b.F3);
     write(resolve(outRoot, lang, "house.json"), nv);
+    write(resolve(outRoot, lang, "glassco.json"), glassCo);
   } finally {
     await browser.close();
   }
