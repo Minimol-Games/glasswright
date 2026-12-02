@@ -7,14 +7,14 @@ namespace Glasswright.Core.Bench.Cuts
     /// <summary>
     /// D12 · corte clássico: uma grade de células com abas nas bordas internas, recortada pela silhueta.
     /// Células pouco cobertas pela silhueta se juntam à vizinha mais cheia. HTML: bancada qs (com Qa, ks, js, Ps).
-    /// As figuras ligadas (ftq_figurasAplicar) entram num passo próprio; aqui é o corte com mesa.figuras desligada.
+    /// Com <c>figures</c>, liga as peças figurativas (opção mesa.figuras; <see cref="ClassicFigures"/>).
     /// </summary>
     public static class ClassicCut
     {
         /// <summary>Limiares de cobertura testados primeiro, em ordem. HTML: Qa.</summary>
         private static readonly double[] Thresholds = { 0.25, 0.2, 0.3, 0.35, 0.15, 0.4 };
 
-        public static ClassicCutResult Generate(StainedGlass glass, int size)
+        public static ClassicCutResult Generate(StainedGlass glass, int size, FigureSet figures = null)
         {
             var grid = ChooseGrid(glass, size);
             int t = grid.Columns, r = grid.Rows;
@@ -145,6 +145,12 @@ namespace Glasswright.Core.Bench.Cuts
                 pieces.Add(new CutPiece(new[] { poly }, seed, tabs, straight));
             }
 
+            if (figures != null)
+                ClassicFigures.Apply(glass, size, pieces, new ClassicFigures.Grid
+                {
+                    Columns = t, Rows = r, CellWidth = n, CellHeight = c, CellSize = l, Seeds = seeds,
+                    Horizontal = horiz, Vertical = vert, Planes = planes,
+                }, figures);
             return new ClassicCutResult(t, r, pieces);
         }
 
