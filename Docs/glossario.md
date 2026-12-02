@@ -30,7 +30,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Bancada | `Bench` | iframe `T06` | |
 | Mesa (de montagem) | `Table` | `mesa` | |
 | Peça | `Piece` | `peca`, `pecas` | |
-| Corte | `Cut` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
+| Corte | `Cut`, `CutKind` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
+| Mesa cortada (corte pronto para a bancada) | `BenchCut`, `BenchPiece`, `CutGenerator`, `CutCache` | `B6`, `E4` | peças com id, dados e contorno principal; o HTML guarda as 10 últimas |
+| Contorno principal (da peça) | `Outline` | `pts` (`Ya`) | o maior polígono da peça |
 | Tamanho | `Size` | `tamanho` | número de peças nominal |
 | Silhueta (do vitral) | `Silhouette` | `silhueta` | polígono do contorno, em px do desenho |
 | Região (do desenho) | `StainedGlassRegion` | `regioes[]` | polígono de uma cor/vidro com `tag` |
