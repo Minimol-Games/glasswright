@@ -10,8 +10,10 @@ namespace Glasswright.Core.Bench.Cuts
     public sealed class StainedGlass
     {
         public StainedGlass(string id, string shape, double width, double height, double2[] silhouette,
-            IReadOnlyList<StainedGlassRegion> regions, bool onePiecePerRegion = false)
+            IReadOnlyList<StainedGlassRegion> regions, bool onePiecePerRegion = false,
+            IReadOnlyList<PaintStroke> paint = null)
         {
+            Paint = paint ?? System.Array.Empty<PaintStroke>();
             OnePiecePerRegion = onePiecePerRegion;
             Id = id;
             Shape = shape;
@@ -39,6 +41,9 @@ namespace Glasswright.Core.Bench.Cuts
         /// </summary>
         public bool OnePiecePerRegion { get; }
         public IReadOnlyList<StainedGlassRegion> Regions { get; }
+
+        /// <summary>Traços de pintura (grisalha) sobre o vidro (HTML: pintura).</summary>
+        public IReadOnlyList<PaintStroke> Paint { get; }
 
         /// <summary>Sentido da silhueta, 1 ou −1 (HTML: V6().sgn).</summary>
         public double SilhouetteSign { get; }
