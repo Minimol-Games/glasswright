@@ -228,6 +228,7 @@ Prefabs/
   UI/              Screen_GlassCo, Screen_Notebook, Hud… (UIDocument + controlador)
   Props/           Prefab Variants dos modelos Kenney (§14), um por modelo usado
   Shared/          o que mais de uma área usa: Hotspot, Lamp, Fx_Dust…
+  Sandbox/         cenas de teste de sistemas (Sandbox_Systems, Sandbox_Room…); nunca entram no jogo
 ```
 
 - **Aninhados:** cômodo → estação → objeto. Cada estação (um hotspot com verbo) é um prefab próprio, para duas tarefas em estações diferentes não tocarem o mesmo arquivo.
@@ -328,6 +329,7 @@ Prefabs/
 
 ## Histórico
 
+- 02/12/2026 · §10: pasta `Prefabs/Sandbox/` para as cenas de teste de sistemas (a primeira é a `Scenes/Sandbox_Input`, checkpoint da Fase 2).
 - 02/12/2026 · §8: o save é serializado no `Glasswright.Persistence` (Newtonsoft JSON), já que o `Core` só depende de `Unity.Mathematics`; nomes das propriedades do `GameState` viram contrato do save; Play Mode Controls Settings em `Settings/` (§4).
 - 02/12/2026 · nova §10 (Cenas e prefabs): tudo montado no Editor em prefabs editáveis, runtime só instancia prefabs, cena só com instâncias, edições no prefab e não na instância, um dono por prefab/cena por PR. Seções seguintes renumeradas (TDD passa a §11, Definição de pronto a §16).
 - 01/12/2026 · plataformas atuais: PC Windows, Steam e Steam Deck (§3); Mobile e Web adiados. Save por plataforma no §8 (Platform Toolkit local no PC e Steam; time com Unity Pro).

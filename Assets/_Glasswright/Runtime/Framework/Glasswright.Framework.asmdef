@@ -6,7 +6,8 @@
         "Unity.Mathematics",
         "Unity.InputSystem",
         "MoreMountains.Tools",
-        "DOTween.Modules"
+        "DOTween.Modules",
+        "Unity.Localization"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

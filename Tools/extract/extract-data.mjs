@@ -8,6 +8,9 @@
 //   <lang>/rooms.json          F3: cômodos dos clientes (bancada)
 //   <lang>/house.json          constantes da casa (NV.*: ordem, agenda, vidro, discos, falas, lençóis…)
 //   <lang>/glassco.json        ferramentas da Glass Co. e do estojo da Ada, com o preço de venda (GWL8.FERR)
+//   common/figures.json        figuras das peças figurativas do clássico (D12): forma final normalizada de cada
+//                              figura (ftq_figPts, já com as curvas e as figuras polares calculadas), a ordem
+//                              (FTQ_FIG_ORDEM) e as figuras de cada vitral (FTQ_FIG_VITRAL)
 //
 // Uso: node extract-data.mjs [pt-BR en es]
 import { resolve } from "node:path";
@@ -17,6 +20,10 @@ import { writeJson } from "./lib/write.mjs";
 
 const outRoot = resolve(repoRoot, "Assets", "_Glasswright", "Data", "Html");
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : ["pt-BR", "en", "es"];
+
+// As figuras vivem no escopo do módulo da bancada; a cópia temporária do HTML as expõe no __gwX por getters.
+const exposeFigures = (html) => html.replace("__gwX={f,L,R,U,",
+  "__gwX={get figPts(){return ftq_figPts},get figOrder(){return FTQ_FIG_ORDEM},get figByWindow(){return FTQ_FIG_VITRAL},get figShapes(){return FTQ_FIG},f,L,R,U,");
 
 // Chaves de NV que são estado/objeto vivo, não dados (ficam de fora).
 const NV_SKIP = new Set(["X", "v", "eid", "audioLog", "keysDown", "ocioT", "confOn", "mapaVida", "vigiaN"]);
@@ -29,12 +36,15 @@ function write(path, data) {
 console.log(`HTML: ${htmlPath}`);
 for (const [i, lang] of langs.entries()) {
   console.log(`[${lang}]`);
-  const { browser, page, bench } = await openGame({ lang });
+  const { browser, page, bench } = await openGame({ lang, patchHtml: exposeFigures });
   try {
     const b = await bench.evaluate(`(() => {
       const safe = ${safeJson.toString()};
       const X = window.__gwX;
-      return { Z2: safe(X.Z2), M2: safe(X.M2), f2: safe(X.f2), F3: safe(X.F3), Ftue: safe(X.Ftue) };
+      const names = [...new Set([...X.figOrder, ...Object.keys(X.figShapes)])];
+      const figures = { order: X.figOrder, byWindow: X.figByWindow, shapes: {} };
+      for (const k of names) figures.shapes[k] = X.figPts(k);
+      return { Z2: safe(X.Z2), M2: safe(X.M2), f2: safe(X.f2), F3: safe(X.F3), Ftue: safe(X.Ftue), figures: safe(figures) };
     })()`);
     const nv = await page.evaluate(`(() => {
       const safe = ${safeJson.toString()};
@@ -49,6 +59,7 @@ for (const [i, lang] of langs.entries()) {
     if (i === 0) {
       write(resolve(outRoot, "common", "windows.json"), b.Z2);
       write(resolve(outRoot, "common", "ftue.json"), b.Ftue);
+      write(resolve(outRoot, "common", "figures.json"), b.figures);
     }
     write(resolve(outRoot, lang, "orders.json"), b.M2);
     write(resolve(outRoot, lang, "catalog.json"), b.f2);
