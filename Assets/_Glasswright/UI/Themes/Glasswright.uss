@@ -1,0 +1,10 @@
+/* Variáveis do tema, do CSS do HTML (--gw-*). */
+:root {
+    --gw-papel: #F1E6CC;
+    --gw-papel-claro: #FBF4E0;
+    --gw-tinta: #2B1C11;
+    --gw-tinta-2: #5A4630;
+    --gw-latao: #E2B866;
+    --gw-luz: #FFE9B0;
+    --gw-papel-sombra: #E2D1A8;
+}
