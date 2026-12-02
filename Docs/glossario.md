@@ -49,6 +49,10 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Encomenda presencial / por carta | `OrderKind.City` / `OrderKind.Letter` | `kind`: cidade / carta | |
 | Carta guardada (no quadro) | `GlassState.Guarded` | `vid.guard` | |
 | Lençol | `Sheets` | `sheets` | |
+| Livro-caixa / linha | `Ledger` / `LedgerEntry` | `de.caixa`, `GWL8.CX` | motivo em `LedgerReason` |
+| Acerto da lata | `LedgerReason.TinAdjustment` | "Acerto da lata" | |
+| Ofício ("A casa faz") | `CraftFlow`, `CraftStage`, `AutoStages` | `oficio.*`, `NV.auto` | etapa da casa que a opção pode tocar sozinha |
+| Ócio / lembrete | `IdleWatch` / `IdleReminder` | `ocioT`, `ocioN`, `nadaPendente` | |
 | Título / prestígio | `Title` / `Prestige` | `titulos`, `prestigio` | |
 | Ferramenta | `Tool` | `ferramentas`, `FERR` | |
 | Disco / gramofone | `Record` / `Gramophone` | `discos`, `vitrola` | |
