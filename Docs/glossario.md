@@ -34,7 +34,15 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Medição / cota | `Measurement` / `Dimension` | `medicao`, `cotas` | |
 | Calendário / dia | `Calendar` / `Day` | `NV.dia`, `dataD` | dia 1 = qua 03/04/1907 |
 | Agenda / batida | `Agenda` / `Beat` | `AGENDA`, `beat` | |
-| Correspondência / carta | `Mail` / `Letter` | `mail`, `carta` | |
+| Correspondência / item do correio | `Mail` / `MailItem` (`MailKind`) | `mail`, `k`: ada, enc, agr, pag, pres, postal, car, disco | |
+| Agradecimento | `ThanksNote` | `thanksQ`, `agr` | encomendas por carta |
+| Parede de memórias | `Wall` / `WallItem` | `wall` | foto ou carta |
+| Pagamento a caminho | `PendingPayment` | `pend` | vira carta `pag` na manhã seguinte |
+| Etapa da encomenda | `OrderStage` | `de.o`: carta, aceita, medida, montada, entregue | |
+| Onde estão os painéis | `PanelsLocation` | `panels`: none, mesa, patio, caixote, carroca, inst | |
+| Encomenda presencial / por carta | `OrderKind.City` / `OrderKind.Letter` | `kind`: cidade / carta | |
+| Carta guardada (no quadro) | `GlassState.Guarded` | `vid.guard` | |
+| Lençol | `Sheets` | `sheets` | |
 | Título / prestígio | `Title` / `Prestige` | `titulos`, `prestigio` | |
 | Ferramenta | `Tool` | `ferramentas`, `FERR` | |
 | Disco / gramofone | `Record` / `Gramophone` | `discos`, `vitrola` | |
