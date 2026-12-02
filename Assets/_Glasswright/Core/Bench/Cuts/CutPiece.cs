@@ -11,7 +11,7 @@ namespace Glasswright.Core.Bench.Cuts
     public sealed class CutPiece
     {
         public CutPiece(IReadOnlyList<double2[]> polygons, int? cell = null, int? tabs = null, int? straightEdges = null,
-            string figure = null, int? ring = null)
+            string figure = null, int? ring = null, IReadOnlyList<int> regions = null)
         {
             Polygons = polygons;
             Cell = cell;
@@ -19,9 +19,10 @@ namespace Glasswright.Core.Bench.Cuts
             StraightEdges = straightEdges;
             Figure = figure;
             Ring = ring;
+            Regions = regions;
         }
 
-        /// <summary>Polígonos da peça, arredondados a 0,1 px (HTML: polys).</summary>
+        /// <summary>Polígonos da peça (HTML: polys): arredondados a 0,1 px nos cortes gerados; no chumbo, as regiões do desenho.</summary>
         public IReadOnlyList<double2[]> Polygons { get; }
 
         /// <summary>Célula-semente no clássico (HTML: celula).</summary>
@@ -38,5 +39,8 @@ namespace Glasswright.Core.Bench.Cuts
 
         /// <summary>Anel do corte radial, contando só os anéis com peças (HTML: anel).</summary>
         public int? Ring { get; }
+
+        /// <summary>Índices das regiões do desenho que formam a peça, no corte de chumbo (HTML: regioes).</summary>
+        public IReadOnlyList<int> Regions { get; }
     }
 }
