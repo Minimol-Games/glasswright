@@ -22,6 +22,7 @@ Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de
 | Necessidade | Ferramenta | Regra |
 |---|---|---|
 | Interagir com o Editor (criar cena/GameObject/asset, configurar, importar, rodar testes, build, ler console) | **Unity CLI** (`unity …`) | Primeira opção sempre. Só escrever script de editor quando o CLI não fizer ou quando o passo precisa ser repetível (ver §9) |
+| Montar cenas e objetos de jogo | **GameObjects e prefabs** montados no Editor | Componentes na cena/prefab, editáveis no Inspector; runtime só instancia prefabs (§10) |
 | Save, conta, integração de plataforma | **Platform Toolkit** | Único caminho de persistência. Atrás de um adaptador (§8) |
 | Juice: feedbacks, animações, efeitos, câmera, som de feedback | **Feel** (`MMF_Player`) | Padrão para todo game feel |
 | Animação que o Feel não cobre | **DOTween** | Sempre embrulhado num componente configurável pelo Inspector (§6) |
@@ -68,8 +69,8 @@ Assets/
     UI/                    UXML, USS, PanelSettings, temas
     Audio/                 Recipes/ (receitas extraídas), Baked/ (wavs gerados), mixers, configurações do MMSoundManager
     Localization/          tabelas e locales
-    Scenes/
-    Prefabs/
+    Scenes/                só instâncias de prefab (§10)
+    Prefabs/               House/<Cômodo>/, Bench/, Characters/, UI/, Props/, Shared/ (§10)
     Tests/
       EditMode/            Glasswright.Core.Tests, Glasswright.Framework.Tests …  (includePlatforms: Editor)
       PlayMode/            Glasswright.PlayMode.Tests
@@ -114,7 +115,7 @@ Editor → qualquer um        Tests → o assembly testado
 - Nada de alocação por frame em `Update` de caminhos quentes (bancada, mapa vivo, partículas).
 
 ### Arquitetura (sem framework de DI)
-- **Composition root** no `App` (`GameBootstrap`): cria o estado, os serviços e injeta por construtor (classes C#) ou por método `Init(...)` (MonoBehaviours).
+- **Composition root** no `App` (`GameBootstrap`): cria o estado, os serviços e injeta por construtor (classes C#) ou por método `Init(...)` (MonoBehaviours). Referências entre objetos da cena (câmera, hotspots, `MMF_Player`, âncoras) não passam pelo bootstrap: são `[SerializeField]` ligados no Inspector (§10).
 - **Estado único** `GameState` no `Core`, mutado só por **serviços de regra** (ex.: `OrderService`, `GlassService`, `CalendarService`). Views leem e reagem a **eventos C#** emitidos pelos serviços.
 - MonoBehaviours são **views/adaptadores**: recebem input, chamam serviços, tocam feedbacks. Não guardam regra.
 - Configuração tunável vai para **ScriptableObjects** de dados (gerados do JSON extraído), não para constantes espalhadas.
@@ -157,7 +158,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
   - Foleys, eventos A01–A36 e sons contínuos (`somK`, `somPasta`): um clip por receita. Onde a receita tem aleatoriedade, gerar 3–5 variações.
   - **Vidro:** conjunto de notas pré-geradas por tipo de vidro × tom de cada tema; em runtime o código escolhe a nota pela regra do HTML (altura pelo tamanho, quantizada ao tom).
   - **Música:** cada tema gera **camadas em loop** (stems), **stingers** e **acorde da tônica**, todos com o mesmo bpm e duração de compasso.
-  - Regerar os wavs é um comando de menu repetível; os wavs gerados são commitados (sem LFS por enquanto, ver §14). Nunca editar wav gerado à mão: mudar a receita e regerar.
+  - Regerar os wavs é um comando de menu repetível; os wavs gerados são commitados (sem LFS por enquanto, ver §15). Nunca editar wav gerado à mão: mudar a receita e regerar.
 - **Reprodução e mix (runtime): Feel.** `MMSoundManager` com as faixas do HTML (geral, música, efeitos/SFX, UI, ambiente + faixa personalizada `musicaPausa`). Volumes, mudo e mudo fora de foco pelas faixas. Ducking por fade de faixa ou snapshot do mixer. Variação de altura, pan estéreo e filtros pelos feedbacks do Feel. Som ligado a um feedback mora no `MMF_Player`.
 - **Música adaptativa (runtime):** um player nosso pequeno (`Glasswright.Audio`) inicia as camadas juntas com `AudioSource.PlayScheduled` no `AudioSettings.dspTime`, liga/desliga camadas pelo progresso (o `progresso()` do HTML) e agenda stinger/acorde no próximo tempo. Ele toca pela faixa de música do Feel.
 - Desaceleração da corda do gramofone: fade de altura da faixa de música (desvio registrado: baixa o tom junto com o andamento).
@@ -190,13 +191,71 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 - Operações no Editor passam pelo **Unity CLI** (`unity command …`, `unity recompile`, `unity test`, `unity build`, `unity status`). Agentes carregam a skill `unity-cli` antes.
 - Antes de considerar uma tarefa pronta: `unity recompile` sem erros e console sem warnings novos.
-- **Script de editor só quando:** (a) o CLI não faz a operação; ou (b) o passo precisa ser repetido de forma determinística (importadores JSON → ScriptableObject, geradores de tabelas de localização, validadores de projeto, menus de build de dados).
+- **Script de editor só quando:** (a) o CLI não faz a operação; ou (b) o passo precisa ser repetido de forma determinística (importadores JSON → ScriptableObject, geradores de prefabs a partir de dados, geradores de tabelas de localização, validadores de projeto, menus de build de dados).
+- Script de editor que monta prefabs ou cenas **salva o asset** e termina ali; nunca é um atalho para montar a cena em runtime (§10).
 - Scripts de editor ficam em `Assets/_Glasswright/Editor/` (asmdef Editor-only), nunca em pastas de runtime.
 - Nada de script "descartável" commitado para uma operação pontual feita pelo CLI.
 
 ---
 
-## 10. TDD e testes
+## 10. Cenas e prefabs
+
+O jogo é montado **no Editor**, com GameObjects e componentes salvos em prefabs e cenas. Assim uma pessoa abre o arquivo, vê tudo na Hierarchy e ajusta no Inspector, sem ler código. Prefabs pequenos também dividem o trabalho em arquivos separados, e pessoas e agentes editam em paralelo sem conflito de cena.
+
+### Construção
+- **Nada de montar estrutura em runtime.** Script de jogo não cria hierarquia com `new GameObject`, `AddComponent` ou objetos gerados em `Awake`/`Start`. Câmeras, luzes, hotspots, colisores, `MMF_Player`, `UIDocument` e pontos de ancoragem já estão no prefab, configurados no Inspector.
+- **Conteúdo que vem de dados só instancia prefabs.** Peças da bancada, cômodo do cliente (C07), alfinetes do mapa, etiquetas do muro, moedas da lata, partículas do pool (A03): o runtime instancia um prefab pronto e o preenche com dados. A variação vem de Prefab Variants ou de dados, nunca de componentes acrescentados por código.
+- **Malha procedural mora num prefab.** Janela com a silhueta real, massa, pano, lençóis, cookie do vitral: um componente gera a malha ou a textura, mas o GameObject, o material, o colisor e os parâmetros ficam no prefab, editáveis.
+- **Prefab gerado de dados** (ex.: um por desenho de vitral) sai de um script de editor repetível (§9). Ajuste nele entra no gerador ou numa Prefab Variant, para não se perder ao regerar.
+
+### Cenas
+- A cena contém **só instâncias de prefab** (cômodos, sistemas, câmera, luz global, `GameBootstrap`), mais objetos vazios de organização. Um objeto com componente de jogo solto na cena vira prefab.
+- Editar uma cena é adicionar, remover ou posicionar instâncias e ligar referências entre elas. Mudança de conteúdo vai para o prefab.
+
+### Organização dos prefabs
+
+```
+Prefabs/
+  House/
+    Shop/          Room_Shop (aninha as estações), Station_Calendar, Station_Tin…
+    Workshop/      Room_Workshop, Station_Bench, Station_GlassRack…
+    Yard/          Room_Yard, Station_Gate, Prop_Cart…
+    ClientRooms/   base do cômodo do cliente + variantes (Kitchen, Parlour, Chapel)
+  Bench/           Piece, Board, ferramentas da bancada
+  Characters/      Character_Lucy, Character_Hale…
+  UI/              Screen_GlassCo, Screen_Notebook, Hud… (UIDocument + controlador)
+  Props/           Prefab Variants dos modelos Kenney (§14), um por modelo usado
+  Shared/          o que mais de uma área usa: Hotspot, Lamp, Fx_Dust…
+```
+
+- **Aninhados:** cômodo → estação → objeto. Cada estação (um hotspot com verbo) é um prefab próprio, para duas tarefas em estações diferentes não tocarem o mesmo arquivo.
+- **Variação é Prefab Variant**, nunca cópia de prefab.
+- **Nomes** em inglês, PascalCase, com prefixo do papel: `Room_`, `Station_`, `Prop_`, `Character_`, `Screen_`, `Fx_`. Termos do glossário (§5).
+
+### Edições: no prefab, não na instância
+- Toda mudança é feita **no asset do prefab** (Prefab Mode), no nível mais fundo que faz sentido: mudança de uma estação vai no prefab da estação, não no cômodo nem na cena.
+- **Overrides permitidos** numa instância: o transform da raiz e referências a objetos de fora do prefab (cena ou prefab pai).
+- Qualquer outro override só quando o valor vale **apenas para aquela instância**, e o PR explica por quê. Se vale para todas, aplicar no prefab (*Apply*); se vale para um grupo, criar uma Prefab Variant.
+- Antes de commitar, conferir os overrides de cada instância tocada e reverter os acidentais.
+- Nunca desempacotar (*Unpack*) uma instância.
+
+### Referências
+- Entre objetos (câmera, hotspot, `MMF_Player`, âncoras, `UIDocument`): `[SerializeField] private` ligado no Inspector, dentro do próprio prefab sempre que der. Referência que cruza prefabs é ligada no prefab pai ou na cena.
+- Estado e serviços do `Core`: injetados pelo `GameBootstrap` por `Init(...)` (§5). Nunca procurados em runtime.
+
+### Trabalho em paralelo
+- Cada tarefa declara, no início e no corpo do PR, quais **cenas e prefabs** vai editar ([FLUXO-GIT §4.1](FLUXO-GIT.md#41-pull-requests)).
+- **Um dono por arquivo:** dois PRs abertos não editam o mesmo prefab ou cena. Antes de editar, confira nos PRs abertos; se o arquivo já está em outro, combine ou espere.
+- Uma cena por PR sempre que possível, de preferência num PR só para ela ([FLUXO-GIT §6.3](FLUXO-GIT.md#63-regras)).
+
+### Ferramentas
+- Agentes criam e editam cenas e prefabs pelo **Unity CLI** (ou pelo MCP do Editor), em Prefab Mode, salvando o asset.
+- **Nunca editar à mão o YAML** de `.unity`, `.prefab` ou `.asset`.
+- Script de editor só nos casos do §9.
+
+---
+
+## 11. TDD e testes
 
 - Ciclo **vermelho → verde → refatorar**. O teste vem no mesmo commit ou antes do código que ele cobre.
 - **EditMode** (rápido, padrão): todo o `Core` (regras, economia, calendário, cortes, save/migração), lógica pura do `Framework`, render do sintetizador, importadores.
@@ -208,7 +267,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ---
 
-## 11. UI Toolkit
+## 12. UI Toolkit
 
 - Uma tela = um `UXML` + `USS` + um controlador C# em `Glasswright.UI` (`OrderNotebookScreen`, `GlassCoScreen`…).
 - Tradução do HTML: estrutura DOM → UXML, CSS → USS (variáveis `--gw-*` viram variáveis USS no tema), mantendo nomes de classe do HTML quando ajudar a cruzar (`gw-papel`, `gw-tinta`).
@@ -220,7 +279,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ---
 
-## 12. Localização
+## 13. Localização
 
 - Tabelas: `UI`, `Dialogue`, `Letters`, `Tutorial`, `Glass`, `System` (ajustar se necessário).
 - Chave = id estável extraído do HTML (hash do `GW_TX`/`textos.json`) + nome legível no comentário da entrada.
@@ -229,7 +288,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ---
 
-## 13. Arte (Kenney)
+## 14. Arte (Kenney)
 
 - Modelos Kenney em `Assets/Prototype_Assets/Kenney_<Kit>/`, importados como estão; variações em prefabs/materiais nossos, nunca editando o original.
 - `Docs/correspondencia-kenney.md`: tabela estação/objeto do HTML → modelo Kenney (ou procedural), com posição, escala e caixa de clique do HTML.
@@ -237,7 +296,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ---
 
-## 14. Git
+## 15. Git
 
 - Repositório novo; `Ref/` (HTML, bundle, zips) fica **fora** do repo (`.gitignore`).
 - **Sem Git LFS por enquanto.** Binários (modelos, texturas, áudio, fontes, DLLs) entram no Git normal, marcados como `binary` no `.gitattributes`. Reavaliar quando o tamanho do repositório pesar.
@@ -250,7 +309,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ---
 
-## 15. Definição de pronto (por feature)
+## 16. Definição de pronto (por feature)
 
 - [ ] Testes (EditMode e/ou PlayMode) escritos antes e verdes
 - [ ] Números e textos conferidos com o HTML (golden ou print de referência)
@@ -258,6 +317,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 - [ ] Textos via Localization nas 3 línguas
 - [ ] Respeita movimento reduzido e opções de acessibilidade relevantes
 - [ ] Estado salvo e recarregado corretamente
+- [ ] Objetos em prefabs editáveis no Inspector, cena só com instâncias, sem overrides além de transform e referências (ou justificados no PR)
 - [ ] `unity recompile` limpo, sem warnings novos
 - [ ] Desvio, se houver, registrado em `Docs/desvios.md`
 - [ ] Checklist de paridade do plano atualizado (ID marcado)
@@ -266,6 +326,7 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## Histórico
 
+- 02/12/2026 · nova §10 (Cenas e prefabs): tudo montado no Editor em prefabs editáveis, runtime só instancia prefabs, cena só com instâncias, edições no prefab e não na instância, um dono por prefab/cena por PR. Seções seguintes renumeradas (TDD passa a §11, Definição de pronto a §16).
 - 01/12/2026 · plataformas atuais: PC Windows, Steam e Steam Deck (§3); Mobile e Web adiados. Save por plataforma no §8 (Platform Toolkit local no PC e Steam; time com Unity Pro).
 - 01/12/2026 · regra de animação em `Docs/ANIMACAO.md` (os 12 princípios de animação aplicados ao projeto, com checklist de PR), referenciada no §6.
 - 01/12/2026 · fluxo do Git em `Docs/FLUXO-GIT.md`: Git flow (`main`/`develop`/branches de tarefa) e Conventional Commits em português com rodapé `Feature:`, no lugar das branches por fase.

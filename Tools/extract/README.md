@@ -1,6 +1,6 @@
 # Tools/extract · extração do HTML de referência
 
-Scripts Node que abrem o jogo HTML (`../Ref/26-nova-demo-v10.3.html`, fora do repositório) num navegador headless e exportam dados, textos e assets para dentro do projeto Unity. A saída é **gerada**: nunca editar à mão, sempre rodar de novo (CONVENCOES §10).
+Scripts Node que abrem o jogo HTML (`../Ref/26-nova-demo-v10.3.html`, fora do repositório) num navegador headless e exportam dados, textos e assets para dentro do projeto Unity. A saída é **gerada**: nunca editar à mão, sempre rodar de novo (CONVENCOES §11).
 
 O navegador é o Edge ou o Chrome já instalados, via `playwright-core` (nada de navegador é baixado). Para outro caminho, defina `GW_BROWSER`. Para outro HTML, `GW_HTML`.
 

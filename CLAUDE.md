@@ -7,6 +7,7 @@ Plano, inventário de features (IDs) e fases: @Docs/PORTE-UNITY-PLANO.md
 
 Lembretes rápidos:
 - Interação com o Editor pelo Unity CLI (carregue a skill `unity-cli`); script de editor só nos casos de CONVENCOES §9.
+- Cenas e objetos montados no Editor em prefabs (CONVENCOES §10): runtime só instancia prefabs, cena só com instâncias, edite o prefab e não a instância, confira nos PRs abertos se o prefab/cena já tem dono.
 - TDD: teste primeiro, EditMode para o Core, PlayMode para integração.
 - Juice com Feel; DOTween só em componente configurável; UI só com UI Toolkit.
 - Antes de criar ou ajustar qualquer animação, leia e siga @Docs/ANIMACAO.md (12 princípios + checklist no PR).
