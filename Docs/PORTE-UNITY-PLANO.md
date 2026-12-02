@@ -195,9 +195,10 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 
 **Checkpoint:** testes golden verdes; a simulação chega ao dia 10 com **595 xelins**, como o `auto3.js`.
 
-### Fase 2 · Framework de runtime (A01–A10, A13)
-- Tween com dono e flush, Juice, partículas, câmera com tweens, picking com tolerância em tela, foco direcional, outline URP, gestos contínuos, camadas de input, leitura de texto (GWLE), cursor, movimento reduzido, localização ligada, áudio base (buses).
+### Fase 2 · Framework de runtime (A01, A04–A10, A13)
+- Camadas de input, leitura de texto (GWLE), picking com tolerância em tela, foco direcional, outline URP, gestos contínuos, cursor, movimento reduzido, localização ligada, áudio base (buses).
 - Uma cena de teste com hotspots e legendas.
+- **Tweens e Juice (A02, A03) ficam para a Fase 4**, depois do dia 1 jogável (decisão de 02/12/2026). Até lá câmera e objetos trocam de lugar por corte, sem tween, e não há feedbacks do Feel; a câmera conta como sempre parada para o dono do clique (A04).
 
 **Checkpoint:** cena de teste navegável por mouse, teclado e gamepad, nas 3 línguas.
 
@@ -214,8 +215,9 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 2. Estações/hotspots com verbos e regras de visibilidade; lençóis; gato; lata; calendário; placa.
 3. Telas: correio (com texturas de carta), mapa (+ mapa vivo), visita, medição, instalação (massa, pano, revelação), cômodo do cliente gerado, caixote (martelo e carimbo), descarga, gramofone, memórias, caderno 3D, charrete/égua/muro.
 4. Integração com a bancada (abrir/fechar com a câmera descendo à mesa).
+5. **Depois do dia 1 jogável: tweens com dono e flush (A02) e Juice (A03)**: componentes de tween do `Framework/Tweening/` (câmera entre cômodos e telas, arco de objeto levado à mão), feedbacks do Feel (squash, pop, balanço, hit-stop, tremor, vibração, carimbo), pool de partículas e a máquina de escrever. Entram nos cômodos e telas já montados, trocando os cortes; a bancada (Fase 3) recebe os seus feedbacks na mesma etapa.
 
-**Checkpoint:** **dia 1 inteiro jogável** (carta da Ada → E01 → entrega); depois os dias 1–10 com UI provisória.
+**Checkpoint:** **dia 1 inteiro jogável** (carta da Ada → E01 → entrega), primeiro sem tweens e Juice e depois com eles; em seguida os dias 1–10 com UI provisória.
 
 ### Fase 5 · Telas de papel, HUD e meta (E01–E13)
 - Palco de papel, Glass Co., registro da estante, discos, ferramentas, estante de pranchas, caderno (4 abas), cartões de ferramenta, pasta da galeria, HUD, pausa/opções, calendário, confirmações, Gazeta, cena final.
@@ -269,5 +271,6 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 3. **Código morto removido.** Não entram: caco azul (I-11), cavalete V23 (variantes A/B/C), descarga manual, loja 3D A/B/C da v7, lista de desejos, pedidos da cidade (`PEDOFF`), painel GWVAR e notas de dev.
 4. **Persistência corrigida, via Unity Platform Toolkit.** Todo o estado (incluindo `prs`, `desp`, `vidHale`, `recibos`, `wish`… que o HTML não salva) entra no save. Um save único, versionado, com migração. Sem importador do save do HTML.
 5. **Repositório novo**, separado do bundle. O HTML e o bundle ficam como referência fora do repo (ou só o `.html` em `Ref/`).
+6. **Tweens e Juice (A02, A03) depois do jogo rodando** (02/12/2026): saem da Fase 2 e entram na Fase 4, depois do dia 1 jogável, quando dá para ver e afinar cada efeito em cômodos e telas de verdade.
 
 A divergência 170 × 180 (R9) não existe: 170 é a base e a estreia soma +10.
