@@ -1,4 +1,5 @@
 using System;
+using UnityEngine.Localization;
 
 namespace Glasswright.Framework.Reading
 {
@@ -12,6 +13,9 @@ namespace Glasswright.Framework.Reading
 
         /// <summary>Último texto da sequência: a dica diz "fechar" (a.ultima).</summary>
         public bool Last { get; set; }
+
+        /// <summary>O texto, na língua atual; a apresentação acompanha a troca de língua.</summary>
+        public LocalizedString Body { get; set; }
 
         /// <summary>Digitação em curso, se houver (a.cur).</summary>
         public ITypewriter Typewriter { get; set; }

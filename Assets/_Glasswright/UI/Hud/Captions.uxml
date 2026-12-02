@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/Captions.uss" />
+    <ui:VisualElement name="hud" class="gw-hud" picking-mode="Ignore">
+        <ui:Label name="verb" class="gw-verb" picking-mode="Ignore" />
+        <ui:VisualElement name="caption" class="gw-caption">
+            <ui:Label name="caption-text" class="gw-caption__text" enable-rich-text="true" picking-mode="Ignore" />
+            <ui:Label name="caption-hint" class="gw-caption__hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
