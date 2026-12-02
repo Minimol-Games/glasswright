@@ -60,4 +60,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |
 | Vidro fiado | `RepairResult.GlassOnCredit` | bilhete do Sr. Hale no `arruma` | |
 | Disco pedido | `RecordOrder` | `discos.ped` | chega pela agenda em 2 dias |
+| Bilhete da Ada (no caderno) | `Notes` | `bil` | |
+| Recibo | `Receipts` | `recibos` | |
+| Nível de ferramentas | `ToolLevel` | `ferrNiv` | vitrais que passaram pela bancada |
+| Jogador roteirizado | `ScriptedPlayer` (testes) | `tests/v10/auto3.js` | |
 | Estado do jogo | `GameState` | `de` + `f.s` | |
