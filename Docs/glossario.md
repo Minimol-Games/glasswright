@@ -37,6 +37,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Grade (do corte clássico) | `Grid` | `info.grade`, `cols`/`rows` | colunas × linhas de células |
 | Célula | `Cell` | `celula` | índice `linha·colunas + coluna`; a peça guarda a célula-semente |
 | Aba (do encaixe) | `Tab` | `abas`, `Ps` | lingueta das bordas internas do clássico |
+| Anel (do corte radial) | `Ring` | `anel`, `info.aneis` | coroa de setores em volta do centro; o anel 0 é o miolo |
 | Figura (peça figurativa) | `Figure`, `FigureSet` | `figura`, `FTQ_FIG`, `ftq_figPts`, `FTQ_FIG_VITRAL` | estrela, folha, coração…; no clássico com mesa.figuras ligada, um bloco 2×2 vira 3 peças em volta da figura |
 | Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
 | Chumbo | `Lead` | `chumbo` | |

@@ -14,9 +14,6 @@ namespace Glasswright.Core.Tests.Bench
     /// </summary>
     public sealed class ClassicCutTests
     {
-        /// <summary>Os polígonos saem arredondados a 0,1 (Ra/Y1); a tolerância só absorve a leitura do JSON.</summary>
-        private const double Tolerance = 1e-6;
-
         private static IEnumerable<GoldenCutCase> Cases() => GoldenCuts.Cases("classico");
 
         [TestCaseSource(nameof(Cases))]
@@ -75,26 +72,6 @@ namespace Glasswright.Core.Tests.Bench
                 CollectionAssert.AreEqual(a.Pieces[i].Polygons[0], b.Pieces[i].Polygons[0]);
         }
 
-        private static void AssertPiece(JObject e, CutPiece p, int i)
-        {
-            Assert.AreEqual((int)e["celula"]!, p.Cell, $"peça {i}: célula");
-            Assert.AreEqual((int?)e["abas"], p.Tabs, $"peça {i}: abas");
-            Assert.AreEqual((int)e["retos"]!, p.StraightEdges, $"peça {i}: bordas retas");
-            Assert.AreEqual((string)e["figura"], p.Figure, $"peça {i}: figura");
-
-            var polys = (JArray)e["polys"]!;
-            Assert.AreEqual(polys.Count, p.Polygons.Count, $"peça {i}: polígonos");
-            for (var k = 0; k < polys.Count; k++)
-            {
-                var flat = polys[k].Select(v => (double)v).ToArray();
-                var pts = p.Polygons[k];
-                Assert.AreEqual(flat.Length / 2, pts.Length, $"peça {i}: pontos do polígono {k}");
-                for (var j = 0; j < pts.Length; j++)
-                {
-                    Assert.AreEqual(flat[2 * j], pts[j].x, Tolerance, $"peça {i}: x do ponto {j}");
-                    Assert.AreEqual(flat[2 * j + 1], pts[j].y, Tolerance, $"peça {i}: y do ponto {j}");
-                }
-            }
-        }
+        private static void AssertPiece(JObject e, CutPiece p, int i) => GoldenCuts.AssertPiece(e, p, i);
     }
 }
