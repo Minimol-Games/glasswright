@@ -52,5 +52,37 @@ namespace Glasswright.Core.Tests.Support
             var split = HtmlData.House["VIDSPLIT"]![orderId];
             return GlassRules.Need(GlassRules.WindowArea(w, h), split == null ? null : HtmlData.Amounts(split));
         }
+
+        public IReadOnlyDictionary<string, int> FamilyPrices => HtmlData.FamilyPrices();
+
+        /// <summary>HTML: __gwX.z1 — número de peças, tirado dos valores dourados (Golden/pieces.json).</summary>
+        public int PieceCount(string stainedGlass, string cut, int size, string scale)
+        {
+            foreach (var c in Golden.Cases("pieces", "pieces"))
+                if (c.Args[0].Value<string>() == stainedGlass && c.Args[1].Value<string>() == cut &&
+                    c.Args[2].Value<int>() == size && c.Args[3].Value<string>() == scale)
+                    return c.Result.Value<int>();
+            throw new KeyNotFoundException($"peças de {stainedGlass}|{cut}|{size}|{scale} fora dos dourados");
+        }
+
+        /// <summary>HTML: NV.galSplit — a repartição da primeira encomenda (na ordem do VIDSPLIT) com esse vitral.</summary>
+        public GlassAmounts GallerySplit(string stainedGlass)
+        {
+            foreach (var p in ((JObject)HtmlData.House["VIDSPLIT"]!).Properties())
+            {
+                var order = HtmlData.Orders[p.Name];
+                if (order != null && order["vitral"]!.Value<string>()!.ToUpperInvariant() == stainedGlass.ToUpperInvariant())
+                    return HtmlData.Amounts(p.Value);
+            }
+            return null;
+        }
+
+        /// <summary>Preço de venda na Glass Co. (GWL8.FERR, Data/Html/pt-BR/glassco.json); 0 para o estojo da Ada.</summary>
+        public int ToolPrice(string toolId)
+        {
+            foreach (var t in HtmlData.Load("pt-BR/glassco.json")["tools"]!)
+                if (t.Value<string>("id") == toolId) return t["preco"]?.Type == JTokenType.Integer ? t.Value<int>("preco") : 0;
+            return 0;
+        }
     }
 }

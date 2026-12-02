@@ -23,6 +23,10 @@ namespace Glasswright.Core.Tests.Flow
                 ["deliver"] = (s, a) => OrderFlow.Deliver(s, HtmlContent.Instance, a[0].Value<string>()),
                 ["virarDia"] = (s, a) => DayFlow.TurnDay(s, HtmlContent.Instance),
                 ["vidChega"] = (s, a) => GlassFlow.ArriveOrdered(s),
+                ["galLevar"] = (s, a) => GalleryFlow.Take(s, HtmlContent.Instance, new BoardRequest(
+                    a[0]["vitral"]!.Value<string>(), a[0]["corte"]!.Value<string>(), a[0]["tamanho"]!.Value<int>(), a[0]["escala"]!.Value<string>()),
+                    quickOrderIfShort: false),
+                ["galCaixoteFim"] = (s, a) => GalleryFlow.Pack(s),
             };
 
         private static IEnumerable<TestCaseData> Cases()

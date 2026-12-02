@@ -19,8 +19,11 @@ namespace Glasswright.Core.Tests.Support
             "de.coins", "de.accepted", "de.measured", "de.built", "de.panels", "de.lit", "de.shipped", "de.installed",
             "de.cur", "de.kind", "de.mail", "de.mailDone", "de.o", "de.pend", "de.thanksQ", "de.wall", "de.sheets",
             "de.hour", "de.beat", "de.adaPostal", "de.haleCartao", "de.galLib", "de.lojaDia", "de.desp", "de.vid",
-            "fs.dia", "fs.prestigio",
+            "de.gal", "de.prs", "de.galN", "de.vidHale",
+            "fs.dia", "fs.prestigio", "fs.galJa", "fs.galVit",
         };
+
+        private static readonly string[] BoardStages = { "cartao", "montado", "caixote" };
 
         private static readonly string[] Panels = { "none", "mesa", "patio", "caixote", "carroca", "inst" };
         private static readonly string[] Stages = { null, "carta", "aceita", "medida", "montada", "entregue" };
@@ -51,7 +54,13 @@ namespace Glasswright.Core.Tests.Support
                 HaleCardSent = Truthy(de["haleCartao"]),
                 GalleryUnlocked = Truthy(de["galLib"]),
                 ShopOpenDay = de["lojaDia"]?.Type == JTokenType.Integer ? de.Value<int>("lojaDia") : (int?)null,
+                GalleryShipments = de.Value<int?>("galN") ?? 0,
+                GlassCoAccount = Truthy(de["vidHale"]),
+                ActiveBoard = de["gal"] is JObject gal ? Board(gal) : null,
             };
+            foreach (var b in Items(de["prs"])) s.BoardRack.Add(Board((JObject)b));
+            foreach (var p in Props(fs["galJa"])) s.GallerySold[p.Name] = p.Value.Value<int>();
+            foreach (var p in Props(fs["galVit"])) s.GalleryShownDesigns.Add(p.Name);
 
             foreach (var p in Props(de["o"])) s.Orders[p.Name] = (OrderStage)System.Array.IndexOf(Stages, p.Value.Value<string>());
             foreach (var p in Props(de["sheets"])) s.Sheets[p.Name] = p.Value.Value<int>();
@@ -60,7 +69,7 @@ namespace Glasswright.Core.Tests.Support
             foreach (var p in Items(de["pend"])) s.Pending.Add(new PendingPayment
             {
                 OrderId = p.Value<string>("eid"), Total = p.Value<int?>("total") ?? 0, Mailed = p.Value<bool?>("mailed") ?? false,
-                Gallery = Truthy(p["gal"]), Parts = Parts(p["partes"]),
+                Gallery = Truthy(p["gal"]), Parts = Parts(p["partes"]), RecordsOnly = p.Value<string>("eco") == "recordes",
             });
             foreach (var t in Items(de["thanksQ"])) s.ThanksQueue.Add(new ThanksNote
             {
@@ -114,7 +123,12 @@ namespace Glasswright.Core.Tests.Support
                     ["stock"] = Amounts(s.Glass.Stock), ["pedido"] = Amounts(s.Glass.Ordered), ["carga"] = Amounts(s.Glass.Cargo),
                     ["guard"] = new JArray(s.Glass.Guarded), ["semV"] = s.Glass.AcceptedWithoutGlass, ["teveFalta"] = s.Glass.HadShortage,
                 },
+                ["de.gal"] = s.ActiveBoard == null ? null : BoardJson(s.ActiveBoard),
+                ["de.prs"] = new JArray(s.BoardRack.Select(BoardJson)),
+                ["de.galN"] = s.GalleryShipments, ["de.vidHale"] = s.GlassCoAccount,
                 ["fs.dia"] = s.Day, ["fs.prestigio"] = s.Prestige,
+                ["fs.galJa"] = new JObject(s.GallerySold.Select(kv => new JProperty(kv.Key, kv.Value))),
+                ["fs.galVit"] = new JObject(s.GalleryShownDesigns.Select(v => new JProperty(v, 1))),
             };
             return r;
         }
@@ -128,7 +142,9 @@ namespace Glasswright.Core.Tests.Support
             if (value == null || value.Type == JTokenType.Null || value.Type == JTokenType.Undefined) return Default(key);
             switch (key)
             {
-                case "de.adaPostal": case "de.haleCartao": case "de.galLib": return Truthy(value);
+                case "de.adaPostal": case "de.haleCartao": case "de.galLib": case "de.vidHale": return Truthy(value);
+                case "de.gal": return value is JObject g ? BoardJson(Board(g)) : JValue.CreateNull();
+                case "de.prs": return new JArray(((JArray)value).Select(b => BoardJson(Board((JObject)b))));
                 case "de.vid":
                 {
                     var v = (JObject)value;
@@ -150,8 +166,25 @@ namespace Glasswright.Core.Tests.Support
         {
             "de.desp" => new JObject(), "de.sheets" => new JObject(), "de.o" => new JObject(),
             "de.mail" => new JArray(), "de.pend" => new JArray(), "de.thanksQ" => new JArray(), "de.wall" => new JArray(),
-            "de.adaPostal" => false, "de.haleCartao" => false, "de.galLib" => false,
+            "de.adaPostal" => false, "de.haleCartao" => false, "de.galLib" => false, "de.vidHale" => false,
+            "de.prs" => new JArray(), "de.galN" => 0, "fs.galJa" => new JObject(), "fs.galVit" => new JObject(),
             _ => JValue.CreateNull(),
+        };
+
+        private static GalleryBoard Board(JObject g) => new GalleryBoard
+        {
+            StainedGlass = g.Value<string>("vitral"), Cut = g.Value<string>("corte"), Size = g.Value<int?>("tamanho") ?? 0,
+            Scale = g.Value<string>("escala"), Pieces = g.Value<int?>("pecas") ?? 0,
+            Stage = (BoardStage)System.Math.Max(0, System.Array.IndexOf(BoardStages, g.Value<string>("estado"))),
+            Value = g.Value<int?>("valor") ?? 0, AlreadySold = g.Value<bool?>("ja") ?? false,
+            Need = g["need"] is JObject n ? HtmlData.Amounts(n) : new GlassAmounts(), Debited = Truthy(g["deb"]),
+        };
+
+        private static JObject BoardJson(GalleryBoard b) => new JObject
+        {
+            ["vitral"] = b.StainedGlass, ["corte"] = b.Cut, ["tamanho"] = b.Size, ["escala"] = b.Scale, ["pecas"] = b.Pieces,
+            ["estado"] = BoardStages[(int)b.Stage], ["valor"] = b.Value, ["ja"] = b.AlreadySold,
+            ["need"] = new JObject(b.Need.Families.Select(f => new JProperty(f, b.Need.Get(f)))), ["deb"] = b.Debited,
         };
 
         private static PendingPayment FromPend(JObject p) => new PendingPayment

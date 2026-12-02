@@ -14,5 +14,8 @@ namespace Glasswright.Core.State
 
         /// <summary>Vale da galeria de Bath (gal).</summary>
         public bool Gallery { get; set; }
+
+        /// <summary>Entrega com a economia desligada (eco "recordes"): não vira carta e sai na manhã seguinte.</summary>
+        public bool RecordsOnly { get; set; }
     }
 }
