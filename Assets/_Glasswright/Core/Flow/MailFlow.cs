@@ -48,9 +48,14 @@ namespace Glasswright.Core.Flow
                 {
                     var ids = item.OrderIds ?? new System.Collections.Generic.List<string> { item.OrderId };
                     var paid = s.Pending.Where(p => ids.Contains(p.OrderId)).ToList();
-                    s.Coins += paid.Sum(p => p.Total);
+                    var total = paid.Sum(p => p.Total);
+                    s.Coins += total;
                     foreach (var p in paid.Where(p => !p.Gallery)) s.Receipts[p.OrderId] = p.Total;
                     s.Pending.RemoveAll(p => paid.Contains(p));
+                    // B15: recibo novo nomeia as encomendas; sem recibo, o vale da galeria (HTML: CX.olha).
+                    var receipts = paid.Where(p => !p.Gallery).Select(p => p.OrderId).ToList();
+                    if (receipts.Count > 0) LedgerFlow.Record(s, total, LedgerReason.OrderPayment, receipts);
+                    else LedgerFlow.Record(s, total, paid.Any(p => p.Gallery) ? LedgerReason.GalleryVoucher : LedgerReason.Voucher);
                     break;
                 }
 

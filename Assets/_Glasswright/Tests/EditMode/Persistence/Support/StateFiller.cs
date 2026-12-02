@@ -62,6 +62,18 @@ namespace Glasswright.Persistence.Tests.Support
             return obj;
         }
 
+        private static bool IsGenericSet(Type t, out Type itemType)
+        {
+            foreach (var i in t.GetInterfaces())
+                if (i.IsGenericType && i.GetGenericTypeDefinition() == typeof(ISet<>))
+                {
+                    itemType = i.GetGenericArguments()[0];
+                    return true;
+                }
+            itemType = null;
+            return false;
+        }
+
         private static void AddSample(object container)
         {
             switch (container)
@@ -90,6 +102,9 @@ namespace Glasswright.Persistence.Tests.Support
                 case ISet<string> set:
                     set.Add("V05");
                     set.Add("V02");
+                    return;
+                case IEnumerable when IsGenericSet(container.GetType(), out var itemType):
+                    container.GetType().GetMethod("Add")!.Invoke(container, new[] { Sample(itemType, null) });
                     return;
                 default:
                     throw new NotSupportedException("StateFiller: coleção sem exemplo: " + container.GetType());

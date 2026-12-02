@@ -59,7 +59,9 @@ namespace Glasswright.Core.Flow
                 s.Glass.Ordered ??= new GlassAmounts();
                 s.Glass.Ordered.Set(line.Family, GlassRules.RoundTenth(s.Glass.Ordered.Get(line.Family) + line.SquareMeters));
                 s.GlassCoAccount = true;
-                s.Coins -= LinePrice(c, line);
+                var linePrice = LinePrice(c, line);
+                s.Coins -= linePrice;
+                LedgerFlow.Record(s, -linePrice, LedgerReason.Glass, family: line.Family, squareMeters: line.SquareMeters);
             }
             foreach (var line in lines)
             {
@@ -67,6 +69,7 @@ namespace Glasswright.Core.Flow
                 var price = c.ToolPrice(line.ToolId);
                 if (s.OwnedTools.Contains(line.ToolId) || s.Coins < price) continue;
                 s.Coins -= price;
+                LedgerFlow.Record(s, -price, LedgerReason.Tool, new List<string> { line.ToolId });
                 s.OwnedTools.Add(line.ToolId);
                 if (!s.Package.Contains(line.ToolId)) s.Package.Add(line.ToolId);
             }

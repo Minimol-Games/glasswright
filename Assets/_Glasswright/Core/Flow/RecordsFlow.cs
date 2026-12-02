@@ -60,6 +60,7 @@ namespace Glasswright.Core.Flow
             if (sum > s.Coins) return RecordOrderResult.NotEnoughCoins;
 
             s.Coins -= sum;
+            LedgerFlow.Record(s, -sum, LedgerReason.Records, ids);
             var arrival = ArrivalDay(s, c, s.Day);
             foreach (var id in ids) s.OrderedRecords.Add(new RecordOrder { RecordId = id, ArrivalDay = arrival });
             return RecordOrderResult.Ordered;
