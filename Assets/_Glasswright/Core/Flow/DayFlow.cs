@@ -83,6 +83,7 @@ namespace Glasswright.Core.Flow
             GlassFlow.ArriveOrdered(s);
             var turn = TurnAgenda(s, c);
             s.Day += turn.Skip;
+            RecordsFlow.Arrive(s); // NV.diaAvanca → discoChega: o disco pedido chega na data
 
             var fresh = s.Pending.Where(p => !p.Mailed).ToList();
             foreach (var p in fresh) p.Mailed = true;

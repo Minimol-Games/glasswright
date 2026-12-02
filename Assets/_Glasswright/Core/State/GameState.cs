@@ -21,6 +21,9 @@ namespace Glasswright.Core.State
         /// <summary>Hora do dia: 0 manhã, 1 tarde, 2 noite (de.hour).</summary>
         public int Hour { get; set; }
 
+        /// <summary>A demo terminou: as seis janelas acesas já foram vistas (de.fim).</summary>
+        public bool End { get; set; }
+
         // ---------- dinheiro e prestígio ----------
 
         /// <summary>Xelins na lata (de.coins). O que ainda vem pelo correio fica em <see cref="Pending"/>.</summary>
@@ -142,5 +145,13 @@ namespace Glasswright.Core.State
 
         /// <summary>Ferramentas que já foram ao correio (de.pacoteMail).</summary>
         public List<string> PackagesMailed { get; } = new List<string>();
+
+        // ---------- discos ----------
+
+        /// <summary>Discos no gabinete, o da casa primeiro (de.discos.tem).</summary>
+        public List<string> OwnedRecords { get; } = new List<string>();
+
+        /// <summary>Discos pedidos pelo catálogo, a caminho (de.discos.ped).</summary>
+        public List<RecordOrder> OrderedRecords { get; } = new List<RecordOrder>();
     }
 }

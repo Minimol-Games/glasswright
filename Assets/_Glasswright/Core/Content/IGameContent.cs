@@ -48,5 +48,17 @@ namespace Glasswright.Core.Content
 
         /// <summary>Preço de uma ferramenta na Glass Co.; 0 para o estojo da Ada (GWL8.FERR).</summary>
         int ToolPrice(string toolId);
+
+        /// <summary>O vitral existe (Z2).</summary>
+        bool HasStainedGlass(string stainedGlass);
+
+        /// <summary>Vitral de uma encomenda, em maiúsculas (M2.vitral → V01…).</summary>
+        string OrderStainedGlass(string orderId);
+
+        /// <summary>O disco está à venda na demo (NV.DISCOS: com preço e demo diferente de false).</summary>
+        bool RecordForSale(string recordId);
+
+        /// <summary>Preço do disco no catálogo (NV.DISCOS[].preco).</summary>
+        int RecordPrice(string recordId);
     }
 }
