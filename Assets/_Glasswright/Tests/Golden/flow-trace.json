@@ -358,7 +358,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "arrive",
@@ -538,6 +543,11 @@
         "de.o": {
           "E01": "carta"
         }
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -852,6 +862,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "medir a janela (porta da rua, mapa)",
+        "exits": ["cur"],
+        "incoherences": ["correioVelho:E01"]
       }
     },
     {
@@ -1033,6 +1048,11 @@
       },
       "changes": {
         "de.bil": ["carta","ada.porta"]
+      },
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
       }
     },
     {
@@ -1213,7 +1233,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -1393,7 +1418,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -1609,6 +1639,11 @@
           "mesa": 0,
           "cav": 1
         }
+      },
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
       }
     },
     {
@@ -1789,7 +1824,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -1969,7 +2009,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -2149,7 +2194,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -2337,6 +2387,11 @@
           "mesa": 0,
           "cav": 0
         }
+      },
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
       }
     },
     {
@@ -2517,7 +2572,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -2697,7 +2757,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -3053,6 +3118,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -3487,6 +3557,11 @@
         "de.adaPostal": true,
         "de.haleCartao": 1,
         "fs.dia": 2
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -3715,7 +3790,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidDebit",
@@ -4059,6 +4139,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "medir a janela (porta da rua, mapa)",
+        "exits": ["cur","correio"],
+        "incoherences": ["correioVelho:E02"]
       }
     },
     {
@@ -4279,6 +4364,11 @@
       "changes": {
         "de.lojaVisto": 1,
         "de.haleLido": 1
+      },
+      "derived": {
+        "next": "medir a janela (porta da rua, mapa)",
+        "exits": ["cur","correio"],
+        "incoherences": []
       }
     },
     {
@@ -4499,7 +4589,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -4719,7 +4814,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -4939,7 +5039,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -5159,7 +5264,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -5379,7 +5489,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -5599,7 +5714,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -5819,7 +5939,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -6039,7 +6164,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -6259,7 +6389,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -6479,7 +6614,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -6861,6 +7001,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -7275,6 +7420,11 @@
         "de.beat": 2,
         "de.galLib": 1,
         "fs.dia": 3
+      },
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -7527,7 +7677,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "cartaLida",
@@ -7771,7 +7926,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "cartaLida",
@@ -8015,7 +8175,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "markBil",
@@ -8263,6 +8428,11 @@
       },
       "changes": {
         "de.bil": ["carta","ada.porta","postal","ada.caixote"]
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": []
       }
     },
     {
@@ -8510,7 +8680,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidInit",
@@ -8758,7 +8933,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidInit",
@@ -9006,7 +9186,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidInit",
@@ -9254,7 +9439,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidInit",
@@ -9575,6 +9765,11 @@
           },
           "deb": 1
         }
+      },
+      "derived": {
+        "next": "montar o desenho da galeria (mesa)",
+        "exits": ["galeria"],
+        "incoherences": []
       }
     },
     {
@@ -9841,7 +10036,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o desenho da galeria (mesa)",
+        "exits": ["galeria"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -10104,7 +10304,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o desenho da galeria (mesa)",
+        "exits": ["galeria"],
+        "incoherences": []
+      }
     },
     {
       "op": "galDone",
@@ -10372,7 +10577,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o desenho da galeria (mesa)",
+        "exits": ["galeria"],
+        "incoherences": []
+      }
     },
     {
       "op": "galCaixoteFim",
@@ -10652,6 +10862,11 @@
           },
           "deb": 1
         }
+      },
+      "derived": {
+        "next": "despachar o caixote para Bath (charrete)",
+        "exits": ["galeria"],
+        "incoherences": []
       }
     },
     {
@@ -10915,7 +11130,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "despachar o caixote para Bath (charrete)",
+        "exits": ["galeria"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidChega",
@@ -11363,6 +11583,11 @@
         ],
         "de.beat": 3,
         "fs.dia": 4
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -11636,7 +11861,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidDebit",
@@ -12022,6 +12252,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": ["correioVelho:E03"]
       }
     },
     {
@@ -12277,7 +12512,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -12532,7 +12772,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -12787,7 +13032,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -13042,7 +13292,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -13297,7 +13552,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -13552,7 +13812,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -13807,7 +14072,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -14062,7 +14332,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -14317,7 +14592,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -14572,7 +14852,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "depart",
@@ -14954,7 +15239,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "despachar com o Sr. Tobin (pátio)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -15358,6 +15648,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -15845,6 +16140,11 @@
         ],
         "de.beat": 4,
         "fs.dia": 5
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -16130,7 +16430,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidDebit",
@@ -16533,6 +16838,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "medir a janela (porta da rua, mapa)",
+        "exits": ["cur"],
+        "incoherences": ["correioVelho:E05"]
       }
     },
     {
@@ -16806,7 +17116,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -17079,7 +17394,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -17352,7 +17672,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -17625,7 +17950,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -17898,7 +18228,290 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
+    },
+    {
+      "op": "vidSemVResolve",
+      "depth": 0,
+      "args": [],
+      "ret": null,
+      "before": {
+        "de": {
+          "coins": 280,
+          "accepted": true,
+          "measured": true,
+          "built": false,
+          "panels": "none",
+          "lit": false,
+          "shipped": false,
+          "installed": false,
+          "paid": false,
+          "stock": {},
+          "disc": 0,
+          "wound": true,
+          "visited": {
+            "frente": true,
+            "oficina": true,
+            "patio": true
+          },
+          "cur": "E05",
+          "kind": "cidade",
+          "mail": [],
+          "mailDone": true,
+          "o": {
+            "E01": "entregue",
+            "E02": "entregue",
+            "E03": "entregue",
+            "E05": "medida"
+          },
+          "pend": [],
+          "thanksQ": [
+            {
+              "eid": "E03",
+              "wait": false
+            }
+          ],
+          "wall": [
+            {
+              "t": "foto",
+              "eid": "E01"
+            },
+            {
+              "t": "foto",
+              "eid": "E02"
+            }
+          ],
+          "bil": ["carta","ada.porta","postal","ada.caixote"],
+          "sheets": {
+            "vit": 0,
+            "quadro": 0,
+            "mem": 0,
+            "mesa": 0,
+            "cav": 0
+          },
+          "ftue": 2,
+          "hour": 1,
+          "fim": false,
+          "cacoSeen": false,
+          "reps": {
+            "vis": 2,
+            "med": 3,
+            "cx": 3,
+            "inst": 2
+          },
+          "desp": {
+            "E01": 1,
+            "E02": 2,
+            "E03": 4
+          },
+          "discos": {
+            "tem": ["oficina"],
+            "ped": []
+          },
+          "lista8": null,
+          "ferrNova": null,
+          "ferrCard": null,
+          "ferrNiv": 1,
+          "cadLido": null,
+          "cadCar": [
+            {
+              "id": "hale",
+              "d": 2
+            },
+            {
+              "id": "pembroke",
+              "d": 3
+            },
+            {
+              "id": "lucy",
+              "d": 3
+            }
+          ],
+          "caixa": [
+            {
+              "d": 2,
+              "t": "Vale recebido",
+              "v": 30,
+              "s": 30
+            },
+            {
+              "d": 3,
+              "t": "Vale recebido",
+              "v": 80,
+              "s": 110
+            },
+            {
+              "d": 4,
+              "t": "Galeria Pembroke · vale",
+              "v": 110,
+              "s": 220
+            },
+            {
+              "d": 5,
+              "t": "Vale recebido",
+              "v": 60,
+              "s": 280
+            }
+          ],
+          "ped": {
+            "q": [],
+            "dia": 0,
+            "vid": {}
+          },
+          "vid": {
+            "stock": {
+              "az": 8.8,
+              "rb": 8.8,
+              "am": 8.7,
+              "vd": 9,
+              "cl": 9
+            },
+            "pedido": null,
+            "carga": null,
+            "guard": [],
+            "seen": {}
+          },
+          "beat": 4,
+          "galLib": 1,
+          "galN": 1,
+          "gal": null,
+          "playing": true,
+          "measuredDia": 5,
+          "medG": {
+            "w": "auto",
+            "n": "auto",
+            "f": "auto",
+            "r": "auto"
+          },
+          "cxStamp": null,
+          "justas": {
+            "massa": 2
+          },
+          "lojaDia": 1,
+          "adaPostal": true,
+          "haleCartao": 1,
+          "gwBatidaDia": 5,
+          "recibos": {
+            "E01": {
+              "total": 30,
+              "det": "carta 12, peças 18"
+            },
+            "E02": {
+              "total": 80,
+              "det": "carta 12, peças 43, limpeza 15, nível 10"
+            },
+            "E03": {
+              "total": 60,
+              "det": "carta 12, peças 38, nível 10"
+            }
+          },
+          "lojaVisto": 1,
+          "haleLido": 1,
+          "ocioPrim": 1,
+          "ocioDia": 3,
+          "galDotDia": 3,
+          "galBil": 3,
+          "prs": []
+        },
+        "fs": {
+          "dia": 5,
+          "moedas": 280,
+          "prestigio": 35,
+          "atual": "E05",
+          "encomendas": {
+            "E01": {
+              "estado": "entregue",
+              "tamanho": null,
+              "escala": "real",
+              "pecas": null
+            },
+            "E02": {
+              "estado": "entregue",
+              "tamanho": null,
+              "escala": "real",
+              "pecas": null
+            },
+            "E03": {
+              "estado": "entregue",
+              "tamanho": null,
+              "escala": "real",
+              "pecas": null
+            },
+            "E05": {
+              "estado": "aceita",
+              "tamanho": null,
+              "escala": "real",
+              "pecas": null
+            },
+            "E06": {
+              "estado": "bloqueada",
+              "tamanho": 18,
+              "escala": null,
+              "pecas": null
+            },
+            "E09": {
+              "estado": "bloqueada",
+              "tamanho": 60,
+              "escala": null,
+              "pecas": null
+            },
+            "E04": {
+              "estado": "bloqueada",
+              "tamanho": 108,
+              "escala": null,
+              "pecas": null
+            },
+            "E07": {
+              "estado": "bloqueada",
+              "tamanho": 16,
+              "escala": null,
+              "pecas": null
+            },
+            "E08": {
+              "estado": "bloqueada",
+              "tamanho": 12,
+              "escala": null,
+              "pecas": null
+            },
+            "E10": {
+              "estado": "bloqueada",
+              "tamanho": 31,
+              "escala": null,
+              "pecas": null
+            },
+            "E11": {
+              "estado": "bloqueada",
+              "tamanho": 16,
+              "escala": null,
+              "pecas": null
+            },
+            "E12": {
+              "estado": "bloqueada",
+              "tamanho": 25,
+              "escala": null,
+              "pecas": null
+            }
+          },
+          "galJa": null,
+          "galVit": null,
+          "discos": {
+            "disco": "oficina",
+            "tocando": true,
+            "aleatorio": false
+          }
+        }
+      },
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -18171,7 +18784,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -18444,7 +19062,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -18717,7 +19340,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -18990,7 +19618,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -19263,7 +19896,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -19706,6 +20344,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -20184,6 +20827,11 @@
         "de.hour": 0,
         "de.beat": 5,
         "fs.dia": 6
+      },
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -20490,7 +21138,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "cartaLida",
@@ -20788,7 +21441,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidChega",
@@ -21228,6 +21886,11 @@
         },
         "de.beat": 6,
         "fs.dia": 7
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -21531,7 +22194,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidDebit",
@@ -21962,6 +22630,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": ["correioVelho:E06"]
       }
     },
     {
@@ -22260,7 +22933,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -22558,7 +23236,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -22856,7 +23539,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -23154,7 +23842,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -23452,7 +24145,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -23750,7 +24448,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -24048,7 +24751,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -24346,7 +25054,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -24644,7 +25357,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -24942,7 +25660,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "depart",
@@ -25367,7 +26090,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "despachar com o Sr. Tobin (pátio)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -25823,6 +26551,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -26330,6 +27063,11 @@
         ],
         "de.beat": 7,
         "fs.dia": 8
+      },
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -26660,7 +27398,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "cartaLida",
@@ -26982,7 +27725,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "cartaLida",
@@ -27304,7 +28052,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidChega",
@@ -27812,6 +28565,11 @@
         ],
         "de.beat": 8,
         "fs.dia": 9
+      },
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -28144,7 +28902,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "abrir a carta na correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidDebit",
@@ -28604,6 +29367,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": ["correioVelho:E09"]
       }
     },
     {
@@ -28931,7 +29699,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -29258,7 +30031,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -29585,7 +30363,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -29912,7 +30695,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -30239,334 +31027,12 @@
           }
         }
       },
-      "changes": {}
-    },
-    {
-      "op": "vidSemVResolve",
-      "depth": 0,
-      "args": [],
-      "ret": null,
-      "before": {
-        "de": {
-          "coins": 495,
-          "accepted": true,
-          "measured": true,
-          "built": false,
-          "panels": "none",
-          "lit": false,
-          "shipped": false,
-          "installed": false,
-          "paid": false,
-          "stock": {},
-          "disc": 0,
-          "wound": true,
-          "visited": {
-            "frente": true,
-            "oficina": true,
-            "patio": true
-          },
-          "cur": "E09",
-          "kind": "carta",
-          "mail": [],
-          "mailDone": true,
-          "o": {
-            "E01": "entregue",
-            "E02": "entregue",
-            "E03": "entregue",
-            "E05": "entregue",
-            "E06": "entregue",
-            "E09": "aceita"
-          },
-          "pend": [],
-          "thanksQ": [
-            {
-              "eid": "E03",
-              "wait": false,
-              "mailed": true
-            },
-            {
-              "eid": "E06",
-              "wait": false,
-              "mailed": true
-            }
-          ],
-          "wall": [
-            {
-              "t": "foto",
-              "eid": "E01"
-            },
-            {
-              "t": "foto",
-              "eid": "E02"
-            },
-            {
-              "t": "foto",
-              "eid": "E05"
-            },
-            {
-              "t": "carta",
-              "eid": "E03"
-            },
-            {
-              "t": "carta",
-              "eid": "E06"
-            }
-          ],
-          "bil": ["carta","ada.porta","postal","ada.caixote"],
-          "sheets": {
-            "vit": 0,
-            "quadro": 0,
-            "mem": 0,
-            "mesa": 0,
-            "cav": 0
-          },
-          "ftue": 2,
-          "hour": 0,
-          "fim": false,
-          "cacoSeen": false,
-          "reps": {
-            "vis": 2,
-            "med": 3,
-            "cx": 5,
-            "inst": 3
-          },
-          "desp": {
-            "E01": 1,
-            "E02": 2,
-            "E03": 4,
-            "E05": 5,
-            "E06": 7
-          },
-          "discos": {
-            "tem": ["oficina"],
-            "ped": []
-          },
-          "lista8": null,
-          "ferrNova": null,
-          "ferrCard": null,
-          "ferrNiv": 1,
-          "cadLido": null,
-          "cadCar": [
-            {
-              "id": "hale",
-              "d": 2
-            },
-            {
-              "id": "pembroke",
-              "d": 3
-            },
-            {
-              "id": "lucy",
-              "d": 3
-            },
-            {
-              "id": "ada2",
-              "d": 6
-            },
-            {
-              "id": "bath",
-              "d": 8
-            },
-            {
-              "id": "adaPostal2",
-              "d": 8
-            }
-          ],
-          "caixa": [
-            {
-              "d": 2,
-              "t": "Vale recebido",
-              "v": 30,
-              "s": 30
-            },
-            {
-              "d": 3,
-              "t": "Vale recebido",
-              "v": 80,
-              "s": 110
-            },
-            {
-              "d": 4,
-              "t": "Galeria Pembroke · vale",
-              "v": 110,
-              "s": 220
-            },
-            {
-              "d": 5,
-              "t": "Vale recebido",
-              "v": 60,
-              "s": 280
-            },
-            {
-              "d": 6,
-              "t": "Vale recebido",
-              "v": 130,
-              "s": 410
-            },
-            {
-              "d": 8,
-              "t": "Vale recebido",
-              "v": 85,
-              "s": 495
-            }
-          ],
-          "ped": {
-            "q": [],
-            "dia": 0,
-            "vid": {}
-          },
-          "vid": {
-            "stock": {
-              "az": 8.6,
-              "rb": 9,
-              "am": 9,
-              "vd": 8.8,
-              "cl": 8.8
-            },
-            "pedido": null,
-            "carga": null,
-            "guard": [],
-            "seen": {}
-          },
-          "beat": 8,
-          "galLib": 1,
-          "galN": 1,
-          "gal": null,
-          "playing": true,
-          "measuredDia": 5,
-          "medG": {
-            "w": "auto",
-            "n": "auto",
-            "f": "auto",
-            "r": "auto"
-          },
-          "cxStamp": null,
-          "justas": {
-            "massa": 3
-          },
-          "lojaDia": 1,
-          "adaPostal": true,
-          "haleCartao": 1,
-          "gwBatidaDia": 9,
-          "recibos": {
-            "E01": {
-              "total": 30,
-              "det": "carta 12, peças 18"
-            },
-            "E02": {
-              "total": 80,
-              "det": "carta 12, peças 43, limpeza 15, nível 10"
-            },
-            "E03": {
-              "total": 60,
-              "det": "carta 12, peças 38, nível 10"
-            },
-            "E05": {
-              "total": 130,
-              "det": "carta 12, peças 68, limpeza 20, nível 30"
-            },
-            "E06": {
-              "total": 85,
-              "det": "carta 12, peças 53, nível 20"
-            }
-          },
-          "lojaVisto": 1,
-          "haleLido": 1,
-          "ocioPrim": 1,
-          "ocioDia": 3,
-          "galDotDia": 3,
-          "galBil": 3,
-          "prs": []
-        },
-        "fs": {
-          "dia": 9,
-          "moedas": 495,
-          "prestigio": 80,
-          "atual": "E09",
-          "encomendas": {
-            "E01": {
-              "estado": "entregue",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E02": {
-              "estado": "entregue",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E03": {
-              "estado": "entregue",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E05": {
-              "estado": "entregue",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E06": {
-              "estado": "entregue",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E09": {
-              "estado": "aceita",
-              "tamanho": null,
-              "escala": "real",
-              "pecas": null
-            },
-            "E04": {
-              "estado": "bloqueada",
-              "tamanho": 108,
-              "escala": null,
-              "pecas": null
-            },
-            "E07": {
-              "estado": "bloqueada",
-              "tamanho": 16,
-              "escala": null,
-              "pecas": null
-            },
-            "E08": {
-              "estado": "bloqueada",
-              "tamanho": 12,
-              "escala": null,
-              "pecas": null
-            },
-            "E10": {
-              "estado": "bloqueada",
-              "tamanho": 31,
-              "escala": null,
-              "pecas": null
-            },
-            "E11": {
-              "estado": "bloqueada",
-              "tamanho": 16,
-              "escala": null,
-              "pecas": null
-            },
-            "E12": {
-              "estado": "bloqueada",
-              "tamanho": 25,
-              "escala": null,
-              "pecas": null
-            }
-          },
-          "galJa": null,
-          "galVit": null,
-          "discos": {
-            "disco": "oficina",
-            "tocando": true,
-            "aleatorio": false
-          }
-        }
-      },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -30893,7 +31359,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "montar o vitral na mesa (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -31220,7 +31691,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -31547,7 +32023,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -31874,7 +32355,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "vidSemVResolve",
@@ -32201,7 +32687,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "levar o painel ao pátio (oficina)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "depart",
@@ -32655,7 +33146,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "despachar com o Sr. Tobin (pátio)",
+        "exits": ["cur"],
+        "incoherences": []
+      }
     },
     {
       "op": "clearSheet",
@@ -33147,6 +33643,11 @@
             "pecas": null
           }
         }
+      },
+      "derived": {
+        "next": "virar a folha no calendário (loja)",
+        "exits": ["dia"],
+        "incoherences": ["curEntregue"]
       }
     },
     {
@@ -33660,6 +34161,11 @@
         ],
         "de.beat": 9,
         "fs.dia": 10
+      },
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
       }
     },
     {
@@ -34011,7 +34517,12 @@
           }
         }
       },
-      "changes": {}
+      "changes": {},
+      "derived": {
+        "next": "ler a correspondência (mesa da loja)",
+        "exits": ["correio"],
+        "incoherences": []
+      }
     }
   ]
 }

@@ -63,8 +63,15 @@ function installHooks(traced, safeSrc) {
         finally {
           depth--;
           const changes = diff(before, snap());
-          // Chamadas de topo levam o estado de antes: cada uma vira um caso de teste isolado do Core.
-          log.push({ op: name, depth: d, args: safe(args), ret: ret && typeof ret.then === "function" ? "<promise>" : safe(ret), err, before: d === 0 ? before : undefined, changes });
+          // Chamadas de topo levam o estado de antes (cada uma vira um caso de teste isolado do Core) e o que o HTML
+          // deriva do estado de depois: próximo passo, saídas possíveis e incoerências (A12, B11).
+          let derived;
+          if (d === 0) {
+            try {
+              derived = { next: NV.proximoPasso().curto, exits: NV.saida().map((q) => q.k), incoherences: NV.incoerencias() };
+            } catch (e) { derived = { error: String(e && e.message || e) }; }
+          }
+          log.push({ op: name, depth: d, args: safe(args), ret: ret && typeof ret.then === "function" ? "<promise>" : safe(ret), err, before: d === 0 ? before : undefined, changes, derived });
         }
         return ret;
       };
