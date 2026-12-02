@@ -77,6 +77,16 @@ namespace Glasswright.Core.Tests.Support
             return null;
         }
 
+        public bool HasStainedGlass(string stainedGlass) => HtmlData.Windows[stainedGlass] != null;
+
+        public bool RecordForSale(string recordId) =>
+            HtmlData.House["DISCOS"]!.Any(d => d.Value<string>("id") == recordId && (d.Value<int?>("preco") ?? 0) > 0 && d["demo"]?.Value<bool>() != false);
+
+        public int RecordPrice(string recordId) =>
+            HtmlData.House["DISCOS"]!.First(d => d.Value<string>("id") == recordId).Value<int?>("preco") ?? 0;
+
+        public string OrderStainedGlass(string orderId) => HtmlData.Orders[orderId]!["vitral"]!.Value<string>()!.ToUpperInvariant();
+
         /// <summary>Preço de venda na Glass Co. (GWL8.FERR, Data/Html/pt-BR/glassco.json); 0 para o estojo da Ada.</summary>
         public int ToolPrice(string toolId)
         {

@@ -22,6 +22,9 @@ namespace Glasswright.Core.State
         /// <summary>Ferramentas no pacote (pkg).</summary>
         public List<string> Package { get; set; }
 
+        /// <summary>Discos no pacote do catálogo (ids).</summary>
+        public List<string> RecordIds { get; set; }
+
         public static MailItem Order(string orderId) => new MailItem { Kind = MailKind.Order, OrderId = orderId };
         public static MailItem LetterFrom(string letterId) => new MailItem { Kind = MailKind.Letter, LetterId = letterId };
     }

@@ -55,5 +55,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Caixote / charrete | `Crate` / `Cart` | `caixote`, `carroca` | |
 | Caderno | `Notebook` | `cad` | |
 | Glass Co. (Merrowby Glass Co.) | `GlassCo` | `forn`, `loja` | |
-| Próximo passo | `NextStep` | `proximoPasso` | |
+| Próximo passo | `NextStep` (`NextStepKind`) | `proximoPasso().curto` | o texto fica com a localização |
+| Saída (o que dá para fazer agora) | `ExitKind` | `saida()[].k` | sem nenhuma = travado |
+| Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |
+| Vidro fiado | `RepairResult.GlassOnCredit` | bilhete do Sr. Hale no `arruma` | |
+| Disco pedido | `RecordOrder` | `discos.ped` | chega pela agenda em 2 dias |
 | Estado do jogo | `GameState` | `de` + `f.s` | |

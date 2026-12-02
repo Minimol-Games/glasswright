@@ -22,6 +22,7 @@ namespace Glasswright.Core.Flow
                 s.BenchOrders[orderId] = new BenchOrderRecord { Size = c.NominalSize(orderId) };
 
             GlassFlow.Init(s, c);
+            RecordsFlow.Init(s);
             return s;
         }
     }

@@ -19,7 +19,7 @@ namespace Glasswright.Core.Tests.Support
             "de.coins", "de.accepted", "de.measured", "de.built", "de.panels", "de.lit", "de.shipped", "de.installed",
             "de.cur", "de.kind", "de.mail", "de.mailDone", "de.o", "de.pend", "de.thanksQ", "de.wall", "de.sheets",
             "de.hour", "de.beat", "de.adaPostal", "de.haleCartao", "de.galLib", "de.lojaDia", "de.desp", "de.vid",
-            "de.gal", "de.prs", "de.galN", "de.vidHale",
+            "de.gal", "de.prs", "de.galN", "de.vidHale", "de.discos",
             "fs.dia", "fs.prestigio", "fs.galJa", "fs.galVit",
         };
 
@@ -28,6 +28,19 @@ namespace Glasswright.Core.Tests.Support
         private static readonly string[] Panels = { "none", "mesa", "patio", "caixote", "carroca", "inst" };
         private static readonly string[] Stages = { null, "carta", "aceita", "medida", "montada", "entregue" };
         private static readonly string[] MailKinds = { "ada", "enc", "agr", "pag", "pres", "postal", "car", "disco" };
+
+        /// <summary>O snapshot de depois de uma chamada: o de antes com as chaves que mudaram ("de.x"/"fs.x") trocadas.</summary>
+        public static JObject After(JObject before, JObject changes)
+        {
+            var after = (JObject)before.DeepClone();
+            foreach (var p in changes.Properties())
+            {
+                var part = p.Name.Substring(0, 2);
+                var field = p.Name.Substring(3);
+                ((JObject)after[part]!)[field] = p.Value.DeepClone();
+            }
+            return after;
+        }
 
         public static GameState FromSnapshot(JObject snapshot)
         {
@@ -55,10 +68,17 @@ namespace Glasswright.Core.Tests.Support
                 GalleryUnlocked = Truthy(de["galLib"]),
                 ShopOpenDay = de["lojaDia"]?.Type == JTokenType.Integer ? de.Value<int>("lojaDia") : (int?)null,
                 GalleryShipments = de.Value<int?>("galN") ?? 0,
+                End = de.Value<bool?>("fim") ?? false,
                 GlassCoAccount = Truthy(de["vidHale"]),
                 ActiveBoard = de["gal"] is JObject gal ? Board(gal) : null,
             };
             foreach (var b in Items(de["prs"])) s.BoardRack.Add(Board((JObject)b));
+            if (de["discos"] is JObject discos)
+            {
+                foreach (var id in Items(discos["tem"])) s.OwnedRecords.Add(id.Value<string>());
+                foreach (var o in Items(discos["ped"]))
+                    s.OrderedRecords.Add(new RecordOrder { RecordId = o.Value<string>("id"), ArrivalDay = o.Value<int>("chega"), Mailed = Truthy(o["mail"]) });
+            }
             foreach (var p in Props(fs["galJa"])) s.GallerySold[p.Name] = p.Value.Value<int>();
             foreach (var p in Props(fs["galVit"])) s.GalleryShownDesigns.Add(p.Name);
 
@@ -126,6 +146,7 @@ namespace Glasswright.Core.Tests.Support
                 ["de.gal"] = s.ActiveBoard == null ? null : BoardJson(s.ActiveBoard),
                 ["de.prs"] = new JArray(s.BoardRack.Select(BoardJson)),
                 ["de.galN"] = s.GalleryShipments, ["de.vidHale"] = s.GlassCoAccount,
+                ["de.discos"] = s.OwnedRecords.Count == 0 && s.OrderedRecords.Count == 0 ? null : RecordsJson(s.OwnedRecords, s.OrderedRecords),
                 ["fs.dia"] = s.Day, ["fs.prestigio"] = s.Prestige,
                 ["fs.galJa"] = new JObject(s.GallerySold.Select(kv => new JProperty(kv.Key, kv.Value))),
                 ["fs.galVit"] = new JObject(s.GalleryShownDesigns.Select(v => new JProperty(v, 1))),
@@ -144,6 +165,13 @@ namespace Glasswright.Core.Tests.Support
             {
                 case "de.adaPostal": case "de.haleCartao": case "de.galLib": case "de.vidHale": return Truthy(value);
                 case "de.gal": return value is JObject g ? BoardJson(Board(g)) : JValue.CreateNull();
+                case "de.discos":
+                {
+                    var d = (JObject)value;
+                    return RecordsJson(
+                        Items(d["tem"]).Select(t => t.Value<string>()).ToList(),
+                        Items(d["ped"]).Select(o => new RecordOrder { RecordId = o.Value<string>("id"), ArrivalDay = o.Value<int>("chega"), Mailed = Truthy(o["mail"]) }).ToList());
+                }
                 case "de.prs": return new JArray(((JArray)value).Select(b => BoardJson(Board((JObject)b))));
                 case "de.vid":
                 {
@@ -169,6 +197,12 @@ namespace Glasswright.Core.Tests.Support
             "de.adaPostal" => false, "de.haleCartao" => false, "de.galLib" => false, "de.vidHale" => false,
             "de.prs" => new JArray(), "de.galN" => 0, "fs.galJa" => new JObject(), "fs.galVit" => new JObject(),
             _ => JValue.CreateNull(),
+        };
+
+        private static JObject RecordsJson(List<string> owned, List<RecordOrder> ordered) => new JObject
+        {
+            ["tem"] = new JArray(owned),
+            ["ped"] = new JArray(ordered.Select(o => Strip(new JObject { ["id"] = o.RecordId, ["chega"] = o.ArrivalDay, ["mail"] = o.Mailed ? 1 : (int?)null }))),
         };
 
         private static GalleryBoard Board(JObject g) => new GalleryBoard
@@ -207,12 +241,14 @@ namespace Glasswright.Core.Tests.Support
             LetterId = m.Value<string>("id"),
             Gallery = Truthy(m["gal"]),
             Package = m["pkg"] is JArray pk ? pk.Select(x => x.Value<string>()).ToList() : null,
+            RecordIds = m["ids"] is JArray rid ? rid.Select(x => x.Value<string>()).ToList() : null,
         };
 
         private static JObject MailJson(MailItem m) => Strip(new JObject
         {
             ["k"] = MailKinds[(int)m.Kind], ["eid"] = m.OrderId, ["eids"] = m.OrderIds == null ? null : new JArray(m.OrderIds),
             ["id"] = m.LetterId, ["gal"] = m.Gallery ? true : null, ["pkg"] = m.Package == null ? null : new JArray(m.Package),
+            ["ids"] = m.RecordIds == null ? null : new JArray(m.RecordIds),
         });
 
         private static OrderPayment? Parts(JToken t) => t is JObject p
