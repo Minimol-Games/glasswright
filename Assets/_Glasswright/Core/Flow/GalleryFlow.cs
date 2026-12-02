@@ -79,6 +79,7 @@ namespace Glasswright.Core.Flow
             var cost = GlassRules.Cost(shortfall, c.FamilyPrices);
             if (s.Coins < cost) return 0;
             s.Coins -= cost;
+            LedgerFlow.Record(s, -cost, LedgerReason.Purchase);
             s.Glass.Ordered ??= new GlassAmounts();
             foreach (var f in shortfall.Families)
                 s.Glass.Ordered.Set(f, GlassRules.RoundTenth(s.Glass.Ordered.Get(f) + math.ceil(shortfall.Get(f) * 5 - 1e-6) / 5));

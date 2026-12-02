@@ -167,6 +167,29 @@ namespace Glasswright.Core.State
         /// <summary>Ferramentas que já foram ao correio (de.pacoteMail).</summary>
         public List<string> PackagesMailed { get; } = new List<string>();
 
+        // ---------- livro-caixa, ofício e ócio ----------
+
+        /// <summary>Livro-caixa: cada entrada e saída da lata, até 60 linhas (de.caixa).</summary>
+        public List<LedgerEntry> Ledger { get; } = new List<LedgerEntry>();
+
+        /// <summary>Etapas que a casa faz sozinha, pela aba Ofício das Opções (f.opcao("oficio.*") = "automatica").</summary>
+        public HashSet<CraftStage> AutoStages { get; } = new HashSet<CraftStage>();
+
+        /// <summary>Quantas vezes cada etapa foi completada (de.reps).</summary>
+        public Dictionary<string, int> StageRepeats { get; } = new Dictionary<string, int>();
+
+        /// <summary>O bilhete da Ada sobre "A casa faz" já foi mostrado (flags.gwT7.bilheteOficio10).</summary>
+        public bool CraftNoteShown { get; set; }
+
+        /// <summary>A sugestão da 1ª manhã livre já apareceu (de.ocioPrim).</summary>
+        public bool IdleFirstShown { get; set; }
+
+        /// <summary>Lembretes de "nada pendente" já mostrados; no máximo 3 no jogo (de.ocioN).</summary>
+        public int IdleReminders { get; set; }
+
+        /// <summary>Dia do último lembrete do ócio; um por dia (de.ocioDia).</summary>
+        public int? IdleDay { get; set; }
+
         // ---------- discos ----------
 
         /// <summary>Discos no gabinete, o da casa primeiro (de.discos.tem).</summary>
