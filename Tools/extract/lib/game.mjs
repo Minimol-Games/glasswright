@@ -1,8 +1,9 @@
 // Abre o HTML de referência num navegador headless (Edge ou Chrome já instalados, via playwright-core)
 // e espera a casa (window.__blk) e a bancada (iframe, window.__gwX) ficarem prontas.
 import { chromium } from "playwright-core";
-import { existsSync } from "node:fs";
-import { resolve, dirname } from "node:path";
+import { existsSync, readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { resolve, dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -32,14 +33,24 @@ export function findBrowser() {
  * Abre o jogo e devolve { browser, page, bench } prontos.
  * @param {{lang?: "pt-BR"|"en"|"es", width?: number, height?: number, fresh?: boolean}} opts
  */
-export async function openGame({ lang = "pt-BR", width = 1920, height = 1080, fresh = true } = {}) {
+export async function openGame({ lang = "pt-BR", width = 1920, height = 1080, fresh = true, patchHtml = null } = {}) {
   if (!existsSync(htmlPath)) throw new Error(`HTML de referência não encontrado: ${htmlPath} (defina GW_HTML).`);
+  // patchHtml(texto) devolve uma cópia alterada do HTML (ex.: expor funções internas da bancada no __gwX).
+  // A cópia vai para a pasta temporária do sistema; o HTML de referência nunca é alterado.
+  let source = htmlPath;
+  if (patchHtml) {
+    const original = readFileSync(htmlPath, "utf8");
+    const patched = patchHtml(original);
+    if (patched === original) throw new Error("patchHtml não alterou o HTML (o trecho procurado mudou?).");
+    source = join(mkdtempSync(join(tmpdir(), "gw-extract-")), "demo.html");
+    writeFileSync(source, patched, "utf8");
+  }
   const browser = await chromium.launch({ executablePath: findBrowser(), headless: true, args: ["--autoplay-policy=no-user-gesture-required"] });
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   page.on("pageerror", (e) => console.warn("[página] erro:", e.message));
 
-  const url = pathToFileURL(htmlPath).href + (lang === "pt-BR" ? "" : `?lang=${lang}`);
+  const url = pathToFileURL(source).href + (lang === "pt-BR" ? "" : `?lang=${lang}`);
   if (fresh) {
     // Cada execução começa de um jogo novo: limpa o localStorage antes de qualquer script do jogo.
     await page.addInitScript(() => { try { if (!sessionStorage.getItem("gwx")) { localStorage.clear(); sessionStorage.setItem("gwx", "1"); } } catch {} });
