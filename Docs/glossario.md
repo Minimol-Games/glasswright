@@ -21,6 +21,12 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Galeria (de Bath) / Pembroke | `Gallery` | `gal`, `galValor` | |
 | Prancha | `Board` | `prs`, `gal` | encomenda (fita vermelha) ou galeria (fita verde) |
 | Estante de pranchas | `BoardRack` | `PRS_MAX` | |
+| Etapa da prancha | `BoardStage` (`Card`, `Built`, `Crate`) | `gal.estado`: cartao, montado, caixote | |
+| Prancha da galeria | `GalleryBoard` | `de.gal`, itens de `de.prs` | chave da estante `vitral\|corte\|tamanho\|escala`; chave da venda `vitral\|corte\|peças` |
+| Pedido rápido (do vidro que falta) | `GalleryFlow.QuickOrder` | `galPedirFalta` | |
+| Conta na Glass Co. | `GlassCoAccount` | `vidHale` | aberta pela 1ª compra de vidro |
+| Livro de pedidos / linha | `GlassCoLine` | `lista8` | vidro (m²) ou ferramenta |
+| Pacote (de ferramentas) | `Package` | `pacote`, `pres` | chega no correio da manhã |
 | Bancada | `Bench` | iframe `T06` | |
 | Mesa (de montagem) | `Table` | `mesa` | |
 | Peça | `Piece` | `peca`, `pecas` | |
