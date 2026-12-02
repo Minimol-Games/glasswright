@@ -158,7 +158,7 @@ namespace Glasswright.Core.Bench.Cuts
                         {
                             var s = m[vv];
                             var z = m[(vv + 1) % m.Length];
-                            v = math.min(v, DistanceToSegment(x, mm, s.x, s.y, z.x, z.y));
+                            v = math.min(v, Polygons.DistanceToSegment(x, mm, s.x, s.y, z.x, z.y));
                         }
                         if (v <= Touch) h += Polygons.Hypot(y.x - b.x, y.y - b.y);
                     }
@@ -190,16 +190,6 @@ namespace Glasswright.Core.Bench.Cuts
                 if (q.y > y1) y1 = q.y;
             }
             return (x0, y0, x1, y1);
-        }
-
-        /// <summary>Distância do ponto (e, a) ao segmento (o, t)–(r, s). HTML: C4.</summary>
-        private static double DistanceToSegment(double e, double a, double o, double t, double r, double s)
-        {
-            double i = r - o, n = s - t, c = i * i + n * n;
-            var l = c != 0 ? ((e - o) * i + (a - t) * n) / c : 0;
-            l = l < 0 ? 0 : l > 1 ? 1 : l;
-            double d = o + l * i, m = t + l * n;
-            return Polygons.Hypot(e - d, a - m);
         }
     }
 }
