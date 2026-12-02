@@ -98,7 +98,10 @@ namespace Glasswright.Core.Flow
             s.Prestige += c.PrestigeReward(orderId);
             var titleAfter = TitleRules.CurrentTitleIndex(s.Prestige, c.TitleThresholds);
 
-            s.Pending.Add(new PendingPayment { OrderId = orderId, Total = payment.Total, Parts = s.EconomyEnabled ? payment : (OrderPayment?)null });
+            s.Pending.Add(new PendingPayment
+            {
+                OrderId = orderId, Total = payment.Total, Parts = s.EconomyEnabled ? payment : (OrderPayment?)null, RecordsOnly = !s.EconomyEnabled,
+            });
             if (!s.ShopOpenDay.HasValue) s.ShopOpenDay = s.Day;
             s.Orders[orderId] = OrderStage.Delivered;
             foreach (var sheet in SheetsClearedOnDelivery) if (s.Sheets.ContainsKey(sheet)) s.Sheets[sheet] = 0;

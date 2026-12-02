@@ -86,7 +86,7 @@ namespace Glasswright.Core.Flow
 
             var fresh = s.Pending.Where(p => !p.Mailed).ToList();
             foreach (var p in fresh) p.Mailed = true;
-            var orderPays = fresh.Where(p => !p.Gallery).ToList();
+            var orderPays = fresh.Where(p => !p.Gallery && !p.RecordsOnly).ToList();
             if (orderPays.Count > 0)
                 s.Mail.Add(new MailItem
                 {
@@ -96,6 +96,21 @@ namespace Glasswright.Core.Flow
                 });
             foreach (var p in fresh.Where(p => p.Gallery))
                 s.Mail.Add(new MailItem { Kind = MailKind.Payment, Gallery = true, OrderId = p.OrderId, OrderIds = new List<string> { p.OrderId } });
+
+            // Ferramentas pagas na Glass Co.: um pacote só no correio (junta com o que já houver).
+            if (s.Package.Count > 0)
+            {
+                var parcel = s.Mail.Find(m => m.Kind == MailKind.Package);
+                if (parcel == null)
+                    s.Mail.Add(new MailItem { Kind = MailKind.Package, OrderIds = new List<string>(), Package = new List<string>(s.Package) });
+                else
+                    (parcel.Package ??= new List<string>()).AddRange(s.Package);
+                s.PackagesMailed.AddRange(s.Package);
+                s.Package.Clear();
+            }
+
+            // Entregas com a economia desligada (recordes) não viram carta.
+            s.Pending.RemoveAll(p => p.RecordsOnly);
 
             foreach (var t in s.ThanksQueue)
                 if (!t.Wait && !t.Mailed)

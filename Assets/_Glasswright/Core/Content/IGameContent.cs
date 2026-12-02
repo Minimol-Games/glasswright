@@ -36,5 +36,17 @@ namespace Glasswright.Core.Content
 
         /// <summary>As batidas da agenda (HTML: NV.AGENDA).</summary>
         IReadOnlyList<AgendaBeat> Agenda { get; }
+
+        /// <summary>Preço do vidro por m², por família (NV.FAMPRECO).</summary>
+        IReadOnlyDictionary<string, int> FamilyPrices { get; }
+
+        /// <summary>Número de peças da mesa para vitral, corte, tamanho e escala (bancada z1).</summary>
+        int PieceCount(string stainedGlass, string cut, int size, string scale);
+
+        /// <summary>Repartição das cores de uma prancha da galeria; null usa a padrão (NV.galSplit).</summary>
+        GlassAmounts GallerySplit(string stainedGlass);
+
+        /// <summary>Preço de uma ferramenta na Glass Co.; 0 para o estojo da Ada (GWL8.FERR).</summary>
+        int ToolPrice(string toolId);
     }
 }

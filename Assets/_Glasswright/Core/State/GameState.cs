@@ -111,5 +111,36 @@ namespace Glasswright.Core.State
 
         /// <summary>Encomenda que rendeu o título novo (flags.gwT7.tituloEid).</summary>
         public string PendingTitleOrder { get; set; }
+
+        // ---------- galeria de Bath e estante de pranchas ----------
+
+        /// <summary>A prancha da galeria na mesa (de.gal); null se nenhuma.</summary>
+        public GalleryBoard ActiveBoard { get; set; }
+
+        /// <summary>Pranchas esperando na estante (de.prs).</summary>
+        public List<GalleryBoard> BoardRack { get; } = new List<GalleryBoard>();
+
+        /// <summary>Vendas a Bath por vitral|corte|peças → dia (f.s.galJa).</summary>
+        public Dictionary<string, int> GallerySold { get; } = new Dictionary<string, int>();
+
+        /// <summary>Desenhos que já estrearam em Bath (f.s.galVit).</summary>
+        public HashSet<string> GalleryShownDesigns { get; } = new HashSet<string>();
+
+        /// <summary>Caixotes já despachados para Bath (de.galN).</summary>
+        public int GalleryShipments { get; set; }
+
+        // ---------- Glass Co. e ferramentas ----------
+
+        /// <summary>A conta na Glass Co. foi aberta pela 1ª compra de vidro; libera o pedido rápido (de.vidHale).</summary>
+        public bool GlassCoAccount { get; set; }
+
+        /// <summary>Ferramentas compradas (f.s.inventario.itens).</summary>
+        public List<string> OwnedTools { get; } = new List<string>();
+
+        /// <summary>Ferramentas pagas que vão no pacote do correio de amanhã (de.pacote).</summary>
+        public List<string> Package { get; } = new List<string>();
+
+        /// <summary>Ferramentas que já foram ao correio (de.pacoteMail).</summary>
+        public List<string> PackagesMailed { get; } = new List<string>();
     }
 }
