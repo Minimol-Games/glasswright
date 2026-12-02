@@ -1,0 +1,500 @@
+{
+  "pt": {
+    "enc": {
+      "E03": {
+        "titulo": "A coruja de Brackenford",
+        "assinatura": "Agatha Penrose, diretora",
+        "carta": "Prezado vitralista, uma prima minha voltou de Merrowby falando só da janela da padaria. A biblioteca da nossa escola tem um arco vazio desde o incêndio, e as meninas sentem falta dele. A planta do arquiteto vai junto, com todas as medidas. Pode mandar pelo trem, que aqui nós instalamos."
+      },
+      "E06": {
+        "titulo": "O leque do Hotel Belvedere",
+        "assinatura": "Felix Arden, gerente",
+        "carta": "Respeitável vitralista, permita que eu me apresente: sou Felix Arden, gerente do Hotel Belvedere. A casa reabre no verão, e a bandeira sobre a nossa porta continua vazia. Em Brackenford só se fala da sua coruja. Envio a planta com esta carta. Peço que comece pela estrutura de chumbo, como manda a boa escola."
+      },
+      "E09": {
+        "titulo": "O óculo de Porthwenna",
+        "assinatura": "Família Treloar, faroleiros",
+        "carta": "À oficina de vitrais de Merrowby: aqui somos os Treloar, do farol de Porthwenna. O óculo do nosso farol quebrou com a maresia, e um hóspede do Belvedere nos deu o seu endereço. A planta vai junto, feita pelo engenheiro do porto. Ele é redondo, feito um olho. A gente acha melhor começar pelo centro."
+      },
+      "E05": {
+        "carta": "Vitralista, quem escreve é a Irene, que cuida da capela. A nossa janela está fechada com tábuas desde o inverno, e a cidade juntou o que pôde para pagar. Dizem que os seus vitrais já viajam de trem, mas a luz que nos falta é aqui mesmo, antes da festa da colheita."
+      }
+    },
+    "cli": {
+      "C03": {
+        "nome": "Agatha Penrose",
+        "papel": "a diretora da escola de Brackenford"
+      },
+      "C06": {
+        "nome": "Felix Arden",
+        "papel": "o gerente do Hotel Belvedere, em Lowhaven"
+      },
+      "C08": {
+        "nome": "Família Treloar",
+        "papel": "os faroleiros de Porthwenna"
+      }
+    },
+    "com": {
+      "biblioteca": {
+        "nome": "Biblioteca da escola, em Brackenford"
+      },
+      "foyer": {
+        "nome": "Porta do Hotel Belvedere, em Lowhaven"
+      },
+      "lanterna": {
+        "nome": "Farol de Porthwenna"
+      }
+    },
+    "bil": {
+      "E03": {
+        "texto": "A coruja encaixou no arco logo na primeira tentativa, para espanto do carpinteiro.",
+        "assina": "Agatha P."
+      },
+      "E06": {
+        "texto": "Os hóspedes param na porta e perguntam quem fez o leque.",
+        "assina": "Felix A."
+      },
+      "E09": {
+        "texto": "Agora o mar ganha cores toda vez que a nossa lanterna gira.",
+        "assina": "Os Treloar"
+      }
+    },
+    "agradece": {
+      "E03": {
+        "texto": "Vitralista, a caixa chegou inteira, sem um arranhão sequer. O carpinteiro encaixou a coruja no arco em meia hora, porque a planta não mentia. Agora as meninas disputam a mesa embaixo dela, e eu finjo que não vejo. Muito obrigada.",
+        "assina": "Agatha Penrose",
+        "papel": "pautado"
+      },
+      "E06": {
+        "texto": "Vitralista, o leque chegou na véspera da reabertura, e confesso que só então respirei. Ele ficou perfeito sobre a porta, e de manhã a luz desenha um arco no tapete da entrada. Os hóspedes perguntam quem fez, e eu dou o seu nome a todos, com gosto.",
+        "assina": "Felix Arden",
+        "papel": "fino"
+      },
+      "E09": {
+        "texto": "Vitralista, o óculo veio no barco do correio, embrulhado feito um bebê, e já está no lugar dele. À noite, quando a lanterna gira, o mar ganha cores. Os pescadores andam dizendo que agora acham o porto até de olhos fechados.",
+        "assina": "Família Treloar",
+        "papel": "maresia"
+      }
+    },
+    "cidade": {
+      "E03": "Brackenford",
+      "E06": "Lowhaven",
+      "E09": "Porthwenna"
+    },
+    "para": {
+      "E03": "Escola para Moças · Brackenford",
+      "E06": "Hotel Belvedere · Lowhaven",
+      "E09": "Farol de Porthwenna"
+    },
+    "envio": {
+      "E03": "Esse vai no trem das quatro, e amanhã cedo já está lá.",
+      "E06": "Esse vai no trem da manhã, e chega antes do almoço.",
+      "E09": "Esse vai no barco do correio, assim que a maré deixar."
+    },
+    "planta": {
+      "E03": {
+        "obra": "Biblioteca · Escola para Moças",
+        "local": "Brackenford",
+        "des": "J. Hollis, arquiteto",
+        "data": "março de 1907",
+        "notas": ["Arco pleno em pedra calcária","Entregar na estação de Brackenford"]
+      },
+      "E06": {
+        "obra": "Bandeira da porta · Hotel Belvedere",
+        "local": "Lowhaven",
+        "des": "E. Marsh & Filhos",
+        "data": "abril de 1907",
+        "notas": ["Meia-lua sobre a porta principal","Vidro martelado, pedido do gerente"]
+      },
+      "E09": {
+        "obra": "Óculo da sala da lanterna · Farol",
+        "local": "Porthwenna",
+        "des": "R. Pask, eng. do porto",
+        "data": "maio de 1907",
+        "notas": ["Óculo voltado para o mar","Vedar bem: maresia"]
+      }
+    },
+    "ui": {
+      "jogoCompleto": "Jogo completo",
+      "noJogoCompleto": "No jogo completo",
+      "plantaAnexa": "Planta anexa",
+      "plantaAbrir": "Ver a planta",
+      "plantaClique": "Clique para abrir",
+      "plantaNota": "O arquiteto mandou todas as medidas. Não é preciso visitar: é só montar, embalar e despachar.",
+      "plantaCab": "Planta de encomenda",
+      "escala": "Escala 1:10",
+      "obra": "Obra",
+      "local": "Local",
+      "des": "Desenho",
+      "data": "Data",
+      "vao": "Vão",
+      "largura": "largura",
+      "altura": "altura",
+      "diametro": "diâmetro",
+      "caixilho": "Detalhe do caixilho",
+      "chumboH": "chumbo em H · 6 mm",
+      "massa": "massa de vidraceiro",
+      "moldura": "moldura de madeira",
+      "vidro": "vidro",
+      "fechar": "Fechar",
+      "aceitarPostal": "Aceitar e ir à bancada",
+      "embTitulo": "Embalar para a viagem",
+      "embPapel": "Papel pardo dos dois lados",
+      "embPalha": "Palha no fundo do caixote",
+      "embPregar": "Tampa pregada",
+      "embEtiqueta": "Etiqueta e selo de frágil",
+      "fragil": "Frágil · Vidro",
+      "paraRot": "Para:",
+      "deRot": "De: Oficina de vitrais · Merrowby-on-Sea",
+      "pular": "Pular",
+      "continuar": "Continuar",
+      "enviado": "Enviado pelo correio",
+      "guardar": "Guardar na parede",
+      "cortes": ["Fita de cobre","Mosaico"],
+      "corteDica": "Novos cortes no jogo completo",
+      "maisN": "+18",
+      "maisTxt": "vitrais no jogo completo",
+      "painelTrancado": "Este vitral faz parte do jogo completo.",
+      "desejos": "Lista de desejos",
+      "livre": "Continuar no modo livre",
+      "completoTit": "No jogo completo",
+      "completo": ["30 vitrais, do simples à rosácea da catedral","8 casas da cidade para visitar e iluminar","Encomendas de outras cidades, pelo correio","Até 1.000 peças e novos cortes","A loja, o gramofone cheio e a oficina para decorar"],
+      "selo": "Demo",
+      "gancho": "Merrowby-on-Sea, 1907 · 6 vitrais nesta demo",
+      "versao": "Demo · v0.1",
+      "tamDica": "Tamanho do jogo completo"
+    }
+  },
+  "en": {
+    "enc": {
+      "E03": {
+        "titulo": "The Brackenford owl",
+        "assinatura": "Agatha Penrose, headmistress",
+        "carta": "Dear glasswright, a cousin came back from Merrowby talking about the bakery window. Our school library has had an empty arch since the fire. The architect's plan goes with this, every measure on it. Send it by train; we will fit it."
+      },
+      "E06": {
+        "titulo": "The Hotel Belvedere fan",
+        "assinatura": "Felix Arden, manager",
+        "carta": "Respected glasswright: the Hotel Belvedere reopens in summer, and the fanlight over our door is empty. In Brackenford they talk of nothing but your owl. The plan is enclosed. Start with the lead frame, as the good old school says."
+      },
+      "E09": {
+        "titulo": "The Porthwenna oculus",
+        "assinatura": "The Treloars, lighthouse keepers",
+        "carta": "To the Merrowby glass workshop: the sea air broke the oculus of our lighthouse. A guest of the Belvedere gave us your address. The harbour engineer drew the plan, enclosed. It is round, like an eye. Start from the centre."
+      },
+      "E05": {
+        "carta": "Glasswright, the chapel window has been boarded up since winter. The village gathered what it could to pay. They say your windows travel by train now, but the light we miss is right here, before the harvest feast."
+      }
+    },
+    "cli": {
+      "C03": {
+        "nome": "Agatha Penrose",
+        "papel": "the Brackenford headmistress"
+      },
+      "C06": {
+        "nome": "Felix Arden",
+        "papel": "the manager of the Hotel Belvedere, in Lowhaven"
+      },
+      "C08": {
+        "nome": "The Treloars",
+        "papel": "the Porthwenna lighthouse keepers"
+      }
+    },
+    "com": {
+      "biblioteca": {
+        "nome": "School library, in Brackenford"
+      },
+      "foyer": {
+        "nome": "Hotel Belvedere door, in Lowhaven"
+      },
+      "lanterna": {
+        "nome": "Porthwenna lighthouse"
+      }
+    },
+    "bil": {
+      "E03": {
+        "texto": "The owl fit the arch on the first try.",
+        "assina": "Agatha P."
+      },
+      "E06": {
+        "texto": "The guests ask who made the fan.",
+        "assina": "Felix A."
+      },
+      "E09": {
+        "texto": "The sea turns to colour when the lamp turns.",
+        "assina": "The Treloars"
+      }
+    },
+    "agradece": {
+      "E03": {
+        "texto": "Glasswright, the crate arrived whole, not a scratch. The carpenter fit the owl into the arch in half an hour: the plan did not lie. The girls now fight over the table beneath it. Thank you so much.",
+        "assina": "Agatha Penrose",
+        "papel": "pautado"
+      },
+      "E06": {
+        "texto": "Glasswright, the fan arrived the day before we reopened. It sits perfectly over the door, and in the morning the light draws an arc on the hall rug. Guests ask who made it. I give them your name.",
+        "assina": "Felix Arden",
+        "papel": "fino"
+      },
+      "E09": {
+        "texto": "Glasswright, the oculus came on the mail boat, wrapped like a baby. It is in place. At night, when the lamp turns, the sea turns to colour. The fishermen say they could find the harbour with their eyes closed.",
+        "assina": "The Treloars",
+        "papel": "maresia"
+      }
+    },
+    "cidade": {
+      "E03": "Brackenford",
+      "E06": "Lowhaven",
+      "E09": "Porthwenna"
+    },
+    "para": {
+      "E03": "Girls' School · Brackenford",
+      "E06": "Hotel Belvedere · Lowhaven",
+      "E09": "Porthwenna Lighthouse"
+    },
+    "envio": {
+      "E03": "On the 4 o'clock train to Brackenford.",
+      "E06": "On the morning train to Lowhaven.",
+      "E09": "On the mail boat to Porthwenna."
+    },
+    "planta": {
+      "E03": {
+        "obra": "Library · Girls' School",
+        "local": "Brackenford",
+        "des": "J. Hollis, architect",
+        "data": "March 1907",
+        "notas": ["Round arch in limestone","Deliver to Brackenford station"]
+      },
+      "E06": {
+        "obra": "Door fanlight · Hotel Belvedere",
+        "local": "Lowhaven",
+        "des": "E. Marsh & Sons",
+        "data": "April 1907",
+        "notas": ["Half-moon over the main door","Hammered glass, as the manager asks"]
+      },
+      "E09": {
+        "obra": "Lantern-room oculus · Lighthouse",
+        "local": "Porthwenna",
+        "des": "R. Pask, harbour eng.",
+        "data": "May 1907",
+        "notas": ["Oculus facing the sea","Seal well: sea air"]
+      }
+    },
+    "ui": {
+      "jogoCompleto": "Full game",
+      "noJogoCompleto": "In the full game",
+      "plantaAnexa": "Plan enclosed",
+      "plantaAbrir": "See the plan",
+      "plantaClique": "Click to open",
+      "plantaNota": "The architect sent every measure. No visit needed: just assemble, pack and ship.",
+      "plantaCab": "Commission plan",
+      "escala": "Scale 1:10",
+      "obra": "Work",
+      "local": "Place",
+      "des": "Drawn by",
+      "data": "Date",
+      "vao": "Opening",
+      "largura": "width",
+      "altura": "height",
+      "diametro": "diameter",
+      "caixilho": "Frame detail",
+      "chumboH": "H lead came · 6 mm",
+      "massa": "glazing putty",
+      "moldura": "wooden frame",
+      "vidro": "glass",
+      "fechar": "Close",
+      "aceitarPostal": "Accept and go to the bench",
+      "embTitulo": "Packing for the journey",
+      "embPapel": "Brown paper on both sides",
+      "embPalha": "Straw at the bottom of the crate",
+      "embPregar": "Lid nailed down",
+      "embEtiqueta": "Label and fragile stamp",
+      "fragil": "Fragile · Glass",
+      "paraRot": "To:",
+      "deRot": "From: Glass workshop · Merrowby-on-Sea",
+      "pular": "Skip",
+      "continuar": "Continue",
+      "enviado": "Sent by post",
+      "guardar": "Pin it on the wall",
+      "cortes": ["Copper foil","Mosaic"],
+      "corteDica": "New cuts in the full game",
+      "maisN": "+18",
+      "maisTxt": "windows in the full game",
+      "painelTrancado": "This window is part of the full game.",
+      "desejos": "Wishlist",
+      "livre": "Keep playing in free mode",
+      "completoTit": "In the full game",
+      "completo": ["30 windows, from simple ones to the cathedral rose","8 town houses to visit and light up","Commissions from other towns, by post","Up to 1,000 pieces and new cuts","The shop, a full record player and a workshop to decorate"],
+      "selo": "Demo",
+      "gancho": "Merrowby-on-Sea, 1907 · 6 windows in this demo",
+      "versao": "Demo · v0.1",
+      "tamDica": "Full game size"
+    }
+  },
+  "es": {
+    "enc": {
+      "E03": {
+        "titulo": "El búho de Brackenford",
+        "assinatura": "Agatha Penrose, directora",
+        "carta": "Estimado vitralista: una prima mía volvió de Merrowby hablando solo de la ventana de la panadería. La biblioteca de nuestra escuela tiene un arco vacío desde el incendio. Le envío el plano del arquitecto, con todas las medidas. Puede mandarlo por tren; aquí lo instalamos."
+      },
+      "E06": {
+        "titulo": "El abanico del Hotel Belvedere",
+        "assinatura": "Felix Arden, gerente",
+        "carta": "Respetado vitralista: el Hotel Belvedere reabre en verano, y el montante de nuestra puerta está vacío. En Brackenford no se habla de otra cosa que de su búho. Adjunto el plano. Empiece por el marco de plomo, como manda la buena escuela."
+      },
+      "E09": {
+        "titulo": "El óculo de Porthwenna",
+        "assinatura": "Los Treloar, fareros",
+        "carta": "Al taller de vitrales de Merrowby: el salitre rompió el óculo de nuestro faro. Un huésped del Belvedere nos dio su dirección. El ingeniero del puerto dibujó el plano, que va adjunto. Es redondo, como un ojo. Empiece por el centro."
+      },
+      "E05": {
+        "carta": "Vitralista, la ventana de la capilla está tapada con tablas desde el invierno. El pueblo juntó lo que pudo para pagar. Dicen que tus ventanas ya viajan en tren, pero la luz que nos falta está aquí mismo, antes de la fiesta de la cosecha."
+      }
+    },
+    "cli": {
+      "C03": {
+        "nome": "Agatha Penrose",
+        "papel": "la directora de Brackenford"
+      },
+      "C06": {
+        "nome": "Felix Arden",
+        "papel": "el gerente del Hotel Belvedere, en Lowhaven"
+      },
+      "C08": {
+        "nome": "Los Treloar",
+        "papel": "los fareros de Porthwenna"
+      }
+    },
+    "com": {
+      "biblioteca": {
+        "nome": "Biblioteca de la escuela, en Brackenford"
+      },
+      "foyer": {
+        "nome": "Puerta del Hotel Belvedere, en Lowhaven"
+      },
+      "lanterna": {
+        "nome": "Faro de Porthwenna"
+      }
+    },
+    "bil": {
+      "E03": {
+        "texto": "El búho entró en el arco a la primera.",
+        "assina": "Agatha P."
+      },
+      "E06": {
+        "texto": "Los huéspedes preguntan quién hizo el abanico.",
+        "assina": "Felix A."
+      },
+      "E09": {
+        "texto": "El mar se vuelve de colores cuando gira la lámpara.",
+        "assina": "Los Treloar"
+      }
+    },
+    "agradece": {
+      "E03": {
+        "texto": "Vitralista, el cajón llegó entero, sin un rasguño. El carpintero colocó el búho en el arco en media hora: el plano no mentía. Ahora las niñas se pelean por la mesa de debajo. Muchísimas gracias.",
+        "assina": "Agatha Penrose",
+        "papel": "pautado"
+      },
+      "E06": {
+        "texto": "Vitralista, el abanico llegó la víspera de la reapertura. Queda perfecto sobre la puerta, y por la mañana la luz dibuja un arco en la alfombra del vestíbulo. Los huéspedes preguntan quién lo hizo. Les doy su nombre.",
+        "assina": "Felix Arden",
+        "papel": "fino"
+      },
+      "E09": {
+        "texto": "Vitralista, el óculo vino en el barco del correo, envuelto como un bebé. Ya está en su lugar. De noche, cuando gira la lámpara, el mar se vuelve de colores. Los pescadores dicen que encontrarían el puerto con los ojos cerrados.",
+        "assina": "Los Treloar",
+        "papel": "maresia"
+      }
+    },
+    "cidade": {
+      "E03": "Brackenford",
+      "E06": "Lowhaven",
+      "E09": "Porthwenna"
+    },
+    "para": {
+      "E03": "Escuela de Niñas · Brackenford",
+      "E06": "Hotel Belvedere · Lowhaven",
+      "E09": "Faro de Porthwenna"
+    },
+    "envio": {
+      "E03": "En el tren de las 4 a Brackenford.",
+      "E06": "En el tren de la mañana a Lowhaven.",
+      "E09": "En el barco del correo a Porthwenna."
+    },
+    "planta": {
+      "E03": {
+        "obra": "Biblioteca · Escuela de Niñas",
+        "local": "Brackenford",
+        "des": "J. Hollis, arquitecto",
+        "data": "Marzo de 1907",
+        "notas": ["Arco de medio punto en piedra caliza","Entregar en la estación de Brackenford"]
+      },
+      "E06": {
+        "obra": "Montante de la puerta · Hotel Belvedere",
+        "local": "Lowhaven",
+        "des": "E. Marsh e Hijos",
+        "data": "Abril de 1907",
+        "notas": ["Media luna sobre la puerta principal","Vidrio martillado, como pide el gerente"]
+      },
+      "E09": {
+        "obra": "Óculo de la linterna · Faro",
+        "local": "Porthwenna",
+        "des": "R. Pask, ing. del puerto",
+        "data": "Mayo de 1907",
+        "notas": ["Óculo de cara al mar","Sellar bien: salitre"]
+      }
+    },
+    "ui": {
+      "jogoCompleto": "Juego completo",
+      "noJogoCompleto": "En el juego completo",
+      "plantaAnexa": "Plano adjunto",
+      "plantaAbrir": "Ver el plano",
+      "plantaClique": "Haz clic para abrir",
+      "plantaNota": "El arquitecto mandó todas las medidas. No hace falta visita: solo montar, embalar y despachar.",
+      "plantaCab": "Plano del encargo",
+      "escala": "Escala 1:10",
+      "obra": "Obra",
+      "local": "Lugar",
+      "des": "Dibujó",
+      "data": "Fecha",
+      "vao": "Vano",
+      "largura": "ancho",
+      "altura": "alto",
+      "diametro": "diámetro",
+      "caixilho": "Detalle del marco",
+      "chumboH": "Plomo en H · 6 mm",
+      "massa": "masilla de vidriero",
+      "moldura": "marco de madera",
+      "vidro": "vidrio",
+      "fechar": "Cerrar",
+      "aceitarPostal": "Aceptar e ir al banco",
+      "embTitulo": "Embalaje para el viaje",
+      "embPapel": "Papel de estraza de los dos lados",
+      "embPalha": "Paja en el fondo del cajón",
+      "embPregar": "Tapa clavada",
+      "embEtiqueta": "Etiqueta y sello de frágil",
+      "fragil": "Frágil · Vidrio",
+      "paraRot": "Para:",
+      "deRot": "De: Taller de vitrales · Merrowby-on-Sea",
+      "pular": "Saltar",
+      "continuar": "Continuar",
+      "enviado": "Enviado por correo",
+      "guardar": "Clavar en la pared",
+      "cortes": ["Lámina de cobre","Mosaico"],
+      "corteDica": "Cortes nuevos en el juego completo",
+      "maisN": "+18",
+      "maisTxt": "ventanas en el juego completo",
+      "painelTrancado": "Esta ventana es parte del juego completo.",
+      "desejos": "Lista de deseos",
+      "livre": "Seguir jugando en modo libre",
+      "completoTit": "En el juego completo",
+      "completo": ["30 ventanas, de las sencillas al rosetón de la catedral","8 casas del pueblo para visitar e iluminar","Encargos de otros pueblos, por correo","Hasta 1.000 piezas y cortes nuevos","La tienda, un gramófono completo y un taller para decorar"],
+      "selo": "Demo",
+      "gancho": "Merrowby-on-Sea, 1907 · 6 ventanas en esta demo",
+      "versao": "Demo · v0.1",
+      "tamDica": "Tamaño del juego completo"
+    }
+  }
+}

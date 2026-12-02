@@ -154,42 +154,21 @@ Tamanho do texto 100–200%, letra de forma (DM Sans), espaço amplo, fundo opac
 
 ## 2. Arquitetura proposta
 
-```
-Assets/_Glasswright/
-  Core/            Glasswright.Core.asmdef  (C# puro, sem UnityEngine)
-    Estado/        EstadoJogo (unifica `de` + `f.s`), Save, Migração
-    Regras/        Calendario, Agenda, Encomendas, Vidro, GlassCo, Galeria, Pranchas,
-                   Pagamento, Titulos, Ferramentas, Discos, LivroCaixa, ProximoPasso, Saida/Reparo
-    Bancada/       Cortes (geradores determinísticos), Encaixe, Solda, regras de mesa
-    Util/          JsMath (Math.round do JS, toFixed), Lcg, OrderedMap
-  Runtime/
-    Framework/     Tween (com dono e flush), Juice, Input (camadas), Leitura (GWLE),
-                   Picking/Foco/Outline, Gestos, Cursor, Câmera
-    Casa/          Cômodos, Estações/Hotspots, Telas 3D (correio, mapa, medição, instalação…)
-    Bancada/       Mesa 2D, peças, ferramentas, solda, polimento, render de vidro
-    UI/            UI Toolkit: papel, HUD, telas E01–E13, pausa/opções
-    Personagens/   retratos e figuras (Vector Graphics), balões
-    Audio/         Synth (DSP em C#), foley, música procedural, mixer
-    Texturas/      "Canvas2D" em C# (Painter2D → RenderTexture) para cartas, mapa, calendário
-  Data/            JSON extraído do HTML → ScriptableObjects (importadores de editor)
-  Localization/    Unity Localization (tabelas geradas a partir de GW_TX/textos.json)
-  Tests/           EditMode (golden), PlayMode (fluxo dos dias 1–10)
-Tools/extract/     scripts Node que extraem dados e valores dourados do HTML
-```
+A estrutura de pastas e assemblies (e as regras de dependência entre eles) está em [CONVENCOES.md §4](CONVENCOES.md#4-estrutura-de-pastas-e-assemblies); ela vale no lugar do rascunho que existia aqui.
 
 Decisões técnicas recomendadas:
 
-- **Estado único.** O iframe some; `de` e `f.s` viram um `EstadoJogo` só. As regras moram no Core, que é testável sem Unity.
+- **Estado único.** O iframe some; `de` e `f.s` viram um `EstadoJogo` só. As regras moram no Core (C# puro + `Unity.Mathematics`), testado em EditMode.
 - **Dados tirados do jogo rodando, não do design.** Um script Node/Playwright abre o HTML e exporta `M2`, `Z2`, `f2`, os desenhos v10.2, os cortes pré-calculados e as tabelas de texto. Depois chama as funções reais (`f.pagamento`, `galValor`, geradores de corte) para gerar valores dourados.
 - **Bancada em 2D dentro da Unity.** Usar câmera ortográfica e espaço lógico de 1920×1080. Peças são malhas trianguladas dos polígonos. O vidro usa shader por tipo; o chumbo, malha de linha com nós. Sujeira e giz são máscaras em RenderTexture, com a cobertura lida por compute/AsyncGPUReadback.
-- **Casa 3D com Kenney.** Os cômodos viram prefabs montados com os kits Kenney (importados como FBX/GLB para `Art/Kenney/`). Uma **tabela de correspondência** liga cada estação/objeto do three.js ao modelo Kenney (ou a um procedural, se não houver equivalente), com a posição, escala e caixa de clique do HTML. Câmeras, luzes por hora e tempos vêm dos números do three.js. Cookie do vitral em RenderTexture; outline por Renderer Feature do URP; lambri em Shader Graph (se combinar com o Kenney).
-- **Save com Platform Toolkit.** O Core serializa `EstadoJogo` (JSON versionado, sem UnityEngine); a camada de runtime grava e lê pelo sistema de saves do Platform Toolkit, o que dá o mesmo código para PC e futuras plataformas.
-- **Texturas de canvas** (cartas, mapa, calendário, etiquetas, caderno) com uma pequena API estilo Canvas2D sobre `Painter2D` + TMP, renderizada em RenderTexture. O mapa mantém o LCG `9301/49297/233280`.
+- **Casa 3D com Kenney.** Os cômodos viram prefabs montados com os kits Kenney (já importados em `Assets/Prototype_Assets/Kenney_*`). Uma **tabela de correspondência** liga cada estação/objeto do three.js ao modelo Kenney (ou a um procedural, se não houver equivalente), com a posição, escala e caixa de clique do HTML. Câmeras, luzes por hora e tempos vêm dos números do three.js. Cookie do vitral em RenderTexture; outline por Renderer Feature do URP; lambri em Shader Graph (se combinar com o Kenney).
+- **Save com Platform Toolkit.** O Core serializa o estado (JSON versionado); a camada de runtime grava e lê pelo Platform Toolkit (local no PC, conta Steam na Steam e no Steam Deck; CONVENCOES §8).
+- **Texturas de canvas** (cartas, mapa, calendário, etiquetas, caderno) com uma pequena API estilo Canvas2D sobre `Painter2D` + o texto do UI Toolkit, renderizada em RenderTexture. O mapa mantém o LCG `9301/49297/233280`.
 - **UI em UI Toolkit**, no palco lógico de 1600×900 escalado. Os SVGs (estante, vãos) viram `VectorImage`/Painter2D.
 - **Personagens:** pacote `com.unity.vectorgraphics` importa os SVGs gerados (exportados do HTML); expressões são camadas ligadas e desligadas; piscar e respirar por script.
 - **Áudio:** receitas do HTML renderizadas em wav no editor; Feel em runtime para tocar e mixar; player próprio de camadas com `PlayScheduled` (CONVENCOES §7).
 - **Juice:** Feel (`MMF_Player`) para todo feedback; DOTween só em componentes configuráveis; Animator/AnimationClip para sequências autorais (CONVENCOES §6).
-- **Plataformas:** PC Windows (Steam), Mobile e Web — todo gesto tem versão por toque.
+- **Plataformas:** PC Windows, Steam e Steam Deck (mouse+teclado e gamepad); Mobile e Web adiados (CONVENCOES §3).
 - Assemblies, pastas, TDD, Git e definição de pronto: ver [CONVENCOES.md](CONVENCOES.md).
 - **Localização:** Unity Localization, com chave = hash do `GW_TX`; formato com Smart Strings.
 - **Input:** Input System, com camadas de consumo replicando o `GWINPUT`.
@@ -201,7 +180,7 @@ Decisões técnicas recomendadas:
 Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dependências: dados e regras antes, depois o framework, a bancada (o núcleo do jogo), a casa, e por fim a camada de polimento.
 
 ### Fase 0 · Projeto e extração (fundação)
-1. Criar o **repositório git novo** (sem LFS por enquanto, binários marcados no `.gitattributes`; `.gitignore` da Unity; `Ref/` fora do repo) e o projeto Unity 6.6 URP (Input System, Localization, Vector Graphics, TMP, Test Framework, **Platform Toolkit**).
+1. Criar o **repositório git novo** (sem LFS por enquanto, binários marcados no `.gitattributes`; `.gitignore` da Unity; `Ref/` fora do repo) e o projeto Unity 6.6 URP (Input System, Localization, Vector Graphics, Mathematics, Test Framework, **Platform Toolkit**; TextMeshPro não existe na 6.6 e não é usado).
 2. Importar os 4 kits Kenney e escrever a tabela de correspondência estação → modelo.
 3. Escrever `Tools/extract`: exportar do HTML montado M2, Z2, f2, desenhos v10.2, cortes curtos, textos (GW_TX, textos.json, Ftue.S, GWL8TX), receitas de som/música, SVGs dos personagens, fontes (Caveat, Cormorant Garamond, DM Sans) e os 14 webp.
 4. Gerar valores dourados chamando as funções reais.
@@ -273,13 +252,13 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 | R2 | Arredondamento JS × C# (`Math.round` 2,5 → 3), ordem de chaves, `-0`, defaults escondidos (`+pecas \|\| 48`) | `Unity.Mathematics` em `double` com `math.floor(x + 0.5)` (CONVENCOES §5), listas ordenadas, testes golden |
 | R3 | Áudio e música 100% procedurais | Bake das receitas no editor + Feel; comparar evento a evento com o HTML; desvios (corda muda o tom, variações congeladas) em `Docs/desvios.md` |
 | R10 | Kenney muda o visual e pode não ter equivalentes (gramofone, charrete, égua, lata, caixote, estante de vidro) | Tabela de correspondência na Fase 0; o que faltar fica procedural ou vira modelo próprio |
-| R11 | Platform Toolkit: disponibilidade e API na 6.6 | Verificar o pacote no primeiro dia da Fase 0; o Core não depende dele (adaptador fino) |
-| R4 | Muitas texturas desenhadas em Canvas2D com texto | Mini-API Canvas2D em Painter2D + TMP → RT; comparar com prints |
+| R11 | Platform Toolkit: o pacote base só tem save local no PC; Steam exige pacote com Unity Pro; Web não é suportado | Verificado na Fase 0: o time tem Pro; alvo atual é PC/Steam/Steam Deck, Mobile e Web adiados (CONVENCOES §3, §8) |
+| R4 | Muitas texturas desenhadas em Canvas2D com texto | Mini-API Canvas2D em Painter2D + texto do UI Toolkit → RT; comparar com prints |
 | R5 | **Persistência**: `de.prs`, `de.desp`, `de.vidHale`, `de.recibos` etc. não estão em `NV.KEYS` no HTML | Decidido: corrigir; o save do porte guarda todo o estado (teste: salvar/recarregar em cada passo do dia) |
 | R6 | Desempenho da bancada (432–1000 peças com sombra, brilho e bloom) | Atlas/instancing, render das peças em lote, perfil cedo na Fase 3 |
 | R7 | Input fino (tolerâncias em px, janelas de ritmo em ms) | Testes de input; medir tempos em `Time.realtimeSinceStartupAsDouble` |
 | R8 | Escopo grande de acessibilidade | Fase própria; opções desde o início no modelo de estado |
-| R9 | Divergência 170 × 180 na 1ª Janela clássica da galeria | Seguir o código até o Raphael decidir |
+| R9 | ~~Divergência 170 × 180 na 1ª Janela clássica da galeria~~ | Resolvido na Fase 0: a base é 170 e a estreia do desenho em Bath soma +10, então a 1ª venda paga 180, como as notas descrevem (Golden/gallery.json, `GalleryRules`) |
 
 ---
 
@@ -291,4 +270,4 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 4. **Persistência corrigida, via Unity Platform Toolkit.** Todo o estado (incluindo `prs`, `desp`, `vidHale`, `recibos`, `wish`… que o HTML não salva) entra no save. Um save único, versionado, com migração. Sem importador do save do HTML.
 5. **Repositório novo**, separado do bundle. O HTML e o bundle ficam como referência fora do repo (ou só o `.html` em `Ref/`).
 
-Questão ainda aberta: a divergência 170 × 180 na 1ª Janela clássica da galeria (R9), com o Raphael.
+A divergência 170 × 180 (R9) não existe: 170 é a base e a estreia soma +10.

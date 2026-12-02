@@ -1,0 +1,21 @@
+{
+    "name": "Glasswright.UI",
+    "rootNamespace": "Glasswright.UI",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Unity.Localization",
+        "Unity.InputSystem",
+        "MoreMountains.Tools",
+        "DOTween.Modules"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

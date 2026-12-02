@@ -4,6 +4,7 @@ Porte do jogo HTML *Glasswright* (demo v10.3) para Unity 6 + URP. Uma vidraceira
 
 - **Especificação:** `../Ref/26-nova-demo-v10.3.html` (fica fora do repositório).
 - **Plano e inventário de features (IDs):** [Docs/PORTE-UNITY-PLANO.md](Docs/PORTE-UNITY-PLANO.md).
+- **Fluxo do Git (branches, commits, PRs, releases):** [Docs/FLUXO-GIT.md](Docs/FLUXO-GIT.md).
 - **Convenções do projeto:** [Docs/CONVENCOES.md](Docs/CONVENCOES.md). Valem para pessoas e agentes.
 - **Instruções para agentes:** [CLAUDE.md](CLAUDE.md).
 
@@ -15,7 +16,7 @@ Porte do jogo HTML *Glasswright* (demo v10.3) para Unity 6 + URP. Uma vidraceira
 | Git | 2.40+ |
 | Unity CLI | 1.x (opcional, usado pelos agentes e pela automação) |
 
-Plataformas alvo: PC Windows (Steam), Mobile (iOS/Android) e Web.
+Plataformas alvo: PC Windows, Steam e Steam Deck. Mobile e Web estão adiados.
 
 ## Primeira vez
 
@@ -57,7 +58,7 @@ Assets/
   Settings/            assets do URP (PC e Mobile)
 Packages/              manifest do UPM
 ProjectSettings/       configurações do projeto (versionadas)
-Docs/                  convenções, plano do porte, desvios, glossário
+Docs/                  convenções, plano do porte, fluxo do Git, desvios, glossário
 ```
 
 A organização interna de `Assets/_Glasswright/` e as regras de dependência entre assemblies estão em `Docs/CONVENCOES.md` §4.
@@ -71,8 +72,11 @@ A organização interna de `Assets/_Glasswright/` e as regras de dependência en
 
 ## Fluxo de trabalho
 
-- **Branches:** `main` estável; uma branch por fase (`fase/0-fundacao`, `fase/1-core`…); features da fase em `fase-1/b06-vidro`.
-- **Commits** em português, no imperativo, com o ID da feature: `B06: custo do vidro arredonda a 0,2 m²`.
+Detalhes em [Docs/FLUXO-GIT.md](Docs/FLUXO-GIT.md).
+
+- **Branches (Git flow):** `main` só com releases; `develop` com a próxima versão; uma branch por tarefa a partir da `develop` (`feature/b06-custo-do-vidro`), com merge por PR em squash.
+- **Commits** em [Conventional Commits](https://www.conventionalcommits.org/pt-br/v1.0.0/), descrição em português e rodapé com o ID da feature: `fix(economy): arredonda o custo do vidro a 0,2 m²` + `Feature: B06`.
+- **Releases:** cada checkpoint de fase do plano vira uma tag `v0.x.0` na `main`.
 - **TDD:** teste antes do código. EditMode para o Core, PlayMode para integração.
 - Nunca commitar com testes vermelhos ou erro de compilação.
 

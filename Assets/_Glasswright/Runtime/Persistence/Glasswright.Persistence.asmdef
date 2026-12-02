@@ -1,0 +1,20 @@
+{
+    "name": "Glasswright.Persistence",
+    "rootNamespace": "Glasswright.Persistence",
+    "references": [
+        "Glasswright.Core",
+        "Glasswright.Framework",
+        "Unity.PlatformToolkit"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

@@ -1,0 +1,71 @@
+# Glasswright · Glossário PT → código
+
+Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadores em inglês). Termo novo entra aqui **antes** de virar código. A coluna "HTML" mostra como aparece no código de referência, para cruzar com o `app.js` e a bancada.
+
+| Termo (PT) | Código (EN) | HTML | Nota |
+|---|---|---|---|
+| Encomenda | `Order` | `enc`, `M2[eid]`, `E01`… | id `E01`–`E12` |
+| Vitral (o desenho) | `StainedGlass` | `vitral`, `Z2[V01]` | id `V01`–`V10`, `B01`, `B02` |
+| Janela (o vão do cliente) | `Window` | `janela`, silhueta | |
+| Vidro (recurso) | `Glass` | `vid`, `NV.vid*` | |
+| Família de vidro | `GlassFamily` | `az`, `rb`, `am`, `vd`, `cl` | Azuis, Rubis, Âmbares, Verdes, Claros; o código guarda o id do HTML |
+| Folha de vidro | `GlassSheet` | folha | 14 no catálogo da Glass Co. |
+| Necessidade de vidro | `GlassNeed` | `vidNeed` | m² por família |
+| Estoque / a caminho | `GlassStock` / `GlassOrder` | `vid.stock` / `vid.pedido`, `vid.carga` | |
+| Repartição (das cores) | `GlassSplit` | `VIDSPLIT` | fração por família |
+| Metro quadrado | `SquareMeters` | `m²` | |
+| Xelim | `Shilling` | `coins`, `moedas` | |
+| Lata (de xelins) | `CoinTin` | `lata` | |
+| Pagamento | `Payment` | `pagamento`, `A0` | |
+| Pedido (avulso, modo livre) | `CommissionRequest` | `pedido`, `P01`…, `Xa` | |
+| Galeria (de Bath) / Pembroke | `Gallery` | `gal`, `galValor` | |
+| Prancha | `Board` | `prs`, `gal` | encomenda (fita vermelha) ou galeria (fita verde) |
+| Estante de pranchas | `BoardRack` | `PRS_MAX` | |
+| Etapa da prancha | `BoardStage` (`Card`, `Built`, `Crate`) | `gal.estado`: cartao, montado, caixote | |
+| Prancha da galeria | `GalleryBoard` | `de.gal`, itens de `de.prs` | chave da estante `vitral\|corte\|tamanho\|escala`; chave da venda `vitral\|corte\|peças` |
+| Pedido rápido (do vidro que falta) | `GalleryFlow.QuickOrder` | `galPedirFalta` | |
+| Conta na Glass Co. | `GlassCoAccount` | `vidHale` | aberta pela 1ª compra de vidro |
+| Livro de pedidos / linha | `GlassCoLine` | `lista8` | vidro (m²) ou ferramenta |
+| Pacote (de ferramentas) | `Package` | `pacote`, `pres` | chega no correio da manhã |
+| Bancada | `Bench` | iframe `T06` | |
+| Mesa (de montagem) | `Table` | `mesa` | |
+| Peça | `Piece` | `peca`, `pecas` | |
+| Corte | `Cut` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
+| Tamanho | `Size` | `tamanho` | número de peças nominal |
+| Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
+| Chumbo | `Lead` | `chumbo` | |
+| Solda | `Solder` | `solda` | |
+| Massa | `Putty` | `massa` | |
+| Polir | `Polish` | `polir` | |
+| Medição / cota | `Measurement` / `Dimension` | `medicao`, `cotas` | |
+| Calendário / dia | `Calendar` / `Day` | `NV.dia`, `dataD` | dia 1 = qua 03/04/1907 |
+| Agenda / batida | `Agenda` / `Beat` | `AGENDA`, `beat` | |
+| Correspondência / item do correio | `Mail` / `MailItem` (`MailKind`) | `mail`, `k`: ada, enc, agr, pag, pres, postal, car, disco | |
+| Agradecimento | `ThanksNote` | `thanksQ`, `agr` | encomendas por carta |
+| Parede de memórias | `Wall` / `WallItem` | `wall` | foto ou carta |
+| Pagamento a caminho | `PendingPayment` | `pend` | vira carta `pag` na manhã seguinte |
+| Etapa da encomenda | `OrderStage` | `de.o`: carta, aceita, medida, montada, entregue | |
+| Onde estão os painéis | `PanelsLocation` | `panels`: none, mesa, patio, caixote, carroca, inst | |
+| Encomenda presencial / por carta | `OrderKind.City` / `OrderKind.Letter` | `kind`: cidade / carta | |
+| Carta guardada (no quadro) | `GlassState.Guarded` | `vid.guard` | |
+| Lençol | `Sheets` | `sheets` | |
+| Livro-caixa / linha | `Ledger` / `LedgerEntry` | `de.caixa`, `GWL8.CX` | motivo em `LedgerReason` |
+| Acerto da lata | `LedgerReason.TinAdjustment` | "Acerto da lata" | |
+| Ofício ("A casa faz") | `CraftFlow`, `CraftStage`, `AutoStages` | `oficio.*`, `NV.auto` | etapa da casa que a opção pode tocar sozinha |
+| Ócio / lembrete | `IdleWatch` / `IdleReminder` | `ocioT`, `ocioN`, `nadaPendente` | |
+| Título / prestígio | `Title` / `Prestige` | `titulos`, `prestigio` | |
+| Ferramenta | `Tool` | `ferramentas`, `FERR` | |
+| Disco / gramofone | `Record` / `Gramophone` | `discos`, `vitrola` | |
+| Caixote / charrete | `Crate` / `Cart` | `caixote`, `carroca` | |
+| Caderno | `Notebook` | `cad` | |
+| Glass Co. (Merrowby Glass Co.) | `GlassCo` | `forn`, `loja` | |
+| Próximo passo | `NextStep` (`NextStepKind`) | `proximoPasso().curto` | o texto fica com a localização |
+| Saída (o que dá para fazer agora) | `ExitKind` | `saida()[].k` | sem nenhuma = travado |
+| Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |
+| Vidro fiado | `RepairResult.GlassOnCredit` | bilhete do Sr. Hale no `arruma` | |
+| Disco pedido | `RecordOrder` | `discos.ped` | chega pela agenda em 2 dias |
+| Bilhete da Ada (no caderno) | `Notes` | `bil` | |
+| Recibo | `Receipts` | `recibos` | |
+| Nível de ferramentas | `ToolLevel` | `ferrNiv` | vitrais que passaram pela bancada |
+| Jogador roteirizado | `ScriptedPlayer` (testes) | `tests/v10/auto3.js` | |
+| Estado do jogo | `GameState` | `de` + `f.s` | |
