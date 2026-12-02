@@ -28,6 +28,28 @@ namespace Glasswright.Core.Bench.Cuts
         /// <summary>Arredonda a 0,1 como o JS: Math.round(x·10)/10. HTML: Y1.</summary>
         public static double Round1(double x) => math.floor(x * 10 + 0.5) / 10;
 
+        /// <summary>Centroide do polígono; degenerado (área ~0) vira a média dos pontos. HTML: M4.</summary>
+        public static double2 Centroid(IReadOnlyList<double2> e)
+        {
+            double a = 0, o = 0, t = 0;
+            for (int r = 0, s = e.Count; r < s; r++)
+            {
+                var i = e[r];
+                var n = e[(r + 1) % s];
+                var c = i.x * n.y - n.x * i.y;
+                a += c;
+                o += (i.x + n.x) * c;
+                t += (i.y + n.y) * c;
+            }
+            if (math.abs(a) < 1e-9)
+            {
+                double sx = 0, sy = 0;
+                foreach (var p in e) { sx += p.x; sy += p.y; }
+                return new double2(sx / e.Count, sy / e.Count);
+            }
+            return new double2(o / (3 * a), t / (3 * a));
+        }
+
         /// <summary>Comprimento do vetor. HTML: Math.hypot(x, y).</summary>
         public static double Hypot(double x, double y) => math.sqrt(x * x + y * y);
 

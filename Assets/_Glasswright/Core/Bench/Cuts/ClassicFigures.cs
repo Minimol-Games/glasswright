@@ -47,7 +47,7 @@ namespace Glasswright.Core.Bench.Cuts
             var qty = math.min(list.Count, Quantity(size));
 
             var byCell = new Dictionary<int, int>();
-            for (var i = 0; i < pieces.Count; i++) byCell[pieces[i].Cell] = i;
+            for (var i = 0; i < pieces.Count; i++) byCell[pieces[i].Cell.Value] = i;
             var count = new Dictionary<int, int>();
             for (var i = 0; i < t * r; i++)
                 if (g.Seeds[i] >= 0) count[g.Seeds[i]] = count.TryGetValue(g.Seeds[i], out var k0) ? k0 + 1 : 1;
