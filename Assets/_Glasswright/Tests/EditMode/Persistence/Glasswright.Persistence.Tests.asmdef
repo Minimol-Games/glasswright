@@ -1,0 +1,28 @@
+{
+    "name": "Glasswright.Persistence.Tests",
+    "rootNamespace": "Glasswright.Persistence.Tests",
+    "references": [
+        "Glasswright.Persistence",
+        "Glasswright.Core",
+        "Glasswright.Core.Tests",
+        "Unity.Mathematics",
+        "UnityEngine.TestRunner",
+        "UnityEditor.TestRunner"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "Newtonsoft.Json.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

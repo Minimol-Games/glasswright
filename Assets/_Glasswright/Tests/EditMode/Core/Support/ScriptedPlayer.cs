@@ -14,7 +14,8 @@ namespace Glasswright.Core.Tests.Support
     {
         private const int MaxSteps = 500;
 
-        public static GameState PlayDemo(IGameContent c, StringBuilder log)
+        /// <param name="afterStep">Chamado depois de cada passo; o estado que ele devolve segue o jogo (ex.: salvar e recarregar).</param>
+        public static GameState PlayDemo(IGameContent c, StringBuilder log, System.Func<GameState, GameState> afterStep = null)
         {
             var s = NewGameFactory.Create(c);
             var galleryDone = false;
@@ -80,6 +81,7 @@ namespace Glasswright.Core.Tests.Support
                         log.AppendLine("passo sem ação no roteiro: " + step.Kind);
                         return s;
                 }
+                if (afterStep != null) s = afterStep(s);
             }
             return s;
         }

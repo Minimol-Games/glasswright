@@ -56,7 +56,7 @@ Assets/
     Runtime/
       Framework/           Glasswright.Framework       input, câmera, picking, foco, leitura de texto, wrappers de DOTween
       Audio/               Glasswright.Audio           catálogo de sons, player de música adaptativa, ponte com o MMSoundManager
-      Persistence/         Glasswright.Persistence     adaptador do Platform Toolkit
+      Persistence/         Glasswright.Persistence     adaptador do Platform Toolkit; serializa o save (Newtonsoft JSON)
       UI/                  Glasswright.UI              UI Toolkit: controladores, UXML, USS
       Bench/               Glasswright.Bench           bancada (quebra-cabeça 2D)
       House/               Glasswright.House           casa 3D, telas 3D
@@ -69,10 +69,11 @@ Assets/
     UI/                    UXML, USS, PanelSettings, temas
     Audio/                 Recipes/ (receitas extraídas), Baked/ (wavs gerados), mixers, configurações do MMSoundManager
     Localization/          tabelas e locales
+    Settings/              configuração de editor dos pacotes (Play Mode Controls do Platform Toolkit)
     Scenes/                só instâncias de prefab (§10)
     Prefabs/               House/<Cômodo>/, Bench/, Characters/, UI/, Props/, Shared/ (§10)
     Tests/
-      EditMode/            Glasswright.Core.Tests, Glasswright.Framework.Tests …  (includePlatforms: Editor)
+      EditMode/            Glasswright.Core.Tests, Glasswright.Persistence.Tests …  (includePlatforms: Editor)
       PlayMode/            Glasswright.PlayMode.Tests
   Feel/, Plugins/Demigiant/   plugins de terceiros, nas pastas onde se instalam (não mover)
   Prototype_Assets/Kenney_*/  kits Kenney, importados como vieram
@@ -168,11 +169,12 @@ Nenhuma síntese em runtime. Os sons do HTML são gerados **no editor** e viram 
 
 ## 8. Persistência (Platform Toolkit)
 
-- O `Core` serializa/deserializa `GameState` em JSON **versionado** (`saveVersion`), com migrações testadas.
+- O save é o `GameState` inteiro em JSON UTF-8 **versionado** (`{ "saveVersion": N, "state": {…} }`), com migrações testadas. Como o `Core` só depende de `Unity.Mathematics`, quem serializa é o `Glasswright.Persistence` (`SaveSerializer`, Newtonsoft JSON): cada propriedade pública do estado vai pelo nome em C#, enums pelo nome. **O nome das propriedades do `GameState` é contrato do save**: renomear, remover ou mudar o tipo exige subir `SaveMigrations.CurrentVersion` e escrever a migração (que recebe o objeto `state` da versão anterior), com teste. Valores calculados (só `get`) ficam fora do save; coleções só de leitura são preenchidas no lugar.
 - `Glasswright.Persistence` é o **único** assembly que fala com o Platform Toolkit (sistema de save do pacote). Nenhum outro código toca em arquivo, `PlayerPrefs` ou `localStorage`.
 - `PlayerPrefs` só para preferências de máquina que não são progresso (ex.: última resolução), e mesmo assim via o mesmo adaptador.
 - Pontos de save = os mesmos do HTML (fim de cada etapa, virar o dia, compras, opções) + ao sair/pausar.
-- Todo o estado é salvo (desvio intencional R5). Teste PlayMode: salvar e recarregar em cada passo do dia 1 sem perda.
+- Todo o estado é salvo (desvio intencional R5). Testes: EditMode salva e recarrega a demo inteira (dias 1–10) a cada passo, sem perda, e preenche por reflexão toda propriedade do estado (propriedade nova entra sozinha no teste); PlayMode grava e lê pelo Local Saving real do Platform Toolkit.
+- **Editor:** o Platform Toolkit só roda em Play Mode com um *Play Mode Controls Settings*; o do projeto é `Assets/_Glasswright/Settings/PlayModeControlsSettings.asset`, com a plataforma *Generic Local Saving*. Nomes de save e de arquivo seguem a regra do toolkit, `[-a-z0-9]+`.
 - **Implementação por plataforma** (verificado na Fase 0, Platform Toolkit 1.3.0; o time tem Unity Pro, exigido pelos pacotes de plataforma):
 
   | Plataforma | Save | Pacote |
@@ -326,6 +328,7 @@ Prefabs/
 
 ## Histórico
 
+- 02/12/2026 · §8: o save é serializado no `Glasswright.Persistence` (Newtonsoft JSON), já que o `Core` só depende de `Unity.Mathematics`; nomes das propriedades do `GameState` viram contrato do save; Play Mode Controls Settings em `Settings/` (§4).
 - 02/12/2026 · nova §10 (Cenas e prefabs): tudo montado no Editor em prefabs editáveis, runtime só instancia prefabs, cena só com instâncias, edições no prefab e não na instância, um dono por prefab/cena por PR. Seções seguintes renumeradas (TDD passa a §11, Definição de pronto a §16).
 - 01/12/2026 · plataformas atuais: PC Windows, Steam e Steam Deck (§3); Mobile e Web adiados. Save por plataforma no §8 (Platform Toolkit local no PC e Steam; time com Unity Pro).
 - 01/12/2026 · regra de animação em `Docs/ANIMACAO.md` (os 12 princípios de animação aplicados ao projeto, com checklist de PR), referenciada no §6.
