@@ -1,0 +1,43 @@
+using System.Collections.Generic;
+using Unity.Mathematics;
+
+namespace Glasswright.Core.Bench.Cuts
+{
+    /// <summary>
+    /// Desenho de um vitral (HTML: bancada Z2[id]): tamanho em px do desenho, silhueta e regiões de cor.
+    /// Os dados vêm já preparados pelo HTML (regiões grandes divididas, r5), como foram extraídos.
+    /// </summary>
+    public sealed class StainedGlass
+    {
+        public StainedGlass(string id, string shape, double width, double height, double2[] silhouette,
+            IReadOnlyList<StainedGlassRegion> regions)
+        {
+            Id = id;
+            Shape = shape;
+            Width = width;
+            Height = height;
+            Silhouette = silhouette;
+            Regions = regions;
+            SilhouetteSign = math.sign(Polygons.SignedArea(silhouette));
+            if (SilhouetteSign == 0) SilhouetteSign = 1;
+            SilhouetteArea = math.abs(Polygons.SignedArea(silhouette));
+        }
+
+        /// <summary>Id do HTML: V01–V10, B01, B02.</summary>
+        public string Id { get; }
+
+        /// <summary>Forma da janela (HTML: forma): retangular, arco, oculo, meia_lua…</summary>
+        public string Shape { get; }
+
+        public double Width { get; }
+        public double Height { get; }
+        public double2[] Silhouette { get; }
+        public IReadOnlyList<StainedGlassRegion> Regions { get; }
+
+        /// <summary>Sentido da silhueta, 1 ou −1 (HTML: V6().sgn).</summary>
+        public double SilhouetteSign { get; }
+
+        /// <summary>Área da silhueta em px² (HTML: V6().area).</summary>
+        public double SilhouetteArea { get; }
+    }
+}
