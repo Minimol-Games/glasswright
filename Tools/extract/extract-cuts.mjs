@@ -21,7 +21,7 @@
 //
 // Uso: node extract-cuts.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
-import { rmSync } from "node:fs";
+import { existsSync, readdirSync, rmSync } from "node:fs";
 import { openGame, repoRoot } from "./lib/game.mjs";
 import { safeJson } from "./lib/json.mjs";
 import { writeJson } from "./lib/write.mjs";
@@ -38,12 +38,28 @@ const SIZES = {
   estrutura: [0],
 };
 
-const expose = (html) => html.replace("__gwX={f,L,R,U,", "__gwX={B6,f,L,R,U,");
+// As figuras (ftq_figBloco) embaralham as disposições dos raios com sort(() => rnd() - .5). Com comparador
+// aleatório, o resultado do sort do Chrome depende do estado do JIT: frio (as poucas mesas que uma sessão abre)
+// ele é uma inserção binária; quente (depois de milhares de cortes seguidos, como aqui) muda de algoritmo e
+// escolhe outra disposição. O golden fixa o comportamento frio trocando o sort por essa mesma inserção binária
+// (verificado contra páginas novas; Docs/desvios.md, D12).
+const COLD_SORT = "((a,r)=>{for(let s=1;s<a.length;s++){let l=0,h=s,p=a[s];while(l<h){let m=l+((h-l)>>1);r()-.5<0?h=m:l=m+1}for(let q=s;q>l;q--)a[q]=a[q-1];a[l]=p}return a})";
+const replaceOnce = (html, from, to) => {
+  if (!html.includes(from)) throw new Error("trecho do HTML não encontrado: " + from);
+  return html.replace(from, to);
+};
+const expose = (html) => replaceOnce(replaceOnce(html, "__gwX={f,L,R,U,", "__gwX={B6,f,L,R,U,"),
+  "D=lay.slice(0,4).sort(()=>rnd()-.5),A42=lay.slice(4).sort(()=>rnd()-.5)",
+  `D=${COLD_SORT}(lay.slice(0,4),rnd),A42=${COLD_SORT}(lay.slice(4),rnd)`);
 
 const { browser, bench } = await openGame({ patchHtml: expose });
 try {
   const safe = safeJson.toString();
-  rmSync(outDir, { recursive: true, force: true });
+  // Apaga só os JSON antigos: os .meta da Unity ficam (o mesmo conjunto de arquivos é regerado).
+  for (const cut of Object.keys(SIZES)) {
+    const dir = resolve(outDir, cut);
+    if (existsSync(dir)) for (const f of readdirSync(dir)) if (f.endsWith(".json")) rmSync(resolve(dir, f));
+  }
   for (const [cut, sizes] of Object.entries(SIZES)) {
     const byWindow = await bench.evaluate(`(() => {
       const safe = ${safe};
