@@ -154,7 +154,7 @@ Comece um jogo novo.
 - **Cenas e prefabs:** uma seção `## Cenas e prefabs` listando cada cena e prefab que o PR edita e os overrides de instância que não sejam transform ou referência, com o motivo ([CONVENCOES §10](CONVENCOES.md#10-cenas-e-prefabs)). Dois PRs abertos não editam o mesmo arquivo da lista.
 - **Para o jogador:** uma seção `## Para o jogador` com uma linha curta, em português e sem termos técnicos, para cada mudança que quem joga vai notar. Vazia quando não houver nada. Ela alimenta as notas da release.
 - Abra como rascunho (*draft*) enquanto o trabalho não estiver pronto para revisão.
-- Uma pessoa revisa e faz o merge. Ninguém faz merge do próprio PR sem revisão, e agentes nunca fazem merge.
+- Uma pessoa revisa e faz o merge. Ninguém faz merge do próprio PR sem revisão, e agentes nunca fazem merge. **Exceção única:** o merge de volta da `main` na `develop` depois de uma release ou hotfix ([seção 5.3](#53-release), passo 5) é automático: quem faz a release, pessoa ou agente, faz o merge logo depois da tag, sem esperar revisão, porque ele só traz o que já foi revisado no PR de release.
 
 ### 4.2 Método de merge
 
@@ -223,7 +223,12 @@ Por enquanto o processo é manual. Automatizar (rascunho de release, tag, build,
    gh release create v<versão> --title "v<versão>" --notes-file <notas.md>
    ```
 
-5. **Merge de volta:** abrir um PR da `main` para a `develop` e fazer merge com **Create a merge commit**. Se houver conflito, resolver nesse PR.
+5. **Merge de volta (automático):** logo depois da tag e da GitHub Release, abrir um PR da `main` para a `develop` e fazer o merge na hora, com **Create a merge commit**, sem esperar revisão. Vale para pessoas e agentes ([seção 4.1](#41-pull-requests)). Se houver conflito, o merge não é automático: resolver nesse PR e pedir revisão como em qualquer outro.
+
+   ```powershell
+   gh pr create --base develop --head main --title "chore: traz a release v<versão> de volta à develop" --body "Merge de volta depois da release v<versão>."
+   gh pr merge --merge --subject "chore: traz a release v<versão> de volta à develop"
+   ```
 
 ### 5.4 Hotfix
 
