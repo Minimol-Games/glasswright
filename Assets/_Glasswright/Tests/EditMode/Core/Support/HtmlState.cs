@@ -1,0 +1,210 @@
+using System.Collections.Generic;
+using System.Linq;
+using Glasswright.Core.Economy;
+using Glasswright.Core.Glass;
+using Glasswright.Core.State;
+using Newtonsoft.Json.Linq;
+
+namespace Glasswright.Core.Tests.Support
+{
+    /// <summary>
+    /// Converte o estado do HTML (snapshot { de, fs } do traço) em GameState e de volta, só para os campos que o
+    /// Core modela. Usado pelos testes de fluxo: estado de antes → regra do Core → comparar com o de depois.
+    /// </summary>
+    public static class HtmlState
+    {
+        /// <summary>Chaves do snapshot que o Core modela (prefixo de. / fs.).</summary>
+        public static readonly string[] ModeledKeys =
+        {
+            "de.coins", "de.accepted", "de.measured", "de.built", "de.panels", "de.lit", "de.shipped", "de.installed",
+            "de.cur", "de.kind", "de.mail", "de.mailDone", "de.o", "de.pend", "de.thanksQ", "de.wall", "de.sheets",
+            "de.hour", "de.beat", "de.adaPostal", "de.haleCartao", "de.galLib", "de.lojaDia", "de.desp", "de.vid",
+            "fs.dia", "fs.prestigio",
+        };
+
+        private static readonly string[] Panels = { "none", "mesa", "patio", "caixote", "carroca", "inst" };
+        private static readonly string[] Stages = { null, "carta", "aceita", "medida", "montada", "entregue" };
+        private static readonly string[] MailKinds = { "ada", "enc", "agr", "pag", "pres", "postal", "car", "disco" };
+
+        public static GameState FromSnapshot(JObject snapshot)
+        {
+            var de = (JObject)snapshot["de"]!;
+            var fs = (JObject)snapshot["fs"]!;
+            var s = new GameState
+            {
+                Day = fs.Value<int?>("dia") ?? 1,
+                Prestige = fs.Value<int?>("prestigio") ?? 0,
+                Coins = de.Value<int?>("coins") ?? 0,
+                Beat = de["beat"]?.Type == JTokenType.Integer ? de.Value<int>("beat") : (int?)null,
+                Hour = de.Value<int?>("hour") ?? 0,
+                CurrentOrder = de.Value<string>("cur"),
+                CurrentKind = de.Value<string>("kind") switch { "cidade" => OrderKind.City, "carta" => OrderKind.Letter, _ => OrderKind.None },
+                Accepted = de.Value<bool?>("accepted") ?? false,
+                Measured = de.Value<bool?>("measured") ?? false,
+                Built = de.Value<bool?>("built") ?? false,
+                Lit = de.Value<bool?>("lit") ?? false,
+                Shipped = de.Value<bool?>("shipped") ?? false,
+                Installed = de.Value<bool?>("installed") ?? false,
+                Panels = (PanelsLocation)System.Math.Max(0, System.Array.IndexOf(Panels, de.Value<string>("panels") ?? "none")),
+                MailDone = de.Value<bool?>("mailDone") ?? false,
+                AdaPostcardSent = Truthy(de["adaPostal"]),
+                HaleCardSent = Truthy(de["haleCartao"]),
+                GalleryUnlocked = Truthy(de["galLib"]),
+                ShopOpenDay = de["lojaDia"]?.Type == JTokenType.Integer ? de.Value<int>("lojaDia") : (int?)null,
+            };
+
+            foreach (var p in Props(de["o"])) s.Orders[p.Name] = (OrderStage)System.Array.IndexOf(Stages, p.Value.Value<string>());
+            foreach (var p in Props(de["sheets"])) s.Sheets[p.Name] = p.Value.Value<int>();
+            foreach (var p in Props(de["desp"])) s.DispatchDay[p.Name] = p.Value.Value<int>();
+            foreach (var m in Items(de["mail"])) s.Mail.Add(Mail((JObject)m));
+            foreach (var p in Items(de["pend"])) s.Pending.Add(new PendingPayment
+            {
+                OrderId = p.Value<string>("eid"), Total = p.Value<int?>("total") ?? 0, Mailed = p.Value<bool?>("mailed") ?? false,
+                Gallery = Truthy(p["gal"]), Parts = Parts(p["partes"]),
+            });
+            foreach (var t in Items(de["thanksQ"])) s.ThanksQueue.Add(new ThanksNote
+            {
+                OrderId = t.Value<string>("eid"), Wait = t.Value<bool?>("wait") ?? false, Mailed = t.Value<bool?>("mailed") ?? false,
+            });
+            foreach (var w in Items(de["wall"])) s.Wall.Add(new WallItem { IsPhoto = w.Value<string>("t") == "foto", OrderId = w.Value<string>("eid") });
+
+            foreach (var p in Props(fs["encomendas"]))
+                s.BenchOrders[p.Name] = new BenchOrderRecord
+                {
+                    Size = p.Value["tamanho"]?.Type == JTokenType.Integer ? p.Value.Value<int>("tamanho") : (int?)null,
+                    ShortScale = p.Value.Value<string>("escala") == "curta",
+                    Pieces = p.Value["pecas"]?.Type == JTokenType.Integer ? p.Value.Value<int>("pecas") : (int?)null,
+                };
+
+            if (de["vid"] is JObject vid)
+            {
+                s.Glass = new GlassState
+                {
+                    Stock = HtmlData.Amounts(vid["stock"]!),
+                    Ordered = vid["pedido"] is JObject ped ? HtmlData.Amounts(ped) : null,
+                    Cargo = vid["carga"] is JObject car ? HtmlData.Amounts(car) : null,
+                    AcceptedWithoutGlass = vid.Value<string>("semV"),
+                    HadShortage = vid.Value<string>("teveFalta"),
+                };
+                foreach (var g in Items(vid["guard"])) s.Glass.Guarded.Add(g.Value<string>());
+            }
+            return s;
+        }
+
+        /// <summary>Projeção do GameState no formato do HTML, só com as chaves modeladas.</summary>
+        public static JObject ToSnapshotKeys(GameState s)
+        {
+            var o = new JObject();
+            foreach (var id in s.Orders.Ids) o[id] = Stages[(int)s.Orders[id]];
+            var r = new JObject
+            {
+                ["de.coins"] = s.Coins, ["de.accepted"] = s.Accepted, ["de.measured"] = s.Measured, ["de.built"] = s.Built,
+                ["de.panels"] = Panels[(int)s.Panels], ["de.lit"] = s.Lit, ["de.shipped"] = s.Shipped, ["de.installed"] = s.Installed,
+                ["de.cur"] = s.CurrentOrder, ["de.kind"] = s.CurrentKind switch { OrderKind.City => "cidade", OrderKind.Letter => "carta", _ => null },
+                ["de.mail"] = new JArray(s.Mail.Select(MailJson)), ["de.mailDone"] = s.MailDone, ["de.o"] = o,
+                ["de.pend"] = new JArray(s.Pending.Select(PendJson)),
+                ["de.thanksQ"] = new JArray(s.ThanksQueue.Select(t => Strip(new JObject { ["eid"] = t.OrderId, ["wait"] = t.Wait, ["mailed"] = t.Mailed }))),
+                ["de.wall"] = new JArray(s.Wall.Select(w => new JObject { ["t"] = w.IsPhoto ? "foto" : "carta", ["eid"] = w.OrderId })),
+                ["de.sheets"] = new JObject(s.Sheets.Select(kv => new JProperty(kv.Key, kv.Value))),
+                ["de.hour"] = s.Hour, ["de.beat"] = s.Beat, ["de.adaPostal"] = s.AdaPostcardSent, ["de.haleCartao"] = s.HaleCardSent,
+                ["de.galLib"] = s.GalleryUnlocked, ["de.lojaDia"] = s.ShopOpenDay,
+                ["de.desp"] = new JObject(s.DispatchDay.Select(kv => new JProperty(kv.Key, kv.Value))),
+                ["de.vid"] = s.Glass == null ? null : new JObject
+                {
+                    ["stock"] = Amounts(s.Glass.Stock), ["pedido"] = Amounts(s.Glass.Ordered), ["carga"] = Amounts(s.Glass.Cargo),
+                    ["guard"] = new JArray(s.Glass.Guarded), ["semV"] = s.Glass.AcceptedWithoutGlass, ["teveFalta"] = s.Glass.HadShortage,
+                },
+                ["fs.dia"] = s.Day, ["fs.prestigio"] = s.Prestige,
+            };
+            return r;
+        }
+
+        /// <summary>
+        /// Normaliza um valor do HTML para comparar com a projeção: booleanos "truthy" (1/true), campos que o Core
+        /// não modela dentro de objetos (vid.seen, vid.fala, pend.eco…) e ausente = null.
+        /// </summary>
+        public static JToken Normalize(string key, JToken value)
+        {
+            if (value == null || value.Type == JTokenType.Null || value.Type == JTokenType.Undefined) return Default(key);
+            switch (key)
+            {
+                case "de.adaPostal": case "de.haleCartao": case "de.galLib": return Truthy(value);
+                case "de.vid":
+                {
+                    var v = (JObject)value;
+                    return new JObject
+                    {
+                        ["stock"] = v["stock"], ["pedido"] = NullIfEmpty(v["pedido"]), ["carga"] = NullIfEmpty(v["carga"]),
+                        ["guard"] = v["guard"] ?? new JArray(), ["semV"] = v["semV"], ["teveFalta"] = v["teveFalta"],
+                    };
+                }
+                case "de.pend": return new JArray(((JArray)value).Select(p => PendJson(FromPend((JObject)p))));
+                case "de.mail": return new JArray(((JArray)value).Select(m => MailJson(Mail((JObject)m))));
+                case "de.thanksQ": return new JArray(((JArray)value).Select(t => Strip(new JObject { ["eid"] = t["eid"], ["wait"] = t.Value<bool?>("wait") ?? false, ["mailed"] = t.Value<bool?>("mailed") ?? false })));
+                case "de.wall": return new JArray(((JArray)value).Select(w => new JObject { ["t"] = w["t"], ["eid"] = w["eid"] }));
+                default: return value;
+            }
+        }
+
+        private static JToken Default(string key) => key switch
+        {
+            "de.desp" => new JObject(), "de.sheets" => new JObject(), "de.o" => new JObject(),
+            "de.mail" => new JArray(), "de.pend" => new JArray(), "de.thanksQ" => new JArray(), "de.wall" => new JArray(),
+            "de.adaPostal" => false, "de.haleCartao" => false, "de.galLib" => false,
+            _ => JValue.CreateNull(),
+        };
+
+        private static PendingPayment FromPend(JObject p) => new PendingPayment
+        {
+            OrderId = p.Value<string>("eid"), Total = p.Value<int?>("total") ?? 0, Mailed = p.Value<bool?>("mailed") ?? false,
+            Gallery = Truthy(p["gal"]), Parts = Parts(p["partes"]),
+        };
+
+        private static JObject PendJson(PendingPayment p) => Strip(new JObject
+        {
+            ["eid"] = p.OrderId, ["total"] = p.Total, ["mailed"] = p.Mailed, ["gal"] = p.Gallery ? true : null,
+            ["partes"] = p.Parts.HasValue ? new JObject { ["carta"] = p.Parts.Value.Letter, ["pecas"] = p.Parts.Value.Pieces, ["sujas"] = p.Parts.Value.Dirty, ["nivel"] = p.Parts.Value.Level } : null,
+        });
+
+        private static MailItem Mail(JObject m) => new MailItem
+        {
+            Kind = (MailKind)System.Array.IndexOf(MailKinds, m.Value<string>("k")),
+            OrderId = m.Value<string>("eid"),
+            OrderIds = m["eids"] is JArray a ? a.Select(x => x.Value<string>()).ToList() : null,
+            LetterId = m.Value<string>("id"),
+            Gallery = Truthy(m["gal"]),
+            Package = m["pkg"] is JArray pk ? pk.Select(x => x.Value<string>()).ToList() : null,
+        };
+
+        private static JObject MailJson(MailItem m) => Strip(new JObject
+        {
+            ["k"] = MailKinds[(int)m.Kind], ["eid"] = m.OrderId, ["eids"] = m.OrderIds == null ? null : new JArray(m.OrderIds),
+            ["id"] = m.LetterId, ["gal"] = m.Gallery ? true : null, ["pkg"] = m.Package == null ? null : new JArray(m.Package),
+        });
+
+        private static OrderPayment? Parts(JToken t) => t is JObject p
+            ? new OrderPayment(0, p.Value<int>("carta"), p.Value<int>("pecas"), p.Value<int>("sujas"), p.Value<int>("nivel"), 0)
+            : (OrderPayment?)null;
+
+        private static JToken Amounts(GlassAmounts a) =>
+            a == null || a.Count == 0 ? (JToken)JValue.CreateNull() : new JObject(a.Families.Select(f => new JProperty(f, a.Get(f))));
+
+        private static JToken NullIfEmpty(JToken t) => t is JObject o && o.Count > 0 ? o : JValue.CreateNull();
+
+        private static JObject Strip(JObject o)
+        {
+            foreach (var p in o.Properties().Where(p => IsNull(p.Value)).ToList()) p.Remove();
+            return o;
+        }
+
+        /// <summary>Nulo de qualquer forma: ausente, JSON null ou JValue com valor nulo (string C# null).</summary>
+        public static bool IsNull(JToken t) => t == null || t.Type == JTokenType.Null || (t is JValue v && v.Value == null);
+
+        private static bool Truthy(JToken t) =>
+            t != null && (t.Type == JTokenType.Boolean ? t.Value<bool>() : t.Type == JTokenType.Integer ? t.Value<int>() != 0 : t.Type == JTokenType.String);
+
+        private static IEnumerable<JProperty> Props(JToken t) => t is JObject o ? o.Properties() : Enumerable.Empty<JProperty>();
+
+        private static IEnumerable<JToken> Items(JToken t) => t is JArray a ? a : Enumerable.Empty<JToken>();
+    }
+}

@@ -1,0 +1,115 @@
+using System.Collections.Generic;
+using Glasswright.Core.Glass;
+
+namespace Glasswright.Core.State
+{
+    /// <summary>
+    /// Estado único do jogo: junta o estado da casa (HTML: <c>de</c>) e o que a casa usa do estado da bancada
+    /// (HTML: <c>f.s</c>). Mutado só pelas regras (OrderFlow, DayFlow…); a apresentação só lê.
+    /// Fase 1: campos do ciclo das encomendas, agenda, correio e vidro. Os demais entram com as suas features.
+    /// </summary>
+    public sealed class GameState
+    {
+        // ---------- tempo ----------
+
+        /// <summary>Dia do jogo, a partir de 1 (f.s.dia).</summary>
+        public int Day { get; set; } = 1;
+
+        /// <summary>Batida da agenda (de.beat); null em save antigo, migra pelo número de entregas.</summary>
+        public int? Beat { get; set; }
+
+        /// <summary>Hora do dia: 0 manhã, 1 tarde, 2 noite (de.hour).</summary>
+        public int Hour { get; set; }
+
+        // ---------- dinheiro e prestígio ----------
+
+        /// <summary>Xelins na lata (de.coins). O que ainda vem pelo correio fica em <see cref="Pending"/>.</summary>
+        public int Coins { get; set; }
+
+        /// <summary>Prestígio acumulado (f.s.prestigio).</summary>
+        public int Prestige { get; set; }
+
+        /// <summary>Pagamentos a caminho pelo correio (de.pend).</summary>
+        public List<PendingPayment> Pending { get; } = new List<PendingPayment>();
+
+        // ---------- encomendas ----------
+
+        /// <summary>Etapa de cada encomenda que já chegou, na ordem de chegada (de.o).</summary>
+        public OrderedStages Orders { get; } = new OrderedStages();
+
+        /// <summary>Registro de cada encomenda na bancada (f.s.encomendas): tamanho, escala, peças.</summary>
+        public Dictionary<string, BenchOrderRecord> BenchOrders { get; } = new Dictionary<string, BenchOrderRecord>();
+
+        /// <summary>A encomenda em produção (de.cur).</summary>
+        public string CurrentOrder { get; set; }
+
+        /// <summary>Encomenda presencial ("cidade") ou por carta ("carta") (de.kind).</summary>
+        public OrderKind CurrentKind { get; set; }
+
+        /// <summary>Progresso da encomenda em produção (de.accepted/measured/built/lit/shipped/installed).</summary>
+        public bool Accepted { get; set; }
+        public bool Measured { get; set; }
+        public bool Built { get; set; }
+        public bool Lit { get; set; }
+        public bool Shipped { get; set; }
+        public bool Installed { get; set; }
+
+        /// <summary>Onde estão os painéis (de.panels).</summary>
+        public PanelsLocation Panels { get; set; }
+
+        /// <summary>Dia em que cada encomenda foi despachada (de.desp; o muro dos despachos).</summary>
+        public Dictionary<string, int> DispatchDay { get; } = new Dictionary<string, int>();
+
+        // ---------- correio ----------
+
+        /// <summary>Fila do correio da manhã (de.mail); o item [0] é o próximo.</summary>
+        public List<MailItem> Mail { get; } = new List<MailItem>();
+
+        /// <summary>A remessa do dia foi toda lida (de.mailDone).</summary>
+        public bool MailDone { get; set; }
+
+        /// <summary>Agradecimentos das encomendas por carta, esperando o dia seguinte (de.thanksQ).</summary>
+        public List<ThanksNote> ThanksQueue { get; } = new List<ThanksNote>();
+
+        /// <summary>Parede de memórias: fotos e cartas (de.wall).</summary>
+        public List<WallItem> Wall { get; } = new List<WallItem>();
+
+        /// <summary>Postal da Ada depois da E01 já foi para o correio (de.adaPostal).</summary>
+        public bool AdaPostcardSent { get; set; }
+
+        /// <summary>Cartão do Sr. Hale já foi para o correio (de.haleCartao).</summary>
+        public bool HaleCardSent { get; set; }
+
+        /// <summary>A pasta da galeria foi liberada (de.galLib).</summary>
+        public bool GalleryUnlocked { get; set; }
+
+        /// <summary>Dia da 1ª entrega; a Glass Co. abre na manhã seguinte (de.lojaDia).</summary>
+        public int? ShopOpenDay { get; set; }
+
+        // ---------- lençóis ----------
+
+        /// <summary>Lençóis que ainda cobrem cada estação (de.sheets: id → 1 coberto, 0 descoberto).</summary>
+        public Dictionary<string, int> Sheets { get; } = new Dictionary<string, int>();
+
+        // ---------- opções que mudam regras ----------
+
+        /// <summary>Como o vidro conta (NV.vidMode: "só montar" desliga; preset Aconchego relaxa).</summary>
+        public GlassMode GlassMode { get; set; } = GlassMode.On;
+
+        /// <summary>A economia paga em xelins (f.economia === "moedas"); o preset Purista joga por recordes.</summary>
+        public bool EconomyEnabled { get; set; } = true;
+
+        // ---------- vidro ----------
+
+        /// <summary>Vidro na estante, pedido, na charrete e cartas guardadas (de.vid).</summary>
+        public GlassState Glass { get; set; }
+
+        // ---------- títulos ----------
+
+        /// <summary>Título novo esperando a Gazeta da manhã seguinte (flags.gwT7.tituloPend).</summary>
+        public int? PendingTitleIndex { get; set; }
+
+        /// <summary>Encomenda que rendeu o título novo (flags.gwT7.tituloEid).</summary>
+        public string PendingTitleOrder { get; set; }
+    }
+}
