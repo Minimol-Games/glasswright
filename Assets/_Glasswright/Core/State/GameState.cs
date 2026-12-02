@@ -24,6 +24,27 @@ namespace Glasswright.Core.State
         /// <summary>A demo terminou: as seis janelas acesas já foram vistas (de.fim).</summary>
         public bool End { get; set; }
 
+        /// <summary>Etapa do tutorial da casa: 0 antes da carta da Ada, 1 depois (de.ftue).</summary>
+        public int Ftue { get; set; }
+
+        /// <summary>Bilhetes da Ada já guardados no caderno, por id (de.bil).</summary>
+        public List<string> Notes { get; } = new List<string>();
+
+        /// <summary>Dia em que a janela da encomenda atual foi medida (de.measuredDia).</summary>
+        public int? MeasuredDay { get; set; }
+
+        /// <summary>Vitrais que já passaram pela bancada; libera as ferramentas por nível (de.ferrNiv).</summary>
+        public int ToolLevel { get; set; }
+
+        /// <summary>Recibos dos pagamentos lidos, por encomenda (de.recibos).</summary>
+        public Dictionary<string, int> Receipts { get; } = new Dictionary<string, int>();
+
+        /// <summary>O cartão do Sr. Hale foi lido (de.haleLido).</summary>
+        public bool HaleCardRead { get; set; }
+
+        /// <summary>Ferramentas que chegaram no pacote e ainda não foram vistas (de.ferrNova).</summary>
+        public List<string> NewTools { get; } = new List<string>();
+
         // ---------- dinheiro e prestígio ----------
 
         /// <summary>Xelins na lata (de.coins). O que ainda vem pelo correio fica em <see cref="Pending"/>.</summary>
