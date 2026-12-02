@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: UI Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: UI
+  m_TableCollectionNameGuidString: 03bd086075ba3654994cd53275c33f1a
+  m_Entries:
+  - m_Id: 1727954944
+    m_Key: 843827e7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1841201152
+    m_Key: 38ec0dbd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395456
+    m_Key: 32f0ef40
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395457
+    m_Key: 48b93662
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395458
+    m_Key: 3420d2ae
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395459
+    m_Key: 55182567
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395460
+    m_Key: d51c5de7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395461
+    m_Key: d7fcf370
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395462
+    m_Key: 69573c02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395463
+    m_Key: 67d7058d
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395464
+    m_Key: e47ccb38
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395465
+    m_Key: 5a7b2229
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395466
+    m_Key: 95055313
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1845395467
+    m_Key: 3c9702fc
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 202720320838696984
+  references:
+    version: 2
+    RefIds:
+    - rid: 202720320838696984
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1796239000082
