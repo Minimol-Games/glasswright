@@ -32,6 +32,11 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Peça | `Piece` | `peca`, `pecas` | |
 | Corte | `Cut` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
 | Tamanho | `Size` | `tamanho` | número de peças nominal |
+| Silhueta (do vitral) | `Silhouette` | `silhueta` | polígono do contorno, em px do desenho |
+| Região (do desenho) | `StainedGlassRegion` | `regioes[]` | polígono de uma cor/vidro com `tag` |
+| Grade (do corte clássico) | `Grid` | `info.grade`, `cols`/`rows` | colunas × linhas de células |
+| Célula | `Cell` | `celula` | índice `linha·colunas + coluna`; a peça guarda a célula-semente |
+| Aba (do encaixe) | `Tab` | `abas`, `Ps` | lingueta das bordas internas do clássico |
 | Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
 | Chumbo | `Lead` | `chumbo` | |
 | Solda | `Solder` | `solda` | |
