@@ -1,0 +1,208 @@
+using System;
+using System.Collections.Generic;
+using Glasswright.Framework.Picking;
+using Glasswright.Framework.Reading;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
+
+namespace Glasswright.Framework.Input
+{
+    /// <summary>
+    /// Liga o Input System à cena 3D: mouse/toque, setas/direcional e Enter/A passam pelo avanço de leitura (A05) e
+    /// pelo dono do clique (A04) antes de chegar aos hotspots. As ações vêm do asset de Input Actions, ligadas no
+    /// Inspector; estado e regras chegam por <see cref="Init"/>.
+    /// A06 aqui é o mínimo da cena de teste: raycast simples (sem a tolerância em tela) e marcador de foco (sem outline).
+    /// </summary>
+    public sealed class SceneInputDriver : MonoBehaviour
+    {
+        [SerializeField] private Camera _camera;
+
+        [Header("Input Actions")]
+        [SerializeField] private InputActionReference _point;
+        [SerializeField] private InputActionReference _click;
+        [SerializeField] private InputActionReference _navigate;
+        [SerializeField] private InputActionReference _submit;
+
+        [Tooltip("UI por cima da cena: o ponteiro sobre um elemento clicável dela não está na cena.")]
+        [SerializeField] private UIDocument[] _overlays = Array.Empty<UIDocument>();
+
+        [Tooltip("Inclinação do direcional/analógico que conta como um passo do foco.")]
+        [SerializeField, Range(0.2f, 0.9f)] private float _navigateThreshold = 0.5f;
+
+        [SerializeField] private float _maxPickDistance = 100f;
+
+        private readonly List<Vector2> _screen = new List<Vector2>();
+        private InputOwner _owner;
+        private ReadingAdvance _reading;
+        private IReadOnlyList<Hotspot> _hotspots = Array.Empty<Hotspot>();
+        private IDisposable _dialogueLayer;
+        private Vector2 _lastPointer;
+        private bool _navigateHeld;
+
+        /// <summary>O hotspot com o foco (mouse em cima ou setas), ou null.</summary>
+        public Hotspot Focused { get; private set; }
+
+        public event Action<Hotspot> FocusChanged;
+
+        public void Init(InputOwner owner, ReadingAdvance reading, IReadOnlyList<Hotspot> hotspots)
+        {
+            _owner = owner ?? throw new ArgumentNullException(nameof(owner));
+            _reading = reading ?? throw new ArgumentNullException(nameof(reading));
+            _hotspots = hotspots ?? Array.Empty<Hotspot>();
+            foreach (var h in _hotspots) h.SetFocused(false);
+        }
+
+        private void OnEnable()
+        {
+            foreach (var a in Actions()) a?.action?.Enable();
+        }
+
+        private void OnDisable()
+        {
+            foreach (var a in Actions()) a?.action?.Disable();
+        }
+
+        private IEnumerable<InputActionReference> Actions()
+        {
+            yield return _point;
+            yield return _click;
+            yield return _navigate;
+            yield return _submit;
+        }
+
+        private void Update()
+        {
+            if (_owner == null) return;
+            var now = Time.realtimeSinceStartupAsDouble;
+            _reading.Tick(now);
+            SyncDialogueLayer();
+
+            HandlePointer(now);
+            HandleNavigate();
+            HandleSubmit(now);
+            SyncDialogueLayer();
+        }
+
+        // A fala modal é uma camada do dono do clique (GWINPUT.topo → "fala").
+        private void SyncDialogueLayer()
+        {
+            var modal = _reading.Active != null && _reading.Active.Modal;
+            if (modal && _dialogueLayer == null) _dialogueLayer = _owner.Open(InputLayer.Dialogue);
+            else if (!modal && _dialogueLayer != null)
+            {
+                _dialogueLayer.Dispose();
+                _dialogueLayer = null;
+            }
+        }
+
+        private void HandlePointer(double now)
+        {
+            if (_point == null || _click == null) return;
+            var pos = _point.action.ReadValue<Vector2>();
+            var onScene = IsOnScene(pos);
+            var click = _click.action;
+
+            if (click.WasPressedThisFrame())
+            {
+                var via = click.activeControl?.device is Touchscreen ? InputVia.Touch : InputVia.Mouse;
+                _reading.PointerDown(via, now);
+                _owner.PointerDown(onScene, pos);
+            }
+            if (click.IsPressed()) _owner.PointerMove(pos, true);
+            if (click.WasReleasedThisFrame())
+            {
+                var consumed = _reading.Click(now);
+                SyncDialogueLayer();
+                if (!consumed && _owner.SceneClick(onScene, true))
+                {
+                    var hit = Pick(pos);
+                    if (hit != null)
+                    {
+                        SetFocus(hit);
+                        hit.Activate();
+                    }
+                }
+            }
+
+            // O mouse em cima dá o foco, como o hover do HTML; parado, não briga com as setas.
+            if (pos != _lastPointer && _owner.SceneAccepts(onScene))
+            {
+                var hover = Pick(pos);
+                if (hover != null) SetFocus(hover);
+            }
+            _lastPointer = pos;
+        }
+
+        private void HandleNavigate()
+        {
+            if (_navigate == null) return;
+            var v = _navigate.action.ReadValue<Vector2>();
+            var held = v.magnitude >= _navigateThreshold;
+            var step = held && !_navigateHeld;
+            _navigateHeld = held;
+            if (!step || _owner.Top != null || _hotspots.Count == 0) return;
+
+            // Só as quatro direções das setas (HTML: ArrowLeft/Right/Up/Down).
+            var dir = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2(Mathf.Sign(v.x), 0) : new Vector2(0, Mathf.Sign(v.y));
+            _screen.Clear();
+            foreach (var h in _hotspots) _screen.Add(ToNormalizedScreen(h.AnchorPosition));
+            var current = Focused == null ? -1 : IndexOf(Focused);
+            var next = FocusNavigator.Next(_screen, current, dir);
+            if (next >= 0) SetFocus(_hotspots[next]);
+        }
+
+        private void HandleSubmit(double now)
+        {
+            if (_submit == null || !_submit.action.WasPressedThisFrame()) return;
+            var via = _submit.action.activeControl?.device is Gamepad ? InputVia.Gamepad : InputVia.Keyboard;
+            if (_reading.Key(via, now, repeat: false)) return;
+            SyncDialogueLayer();
+            if (_owner.Top == null && Focused != null) Focused.Activate();
+        }
+
+        private void SetFocus(Hotspot h)
+        {
+            if (h == Focused) return;
+            if (Focused != null) Focused.SetFocused(false);
+            Focused = h;
+            if (h != null) h.SetFocused(true);
+            FocusChanged?.Invoke(h);
+        }
+
+        private int IndexOf(Hotspot h)
+        {
+            for (var i = 0; i < _hotspots.Count; i++)
+                if (_hotspots[i] == h) return i;
+            return -1;
+        }
+
+        private Vector2 ToNormalizedScreen(Vector3 world)
+        {
+            var v = _camera.WorldToViewportPoint(world);
+            return new Vector2(v.x * 2 - 1, v.y * 2 - 1);
+        }
+
+        private Hotspot Pick(Vector2 screen)
+        {
+            if (_camera == null) return null;
+            return Physics.Raycast(_camera.ScreenPointToRay(screen), out var hit, _maxPickDistance)
+                ? hit.collider.GetComponentInParent<Hotspot>()
+                : null;
+        }
+
+        private bool IsOnScene(Vector2 screen)
+        {
+            if (screen.x < 0 || screen.y < 0 || screen.x > Screen.width || screen.y > Screen.height) return false;
+            foreach (var doc in _overlays)
+            {
+                var root = doc != null ? doc.rootVisualElement : null;
+                if (root?.panel == null) continue;
+                var panelPos = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(screen.x, Screen.height - screen.y));
+                var picked = root.panel.Pick(panelPos);
+                if (picked != null && picked != root) return false;
+            }
+            return true;
+        }
+    }
+}
