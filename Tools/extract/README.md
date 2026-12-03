@@ -16,6 +16,7 @@ node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
 node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
 node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Golden/glass-colors.json
 node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de referência da bancada
+node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Tests/Golden/window-details.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -39,6 +40,8 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/lead-joints.json` | bancada `v0` | o grafo das juntas da rede de chumbo de cada vitral: vértices fundidos e juntas com nó de solda |
 | `Art/Textures/Html/Bench/Pattern_*.png` | bancada `bi`, `zi`, `xi`, `vi`, `Ai`, `yi` | as 6 texturas de padrão do vidro (nuvens e estrias do opalescente, martelado, hachura do pintado, catedral, luz suave) |
 | `../Ref/bench-art/<vitral>-<aceso\|apagado>.png` (fora do repo) | bancada `j1` | a arte do vitral inteiro com 1520 px no lado maior, para comparar com o render da Unity |
+| `Tests/Golden/bench-art/<vitral>-<aceso\|apagado>.png` | bancada `j1` | a mesma arte com 400 px, de B01, V01, V04, V08 e V10, para o teste de regressão do render |
+| `Tests/Golden/window-details.json` | bancada `Ve`, `Se` e `L0` | o lugar do motivo escondido de cada vitral e o registro, na ordem, das chamadas de canvas dos detalhes especiais (V01, V10) e do motivo |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

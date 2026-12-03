@@ -50,6 +50,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Catálogo de vitrais | `StainedGlassCatalog` | `Z2` | os desenhos de vitral como ScriptableObject, importados de `windows.json` |
 | Padrão do vidro | `GlassPattern`, `GlassPatternLayers` | `bi`, `zi`, `xi`, `vi`, `Ai`, `yi` | textura de superfície por tipo de vidro (nuvens, estrias, martelado, hachura, catedral, luz suave) e as camadas que cada região desenha, com o deslocamento do HTML |
 | Arte do vitral | `WindowArtRenderer`, `WindowArtStyle` | `Le`, `j1`, `Ei` | o vitral inteiro pintado numa textura (vidro, grisalha, chumbo, moldura); as peças recortam dela |
+| Detalhes especiais | `WindowDetails` | `Ve` (`ui`, `pi`) | o que o V01 e o V10 pintam por cima do vidro conforme a etiqueta da região (sol, trigo, pétala, trevo…) |
+| Motivo escondido | `HiddenMotifs`, `HiddenMotifPlacement`, `HiddenMotifKind` | `Se`, `L0`, `Fe` | desenho pequeno em grisalha (gato, chave, sino…) num lugar fixo de cada vitral, para o jogador achar |
+| Canvas da arte | `IArtCanvas`, `ArtPathCanvas`, `ArtShape` | contexto 2D do canvas | a parte do canvas que o Core chama para desenhar; o `ArtPathCanvas` transforma cada fill e stroke numa malha |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
 | Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |
