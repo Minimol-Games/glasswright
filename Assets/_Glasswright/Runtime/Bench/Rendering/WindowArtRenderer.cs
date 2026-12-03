@@ -81,7 +81,26 @@ namespace Glasswright.Bench.Rendering
         /// A arte do vitral em <paramref name="k"/> px por px do desenho (já limitada por <see cref="ClampScale"/>),
         /// com a mesa de luz acesa ou apagada. Quem chama é dono da textura (Release/Destroy).
         /// </summary>
-        public RenderTexture Render(StainedGlass glass, double k, bool lit)
+        public RenderTexture Render(StainedGlass glass, double k, bool lit) => Render(glass, k, lit, true, null);
+
+        /// <summary>
+        /// A arte com o sprite de cada peça de vidro no lugar (HTML: a6 para cada peça, desenhado em bb · k): a arte do
+        /// vitral recortada por peça com o acabamento da borda do corte. As peças se encaixam sem sobra, então uma
+        /// textura serve a todas; cada peça mostra o pedaço dela (<see cref="PieceSpriteLayout"/>). Escala da mesa
+        /// vezes <paramref name="quality"/>. No corte de chumbo dos desenhos v10 a arte vem sem chumbo (gw10_a6).
+        /// Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture RenderPieces(StainedGlass glass, CutKind cut, IReadOnlyList<CutPiece> pieces, double quality,
+            bool lit)
+        {
+            var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
+            var leadless = glass.OnePiecePerRegion && cut == CutKind.Lead; // HTML: e.v10 && corte === "chumbo"
+            using var plan = new PiecePlan(glass, cut, pieces, k, quality, lit, leadless, _maxChordError);
+            return Render(glass, k, lit, !leadless, (cmd, r) => plan.Draw(cmd, r));
+        }
+
+        private RenderTexture Render(StainedGlass glass, double k, bool lit, bool withLead,
+            Action<CommandBuffer, WindowArtRenderer> extra)
         {
             k = ClampScale(glass, k);
             double artW = glass.Width * k, artH = glass.Height * k;
@@ -99,7 +118,7 @@ namespace Glasswright.Bench.Rendering
             var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm,
                 GraphicsFormat.D24_UNorm_S8_UInt) { msaaSamples = _msaa });
 
-            var plan = new Plan(glass, k, lit, artW, artH, _maxChordError);
+            var plan = new Plan(glass, k, lit, artW, artH, _maxChordError, withLead);
             var cmd = new CommandBuffer { name = "WindowArt " + glass.Id };
             try
             {
@@ -108,6 +127,7 @@ namespace Glasswright.Bench.Rendering
                 SetCanvasMatrices(cmd, w, h);
                 // A saída serve também de cópia para a luz suave; o resolve final a regrava.
                 plan.Draw(cmd, this, target, output);
+                extra?.Invoke(cmd, this);
                 Resolve(cmd, target, output);
                 cmd.GenerateMips(output);
                 Graphics.ExecuteCommandBuffer(cmd);
@@ -207,6 +227,7 @@ namespace Glasswright.Bench.Rendering
             private readonly bool _lit;
             private readonly double _artW, _artH;
             private readonly double _err;
+            private readonly bool _withLead;
 
             private readonly ArtMeshBuilder _fillsB = new ArtMeshBuilder();
             private readonly ArtMeshBuilder _strokesB = new ArtMeshBuilder();
@@ -220,8 +241,10 @@ namespace Glasswright.Bench.Rendering
             private readonly List<ShapePlan> _details = new List<ShapePlan>();
             private readonly List<ShapePlan> _motif = new List<ShapePlan>();
 
-            public Plan(StainedGlass glass, double k, bool lit, double artW, double artH, double maxChordError)
+            public Plan(StainedGlass glass, double k, bool lit, double artW, double artH, double maxChordError,
+                bool withLead)
             {
+                _withLead = withLead;
                 _glass = glass;
                 _k = k;
                 _lit = lit;
@@ -379,8 +402,31 @@ namespace Glasswright.Bench.Rendering
                 // Motivo escondido (HTML: Se), depois da grisalha e antes do chumbo.
                 DrawShapes(cmd, r, _motif);
 
-                // Chumbo: corpo escuro, alma cinza e fio de luz deslocado para cima e para a esquerda.
+                // Chumbo: corpo escuro, alma cinza e fio de luz deslocado para cima e para a esquerda. Sem chumbo
+                // (HTML: semChumbo) não há rede, nós nem moldura.
                 var g = _glass.LeadWidth * _k;
+                if (_withLead) DrawLead(cmd, r, g);
+
+                // Faixa de reflexo diagonal (reflexo = .3).
+                var d = math.sqrt(_artW * _artW + _artH * _artH);
+                var x0 = -d * .3 + .3 * d * 1.3;
+                r.Gradient(cmd, _fills, _quad, SilhouetteOver, false, new Vector2((float)(x0 - d * .08), 0),
+                    new Vector2((float)(x0 + d * .08), (float)(d * .25)), new[] { 0f, .5f, 1f },
+                    new[] { Rgba(255, 255, 255, 0), Rgba(255, 255, 255, .06), Rgba(255, 255, 255, 0) });
+
+                // Moldura: perfil em U em volta da silhueta.
+                if (_withLead)
+                {
+                    r.Stroke(cmd, _strokes, _frameOuter, SilhouetteOnce, Rgba(LeadDark));
+                    r.Stroke(cmd, _strokes, _frameCore, SilhouetteOnce, Rgba(LeadCore));
+                    r.Stroke(cmd, _strokes, _frameLight, SilhouetteOnce, Rgba(255, 255, 255, .14));
+                }
+
+                if (!_lit) DrawUnlitVeil(cmd, r);
+            }
+
+            private void DrawLead(CommandBuffer cmd, WindowArtRenderer r, double g)
+            {
                 r.Stroke(cmd, _strokes, _leadBody, SilhouetteOnce, Rgba(LeadDark));
                 r.Stroke(cmd, _strokes, _leadCore, SilhouetteOnce, Rgba(LeadCore));
                 r.Stroke(cmd, _strokes, _leadLight, SilhouetteOnce, Rgba(255, 255, 255, .16),
@@ -391,36 +437,95 @@ namespace Glasswright.Bench.Rendering
                     r.Stroke(cmd, _strokes, _knotRings, SilhouetteOnce, Rgba(20, 18, 24, .6));
                     r.Stroke(cmd, _strokes, _knotGlints, SilhouetteOnce, Rgba(214, 214, 224, .45));
                 }
+            }
 
-                // Faixa de reflexo diagonal (reflexo = .3).
-                var d = math.sqrt(_artW * _artW + _artH * _artH);
-                var x0 = -d * .3 + .3 * d * 1.3;
-                r.Gradient(cmd, _fills, _quad, SilhouetteOver, false, new Vector2((float)(x0 - d * .08), 0),
-                    new Vector2((float)(x0 + d * .08), (float)(d * .25)), new[] { 0f, .5f, 1f },
-                    new[] { Rgba(255, 255, 255, 0), Rgba(255, 255, 255, .06), Rgba(255, 255, 255, 0) });
-
-                // Moldura: perfil em U em volta da silhueta.
-                r.Stroke(cmd, _strokes, _frameOuter, SilhouetteOnce, Rgba(LeadDark));
-                r.Stroke(cmd, _strokes, _frameCore, SilhouetteOnce, Rgba(LeadCore));
-                r.Stroke(cmd, _strokes, _frameLight, SilhouetteOnce, Rgba(255, 255, 255, .14));
-
-                if (!_lit)
-                {
-                    // Vidro sem luz por trás: multiplica por um cinza e clareia com um véu frio na diagonal.
-                    r.Solid(cmd, _fills, _quad, SilhouetteMultiply, Rgba("#76707E"));
-                    r.Gradient(cmd, _fills, _quad, SilhouetteScreen, false, Vector2.zero,
-                        new Vector2((float)_artW, (float)_artH), new[] { 0f, .45f, .62f, 1f },
-                        new[]
-                        {
-                            Rgba(210, 214, 226, .20), Rgba(210, 214, 226, .04), Rgba(210, 214, 226, .10),
-                            Rgba(210, 214, 226, 0),
-                        }, true);
-                }
+            private void DrawUnlitVeil(CommandBuffer cmd, WindowArtRenderer r)
+            {
+                // Vidro sem luz por trás: multiplica por um cinza e clareia com um véu frio na diagonal.
+                r.Solid(cmd, _fills, _quad, SilhouetteMultiply, Rgba("#76707E"));
+                r.Gradient(cmd, _fills, _quad, SilhouetteScreen, false, Vector2.zero,
+                    new Vector2((float)_artW, (float)_artH), new[] { 0f, .45f, .62f, 1f },
+                    new[]
+                    {
+                        Rgba(210, 214, 226, .20), Rgba(210, 214, 226, .04), Rgba(210, 214, 226, .10),
+                        Rgba(210, 214, 226, 0),
+                    }, true);
             }
 
             public void Dispose()
             {
                 DestroyObject(_fills);
+                DestroyObject(_strokes);
+            }
+        }
+
+        /// <summary>
+        /// O acabamento da borda de cada peça de vidro, recortado pela própria peça (HTML: a6 e gw10_a6, depois do
+        /// drawImage da arte). Clássico e radial: traço escuro de corte e fio de luz deslocado. Chumbo e estrutura:
+        /// borda de chumbo. Chumbo num desenho v10: borda lixada clara só nas arestas externas.
+        /// </summary>
+        private sealed class PiecePlan : IDisposable
+        {
+            private readonly ArtMeshBuilder _clipsB = new ArtMeshBuilder();
+            private readonly ArtMeshBuilder _strokesB = new ArtMeshBuilder();
+            private readonly List<(int clip, List<(int mesh, Vector4 color, Vector2 offset)> layers)> _pieces =
+                new List<(int, List<(int, Vector4, Vector2)>)>();
+            private readonly Mesh _clips, _strokes;
+
+            public PiecePlan(StainedGlass glass, CutKind cut, IReadOnlyList<CutPiece> pieces, double k, double q,
+                bool lit, bool leadless, double err)
+            {
+                var d = glass.LeadWidth * k;
+                foreach (var piece in pieces)
+                {
+                    var polys = piece.Polygons.Select(p => p.Select(v => v * k).ToArray()).ToArray();
+                    var clip = _clipsB.Add(Triangulator.Triangulate(polys));
+                    var layers = new List<(int, Vector4, Vector2)>();
+
+                    void Add(IEnumerable<double2[]> paths, bool closed, double width, Vector4 color, double offset = 0) =>
+                        layers.Add((_strokesB.Add(StrokeGeometry.Capsules(paths, closed, width,
+                            StrokeGeometry.SegmentsFor(width / 2, err))), color, new Vector2((float)offset, (float)offset)));
+
+                    if (leadless)
+                    {
+                        // HTML: gw10_a6. As peças dos desenhos v10 são uma região cada (v10.fixo), então o chumbo
+                        // interno entre células da peça (polys.length > 1) nunca aparece na demo e não é portado.
+                        var edges = PieceSpriteLayout.ExternalEdges(piece).Select(e => new[] { e.a * k, e.b * k }).ToList();
+                        Add(edges, false, math.max(1, 1.3 * q), Rgba(20, 16, 24, .42));
+                        Add(edges, false, math.max(1, 3.2 * q), lit ? Rgba(255, 255, 250, .62) : Rgba(240, 240, 246, .38),
+                            -.5 * q);
+                    }
+                    else if (cut == CutKind.Lead || cut == CutKind.Structure)
+                    {
+                        Add(polys, true, d * 2, Rgba(LeadDark));
+                        Add(polys, true, math.max(1, q), Rgba(255, 255, 255, .10));
+                    }
+                    else
+                    {
+                        Add(polys, true, 2.6 * q, Rgba(18, 16, 24, .62));
+                        Add(polys, true, 1 * q, Rgba(255, 255, 255, .16), .8 * q);
+                    }
+                    _pieces.Add((clip, layers));
+                }
+                _clips = _clipsB.Build("PieceClips");
+                _strokes = _strokesB.Build("PieceStrokes");
+            }
+
+            public void Draw(CommandBuffer cmd, WindowArtRenderer r)
+            {
+                foreach (var (clip, layers) in _pieces)
+                {
+                    if (_clipsB.IsEmpty(clip)) continue;
+                    r.Solid(cmd, _clips, clip, SetRegion, Vector4.zero);
+                    foreach (var (mesh, color, offset) in layers)
+                        if (!_strokesB.IsEmpty(mesh)) r.Stroke(cmd, _strokes, mesh, RegionOnce, color, offset);
+                    r.Solid(cmd, _clips, clip, ClearRegion, Vector4.zero);
+                }
+            }
+
+            public void Dispose()
+            {
+                DestroyObject(_clips);
                 DestroyObject(_strokes);
             }
         }
