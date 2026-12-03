@@ -29,6 +29,41 @@
                 { "name": "", "id": "6c1f0b0e-4a52-4d0b-9a59-2f7c2a1f0c15", "path": "<Keyboard>/l", "interactions": "", "processors": "", "groups": "", "action": "CycleLanguage", "isComposite": false, "isPartOfComposite": false },
                 { "name": "", "id": "6c1f0b0e-4a52-4d0b-9a59-2f7c2a1f0c16", "path": "<Gamepad>/select", "interactions": "", "processors": "", "groups": "", "action": "CycleLanguage", "isComposite": false, "isPartOfComposite": false }
             ]
+        },
+        {
+            "name": "Bench",
+            "id": "5989cc72-6400-4c03-ac0c-98d03c01f655",
+            "actions": [
+                { "name": "Point", "type": "PassThrough", "id": "016e7e99-b9d6-41f1-85e9-a8239e377f1d", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Press", "type": "Button", "id": "56e2b63c-ad9c-4b6f-adf7-0a1056e2d522", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Scroll", "type": "PassThrough", "id": "adfcef34-5b28-4ed5-8934-707cb0ef24cf", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "Modifier", "type": "Button", "id": "f0a3f501-73c6-4159-92e6-c2e99db6f9e9", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ZoomIn", "type": "Button", "id": "66a28c15-c37b-4860-8dd0-c290d4956405", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "ZoomOut", "type": "Button", "id": "8361869c-1bdd-4a48-96ed-6fafacbf122c", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "Fit", "type": "Button", "id": "6fde1ca3-1a2f-4c08-93d9-fac378ca388b", "expectedControlType": "Button", "processors": "", "interactions": "", "initialStateCheck": false },
+                { "name": "PadZoomIn", "type": "Value", "id": "406937b2-d2f8-430d-907e-b47772b89b2c", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "PadZoomOut", "type": "Value", "id": "d1ec481a-496c-49e4-9f8a-00141f8a0d05", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "PadZoomStick", "type": "Value", "id": "4e44e5f4-4100-49f7-9a2a-b3adb197d5ed", "expectedControlType": "Axis", "processors": "", "interactions": "", "initialStateCheck": true },
+                { "name": "PadMove", "type": "Value", "id": "54afb6f8-74c7-4418-9b9c-c0d44a7684c0", "expectedControlType": "Vector2", "processors": "", "interactions": "", "initialStateCheck": true }
+            ],
+            "bindings": [
+                { "name": "", "id": "6e9781d8-b338-48d6-bf29-6bfae2d760f0", "path": "<Pointer>/position", "interactions": "", "processors": "", "groups": "", "action": "Point", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "f0a649a5-4ac0-4ace-a382-79e3238a1fd8", "path": "<Mouse>/leftButton", "interactions": "", "processors": "", "groups": "", "action": "Press", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "a98d5432-3e32-43b7-888e-6e88afa8a966", "path": "<Touchscreen>/primaryTouch/press", "interactions": "", "processors": "", "groups": "", "action": "Press", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b0d106d8-cd75-4876-98ee-8061fd7db195", "path": "<Mouse>/scroll", "interactions": "", "processors": "", "groups": "", "action": "Scroll", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "80f8b8f4-2c6e-40bc-919a-929a78657b80", "path": "<Keyboard>/ctrl", "interactions": "", "processors": "", "groups": "", "action": "Modifier", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "434d9ff1-1e4a-4aee-a06d-e307e0c51a8c", "path": "<Keyboard>/equals", "interactions": "", "processors": "", "groups": "", "action": "ZoomIn", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "d7819e81-681c-4003-9a23-f50b063e0ad4", "path": "<Keyboard>/numpadPlus", "interactions": "", "processors": "", "groups": "", "action": "ZoomIn", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "c147d0b2-6fc2-4191-948c-720c3bb8424b", "path": "<Keyboard>/minus", "interactions": "", "processors": "", "groups": "", "action": "ZoomOut", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "c72409da-8c97-4618-825a-23b26c124031", "path": "<Keyboard>/numpadMinus", "interactions": "", "processors": "", "groups": "", "action": "ZoomOut", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "abffc4fc-aad6-4744-bdca-d73410fa6dfc", "path": "<Keyboard>/0", "interactions": "", "processors": "", "groups": "", "action": "Fit", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "b2e06296-2787-4c34-81d8-40dab5f54b1a", "path": "<Keyboard>/numpad0", "interactions": "", "processors": "", "groups": "", "action": "Fit", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "9bd9052f-8823-4f66-abda-256a65535338", "path": "<Gamepad>/leftStickPress", "interactions": "", "processors": "", "groups": "", "action": "Fit", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "8f12f218-41af-4c36-a185-c6b1ad136ef8", "path": "<Gamepad>/rightTrigger", "interactions": "", "processors": "", "groups": "", "action": "PadZoomIn", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "d229c0f9-5115-4ee5-9b1c-7a2a343198c5", "path": "<Gamepad>/leftTrigger", "interactions": "", "processors": "", "groups": "", "action": "PadZoomOut", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "f0aa7c76-bc54-433b-82fa-3349aac8f773", "path": "<Gamepad>/rightStick/y", "interactions": "", "processors": "", "groups": "", "action": "PadZoomStick", "isComposite": false, "isPartOfComposite": false },
+                { "name": "", "id": "d7d27451-2d7a-4732-9204-92ad14f7a056", "path": "<Gamepad>/leftStick", "interactions": "", "processors": "", "groups": "", "action": "PadMove", "isComposite": false, "isPartOfComposite": false }
+            ]
         }
     ],
     "controlSchemes": []
