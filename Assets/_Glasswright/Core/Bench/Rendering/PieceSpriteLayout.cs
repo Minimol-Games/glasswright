@@ -42,6 +42,12 @@ namespace Glasswright.Core.Bench.Rendering
 
         public int PixelHeight { get; }
 
+        /// <summary>Raio do desfoque do verso desta peça, em px do sprite (HTML: f9).</summary>
+        public int BackBlur => BackBlurFor(PixelWidth);
+
+        /// <summary>HTML: f9, blur(max(1, round(largura do sprite / 140)) px).</summary>
+        public static int BackBlurFor(int spriteWidth) => (int)math.max(1, math.floor(spriteWidth / 140.0 + .5));
+
         /// <summary>Px lógicos da mesa por px do desenho: o vitral cabe em 760 × 760 (HTML: C7, s).</summary>
         public static double BoardScale(StainedGlass glass) =>
             math.min(BoardSide / glass.Width, BoardSide / glass.Height);
