@@ -18,6 +18,7 @@ node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Go
 node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de referência da bancada
 node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Tests/Golden/window-details.json
 node extract-piece-sprites.mjs   # caixas, sprites e versos das peças de vidro → Tests/Golden/piece-sprites(.json), piece-backs
+node extract-lead-strips.mjs     # tiras de chumbo do corte de estrutura → Tests/Golden/lead-strips(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -46,6 +47,8 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/piece-sprites.json` | bancada `it`, `a6` e `gw10_bordas` | as peças de vidro de V04 clássico 108, V02 chumbo (desenho v10) e V08 estrutura: polígonos, caixa com folga, tamanho do sprite na qualidade 0,6, o raio do desfoque do verso e, no v10, o número de arestas externas; e o grão do verso (`qn`) sorteado com a semente 1907 do `C2` no lugar do `Math.random` (tamanho, soma do cinza, pixels com alfa e os 8 primeiros) |
 | `Tests/Golden/piece-sprites/<caso>-<aceso\|apagado>.png` | bancada `a6` | os sprites de todas as peças do caso desenhados no lugar, do tamanho da arte do vitral. O reamostrado do `drawImage` muda um pouco entre sessões do Chrome; o teste compara borrado |
 | `Tests/Golden/piece-backs/<caso>-<aceso\|apagado>.png` | bancada `f9` e `qn` | o verso de todas as peças do caso (f9 do sprite) desenhado no lugar, com o grão da semente 1907 |
+| `Tests/Golden/lead-strips.json` | bancada `it` e `a6` (tipo "chumbo") | as tiras de chumbo de V08 e V04 no corte de estrutura: linhas do painel, caixa com folga, tamanho do sprite na qualidade 0,6 e o lugar (slot) de cada sprite na folha (prateleiras de 1024 px, folga de 2 px, a mesma regra do `PieceSpriteSheet`) |
+| `Tests/Golden/lead-strips/<caso>.png` | bancada `a6` | a folha com o sprite de cada tira no seu slot, em px inteiros (sem reamostrar) |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
