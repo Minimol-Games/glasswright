@@ -47,6 +47,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Largura do chumbo | `LeadWidth` | `largura_chumbo` | em px do desenho, por vitral |
 | Nó da rede / junta com nó de solda | `LeadNode`, `IsJoint`, `LeadJoints` | `v0`, `_grafoJuntas`, `juncao` | vértice da rede com os próximos (< 1,6) fundidos; leva nó de solda onde 3+ regiões se encontram, ou 2 na borda da silhueta |
 | Traço redondo (malha) | `StrokeGeometry` | `lineJoin`/`lineCap` `"round"` | a área de um traço do canvas como união de cápsulas |
+| Catálogo de vitrais | `StainedGlassCatalog` | `Z2` | os desenhos de vitral como ScriptableObject, importados de `windows.json` |
+| Padrão do vidro | `GlassPattern`, `GlassPatternLayers` | `bi`, `zi`, `xi`, `vi`, `Ai`, `yi` | textura de superfície por tipo de vidro (nuvens, estrias, martelado, hachura, catedral, luz suave) e as camadas que cada região desenha, com o deslocamento do HTML |
+| Arte do vitral | `WindowArtRenderer`, `WindowArtStyle` | `Le`, `j1`, `Ei` | o vitral inteiro pintado numa textura (vidro, grisalha, chumbo, moldura); as peças recortam dela |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
 | Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |

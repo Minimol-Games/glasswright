@@ -34,6 +34,17 @@ namespace Glasswright.Core.Bench.Rendering
             return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
         }
 
+        /// <summary>
+        /// Um segmento com ponta reta (lineCap "butt", o padrão do canvas): só o retângulo, sem os discos.
+        /// </summary>
+        public static TriangleMesh Line(double2 a, double2 b, double width)
+        {
+            var vertices = new List<double2>();
+            var triangles = new List<int>();
+            if (width > 0) AddSegment(vertices, triangles, a, b, width / 2);
+            return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
+        }
+
         /// <summary>Lados de disco para o erro de corda ficar abaixo de <paramref name="maxError"/> (mesma unidade do raio).</summary>
         public static int SegmentsFor(double radius, double maxError)
         {
