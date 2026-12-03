@@ -27,7 +27,8 @@ namespace Glasswright.Core.Tests.Support
                 Points((JArray)r["pts"]!), (string)r["cor"], (string)r["vidro"], (string)r["tag"])).ToList();
             glass = new StainedGlass(id, (string)v["forma"], (double)v["W"]!, (double)v["H"]!,
                 Points((JArray)v["silhueta"]!), regions, (bool?)v["v10"]?["fixo"] == true,
-                ((JArray)v["pintura"] ?? new JArray()).Select(p => new PaintStroke((double)p["w"]!, Points((JArray)p["pts"]!))).ToList());
+                ((JArray)v["pintura"] ?? new JArray()).Select(p => new PaintStroke((double)p["w"]!, Points((JArray)p["pts"]!))).ToList(),
+                (double)v["largura_chumbo"]!);
             Cache[id] = glass;
             return glass;
         }
