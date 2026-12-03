@@ -21,6 +21,7 @@ node extract-piece-sprites.mjs   # caixas, sprites e versos das peças de vidro 
 node extract-lead-strips.mjs     # tiras de chumbo do corte de estrutura → Tests/Golden/lead-strips(.json)
 node extract-piece-effects.mjs   # sombra, relevo, luz, brilho e bloom das peças → Tests/Golden/piece-effects(.json)
 node extract-bench-camera.mjs    # zoom, arrasto, limites, foco e inclinação da câmera da mesa → Tests/Golden/bench-camera.json
+node extract-bench-table.mjs     # madeira do tampo, tabuleiro e fundo da mesa → Art/Textures/Html/Bench, Tests/Golden/bench-table(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -54,6 +55,9 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/piece-effects.json` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `gwBrilho`, `ftq_bloom` | para V04 (clássico 108) e V08 (estrutura), o tamanho e a margem do canvas de cada efeito de cada peça e o slot dele na folha (prateleiras de 1024 px, folga de 2 px); o alfa, o tamanho do sprite e as pontas do gradiente do brilho para câmeras fixas; o tamanho e os alfas do bloom |
 | `Tests/Golden/piece-effects/<caso>-<efeito>.png` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `ftq_bloom` | a folha com o canvas de cada peça no seu slot (lift, loose, thickness, glow, relief) e o bloom da mesa sobre os sprites acesos no lugar (bloom) |
 | `Tests/Golden/bench-camera.json` | bancada `C7.cam` (`zoomEm`, `deslocar`, `_limitarCam`, `ftq_limitarCam`, `focarTabuleiro`, `centralizar`, `focarTapete`, `atualizar`, `qualidadeDesejada`), `GWTILT` | cenários (mesa normal, de casa, grande, grande com a referência em janela, inclinada) com a câmera inteira depois de cada passo; a qualidade dos sprites por zoom; pontos da inclinação para a frente e de volta; o tabuleiro |
+| `Art/Textures/Html/Bench/Table_Wood.png` | bancada `ir` | a madeira do tampo (1024 × 768; a demo não traz a textura-madeira, então é a procedural com semente 31) |
+| `Art/Textures/Html/Bench/Board_<Lit\|LitDim\|Unlit>.png` | bancada `C7._desenharTabuleiro` | o tabuleiro sem a silhueta do vitral, com sombra e margem de 150 px, em q = 2 (2200 × 2200): aceso com a luz cheia, aceso com a luz no começo e apagado |
+| `Tests/Golden/bench-table.json`, `Tests/Golden/bench-table/<caso>.png` | bancada `C7._desenharFundo`, `gwTampoLuz` | o fundo da mesa (madeira, luz do tampo e tabuleiro) com pxr 0,5 (960 × 540) para quatro câmeras, acesa e apagada |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

@@ -64,6 +64,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Tabuleiro | `TableLayout.Board` | `J` | o quadrado de 800 px onde o vitral é montado; a câmera nunca o tira da faixa central da tela |
 | Mesa grande | `TableCamera.BigTableZoom` | `_ftqGrande`, `ftq_limitarCam`, `ftq_zMin` | mesa com muitas peças e mesas legíveis ligadas: o mundo é a tela vista com zoom menor, e o zoom mínimo desce junto |
 | Mesa 3D (inclinação) | `TableTilt` | `GWTILT` | a bancada inclinada 13° para trás em perspectiva; o mouse passa pela conta inversa |
+| Vista da mesa | `Bench/Table` (prefab), `TableCameraRig`, `TableSurface`, `TableCameraInput`, `TableProjection` | `C7.desenhar`, canvas da bancada | a câmera da Unity guiada pela câmera da mesa, o fundo desenhado e os controles de zoom e arrasto |
+| Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
+| Tampo (madeira e luz) | `TableSurface`, `Table_Wood` | `ir`, `gwTampoLuz`, `_desenharFundo` | a madeira da mesa, que acompanha a câmera a 95% do zoom, e a luz quente do alto à esquerda |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
 | Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |

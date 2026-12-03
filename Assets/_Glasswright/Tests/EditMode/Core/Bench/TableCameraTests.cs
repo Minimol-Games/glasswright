@@ -142,6 +142,20 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Restore_SavedCamera_SetsCameraAndTargetWithoutLimits()
+        {
+            // HTML: _restaurar põe z, tx e ty na câmera e no alvo, sem passar pelos limites.
+            var camera = new TableCamera();
+            camera.Restore(2.1, -1350.5, -610.25);
+            Assert.AreEqual(2.1, camera.Zoom);
+            Assert.AreEqual(-1350.5, camera.X);
+            Assert.AreEqual(-610.25, camera.Y);
+            Assert.AreEqual(2.1, camera.TargetZoom);
+            Assert.AreEqual(-1350.5, camera.TargetX);
+            Assert.AreEqual(-610.25, camera.TargetY);
+        }
+
+        [Test]
         public void MinZoom_BigTable_GoesBelowPointSix()
         {
             Assert.AreEqual(.6, new TableCamera().MinZoom);
