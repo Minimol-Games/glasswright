@@ -1,0 +1,494 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Bench.Geometry;
+using Glasswright.Core.Bench.Rendering;
+using Unity.Mathematics;
+using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Rendering;
+using Object = UnityEngine.Object;
+
+namespace Glasswright.Bench.Rendering
+{
+    /// <summary>
+    /// D13 · desenha a arte do vitral inteiro numa RenderTexture, como o HTML pinta o canvas (bancada Le/j1): fundo da
+    /// silhueta, o vidro de cada região (Ei), a grisalha, o chumbo em 3 traços com nós de solda, a faixa de reflexo,
+    /// a moldura e, com a mesa de luz apagada, o véu. As peças recortam esta arte.
+    /// A textura guarda os bytes de cor do HTML sem conversão de gama (formato UNorm linear); quem a mostra converte
+    /// (shader WindowArtDisplay). Ainda não desenha os detalhes especiais do V01/V10 (Ve) nem o motivo escondido (Se).
+    /// </summary>
+    public sealed class WindowArtRenderer : IDisposable
+    {
+        // HTML: constantes da bancada.
+        private const string LeadDark = "#26242C"; // O6
+        private const string LeadCore = "#4B4954";
+        private const string KnotColor = "#3E3C46";
+        private const string InkBrown = "#3A2A20"; // Te
+        private const double MaxArtSide = 2700; // P8
+
+        // Passes do WindowArtPaint e do WindowArtGlass (ordem nos .shader).
+        private const int SilhouetteFill = 0, SilhouetteOnce = 1, ClearOnce = 2, SetRegion = 3, RegionOnce = 4,
+            ClearRegion = 5, SilhouetteOver = 6, SilhouetteMultiply = 7, SilhouetteScreen = 8;
+        private const int GlassBase = 0, GlassJewelLight = 1, GlassSoftLight = 2;
+
+        private static readonly int ModeId = Shader.PropertyToID("_Mode");
+        private static readonly int ColorAId = Shader.PropertyToID("_ColorA");
+        private static readonly int ColorBId = Shader.PropertyToID("_ColorB");
+        private static readonly int ColorCId = Shader.PropertyToID("_ColorC");
+        private static readonly int ColorDId = Shader.PropertyToID("_ColorD");
+        private static readonly int StopsId = Shader.PropertyToID("_Stops");
+        private static readonly int StopCountId = Shader.PropertyToID("_StopCount");
+        private static readonly int P0Id = Shader.PropertyToID("_P0");
+        private static readonly int P1Id = Shader.PropertyToID("_P1");
+        private static readonly int PremultiplyId = Shader.PropertyToID("_Premultiply");
+        private static readonly int GlassTypeId = Shader.PropertyToID("_GlassType");
+        private static readonly int LitId = Shader.PropertyToID("_Lit");
+        private static readonly int KId = Shader.PropertyToID("_K");
+        private static readonly int BoundsId = Shader.PropertyToID("_Bounds");
+        private static readonly int OffsetsId = Shader.PropertyToID("_Offsets");
+        private static readonly int SoftOffsetId = Shader.PropertyToID("_SoftOffset");
+        private static readonly int ArtCopyId = Shader.PropertyToID("_ArtCopy");
+
+        private readonly Material _paint;
+        private readonly Material _glass;
+        private readonly int _msaa;
+        private readonly double _maxChordError;
+        private readonly MaterialPropertyBlock _props = new MaterialPropertyBlock();
+
+        public WindowArtRenderer(WindowArtStyle style)
+        {
+            _paint = new Material(style.PaintShader) { hideFlags = HideFlags.HideAndDontSave };
+            _glass = new Material(style.GlassShader) { hideFlags = HideFlags.HideAndDontSave };
+            _glass.SetTexture("_Clouds", style.OpalescentClouds);
+            _glass.SetTexture("_Streaks", style.OpalescentStreaks);
+            _glass.SetTexture("_Hammered", style.Hammered);
+            _glass.SetTexture("_Hatch", style.PaintedHatch);
+            _glass.SetTexture("_Cathedral", style.Cathedral);
+            _glass.SetTexture("_SoftLight", style.SoftLight);
+            _msaa = math.max(1, style.MsaaSamples);
+            _maxChordError = style.MaxChordError;
+        }
+
+        /// <summary>Escala máxima da arte para o lado maior caber em 2700 px (HTML: d5).</summary>
+        public static double ClampScale(StainedGlass glass, double k) =>
+            math.min(k, MaxArtSide / math.max(glass.Width, glass.Height));
+
+        /// <summary>
+        /// A arte do vitral em <paramref name="k"/> px por px do desenho (já limitada por <see cref="ClampScale"/>),
+        /// com a mesa de luz acesa ou apagada. Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture Render(StainedGlass glass, double k, bool lit)
+        {
+            k = ClampScale(glass, k);
+            double artW = glass.Width * k, artH = glass.Height * k;
+            int w = math.max(1, (int)math.ceil(artW)), h = math.max(1, (int)math.ceil(artH));
+
+            var output = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+            {
+                name = $"WindowArt_{glass.Id}_{(lit ? "lit" : "unlit")}",
+                useMipMap = true,
+                autoGenerateMips = false,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear,
+            };
+            output.Create();
+            var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm,
+                GraphicsFormat.D24_UNorm_S8_UInt) { msaaSamples = _msaa });
+
+            var plan = new Plan(glass, k, lit, artW, artH, _maxChordError);
+            var cmd = new CommandBuffer { name = "WindowArt " + glass.Id };
+            try
+            {
+                cmd.SetRenderTarget(target);
+                cmd.ClearRenderTarget(true, true, Color.clear);
+                SetCanvasMatrices(cmd, w, h);
+                // A saída serve também de cópia para a luz suave; o resolve final a regrava.
+                plan.Draw(cmd, this, target, output);
+                Resolve(cmd, target, output);
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                plan.Dispose();
+                RenderTexture.ReleaseTemporary(target);
+            }
+            return output;
+        }
+
+        public void Dispose()
+        {
+            DestroyObject(_paint);
+            DestroyObject(_glass);
+        }
+
+        private static void SetCanvasMatrices(CommandBuffer cmd, int w, int h)
+        {
+            // Espaço do canvas: (0, 0) no canto de cima à esquerda, y para baixo. O SetViewProjectionMatrices já
+            // ajusta a projeção para a GPU e para a RenderTexture (não passar pelo GL.GetGPUProjectionMatrix).
+            var proj = Matrix4x4.Ortho(0, w, h, 0, -1, 1);
+            cmd.SetViewProjectionMatrices(Matrix4x4.identity, proj);
+        }
+
+        private void Resolve(CommandBuffer cmd, RenderTexture msaa, RenderTexture into)
+        {
+            if (_msaa > 1) cmd.ResolveAntiAliasedSurface(msaa, into);
+            else cmd.CopyTexture(msaa, into);
+        }
+
+        private static void DestroyObject(Object o)
+        {
+            if (o == null) return;
+            if (Application.isPlaying) Object.Destroy(o);
+            else Object.DestroyImmediate(o);
+        }
+
+        private static Vector4 Rgba(string hex, double alpha = 1)
+        {
+            var c = GlassColors.Parse(hex);
+            return new Vector4(c.x / 255f, c.y / 255f, c.z / 255f, (float)alpha);
+        }
+
+        private static Vector4 Rgba(int r, int g, int b, double alpha) =>
+            new Vector4(r / 255f, g / 255f, b / 255f, (float)alpha);
+
+        // ---- pintura ----
+
+        private void Solid(CommandBuffer cmd, Mesh mesh, int subMesh, int pass, Vector4 color, Vector2 translate = default)
+        {
+            _props.Clear();
+            _props.SetFloat(ModeId, 0);
+            _props.SetVector(ColorAId, color);
+            cmd.DrawMesh(mesh, Matrix4x4.Translate(translate), _paint, subMesh, pass, _props);
+        }
+
+        private void Gradient(CommandBuffer cmd, Mesh mesh, int subMesh, int pass, bool radial, Vector2 p0, Vector2 p1,
+            float[] stops, Vector4[] colors, bool premultiply = false)
+        {
+            _props.Clear();
+            _props.SetFloat(ModeId, radial ? 2 : 1);
+            var s = new Vector4(1, 1, 1, 1);
+            for (var i = 0; i < stops.Length; i++) s[i] = stops[i];
+            _props.SetVector(StopsId, s);
+            _props.SetFloat(StopCountId, stops.Length);
+            _props.SetVector(ColorAId, colors[0]);
+            _props.SetVector(ColorBId, colors[math.min(1, colors.Length - 1)]);
+            _props.SetVector(ColorCId, colors[math.min(2, colors.Length - 1)]);
+            _props.SetVector(ColorDId, colors[math.min(3, colors.Length - 1)]);
+            _props.SetVector(P0Id, p0);
+            _props.SetVector(P1Id, p1);
+            _props.SetFloat(PremultiplyId, premultiply ? 1 : 0);
+            cmd.DrawMesh(mesh, Matrix4x4.identity, _paint, subMesh, pass, _props);
+        }
+
+        /// <summary>Um traço do canvas: pinta cada pixel uma vez (passe "Once") e limpa o bit do stencil depois.</summary>
+        private void Stroke(CommandBuffer cmd, Mesh mesh, int subMesh, int oncePass, Vector4 color, Vector2 translate = default)
+        {
+            Solid(cmd, mesh, subMesh, oncePass, color, translate);
+            Solid(cmd, mesh, subMesh, ClearOnce, Vector4.zero, translate);
+        }
+
+        /// <summary>
+        /// As malhas de um vitral numa escala, e a ordem em que o HTML pinta. Construído a cada render: a arte é
+        /// desenhada uma vez por (vitral, escala, acesa/apagada) e guardada, como o cache T3 do HTML.
+        /// </summary>
+        private sealed class Plan : IDisposable
+        {
+            private readonly StainedGlass _glass;
+            private readonly double _k;
+            private readonly bool _lit;
+            private readonly double _artW, _artH;
+            private readonly double _err;
+
+            private readonly ArtMeshBuilder _fillsB = new ArtMeshBuilder();
+            private readonly ArtMeshBuilder _strokesB = new ArtMeshBuilder();
+            private Mesh _fills, _strokes;
+
+            private int _silhouette, _quad;
+            private readonly List<RegionPlan> _regions = new List<RegionPlan>();
+            private readonly List<int> _paint = new List<int>();
+            private int _leadBody, _leadCore, _leadLight, _knots = -1, _knotRings, _knotGlints;
+            private int _frameOuter, _frameCore, _frameLight;
+
+            public Plan(StainedGlass glass, double k, bool lit, double artW, double artH, double maxChordError)
+            {
+                _glass = glass;
+                _k = k;
+                _lit = lit;
+                _artW = artW;
+                _artH = artH;
+                _err = maxChordError;
+                Build();
+            }
+
+            private double2[] Scaled(double2[] pts) => pts.Select(p => p * _k).ToArray();
+
+            private TriangleMesh Capsules(IEnumerable<double2[]> paths, bool closed, double width) =>
+                StrokeGeometry.Capsules(paths, closed, width, StrokeGeometry.SegmentsFor(width / 2, _err));
+
+            private void Build()
+            {
+                var silhouette = Scaled(_glass.Silhouette);
+                _silhouette = _fillsB.Add(Triangulator.Triangulate(new[] { silhouette }));
+                _quad = _fillsB.Add(new TriangleMesh(
+                    new[] { new double2(0, 0), new double2(_artW, 0), new double2(_artW, _artH), new double2(0, _artH) },
+                    new[] { 0, 2, 1, 0, 3, 2 }));
+
+                var leadWidth = _glass.LeadWidth * _k;
+                var bevel = math.max(.8, 1.1 * _k);
+                var scaledRegions = new List<double2[]>();
+                for (var i = 0; i < _glass.Regions.Count; i++)
+                {
+                    var region = _glass.Regions[i];
+                    var pts = Scaled(region.Points);
+                    scaledRegions.Add(pts);
+                    _regions.Add(new RegionPlan(_glass, i, _k, pts, _fillsB.Add(Triangulator.Triangulate(new[] { pts })),
+                        this, leadWidth, bevel));
+                }
+
+                foreach (var p in _glass.Paint) // grisalha: cada traço com a sua largura
+                    _paint.Add(_strokesB.Add(Capsules(new[] { Scaled(p.Points) }, false, p.Width * _k)));
+
+                var g = leadWidth;
+                _leadBody = _strokesB.Add(Capsules(scaledRegions, true, g * 1.06));
+                _leadCore = _strokesB.Add(Capsules(scaledRegions, true, g * .44));
+                _leadLight = _strokesB.Add(Capsules(scaledRegions, true, math.max(.6, g * .14)));
+                if (g >= 1.6)
+                {
+                    var r = g * .66;
+                    var joints = LeadJoints.Build(_glass).Where(n => n.IsJoint).Select(n => n.Position * _k).ToList();
+                    var n = StrokeGeometry.SegmentsFor(r, _err);
+                    _knots = _strokesB.Add(StrokeGeometry.Capsules(joints.Select(j => new[] { j }), false, 2 * r, n));
+                    _knotRings = _strokesB.Add(Capsules(joints.Select(j => Circle(j, r, n)), true, math.max(.5, g * .12)));
+                    _knotGlints = _strokesB.Add(StrokeGeometry.Capsules(
+                        joints.Select(j => new[] { j - new double2(r * .3, r * .3) }), false, 2 * r * .32,
+                        StrokeGeometry.SegmentsFor(r * .32, _err)));
+                }
+
+                _frameOuter = _strokesB.Add(Capsules(new[] { silhouette }, true, 1.8 * g * 2));
+                _frameCore = _strokesB.Add(Capsules(new[] { silhouette }, true, 1.8 * g * .8));
+                _frameLight = _strokesB.Add(Capsules(new[] { silhouette }, true, math.max(.6, g * .25)));
+
+                _fills = _fillsB.Build("WindowArtFills");
+                _strokes = _strokesB.Build("WindowArtStrokes");
+            }
+
+            internal int AddStroke(TriangleMesh m) => _strokesB.Add(m);
+
+            internal TriangleMesh ClosedStroke(double2[] pts, double width) => Capsules(new[] { pts }, true, width);
+
+            private static double2[] Circle(double2 c, double r, int n)
+            {
+                var pts = new double2[n];
+                for (var i = 0; i < n; i++)
+                {
+                    var a = 2 * math.PI_DBL * i / n;
+                    pts[i] = new double2(c.x + r * math.cos(a), c.y + r * math.sin(a));
+                }
+                return pts;
+            }
+
+            public void Draw(CommandBuffer cmd, WindowArtRenderer r, RenderTexture target, RenderTexture copy)
+            {
+                // Fundo escuro da silhueta (o vão entre os vidros), que liga o recorte da silhueta no stencil.
+                r.Solid(cmd, _fills, _silhouette, SilhouetteFill, Rgba(LeadDark));
+
+                // O vidro de cada região, até antes da luz suave.
+                foreach (var region in _regions) region.DrawBase(cmd, r, _fills, _strokes, _lit);
+
+                // Luz suave: lê a arte já pintada. As regiões não se sobrepõem, então dá para pintar todas as bases
+                // antes e a luz suave de todas depois.
+                r.Resolve(cmd, target, copy);
+                cmd.SetGlobalTexture(ArtCopyId, copy);
+                cmd.SetRenderTarget(target);
+                SetCanvasMatrices(cmd, target.width, target.height);
+                foreach (var region in _regions) region.DrawSoftLight(cmd, r, _fills, _lit);
+
+                // Chanfro na borda de cada região (sombra e luz deslocadas, recortadas pela região).
+                foreach (var region in _regions) region.DrawBevel(cmd, r, _fills, _strokes, _lit);
+
+                // Grisalha.
+                foreach (var p in _paint)
+                    if (!_strokesB.IsEmpty(p)) r.Stroke(cmd, _strokes, p, SilhouetteOnce, Rgba(InkBrown, .85));
+
+                // Chumbo: corpo escuro, alma cinza e fio de luz deslocado para cima e para a esquerda.
+                var g = _glass.LeadWidth * _k;
+                r.Stroke(cmd, _strokes, _leadBody, SilhouetteOnce, Rgba(LeadDark));
+                r.Stroke(cmd, _strokes, _leadCore, SilhouetteOnce, Rgba(LeadCore));
+                r.Stroke(cmd, _strokes, _leadLight, SilhouetteOnce, Rgba(255, 255, 255, .16),
+                    new Vector2((float)(-g * .12), (float)(-g * .12)));
+                if (_knots >= 0 && !_strokesB.IsEmpty(_knots))
+                {
+                    r.Stroke(cmd, _strokes, _knots, SilhouetteOnce, Rgba(KnotColor));
+                    r.Stroke(cmd, _strokes, _knotRings, SilhouetteOnce, Rgba(20, 18, 24, .6));
+                    r.Stroke(cmd, _strokes, _knotGlints, SilhouetteOnce, Rgba(214, 214, 224, .45));
+                }
+
+                // Faixa de reflexo diagonal (reflexo = .3).
+                var d = math.sqrt(_artW * _artW + _artH * _artH);
+                var x0 = -d * .3 + .3 * d * 1.3;
+                r.Gradient(cmd, _fills, _quad, SilhouetteOver, false, new Vector2((float)(x0 - d * .08), 0),
+                    new Vector2((float)(x0 + d * .08), (float)(d * .25)), new[] { 0f, .5f, 1f },
+                    new[] { Rgba(255, 255, 255, 0), Rgba(255, 255, 255, .06), Rgba(255, 255, 255, 0) });
+
+                // Moldura: perfil em U em volta da silhueta.
+                r.Stroke(cmd, _strokes, _frameOuter, SilhouetteOnce, Rgba(LeadDark));
+                r.Stroke(cmd, _strokes, _frameCore, SilhouetteOnce, Rgba(LeadCore));
+                r.Stroke(cmd, _strokes, _frameLight, SilhouetteOnce, Rgba(255, 255, 255, .14));
+
+                if (!_lit)
+                {
+                    // Vidro sem luz por trás: multiplica por um cinza e clareia com um véu frio na diagonal.
+                    r.Solid(cmd, _fills, _quad, SilhouetteMultiply, Rgba("#76707E"));
+                    r.Gradient(cmd, _fills, _quad, SilhouetteScreen, false, Vector2.zero,
+                        new Vector2((float)_artW, (float)_artH), new[] { 0f, .45f, .62f, 1f },
+                        new[]
+                        {
+                            Rgba(210, 214, 226, .20), Rgba(210, 214, 226, .04), Rgba(210, 214, 226, .10),
+                            Rgba(210, 214, 226, 0),
+                        }, true);
+                }
+            }
+
+            public void Dispose()
+            {
+                DestroyObject(_fills);
+                DestroyObject(_strokes);
+            }
+        }
+
+        /// <summary>Uma região: o tipo de vidro, as cores, os padrões e os traços do Ei.</summary>
+        private sealed class RegionPlan
+        {
+            private readonly int _fill;
+            private readonly int _type;
+            private readonly Vector4 _bounds;
+            private readonly Vector4 _a, _b, _c, _d;
+            private readonly Vector4 _offsets, _softOffset;
+            private readonly double _k;
+            private readonly int _extra = -1;
+            private readonly Vector4 _extraColor;
+            private readonly int _bevelShadow, _bevelLight;
+            private readonly float _bevel;
+
+            public RegionPlan(StainedGlass glass, int index, double k, double2[] pts, int fill, Plan plan,
+                double leadWidth, double bevel)
+            {
+                _fill = fill;
+                _k = k;
+                var region = glass.Regions[index];
+                double minX = double.MaxValue, minY = double.MaxValue, maxX = double.MinValue, maxY = double.MinValue;
+                foreach (var p in region.Points)
+                {
+                    minX = math.min(minX, p.x);
+                    minY = math.min(minY, p.y);
+                    maxX = math.max(maxX, p.x);
+                    maxY = math.max(maxY, p.y);
+                }
+                double bw = maxX - minX, bh = maxY - minY; // em px do desenho (HTML: _1)
+                double x = minX * k, y = minY * k, w = bw * k, h = bh * k;
+                _bounds = new Vector4((float)x, (float)y, (float)w, (float)h);
+
+                var tint = GlassColors.RegionTint(glass, index);
+                var layers = GlassPatternLayers.For(region.Glass, index);
+                var patterns = layers.Where(l => l.Pattern != GlassPattern.SoftLight).ToList();
+                if (patterns.Count > 0) _offsets = new Vector4((float)patterns[0].Offset.x, (float)patterns[0].Offset.y, 0, 0);
+                if (patterns.Count > 1) _offsets.z = (float)patterns[1].Offset.x;
+                if (patterns.Count > 1) _offsets.w = (float)patterns[1].Offset.y;
+                var soft = layers.Last().Offset;
+                _softOffset = new Vector4((float)soft.x, (float)soft.y, 0, 0);
+
+                switch (region.Glass)
+                {
+                    case "opalescente":
+                        _type = 1;
+                        _a = Rgba(GlassColors.Lighten(tint, .16));
+                        _b = Rgba(tint);
+                        _c = Rgba(GlassColors.Mix(tint, "#E4DCD0", .6), .55);
+                        break;
+                    case "martelado":
+                        _type = 2;
+                        _a = Rgba(GlassColors.Lighten(tint, .08));
+                        _b = Rgba(GlassColors.Darken(tint, .05));
+                        break;
+                    case "pintado":
+                        _type = 3;
+                        _a = Rgba(GlassColors.Lighten(tint, .2));
+                        _extra = plan.AddStroke(plan.ClosedStroke(pts, math.max(3, math.min(w, h) * .28)));
+                        _extraColor = Rgba(InkBrown, .28);
+                        break;
+                    case "joia":
+                        _type = 4;
+                        _a = Rgba(GlassColors.Lighten(tint, .6));
+                        _b = Rgba(tint);
+                        _c = Rgba(GlassColors.Darken(tint, .45));
+                        _d = Rgba(GlassColors.Lighten(tint, .7), .7);
+                        _extra = plan.AddStroke(plan.ClosedStroke(pts, math.max(1, 2.2 * k)));
+                        _extraColor = Rgba(GlassColors.Darken(tint, .5));
+                        break;
+                    default: // catedral, dupla_face e qualquer outro
+                        _type = 0;
+                        _a = Rgba(GlassColors.Lighten(tint, .08));
+                        _b = Rgba(GlassColors.Darken(tint, .05));
+                        if (bw > 22 && bh > 22)
+                        {
+                            _extra = plan.AddStroke(StrokeGeometry.Line(new double2(x + w * .12, y + h * .62),
+                                new double2(x + w * .62, y + h * .12), math.max(1, 1.6 * k)));
+                            _extraColor = Rgba(255, 255, 255, .12);
+                        }
+                        break;
+                }
+
+                _bevel = (float)bevel;
+                _bevelShadow = plan.AddStroke(plan.ClosedStroke(pts, leadWidth + 2.6 * bevel));
+                _bevelLight = plan.AddStroke(plan.ClosedStroke(pts, leadWidth + 2.2 * bevel));
+            }
+
+            private void SetGlass(MaterialPropertyBlock props, bool lit)
+            {
+                props.Clear();
+                props.SetFloat(GlassTypeId, _type);
+                props.SetFloat(LitId, lit ? 1 : 0);
+                props.SetFloat(KId, (float)_k);
+                props.SetVector(BoundsId, _bounds);
+                props.SetVector(ColorAId, _a);
+                props.SetVector(ColorBId, _b);
+                props.SetVector(ColorCId, _c);
+                props.SetVector(ColorDId, _d);
+                props.SetVector(OffsetsId, _offsets);
+                props.SetVector(SoftOffsetId, _softOffset);
+            }
+
+            public void DrawBase(CommandBuffer cmd, WindowArtRenderer r, Mesh fills, Mesh strokes, bool lit)
+            {
+                SetGlass(r._props, lit);
+                cmd.DrawMesh(fills, Matrix4x4.identity, r._glass, _fill, GlassBase, r._props); // liga a região
+                if (_extra >= 0) r.Stroke(cmd, strokes, _extra, RegionOnce, _extraColor);
+                if (_type == 4)
+                {
+                    SetGlass(r._props, lit);
+                    cmd.DrawMesh(fills, Matrix4x4.identity, r._glass, _fill, GlassJewelLight, r._props);
+                }
+                r.Solid(cmd, fills, _fill, ClearRegion, Vector4.zero);
+            }
+
+            public void DrawSoftLight(CommandBuffer cmd, WindowArtRenderer r, Mesh fills, bool lit)
+            {
+                SetGlass(r._props, lit);
+                cmd.DrawMesh(fills, Matrix4x4.identity, r._glass, _fill, GlassSoftLight, r._props);
+            }
+
+            public void DrawBevel(CommandBuffer cmd, WindowArtRenderer r, Mesh fills, Mesh strokes, bool lit)
+            {
+                r.Solid(cmd, fills, _fill, SetRegion, Vector4.zero);
+                r.Stroke(cmd, strokes, _bevelShadow, RegionOnce, Rgba(0, 0, 0, .26), new Vector2(_bevel, _bevel));
+                r.Stroke(cmd, strokes, _bevelLight, RegionOnce, Rgba(255, 255, 255, lit ? .34 : .16),
+                    new Vector2(-_bevel, -_bevel));
+                r.Solid(cmd, fills, _fill, ClearRegion, Vector4.zero);
+            }
+        }
+    }
+}

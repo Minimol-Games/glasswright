@@ -10,6 +10,8 @@
 //   solda (juncao), na ordem do HTML.
 // - ../Ref/bench-art/<vitral>-<aceso|apagado>.png (fora do repositório): a arte do vitral inteiro (j1) com 1520 px
 //   no lado maior, referência para comparar o render da Unity.
+// - Assets/_Glasswright/Tests/Golden/bench-art/<vitral>-<aceso|apagado>.png: a mesma arte com 400 px no lado maior,
+//   só de alguns vitrais (GOLDEN_WINDOWS), para o teste de regressão do render (WindowArtRendererTests).
 //
 // As funções vivem no escopo do módulo da bancada; o HTML é aberto numa cópia temporária em que o __gwX também as
 // recebe (lib/game.mjs, patchHtml).
@@ -26,6 +28,9 @@ const refDir = resolve(repoRoot, "..", "Ref", "bench-art");
 const SRC = "bancada · v0(vitral): vértices fundidos a < 1,6 e juntas com nó de solda";
 const PATTERNS = { bi: "OpalescentClouds", zi: "OpalescentStreaks", xi: "Hammered", vi: "PaintedHatch", Ai: "Cathedral", yi: "SoftLight" };
 const REF_SIDE = 1520;
+const GOLDEN_SIDE = 400;
+const GOLDEN_WINDOWS = ["B01", "V04", "V08"]; // sem os detalhes especiais do V01/V10, que o porte ainda não desenha
+const goldenArtDir = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-art");
 
 const replaceOnce = (html, from, to) => {
   if (!html.includes(from)) throw new Error("trecho do HTML não encontrado: " + from);
@@ -59,16 +64,21 @@ try {
   writeJson(goldenOut, { source: SRC, windows });
   console.log(`  lead-joints.json: ${Object.keys(windows).length} vitrais`);
 
+  const art = (v, side, lit) => bench.evaluate(`(async () => {
+    const X = window.__gwX, w = X.Z2[${JSON.stringify(v)}];
+    return (${toPng})(X.j1(w, ${side} / Math.max(w.W, w.H), ${lit}));
+  })()`);
   mkdirSync(refDir, { recursive: true });
   for (const v of Object.keys(windows))
-    for (const lit of [true, false]) {
-      const b64 = await bench.evaluate(`(async () => {
-        const X = window.__gwX, w = X.Z2[${JSON.stringify(v)}];
-        return (${toPng})(X.j1(w, ${REF_SIDE} / Math.max(w.W, w.H), ${lit}));
-      })()`);
-      writeFileSync(resolve(refDir, `${v}-${lit ? "aceso" : "apagado"}.png`), Buffer.from(b64, "base64"));
-    }
+    for (const lit of [true, false])
+      writeFileSync(resolve(refDir, `${v}-${lit ? "aceso" : "apagado"}.png`), Buffer.from(await art(v, REF_SIDE, lit), "base64"));
   console.log(`  ../Ref/bench-art/: ${Object.keys(windows).length * 2} artes de referência`);
+
+  mkdirSync(goldenArtDir, { recursive: true });
+  for (const v of GOLDEN_WINDOWS)
+    for (const lit of [true, false])
+      writeFileSync(resolve(goldenArtDir, `${v}-${lit ? "aceso" : "apagado"}.png`), Buffer.from(await art(v, GOLDEN_SIDE, lit), "base64"));
+  console.log(`  Tests/Golden/bench-art/: ${GOLDEN_WINDOWS.length * 2} artes`);
 } finally {
   await browser.close();
 }
