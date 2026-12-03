@@ -50,6 +50,17 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsEmpty(StrokeGeometry.Capsules(new[] { LShape }, false, 0, 12).Triangles);
         }
 
+        [Test]
+        public void Line_ButtCap_StopsAtTheEnds()
+        {
+            var mesh = StrokeGeometry.Line(new double2(0, 0), new double2(10, 0), 4);
+            Assert.IsTrue(Covers(mesh, new double2(5, 1.9)));
+            Assert.IsTrue(Covers(mesh, new double2(.1, -1.9)));
+            Assert.IsFalse(Covers(mesh, new double2(-.1, 0)), "sem ponta redonda");
+            Assert.IsFalse(Covers(mesh, new double2(10.1, 0)));
+            Assert.IsFalse(Covers(mesh, new double2(5, 2.1)));
+        }
+
         [TestCase(4, .05)]
         [TestCase(.5, .05)]
         [TestCase(40, .1)]
