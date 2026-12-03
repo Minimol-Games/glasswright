@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Glasswright.Core.Bench.Cuts;
@@ -21,6 +22,7 @@ namespace Glasswright.Editor.Tests
     {
         private const string GoldenDir = "Assets/_Glasswright/Tests/Golden/bench-art";
         private const string PieceGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-sprites";
+        private const string BackGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-backs";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
         private const string StylePath = "Assets/_Glasswright/Art/Materials/Bench/WindowArtStyle.asset";
         private const double GoldenSide = 400;
@@ -31,9 +33,10 @@ namespace Glasswright.Editor.Tests
         private const double MaxMeanDifference = 3.0;
         private const double MinCloseFraction = 0.83;
 
-        // Sprites: diferença média do canal maior e fração a até 8 níveis, depois de borrar 1 px (ficam perto de 3 e
-        // de 93% no V04 aceso, o de mais bordas de corte).
-        private const double PieceBlur = 1.0;
+        // Sprites e versos: diferença média do canal maior e fração a até 8 níveis, depois de borrar 1,5 px. O
+        // reamostrado do drawImage no Chrome muda um pouco de uma sessão do navegador para outra; com 1,5 px o V04
+        // aceso (o de mais bordas de corte) fica perto de 2–3 e acima de 93% com qualquer das duas versões vistas.
+        private const double PieceBlur = 1.5;
         private const double PieceMaxMeanDifference = 4.0;
         private const double PieceMinCloseFraction = 0.9;
 
@@ -73,10 +76,44 @@ namespace Glasswright.Editor.Tests
             // no sprite e o sprite na mesa em posição fracionária (reamostra, borra ~1 px) e deixa entre as peças uma
             // fresta semitransparente do antisserrilhado de cada recorte; a Unity desenha tudo de uma vez na grade da
             // arte (Docs/desvios.md, D13). Por isso a cor é comparada borrada e só onde as duas imagens são opacas.
+            var (glass, kind, pieces, quality) = GoldenCase(name);
+            var label = $"{name} {(lit ? "aceso" : "apagado")}";
+            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            expected.LoadImage(File.ReadAllBytes($"{PieceGoldenDir}/{label.Replace(' ', '-')}.png"));
+            var actual = Read(_renderer.RenderPieces(glass, kind, pieces, quality, lit));
+            ArtComparison.AssertCloseOpaque(expected, actual, label, PieceBlur, PieceMaxMeanDifference,
+                PieceMinCloseFraction);
+        }
+
+        [TestCase("V04-classico-108", true), TestCase("V04-classico-108", false)]
+        [TestCase("V02-chumbo-0", true), TestCase("V02-chumbo-0", false)]
+        [TestCase("V08-estrutura-0", true), TestCase("V08-estrutura-0", false)]
+        public void RenderPieceBacks_GoldenCase_MatchesTheHtmlBacks(string name, bool lit)
+        {
+            // Tests/Golden/piece-backs: o verso de cada peça (f9) desenhado no lugar, com o grão da mesma semente.
+            // Mesma comparação dos sprites: o HTML reamostra o verso (e o grão) em posição fracionária.
+            var (glass, kind, pieces, quality) = GoldenCase(name);
+            var label = $"{name} {(lit ? "aceso" : "apagado")}";
+            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            expected.LoadImage(File.ReadAllBytes($"{BackGoldenDir}/{label.Replace(' ', '-')}.png"));
+            var front = _renderer.RenderPieces(glass, kind, pieces, quality, lit);
+            try
+            {
+                var actual = Read(_renderer.RenderPieceBacks(front, glass, pieces, quality));
+                ArtComparison.AssertCloseOpaque(expected, actual, label, PieceBlur, PieceMaxMeanDifference,
+                    PieceMinCloseFraction);
+            }
+            finally
+            {
+                front.Release();
+                Object.DestroyImmediate(front);
+            }
+        }
+
+        private (StainedGlass glass, CutKind kind, List<CutPiece> pieces, double quality) GoldenCase(string name)
+        {
             var file = Golden.File("piece-sprites");
-            var c = file["cases"]![name]!;
             var parts = name.Split('-');
-            var glass = _catalog.Get(parts[0]);
             var kind = parts[1] switch
             {
                 "classico" => CutKind.Classic,
@@ -84,13 +121,8 @@ namespace Glasswright.Editor.Tests
                 "estrutura" => CutKind.Structure,
                 _ => CutKind.Radial,
             };
-            var pieces = ((JArray)c["pieces"]!).Select(PieceSpriteLayoutTests.PieceFrom).ToList();
-            var label = $"{name} {(lit ? "aceso" : "apagado")}";
-            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
-            expected.LoadImage(File.ReadAllBytes($"{PieceGoldenDir}/{label.Replace(' ', '-')}.png"));
-            var actual = Read(_renderer.RenderPieces(glass, kind, pieces, (double)file["quality"]!, lit));
-            ArtComparison.AssertCloseOpaque(expected, actual, label, PieceBlur, PieceMaxMeanDifference,
-                PieceMinCloseFraction);
+            var pieces = ((JArray)file["cases"]![name]!["pieces"]!).Select(PieceSpriteLayoutTests.PieceFrom).ToList();
+            return (_catalog.Get(parts[0]), kind, pieces, (double)file["quality"]!);
         }
 
         private static Texture2D LoadGolden(string id, bool lit)

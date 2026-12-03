@@ -34,6 +34,7 @@ namespace Glasswright.Bench.Rendering
         private const int SilhouetteFill = 0, SilhouetteOnce = 1, ClearOnce = 2, SetRegion = 3, RegionOnce = 4,
             ClearRegion = 5, SilhouetteOver = 6, SilhouetteMultiply = 7, SilhouetteScreen = 8;
         private const int GlassBase = 0, GlassJewelLight = 1, GlassSoftLight = 2;
+        private const int BackCopy = 0, BackBlur = 1, BackComposite = 2;
 
         private static readonly int ModeId = Shader.PropertyToID("_Mode");
         private static readonly int ColorAId = Shader.PropertyToID("_ColorA");
@@ -52,9 +53,16 @@ namespace Glasswright.Bench.Rendering
         private static readonly int OffsetsId = Shader.PropertyToID("_Offsets");
         private static readonly int SoftOffsetId = Shader.PropertyToID("_SoftOffset");
         private static readonly int ArtCopyId = Shader.PropertyToID("_ArtCopy");
+        private static readonly int BackSourceId = Shader.PropertyToID("_BackSource");
+        private static readonly int BackNoiseId = Shader.PropertyToID("_BackNoise");
+        private static readonly int SigmaId = Shader.PropertyToID("_Sigma");
+        private static readonly int DirectionId = Shader.PropertyToID("_Direction");
+        private static readonly int OriginId = Shader.PropertyToID("_Origin");
 
         private readonly Material _paint;
         private readonly Material _glass;
+        private readonly Material _back;
+        private Texture2D _noise;
         private readonly int _msaa;
         private readonly double _maxChordError;
         private readonly MaterialPropertyBlock _props = new MaterialPropertyBlock();
@@ -63,6 +71,8 @@ namespace Glasswright.Bench.Rendering
         {
             _paint = new Material(style.PaintShader) { hideFlags = HideFlags.HideAndDontSave };
             _glass = new Material(style.GlassShader) { hideFlags = HideFlags.HideAndDontSave };
+            if (style.BackShader != null)
+                _back = new Material(style.BackShader) { hideFlags = HideFlags.HideAndDontSave };
             _glass.SetTexture("_Clouds", style.OpalescentClouds);
             _glass.SetTexture("_Streaks", style.OpalescentStreaks);
             _glass.SetTexture("_Hammered", style.Hammered);
@@ -97,6 +107,124 @@ namespace Glasswright.Bench.Rendering
             var leadless = glass.OnePiecePerRegion && cut == CutKind.Lead; // HTML: e.v10 && corte === "chumbo"
             using var plan = new PiecePlan(glass, cut, pieces, k, quality, lit, leadless, _maxChordError);
             return Render(glass, k, lit, !leadless, (cmd, r) => plan.Draw(cmd, r));
+        }
+
+        /// <summary>
+        /// O verso de cada peça no lugar (HTML: f9 do sprite de cada peça), a partir da arte recortada das peças
+        /// (<paramref name="front"/>, de <see cref="RenderPieces"/> com os mesmos <paramref name="pieces"/> e
+        /// <paramref name="quality"/>; acesa ou apagada como ela). Cada peça sai desfocada sozinha, escurecida, com um
+        /// véu claro e o grão (<see cref="PieceBackNoise"/>), e recortada por ela mesma. Quem desenha a peça virada
+        /// espelha. Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture RenderPieceBacks(RenderTexture front, StainedGlass glass, IReadOnlyList<CutPiece> pieces,
+            double quality)
+        {
+            if (_back == null) throw new InvalidOperationException("WindowArtStyle sem o shader do verso.");
+            var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
+            int w = front.width, h = front.height;
+            var output = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+            {
+                name = $"WindowArtBack_{glass.Id}",
+                useMipMap = true,
+                autoGenerateMips = false,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear,
+            };
+            output.Create();
+            var msaaDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+                { msaaSamples = _msaa };
+            var plainDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None);
+            var copy = RenderTexture.GetTemporary(msaaDesc);
+            var backs = RenderTexture.GetTemporary(msaaDesc);
+            var a = RenderTexture.GetTemporary(plainDesc);
+            var b = RenderTexture.GetTemporary(plainDesc);
+            // O resolve do MSAA não cria o destino: uma temporária nova ainda não existe na GPU.
+            foreach (var t in new[] { copy, backs, a, b }) t.Create();
+
+            var clipsB = new ArtMeshBuilder();
+            var clips = pieces.Select(p => clipsB.Add(Triangulator.Triangulate(
+                p.Polygons.Select(poly => poly.Select(v => v * k).ToArray()).ToArray()))).ToList();
+            var quad = clipsB.Add(new TriangleMesh(
+                new[] { new double2(0, 0), new double2(w, 0), new double2(w, h), new double2(0, h) },
+                new[] { 0, 2, 1, 0, 3, 2 }));
+            var meshes = clipsB.Build("PieceBacks");
+            var cmd = new CommandBuffer { name = "PieceBacks " + glass.Id };
+            try
+            {
+                cmd.SetGlobalTexture(BackNoiseId, Noise());
+                cmd.SetRenderTarget(backs);
+                cmd.ClearRenderTarget(false, true, Color.clear);
+                foreach (var batch in PieceBackBatches.Build(glass, pieces, quality))
+                {
+                    // As peças do grupo sozinhas, com a borda antisserrilhada.
+                    cmd.SetRenderTarget(copy);
+                    cmd.ClearRenderTarget(false, true, Color.clear);
+                    SetCanvasMatrices(cmd, w, h);
+                    cmd.SetGlobalTexture(BackSourceId, front);
+                    foreach (var i in batch.Pieces)
+                        if (!clipsB.IsEmpty(clips[i])) cmd.DrawMesh(meshes, Matrix4x4.identity, _back, clips[i], BackCopy);
+                    Resolve(cmd, copy, a);
+
+                    // Desfoque separável: a -> b na horizontal, b -> a na vertical.
+                    Blur(cmd, meshes, quad, a, b, Vector2.right, batch.Blur, w, h);
+                    Blur(cmd, meshes, quad, b, a, Vector2.up, batch.Blur, w, h);
+
+                    // O verso de cada peça, recortado por ela.
+                    cmd.SetRenderTarget(backs);
+                    SetCanvasMatrices(cmd, w, h);
+                    cmd.SetGlobalTexture(BackSourceId, a);
+                    foreach (var i in batch.Pieces)
+                    {
+                        if (clipsB.IsEmpty(clips[i])) continue;
+                        var l = PieceSpriteLayout.For(glass, pieces[i], quality);
+                        _props.Clear();
+                        _props.SetVector(OriginId, new Vector4((float)(l.X * l.K), (float)(l.Y * l.K), 0, 0));
+                        cmd.DrawMesh(meshes, Matrix4x4.identity, _back, clips[i], BackComposite, _props);
+                    }
+                }
+                Resolve(cmd, backs, output);
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                DestroyObject(meshes);
+                RenderTexture.ReleaseTemporary(copy);
+                RenderTexture.ReleaseTemporary(backs);
+                RenderTexture.ReleaseTemporary(a);
+                RenderTexture.ReleaseTemporary(b);
+            }
+            return output;
+        }
+
+        private void Blur(CommandBuffer cmd, Mesh meshes, int quad, RenderTexture from, RenderTexture to,
+            Vector2 direction, int sigma, int w, int h)
+        {
+            cmd.SetRenderTarget(to);
+            SetCanvasMatrices(cmd, w, h);
+            cmd.SetGlobalTexture(BackSourceId, from);
+            _props.Clear();
+            _props.SetFloat(SigmaId, sigma);
+            _props.SetVector(DirectionId, direction);
+            cmd.DrawMesh(meshes, Matrix4x4.identity, _back, quad, BackBlur, _props);
+        }
+
+        /// <summary>O grão do verso (HTML: qn), 96 × 96, lido por pixel na ordem em que o Core gera.</summary>
+        private Texture2D Noise()
+        {
+            if (_noise != null) return _noise;
+            var texels = PieceBackNoise.Generate(PieceBackNoise.Seed);
+            _noise = new Texture2D(PieceBackNoise.Size, PieceBackNoise.Size, TextureFormat.RGBA32, false, true)
+            {
+                name = "PieceBackNoise",
+                hideFlags = HideFlags.HideAndDontSave,
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Repeat,
+            };
+            _noise.SetPixels32(texels.Select(t => new Color32(t.Gray, t.Gray, t.Gray, t.Alpha)).ToArray());
+            _noise.Apply(false, true);
+            return _noise;
         }
 
         private RenderTexture Render(StainedGlass glass, double k, bool lit, bool withLead,
@@ -145,6 +273,8 @@ namespace Glasswright.Bench.Rendering
         {
             DestroyObject(_paint);
             DestroyObject(_glass);
+            DestroyObject(_back);
+            DestroyObject(_noise);
         }
 
         private static void SetCanvasMatrices(CommandBuffer cmd, int w, int h)
