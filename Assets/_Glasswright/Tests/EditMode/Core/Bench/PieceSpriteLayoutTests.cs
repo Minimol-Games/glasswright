@@ -42,8 +42,13 @@ namespace Glasswright.Core.Tests.Bench
                 Assert.AreEqual(bb[3], l.Height, 1e-9, where);
                 Assert.AreEqual((int)p["W"]!, l.PixelWidth, where);
                 Assert.AreEqual((int)p["H"]!, l.PixelHeight, where);
+                Assert.AreEqual((int)p["blur"]!, l.BackBlur, where + " · desfoque do verso");
             }
         }
+
+        [TestCase(1, 1), TestCase(69, 1), TestCase(209, 1), TestCase(210, 2), TestCase(349, 2), TestCase(350, 3)]
+        public void BackBlurFor_SpriteWidth_RoundsLikeTheHtml(int width, int expected) =>
+            Assert.AreEqual(expected, PieceSpriteLayout.BackBlurFor(width));
 
         [Test]
         public void ExternalEdges_LeadCutOfAV10Window_MatchesGw10Bordas()

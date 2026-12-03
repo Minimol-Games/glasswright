@@ -49,7 +49,7 @@ namespace Glasswright.Editor.Tests
         /// <summary>
         /// Compara só a cor onde as duas imagens são opacas, depois de borrar ambas com uma gaussiana de
         /// <paramref name="sigma"/> px (tira o reamostrado do canvas); a silhueta vale à parte: nada pintado onde o
-        /// HTML é transparente e nenhum furo onde os dois deviam ser opacos. Destrói as duas texturas.
+        /// HTML é transparente e nenhum furo (menos de meio alfa) onde o HTML é opaco. Destrói as duas texturas.
         /// </summary>
         public static void AssertCloseOpaque(Texture2D expected, Texture2D actual, string label, double sigma,
             double maxMean, double minClose)
@@ -64,10 +64,11 @@ namespace Glasswright.Editor.Tests
                 var eb = Blur(e, width, height, sigma);
                 var ab = Blur(a, width, height, sigma);
                 double sum = 0;
-                int count = 0, close = 0, leaks = 0;
+                int count = 0, close = 0, leaks = 0, holes = 0;
                 for (var i = 0; i < e.Length; i++)
                 {
                     if (e[i].a == 0 && a[i].a > 8) leaks++;
+                    if (e[i].a >= 250 && a[i].a < 128) holes++;
                     if (e[i].a < 250 || a[i].a < 250) continue;
                     double d = 0;
                     for (var c = 0; c < 3; c++) d = System.Math.Max(d, System.Math.Abs(eb[i * 3 + c] - ab[i * 3 + c]));
@@ -78,10 +79,11 @@ namespace Glasswright.Editor.Tests
                 var mean = sum / count;
                 var fraction = (double)close / count;
                 var opaque = (double)count / e.Length;
-                var report = $"{label}: média {mean:F2}, perto {fraction:P1}, opacos {opaque:P1}, vazados {leaks}";
+                var report = $"{label}: média {mean:F2}, perto {fraction:P1}, opacos {opaque:P1}, vazados {leaks}, furos {holes}";
                 Assert.LessOrEqual(mean, maxMean, "diferença média (canal maior) · " + report);
                 Assert.GreaterOrEqual(fraction, minClose, "fração de pixels perto do HTML · " + report);
                 Assert.LessOrEqual(leaks, e.Length / 500, "pixels pintados fora da silhueta · " + report);
+                Assert.LessOrEqual(holes, e.Length / 500, "furos onde o HTML é opaco · " + report);
                 Assert.Pass(report);
             }
             finally
