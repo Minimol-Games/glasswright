@@ -60,6 +60,10 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Efeito da peça | `PieceEffect`, `PieceEffectLayout`, `WindowArtRenderer.RenderPieceEffects` | `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`; `cvSombra`, `cvCor`, `cvSolta`, `cvSil` | o que a mesa desenha junto da peça a partir do sprite dela: sombra (erguida ou solta), espessura, luz colorida na mesa e relevo |
 | Brilho especular | `SpecularBand` | `gwBrilho`, `gwBrilhoMesa`, `cvBr` | a faixa de luz que corre a 45° pelo vidro conforme a câmera anda, uma a cada 560 px de tela |
 | Bloom | `BoardBloom`, `WindowArtRenderer.RenderBloom` | `ftq_bloom`, `_ftqBloom`, `FTQ_FATOR_VIDRO` | o halo do vidro aceso na mesa: a camada do vidro reduzida, desfocada e somada em screen |
+| Câmera da mesa | `TableCamera` | `C7.cam` (`z`, `tx`, `ty`, `zAlvo`, `txA`, `tyA`), `zoomEm`, `deslocar`, `_limitarCam` | zoom e translação da bancada em px lógicos; as ações mexem no alvo e a câmera chega a ele suavemente |
+| Tabuleiro | `TableLayout.Board` | `J` | o quadrado de 800 px onde o vitral é montado; a câmera nunca o tira da faixa central da tela |
+| Mesa grande | `TableCamera.BigTableZoom` | `_ftqGrande`, `ftq_limitarCam`, `ftq_zMin` | mesa com muitas peças e mesas legíveis ligadas: o mundo é a tela vista com zoom menor, e o zoom mínimo desce junto |
+| Mesa 3D (inclinação) | `TableTilt` | `GWTILT` | a bancada inclinada 13° para trás em perspectiva; o mouse passa pela conta inversa |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
 | Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |

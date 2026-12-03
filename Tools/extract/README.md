@@ -20,6 +20,7 @@ node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Te
 node extract-piece-sprites.mjs   # caixas, sprites e versos das peças de vidro → Tests/Golden/piece-sprites(.json), piece-backs
 node extract-lead-strips.mjs     # tiras de chumbo do corte de estrutura → Tests/Golden/lead-strips(.json)
 node extract-piece-effects.mjs   # sombra, relevo, luz, brilho e bloom das peças → Tests/Golden/piece-effects(.json)
+node extract-bench-camera.mjs    # zoom, arrasto, limites, foco e inclinação da câmera da mesa → Tests/Golden/bench-camera.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -52,6 +53,7 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/lead-strips/<caso>.png` | bancada `a6` | a folha com o sprite de cada tira no seu slot, em px inteiros (sem reamostrar) |
 | `Tests/Golden/piece-effects.json` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `gwBrilho`, `ftq_bloom` | para V04 (clássico 108) e V08 (estrutura), o tamanho e a margem do canvas de cada efeito de cada peça e o slot dele na folha (prateleiras de 1024 px, folga de 2 px); o alfa, o tamanho do sprite e as pontas do gradiente do brilho para câmeras fixas; o tamanho e os alfas do bloom |
 | `Tests/Golden/piece-effects/<caso>-<efeito>.png` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `ftq_bloom` | a folha com o canvas de cada peça no seu slot (lift, loose, thickness, glow, relief) e o bloom da mesa sobre os sprites acesos no lugar (bloom) |
+| `Tests/Golden/bench-camera.json` | bancada `C7.cam` (`zoomEm`, `deslocar`, `_limitarCam`, `ftq_limitarCam`, `focarTabuleiro`, `centralizar`, `focarTapete`, `atualizar`, `qualidadeDesejada`), `GWTILT` | cenários (mesa normal, de casa, grande, grande com a referência em janela, inclinada) com a câmera inteira depois de cada passo; a qualidade dos sprites por zoom; pontos da inclinação para a frente e de volta; o tabuleiro |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
