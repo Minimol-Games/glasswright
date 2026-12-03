@@ -34,11 +34,16 @@ namespace Glasswright.Bench.Rendering
         /// <summary>Largura máxima da folha das tiras de chumbo e a folga entre sprites (Tests/Golden/lead-strips).</summary>
         public const int StripSheetWidth = 1024, StripSheetGap = 2;
 
+        /// <summary>Largura máxima da folha dos efeitos das peças e a folga entre canvases (Tests/Golden/piece-effects).</summary>
+        public const int EffectSheetWidth = 1024, EffectSheetGap = 2;
+
         // Passes do WindowArtPaint e do WindowArtGlass (ordem nos .shader).
         private const int SilhouetteFill = 0, SilhouetteOnce = 1, ClearOnce = 2, SetRegion = 3, RegionOnce = 4,
             ClearRegion = 5, SilhouetteOver = 6, SilhouetteMultiply = 7, SilhouetteScreen = 8;
         private const int GlassBase = 0, GlassJewelLight = 1, GlassSoftLight = 2;
         private const int BackCopy = 0, BackBlur = 1, BackComposite = 2;
+        private const int EffectCopy = 0, EffectBlur = 1, EffectShadow = 2, EffectThickness = 3, EffectGlow = 4,
+            EffectRelief = 5, EffectDownsample = 6, EffectUnpremultiply = 7;
 
         private static readonly int ModeId = Shader.PropertyToID("_Mode");
         private static readonly int ColorAId = Shader.PropertyToID("_ColorA");
@@ -62,10 +67,18 @@ namespace Glasswright.Bench.Rendering
         private static readonly int SigmaId = Shader.PropertyToID("_Sigma");
         private static readonly int DirectionId = Shader.PropertyToID("_Direction");
         private static readonly int OriginId = Shader.PropertyToID("_Origin");
+        private static readonly int EffectSourceId = Shader.PropertyToID("_EffectSource");
+        private static readonly int EffectSourceSizeId = Shader.PropertyToID("_EffectSourceSize");
+        private static readonly int MapId = Shader.PropertyToID("_Map");
+        private static readonly int RectId = Shader.PropertyToID("_Rect");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int ShiftId = Shader.PropertyToID("_Shift");
+        private static readonly int FootprintId = Shader.PropertyToID("_Footprint");
 
         private readonly Material _paint;
         private readonly Material _glass;
         private readonly Material _back;
+        private readonly Material _effect;
         private Texture2D _noise;
         private readonly int _msaa;
         private readonly double _maxChordError;
@@ -77,6 +90,8 @@ namespace Glasswright.Bench.Rendering
             _glass = new Material(style.GlassShader) { hideFlags = HideFlags.HideAndDontSave };
             if (style.BackShader != null)
                 _back = new Material(style.BackShader) { hideFlags = HideFlags.HideAndDontSave };
+            if (style.EffectShader != null)
+                _effect = new Material(style.EffectShader) { hideFlags = HideFlags.HideAndDontSave };
             _glass.SetTexture("_Clouds", style.OpalescentClouds);
             _glass.SetTexture("_Streaks", style.OpalescentStreaks);
             _glass.SetTexture("_Hammered", style.Hammered);
@@ -300,6 +315,226 @@ namespace Glasswright.Bench.Rendering
             return output;
         }
 
+        /// <summary>
+        /// Um efeito de cada peça de vidro (<see cref="PieceEffect"/>), cada um no seu canvas, os canvases lado a lado
+        /// numa folha (<paramref name="sheet"/>, <see cref="PieceSpriteSheet"/>), a partir da arte recortada das
+        /// peças (<paramref name="front"/>, de <see cref="RenderPieces"/> com os mesmos <paramref name="pieces"/> e
+        /// <paramref name="quality"/>): sombra da peça erguida (ct) e da solta (gwSombraC), espessura (gwSilueta), luz
+        /// colorida (lt) e relevo (Hc). Tamanho, margem e desfoque de cada canvas em <see cref="PieceEffectLayout"/>.
+        /// Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture RenderPieceEffects(RenderTexture front, StainedGlass glass, IReadOnlyList<CutPiece> pieces,
+            double quality, PieceEffect effect, out PieceSpriteSheet sheet)
+        {
+            if (_effect == null) throw new InvalidOperationException("WindowArtStyle sem o shader dos efeitos.");
+            var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
+            var boardScale = PieceSpriteLayout.BoardScale(glass);
+            var sprites = pieces.Select(p => PieceSpriteLayout.For(glass, p, quality)).ToList();
+            var layouts = sprites.Select(l => PieceEffectLayout.For(effect, l.PixelWidth, l.PixelHeight, quality,
+                PieceEffectLayout.ReliefScale(l, boardScale))).ToList();
+            sheet = PieceSpriteSheet.Pack(layouts.Select(l => new int2(l.Width, l.Height)).ToList(), EffectSheetWidth,
+                EffectSheetGap);
+            int w = math.max(1, sheet.Size.x), h = math.max(1, sheet.Size.y);
+            var output = NewOutput(w, h, $"PieceEffect_{effect}_{glass.Id}");
+            var msaaDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+                { msaaSamples = _msaa };
+            var plainDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None);
+            var copy = RenderTexture.GetTemporary(msaaDesc);
+            var a = RenderTexture.GetTemporary(plainDesc);
+            var b = RenderTexture.GetTemporary(plainDesc);
+            foreach (var t in new[] { copy, a, b }) t.Create();
+
+            // Cada peça vai para o canvas dela: o sprite em Draw (drawImage com escala), o canvas no slot da folha.
+            var meshB = new ArtMeshBuilder();
+            var clips = new List<int>();
+            var rects = new List<int>();
+            var maps = new List<Vector4>();
+            for (var i = 0; i < pieces.Count; i++)
+            {
+                var l = sprites[i];
+                var e = layouts[i];
+                var slot = sheet.Slots[i];
+                var scale = new double2(e.Draw.z / l.PixelWidth, e.Draw.w / l.PixelHeight);
+                var offset = new double2(slot.x + e.Draw.x, slot.y + e.Draw.y) - new double2(l.X, l.Y) * k * scale;
+                clips.Add(meshB.Add(Triangulator.Triangulate(pieces[i].Polygons
+                    .Select(poly => poly.Select(v => v * k * scale + offset).ToArray()).ToArray())));
+                rects.Add(meshB.Add(Rect(slot.x, slot.y, e.Width, e.Height)));
+                maps.Add(new Vector4((float)scale.x, (float)scale.y, (float)offset.x, (float)offset.y));
+            }
+            var meshes = meshB.Build("PieceEffects");
+            var cmd = new CommandBuffer { name = $"PieceEffects {effect} {glass.Id}" };
+            try
+            {
+                cmd.SetRenderTarget(copy);
+                cmd.ClearRenderTarget(false, true, Color.clear);
+                SetCanvasMatrices(cmd, w, h);
+                SetEffectSource(cmd, front);
+                for (var i = 0; i < pieces.Count; i++)
+                {
+                    if (meshB.IsEmpty(clips[i])) continue;
+                    _props.Clear();
+                    _props.SetVector(MapId, maps[i]);
+                    cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, clips[i], EffectCopy, _props);
+                }
+                Resolve(cmd, copy, a);
+
+                var blur = layouts.Count > 0 ? layouts[0].Blur : 0; // o mesmo para todas as peças do efeito
+                if (blur > 0)
+                {
+                    // Desfoque separável dentro de cada canvas: a -> b na horizontal, b -> a na vertical.
+                    EffectPass(cmd, meshes, rects, sheet, layouts, a, b, w, h, EffectBlur, blur, Vector2.right);
+                    EffectPass(cmd, meshes, rects, sheet, layouts, b, a, w, h, EffectBlur, blur, Vector2.up);
+                }
+
+                cmd.SetRenderTarget(output);
+                cmd.ClearRenderTarget(false, true, Color.clear);
+                SetCanvasMatrices(cmd, w, h);
+                SetEffectSource(cmd, a);
+                for (var i = 0; i < pieces.Count; i++)
+                {
+                    var e = layouts[i];
+                    var slot = sheet.Slots[i];
+                    _props.Clear();
+                    _props.SetVector(RectId, new Vector4(slot.x, slot.y, slot.x + e.Width, slot.y + e.Height));
+                    var pass = EffectShadow;
+                    switch (effect)
+                    {
+                        case PieceEffect.LiftShadow:
+                            _props.SetVector(ColorId, Rgba(8, 4, 2, .6)); // HTML: ct
+                            break;
+                        case PieceEffect.LooseShadow:
+                            _props.SetVector(ColorId, Rgba(8, 4, 2, .58)); // HTML: gwSombraC
+                            break;
+                        case PieceEffect.Thickness:
+                            pass = EffectThickness;
+                            _props.SetVector(ColorId, Rgba(10, 5, 2, .62)); // HTML: gwSilueta
+                            break;
+                        case PieceEffect.Glow:
+                            pass = EffectGlow;
+                            break;
+                        default:
+                            // HTML: Hc, gradiente de (r, r) a (r + W, r + H) no canvas.
+                            pass = EffectRelief;
+                            _props.SetVector(P0Id, new Vector2((float)(slot.x + e.Draw.x), (float)(slot.y + e.Draw.y)));
+                            _props.SetVector(P1Id, new Vector2((float)(slot.x + e.Draw.x + e.Draw.z),
+                                (float)(slot.y + e.Draw.y + e.Draw.w)));
+                            _props.SetFloat(ShiftId, e.RimShift);
+                            break;
+                    }
+                    cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, rects[i], pass, _props);
+                }
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                DestroyObject(meshes);
+                RenderTexture.ReleaseTemporary(copy);
+                RenderTexture.ReleaseTemporary(a);
+                RenderTexture.ReleaseTemporary(b);
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// O bloom da mesa (HTML: ftq_bloom) sobre a camada do vidro (<paramref name="glassLayer"/>, as peças acesas
+        /// no lugar): reduzida a <see cref="BoardBloom.Size"/> e desfocada <see cref="BoardBloom.Blur"/> px. Quem
+        /// desenha soma em screen com <see cref="BoardBloom.Alpha"/>. Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture RenderBloom(RenderTexture glassLayer)
+        {
+            if (_effect == null) throw new InvalidOperationException("WindowArtStyle sem o shader dos efeitos.");
+            var size = BoardBloom.Size(new int2(glassLayer.width, glassLayer.height));
+            int w = size.x, h = size.y;
+            var output = NewOutput(w, h, "BoardBloom");
+            var desc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None);
+            var a = RenderTexture.GetTemporary(desc);
+            var b = RenderTexture.GetTemporary(desc);
+            foreach (var t in new[] { a, b }) t.Create();
+            var meshB = new ArtMeshBuilder();
+            var quad = meshB.Add(Rect(0, 0, w, h));
+            var meshes = meshB.Build("BoardBloom");
+            var cmd = new CommandBuffer { name = "BoardBloom" };
+            try
+            {
+                // Redução: cada pixel é a média da área da camada que cai nele (drawImage para w × h).
+                cmd.SetRenderTarget(a);
+                SetCanvasMatrices(cmd, w, h);
+                SetEffectSource(cmd, glassLayer);
+                _props.Clear();
+                _props.SetVector(FootprintId, new Vector4((float)glassLayer.width / w, (float)glassLayer.height / h));
+                cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, quad, EffectDownsample, _props);
+
+                // Desfoque: fora da textura é transparente, como no canvas.
+                var rect = new Vector4(0, 0, w, h);
+                foreach (var (from, to, dir) in new[] { (a, b, Vector2.right), (b, a, Vector2.up) })
+                {
+                    cmd.SetRenderTarget(to);
+                    SetEffectSource(cmd, from);
+                    _props.Clear();
+                    _props.SetVector(RectId, rect);
+                    _props.SetFloat(SigmaId, BoardBloom.Blur);
+                    _props.SetVector(DirectionId, dir);
+                    cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, quad, EffectBlur, _props);
+                }
+
+                cmd.SetRenderTarget(output);
+                SetEffectSource(cmd, a);
+                cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, quad, EffectUnpremultiply);
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                DestroyObject(meshes);
+                RenderTexture.ReleaseTemporary(a);
+                RenderTexture.ReleaseTemporary(b);
+            }
+            return output;
+        }
+
+        // A fonte dos passes de efeito e o tamanho dela (o shader lê por pixel e precisa do limite).
+        private static void SetEffectSource(CommandBuffer cmd, RenderTexture source)
+        {
+            cmd.SetGlobalTexture(EffectSourceId, source);
+            cmd.SetGlobalVector(EffectSourceSizeId, new Vector4(source.width, source.height));
+        }
+
+        private void EffectPass(CommandBuffer cmd, Mesh meshes, List<int> rects, PieceSpriteSheet sheet,
+            List<PieceEffectLayout> layouts, RenderTexture from, RenderTexture to, int w, int h, int pass, int sigma,
+            Vector2 direction)
+        {
+            cmd.SetRenderTarget(to);
+            cmd.ClearRenderTarget(false, true, Color.clear);
+            SetCanvasMatrices(cmd, w, h);
+            SetEffectSource(cmd, from);
+            for (var i = 0; i < rects.Count; i++)
+            {
+                var slot = sheet.Slots[i];
+                _props.Clear();
+                _props.SetVector(RectId, new Vector4(slot.x, slot.y, slot.x + layouts[i].Width, slot.y + layouts[i].Height));
+                _props.SetFloat(SigmaId, sigma);
+                _props.SetVector(DirectionId, direction);
+                cmd.DrawMesh(meshes, Matrix4x4.identity, _effect, rects[i], pass, _props);
+            }
+        }
+
+        private static RenderTexture NewOutput(int w, int h, string name)
+        {
+            var output = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+            {
+                name = name,
+                useMipMap = true,
+                autoGenerateMips = false,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear,
+            };
+            output.Create();
+            return output;
+        }
+
         private static TriangleMesh Rect(double x, double y, double w, double h) => new TriangleMesh(
             new[] { new double2(x, y), new double2(x + w, y), new double2(x + w, y + h), new double2(x, y + h) },
             new[] { 0, 2, 1, 0, 3, 2 });
@@ -368,6 +603,7 @@ namespace Glasswright.Bench.Rendering
             DestroyObject(_paint);
             DestroyObject(_glass);
             DestroyObject(_back);
+            DestroyObject(_effect);
             DestroyObject(_noise);
         }
 
