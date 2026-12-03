@@ -53,13 +53,23 @@ namespace Glasswright.Core.Bench.Rendering
             math.min(BoardSide / glass.Width, BoardSide / glass.Height);
 
         /// <summary>O sprite da peça na qualidade <paramref name="quality"/> (HTML: a6 com s da mesa e q).</summary>
-        public static PieceSpriteLayout For(StainedGlass glass, CutPiece piece, double quality)
+        public static PieceSpriteLayout For(StainedGlass glass, CutPiece piece, double quality) =>
+            FromPoints(glass, piece.Polygons, quality);
+
+        /// <summary>
+        /// O sprite de uma tira de chumbo do corte de estrutura (HTML: a6 com tipo "chumbo"): a caixa é a das linhas do
+        /// painel (bbBruto das tiras).
+        /// </summary>
+        public static PieceSpriteLayout ForLines(StainedGlass glass, IReadOnlyList<double2[]> lines, double quality) =>
+            FromPoints(glass, lines, quality);
+
+        private static PieceSpriteLayout FromPoints(StainedGlass glass, IReadOnlyList<double2[]> paths, double quality)
         {
             var s = BoardScale(glass);
             double x0 = double.PositiveInfinity, y0 = double.PositiveInfinity;
             double x1 = double.NegativeInfinity, y1 = double.NegativeInfinity;
-            foreach (var poly in piece.Polygons)
-                foreach (var p in poly)
+            foreach (var path in paths)
+                foreach (var p in path)
                 {
                     x0 = math.min(x0, p.x);
                     y0 = math.min(y0, p.y);
