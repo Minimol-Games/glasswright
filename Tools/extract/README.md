@@ -14,6 +14,7 @@ node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
 node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
 node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
 node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
+node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Golden/glass-colors.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -33,6 +34,7 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Data/Html/<lang>/house.json` | casa `__blk.NV` | constantes da casa (ordem, agenda, vidro, discos, falas, lençóis, cortes…) |
 | `Data/Html/scene/<cômodo>.json` | casa `__blk.ROOMS` | frente, oficina e pátio: câmera, ambientes por hora, estações com caixa de mundo, luzes e malhas (base de `Docs/correspondencia-kenney.md`) |
 | `Tests/Golden/*.json` | funções reais da casa (`NV.*`) e da bancada (`f.*`, `z1`) | casos `{ args, result }` para os testes do Core: geometria e cotas, calendário, vidro, galeria, pagamento, títulos e número de peças |
+| `Tests/Golden/glass-colors.json` | bancada `Ci` e `V3` | a cor de cada região de cada vitral com a variação por peça, e amostras da mistura de bytes |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

@@ -50,6 +50,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Forma da peça | `PieceShape` | `pequenas`, `alongadas`, `largas` (`_7`) | `Small`, `Elongated`, `Wide`, para os montes por forma |
 | Vizinha (peça) | `Neighbors` | `viz` | peças que encostam nesta |
 | Pintura (grisalha) | `PaintStroke` | `pintura[]` = `{ w, pts }` | traço pintado sobre o vidro do desenho |
+| Malha da peça (triangulação) | `Triangulator`, `TriangleMesh` | — (o HTML recorta o canvas pelo caminho, `e.clip`) | triângulos que cobrem os polígonos da peça, para desenhar o vidro na Unity |
+| Cores do vidro | `GlassColors` | `V3`, `D1`, `X2`, `Ci` | mistura de bytes, clarear, escurecer e a variação de cor de cada região (`RegionTint`) |
 | Solda | `Solder` | `solda` | |
 | Massa | `Putty` | `massa` | |
 | Polir | `Polish` | `polir` | |
