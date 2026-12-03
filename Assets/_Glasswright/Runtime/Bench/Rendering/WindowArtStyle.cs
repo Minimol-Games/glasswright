@@ -17,6 +17,8 @@ namespace Glasswright.Bench.Rendering
         [SerializeField] private Shader _effectShader;
         [Tooltip("Máscaras da silhueta na mesa: preenchimento, traço tracejado e halo (HTML: silPath, _sombrasTabuleiro).")]
         [SerializeField] private Shader _tableMaskShader;
+        [Tooltip("Peças soltas da mesa: sombra, espessura, relevo, verso e brilho (HTML: _desenharPeca, ftq_mix).")]
+        [SerializeField] private Shader _tableSpritesShader;
 
         [Header("Padrões do vidro (HTML: bi, zi, xi, vi, Ai, yi)")]
         [SerializeField] private Texture2D _opalescentClouds;
@@ -38,6 +40,7 @@ namespace Glasswright.Bench.Rendering
         public Shader BackShader => _backShader;
         public Shader EffectShader => _effectShader;
         public Shader TableMaskShader => _tableMaskShader;
+        public Shader TableSpritesShader => _tableSpritesShader;
         public Texture2D OpalescentClouds => _opalescentClouds;
         public Texture2D OpalescentStreaks => _opalescentStreaks;
         public Texture2D Hammered => _hammered;

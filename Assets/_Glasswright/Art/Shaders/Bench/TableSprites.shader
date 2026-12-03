@@ -1,0 +1,132 @@
+// D13 · as peças soltas da mesa (HTML: _desenharPeca): cada passo (sombra, espessura, relevo, verso, brilho) é um
+// pedaço de malha já transformado na CPU (translate, rotate, scale do canvas) em px do canvas da camada, com o px da
+// fonte em cada vértice. A camada sai em alfa pré-multiplicado, nos bytes sRGB crus como o canvas mistura; os passos
+// vão na ordem do HTML, então a ordem dos triângulos é a ordem do desenho.
+// Mix monta a arte "mistura" das peças fora do tabuleiro (HTML: ftq_mix): a apagada e, por cima, a acesa com ,4.
+Shader "Glasswright/Bench/TableSprites"
+{
+    Properties
+    {
+        _LitFloor ("Alfa da acesa na mistura", Float) = 0.4
+    }
+
+    HLSLINCLUDE
+    #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+    // 0 sombra, 1 espessura, 2 relevo A, 3 relevo B, 4 verso, 5 arte acesa no lugar (máscara do brilho).
+    TEXTURE2D(_Src0); TEXTURE2D(_Src1); TEXTURE2D(_Src2); TEXTURE2D(_Src3); TEXTURE2D(_Src4); TEXTURE2D(_Src5);
+    float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5; // largura e altura de cada fonte
+    TEXTURE2D(_MixLit); TEXTURE2D(_MixUnlit);
+
+    CBUFFER_START(UnityPerMaterial)
+    float _LitFloor;
+    CBUFFER_END
+
+    struct Attributes
+    {
+        float3 positionOS : POSITION;
+        float4 uv : TEXCOORD0;      // xy: px da fonte; zw: px no sprite do brilho
+        float4 draw : TEXCOORD1;    // x: fonte, y: alfa, z: 0 source-over, 1 brilho somado
+        float4 gradient : TEXCOORD2; // pontas do gradiente do brilho no sprite do brilho
+    };
+
+    struct Varyings
+    {
+        float4 positionCS : SV_POSITION;
+        float4 uv : TEXCOORD0;
+        nointerpolation float4 draw : TEXCOORD1;
+        nointerpolation float4 gradient : TEXCOORD2;
+        float2 canvasPos : TEXCOORD3;
+    };
+
+    Varyings Vert(Attributes input)
+    {
+        Varyings o;
+        float3 world = TransformObjectToWorld(input.positionOS);
+        o.positionCS = TransformWorldToHClip(world);
+        o.canvasPos = world.xy;
+        o.uv = input.uv;
+        o.draw = input.draw;
+        o.gradient = input.gradient;
+        return o;
+    }
+
+    // O pixel p (y para baixo) da fonte, pré-multiplicado; fora dela é transparente.
+    float4 LoadP(Texture2D t, float2 size, int2 p)
+    {
+        int2 s = int2(size);
+        if (any(p < 0) || any(p >= s)) return 0;
+        float4 c = LOAD_TEXTURE2D(t, int2(p.x, s.y - 1 - p.y));
+        return float4(c.rgb * c.a, c.a);
+    }
+
+    // Bilinear na cor pré-multiplicada, com p em px da fonte (centro do texel em +0,5), como o drawImage.
+    float4 BilinearP(Texture2D t, float2 size, float2 p)
+    {
+        float2 q = p - 0.5;
+        int2 i = int2(floor(q));
+        float2 f = q - i;
+        float4 a = LoadP(t, size, i), b = LoadP(t, size, i + int2(1, 0));
+        float4 c = LoadP(t, size, i + int2(0, 1)), d = LoadP(t, size, i + int2(1, 1));
+        return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+    }
+
+    float4 Source(int index, float2 p)
+    {
+        if (index == 0) return BilinearP(_Src0, _SrcSize0.xy, p);
+        if (index == 1) return BilinearP(_Src1, _SrcSize1.xy, p);
+        if (index == 2) return BilinearP(_Src2, _SrcSize2.xy, p);
+        if (index == 3) return BilinearP(_Src3, _SrcSize3.xy, p);
+        if (index == 4) return BilinearP(_Src4, _SrcSize4.xy, p);
+        return BilinearP(_Src5, _SrcSize5.xy, p);
+    }
+
+    float4 SpriteFrag(Varyings i) : SV_Target
+    {
+        float4 c = Source((int)round(i.draw.x), i.uv.xy);
+        float alpha = i.draw.y;
+        if (i.draw.z < .5) return c * alpha;
+        // HTML: gwBrilho, gradiente (255, 248, 228) de alfa 0 → 1 → 0 entre as pontas, recortado pela peça
+        // (destination-in) e somado (lighter). A soma não mexe no alfa da camada: debaixo dela a peça é opaca.
+        float2 d = i.gradient.zw - i.gradient.xy;
+        float t = saturate(dot(i.uv.zw - i.gradient.xy, d) / max(dot(d, d), 1e-6));
+        float g = 1 - abs(2 * t - 1);
+        return float4(float3(255, 248, 228) / 255 * g * c.a * alpha, 0);
+    }
+
+    float4 MixFrag(Varyings i) : SV_Target
+    {
+        int2 p = int2(floor(i.canvasPos));
+        float4 u = LoadP(_MixUnlit, _SrcSize0.xy, p);
+        float4 l = LoadP(_MixLit, _SrcSize0.xy, p);
+        float4 m = l * _LitFloor + u * (1 - l.a * _LitFloor);
+        return float4(m.a > 0 ? m.rgb / m.a : 0, m.a); // alfa reto, como as outras texturas da arte
+    }
+    ENDHLSL
+
+    SubShader
+    {
+        Tags { "RenderPipeline" = "UniversalPipeline" }
+        Cull Off ZWrite Off ZTest Always
+
+        Pass
+        {
+            Name "Sprites"
+            Blend One OneMinusSrcAlpha
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment SpriteFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Mix"
+            Blend One Zero
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment MixFrag
+            ENDHLSL
+        }
+    }
+}

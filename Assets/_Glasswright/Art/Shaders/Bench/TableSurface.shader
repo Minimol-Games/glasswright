@@ -19,7 +19,8 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _PlacedGlass ("Camada do vidro (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _PlacedGlow ("Fio de luz, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Bloom ("Bloom da camada do vidro (J ± 40)", 2D) = "clear" {}
-        _Silhouette ("Silhueta: visível (0/1)", Vector) = (0, 0, 0, 0)
+        [NoScaleOffset] _Loose ("Peças soltas, na tela (pré-multiplicada)", 2D) = "clear" {}
+        _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
         _Sheen ("Brilho: faixas k = −2…1, px da mesa (acima de 1e8 = sem faixa)", Vector) = (1000000000, 1000000000, 1000000000, 1000000000)
         _Sheen2 ("Brilho: faixa k = 2, meia largura (px da mesa)", Vector) = (1000000000, 70, 0, 0)
@@ -50,6 +51,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedGlass); SAMPLER(sampler_PlacedGlass);
             TEXTURE2D(_PlacedGlow);
             TEXTURE2D(_Bloom); SAMPLER(sampler_Bloom);
+            TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -203,6 +205,13 @@ Shader "Glasswright/Bench/TableSurface"
                             + Band(u, _Sheen2.x, _Sheen2.y);
                         c = min(1, c + float3(255, 246, 222) / 255 * a * inside * silFill * _Layers.w);
                     }
+                }
+
+                // As peças soltas (HTML: desenhar, depois das camadas e dos tapetes): a camada na tela, pré-multiplicada.
+                if (_Silhouette.y > .5)
+                {
+                    float4 lo = SAMPLE_TEXTURE2D_LOD(_Loose, sampler_Loose, ImageUv(d / size), 0);
+                    c = c * (1 - lo.a) + lo.rgb;
                 }
 
                 #if !defined(UNITY_COLORSPACE_GAMMA)
