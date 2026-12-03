@@ -11,8 +11,9 @@ namespace Glasswright.Core.Bench.Cuts
     {
         public StainedGlass(string id, string shape, double width, double height, double2[] silhouette,
             IReadOnlyList<StainedGlassRegion> regions, bool onePiecePerRegion = false,
-            IReadOnlyList<PaintStroke> paint = null)
+            IReadOnlyList<PaintStroke> paint = null, double leadWidth = 0)
         {
+            LeadWidth = leadWidth;
             Paint = paint ?? System.Array.Empty<PaintStroke>();
             OnePiecePerRegion = onePiecePerRegion;
             Id = id;
@@ -41,6 +42,9 @@ namespace Glasswright.Core.Bench.Cuts
         /// </summary>
         public bool OnePiecePerRegion { get; }
         public IReadOnlyList<StainedGlassRegion> Regions { get; }
+
+        /// <summary>Largura do chumbo em px do desenho (HTML: largura_chumbo).</summary>
+        public double LeadWidth { get; }
 
         /// <summary>Traços de pintura (grisalha) sobre o vidro (HTML: pintura).</summary>
         public IReadOnlyList<PaintStroke> Paint { get; }
