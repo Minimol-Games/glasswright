@@ -29,7 +29,7 @@ const SRC = "bancada · v0(vitral): vértices fundidos a < 1,6 e juntas com nó 
 const PATTERNS = { bi: "OpalescentClouds", zi: "OpalescentStreaks", xi: "Hammered", vi: "PaintedHatch", Ai: "Cathedral", yi: "SoftLight" };
 const REF_SIDE = 1520;
 const GOLDEN_SIDE = 400;
-const GOLDEN_WINDOWS = ["B01", "V04", "V08"]; // sem os detalhes especiais do V01/V10, que o porte ainda não desenha
+const GOLDEN_WINDOWS = ["B01", "V01", "V04", "V08", "V10"]; // V01 e V10 cobrem os detalhes especiais (Ve)
 const goldenArtDir = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-art");
 
 const replaceOnce = (html, from, to) => {

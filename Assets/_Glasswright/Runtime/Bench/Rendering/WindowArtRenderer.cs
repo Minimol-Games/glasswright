@@ -17,7 +17,9 @@ namespace Glasswright.Bench.Rendering
     /// silhueta, o vidro de cada região (Ei), a grisalha, o chumbo em 3 traços com nós de solda, a faixa de reflexo,
     /// a moldura e, com a mesa de luz apagada, o véu. As peças recortam esta arte.
     /// A textura guarda os bytes de cor do HTML sem conversão de gama (formato UNorm linear); quem a mostra converte
-    /// (shader WindowArtDisplay). Ainda não desenha os detalhes especiais do V01/V10 (Ve) nem o motivo escondido (Se).
+    /// (shader WindowArtDisplay). Os detalhes especiais do V01/V10 (Ve) e o motivo escondido (Se) vêm do Core como
+    /// chamadas de canvas (<see cref="WindowDetails"/>, <see cref="HiddenMotifs"/>), viram malhas no
+    /// <see cref="ArtPathCanvas"/> e são pintados aqui na mesma ordem do HTML.
     /// </summary>
     public sealed class WindowArtRenderer : IDisposable
     {
@@ -152,6 +154,9 @@ namespace Glasswright.Bench.Rendering
             return new Vector4(c.x / 255f, c.y / 255f, c.z / 255f, (float)alpha);
         }
 
+        private static Vector4 Rgba(ArtColor c) =>
+            new Vector4((float)(c.R / 255), (float)(c.G / 255), (float)(c.B / 255), (float)c.A);
+
         private static Vector4 Rgba(int r, int g, int b, double alpha) =>
             new Vector4(r / 255f, g / 255f, b / 255f, (float)alpha);
 
@@ -212,6 +217,8 @@ namespace Glasswright.Bench.Rendering
             private readonly List<int> _paint = new List<int>();
             private int _leadBody, _leadCore, _leadLight, _knots = -1, _knotRings, _knotGlints;
             private int _frameOuter, _frameCore, _frameLight;
+            private readonly List<ShapePlan> _details = new List<ShapePlan>();
+            private readonly List<ShapePlan> _motif = new List<ShapePlan>();
 
             public Plan(StainedGlass glass, double k, bool lit, double artW, double artH, double maxChordError)
             {
@@ -272,11 +279,63 @@ namespace Glasswright.Bench.Rendering
                 _frameCore = _strokesB.Add(Capsules(new[] { silhouette }, true, 1.8 * g * .8));
                 _frameLight = _strokesB.Add(Capsules(new[] { silhouette }, true, math.max(.6, g * .25)));
 
+                // Detalhes especiais (Ve) e motivo escondido (Se), desenhados pelo Core num canvas que gera malhas.
+                var clips = new Dictionary<TriangleMesh, int>();
+                var details = new ArtPathCanvas(_err);
+                WindowDetails.Draw(details, _glass, _k);
+                AddShapes(details.Shapes, _details, clips);
+                var motif = new ArtPathCanvas(_err);
+                HiddenMotifs.Draw(motif, _glass, _k);
+                AddShapes(motif.Shapes, _motif, clips);
+
                 _fills = _fillsB.Build("WindowArtFills");
                 _strokes = _strokesB.Build("WindowArtStrokes");
             }
 
             internal int AddStroke(TriangleMesh m) => _strokesB.Add(m);
+
+            private void AddShapes(IReadOnlyList<ArtShape> shapes, List<ShapePlan> into, Dictionary<TriangleMesh, int> clips)
+            {
+                foreach (var s in shapes)
+                {
+                    var clip = -1;
+                    if (s.Clip != null && !clips.TryGetValue(s.Clip, out clip))
+                        clips[s.Clip] = clip = _fillsB.Add(s.Clip);
+                    into.Add(new ShapePlan(_strokesB.Add(s.Mesh), clip, s));
+                }
+            }
+
+            /// <summary>
+            /// Pinta as formas do canvas na ordem, cada uma uma vez por pixel (passe "Once"); as que dividem o mesmo
+            /// recorte ligam a região no stencil uma vez só.
+            /// </summary>
+            private void DrawShapes(CommandBuffer cmd, WindowArtRenderer r, List<ShapePlan> shapes)
+            {
+                var active = -1;
+                foreach (var s in shapes)
+                {
+                    if (s.Clip != active)
+                    {
+                        if (active >= 0) r.Solid(cmd, _fills, active, ClearRegion, Vector4.zero);
+                        active = s.Clip;
+                        if (active >= 0) r.Solid(cmd, _fills, active, SetRegion, Vector4.zero);
+                    }
+                    var pass = active >= 0 ? RegionOnce : SilhouetteOnce;
+                    var g = s.Shape.Gradient;
+                    if (g == null) r.Solid(cmd, _strokes, s.Mesh, pass, Rgba(s.Shape.Color));
+                    else
+                    {
+                        // Só o gradiente radial concêntrico a partir do centro (o único que o Ve usa).
+                        if (g.Radius0 != 0 || !g.Center0.Equals(g.Center1) || g.Stops.Count > 4)
+                            throw new NotSupportedException("Gradiente radial não concêntrico ou com mais de 4 paradas.");
+                        r.Gradient(cmd, _strokes, s.Mesh, pass, true, new Vector2((float)g.Center1.x, (float)g.Center1.y),
+                            new Vector2((float)g.Radius1, 0), g.Stops.Select(t => (float)t.Offset).ToArray(),
+                            g.Stops.Select(t => Rgba(t.Color)).ToArray());
+                    }
+                    r.Solid(cmd, _strokes, s.Mesh, ClearOnce, Vector4.zero);
+                }
+                if (active >= 0) r.Solid(cmd, _fills, active, ClearRegion, Vector4.zero);
+            }
 
             internal TriangleMesh ClosedStroke(double2[] pts, double width) => Capsules(new[] { pts }, true, width);
 
@@ -310,9 +369,15 @@ namespace Glasswright.Bench.Rendering
                 // Chanfro na borda de cada região (sombra e luz deslocadas, recortadas pela região).
                 foreach (var region in _regions) region.DrawBevel(cmd, r, _fills, _strokes, _lit);
 
+                // Detalhes especiais do V01/V10 (HTML: Ve), antes da grisalha.
+                DrawShapes(cmd, r, _details);
+
                 // Grisalha.
                 foreach (var p in _paint)
                     if (!_strokesB.IsEmpty(p)) r.Stroke(cmd, _strokes, p, SilhouetteOnce, Rgba(InkBrown, .85));
+
+                // Motivo escondido (HTML: Se), depois da grisalha e antes do chumbo.
+                DrawShapes(cmd, r, _motif);
 
                 // Chumbo: corpo escuro, alma cinza e fio de luz deslocado para cima e para a esquerda.
                 var g = _glass.LeadWidth * _k;
@@ -358,6 +423,23 @@ namespace Glasswright.Bench.Rendering
                 DestroyObject(_fills);
                 DestroyObject(_strokes);
             }
+        }
+
+        /// <summary>Uma forma do canvas (Ve/Se): a submalha dela, a do recorte (ou -1) e a pintura.</summary>
+        private readonly struct ShapePlan
+        {
+            public ShapePlan(int mesh, int clip, ArtShape shape)
+            {
+                Mesh = mesh;
+                Clip = clip;
+                Shape = shape;
+            }
+
+            public int Mesh { get; }
+
+            public int Clip { get; }
+
+            public ArtShape Shape { get; }
         }
 
         /// <summary>Uma região: o tipo de vidro, as cores, os padrões e os traços do Ei.</summary>
