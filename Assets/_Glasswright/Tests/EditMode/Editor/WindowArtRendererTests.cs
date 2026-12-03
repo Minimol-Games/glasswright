@@ -23,6 +23,7 @@ namespace Glasswright.Editor.Tests
         private const string GoldenDir = "Assets/_Glasswright/Tests/Golden/bench-art";
         private const string PieceGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-sprites";
         private const string BackGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-backs";
+        private const string StripGoldenDir = "Assets/_Glasswright/Tests/Golden/lead-strips";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
         private const string StylePath = "Assets/_Glasswright/Art/Materials/Bench/WindowArtStyle.asset";
         private const double GoldenSide = 400;
@@ -108,6 +109,24 @@ namespace Glasswright.Editor.Tests
                 front.Release();
                 Object.DestroyImmediate(front);
             }
+        }
+
+        [TestCase("V08-estrutura-0"), TestCase("V04-estrutura-0")]
+        public void RenderLeadStrips_GoldenCase_MatchesTheHtmlSheet(string name)
+        {
+            // Tests/Golden/lead-strips: os sprites das tiras de chumbo (a6) na folha, em px inteiros. Como o sprite
+            // fica na mesma fração de pixel do canvas, a comparação é direta, sem borrar.
+            var file = Golden.File("lead-strips");
+            var c = file["cases"]![name]!;
+            var sheet = file["sheet"]!;
+            Assert.AreEqual((int)sheet["width"]!, WindowArtRenderer.StripSheetWidth, "largura da folha do golden");
+            Assert.AreEqual((int)sheet["gap"]!, WindowArtRenderer.StripSheetGap, "folga da folha do golden");
+            var panels = ((JArray)c["strips"]!).Select(LeadStripLayoutTests.PanelFrom).ToList();
+            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            expected.LoadImage(File.ReadAllBytes($"{StripGoldenDir}/{name}.png"));
+            var actual = Read(_renderer.RenderLeadStrips(_catalog.Get(name.Split('-')[0]), panels,
+                (double)file["quality"]!, out _));
+            ArtComparison.AssertClose(expected, actual, name, MaxMeanDifference, MinCloseFraction);
         }
 
         private (StainedGlass glass, CutKind kind, List<CutPiece> pieces, double quality) GoldenCase(string name)

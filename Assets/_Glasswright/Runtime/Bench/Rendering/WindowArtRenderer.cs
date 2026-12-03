@@ -27,8 +27,12 @@ namespace Glasswright.Bench.Rendering
         private const string LeadDark = "#26242C"; // O6
         private const string LeadCore = "#4B4954";
         private const string KnotColor = "#3E3C46";
+        private const string StripBody = "#3A3842"; // Pn
         private const string InkBrown = "#3A2A20"; // Te
         private const double MaxArtSide = 2700; // P8
+
+        /// <summary>Largura máxima da folha das tiras de chumbo e a folga entre sprites (Tests/Golden/lead-strips).</summary>
+        public const int StripSheetWidth = 1024, StripSheetGap = 2;
 
         // Passes do WindowArtPaint e do WindowArtGlass (ordem nos .shader).
         private const int SilhouetteFill = 0, SilhouetteOnce = 1, ClearOnce = 2, SetRegion = 3, RegionOnce = 4,
@@ -209,6 +213,96 @@ namespace Glasswright.Bench.Rendering
             _props.SetVector(DirectionId, direction);
             cmd.DrawMesh(meshes, Matrix4x4.identity, _back, quad, BackBlur, _props);
         }
+
+        /// <summary>
+        /// Os sprites das tiras de chumbo do corte de estrutura (HTML: a6 com tipo "chumbo"), cada um no seu lugar
+        /// numa folha (<paramref name="sheet"/>, <see cref="PieceSpriteSheet"/>): halo claro, sombra, corpo do chumbo
+        /// e fio de luz deslocado, traços redondos sobre as linhas do painel, recortados pela caixa do sprite. Cada
+        /// sprite fica na mesma fração de pixel que o canvas do HTML. A tira é igual com a mesa de luz acesa ou
+        /// apagada. Quem chama é dono da textura (Release/Destroy).
+        /// </summary>
+        public RenderTexture RenderLeadStrips(StainedGlass glass, IReadOnlyList<LeadPanel> panels, double quality,
+            out PieceSpriteSheet sheet)
+        {
+            var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
+            var layouts = panels.Select(p => PieceSpriteLayout.ForLines(glass, p.Lines, quality)).ToList();
+            sheet = PieceSpriteSheet.Pack(layouts.Select(l => new int2(l.PixelWidth, l.PixelHeight)).ToList(),
+                StripSheetWidth, StripSheetGap);
+            int w = math.max(1, sheet.Size.x), h = math.max(1, sheet.Size.y);
+            var output = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+            {
+                name = $"LeadStrips_{glass.Id}",
+                useMipMap = true,
+                autoGenerateMips = false,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Trilinear,
+            };
+            output.Create();
+            var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm,
+                GraphicsFormat.D24_UNorm_S8_UInt) { msaaSamples = _msaa });
+            target.Create();
+
+            // HTML: a6, d = largura do chumbo · k; os traços são um caminho só com todas as linhas (abertas).
+            var d = glass.LeadWidth * k;
+            var layers = new[]
+            {
+                (width: d * 2 + 2.2 * quality, color: Rgba(255, 240, 214, .78), offset: 0.0),
+                (width: d * 2 + .6 * quality, color: Rgba(0, 0, 0, .55), offset: 0.0),
+                (width: d * 2, color: Rgba(StripBody), offset: 0.0),
+                (width: math.max(1, quality), color: Rgba(255, 255, 255, .22), offset: -.6 * quality),
+            };
+            var fillsB = new ArtMeshBuilder();
+            var strokesB = new ArtMeshBuilder();
+            var sheetQuad = fillsB.Add(Rect(0, 0, w, h));
+            var strips = new List<(int rect, int[] strokes)>();
+            for (var i = 0; i < panels.Count; i++)
+            {
+                var l = layouts[i];
+                var slot = sheet.Slots[i];
+                // Do desenho para a folha: escala k e o canto da caixa (X·k, Y·k) no canto do slot.
+                var shift = new double2(slot.x - l.X * k, slot.y - l.Y * k);
+                var lines = panels[i].Lines.Select(line => line.Select(p => p * k + shift).ToArray()).ToList();
+                var rect = fillsB.Add(Rect(slot.x, slot.y, l.PixelWidth, l.PixelHeight));
+                var strokes = layers.Select(layer => strokesB.Add(StrokeGeometry.Capsules(lines, false, layer.width,
+                    StrokeGeometry.SegmentsFor(layer.width / 2, _maxChordError)))).ToArray();
+                strips.Add((rect, strokes));
+            }
+            var fills = fillsB.Build("LeadStripRects");
+            var strokeMesh = strokesB.Build("LeadStripStrokes");
+            var cmd = new CommandBuffer { name = "LeadStrips " + glass.Id };
+            try
+            {
+                cmd.SetRenderTarget(target);
+                cmd.ClearRenderTarget(true, true, Color.clear);
+                SetCanvasMatrices(cmd, w, h);
+                // A folha toda vale como "silhueta" (transparente); cada slot recorta os traços da sua tira.
+                Solid(cmd, fills, sheetQuad, SilhouetteFill, Vector4.zero);
+                foreach (var (rect, strokes) in strips)
+                {
+                    Solid(cmd, fills, rect, SetRegion, Vector4.zero);
+                    for (var j = 0; j < layers.Length; j++)
+                        if (!strokesB.IsEmpty(strokes[j]))
+                            Stroke(cmd, strokeMesh, strokes[j], RegionOnce, layers[j].color,
+                                new Vector2((float)layers[j].offset, (float)layers[j].offset));
+                    Solid(cmd, fills, rect, ClearRegion, Vector4.zero);
+                }
+                Resolve(cmd, target, output);
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                DestroyObject(fills);
+                DestroyObject(strokeMesh);
+                RenderTexture.ReleaseTemporary(target);
+            }
+            return output;
+        }
+
+        private static TriangleMesh Rect(double x, double y, double w, double h) => new TriangleMesh(
+            new[] { new double2(x, y), new double2(x + w, y), new double2(x + w, y + h), new double2(x, y + h) },
+            new[] { 0, 2, 1, 0, 3, 2 });
 
         /// <summary>O grão do verso (HTML: qn), 96 × 96, lido por pixel na ordem em que o Core gera.</summary>
         private Texture2D Noise()
