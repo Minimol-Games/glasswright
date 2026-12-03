@@ -127,6 +127,15 @@ namespace Glasswright.Core.Bench.Table
             Limit();
         }
 
+        /// <summary>Põe a câmera e o alvo num ponto salvo, sem os limites (HTML: _restaurar).</summary>
+        public void Restore(double zoom, double x, double y)
+        {
+            TargetZoom = zoom;
+            TargetX = x;
+            TargetY = y;
+            Snap();
+        }
+
         /// <summary>Um quadro de <paramref name="dt"/> s: a câmera chega perto do alvo (HTML: atualizar).</summary>
         public void Update(double dt, bool reducedMotion)
         {
