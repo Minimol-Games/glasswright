@@ -24,6 +24,7 @@ namespace Glasswright.Editor.Tests
         private const string PieceGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-sprites";
         private const string BackGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-backs";
         private const string StripGoldenDir = "Assets/_Glasswright/Tests/Golden/lead-strips";
+        private const string EffectGoldenDir = "Assets/_Glasswright/Tests/Golden/piece-effects";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
         private const string StylePath = "Assets/_Glasswright/Art/Materials/Bench/WindowArtStyle.asset";
         private const double GoldenSide = 400;
@@ -127,6 +128,58 @@ namespace Glasswright.Editor.Tests
             var actual = Read(_renderer.RenderLeadStrips(_catalog.Get(name.Split('-')[0]), panels,
                 (double)file["quality"]!, out _));
             ArtComparison.AssertClose(expected, actual, name, MaxMeanDifference, MinCloseFraction);
+        }
+
+        private static IEnumerable<TestCaseData> EffectCases() =>
+            new[] { "V04-classico-108", "V08-estrutura-0" }.SelectMany(c =>
+                PieceEffectLayoutTests.Effects.Keys.Select(e => new TestCaseData(c, e)));
+
+        [TestCaseSource(nameof(EffectCases))]
+        public void RenderPieceEffects_GoldenCase_MatchesTheHtmlSheet(string name, string effect)
+        {
+            // Tests/Golden/piece-effects: o canvas de cada peça (ct, gwSombraC, gwSilueta, lt, Hc) no seu slot. A
+            // fonte é a arte das peças da Unity (RenderPieces), não o sprite do HTML; o desfoque e a meia resolução
+            // apagam quase toda a diferença, o resto é a borda do recorte (Docs/desvios.md, D13).
+            var sheet = Golden.File("piece-effects")["sheet"]!;
+            Assert.AreEqual((int)sheet["width"]!, WindowArtRenderer.EffectSheetWidth, "largura da folha do golden");
+            Assert.AreEqual((int)sheet["gap"]!, WindowArtRenderer.EffectSheetGap, "folga da folha do golden");
+            var (glass, kind, pieces, quality) = GoldenCase(name);
+            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            expected.LoadImage(File.ReadAllBytes($"{EffectGoldenDir}/{name}-{effect}.png"));
+            var front = _renderer.RenderPieces(glass, kind, pieces, quality, true);
+            try
+            {
+                var actual = Read(_renderer.RenderPieceEffects(front, glass, pieces, quality,
+                    PieceEffectLayoutTests.Effects[effect], out _));
+                ArtComparison.AssertClose(expected, actual, $"{name} {effect}", MaxMeanDifference, MinCloseFraction);
+            }
+            finally
+            {
+                front.Release();
+                Object.DestroyImmediate(front);
+            }
+        }
+
+        [Test]
+        public void RenderBloom_GoldenCase_MatchesFtqBloom()
+        {
+            // Tests/Golden/piece-effects/<caso>-bloom.png: o ftq_bloom sobre os sprites acesos no lugar; aqui sobre a
+            // arte acesa das peças, a camada do vidro da Unity.
+            var name = (string)Golden.File("piece-effects")["bloom"]!["case"]!;
+            var (glass, kind, pieces, quality) = GoldenCase(name);
+            var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+            expected.LoadImage(File.ReadAllBytes($"{EffectGoldenDir}/{name}-bloom.png"));
+            var front = _renderer.RenderPieces(glass, kind, pieces, quality, true);
+            try
+            {
+                var actual = Read(_renderer.RenderBloom(front));
+                ArtComparison.AssertClose(expected, actual, $"{name} bloom", MaxMeanDifference, MinCloseFraction);
+            }
+            finally
+            {
+                front.Release();
+                Object.DestroyImmediate(front);
+            }
         }
 
         private (StainedGlass glass, CutKind kind, List<CutPiece> pieces, double quality) GoldenCase(string name)

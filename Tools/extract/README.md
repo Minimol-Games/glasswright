@@ -19,6 +19,7 @@ node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de r
 node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Tests/Golden/window-details.json
 node extract-piece-sprites.mjs   # caixas, sprites e versos das peças de vidro → Tests/Golden/piece-sprites(.json), piece-backs
 node extract-lead-strips.mjs     # tiras de chumbo do corte de estrutura → Tests/Golden/lead-strips(.json)
+node extract-piece-effects.mjs   # sombra, relevo, luz, brilho e bloom das peças → Tests/Golden/piece-effects(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -49,6 +50,8 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/piece-backs/<caso>-<aceso\|apagado>.png` | bancada `f9` e `qn` | o verso de todas as peças do caso (f9 do sprite) desenhado no lugar, com o grão da semente 1907 |
 | `Tests/Golden/lead-strips.json` | bancada `it` e `a6` (tipo "chumbo") | as tiras de chumbo de V08 e V04 no corte de estrutura: linhas do painel, caixa com folga, tamanho do sprite na qualidade 0,6 e o lugar (slot) de cada sprite na folha (prateleiras de 1024 px, folga de 2 px, a mesma regra do `PieceSpriteSheet`) |
 | `Tests/Golden/lead-strips/<caso>.png` | bancada `a6` | a folha com o sprite de cada tira no seu slot, em px inteiros (sem reamostrar) |
+| `Tests/Golden/piece-effects.json` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `gwBrilho`, `ftq_bloom` | para V04 (clássico 108) e V08 (estrutura), o tamanho e a margem do canvas de cada efeito de cada peça e o slot dele na folha (prateleiras de 1024 px, folga de 2 px); o alfa, o tamanho do sprite e as pontas do gradiente do brilho para câmeras fixas; o tamanho e os alfas do bloom |
+| `Tests/Golden/piece-effects/<caso>-<efeito>.png` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `ftq_bloom` | a folha com o canvas de cada peça no seu slot (lift, loose, thickness, glow, relief) e o bloom da mesa sobre os sprites acesos no lugar (bloom) |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

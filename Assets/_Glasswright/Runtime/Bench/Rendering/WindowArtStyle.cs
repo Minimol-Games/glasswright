@@ -3,7 +3,7 @@ using UnityEngine;
 namespace Glasswright.Bench.Rendering
 {
     /// <summary>
-    /// D13 · o que o <see cref="WindowArtRenderer"/> usa para desenhar a arte do vitral: os três shaders e as seis
+    /// D13 · o que o <see cref="WindowArtRenderer"/> usa para desenhar a arte do vitral: os shaders e as seis
     /// texturas de padrão extraídas do HTML (Art/Textures/Html/Bench). Configurado no Inspector.
     /// </summary>
     [CreateAssetMenu(menuName = "Glasswright/Bench/Window Art Style", fileName = "WindowArtStyle")]
@@ -13,6 +13,8 @@ namespace Glasswright.Bench.Rendering
         [SerializeField] private Shader _glassShader;
         [Tooltip("Verso das peças (HTML: f9).")]
         [SerializeField] private Shader _backShader;
+        [Tooltip("Sombra, relevo e luz das peças e bloom da mesa (HTML: ct, gwSombraC, gwSilueta, lt, Hc, ftq_bloom).")]
+        [SerializeField] private Shader _effectShader;
 
         [Header("Padrões do vidro (HTML: bi, zi, xi, vi, Ai, yi)")]
         [SerializeField] private Texture2D _opalescentClouds;
@@ -32,6 +34,7 @@ namespace Glasswright.Bench.Rendering
         public Shader PaintShader => _paintShader;
         public Shader GlassShader => _glassShader;
         public Shader BackShader => _backShader;
+        public Shader EffectShader => _effectShader;
         public Texture2D OpalescentClouds => _opalescentClouds;
         public Texture2D OpalescentStreaks => _opalescentStreaks;
         public Texture2D Hammered => _hammered;
