@@ -239,8 +239,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableSurface
   _rig: {fileID: 8956547097205977005}
   _surface: {fileID: 7607050159732613432}
+  _style: {fileID: 11400000, guid: 2ff06d2125077a84ab2301ff115c90f8, type: 2}
   _lit: 1
   _tableLight: 1
+  _silhouetteVisible: 1
 --- !u!114 &6650413223807329908
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -66,6 +66,10 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Mesa 3D (inclinação) | `TableTilt` | `GWTILT` | a bancada inclinada 13° para trás em perspectiva; o mouse passa pela conta inversa |
 | Vista da mesa | `Bench/Table` (prefab), `TableCameraRig`, `TableSurface`, `TableCameraInput`, `TableProjection` | `C7.desenhar`, canvas da bancada | a câmera da Unity guiada pela câmera da mesa, o fundo desenhado e os controles de zoom e arrasto |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
+| Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
+| Encaixe no tabuleiro | `TableBoardFit` | `s`, `ox`, `oy`, `tx`, `ty` | o desenho cabe em 760 × 760 no meio do tabuleiro; cada peça encaixada fica com o centro no ponto correspondente |
+| Camadas das peças encaixadas (vidro e fio de luz) | `WindowArtRenderer.RenderPlacedLayers` | `_camadas`, `vidro`, `fio`, `_atualizarCamadas` | as peças encaixadas numa imagem só, e o fio de luz quente em volta delas, recortado pela silhueta |
+| Qualidade dos sprites | `TableQuality`, `TableCamera.Quality` | `q`, `verificarQualidade`, `qualidadeDesejada` | px por px da mesa em que as peças estão desenhadas; muda com o zoom depois de 0,25 s |
 | Tampo (madeira e luz) | `TableSurface`, `Table_Wood` | `ir`, `gwTampoLuz`, `_desenharFundo` | a madeira da mesa, que acompanha a câmera a 95% do zoom, e a luz quente do alto à esquerda |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |

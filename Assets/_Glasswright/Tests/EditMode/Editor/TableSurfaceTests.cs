@@ -1,7 +1,9 @@
 using System.IO;
 using System.Linq;
 using Glasswright.Bench.Table;
+using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Tests.Support;
+using Glasswright.Framework.Content;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
 using UnityEditor;
@@ -12,18 +14,26 @@ namespace Glasswright.Editor.Tests
     /// <summary>
     /// D13 · o fundo da mesa (prefab Bench/Table: câmera, madeira, luz do tampo e tabuleiro) desenhado pela Unity
     /// contra o _desenharFundo do HTML em Tests/Golden/bench-table (960 × 540, pxr 0,5, tirado por
-    /// Tools/extract/extract-bench-table.mjs). A paridade é por média: a madeira reduzida pelo drawImage do Chrome e
-    /// amostrada pela Unity não dá exatamente os mesmos pixels.
+    /// Tools/extract/extract-bench-table.mjs), e a mesa com a silhueta e as peças encaixadas contra o desenhar em
+    /// Tests/Golden/bench-pieces (Tools/extract/extract-bench-pieces.mjs). A paridade é por média: a madeira
+    /// reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
     {
         private const string PrefabPath = "Assets/_Glasswright/Prefabs/Bench/Table.prefab";
         private const string GoldenDir = "Assets/_Glasswright/Tests/Golden/bench-table";
+        private const string PiecesGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-pieces";
+        private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
         // até 8 níveis em todas as câmeras.
         private const double MaxMeanDifference = 1.5;
         private const double MinCloseFraction = 0.95;
+
+        // Com as peças encaixadas a diferença fica nas bordas finas (chumbo, frestas entre peças, traço tracejado), que o
+        // HTML reamostra duas vezes (sprite → camada → tela): média de 0,7 a 1,1 nível e 92–97% dos pixels a até 8.
+        private const double PiecesMaxMeanDifference = 2;
+        private const double PiecesMinCloseFraction = 0.88;
 
         private static JObject GoldenFile => Golden.File("bench-table");
 
@@ -36,7 +46,7 @@ namespace Glasswright.Editor.Tests
             var c = ((JArray)GoldenFile["cases"]!).First(t => (string)t["name"]! == name);
             var cam = c["cam"]!;
             var root = PrefabUtility.LoadPrefabContents(PrefabPath);
-            var rt = new RenderTexture(960, 540, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             try
             {
                 var rig = root.GetComponent<TableCameraRig>();
@@ -63,6 +73,59 @@ namespace Glasswright.Editor.Tests
                 Object.DestroyImmediate(rt);
                 PrefabUtility.UnloadPrefabContents(root);
             }
+        }
+
+        [TestCase("v04-metade")]
+        [TestCase("v04-perto-apagada")]
+        [TestCase("v01-quase")]
+        public void Render_PlacedPieces_MatchesDesenhar(string name)
+        {
+            // Tests/Golden/bench-pieces: o quadro inteiro do desenhar com metade (ou quase todas) as peças encaixadas
+            // e as soltas escondidas, com movimento reduzido (fio parado em 0,9), pxr 0,5 e sem a mesa 3D.
+            var c = ((JArray)Golden.File("bench-pieces")["cases"]!).First(t => (string)t["name"]! == name);
+            var cam = c["cam"]!;
+            var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
+            var cut = CutGenerator.Generate(glass, CutKind.Classic, (int)c["size"]!, HtmlFigures.Set);
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var surface = root.GetComponent<TableSurface>();
+            try
+            {
+                var rig = root.GetComponent<TableCameraRig>();
+                SetReducedMotion(rig); // antes da câmera: o OnValidate do rig refaz a inclinação
+                rig.Model.Restore((double)cam["z"]!, (double)cam["tx"]!, (double)cam["ty"]!);
+                rig.Model.Tilted = false;
+                surface.Lit = (bool)c["lit"]!;
+                surface.TableLight = (float)c["light"]!;
+                surface.FixedQuality = (double)c["quality"]!;
+                surface.Show(glass, CutKind.Classic, cut.Pieces.Select(p => p.Piece).ToList());
+                foreach (var i in (JArray)c["placed"]!) surface.Place((int)i);
+                var camera = rig.Camera;
+                camera.scene = root.scene;
+                camera.targetTexture = rt;
+                rig.Apply(rt.width, rt.height);
+                surface.Apply();
+                camera.Render();
+                camera.targetTexture = null;
+
+                var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+                expected.LoadImage(File.ReadAllBytes($"{PiecesGoldenDir}/{name}.png"));
+                ArtComparison.AssertClose(expected, Read(rt), name, PiecesMaxMeanDifference, PiecesMinCloseFraction);
+            }
+            finally
+            {
+                surface.Release();
+                rt.Release();
+                Object.DestroyImmediate(rt);
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        private static void SetReducedMotion(TableCameraRig rig)
+        {
+            var so = new SerializedObject(rig);
+            so.FindProperty("_reducedMotion").boolValue = true;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static Texture2D Read(RenderTexture rt)

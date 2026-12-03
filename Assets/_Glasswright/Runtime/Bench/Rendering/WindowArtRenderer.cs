@@ -21,7 +21,7 @@ namespace Glasswright.Bench.Rendering
     /// chamadas de canvas (<see cref="WindowDetails"/>, <see cref="HiddenMotifs"/>), viram malhas no
     /// <see cref="ArtPathCanvas"/> e são pintados aqui na mesma ordem do HTML.
     /// </summary>
-    public sealed class WindowArtRenderer : IDisposable
+    public sealed partial class WindowArtRenderer : IDisposable
     {
         // HTML: constantes da bancada.
         private const string LeadDark = "#26242C"; // O6
@@ -79,6 +79,7 @@ namespace Glasswright.Bench.Rendering
         private readonly Material _glass;
         private readonly Material _back;
         private readonly Material _effect;
+        private readonly Material _mask;
         private Texture2D _noise;
         private readonly int _msaa;
         private readonly double _maxChordError;
@@ -92,6 +93,8 @@ namespace Glasswright.Bench.Rendering
                 _back = new Material(style.BackShader) { hideFlags = HideFlags.HideAndDontSave };
             if (style.EffectShader != null)
                 _effect = new Material(style.EffectShader) { hideFlags = HideFlags.HideAndDontSave };
+            if (style.TableMaskShader != null)
+                _mask = new Material(style.TableMaskShader) { hideFlags = HideFlags.HideAndDontSave };
             _glass.SetTexture("_Clouds", style.OpalescentClouds);
             _glass.SetTexture("_Streaks", style.OpalescentStreaks);
             _glass.SetTexture("_Hammered", style.Hammered);
@@ -604,6 +607,7 @@ namespace Glasswright.Bench.Rendering
             DestroyObject(_glass);
             DestroyObject(_back);
             DestroyObject(_effect);
+            DestroyObject(_mask);
             DestroyObject(_noise);
         }
 
