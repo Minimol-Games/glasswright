@@ -17,6 +17,7 @@ node extract-golden.mjs   # valores dourados das funções reais → Tests/Golde
 node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Golden/glass-colors.json
 node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de referência da bancada
 node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Tests/Golden/window-details.json
+node extract-piece-sprites.mjs   # caixas e sprites das peças de vidro → Tests/Golden/piece-sprites(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -42,6 +43,8 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `../Ref/bench-art/<vitral>-<aceso\|apagado>.png` (fora do repo) | bancada `j1` | a arte do vitral inteiro com 1520 px no lado maior, para comparar com o render da Unity |
 | `Tests/Golden/bench-art/<vitral>-<aceso\|apagado>.png` | bancada `j1` | a mesma arte com 400 px, de B01, V01, V04, V08 e V10, para o teste de regressão do render |
 | `Tests/Golden/window-details.json` | bancada `Ve`, `Se` e `L0` | o lugar do motivo escondido de cada vitral e o registro, na ordem, das chamadas de canvas dos detalhes especiais (V01, V10) e do motivo |
+| `Tests/Golden/piece-sprites.json` | bancada `it`, `a6` e `gw10_bordas` | as peças de vidro de V04 clássico 108, V02 chumbo (desenho v10) e V08 estrutura: polígonos, caixa com folga, tamanho do sprite na qualidade 0,6 e, no v10, o número de arestas externas |
+| `Tests/Golden/piece-sprites/<caso>-<aceso\|apagado>.png` | bancada `a6` | os sprites de todas as peças do caso desenhados no lugar, do tamanho da arte do vitral |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
