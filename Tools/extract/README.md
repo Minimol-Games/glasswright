@@ -23,6 +23,7 @@ node extract-piece-effects.mjs   # sombra, relevo, luz, brilho e bloom das peça
 node extract-bench-camera.mjs    # zoom, arrasto, limites, foco e inclinação da câmera da mesa → Tests/Golden/bench-camera.json
 node extract-bench-table.mjs     # madeira do tampo, tabuleiro e fundo da mesa → Art/Textures/Html/Bench, Tests/Golden/bench-table(.json)
 node extract-bench-pieces.mjs    # mesa com a silhueta e peças encaixadas → Tests/Golden/bench-pieces(.json)
+node extract-bench-loose.mjs     # mesa com peças soltas (giradas, viradas, fora e dentro do tabuleiro) → Tests/Golden/bench-loose(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -60,6 +61,7 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Art/Textures/Html/Bench/Board_<Lit\|LitDim\|Unlit>.png` | bancada `C7._desenharTabuleiro` | o tabuleiro sem a silhueta do vitral, com sombra e margem de 150 px, em q = 2 (2200 × 2200): aceso com a luz cheia, aceso com a luz no começo e apagado |
 | `Tests/Golden/bench-table.json`, `Tests/Golden/bench-table/<caso>.png` | bancada `C7._desenharFundo`, `gwTampoLuz` | o fundo da mesa (madeira, luz do tampo e tabuleiro) com pxr 0,5 (960 × 540) para quatro câmeras, acesa e apagada |
 | `Tests/Golden/bench-pieces.json`, `Tests/Golden/bench-pieces/<caso>.png` | bancada `new C7`, `C7.desenhar` (`_desenharTabuleiro` com a silhueta, `_sombrasTabuleiro`, `_atualizarCamadas`, `ftq_bloom`, `gwBrilhoMesa`) | numa mesa de verdade (V04 e V01, clássico 48) com metade ou quase todas as peças encaixadas e as soltas escondidas: a qualidade, a luz, a câmera, o encaixe do desenho (s, ox, oy), as peças encaixadas e o centro de cada uma, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
+| `Tests/Golden/bench-loose.json`, `Tests/Golden/bench-loose/<caso>.png` | bancada `new C7` (rotação e viradas ligadas), `espalhar`, `C7.desenhar` (`_desenharPeca` das soltas: `gwRelPeca`, `Hc`, `ftq_imgPeca`, `f9`, `gwBrilho`) | numa mesa de verdade (V04 e V01, clássico 48), com as peças soltas no monte inicial ou espalhadas e duas dentro do tabuleiro: a qualidade, a luz, a câmera, as encaixadas, cada solta (índice, x, y, ângulo, virada) na ordem do desenho, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

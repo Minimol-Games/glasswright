@@ -1,0 +1,94 @@
+using System.Collections.Generic;
+using Glasswright.Core.Bench.Rendering;
+using Unity.Mathematics;
+
+namespace Glasswright.Core.Bench.Table
+{
+    /// <summary>
+    /// D13 · os passos do desenho de uma peça solta parada (HTML: _desenharPeca, sem arrastar, sem filtro e sem a escala
+    /// da mesa). De frente: a sombra deslocada (7, 12) com alfa ,95 e cinco camadas da espessura descendo 1,5 px
+    /// (gwRelPeca), a peça com o relevo (Hc, cvSolta) e, com a mesa acesa, a faixa do brilho (gwBrilho). Virada: só o
+    /// verso, espelhado, sem sombra nem relevo.
+    /// </summary>
+    public static class LoosePieceDraws
+    {
+        /// <summary>Quanto da arte acesa a peça fora do tabuleiro mostra (HTML: FTQ_PISO_LUZ).</summary>
+        public const double LitFloor = .4;
+
+        private const double BoardInset = 14; // HTML: ftq_dentroMesa, J por dentro 14 px
+        private static readonly double2 ShadowOffset = new double2(7, 12); // HTML: gwRelPeca
+        private const double ShadowAlpha = .95;
+        private const int ThicknessLayers = 5;
+        private const double ThicknessStep = 1.5;
+
+        /// <summary>A peça está dentro do tabuleiro, a mais de 14 px da borda (HTML: ftq_dentroMesa).</summary>
+        public static bool OnBoard(double2 position)
+        {
+            var j = TableLayout.Board;
+            return position.x > j.x + BoardInset && position.x < j.x + j.z - BoardInset &&
+                   position.y > j.y + BoardInset && position.y < j.y + j.w - BoardInset;
+        }
+
+        /// <summary>
+        /// A arte da peça solta de frente: acesa no tabuleiro, a mistura fora dele, a apagada com a mesa apagada (HTML:
+        /// ftq_imgPeca com a peça parada; a transição de 0,06 s entre as duas é do arrastar, D04).
+        /// </summary>
+        public static LooseArt ArtFor(bool lit, double2 position) =>
+            !lit ? LooseArt.Unlit : OnBoard(position) ? LooseArt.Lit : LooseArt.Mixed;
+
+        /// <summary>
+        /// Os passos de <paramref name="piece"/>, cujo sprite é <paramref name="sprite"/> (na qualidade
+        /// <paramref name="quality"/>) e cujo centro no desenho é <paramref name="center"/>, numa mesa de escala
+        /// <paramref name="boardScale"/>; o brilho depende da câmera.
+        /// </summary>
+        public static IReadOnlyList<LooseDraw> For(LoosePiece piece, PieceSpriteLayout sprite, double2 center,
+            double boardScale, double quality, bool lit, SpecularBand.Camera camera)
+        {
+            var draws = new List<LooseDraw>(8);
+            Add(draws, piece, sprite, center, boardScale, quality, lit, camera);
+            return draws;
+        }
+
+        /// <summary>Como <see cref="For"/>, acrescentando em <paramref name="into"/>.</summary>
+        public static void Add(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double2 center,
+            double boardScale, double quality, bool lit, SpecularBand.Camera camera)
+        {
+            var s = boardScale;
+            // HTML: V, v, S, z: a caixa do sprite em volta do centro da peça, em px da mesa.
+            var box = new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
+                sprite.Height * s);
+            var pos = piece.Position;
+            var angle = piece.Angle;
+            if (piece.Back)
+            {
+                into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, 1,
+                    false));
+                return;
+            }
+
+            // HTML: gwRelPeca, a sombra com a margem B = margem / q.
+            var shadow = PieceEffectLayout.For(PieceEffect.LooseShadow, sprite.PixelWidth, sprite.PixelHeight,
+                quality, 0);
+            into.Add(new LooseDraw(LooseSprite.Shadow, LooseArt.Lit, pos + ShadowOffset, angle, false,
+                Grow(box, shadow.Margin / quality), ShadowAlpha, false));
+            for (var k = 1; k <= ThicknessLayers; k++)
+                into.Add(new LooseDraw(LooseSprite.Thickness, LooseArt.Lit, pos + new double2(0, k * ThicknessStep),
+                    angle, false, box, 1, false));
+
+            // HTML: o relevo com a margem E.margem · (S / l.width).
+            var relief = PieceEffectLayout.For(PieceEffect.Relief, sprite.PixelWidth, sprite.PixelHeight, quality,
+                PieceEffectLayout.ReliefScale(sprite, s));
+            into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, pos), pos, angle, false,
+                Grow(box, relief.Margin * box.z / sprite.PixelWidth), 1, false));
+
+            if (!lit) return;
+            var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, 1, false,
+                0);
+            if (band.Drawn)
+                into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha, true,
+                    band));
+        }
+
+        private static double4 Grow(double4 r, double m) => new double4(r.x - m, r.y - m, r.z + m * 2, r.w + m * 2);
+    }
+}

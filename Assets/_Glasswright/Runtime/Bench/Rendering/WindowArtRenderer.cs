@@ -80,6 +80,7 @@ namespace Glasswright.Bench.Rendering
         private readonly Material _back;
         private readonly Material _effect;
         private readonly Material _mask;
+        private readonly Material _sprites;
         private Texture2D _noise;
         private readonly int _msaa;
         private readonly double _maxChordError;
@@ -95,6 +96,8 @@ namespace Glasswright.Bench.Rendering
                 _effect = new Material(style.EffectShader) { hideFlags = HideFlags.HideAndDontSave };
             if (style.TableMaskShader != null)
                 _mask = new Material(style.TableMaskShader) { hideFlags = HideFlags.HideAndDontSave };
+            if (style.TableSpritesShader != null)
+                _sprites = new Material(style.TableSpritesShader) { hideFlags = HideFlags.HideAndDontSave };
             _glass.SetTexture("_Clouds", style.OpalescentClouds);
             _glass.SetTexture("_Streaks", style.OpalescentStreaks);
             _glass.SetTexture("_Hammered", style.Hammered);
@@ -608,6 +611,7 @@ namespace Glasswright.Bench.Rendering
             DestroyObject(_back);
             DestroyObject(_effect);
             DestroyObject(_mask);
+            DestroyObject(_sprites);
             DestroyObject(_noise);
         }
 

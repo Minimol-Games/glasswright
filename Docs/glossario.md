@@ -69,6 +69,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
 | Encaixe no tabuleiro | `TableBoardFit` | `s`, `ox`, `oy`, `tx`, `ty` | o desenho cabe em 760 × 760 no meio do tabuleiro; cada peça encaixada fica com o centro no ponto correspondente |
 | Camadas das peças encaixadas (vidro e fio de luz) | `WindowArtRenderer.RenderPlacedLayers` | `_camadas`, `vidro`, `fio`, `_atualizarCamadas` | as peças encaixadas numa imagem só, e o fio de luz quente em volta delas, recortado pela silhueta |
+| Peça solta | `LoosePiece`, `LoosePieceDraws`, `LooseDraw` | `soltas()`, `_desenharPeca`, `gwRelPeca`, `cvSolta` | peça fora do lugar, deitada na mesa: sombra, espessura, relevo e brilho, ou o verso se virada |
+| Mistura (arte fora do tabuleiro) | `LooseArt.Mixed` | `ftq_mix`, `FTQ_PISO_LUZ`, `ftq_dentroMesa` | a arte apagada com 40% da acesa por cima: a peça solta fora do tabuleiro com a mesa acesa |
 | Qualidade dos sprites | `TableQuality`, `TableCamera.Quality` | `q`, `verificarQualidade`, `qualidadeDesejada` | px por px da mesa em que as peças estão desenhadas; muda com o zoom depois de 0,25 s |
 | Tampo (madeira e luz) | `TableSurface`, `Table_Wood` | `ir`, `gwTampoLuz`, `_desenharFundo` | a madeira da mesa, que acompanha a câmera a 95% do zoom, e a luz quente do alto à esquerda |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |

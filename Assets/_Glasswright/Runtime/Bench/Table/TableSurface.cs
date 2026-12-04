@@ -1,20 +1,23 @@
 using System.Collections.Generic;
+using System.Linq;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 
 namespace Glasswright.Bench.Table
 {
     /// <summary>
     /// D13 · o fundo da mesa (HTML: _desenharFundo) e o que fica deitado nele: a madeira do tampo, que acompanha a
-    /// câmera, a luz do tampo (gwTampoLuz), o tabuleiro com a silhueta do vitral e as peças encaixadas (as camadas
-    /// do desenhar: fio de luz, vidro, bloom e brilho). Um quad que cobre a tela lógica inteira, desenhado pelo shader
-    /// TableSurface, que faz a conta do canvas nos bytes sRGB (como o HTML mistura). As texturas do vitral saem do
-    /// <see cref="WindowArtRenderer"/> e são refeitas só quando mudam (vitral, qualidade, luz ou peças encaixadas).
-    /// Depois da câmera (<see cref="TableCameraRig"/>) em cada quadro.
+    /// câmera, a luz do tampo (gwTampoLuz), o tabuleiro com a silhueta do vitral, as peças encaixadas (as camadas
+    /// do desenhar: fio de luz, vidro, bloom e brilho) e, por cima, as peças soltas (_desenharPeca). Um quad que cobre a
+    /// tela lógica inteira, desenhado pelo shader TableSurface, que faz a conta do canvas nos bytes sRGB (como o HTML
+    /// mistura). As texturas do vitral saem do <see cref="WindowArtRenderer"/> e são refeitas só quando mudam (vitral,
+    /// qualidade, luz, peças encaixadas; a camada das soltas, também com a câmera e as soltas). Depois da câmera
+    /// (<see cref="TableCameraRig"/>) em cada quadro.
     /// </summary>
     [DefaultExecutionOrder(100)]
     public sealed class TableSurface : MonoBehaviour
@@ -26,6 +29,7 @@ namespace Glasswright.Bench.Table
         private static readonly int PlacedGlassId = Shader.PropertyToID("_PlacedGlass");
         private static readonly int PlacedGlowId = Shader.PropertyToID("_PlacedGlow");
         private static readonly int BloomId = Shader.PropertyToID("_Bloom");
+        private static readonly int LooseId = Shader.PropertyToID("_Loose");
         private static readonly int SilhouetteId = Shader.PropertyToID("_Silhouette");
         private static readonly int LayersId = Shader.PropertyToID("_Layers");
         private static readonly int SheenId = Shader.PropertyToID("_Sheen");
@@ -53,13 +57,17 @@ namespace Glasswright.Bench.Table
         private WindowArtRenderer _renderer;
         private readonly TableQuality _quality = new TableQuality();
         private readonly List<int> _placed = new List<int>();
+        private readonly List<LoosePiece> _loose = new List<LoosePiece>();
 
         private StainedGlass _glass;
         private CutKind _cut;
         private IReadOnlyList<CutPiece> _pieces;
-        private RenderTexture _mask, _halo, _front, _layerGlass, _layerGlow, _bloom;
-        private bool _artDirty, _layersDirty;
+        private IReadOnlyList<double2> _centers;
+        private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
+        private LoosePieceArt _looseArt;
+        private bool _artDirty, _layersDirty, _looseDirty;
         private bool _renderedLit;
+        private double4 _looseView;
 
         public bool Lit
         {
@@ -91,30 +99,46 @@ namespace Glasswright.Bench.Table
         /// <summary>As peças encaixadas, na ordem em que encaixaram.</summary>
         public IReadOnlyList<int> Placed => _placed;
 
+        /// <summary>As peças soltas, na ordem do desenho (de baixo para cima).</summary>
+        public IReadOnlyList<LoosePiece> Loose => _loose;
+
         /// <summary>O vitral na mesa; null sem vitral.</summary>
         public StainedGlass Glass => _glass;
 
         /// <summary>
         /// Põe na mesa o vitral <paramref name="glass"/> cortado em <paramref name="pieces"/> (corte
-        /// <paramref name="cut"/>), sem nenhuma peça encaixada (HTML: new C7).
+        /// <paramref name="cut"/>), sem nenhuma peça encaixada nem solta (HTML: new C7).
         /// </summary>
-        public void Show(StainedGlass glass, CutKind cut, IReadOnlyList<CutPiece> pieces)
+        public void Show(StainedGlass glass, CutKind cut, IReadOnlyList<BenchPiece> pieces)
         {
             ReleaseArt();
             _glass = glass;
             _cut = cut;
-            _pieces = pieces;
+            _pieces = pieces.Select(p => p.Piece).ToList();
+            _centers = pieces.Select(p => p.Traits.Center).ToList();
             _placed.Clear();
-            _artDirty = true;
-            _layersDirty = true;
+            _loose.Clear();
         }
 
-        /// <summary>Encaixa a peça <paramref name="index"/> (HTML: enc = true; entra na camada do vidro).</summary>
+        /// <summary>Encaixa a peça <paramref name="index"/> (HTML: enc = true; entra na camada do vidro e sai das soltas).</summary>
         public void Place(int index)
         {
             if (_pieces == null || index < 0 || index >= _pieces.Count || _placed.Contains(index)) return;
             _placed.Add(index);
             _layersDirty = true;
+            if (_loose.RemoveAll(p => p.Index == index) > 0) _looseDirty = true;
+        }
+
+        /// <summary>
+        /// As peças soltas na mesa, na ordem do desenho (HTML: as peças sem enc, ordenadas por z); as encaixadas ficam de
+        /// fora.
+        /// </summary>
+        public void SetLoose(IEnumerable<LoosePiece> loose)
+        {
+            _loose.Clear();
+            if (_pieces != null)
+                _loose.AddRange(loose.Where(p => p.Index >= 0 && p.Index < _pieces.Count && !_placed.Contains(p.Index)));
+            _looseDirty = true;
         }
 
         private void LateUpdate() => Apply(Time.unscaledDeltaTime);
@@ -129,7 +153,9 @@ namespace Glasswright.Bench.Table
             _renderer = null;
             _glass = null;
             _pieces = null;
+            _centers = null;
             _placed.Clear();
+            _loose.Clear();
         }
 
         /// <summary>
@@ -167,12 +193,15 @@ namespace Glasswright.Bench.Table
             }
             var cam = _rig.Model;
             var desired = FixedQuality ?? TableCamera.Quality(cam.Zoom, cam.TargetZoom, _rig.PixelRatio, MaxQuality);
-            if (_quality.Update(desired, dt) || _renderedLit != _lit) _artDirty = true;
+            if (_quality.Update(desired, dt)) _artDirty = true;
+            if (_renderedLit != _lit) _layersDirty = _looseDirty = true;
             Render();
 
             _props.SetTexture(SilMaskId, _mask);
             _props.SetTexture(SilHaloId, _halo);
-            _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, 0, 0, 0));
+            var hasLoose = _loose.Count > 0 && _looseLayer != null;
+            if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
+            _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, 0, 0));
             if (_placed.Count == 0)
             {
                 _props.SetVector(LayersId, Vector4.zero);
@@ -219,33 +248,87 @@ namespace Glasswright.Bench.Table
             }
             if (_artDirty)
             {
-                Free(ref _front);
-                _front = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, _lit);
-                _renderedLit = _lit;
+                // As duas artes: a da luz atual para as encaixadas, as duas para as soltas (sombra e espessura da
+                // acesa, a mistura fora do tabuleiro).
+                Free(ref _frontLit);
+                Free(ref _frontUnlit);
+                _frontLit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, true);
+                _frontUnlit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, false);
                 _artDirty = false;
                 _layersDirty = true;
+                FreeLooseArt();
             }
-            if (!_layersDirty || _placed.Count == 0) return;
-            Free(ref _layerGlass);
-            Free(ref _layerGlow);
-            Free(ref _bloom);
-            _layerGlass = _renderer.RenderPlacedLayers(_front, _glass, _pieces, _placed, _quality.Current,
-                out _layerGlow);
-            _bloom = _renderer.RenderBloom(_layerGlass);
-            _layersDirty = false;
+            var lit = _lit;
+            if (_layersDirty)
+            {
+                Free(ref _layerGlass);
+                Free(ref _layerGlow);
+                Free(ref _bloom);
+                if (_placed.Count > 0)
+                {
+                    _layerGlass = _renderer.RenderPlacedLayers(lit ? _frontLit : _frontUnlit, _glass, _pieces, _placed,
+                        _quality.Current, out _layerGlow);
+                    _bloom = _renderer.RenderBloom(_layerGlass);
+                }
+                _layersDirty = false;
+            }
+            if (_renderedLit != lit) FreeLooseArt();
+            _renderedLit = lit;
+            RenderLoose();
         }
 
-        /// <summary>Px por px da mesa do canvas do tabuleiro (as texturas Board_* têm q = 2).</summary>
+        private void RenderLoose()
+        {
+            if (_loose.Count == 0) return;
+            if (_looseArt == null)
+            {
+                _looseArt = _renderer.RenderLooseArt(_frontLit, _frontUnlit, _glass, _pieces, _quality.Current, _lit);
+                _looseDirty = true;
+            }
+            var cam = _rig.Model;
+            var pxr = _rig.PixelRatio;
+            int w = (int)math.round(TableLayout.ScreenWidth * pxr), h = (int)math.round(TableLayout.ScreenHeight * pxr);
+            if (_looseLayer != null && (_looseLayer.width != w || _looseLayer.height != h)) Free(ref _looseLayer);
+            if (_looseLayer == null)
+            {
+                _looseLayer = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+                {
+                    name = "LoosePieces",
+                    wrapMode = TextureWrapMode.Clamp,
+                    filterMode = FilterMode.Bilinear,
+                };
+                _looseLayer.Create();
+                _looseDirty = true;
+            }
+            var view = new double4(cam.Zoom, cam.X, cam.Y, pxr);
+            if (!_looseDirty && view.Equals(_looseView)) return;
+            _renderer.RenderLooseLayer(_looseLayer, _looseArt, _glass, _pieces, _centers, _loose, cam.Zoom, cam.X,
+                cam.Y, pxr);
+            _looseView = view;
+            _looseDirty = false;
+        }
+
+        /// <summary>Px da mesa por px do canvas do tabuleiro (as texturas Board_* têm q = 2).</summary>
         private const double TableBoardQuality = 2;
+
+        private void FreeLooseArt()
+        {
+            _looseArt?.Dispose();
+            _looseArt = null;
+            _looseDirty = true;
+        }
 
         private void ReleaseArt()
         {
             Free(ref _mask);
             Free(ref _halo);
-            Free(ref _front);
+            Free(ref _frontLit);
+            Free(ref _frontUnlit);
             Free(ref _layerGlass);
             Free(ref _layerGlow);
             Free(ref _bloom);
+            Free(ref _looseLayer);
+            FreeLooseArt();
             _artDirty = true;
             _layersDirty = true;
         }

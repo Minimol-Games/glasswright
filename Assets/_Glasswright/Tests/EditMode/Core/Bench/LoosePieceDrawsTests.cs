@@ -1,0 +1,146 @@
+using System.Linq;
+using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Bench.Rendering;
+using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Tests.Support;
+using NUnit.Framework;
+using Unity.Mathematics;
+
+namespace Glasswright.Core.Tests.Bench
+{
+    /// <summary>
+    /// D13 · o que a mesa desenha para uma peça solta parada (HTML: _desenharPeca sem arrastar): a sombra e as cinco
+    /// camadas da espessura (gwRelPeca), o relevo (Hc, cvSolta) da arte acesa, da mistura fora do tabuleiro
+    /// (ftq_imgPeca) ou da apagada, o brilho (gwBrilho) e, virada, só o verso espelhado.
+    /// </summary>
+    public sealed class LoosePieceDrawsTests
+    {
+        private const double Tolerance = 1e-9;
+        private static readonly SpecularBand.Camera Camera = new SpecularBand.Camera(1, 0, 0);
+
+        private static (StainedGlass glass, CutPiece piece, PieceSpriteLayout sprite, double2 center, double s) Piece()
+        {
+            var glass = HtmlWindows.Get("V04");
+            var cut = CutGenerator.Generate(glass, CutKind.Classic, 48);
+            var p = cut.Pieces[5];
+            return (glass, p.Piece, PieceSpriteLayout.For(glass, p.Piece, 1), p.Traits.Center,
+                PieceSpriteLayout.BoardScale(glass));
+        }
+
+        [TestCase(574, 500, false)]
+        [TestCase(574.5, 500, true)]
+        [TestCase(1345.5, 925.5, true)]
+        [TestCase(1346, 500, false)]
+        [TestCase(900, 154, false)]
+        public void OnBoard_FourteenPixelsInsideTheBoard(double x, double y, bool expected) =>
+            Assert.AreEqual(expected, LoosePieceDraws.OnBoard(new double2(x, y)));
+
+        [Test]
+        public void ArtFor_LitTable_LitOnTheBoardAndMixedOutside()
+        {
+            Assert.AreEqual(LooseArt.Lit, LoosePieceDraws.ArtFor(true, new double2(900, 500)));
+            Assert.AreEqual(LooseArt.Mixed, LoosePieceDraws.ArtFor(true, new double2(200, 500)));
+            Assert.AreEqual(LooseArt.Unlit, LoosePieceDraws.ArtFor(false, new double2(900, 500)));
+        }
+
+        [Test]
+        public void For_FrontOfAPiece_ShadowThicknessAndRelief()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(300, 400);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, math.PI / 2, false), sprite, center, s, 1,
+                false, Camera);
+
+            double v = (sprite.X - center.x) * s, w = (sprite.Y - center.y) * s;
+            double sw = sprite.Width * s, sh = sprite.Height * s;
+            var b = math.ceil(13.0) / 1; // gwSombraC: margem ceil(13q), dividida por q
+            Assert.AreEqual(7, draws.Count, "apagada: sem brilho");
+
+            var shadow = draws[0];
+            Assert.AreEqual(LooseSprite.Shadow, shadow.Sprite);
+            AssertClose(pos + new double2(7, 12), shadow.Position);
+            Assert.AreEqual(math.PI / 2, shadow.Angle, Tolerance);
+            AssertClose(new double4(v - b, w - b, sw + b * 2, sh + b * 2), shadow.Rect);
+            Assert.AreEqual(.95, shadow.Alpha, Tolerance);
+
+            for (var k = 1; k <= 5; k++)
+            {
+                var t = draws[k];
+                Assert.AreEqual(LooseSprite.Thickness, t.Sprite);
+                AssertClose(pos + new double2(0, k * 1.5), t.Position);
+                AssertClose(new double4(v, w, sw, sh), t.Rect);
+                Assert.AreEqual(1, t.Alpha, Tolerance);
+            }
+
+            var relief = draws[6];
+            Assert.AreEqual(LooseSprite.Relief, relief.Sprite);
+            Assert.AreEqual(LooseArt.Unlit, relief.Art);
+            Assert.IsFalse(relief.Mirrored);
+            var r = math.ceil(6 * PieceEffectLayout.ReliefScale(sprite, s)) * sw / sprite.PixelWidth;
+            AssertClose(pos, relief.Position);
+            AssertClose(new double4(v - r, w - r, sw + r * 2, sh + r * 2), relief.Rect);
+            Assert.IsTrue(draws.All(d => !d.Additive));
+        }
+
+        [Test]
+        public void For_LitWithTheBandOverThePiece_AddsTheSpecular()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            // A faixa passa pelo meio da peça quando o centro da caixa cai em x + y = 0 na tela.
+            double v = (sprite.X - center.x) * s, w = (sprite.Y - center.y) * s;
+            double sw = sprite.Width * s, sh = sprite.Height * s;
+            var pos = new double2(300 - (v + sw / 2), -300 - (w + sh / 2));
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false), sprite, center, s, 1, true,
+                Camera);
+
+            Assert.AreEqual(8, draws.Count);
+            Assert.AreEqual(LooseArt.Mixed, draws[6].Art, "fora do tabuleiro");
+            var band = draws[7];
+            Assert.AreEqual(LooseSprite.Specular, band.Sprite);
+            Assert.IsTrue(band.Additive);
+            var expected = SpecularBand.ForPiece(Camera, pos, 0, new double4(v, w, sw, sh), sprite.PixelWidth,
+                sprite.PixelHeight, 1, false, 0);
+            Assert.IsTrue(expected.Drawn);
+            Assert.AreEqual(expected.Alpha, band.Alpha, Tolerance);
+            AssertClose(expected.Start, band.Band.Start);
+            AssertClose(new double4(v, w, sw, sh), band.Rect);
+        }
+
+        [Test]
+        public void For_FlippedPiece_OnlyTheMirroredBack()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(900, 500);
+            var lit = LoosePieceDraws.For(new LoosePiece(5, pos, math.PI, true), sprite, center, s, 1, true,
+                Camera);
+            Assert.AreEqual(1, lit.Count);
+            Assert.AreEqual(LooseSprite.Back, lit[0].Sprite);
+            Assert.AreEqual(LooseArt.Lit, lit[0].Art);
+            Assert.IsTrue(lit[0].Mirrored);
+            Assert.AreEqual(math.PI, lit[0].Angle, Tolerance);
+            AssertClose(pos, lit[0].Position);
+
+            // Virada, a mistura fora do tabuleiro não vale: o verso é da arte acesa (HTML: cvVerso.lit).
+            var outside = LoosePieceDraws.For(new LoosePiece(5, new double2(100, 100), 0, true), sprite,
+                center, s, 1, true, Camera);
+            Assert.AreEqual(LooseArt.Lit, outside[0].Art);
+            var unlit = LoosePieceDraws.For(new LoosePiece(5, pos, 0, true), sprite, center, s, 1, false,
+                Camera);
+            Assert.AreEqual(LooseArt.Unlit, unlit[0].Art);
+        }
+
+        private static void AssertClose(double2 expected, double2 actual)
+        {
+            Assert.AreEqual(expected.x, actual.x, 1e-6);
+            Assert.AreEqual(expected.y, actual.y, 1e-6);
+        }
+
+        private static void AssertClose(double4 expected, double4 actual)
+        {
+            Assert.AreEqual(expected.x, actual.x, 1e-6);
+            Assert.AreEqual(expected.y, actual.y, 1e-6);
+            Assert.AreEqual(expected.z, actual.z, 1e-6);
+            Assert.AreEqual(expected.w, actual.w, 1e-6);
+        }
+    }
+}

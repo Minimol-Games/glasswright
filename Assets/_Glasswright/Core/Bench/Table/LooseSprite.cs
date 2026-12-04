@@ -1,0 +1,21 @@
+namespace Glasswright.Core.Bench.Table
+{
+    /// <summary>D13 · o que um passo do desenho de uma peça solta pinta (HTML: _desenharPeca).</summary>
+    public enum LooseSprite
+    {
+        /// <summary>A sombra da peça solta (HTML: gwSombraC, em gwRelPeca).</summary>
+        Shadow,
+
+        /// <summary>Uma camada da espessura (HTML: gwSilueta, em gwRelPeca).</summary>
+        Thickness,
+
+        /// <summary>A peça com o relevo (HTML: Hc, cvSolta).</summary>
+        Relief,
+
+        /// <summary>O verso da peça virada (HTML: f9, cvVerso).</summary>
+        Back,
+
+        /// <summary>A faixa do brilho, somada (HTML: gwBrilho).</summary>
+        Specular,
+    }
+}
