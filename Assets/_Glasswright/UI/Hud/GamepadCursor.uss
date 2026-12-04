@@ -1,0 +1,63 @@
+/* A08 · cursor virtual do gamepad (HTML: .gp-cursor). O anel de 32 px fica centrado no ponto; o tamanho em px
+   lógicos é escalado pelo GamepadCursorView. O contorno escuro do box-shadow vira a borda de fora; o brilho de 18 px
+   não tem equivalente no USS. */
+.gp-layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gp-cursor {
+    position: absolute;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.2s;
+}
+
+.gp-cursor--visible {
+    opacity: 1;
+}
+
+.gp-cursor__ring {
+    position: absolute;
+    left: -18px;
+    top: -18px;
+    width: 36px;
+    height: 36px;
+    border-radius: 18px;
+    border-width: 2px;
+    border-color: rgba(8, 7, 12, 0.7);
+    transition-property: scale;
+    transition-duration: 0.08s;
+}
+
+
+.gp-cursor__gold {
+    flex-grow: 1;
+    border-radius: 16px;
+    border-width: 3px;
+    border-color: #E6B24C;
+    background-color: rgba(230, 178, 76, 0.18);
+    align-items: center;
+    justify-content: center;
+}
+
+/* HTML: span::after, ponto de 4 px no meio */
+.gp-cursor__dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 2px;
+    background-color: #F4D58D;
+}
+
+.gp-cursor--pressed .gp-cursor__ring {
+    scale: 0.78 0.78;
+}
+
+.gp-cursor--pressed .gp-cursor__gold {
+    background-color: rgba(230, 178, 76, 0.45);
+}
