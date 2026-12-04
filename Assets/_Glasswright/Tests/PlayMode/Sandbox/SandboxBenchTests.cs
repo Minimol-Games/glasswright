@@ -14,6 +14,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
     /// <summary>
     /// D13 · a vista da mesa (Sandbox_Bench, prefab Bench/Table) anda pelo Input System com mouse, teclado e gamepad.
     /// Cada gesto é conferido contra uma <see cref="TableCamera"/> do Core levada pelos mesmos passos.
+    /// D04 · o mouse pega, arrasta, encaixa e gira as peças da <see cref="BenchTable"/> da prévia.
     /// </summary>
     public sealed class SandboxBenchTests : InputTestFixture
     {
@@ -169,6 +170,64 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             zoomed.Center(false);
             AssertTarget(zoomed, _rig.Model, "L3");
+        }
+        /// <summary>Uma peça solta de frente e sem giro que o ponteiro pega no centro dela.</summary>
+        private static TablePiece UprightUnderItsCenter(BenchTable table, TableCamera cam)
+        {
+            foreach (var p in table.Pieces)
+                if (!p.Placed && p.Rotation == 0 && !p.Back && table.CanPlace(p) && table.PieceNear(p.Position, cam.Zoom) == p)
+                    return p;
+            Assert.Fail("nenhuma peça de frente e sem giro");
+            return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_DragPieceOntoItsPlace_SnapsWithoutPanning()
+        {
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            var table = preview.Table;
+            Assert.IsNotNull(table, "a prévia não abriu a mesa");
+            var cam = _rig.Model;
+            var piece = UprightUnderItsCenter(table, cam);
+            var pixel = Pixel(cam.WorldToScreen(piece.Position));
+            Set(_mouse.position, pixel);
+            yield return null;
+            var expected = Reference();
+            var grabbed = cam.ScreenToWorld(_rig.ToLogical(pixel));
+            var offset = piece.Position - grabbed;
+
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.AreSame(piece, table.Held, "pegou a peça");
+
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Target - offset + new double2(3, -2))));
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsNull(table.Held);
+            Assert.IsTrue(piece.Placed, "encaixou");
+            CollectionAssert.Contains(surface.Placed, piece.Shape.SourceIndex);
+            AssertTarget(expected, _rig.Model, "a mesa não se mexe ao arrastar a peça");
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_RightClickAndR_RotateThePieceUnderThePointer()
+        {
+            yield return LoadScene();
+            var table = Object.FindAnyObjectByType<TablePiecesPreview>().Table;
+            var cam = _rig.Model;
+            var piece = UprightUnderItsCenter(table, cam);
+            var hit = table.PieceAt(piece.Position);
+            Assume.That(hit, Is.SameAs(piece), "o centro cai dentro da peça");
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Position)));
+            yield return null;
+
+            yield return Tap(_mouse.rightButton);
+            Assert.AreEqual(1, piece.Rotation, "botão direito");
+            yield return Tap(_keyboard.rKey);
+            Assert.AreEqual(2, piece.Rotation, "R");
         }
     }
 }

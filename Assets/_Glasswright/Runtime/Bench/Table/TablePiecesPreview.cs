@@ -1,21 +1,22 @@
-using System.Collections.Generic;
+using System.Linq;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Framework.Content;
-using Unity.Mathematics;
 using UnityEngine;
 
 namespace Glasswright.Bench.Table
 {
     /// <summary>
-    /// D13 · põe um vitral na mesa da cena de teste (Sandbox_Bench) com parte das peças encaixadas e as outras soltas
-    /// em colunas à direita do tabuleiro, algumas giradas e viradas, para ver a silhueta, as camadas das peças e as
-    /// soltas (<see cref="TableSurface"/>). O espalhamento de verdade é do D04. O corte é o clássico, sem as peças
+    /// D04 · abre um vitral na mesa da cena de teste (Sandbox_Bench) com a <see cref="BenchTable"/>: as peças
+    /// espalhadas como no HTML, que o mouse pega, arrasta, gira, vira e encaixa (<see cref="TablePieceInput"/>), e a
+    /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é o clássico, sem as peças
     /// figurativas (o jogo ainda não tem as figuras importadas). Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
     {
         [SerializeField] private TableSurface _surface;
+        [SerializeField] private TableCameraRig _rig;
+        [SerializeField] private TablePieceInput _input;
         [SerializeField] private StainedGlassCatalog _catalog;
 
         [Tooltip("Id do vitral no HTML: V01–V10, B01, B02.")]
@@ -24,22 +25,38 @@ namespace Glasswright.Bench.Table
         [Tooltip("Número de peças do corte clássico (HTML: tamanho).")]
         [SerializeField] private int _size = 48;
 
-        [Tooltip("Encaixa uma peça a cada N (1 = todas).")]
-        [SerializeField, Min(1)] private int _placeEvery = 2;
+        [Tooltip("Semente da mesa (HTML: sementeMesa).")]
+        [SerializeField, Min(0)] private int _seed = 11;
 
-        [Tooltip("Vira uma peça solta a cada N (0 = nenhuma).")]
-        [SerializeField, Min(0)] private int _flipEvery = 4;
+        [Tooltip("Peças giradas ao abrir e girar com o botão direito, R e a roda (HTML: mesa.rotacao).")]
+        [SerializeField] private bool _rotation = true;
 
-        [Tooltip("Onde começam as colunas das soltas e o passo entre elas, em px da mesa.")]
-        [SerializeField] private Vector2 _looseOrigin = new Vector2(1440, 190);
+        [Tooltip("Peças viradas ao abrir e virar com o clique duplo (HTML: mesa.viradas).")]
+        [SerializeField] private bool _flips = true;
 
-        [SerializeField] private float _looseStep = 120;
+        [Tooltip("Folga do encaixe (HTML: mesa.encaixe).")]
+        [SerializeField] private SnapTolerance _snap = SnapTolerance.Normal;
 
-        [SerializeField, Min(1)] private int _looseRows = 7;
+        [Tooltip("Restauro parcial: uma peça a cada N já vem no lugar (0 = nenhuma).")]
+        [SerializeField, Min(0)] private int _fixedEvery;
 
+        private BenchTable _table;
         private bool _dirty;
 
+        /// <summary>A mesa aberta, ou null.</summary>
+        public BenchTable Table => _table;
+
         private void Start() => Show();
+
+        private void OnEnable()
+        {
+            if (_input != null) _input.Changed += Sync;
+        }
+
+        private void OnDisable()
+        {
+            if (_input != null) _input.Changed -= Sync;
+        }
 
         private void OnValidate() => _dirty = true;
 
@@ -50,32 +67,38 @@ namespace Glasswright.Bench.Table
             Show();
         }
 
-        /// <summary>
-        /// Corta o vitral escolhido, põe na mesa, encaixa uma peça a cada <c>_placeEvery</c> e deixa as outras soltas
-        /// em colunas.
-        /// </summary>
+        /// <summary>Corta o vitral escolhido, abre a mesa (HTML: new C7) e põe as peças na superfície.</summary>
         public void Show()
         {
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
             var cut = CutGenerator.Generate(glass, CutKind.Classic, _size);
-            _surface.Show(glass, CutKind.Classic, cut.Pieces);
-            var loose = new List<LoosePiece>();
-            for (var i = 0; i < cut.Pieces.Count; i++)
+            var fixedPieces = _fixedEvery > 0
+                ? Enumerable.Range(0, cut.Pieces.Count).Where(i => i % _fixedEvery == 0).ToList()
+                : null;
+            _table = new BenchTable(glass, cut, new TableSetup
             {
-                if (i % _placeEvery == 0)
-                {
-                    _surface.Place(i);
-                    continue;
-                }
-                var n = loose.Count;
-                var pos = new double2(_looseOrigin.x + n / _looseRows * _looseStep,
-                    _looseOrigin.y + n % _looseRows * _looseStep);
-                var back = _flipEvery > 0 && n % _flipEvery == _flipEvery - 1;
-                loose.Add(new LoosePiece(i, pos, n % 4 * math.PI / 2, back));
-            }
-            _surface.SetLoose(loose);
+                Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, ReducedMotion = true,
+            }, fixedPieces);
+            if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
+            _surface.Show(glass, CutKind.Classic, cut.Pieces);
+            if (_input != null) _input.Init(_table);
+            Sync();
+        }
+
+        /// <summary>
+        /// Leva o estado da mesa à superfície: as encaixadas na camada do vidro e as soltas por ordem de empilhar
+        /// (HTML: desenhar, peças sem enc ordenadas por z). As tiras de chumbo ainda não são desenhadas (D13).
+        /// </summary>
+        private void Sync()
+        {
+            if (_table == null || _surface == null) return;
+            foreach (var p in _table.Pieces)
+                if (p.Placed && !p.IsLead)
+                    _surface.Place(p.Shape.SourceIndex);
+            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed && !p.IsLead).OrderBy(p => p.Z)
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back)));
         }
     }
 }

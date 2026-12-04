@@ -29,12 +29,18 @@ namespace Glasswright.Core.Bench.Table
         private const uint RespreadSalt = 2654435761; // HTML: espalhar, sementeMesa ^ (n·2654435761)
         private const double OnScreenMargin = 20; // HTML: _naTela(x, y, t = 20)
         private const double FeltMargin = 22; // HTML: _feltroSob
+        private const double BoundsSlack = 12; // HTML: $5, a caixa da peça mais 12 px do desenho
+        private const double NearRadius = 14; // HTML: gw103_pecaPerto, 14 px de tela
+
+        // HTML: pa, o ponteiro da peça arrastada fica dentro de x 120–1700 e y 100–1060 da tela.
+        private const double DragMinX = 120, DragMaxX = 1700, DragMinY = 100, DragMaxY = 1060;
 
         private readonly TableSetup _setup;
         private readonly List<TablePiece> _pieces;
         private readonly List<double4> _felts = new List<double4>();
         private readonly bool _leadless;
         private int _respreads;
+        private double2 _grabOffset;
 
         public BenchTable(StainedGlass glass, BenchCut cut, TableSetup setup,
             IReadOnlyCollection<int> fixedPieces = null)
@@ -44,7 +50,7 @@ namespace Glasswright.Core.Bench.Table
             var fit = TableBoardFit.For(glass);
             BoardScale = fit.Scale;
             _leadless = glass.OnePiecePerRegion && cut.Kind == CutKind.Lead;
-            _pieces = TablePieceShape.For(cut).Select(s => new TablePiece(s, fit.ToTable(s.Center))).ToList();
+            _pieces = TablePieceShape.For(glass, cut).Select(s => new TablePiece(s, fit.ToTable(s.Center))).ToList();
             GlassBoxOpen = Kind == CutKind.Structure ? 0 : 1;
             if (fixedPieces != null)
                 foreach (var i in fixedPieces)
@@ -55,6 +61,9 @@ namespace Glasswright.Core.Bench.Table
 
             Open(fixedPieces != null && fixedPieces.Count > 0);
         }
+
+        /// <summary>As opções com que a mesa foi aberta (giros, viradas, encaixe…).</summary>
+        public TableSetup Setup => _setup;
 
         /// <summary>Uma peça acabou de encaixar (HTML: cb.encaixe).</summary>
         public event Action<TablePiece> Snapped;
@@ -108,6 +117,9 @@ namespace Glasswright.Core.Bench.Table
                 return _leadless ? math.max(d, LeadlessMinSnap) : d;
             }
         }
+
+        /// <summary>A peça na mão do jogador, ou null (HTML: q.pecas[0]).</summary>
+        public TablePiece Held { get; private set; }
 
         /// <summary>Peças fora do lugar (HTML: soltas()).</summary>
         public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed);
@@ -220,6 +232,108 @@ namespace Glasswright.Core.Bench.Table
             }
 
             return true;
+        }
+
+        /// <summary>
+        /// O ponto <paramref name="world"/> (px da mesa) cai sobre a peça, girada e virada como está (HTML: contem com
+        /// $5): dentro de um polígono do vidro; na tira de chumbo, dentro do casco ou perto das linhas.
+        /// </summary>
+        public bool Contains(TablePiece piece, double2 world)
+        {
+            var s = BoardScale;
+            var at = piece.Placed ? piece.Target : piece.Position;
+            double c = (world.x - at.x) / s, l = (world.y - at.y) / s;
+            var d = -(piece.Placed ? 0 : piece.Rotation) * math.PI_DBL / 2;
+            double m = math.cos(d), h = math.sin(d);
+            double g = c * m - l * h, b = c * h + l * m;
+            if (piece.Back && !piece.Placed) g = -g;
+            var shape = piece.Shape;
+            double x = shape.Center.x + g, y = shape.Center.y + b;
+            var t = shape.RawBounds;
+            if (x < t.x - BoundsSlack || x > t.x + t.z + BoundsSlack || y < t.y - BoundsSlack ||
+                y > t.y + t.w + BoundsSlack) return false;
+            if (shape.IsLead)
+            {
+                if (shape.Hull != null && Polygons.Contains(shape.Hull, x, y)) return true;
+                foreach (var line in shape.Paths)
+                    for (var k = 1; k < line.Length; k++)
+                        if (Polygons.DistanceToSegment(x, y, line[k - 1].x, line[k - 1].y, line[k].x, line[k].y) <=
+                            shape.HitRadius)
+                            return true;
+                return false;
+            }
+
+            foreach (var poly in shape.Paths)
+                if (Polygons.Contains(poly, x, y))
+                    return true;
+            return false;
+        }
+
+        /// <summary>A peça solta mais de cima sob o ponto <paramref name="world"/>, ou null (HTML: pecaEm).</summary>
+        public TablePiece PieceAt(double2 world)
+        {
+            TablePiece best = null;
+            foreach (var p in _pieces)
+                if (!p.Placed && (best == null || p.Z > best.Z) && Contains(p, world))
+                    best = p;
+            return best;
+        }
+
+        /// <summary>
+        /// Como <see cref="PieceAt"/>, mas, se não houver peça no ponto, procura em oito direções a 7 e a 14 px de
+        /// tela, para pegar peças finas ou pequenas (HTML: pecaEm, depois gw103_pecaPerto, com o zoom atual).
+        /// </summary>
+        public TablePiece PieceNear(double2 world, double zoom)
+        {
+            var hit = PieceAt(world);
+            if (hit != null) return hit;
+            var r = NearRadius / (zoom != 0 ? zoom : 1);
+            foreach (var k in new[] { .5, 1 })
+                for (var i = 0; i < 8; i++)
+                {
+                    var a = i * math.PI_DBL / 4;
+                    var p = PieceAt(new double2(world.x + math.cos(a) * r * k, world.y + math.sin(a) * r * k));
+                    if (p != null) return p;
+                }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Pega a peça solta: ela vai para cima das outras e acompanha o ponteiro a partir do ponto em que foi pega
+        /// (HTML: Q7).
+        /// </summary>
+        public void Grab(TablePiece piece, double2 world)
+        {
+            if (piece == null || piece.Placed) return;
+            if (Held != null) Drop();
+            Held = piece;
+            piece.Held = true;
+            piece.Z = ++MaxZ;
+            piece.Move = null;
+            _grabOffset = piece.Position - world;
+        }
+
+        /// <summary>
+        /// Leva a peça na mão com o ponteiro em <paramref name="world"/>; o ponteiro não passa das bordas da tela
+        /// (HTML: pointermove com q, pa).
+        /// </summary>
+        public void Drag(double2 world, TableCamera camera)
+        {
+            if (Held == null) return;
+            var screen = camera.WorldToScreen(world);
+            screen = new double2(math.clamp(screen.x, DragMinX, DragMaxX), math.clamp(screen.y, DragMinY, DragMaxY));
+            Held.Position = camera.ScreenToWorld(screen) + _grabOffset;
+        }
+
+        /// <summary>Solta a peça na mão e tenta encaixá-la (HTML: A6, tentarEncaixe). Devolve se encaixou.</summary>
+        public bool Drop()
+        {
+            var piece = Held;
+            if (piece == null) return false;
+            Held = null;
+            piece.Held = false;
+            return TrySnap(piece);
         }
 
         /// <summary>Termina movimentos e assentares em curso (HTML: GWflush, por corte).</summary>
