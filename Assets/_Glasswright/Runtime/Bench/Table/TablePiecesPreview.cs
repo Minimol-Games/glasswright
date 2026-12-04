@@ -34,6 +34,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("Peças viradas ao abrir e virar com o clique duplo (HTML: mesa.viradas).")]
         [SerializeField] private bool _flips = true;
 
+        [Tooltip("Blocos fora da moldura: vizinhas soltas na posição certa grudam e andam juntas (HTML: mesa.blocos).")]
+        [SerializeField] private bool _clusters;
+
         [Tooltip("Folga do encaixe (HTML: mesa.encaixe).")]
         [SerializeField] private SnapTolerance _snap = SnapTolerance.Normal;
 
@@ -79,7 +82,8 @@ namespace Glasswright.Bench.Table
                 : null;
             _table = new BenchTable(glass, cut, new TableSetup
             {
-                Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, ReducedMotion = true,
+                Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
+                ReducedMotion = true,
             }, fixedPieces);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             _surface.Show(glass, CutKind.Classic, cut.Pieces);
