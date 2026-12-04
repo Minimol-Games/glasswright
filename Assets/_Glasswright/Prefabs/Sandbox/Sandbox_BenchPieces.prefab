@@ -45,7 +45,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TablePiecesPreview
   _surface: {fileID: 0}
+  _rig: {fileID: 0}
+  _input: {fileID: 0}
   _catalog: {fileID: 11400000, guid: 70f62d939b973a04785d1a3af527f461, type: 2}
   _windowId: V04
   _size: 48
-  _placeEvery: 2
+  _seed: 11
+  _rotation: 1
+  _flips: 1
+  _snap: 0
+  _fixedEvery: 0

@@ -53,6 +53,18 @@ namespace Glasswright.Bench.Table
             Model.Tilted = _tilted;
         }
 
+        /// <summary>
+        /// A mesa aberta: o zoom de casa e o da mesa grande (null fora dela), e a câmera vai direto ao centro (HTML:
+        /// zCasa, zl, centralizar ao abrir).
+        /// </summary>
+        public void SetHome(double homeZoom, double? bigTableZoom)
+        {
+            _homeZoom = (float)homeZoom;
+            Model.HomeZoom = homeZoom;
+            Model.BigTableZoom = bigTableZoom;
+            Model.Center(true);
+        }
+
         private void LateUpdate()
         {
             Model.Tilted = _tilted;
