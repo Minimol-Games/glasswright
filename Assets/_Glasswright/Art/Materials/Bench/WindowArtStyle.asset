@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 662c5cd82eee1da4a893b07d1885ce68, type: 3}
+  m_Name: WindowArtStyle
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Rendering.WindowArtStyle
+  _paintShader: {fileID: 4800000, guid: 90315a8a25edc6c4aa38b6cfba979403, type: 3}
+  _glassShader: {fileID: 4800000, guid: 777907583ae0946419a2adf4ef5591e1, type: 3}
+  _backShader: {fileID: 4800000, guid: b4cd910f9741c314a860b1340a7224fd, type: 3}
+  _effectShader: {fileID: 4800000, guid: c11cd48a39117934482de49253d853f0, type: 3}
+  _tableMaskShader: {fileID: 4800000, guid: d0f2b158fb835cc49a6914b91de3675d, type: 3}
+  _tableSpritesShader: {fileID: 4800000, guid: 39bab1514ded061438937c71651f313f, type: 3}
+  _opalescentClouds: {fileID: 2800000, guid: 91390607976640845b0534d378c14827, type: 3}
+  _opalescentStreaks: {fileID: 2800000, guid: 42da1f5cdda3fbe45a1ee7d9218b3f81, type: 3}
+  _hammered: {fileID: 2800000, guid: a4c1308578c820944ba3fd3b94cb0510, type: 3}
+  _paintedHatch: {fileID: 2800000, guid: d4e0f64df11910d459abbaa3f99ac509, type: 3}
+  _cathedral: {fileID: 2800000, guid: c647bc409fd8e6743b6af5873360c6eb, type: 3}
+  _softLight: {fileID: 2800000, guid: 5a5dfdbc15dccdf458542e84b00ea6ed, type: 3}
+  _msaaSamples: 4
+  _maxChordError: 0.1

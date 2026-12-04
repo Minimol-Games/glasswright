@@ -47,6 +47,32 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Largura do chumbo | `LeadWidth` | `largura_chumbo` | em px do desenho, por vitral |
 | Nó da rede / junta com nó de solda | `LeadNode`, `IsJoint`, `LeadJoints` | `v0`, `_grafoJuntas`, `juncao` | vértice da rede com os próximos (< 1,6) fundidos; leva nó de solda onde 3+ regiões se encontram, ou 2 na borda da silhueta |
 | Traço redondo (malha) | `StrokeGeometry` | `lineJoin`/`lineCap` `"round"` | a área de um traço do canvas como união de cápsulas |
+| Catálogo de vitrais | `StainedGlassCatalog` | `Z2` | os desenhos de vitral como ScriptableObject, importados de `windows.json` |
+| Padrão do vidro | `GlassPattern`, `GlassPatternLayers` | `bi`, `zi`, `xi`, `vi`, `Ai`, `yi` | textura de superfície por tipo de vidro (nuvens, estrias, martelado, hachura, catedral, luz suave) e as camadas que cada região desenha, com o deslocamento do HTML |
+| Arte do vitral | `WindowArtRenderer`, `WindowArtStyle` | `Le`, `j1`, `Ei` | o vitral inteiro pintado numa textura (vidro, grisalha, chumbo, moldura); as peças recortam dela |
+| Detalhes especiais | `WindowDetails` | `Ve` (`ui`, `pi`) | o que o V01 e o V10 pintam por cima do vidro conforme a etiqueta da região (sol, trigo, pétala, trevo…) |
+| Motivo escondido | `HiddenMotifs`, `HiddenMotifPlacement`, `HiddenMotifKind` | `Se`, `L0`, `Fe` | desenho pequeno em grisalha (gato, chave, sino…) num lugar fixo de cada vitral, para o jogador achar |
+| Canvas da arte | `IArtCanvas`, `ArtPathCanvas`, `ArtShape` | contexto 2D do canvas | a parte do canvas que o Core chama para desenhar; o `ArtPathCanvas` transforma cada fill e stroke numa malha |
+| Sprite da peça | `PieceSpriteLayout`, `WindowArtRenderer.RenderPieces` | `a6`, `gw10_a6`, `gw10_bordas`, `peca.bb` | a imagem de uma peça de vidro na mesa: a arte do vitral recortada pelos polígonos da peça, com a borda de corte (ou de chumbo) e uma folga de 4 px lógicos |
+| Verso da peça | `WindowArtRenderer.RenderPieceBacks`, `PieceBackBatches`, `PieceBackNoise` | `f9`, `qn`, `peca.verso`, `cvVerso` | o lado de trás de uma peça virada na mesa: o sprite desfocado, escurecido, com um véu claro e grão, desenhado espelhado |
+| Tira de chumbo | `LeadPanel`, `WindowArtRenderer.RenderLeadStrips`, `PieceSpriteLayout.ForLines` | peça `tipo: "chumbo"`, `linhas`, `a6`, `Pn` | no corte de estrutura, a peça de chumbo de um painel, que o jogador assenta antes do vidro: as linhas de chumbo do painel com halo, sombra e fio de luz |
+| Folha de sprites | `PieceSpriteSheet` | — (o HTML usa um canvas por sprite) | uma textura com vários sprites lado a lado, em prateleiras, cada um no seu lugar (slot) |
+| Efeito da peça | `PieceEffect`, `PieceEffectLayout`, `WindowArtRenderer.RenderPieceEffects` | `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`; `cvSombra`, `cvCor`, `cvSolta`, `cvSil` | o que a mesa desenha junto da peça a partir do sprite dela: sombra (erguida ou solta), espessura, luz colorida na mesa e relevo |
+| Brilho especular | `SpecularBand` | `gwBrilho`, `gwBrilhoMesa`, `cvBr` | a faixa de luz que corre a 45° pelo vidro conforme a câmera anda, uma a cada 560 px de tela |
+| Bloom | `BoardBloom`, `WindowArtRenderer.RenderBloom` | `ftq_bloom`, `_ftqBloom`, `FTQ_FATOR_VIDRO` | o halo do vidro aceso na mesa: a camada do vidro reduzida, desfocada e somada em screen |
+| Câmera da mesa | `TableCamera` | `C7.cam` (`z`, `tx`, `ty`, `zAlvo`, `txA`, `tyA`), `zoomEm`, `deslocar`, `_limitarCam` | zoom e translação da bancada em px lógicos; as ações mexem no alvo e a câmera chega a ele suavemente |
+| Tabuleiro | `TableLayout.Board` | `J` | o quadrado de 800 px onde o vitral é montado; a câmera nunca o tira da faixa central da tela |
+| Mesa grande | `TableCamera.BigTableZoom` | `_ftqGrande`, `ftq_limitarCam`, `ftq_zMin` | mesa com muitas peças e mesas legíveis ligadas: o mundo é a tela vista com zoom menor, e o zoom mínimo desce junto |
+| Mesa 3D (inclinação) | `TableTilt` | `GWTILT` | a bancada inclinada 13° para trás em perspectiva; o mouse passa pela conta inversa |
+| Vista da mesa | `Bench/Table` (prefab), `TableCameraRig`, `TableSurface`, `TableCameraInput`, `TableProjection` | `C7.desenhar`, canvas da bancada | a câmera da Unity guiada pela câmera da mesa, o fundo desenhado e os controles de zoom e arrasto |
+| Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
+| Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
+| Encaixe no tabuleiro | `TableBoardFit` | `s`, `ox`, `oy`, `tx`, `ty` | o desenho cabe em 760 × 760 no meio do tabuleiro; cada peça encaixada fica com o centro no ponto correspondente |
+| Camadas das peças encaixadas (vidro e fio de luz) | `WindowArtRenderer.RenderPlacedLayers` | `_camadas`, `vidro`, `fio`, `_atualizarCamadas` | as peças encaixadas numa imagem só, e o fio de luz quente em volta delas, recortado pela silhueta |
+| Peça solta | `LoosePiece`, `LoosePieceDraws`, `LooseDraw` | `soltas()`, `_desenharPeca`, `gwRelPeca`, `cvSolta` | peça fora do lugar, deitada na mesa: sombra, espessura, relevo e brilho, ou o verso se virada |
+| Mistura (arte fora do tabuleiro) | `LooseArt.Mixed` | `ftq_mix`, `FTQ_PISO_LUZ`, `ftq_dentroMesa` | a arte apagada com 40% da acesa por cima: a peça solta fora do tabuleiro com a mesa acesa |
+| Qualidade dos sprites | `TableQuality`, `TableCamera.Quality` | `q`, `verificarQualidade`, `qualidadeDesejada` | px por px da mesa em que as peças estão desenhadas; muda com o zoom depois de 0,25 s |
+| Tampo (madeira e luz) | `TableSurface`, `Table_Wood` | `ir`, `gwTampoLuz`, `_desenharFundo` | a madeira da mesa, que acompanha a câmera a 95% do zoom, e a luz quente do alto à esquerda |
 | Painel de chumbo (corte de estrutura) | `LeadPanel` | `chumbos[]`, `linhas`, `info.grade_chumbo` | um retângulo da grade com as linhas de chumbo que caem nele |
 | Dados da peça | `PieceTraits`, `CutTraits` | `fam`, `borda`, `detalhe`, `regs`, `cx`, `cy`, `viz`, `chumbo`, `area`, `forma` (`qa`, `Ws`, `_7`) | o que a bancada sabe da peça além da geometria |
 | Família de cor | `ColorFamily` | `vermelhos`, `amarelos`, `verdes`, `azuis`, `roxos`, `neutros` (`Na`) | `Reds`, `Yellows`, `Greens`, `Blues`, `Purples`, `Neutrals`; não confundir com a família de vidro |

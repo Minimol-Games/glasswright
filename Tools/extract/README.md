@@ -16,6 +16,14 @@ node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
 node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
 node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Golden/glass-colors.json
 node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de referência da bancada
+node extract-window-details.mjs  # detalhes do V01/V10 e motivo escondido → Tests/Golden/window-details.json
+node extract-piece-sprites.mjs   # caixas, sprites e versos das peças de vidro → Tests/Golden/piece-sprites(.json), piece-backs
+node extract-lead-strips.mjs     # tiras de chumbo do corte de estrutura → Tests/Golden/lead-strips(.json)
+node extract-piece-effects.mjs   # sombra, relevo, luz, brilho e bloom das peças → Tests/Golden/piece-effects(.json)
+node extract-bench-camera.mjs    # zoom, arrasto, limites, foco e inclinação da câmera da mesa → Tests/Golden/bench-camera.json
+node extract-bench-table.mjs     # madeira do tampo, tabuleiro e fundo da mesa → Art/Textures/Html/Bench, Tests/Golden/bench-table(.json)
+node extract-bench-pieces.mjs    # mesa com a silhueta e peças encaixadas → Tests/Golden/bench-pieces(.json)
+node extract-bench-loose.mjs     # mesa com peças soltas (giradas, viradas, fora e dentro do tabuleiro) → Tests/Golden/bench-loose(.json)
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -39,6 +47,21 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/lead-joints.json` | bancada `v0` | o grafo das juntas da rede de chumbo de cada vitral: vértices fundidos e juntas com nó de solda |
 | `Art/Textures/Html/Bench/Pattern_*.png` | bancada `bi`, `zi`, `xi`, `vi`, `Ai`, `yi` | as 6 texturas de padrão do vidro (nuvens e estrias do opalescente, martelado, hachura do pintado, catedral, luz suave) |
 | `../Ref/bench-art/<vitral>-<aceso\|apagado>.png` (fora do repo) | bancada `j1` | a arte do vitral inteiro com 1520 px no lado maior, para comparar com o render da Unity |
+| `Tests/Golden/bench-art/<vitral>-<aceso\|apagado>.png` | bancada `j1` | a mesma arte com 400 px, de B01, V01, V04, V08 e V10, para o teste de regressão do render |
+| `Tests/Golden/window-details.json` | bancada `Ve`, `Se` e `L0` | o lugar do motivo escondido de cada vitral e o registro, na ordem, das chamadas de canvas dos detalhes especiais (V01, V10) e do motivo |
+| `Tests/Golden/piece-sprites.json` | bancada `it`, `a6` e `gw10_bordas` | as peças de vidro de V04 clássico 108, V02 chumbo (desenho v10) e V08 estrutura: polígonos, caixa com folga, tamanho do sprite na qualidade 0,6, o raio do desfoque do verso e, no v10, o número de arestas externas; e o grão do verso (`qn`) sorteado com a semente 1907 do `C2` no lugar do `Math.random` (tamanho, soma do cinza, pixels com alfa e os 8 primeiros) |
+| `Tests/Golden/piece-sprites/<caso>-<aceso\|apagado>.png` | bancada `a6` | os sprites de todas as peças do caso desenhados no lugar, do tamanho da arte do vitral. O reamostrado do `drawImage` muda um pouco entre sessões do Chrome; o teste compara borrado |
+| `Tests/Golden/piece-backs/<caso>-<aceso\|apagado>.png` | bancada `f9` e `qn` | o verso de todas as peças do caso (f9 do sprite) desenhado no lugar, com o grão da semente 1907 |
+| `Tests/Golden/lead-strips.json` | bancada `it` e `a6` (tipo "chumbo") | as tiras de chumbo de V08 e V04 no corte de estrutura: linhas do painel, caixa com folga, tamanho do sprite na qualidade 0,6 e o lugar (slot) de cada sprite na folha (prateleiras de 1024 px, folga de 2 px, a mesma regra do `PieceSpriteSheet`) |
+| `Tests/Golden/lead-strips/<caso>.png` | bancada `a6` | a folha com o sprite de cada tira no seu slot, em px inteiros (sem reamostrar) |
+| `Tests/Golden/piece-effects.json` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `gwBrilho`, `ftq_bloom` | para V04 (clássico 108) e V08 (estrutura), o tamanho e a margem do canvas de cada efeito de cada peça e o slot dele na folha (prateleiras de 1024 px, folga de 2 px); o alfa, o tamanho do sprite e as pontas do gradiente do brilho para câmeras fixas; o tamanho e os alfas do bloom |
+| `Tests/Golden/piece-effects/<caso>-<efeito>.png` | bancada `ct`, `gwSombraC`, `gwSilueta`, `lt`, `Hc`, `ftq_bloom` | a folha com o canvas de cada peça no seu slot (lift, loose, thickness, glow, relief) e o bloom da mesa sobre os sprites acesos no lugar (bloom) |
+| `Tests/Golden/bench-camera.json` | bancada `C7.cam` (`zoomEm`, `deslocar`, `_limitarCam`, `ftq_limitarCam`, `focarTabuleiro`, `centralizar`, `focarTapete`, `atualizar`, `qualidadeDesejada`), `GWTILT` | cenários (mesa normal, de casa, grande, grande com a referência em janela, inclinada) com a câmera inteira depois de cada passo; a qualidade dos sprites por zoom; pontos da inclinação para a frente e de volta; o tabuleiro |
+| `Art/Textures/Html/Bench/Table_Wood.png` | bancada `ir` | a madeira do tampo (1024 × 768; a demo não traz a textura-madeira, então é a procedural com semente 31) |
+| `Art/Textures/Html/Bench/Board_<Lit\|LitDim\|Unlit>.png` | bancada `C7._desenharTabuleiro` | o tabuleiro sem a silhueta do vitral, com sombra e margem de 150 px, em q = 2 (2200 × 2200): aceso com a luz cheia, aceso com a luz no começo e apagado |
+| `Tests/Golden/bench-table.json`, `Tests/Golden/bench-table/<caso>.png` | bancada `C7._desenharFundo`, `gwTampoLuz` | o fundo da mesa (madeira, luz do tampo e tabuleiro) com pxr 0,5 (960 × 540) para quatro câmeras, acesa e apagada |
+| `Tests/Golden/bench-pieces.json`, `Tests/Golden/bench-pieces/<caso>.png` | bancada `new C7`, `C7.desenhar` (`_desenharTabuleiro` com a silhueta, `_sombrasTabuleiro`, `_atualizarCamadas`, `ftq_bloom`, `gwBrilhoMesa`) | numa mesa de verdade (V04 e V01, clássico 48) com metade ou quase todas as peças encaixadas e as soltas escondidas: a qualidade, a luz, a câmera, o encaixe do desenho (s, ox, oy), as peças encaixadas e o centro de cada uma, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
+| `Tests/Golden/bench-loose.json`, `Tests/Golden/bench-loose/<caso>.png` | bancada `new C7` (rotação e viradas ligadas), `espalhar`, `C7.desenhar` (`_desenharPeca` das soltas: `gwRelPeca`, `Hc`, `ftq_imgPeca`, `f9`, `gwBrilho`) | numa mesa de verdade (V04 e V01, clássico 48), com as peças soltas no monte inicial ou espalhadas e duas dentro do tabuleiro: a qualidade, a luz, a câmera, as encaixadas, cada solta (índice, x, y, ângulo, virada) na ordem do desenho, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 

@@ -1,0 +1,43 @@
+{
+  "source": "bancada · ir (madeira), C7._desenharTabuleiro (silhueta escondida), C7._desenharFundo, gwTampoLuz",
+  "pxr": 0.5,
+  "quality": 2,
+  "cases": [
+    {
+      "name": "inicio",
+      "lit": true,
+      "cam": {
+        "z": 1,
+        "tx": 0,
+        "ty": 0
+      }
+    },
+    {
+      "name": "casa",
+      "lit": true,
+      "cam": {
+        "z": 0.78,
+        "tx": 211.2,
+        "ty": 118.8
+      }
+    },
+    {
+      "name": "perto",
+      "lit": true,
+      "cam": {
+        "z": 2.1,
+        "tx": -1350.5,
+        "ty": -610.25
+      }
+    },
+    {
+      "name": "longe-apagada",
+      "lit": false,
+      "cam": {
+        "z": 0.6,
+        "tx": 440,
+        "ty": 300.5
+      }
+    }
+  ]
+}

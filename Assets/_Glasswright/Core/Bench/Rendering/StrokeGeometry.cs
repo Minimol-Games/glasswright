@@ -34,6 +34,82 @@ namespace Glasswright.Core.Bench.Rendering
             return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
         }
 
+        /// <summary>
+        /// Um segmento com ponta reta (lineCap "butt", o padrão do canvas): só o retângulo, sem os discos.
+        /// </summary>
+        public static TriangleMesh Line(double2 a, double2 b, double width)
+        {
+            var vertices = new List<double2>();
+            var triangles = new List<int>();
+            if (width > 0) AddSegment(vertices, triangles, a, b, width / 2);
+            return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
+        }
+
+        /// <summary>
+        /// Caminhos abertos com ponta reta (lineCap "butt") e junção redonda: um retângulo por segmento e um disco só
+        /// nos vértices do meio. Serve aos traços tracejados (<see cref="Dashes"/>); o canvas junta em quina (miter),
+        /// o que num traço fino não se vê.
+        /// </summary>
+        public static TriangleMesh Polylines(IEnumerable<double2[]> paths, double width, int circleSegments)
+        {
+            var vertices = new List<double2>();
+            var triangles = new List<int>();
+            var r = width / 2;
+            if (r <= 0) return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
+            var n = math.max(6, circleSegments);
+            foreach (var path in paths)
+            {
+                if (path == null || path.Length < 2) continue;
+                for (var i = 0; i + 1 < path.Length; i++) AddSegment(vertices, triangles, path[i], path[i + 1], r);
+                for (var i = 1; i + 1 < path.Length; i++) AddDisc(vertices, triangles, path[i], r, n);
+            }
+            return new TriangleMesh(vertices.ToArray(), triangles.ToArray());
+        }
+
+        /// <summary>
+        /// Os traços de um caminho tracejado (HTML: setLineDash([<paramref name="on"/>, <paramref name="off"/>])):
+        /// o padrão começa no primeiro ponto e segue pelas quinas; com <paramref name="closed"/> segue também pelo lado
+        /// que fecha, e o último traço não se junta ao primeiro. Cada traço é um caminho aberto, com os vértices do
+        /// caminho que ele dobra.
+        /// </summary>
+        public static List<double2[]> Dashes(IReadOnlyList<double2> path, bool closed, double on, double off)
+        {
+            var dashes = new List<double2[]>();
+            if (path == null || path.Count < 2 || on <= 0) return dashes;
+            var period = on + math.max(0, off);
+            var count = closed ? path.Count : path.Count - 1;
+            var current = new List<double2>();
+            double walked = 0; // comprimento já percorrido no começo do lado
+            for (var i = 0; i < count; i++)
+            {
+                double2 a = path[i], b = path[(i + 1) % path.Count];
+                var len = math.length(b - a);
+                if (len <= 0) continue;
+                var t = 0.0;
+                while (t < len)
+                {
+                    var phase = (walked + t) % period;
+                    var drawing = phase < on;
+                    var step = math.min(len - t, drawing ? on - phase : period - phase);
+                    if (drawing)
+                    {
+                        var p0 = a + (b - a) * (t / len);
+                        if (current.Count == 0) current.Add(p0);
+                        current.Add(a + (b - a) * ((t + step) / len));
+                        if (math.abs(phase + step - on) < 1e-9)
+                        {
+                            dashes.Add(current.ToArray());
+                            current.Clear();
+                        }
+                    }
+                    t += step;
+                }
+                walked += len;
+            }
+            if (current.Count > 1) dashes.Add(current.ToArray());
+            return dashes;
+        }
+
         /// <summary>Lados de disco para o erro de corda ficar abaixo de <paramref name="maxError"/> (mesma unidade do raio).</summary>
         public static int SegmentsFor(double radius, double maxError)
         {
