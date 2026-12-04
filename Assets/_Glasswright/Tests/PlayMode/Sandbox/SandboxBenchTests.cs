@@ -1,5 +1,7 @@
 using System.Collections;
+using System.Linq;
 using Glasswright.Bench.Table;
+using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
 using NUnit.Framework;
 using Unity.Mathematics;
@@ -288,6 +290,60 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Assert.IsTrue(piece.Placed, "encaixou");
             AssertTarget(expected, _rig.Model, "a mesa não se mexe");
+        }
+        [UnityTest]
+        public IEnumerator Preview_RadialCut_PlacesRingByRingWithTheMouse()
+        {
+            // HTML: t5 leva o tamanho pedido (48) ao primeiro do radial na escala real (60); podeEncaixar só aceita a
+            // peça de um anel depois do anterior inteiro.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            preview.Cut = CutKind.Radial;
+            yield return null;
+            var table = preview.Table;
+            Assert.AreEqual(CutKind.Radial, table.Kind);
+            Assert.AreEqual(61, table.Pieces.Count, "o radial de 60 do V04 sai com 61 peças, como no HTML (cuts/radial)");
+            Assert.AreEqual(0, table.ActiveRing);
+            var outer = table.Pieces.First(p => p.Shape.Ring > 0);
+            Assert.IsFalse(table.CanPlace(outer), "anel de fora antes do centro");
+
+            var cam = _rig.Model;
+            // Uma peça do centro, endireitada e posta por cima das outras para o ponteiro pegá-la.
+            var piece = table.Pieces.First(p => p.Shape.Ring == 0 && !p.Placed);
+            Assert.IsTrue(table.CanPlace(piece), "o anel do centro encaixa");
+            while (piece.Rotation != 0) table.Rotate(piece);
+            if (piece.Back) table.Flip(piece);
+            table.BringToFront(piece);
+            table.FinishMotion();
+            Assume.That(table.PieceNear(piece.Position, cam.Zoom), Is.SameAs(piece), "o centro cai dentro da peça");
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Position)));
+            yield return null;
+            var offset = piece.Position - cam.ScreenToWorld(_rig.ToLogical(Pixel(cam.WorldToScreen(piece.Position))));
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.AreSame(piece, table.Held, "pegou a peça");
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Target - offset + new double2(2, 2))));
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(piece.Placed, "encaixou");
+            CollectionAssert.Contains(surface.Placed, piece.Shape.SourceIndex);
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_LeadCut_OpensOnePiecePerCell()
+        {
+            // HTML: o corte de chumbo não tem tabela de tamanhos (t5 dá null): cada célula do chumbo é uma peça.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            preview.Cut = CutKind.Lead;
+            yield return null;
+            var table = preview.Table;
+            Assert.AreEqual(CutKind.Lead, table.Kind);
+            Assert.IsTrue(table.Pieces.All(p => !p.IsLead));
+            Assert.AreEqual(table.Pieces.Count(p => !p.Placed), surface.Loose.Count);
         }
     }
 }
