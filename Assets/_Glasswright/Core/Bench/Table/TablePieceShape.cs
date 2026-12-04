@@ -12,7 +12,7 @@ namespace Glasswright.Core.Bench.Table
     public sealed class TablePieceShape
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
-            IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0)
+            IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0)
         {
             Index = index;
             IsLead = isLead;
@@ -23,6 +23,7 @@ namespace Glasswright.Core.Bench.Table
             Paths = paths;
             Hull = hull;
             HitRadius = hitRadius;
+            LeadWidth = leadWidth;
         }
 
         /// <summary>Posição na lista da mesa (HTML: peca.i).</summary>
@@ -52,6 +53,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Distância das linhas da tira que ainda pega (HTML: raioHit); 0 no vidro.</summary>
         public double HitRadius { get; }
 
+        /// <summary>Largura do chumbo do vitral (HTML: v.largura_chumbo); 0 no vidro.</summary>
+        public double LeadWidth { get; }
+
         /// <summary>As peças de <paramref name="cut"/> do vitral <paramref name="glass"/>, na ordem da mesa.</summary>
         public static IReadOnlyList<TablePieceShape> For(StainedGlass glass, BenchCut cut)
         {
@@ -67,7 +71,7 @@ namespace Glasswright.Core.Bench.Table
                     math.floor((b.y + max.y) * 5 + .5) / 10);
                 var lines = cut.Panels[k].Lines;
                 shapes.Add(new TablePieceShape(shapes.Count, true, k, center, b, null, lines,
-                    ExpandedHull(lines, leadWidth * 1.2), hitRadius));
+                    ExpandedHull(lines, leadWidth * 1.2), hitRadius, glass.LeadWidth));
             }
 
             for (var k = 0; k < cut.Pieces.Count; k++)

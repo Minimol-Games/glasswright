@@ -31,6 +31,9 @@ namespace Glasswright.Core.Bench.Table
         private const double FeltMargin = 22; // HTML: _feltroSob
         private const double BoundsSlack = 12; // HTML: $5, a caixa da peça mais 12 px do desenho
         private const double NearRadius = 14; // HTML: gw103_pecaPerto, 14 px de tela
+        private const double UnstackCell = 6; // HTML: desempilhar, o = 6
+        private const int UnstackRings = 26; // HTML: desempilhar, i = 26
+        private const double UnstackDuration = .22; // HTML: mover(a, x, M, .22)
 
         // HTML: pa, o ponteiro da peça arrastada fica dentro de x 120–1700 e y 100–1060 da tela.
         private const double DragMinX = 120, DragMaxX = 1700, DragMinY = 100, DragMaxY = 1060;
@@ -41,6 +44,8 @@ namespace Glasswright.Core.Bench.Table
         private readonly bool _leadless;
         private int _respreads;
         private double2 _grabOffset;
+        private readonly Dictionary<TablePiece, (int rotation, bool back, List<int2> cells)> _masks =
+            new Dictionary<TablePiece, (int, bool, List<int2>)>();
 
         public BenchTable(StainedGlass glass, BenchCut cut, TableSetup setup,
             IReadOnlyCollection<int> fixedPieces = null)
@@ -326,15 +331,99 @@ namespace Glasswright.Core.Bench.Table
             Held.Position = camera.ScreenToWorld(screen) + _grabOffset;
         }
 
-        /// <summary>Solta a peça na mão e tenta encaixá-la (HTML: A6, tentarEncaixe). Devolve se encaixou.</summary>
+        /// <summary>
+        /// Solta a peça na mão e tenta encaixá-la; se não encaixa e caiu em cima de outra, sai para o lado (HTML: A6,
+        /// tentarEncaixe e desempilhar). Devolve se encaixou.
+        /// </summary>
         public bool Drop()
         {
             var piece = Held;
             if (piece == null) return false;
             Held = null;
             piece.Held = false;
-            return TrySnap(piece);
+            if (TrySnap(piece)) return true;
+            Unstack(piece);
+            return false;
         }
+
+        /// <summary>
+        /// A peça solta em cima de outras sai para o lugar livre mais perto (HTML: desempilhar): se ela cobre mais de 70%
+        /// de alguma peça de baixo, procura em anéis de 6 px (até 26) o primeiro ponto, do mais perto ao mais longe,
+        /// dentro da área da casa, onde não cubra mais de 62% de nenhuma, e vai até lá em 0,22 s. Devolve se moveu.
+        /// </summary>
+        public bool Unstack(TablePiece piece)
+        {
+            if (piece == null || piece.Placed) return false;
+            const double o = UnstackCell;
+            const int rings = UnstackRings;
+            var top = Mask(piece);
+            int rx = JsRound(piece.Position.x / o), ry = JsRound(piece.Position.y / o);
+            var s = TableScatter.PieceBox(piece, BoardScale, piece.Position);
+            var below = new List<HashSet<long>>();
+            foreach (var h in _pieces)
+            {
+                if (h == piece || h.Placed || h.Held || h.Z >= piece.Z) continue;
+                var g = TableScatter.PieceBox(h, BoardScale, h.Position);
+                if (!(g.x < s.x + s.z + rings * o && g.x + g.z > s.x - rings * o && g.y < s.y + s.w + rings * o &&
+                      g.y + g.w > s.y - rings * o)) continue;
+                int bx = JsRound(h.Position.x / o), by = JsRound(h.Position.y / o);
+                var set = new HashSet<long>();
+                foreach (var c in Mask(h)) set.Add(Key(c.x + bx, c.y + by));
+                below.Add(set);
+            }
+
+            if (below.Count == 0) return false;
+
+            // HTML: d(h, g), a maior fração de uma peça de baixo coberta pela de cima deslocada h, g células.
+            double Covered(int dx, int dy)
+            {
+                double best = 0;
+                foreach (var set in below)
+                {
+                    var n = 0;
+                    foreach (var c in top)
+                        if (set.Contains(Key(c.x + rx + dx, c.y + ry + dy)))
+                            n++;
+                    if (n > 0) best = math.max(best, (double)n / set.Count);
+                }
+
+                return best;
+            }
+
+            if (Covered(0, 0) <= .7) return false;
+            var z = HomeZoom;
+            double x0 = -600 / z + 960, x1 = 960 + 840 / z, y0 = 540 - 460 / z, y1 = 540 + 500 / z;
+            for (var h = 1; h <= rings; h++)
+            {
+                var ring = new List<int2>();
+                for (var b = -h; b <= h; b++)
+                for (var y = -h; y <= h; y++)
+                    if (math.max(math.abs(b), math.abs(y)) == h)
+                        ring.Add(new int2(b, y));
+                foreach (var d in ring.OrderBy(d => Polygons.Hypot(d.x, d.y)))
+                {
+                    double x = piece.Position.x + d.x * o, y = piece.Position.y + d.y * o;
+                    if (x < x0 || x > x1 || y < y0 || y > y1 || Covered(d.x, d.y) > .62) continue;
+                    Move(piece, new double2(x, y), UnstackDuration, 0);
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        private List<int2> Mask(TablePiece piece)
+        {
+            if (_masks.TryGetValue(piece, out var m) && m.rotation == piece.Rotation && m.back == piece.Back)
+                return m.cells;
+            var cells = TablePieceMask.Cells(piece, BoardScale, UnstackCell);
+            _masks[piece] = (piece.Rotation, piece.Back, cells);
+            return cells;
+        }
+
+        private static long Key(int x, int y) => (long)x * 4096 + y;
+
+        private static int JsRound(double v) => (int)math.floor(v + .5);
 
         /// <summary>Termina movimentos e assentares em curso (HTML: GWflush, por corte).</summary>
         public void FinishMotion()
