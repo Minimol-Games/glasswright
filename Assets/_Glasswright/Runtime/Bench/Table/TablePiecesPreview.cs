@@ -9,8 +9,8 @@ namespace Glasswright.Bench.Table
     /// <summary>
     /// D04 · abre um vitral na mesa da cena de teste (Sandbox_Bench) com a <see cref="BenchTable"/>: as peças
     /// espalhadas como no HTML, que o mouse pega, arrasta, gira, vira e encaixa (<see cref="TablePieceInput"/>), e a
-    /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é o clássico, sem as peças
-    /// figurativas (o jogo ainda não tem as figuras importadas). Refaz quando um campo muda no Inspector durante o Play.
+    /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é o clássico, com as peças
+    /// figurativas do <see cref="FigureCatalog"/> quando a opção está ligada. Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
     {
@@ -18,6 +18,7 @@ namespace Glasswright.Bench.Table
         [SerializeField] private TableCameraRig _rig;
         [SerializeField] private TablePieceInput _input;
         [SerializeField] private StainedGlassCatalog _catalog;
+        [SerializeField] private FigureCatalog _figures;
 
         [Tooltip("Id do vitral no HTML: V01–V10, B01, B02.")]
         [SerializeField] private string _windowId = "V04";
@@ -36,6 +37,9 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("Blocos fora da moldura: vizinhas soltas na posição certa grudam e andam juntas (HTML: mesa.blocos).")]
         [SerializeField] private bool _clusters;
+
+        [Tooltip("Peças figurativas: algumas peças do clássico têm a forma de uma figura (HTML: mesa.figuras).")]
+        [SerializeField] private bool _figuresOn = true;
 
         [Tooltip("Folga do encaixe (HTML: mesa.encaixe).")]
         [SerializeField] private SnapTolerance _snap = SnapTolerance.Normal;
@@ -76,7 +80,8 @@ namespace Glasswright.Bench.Table
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
-            var cut = CutGenerator.Generate(glass, CutKind.Classic, _size);
+            var cut = CutGenerator.Generate(glass, CutKind.Classic, _size,
+                _figuresOn && _figures != null ? _figures.Set : null);
             var fixedPieces = _fixedEvery > 0
                 ? Enumerable.Range(0, cut.Pieces.Count).Where(i => i % _fixedEvery == 0).ToList()
                 : null;

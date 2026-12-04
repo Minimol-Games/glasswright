@@ -48,11 +48,13 @@ MonoBehaviour:
   _rig: {fileID: 0}
   _input: {fileID: 0}
   _catalog: {fileID: 11400000, guid: 70f62d939b973a04785d1a3af527f461, type: 2}
+  _figures: {fileID: 11400000, guid: 80fb60a01ae9fcd4e8bb6dc1fc410e06, type: 2}
   _windowId: V04
   _size: 48
   _seed: 11
   _rotation: 1
   _flips: 1
   _clusters: 1
+  _figuresOn: 1
   _snap: 0
   _fixedEvery: 0
