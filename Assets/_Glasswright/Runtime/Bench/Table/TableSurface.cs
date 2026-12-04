@@ -39,6 +39,8 @@ namespace Glasswright.Bench.Table
         private static readonly int LeadId = Shader.PropertyToID("_Lead");
         private static readonly int FeltsId = Shader.PropertyToID("_Felts");
         private static readonly int BoxId = Shader.PropertyToID("_Box");
+        private static readonly int ShineId = Shader.PropertyToID("_Shine");
+        private static readonly int ShineMaskId = Shader.PropertyToID("_ShineMask");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
@@ -78,6 +80,8 @@ namespace Glasswright.Bench.Table
         private RenderTexture _leadLayer;
         private bool _leadDirty;
         private double _glassBoxOpen = 1;
+        private double _networkShine = -1;
+        private RenderTexture _shineMask;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
         private bool _artDirty, _layersDirty, _looseDirty;
@@ -134,6 +138,16 @@ namespace Glasswright.Bench.Table
             }
         }
 
+        /// <summary>
+        /// O brilho que corre a rede de chumbo do corte de estrutura depois que ela fecha, 0–1 (HTML: redeBrilho): de 0
+        /// a 1 (sem o 1) a mesa soma o traço dourado por cima das camadas (_brilhoRede); −1 (o padrão) é sem brilho.
+        /// </summary>
+        public double NetworkShine
+        {
+            get => _networkShine;
+            set => _networkShine = value;
+        }
+
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
         public IReadOnlyList<double4> Felts => _felts;
 
@@ -162,6 +176,7 @@ namespace Glasswright.Bench.Table
             _loose.Clear();
             _felts.Clear();
             _glassBoxOpen = 1;
+            _networkShine = -1;
         }
 
         /// <summary>Encaixa a tira de chumbo <paramref name="index"/> (HTML: enc = true; entra na camada do chumbo).</summary>
@@ -222,6 +237,7 @@ namespace Glasswright.Bench.Table
             _loose.Clear();
             _felts.Clear();
             _glassBoxOpen = 1;
+            _networkShine = -1;
         }
 
         /// <summary>
@@ -263,6 +279,7 @@ namespace Glasswright.Bench.Table
                 _props.SetVector(SilhouetteId, Vector4.zero);
                 _props.SetVector(LayersId, Vector4.zero);
                 _props.SetVector(LeadId, Vector4.zero);
+                _props.SetVector(ShineId, Vector4.zero);
                 return;
             }
             var cam = _rig.Model;
@@ -276,6 +293,9 @@ namespace Glasswright.Bench.Table
             var hasLoose = (_loose.Count > 0 || _glassBoxOpen < 1) && _looseLayer != null;
             if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
             _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, 0, 0));
+            var shine = _networkShine >= 0 && _networkShine < 1 && _shineMask != null;
+            if (shine) _props.SetTexture(ShineMaskId, _shineMask);
+            _props.SetVector(ShineId, new Vector4(shine ? 1 : 0, (float)_networkShine, 0, 0));
             var hasLead = _placedLead.Count > 0 && _leadLayer != null;
             if (hasLead) _props.SetTexture(PlacedLeadId, _leadLayer);
             _props.SetVector(LeadId, new Vector4(hasLead ? 1 : 0, 0, 0, 0));
@@ -336,7 +356,10 @@ namespace Glasswright.Bench.Table
                 FreeLooseArt();
                 _leadArt?.Dispose();
                 _leadArt = null;
+                Free(ref _shineMask);
             }
+            if (_panels != null && _networkShine >= 0 && _networkShine < 1 && _shineMask == null)
+                _shineMask = _renderer.RenderNetworkShineMask(_glass, _panels, _quality.Current);
             if (_panels != null && _leadArt == null)
             {
                 _leadArt = _renderer.RenderLeadArt(_glass, _panels, _quality.Current);
@@ -419,6 +442,7 @@ namespace Glasswright.Bench.Table
             Free(ref _bloom);
             Free(ref _looseLayer);
             Free(ref _leadLayer);
+            Free(ref _shineMask);
             _leadArt?.Dispose();
             _leadArt = null;
             FreeLooseArt();
