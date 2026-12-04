@@ -48,6 +48,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
         public int Z { get; internal set; }
 
+        /// <summary>Na mão do jogador, sendo arrastada (HTML: arrastando).</summary>
+        public bool Held { get; internal set; }
+
         /// <summary>Movimento em curso, ou null (HTML: anim).</summary>
         public PieceMove? Move { get; internal set; }
 

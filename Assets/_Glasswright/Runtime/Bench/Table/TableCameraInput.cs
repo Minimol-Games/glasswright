@@ -11,8 +11,9 @@ namespace Glasswright.Bench.Table
     /// fator da pinça; roda de lado arrasta), arrastar a mesa vazia a desloca, +/− aproximam e afastam no ponteiro,
     /// 0 centraliza; no gamepad, gatilhos e analógico direito dão zoom e L3 centraliza. As ações vêm do mapa Bench
     /// do asset de Input Actions, ligadas no Inspector.
-    /// Ainda não há peças: toda a mesa conta como vazia. Sem o cursor virtual do gamepad (A08), o analógico
-    /// esquerdo arrasta a mesa direto e o zoom do gamepad é no centro da tela (desvio registrado).
+    /// A mesa só é arrastada vazia: onde as peças pegam o ponteiro (<see cref="TablePieceInput"/>), não. Com peça na
+    /// mão, a roda é delas (gira a peça, se a rotação estiver ligada). Sem o cursor virtual do gamepad (A08), o
+    /// analógico esquerdo arrasta a mesa direto e o zoom do gamepad é no centro da tela (desvio registrado).
     /// </summary>
     public sealed class TableCameraInput : MonoBehaviour
     {
@@ -20,6 +21,9 @@ namespace Glasswright.Bench.Table
         private const double BrowserPixelsPerNotch = 100;
 
         [SerializeField] private TableCameraRig _rig;
+
+        [Tooltip("As peças da mesa; vazio = toda a mesa conta como vazia.")]
+        [SerializeField] private TablePieceInput _pieces;
 
         [Header("Input Actions (mapa Bench)")]
         [SerializeField] private InputActionReference _point;
@@ -76,19 +80,20 @@ namespace Glasswright.Bench.Table
             _pointer = _rig.ToLogical(pixel);
 
             // Arrastar a mesa vazia (HTML: Q com Q.vazio, 4 px de limiar).
-            if (Pressed(_press) && onTable) _drag.Begin(_pointer);
+            if (Pressed(_press) && onTable && (_pieces == null || !_pieces.Claims(_pointer))) _drag.Begin(_pointer);
             if (Released(_press)) _drag.End();
             var pan = _drag.Move(_pointer);
             if (!pan.Equals(double2.zero)) cam.Pan(pan);
 
             // Roda (HTML: wheel da mesa): de lado arrasta, senão zoom no ponteiro.
             var scroll = Read<Vector2>(_scroll);
-            if (onTable && scroll != Vector2.zero)
+            var holding = _pieces != null && _pieces.Holding;
+            if (onTable && scroll != Vector2.zero && !(holding && _pieces.RotatesWithWheel))
             {
                 var notch = BrowserPixelsPerNotch / ScrollUnitsPerNotch();
                 double dx = -scroll.x * notch, dy = -scroll.y * notch;
                 var ctrl = IsHeld(_modifier);
-                if (!ctrl && math.abs(dx) > .5) cam.Pan(new double2(-dx, -dy));
+                if (!holding && !ctrl && math.abs(dx) > .5) cam.Pan(new double2(-dx, -dy));
                 else if (dy != 0) cam.ZoomAt(_pointer, TableCamera.WheelFactor(dy, ctrl, _invertWheel));
             }
 
