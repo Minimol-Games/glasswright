@@ -54,8 +54,14 @@ namespace Glasswright.Bench.Table
         [Tooltip("Folga do encaixe (HTML: mesa.encaixe).")]
         [SerializeField] private SnapTolerance _snap = SnapTolerance.Normal;
 
-        [Tooltip("Restauro parcial: uma peça a cada N já vem no lugar (0 = nenhuma).")]
-        [SerializeField, Min(0)] private int _fixedEvery;
+        [Tooltip("Restauro parcial: % do vidro que já vem no lugar, numa região que cresce pelas vizinhas (HTML: parcial).")]
+        [SerializeField, Range(0, 100)] private int _partial;
+
+        [Tooltip("Peças de vidro que chegam sujas (HTML: sujas); a sujeira aparece com o limpar (D03).")]
+        [SerializeField, Min(0)] private int _dirtyPieces;
+
+        [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
+        [SerializeField, Min(0)] private int _orderSeed = 7;
 
         private BenchTable _table;
         private bool _dirty;
@@ -119,14 +125,12 @@ namespace Glasswright.Bench.Table
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
-            var fixedPieces = _fixedEvery > 0
-                ? Enumerable.Range(0, cut.Pieces.Count).Where(i => i % _fixedEvery == 0).ToList()
-                : null;
             _table = new BenchTable(glass, cut, new TableSetup
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
-                RadialFocus = _radialFocus, ReducedMotion = true,
-            }, fixedPieces);
+                RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
+                PartialPercent = _partial, DirtyCount = _dirtyPieces,
+            });
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
             if (_input != null) _input.Init(_table);
