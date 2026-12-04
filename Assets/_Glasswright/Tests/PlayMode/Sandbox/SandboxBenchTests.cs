@@ -394,6 +394,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             CollectionAssert.AreEquivalent(leads.Select(p => p.Shape.SourceIndex), surface.PlacedLead);
             Assert.IsTrue(table.LeadNetworkComplete);
             Assert.GreaterOrEqual(table.NetworkShine, 0, "o brilho da rede começou");
+            Assert.AreEqual(table.NetworkShine, surface.NetworkShine, "o brilho chega à mesa");
             Assert.Less(surface.GlassBoxOpen, 1, "a caixa ainda fechada");
             var start = Time.realtimeSinceStartupAsDouble;
             while (table.GlassBoxOpen < 1 && Time.realtimeSinceStartupAsDouble - start < 5) yield return null;
@@ -401,6 +402,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.GreaterOrEqual(Time.realtimeSinceStartupAsDouble - start, 1.5, "depois do brilho da rede");
             yield return null;
             Assert.AreEqual(1, surface.GlassBoxOpen);
+            Assert.AreEqual(1, surface.NetworkShine, "o brilho acabou");
             Assert.AreEqual(table.Pieces.Count(p => !p.IsLead && !p.Placed), surface.Loose.Count, "o vidro na mesa");
             Assert.IsTrue(surface.Loose.All(l => !l.IsLead));
         }

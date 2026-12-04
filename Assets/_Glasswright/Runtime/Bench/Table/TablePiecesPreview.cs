@@ -127,13 +127,15 @@ namespace Glasswright.Bench.Table
         /// <summary>
         /// Leva o estado da mesa à superfície: as encaixadas na camada do vidro e as soltas por ordem de empilhar
         /// (HTML: desenhar, peças sem enc ordenadas por z), com as tiras de chumbo e os feltros do corte de estrutura.
-        /// O vidro fica no monte dentro da caixa, sob a tampa, até a caixa abrir (HTML: caixaAberta), e a peça na mão
+        /// O vidro fica no monte dentro da caixa, sob a tampa, até a caixa abrir (HTML: caixaAberta), com o brilho que
+        /// corre a rede depois que ela fecha (HTML: redeBrilho), e a peça na mão
         /// passa por cima da tampa (HTML: arrastando).
         /// </summary>
         private void Sync()
         {
             if (_table == null || _surface == null) return;
             _surface.GlassBoxOpen = _table.GlassBoxOpen;
+            _surface.NetworkShine = _table.NetworkShine;
             foreach (var p in _table.Pieces)
             {
                 if (!p.Placed) continue;
