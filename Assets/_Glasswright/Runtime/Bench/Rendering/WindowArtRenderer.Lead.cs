@@ -26,6 +26,7 @@ namespace Glasswright.Bench.Rendering
         // (max(1, round(1,1q)), max(1, round(1,5q))).
         private const double LeadShadowBlur = 1.6 * .5, LeadShadowX = 2, LeadShadowY = 3;
         private const double LeadHighlightX = 1.1, LeadHighlightY = 1.5;
+        private const double NetworkShineWidth = 2.6; // HTML: _brilhoRede, largura_chumbo · s · 2,6
 
         /// <summary>
         /// Os sprites das tiras de <paramref name="panels"/> na qualidade <paramref name="quality"/>, com a caixa e o
@@ -130,6 +131,59 @@ namespace Glasswright.Bench.Rendering
                 RenderTexture.ReleaseTemporary(layer);
                 RenderTexture.ReleaseTemporary(shadowA);
                 RenderTexture.ReleaseTemporary(shadowB);
+            }
+            return output;
+        }
+
+        /// <summary>
+        /// A máscara do traço do brilho da rede (HTML: _brilhoRede): um caminho só com todas as linhas das tiras de
+        /// <paramref name="panels"/>, com 2,6 × a largura do chumbo, junção e ponta redondas, na grade das camadas do
+        /// vidro (J com <see cref="LayerPad"/> de cada lado, min(q, 3) px por px da mesa). Cada pixel do traço é
+        /// pintado uma vez só, como o stroke do canvas; branco com a cobertura no alfa. O gradiente que anda é do
+        /// shader da mesa. Quem chama é dono da textura.
+        /// </summary>
+        public RenderTexture RenderNetworkShineMask(StainedGlass glass, IReadOnlyList<LeadPanel> panels, double quality)
+        {
+            var lq = math.min(quality, MaxLayerQuality);
+            var board = TableLayout.Board;
+            int size = math.max(1, (int)math.floor((board.z + LayerPad * 2) * lq));
+            var fit = TableBoardFit.For(glass);
+            var origin = new double2(board.x - LayerPad, board.y - LayerPad);
+            var lines = panels.SelectMany(p => p.Lines)
+                .Select(line => line.Select(q => (fit.ToTable(q) - origin) * lq).ToArray()).ToList();
+            // HTML: lineWidth = largura_chumbo · s · 2,6.
+            var width = glass.LeadWidth * fit.Scale * NetworkShineWidth * lq;
+            var fillsB = new ArtMeshBuilder();
+            var strokesB = new ArtMeshBuilder();
+            var quad = fillsB.Add(Rect(0, 0, size, size));
+            var stroke = strokesB.Add(StrokeGeometry.Capsules(lines, false, width,
+                StrokeGeometry.SegmentsFor(width / 2, _maxChordError)));
+            var fills = fillsB.Build("NetworkShineRect");
+            var strokeMesh = strokesB.Build("NetworkShineStroke");
+            var output = NewOutput(size, size, $"NetworkShine_{glass.Id}");
+            var target = RenderTexture.GetTemporary(new RenderTextureDescriptor(size, size,
+                GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.D24_UNorm_S8_UInt) { msaaSamples = _msaa });
+            target.Create();
+            var cmd = new CommandBuffer { name = "NetworkShine " + glass.Id };
+            try
+            {
+                cmd.SetRenderTarget(target);
+                cmd.ClearRenderTarget(true, true, Color.clear);
+                SetCanvasMatrices(cmd, size, size);
+                Solid(cmd, fills, quad, SilhouetteFill, Vector4.zero);
+                Solid(cmd, fills, quad, SetRegion, Vector4.zero);
+                if (!strokesB.IsEmpty(stroke)) Stroke(cmd, strokeMesh, stroke, RegionOnce, Rgba(255, 255, 255, 1));
+                Solid(cmd, fills, quad, ClearRegion, Vector4.zero);
+                Resolve(cmd, target, output);
+                cmd.GenerateMips(output);
+                Graphics.ExecuteCommandBuffer(cmd);
+            }
+            finally
+            {
+                cmd.Release();
+                DestroyObject(fills);
+                DestroyObject(strokeMesh);
+                RenderTexture.ReleaseTemporary(target);
             }
             return output;
         }

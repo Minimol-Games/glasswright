@@ -20,7 +20,8 @@ namespace Glasswright.Editor.Tests
     /// Tests/Golden/bench-pieces (Tools/extract/extract-bench-pieces.mjs), e as peças soltas contra
     /// Tests/Golden/bench-loose (Tools/extract/extract-bench-loose.mjs), e as tiras de chumbo e os feltros do corte de
     /// estrutura contra Tests/Golden/bench-lead (Tools/extract/extract-bench-lead.mjs), e a caixa de vidros com o vidro
-    /// dentro contra Tests/Golden/bench-box (Tools/extract/extract-bench-box.mjs). A paridade é por média: a
+    /// dentro contra Tests/Golden/bench-box (Tools/extract/extract-bench-box.mjs), e o brilho que corre a rede de
+    /// chumbo contra Tests/Golden/bench-shine (Tools/extract/extract-bench-shine.mjs). A paridade é por média: a
     /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
@@ -31,6 +32,7 @@ namespace Glasswright.Editor.Tests
         private const string LooseGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-loose";
         private const string LeadGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-lead";
         private const string BoxGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-box";
+        private const string ShineGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-shine";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
@@ -237,7 +239,24 @@ namespace Glasswright.Editor.Tests
             // Tests/Golden/bench-box: o corte de estrutura com o vidro no monte dentro da caixa, o fundo da caixa antes
             // das soltas e a tampa depois delas, fechada ou abrindo (caixaAberta), sem o rótulo "VIDROS". Movimento
             // reduzido, pxr 0,5 e sem a mesa 3D.
-            var c = ((JArray)Golden.File("bench-box")["cases"]!).First(t => (string)t["name"]! == name);
+            RenderStructure("bench-box", BoxGoldenDir, name);
+        }
+
+        [TestCase("v05-brilho-comeco")]
+        [TestCase("v05-brilho-meio")]
+        [TestCase("v05-brilho-perto-apagada")]
+        public void Render_NetworkShine_MatchesBrilhoRede(string name)
+        {
+            // Tests/Golden/bench-shine: a rede de chumbo inteira com o brilho dourado no meio do caminho (redeBrilho),
+            // somado por cima das camadas, e a caixa de vidros fechada.
+            RenderStructure("bench-shine", ShineGoldenDir, name);
+        }
+
+        // O corte de estrutura de um golden com a caixa (open), o brilho da rede (shine, se houver), as tiras
+        // encaixadas e as soltas [tira, índice, x, y, ângulo, verso].
+        private static void RenderStructure(string file, string dir, string name)
+        {
+            var c = ((JArray)Golden.File(file)["cases"]!).First(t => (string)t["name"]! == name);
             var cam = c["cam"]!;
             var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
             var cut = CutGenerator.Generate(glass, CutKind.Structure, (int)c["size"]!);
@@ -257,6 +276,7 @@ namespace Glasswright.Editor.Tests
                 surface.SetFelts(((JArray)c["felts"]!).Select(f => new double4((double)f[0]!, (double)f[1]!,
                     (double)f[2]!, (double)f[3]!)));
                 surface.GlassBoxOpen = (double)c["open"]!;
+                surface.NetworkShine = c["shine"] != null ? (double)c["shine"]! : -1;
                 foreach (var i in (JArray)c["placedLead"]!) surface.PlaceLead((int)i);
                 surface.SetLoose(((JArray)c["loose"]!).Select(l => new LoosePiece((int)l[1]!,
                     new double2((double)l[2]!, (double)l[3]!), (double)l[4]!, (int)l[5]! == 1, (int)l[0]! == 1)));
@@ -269,7 +289,7 @@ namespace Glasswright.Editor.Tests
                 camera.targetTexture = null;
 
                 var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
-                expected.LoadImage(File.ReadAllBytes($"{BoxGoldenDir}/{name}.png"));
+                expected.LoadImage(File.ReadAllBytes($"{dir}/{name}.png"));
                 ArtComparison.AssertClose(expected, Read(rt), name, PiecesMaxMeanDifference, PiecesMinCloseFraction);
             }
             finally

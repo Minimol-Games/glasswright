@@ -3,7 +3,8 @@
 // (gwTampoLuz), os feltros sob as tiras de chumbo (_desenharFeltro), o tabuleiro (_desenharTabuleiro, extraído em
 // Board_*) com a silhueta do vitral (halo, preenchimento e traço tracejado) e as camadas das peças encaixadas
 // (desenhar: fio de luz, vidro, ftq_bloom, gwBrilhoMesa e o chumbo com gwChumboRel), o fundo da caixa de vidros do
-// corte de estrutura (_desenharCaixaVidros "fundo") e, por cima, a camada das peças soltas. As
+// corte de estrutura (_desenharCaixaVidros "fundo"), o brilho que corre a rede de chumbo (_brilhoRede) e, por cima, a
+// camada das peças soltas. As
 // texturas guardam os bytes do HTML (importadas sem sRGB, ou desenhadas pelo WindowArtRenderer); no fim a cor volta
 // a ser linear para o projeto (Linear Color Space), e o framebuffer sRGB grava de novo os mesmos bytes.
 Shader "Glasswright/Bench/TableSurface"
@@ -29,6 +30,8 @@ Shader "Glasswright/Bench/TableSurface"
         _Felt1 ("Feltro 1", Vector) = (0, 0, 0, 0)
         _Felt2 ("Feltro 2", Vector) = (0, 0, 0, 0)
         _Box ("Caixa de vidros: desenhar o fundo (0/1)", Vector) = (0, 0, 0, 0)
+        [NoScaleOffset] _ShineMask ("Traço do brilho da rede, cobertura no alfa (J ± 40)", 2D) = "clear" {}
+        _Shine ("Brilho da rede: x desenhar (0/1), y redeBrilho", Vector) = (0, 0, 0, 0)
         _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
@@ -63,6 +66,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_Bloom); SAMPLER(sampler_Bloom);
             TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
+            TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -74,6 +78,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Lead;
             float4 _Felts, _Felt0, _Felt1, _Felt2;
             float4 _Box, _BoxRect;
+            float4 _Shine;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -351,6 +356,19 @@ Shader "Glasswright/Bench/TableSurface"
 
                 // O fundo da caixa de vidros, fechada ou abrindo (HTML: desenhar, antes das soltas).
                 if (_Box.x > .5) c = BoxBottom(c, world, 1 / (z * pxr));
+
+                // HTML: _brilhoRede, somado (lighter): o traço de todas as linhas das tiras com o gradiente de x
+                // t − 160 a t + 160, t = J.x + J.w·(redeBrilho·1,3 − ,15), paradas (255, 214, 120, 0),
+                // (255, 220, 140, ,9) e (255, 214, 120, 0); fora do gradiente vale a cor da ponta, transparente.
+                if (_Shine.x > .5 && inLayers)
+                {
+                    float m = SAMPLE_TEXTURE2D(_ShineMask, sampler_ShineMask, luv).a;
+                    float u = saturate((world.x - (J.x + J.z * (_Shine.y * 1.3 - .15) - 160)) / 320);
+                    float4 g = u < .5
+                        ? lerp(float4(255, 214, 120, 0), float4(255, 220, 140, .9 * 255), u * 2)
+                        : lerp(float4(255, 220, 140, .9 * 255), float4(255, 214, 120, 0), u * 2 - 1);
+                    c = min(1, c + g.rgb / 255 * (g.a / 255) * m);
+                }
 
                 // As peças soltas (HTML: desenhar, depois das camadas e dos tapetes): a camada na tela, pré-multiplicada.
                 if (_Silhouette.y > .5)
