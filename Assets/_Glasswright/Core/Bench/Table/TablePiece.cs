@@ -4,7 +4,7 @@ namespace Glasswright.Core.Bench.Table
 {
     /// <summary>
     /// D04 · uma peça na mesa: onde está, como está girada ou virada, se já encaixou e a ordem de empilhar (HTML: os
-    /// campos de estado de cada peça do C7: x, y, rot, ang, verso, enc, fixa, z, anim, settle). Só o
+    /// campos de estado de cada peça do C7: x, y, rot, ang, verso, enc, fixa, z, g, anim, settle). Só o
     /// <see cref="BenchTable"/> muda o estado.
     /// </summary>
     public sealed class TablePiece
@@ -47,6 +47,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
         public int Z { get; internal set; }
+
+        /// <summary>Bloco de peças grudadas a que a peça pertence, ou null (HTML: g).</summary>
+        public int? Cluster { get; internal set; }
 
         /// <summary>Na mão do jogador, sendo arrastada (HTML: arrastando).</summary>
         public bool Held { get; internal set; }

@@ -53,5 +53,6 @@ MonoBehaviour:
   _seed: 11
   _rotation: 1
   _flips: 1
+  _clusters: 1
   _snap: 0
   _fixedEvery: 0

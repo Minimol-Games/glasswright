@@ -34,6 +34,9 @@ namespace Glasswright.Core.Bench.Table
         private const double UnstackCell = 6; // HTML: desempilhar, o = 6
         private const int UnstackRings = 26; // HTML: desempilhar, i = 26
         private const double UnstackDuration = .22; // HTML: mover(a, x, M, .22)
+        private const double JoinFactor = .6; // HTML: ftq_unirAoSoltar, achar().filter(x => x.d < tol·.6)
+        private const double CascadeStep = .045; // HTML: ftq_cascata, passo
+        private const double BreakPush = 10, BreakDuration = .18; // HTML: ftq_desfazerBloco
 
         // HTML: pa, o ponteiro da peça arrastada fica dentro de x 120–1700 e y 100–1060 da tela.
         private const double DragMinX = 120, DragMaxX = 1700, DragMinY = 100, DragMaxY = 1060;
@@ -43,7 +46,9 @@ namespace Glasswright.Core.Bench.Table
         private readonly List<double4> _felts = new List<double4>();
         private readonly bool _leadless;
         private int _respreads;
-        private double2 _grabOffset;
+        private readonly List<TablePiece> _held = new List<TablePiece>();
+        private readonly List<double2> _grabOffsets = new List<double2>();
+        private int _lastCluster; // HTML: _ftqNG
         private readonly Dictionary<TablePiece, (int rotation, bool back, List<int2> cells)> _masks =
             new Dictionary<TablePiece, (int, bool, List<int2>)>();
 
@@ -126,6 +131,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>A peça na mão do jogador, ou null (HTML: q.pecas[0]).</summary>
         public TablePiece Held { get; private set; }
 
+        /// <summary>As peças na mão: a pega e o resto do bloco dela (HTML: q.pecas).</summary>
+        public IReadOnlyList<TablePiece> HeldPieces => _held;
+
         /// <summary>Peças fora do lugar (HTML: soltas()).</summary>
         public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed);
 
@@ -174,10 +182,35 @@ namespace Glasswright.Core.Bench.Table
             Respread(camera);
         }
 
-        /// <summary>Gira a peça um quarto de volta no sentido horário (HTML: girar).</summary>
+        /// <summary>
+        /// Gira a peça um quarto de volta no sentido horário (HTML: girar); num bloco, o bloco inteiro gira em volta
+        /// dela e, na mão, continua preso ao ponteiro do mesmo jeito (HTML: ftq_girarBloco).
+        /// </summary>
         public void Rotate(TablePiece piece)
         {
             if (piece == null || piece.Placed) return;
+            if (piece.Cluster == null)
+            {
+                Turn(piece);
+                return;
+            }
+
+            var held = _held.IndexOf(piece);
+            foreach (var m in Members(piece))
+            {
+                Turn(m);
+                if (m == piece) continue;
+                var d = m.Position - piece.Position;
+                m.Position = piece.Position + new double2(-d.y, d.x);
+                var k = held >= 0 ? _held.IndexOf(m) : -1;
+                if (k < 0) continue;
+                var o = _grabOffsets[k] - _grabOffsets[held];
+                _grabOffsets[k] = _grabOffsets[held] + new double2(-o.y, o.x);
+            }
+        }
+
+        private static void Turn(TablePiece piece)
+        {
             piece.Rotation = (piece.Rotation + 1) % 4;
             piece.Angle += math.PI_DBL / 2; // HTML: girarPara = (girarPara ?? ang) + π/2, alcançado por corte
         }
@@ -224,7 +257,14 @@ namespace Glasswright.Core.Bench.Table
         {
             if (piece.Placed || piece.Rotation % 4 != 0 || piece.Back || !CanPlace(piece) || !IsNear(piece))
                 return false;
-            piece.Settle = new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion);
+            Place(piece, new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion));
+            Cascade(piece);
+            return true;
+        }
+
+        private void Place(TablePiece piece, PieceSettle settle)
+        {
+            piece.Settle = settle;
             piece.Placed = true;
             piece.Move = null;
             piece.Position = piece.Target;
@@ -235,8 +275,124 @@ namespace Glasswright.Core.Bench.Table
                 Complete = true;
                 Completed?.Invoke();
             }
+        }
+
+        /// <summary>
+        /// A peça de um bloco encaixou: o resto do bloco vai direto ao lugar, do alvo mais perto ao mais longe, cada
+        /// um ,045 s depois do anterior (HTML: ftq_cascata, colocarDireto). O bloco acaba; quem ainda não pode
+        /// encaixar fica solto.
+        /// </summary>
+        private void Cascade(TablePiece piece)
+        {
+            if (piece.Cluster is not int cluster) return;
+            var others = _pieces.Where(q => q != piece && q.Cluster == cluster && !q.Placed)
+                .OrderBy(q => Polygons.Hypot(q.Target.x - piece.Target.x, q.Target.y - piece.Target.y)).ToList();
+            piece.Cluster = null;
+            var step = _setup.ReducedMotion ? 0 : CascadeStep;
+            for (var k = 0; k < others.Count; k++)
+            {
+                var q = others[k];
+                q.Cluster = null;
+                if (!CanPlace(q)) continue;
+                // HTML: colocarDireto: de frente, sem giro, ângulo na volta inteira mais perto.
+                q.Rotation = 0;
+                q.Back = false;
+                q.Angle = math.floor(q.Angle / (2 * math.PI_DBL) + .5) * (2 * math.PI_DBL);
+                Place(q, new PieceSettle(q.Position, q.Angle, _setup.ReducedMotion, (k + 1) * step));
+            }
+        }
+
+        /// <summary>As peças soltas do bloco da peça, ou só ela (HTML: ftq_membros).</summary>
+        public IReadOnlyList<TablePiece> Members(TablePiece piece)
+        {
+            if (piece == null) return Array.Empty<TablePiece>();
+            if (piece.Cluster is not int cluster) return new[] { piece };
+            return _pieces.Where(q => q.Cluster == cluster && !q.Placed).ToList();
+        }
+
+        /// <summary>
+        /// Desfaz o bloco da peça: as outras se afastam 10 px dela em ,18 s (HTML: Shift + clique duplo,
+        /// ftq_desfazerBloco). Devolve se havia bloco.
+        /// </summary>
+        public bool BreakCluster(TablePiece piece)
+        {
+            if (piece?.Cluster == null) return false;
+            var members = Members(piece);
+            foreach (var m in members) m.Cluster = null;
+            if (_setup.ReducedMotion) return true;
+            foreach (var m in members)
+            {
+                if (m == piece) continue;
+                var d = m.Position - piece.Position;
+                var len = Polygons.Hypot(d.x, d.y);
+                if (len == 0) len = 1;
+                Move(m, m.Position + d / len * BreakPush, BreakDuration, 0);
+            }
 
             return true;
+        }
+
+        // HTML: ftq_livreParaBloco, sem montes, tapetes nem filtros (D08).
+        private static bool FreeForCluster(TablePiece p) => !p.Placed && !p.Back && !p.Fixed;
+
+        /// <summary>
+        /// As peças soltas grudam nas vizinhas de vidro que estão, com o mesmo giro, a menos da distância de encaixe
+        /// da posição certa em relação a elas (HTML: ftq_unirAoSoltar): o que foi solto anda até a vizinha mais perto,
+        /// e ele, o bloco dela e as que ficaram a menos de 60% dessa distância viram um bloco novo.
+        /// </summary>
+        private void Join(IReadOnlyList<TablePiece> dropped)
+        {
+            if (!_setup.Clusters || Kind == CutKind.Structure || dropped.Count == 0) return;
+            var tol = SnapDistance;
+            var pairs = Pairs(dropped, tol);
+            if (pairs.Count == 0) return;
+            var first = pairs[0];
+            foreach (var r in dropped) r.Position += first.shift;
+            var cluster = ++_lastCluster;
+            var together = new List<TablePiece>(dropped);
+
+            void Add(TablePiece m)
+            {
+                if (!together.Contains(m)) together.Add(m);
+            }
+
+            foreach (var pr in Pairs(dropped, tol))
+                if (pr.d < tol * JoinFactor)
+                    foreach (var m in Members(pr.q))
+                        Add(m);
+            foreach (var m in Members(first.q)) Add(m);
+            foreach (var r in dropped)
+            foreach (var m in Members(r))
+                Add(m);
+            foreach (var m in together) m.Cluster = cluster;
+        }
+
+        private List<(TablePiece q, double2 shift, double d)> Pairs(IReadOnlyList<TablePiece> dropped, double tol)
+        {
+            var pairs = new List<(TablePiece q, double2 shift, double d)>();
+            foreach (var p in dropped)
+            {
+                if (!FreeForCluster(p) || p.IsLead) continue;
+                foreach (var n in p.Shape.Neighbors)
+                {
+                    var q = _pieces[n];
+                    // HTML: q.anim também barra; no porte a peça já está no destino do movimento.
+                    if (q == p || q.IsLead || dropped.Contains(q) || !FreeForCluster(q) || q.Held ||
+                        q.Rotation != p.Rotation || p.Cluster != null && p.Cluster == q.Cluster) continue;
+                    var shift = q.Position - p.Position - RotateQuarter(q.Target - p.Target, p.Rotation);
+                    var d = Polygons.Hypot(shift.x, shift.y);
+                    if (d < tol) pairs.Add((q, shift, d));
+                }
+            }
+
+            return pairs.OrderBy(x => x.d).ToList();
+        }
+
+        // HTML: ftq_rotV, (dx, dy) → (−dy, dx) a cada quarto de volta.
+        private static double2 RotateQuarter(double2 v, int rotation)
+        {
+            for (var k = 0; k < (rotation % 4 + 4) % 4; k++) v = new double2(-v.y, v.x);
+            return v;
         }
 
         /// <summary>
@@ -313,10 +469,20 @@ namespace Glasswright.Core.Bench.Table
             if (piece == null || piece.Placed) return;
             if (Held != null) Drop();
             Held = piece;
-            piece.Held = true;
-            piece.Z = ++MaxZ;
-            piece.Move = null;
-            _grabOffset = piece.Position - world;
+            // HTML: ftq_expandirBloco, a peça pega e depois o resto do bloco na ordem da mesa.
+            _held.Clear();
+            _grabOffsets.Clear();
+            _held.Add(piece);
+            foreach (var m in Members(piece))
+                if (m != piece)
+                    _held.Add(m);
+            foreach (var m in _held)
+            {
+                m.Held = true;
+                m.Z = ++MaxZ;
+                m.Move = null;
+                _grabOffsets.Add(m.Position - world);
+            }
         }
 
         /// <summary>
@@ -328,22 +494,50 @@ namespace Glasswright.Core.Bench.Table
             if (Held == null) return;
             var screen = camera.WorldToScreen(world);
             screen = new double2(math.clamp(screen.x, DragMinX, DragMaxX), math.clamp(screen.y, DragMinY, DragMaxY));
-            Held.Position = camera.ScreenToWorld(screen) + _grabOffset;
+            var at = camera.ScreenToWorld(screen);
+            for (var k = 0; k < _held.Count; k++) _held[k].Position = at + _grabOffsets[k];
         }
 
         /// <summary>
-        /// Solta a peça na mão e tenta encaixá-la; se não encaixa e caiu em cima de outra, sai para o lado (HTML: A6,
-        /// tentarEncaixe e desempilhar). Devolve se encaixou.
+        /// Solta o que está na mão e tenta encaixar: a peça sozinha, ou a do bloco mais perto do alvo, que leva o
+        /// bloco junto. Se nada encaixa, gruda nas vizinhas certas (com a opção dos blocos), e a peça sem bloco que
+        /// caiu em cima de outra sai para o lado (HTML: A6, tentarEncaixe, ftq_encaixarBloco, ftq_unirAoSoltar e
+        /// desempilhar). Devolve se encaixou.
         /// </summary>
         public bool Drop()
         {
-            var piece = Held;
-            if (piece == null) return false;
+            if (Held == null) return false;
+            var dropped = _held.ToList();
             Held = null;
-            piece.Held = false;
-            if (TrySnap(piece)) return true;
-            Unstack(piece);
+            _held.Clear();
+            _grabOffsets.Clear();
+            foreach (var p in dropped) p.Held = false;
+            if (dropped.Count == 1 && TrySnap(dropped[0]) || SnapCluster(dropped)) return true;
+            Join(dropped);
+            foreach (var p in dropped)
+                if (p.Cluster == null)
+                    Unstack(p);
             return false;
+        }
+
+        // HTML: ftq_encaixarBloco, em cada bloco a peça mais perto do alvo que encaixa leva o resto (ftq_cascata).
+        private bool SnapCluster(List<TablePiece> dropped)
+        {
+            var ok = false;
+            var clusters = dropped.Where(p => p.Cluster != null).Select(p => p.Cluster.Value).Distinct().ToList();
+            foreach (var cluster in clusters)
+            {
+                var members = dropped.Where(p => p.Cluster == cluster)
+                    .OrderBy(p => Polygons.Hypot(p.Position.x - p.Target.x, p.Position.y - p.Target.y)).ToList();
+                foreach (var p in members)
+                    if (TrySnap(p))
+                    {
+                        ok = true;
+                        break;
+                    }
+            }
+
+            return ok;
         }
 
         /// <summary>
@@ -353,7 +547,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public bool Unstack(TablePiece piece)
         {
-            if (piece == null || piece.Placed) return false;
+            if (piece == null || piece.Placed || piece.Cluster != null) return false;
             const double o = UnstackCell;
             const int rings = UnstackRings;
             var top = Mask(piece);

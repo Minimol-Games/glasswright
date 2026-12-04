@@ -12,8 +12,9 @@ namespace Glasswright.Bench.Table
     /// (pointerdown, Q7, pointermove, A6): o botão esquerdo (ou A, no cursor) pega a peça sob o ponteiro (ou a até
     /// 14 px de tela) e ela segue esse ponteiro até soltar, quando tenta encaixar; botão direito, R, LB ou RB giram a
     /// peça na mão ou a do ponteiro (o cursor, nos botões do gamepad), a roda (ou gatilhos, pela câmera) com a peça na mão gira no
-    /// máximo a cada 160 ms, e o clique duplo (X no gamepad) vira a peça. O cursor parado é puxado para a peça mais
-    /// perto. Girar e virar seguem as opções da mesa. As ações vêm do mapa Bench, ligadas no Inspector; a mesa vem
+    /// máximo a cada 160 ms, e o clique duplo (X no gamepad) vira a peça; com Shift, o clique duplo desfaz o bloco
+    /// (HTML: ftq_desfazerBloco). Peça de um bloco leva o bloco junto (<see cref="BenchTable.HeldPieces"/>). O cursor
+    /// parado é puxado para a peça mais perto. Girar e virar seguem as opções da mesa. As ações vêm do mapa Bench, ligadas no Inspector; a mesa vem
     /// por <see cref="Init"/>.
     /// </summary>
     public sealed class TablePieceInput : MonoBehaviour
@@ -29,6 +30,7 @@ namespace Glasswright.Bench.Table
         [SerializeField] private InputActionReference _rotate;
         [SerializeField] private InputActionReference _scroll;
         [SerializeField] private InputActionReference _padFlip;
+        [SerializeField] private InputActionReference _clusterModifier;
 
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
@@ -97,6 +99,7 @@ namespace Glasswright.Bench.Table
             yield return _rotate;
             yield return _scroll;
             yield return _padFlip;
+            yield return _clusterModifier;
         }
 
         private void Update()
@@ -121,11 +124,16 @@ namespace Glasswright.Bench.Table
                 _cursor.Model.Attract(_targets, Time.unscaledDeltaTime, _cursor.Pressed);
             }
 
-            // Mouse: pegar, com o clique duplo que vira.
+            // Mouse: pegar, com o clique duplo que vira (com Shift, desfaz o bloco: HTML ftq_desfazerBloco).
             if (Pressed(_press) && mouseOnTable)
             {
                 var world = cam.ScreenToWorld(mouse);
-                if (_timing.Click(time, mouse) && _table.Setup.Flips) changed |= Flip(_table.Held ?? _table.PieceAt(world));
+                if (_timing.Click(time, mouse))
+                {
+                    if (IsHeld(_clusterModifier) && _table.BreakCluster(_table.PieceAt(world))) changed = true;
+                    else if (_table.Setup.Flips) changed |= Flip(_table.Held ?? _table.PieceAt(world));
+                }
+
                 if (_table.Held == null) changed |= Grab(world, cam, false);
             }
 
@@ -199,6 +207,8 @@ namespace Glasswright.Bench.Table
 
         private static bool Pressed(InputActionReference a) =>
             a != null && a.action != null && a.action.WasPressedThisFrame();
+
+        private static bool IsHeld(InputActionReference a) => a != null && a.action != null && a.action.IsPressed();
 
         private static bool Released(InputActionReference a) =>
             a != null && a.action != null && a.action.WasReleasedThisFrame();

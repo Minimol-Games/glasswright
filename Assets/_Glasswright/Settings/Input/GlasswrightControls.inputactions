@@ -379,6 +379,16 @@
                     "interactions": "",
                     "initialStateCheck": false,
                     "priority": 0
+                },
+                {
+                    "name": "ClusterModifier",
+                    "type": "Button",
+                    "id": "ebd2f94e-c91a-47ea-bfb8-ae9b86a0f037",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
                 }
             ],
             "bindings": [
@@ -621,6 +631,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "RotatePiece",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "568ebf01-5290-4772-9c7a-5d113bc1dbbd",
+                    "path": "<Keyboard>/shift",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "ClusterModifier",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

@@ -19,13 +19,17 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Quanto a escala cai no quique (HTML: .02).</summary>
         public const double BounceDepth = .02;
 
-        public PieceSettle(double2 from, double fromAngle, bool reducedMotion)
+        public PieceSettle(double2 from, double fromAngle, bool reducedMotion, double delay = 0)
         {
+            Delay = delay;
             From = from;
             FromAngle = fromAngle;
             Pull = reducedMotion ? 0 : PullTime;
             Bounce = reducedMotion ? 0 : BounceTime;
         }
+
+        /// <summary>Segundos antes de começar, na cascata de um bloco (HTML: settle.t = −atraso).</summary>
+        public double Delay { get; }
 
         /// <summary>Onde a peça estava ao encaixar (HTML: x0, y0).</summary>
         public double2 From { get; }
