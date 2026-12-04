@@ -38,6 +38,8 @@ namespace Glasswright.Bench.Table
         private static readonly int PlacedLeadId = Shader.PropertyToID("_PlacedLead");
         private static readonly int LeadId = Shader.PropertyToID("_Lead");
         private static readonly int FeltsId = Shader.PropertyToID("_Felts");
+        private static readonly int BoxId = Shader.PropertyToID("_Box");
+        private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
 
@@ -75,6 +77,7 @@ namespace Glasswright.Bench.Table
         private LeadStripArt _leadArt;
         private RenderTexture _leadLayer;
         private bool _leadDirty;
+        private double _glassBoxOpen = 1;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
         private bool _artDirty, _layersDirty, _looseDirty;
@@ -114,6 +117,23 @@ namespace Glasswright.Bench.Table
         /// <summary>As tiras de chumbo encaixadas, pelo índice do painel.</summary>
         public IReadOnlyList<int> PlacedLead => _placedLead;
 
+        /// <summary>
+        /// Quanto a caixa de vidros do corte de estrutura está aberta, 0–1 (HTML: caixaAberta): abaixo de 1 a mesa
+        /// desenha o fundo da caixa e, sobre as soltas paradas, a tampa que some e sobe enquanto ela abre. 1 (o
+        /// padrão) é a caixa fora da mesa.
+        /// </summary>
+        public double GlassBoxOpen
+        {
+            get => _glassBoxOpen;
+            set
+            {
+                var open = math.saturate(value);
+                if (open == _glassBoxOpen) return;
+                _glassBoxOpen = open;
+                _looseDirty = true;
+            }
+        }
+
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
         public IReadOnlyList<double4> Felts => _felts;
 
@@ -141,6 +161,7 @@ namespace Glasswright.Bench.Table
             _placedLead.Clear();
             _loose.Clear();
             _felts.Clear();
+            _glassBoxOpen = 1;
         }
 
         /// <summary>Encaixa a tira de chumbo <paramref name="index"/> (HTML: enc = true; entra na camada do chumbo).</summary>
@@ -200,6 +221,7 @@ namespace Glasswright.Bench.Table
             _placedLead.Clear();
             _loose.Clear();
             _felts.Clear();
+            _glassBoxOpen = 1;
         }
 
         /// <summary>
@@ -224,6 +246,9 @@ namespace Glasswright.Bench.Table
             var light = Mathf.Floor(_tableLight * 20 + .5f) / 20;
             _props.SetVector(LightId, new Vector4(_lit ? 1 : 0, light, 0, 0));
             _props.SetVector(FeltsId, new Vector4(_felts.Count, 0, 0, 0));
+            var box = GlassBox.Rect;
+            _props.SetVector(BoxId, new Vector4(_glassBoxOpen < 1 ? 1 : 0, 0, 0, 0));
+            _props.SetVector(BoxRectId, new Vector4((float)box.x, (float)box.y, (float)box.z, (float)box.w));
             for (var i = 0; i < _felts.Count; i++)
                 _props.SetVector(FeltIds[i], new Vector4((float)_felts[i].x, (float)_felts[i].y, (float)_felts[i].z,
                     (float)_felts[i].w));
@@ -248,7 +273,7 @@ namespace Glasswright.Bench.Table
 
             _props.SetTexture(SilMaskId, _mask);
             _props.SetTexture(SilHaloId, _halo);
-            var hasLoose = _loose.Count > 0 && _looseLayer != null;
+            var hasLoose = (_loose.Count > 0 || _glassBoxOpen < 1) && _looseLayer != null;
             if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
             _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, 0, 0));
             var hasLead = _placedLead.Count > 0 && _leadLayer != null;
@@ -344,7 +369,7 @@ namespace Glasswright.Bench.Table
 
         private void RenderLoose()
         {
-            if (_loose.Count == 0) return;
+            if (_loose.Count == 0 && _glassBoxOpen >= 1) return;
             if (_looseArt == null)
             {
                 _looseArt = _renderer.RenderLooseArt(_frontLit, _frontUnlit, _glass, _pieces, _quality.Current, _lit);
@@ -368,7 +393,7 @@ namespace Glasswright.Bench.Table
             var view = new double4(cam.Zoom, cam.X, cam.Y, pxr);
             if (!_looseDirty && view.Equals(_looseView)) return;
             _renderer.RenderLooseLayer(_looseLayer, _looseArt, _glass, _pieces, _centers, _loose, cam.Zoom, cam.X,
-                cam.Y, pxr, _leadArt);
+                cam.Y, pxr, _leadArt, _glassBoxOpen);
             _looseView = view;
             _looseDirty = false;
         }

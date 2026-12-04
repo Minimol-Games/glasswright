@@ -46,6 +46,7 @@ namespace Glasswright.Core.Bench.Table
         private readonly List<double4> _felts = new List<double4>();
         private readonly bool _leadless;
         private int _respreads;
+        private double? _opening; // HTML: _abrirCaixa
         private readonly List<TablePiece> _held = new List<TablePiece>();
         private readonly List<double2> _grabOffsets = new List<double2>();
         private int _lastCluster; // HTML: _ftqNG
@@ -81,6 +82,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Todas as peças encaixaram (HTML: cb.completo).</summary>
         public event Action Completed;
 
+        /// <summary>A rede de chumbo do corte de estrutura fechou e o brilho começa a correr (HTML: cb.rede).</summary>
+        public event Action NetworkClosed;
+
+        /// <summary>A caixa de vidros acabou de abrir e o vidro se espalhou (HTML: cb.caixaAberta).</summary>
+        public event Action GlassBoxOpened;
+
         public CutKind Kind { get; }
 
         /// <summary>Escala do desenho no tabuleiro (HTML: s).</summary>
@@ -109,6 +116,11 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Quanto a caixa do vidro do corte de estrutura está aberta, 0–1 (HTML: caixaAberta).</summary>
         public double GlassBoxOpen { get; private set; }
+
+        /// <summary>
+        /// O brilho que corre a rede de chumbo depois que ela fecha, 0–1; −1 antes de a rede fechar (HTML: redeBrilho).
+        /// </summary>
+        public double NetworkShine { get; private set; } = -1;
 
         /// <summary>Todas as peças encaixadas (HTML: completo).</summary>
         public bool Complete { get; private set; }
@@ -172,6 +184,27 @@ namespace Glasswright.Core.Bench.Table
             camera.HomeZoom = HomeZoom;
             camera.BigTableZoom = BigTableZoom;
             if (!loose.All(p => OnScreen(camera, p.Position))) camera.Center(false);
+        }
+
+        /// <summary>
+        /// Avança <paramref name="dt"/> segundos o brilho da rede e a abertura da caixa (HTML: o passo da mesa): o
+        /// brilho anda 1/1,5 por segundo; quando chega a 1, a caixa começa a abrir no mesmo passo e leva ,6 s; aberta, o
+        /// vidro se espalha (<see cref="Respread"/>) e <see cref="GlassBoxOpened"/> avisa.
+        /// </summary>
+        public void AdvanceGlassBox(double dt, TableCamera camera)
+        {
+            if (NetworkShine >= 0 && NetworkShine < 1)
+            {
+                NetworkShine = math.min(1, NetworkShine + dt / GlassBox.ShineDuration);
+                if (NetworkShine >= 1) _opening = 0;
+            }
+            if (_opening == null) return;
+            _opening += dt;
+            GlassBoxOpen = math.saturate(_opening.Value / GlassBox.OpenDuration);
+            if (GlassBoxOpen < 1) return;
+            _opening = null;
+            Respread(camera);
+            GlassBoxOpened?.Invoke();
         }
 
         /// <summary>Abre a caixa do vidro do corte de estrutura e espalha as peças (HTML: caixaAberta ≥ 1 → espalhar).</summary>
@@ -270,6 +303,12 @@ namespace Glasswright.Core.Bench.Table
             piece.Position = piece.Target;
             piece.Angle = 0; // HTML: a encaixada é desenhada com ângulo 0 depois de assentar
             Snapped?.Invoke(piece);
+            // HTML: _checarMarcos, a última tira da rede começa o brilho.
+            if (Kind == CutKind.Structure && piece.IsLead && LeadNetworkComplete && NetworkShine < 0)
+            {
+                NetworkShine = 0;
+                NetworkClosed?.Invoke();
+            }
             if (!Complete && _pieces.All(p => p.Placed))
             {
                 Complete = true;

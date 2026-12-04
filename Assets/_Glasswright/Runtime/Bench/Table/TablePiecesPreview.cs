@@ -12,7 +12,8 @@ namespace Glasswright.Bench.Table
     /// espalhadas como no HTML, que o mouse pega, arrasta, gira, vira e encaixa (<see cref="TablePieceInput"/>), e a
     /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é escolhido no Inspector
     /// (clássico, com as peças figurativas do <see cref="FigureCatalog"/> quando a opção está ligada, radial ou
-    /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro sai da caixa quando a rede fecha).
+    /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro na caixa, que abre depois que a rede
+    /// fecha).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -86,9 +87,17 @@ namespace Glasswright.Bench.Table
 
         private void Update()
         {
-            if (!_dirty) return;
-            _dirty = false;
-            Show();
+            if (_dirty)
+            {
+                _dirty = false;
+                Show();
+            }
+            // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
+            if (_table == null || _rig == null || _table.Kind != CutKind.Structure || _table.GlassBoxOpen >= 1 ||
+                _table.NetworkShine < 0)
+                return;
+            _table.AdvanceGlassBox(Time.deltaTime, _rig.Model);
+            Sync();
         }
 
         /// <summary>Corta o vitral escolhido, abre a mesa (HTML: new C7) e põe as peças na superfície.</summary>
@@ -118,26 +127,22 @@ namespace Glasswright.Bench.Table
         /// <summary>
         /// Leva o estado da mesa à superfície: as encaixadas na camada do vidro e as soltas por ordem de empilhar
         /// (HTML: desenhar, peças sem enc ordenadas por z), com as tiras de chumbo e os feltros do corte de estrutura.
-        /// Quando a rede de chumbo fecha, a caixa do vidro abre e as peças de vidro se espalham (HTML: caixaAberta,
-        /// redeCompleta); enquanto ela está fechada o vidro fica dentro dela e não aparece (a caixa e a tampa ainda
-        /// não são desenhadas).
+        /// O vidro fica no monte dentro da caixa, sob a tampa, até a caixa abrir (HTML: caixaAberta), e a peça na mão
+        /// passa por cima da tampa (HTML: arrastando).
         /// </summary>
         private void Sync()
         {
             if (_table == null || _surface == null) return;
-            if (_table.Kind == CutKind.Structure && _table.GlassBoxOpen < 1 && _table.LeadNetworkComplete &&
-                _rig != null)
-                _table.OpenGlassBox(_rig.Model);
+            _surface.GlassBoxOpen = _table.GlassBoxOpen;
             foreach (var p in _table.Pieces)
             {
                 if (!p.Placed) continue;
                 if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
                 else _surface.Place(p.Shape.SourceIndex);
             }
-            var boxed = _table.GlassBoxOpen < 1;
             _surface.SetFelts(_table.Felts);
-            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed && (p.IsLead || !boxed)).OrderBy(p => p.Z)
-                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead)));
+            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed).OrderBy(p => p.Z)
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held)));
         }
     }
 }

@@ -350,7 +350,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         public IEnumerator Preview_StructureCut_LeadFirstThenTheGlassBoxOpens()
         {
             // HTML: no corte de estrutura as tiras de chumbo vêm primeiro, sobre os feltros (_feltroSob); o vidro fica
-            // na caixa (caixaAberta 0) até a rede fechar (redeCompleta), e então a caixa abre e as peças se espalham.
+            // no monte dentro da caixa, sob a tampa (caixaAberta 0), até a rede fechar (redeCompleta); o brilho corre
+            // 1,5 s, a caixa abre em ,6 s e as peças se espalham.
             yield return LoadScene();
             var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
             var surface = Object.FindAnyObjectByType<TableSurface>();
@@ -362,8 +363,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.Greater(leads.Count, 0);
             Assert.Greater(surface.Felts.Count, 0, "feltros sob as tiras");
             Assert.AreEqual(table.Felts.Count, surface.Felts.Count);
-            Assert.IsTrue(surface.Loose.All(l => l.IsLead), "o vidro fica na caixa");
-            Assert.AreEqual(leads.Count, surface.Loose.Count);
+            Assert.AreEqual(0, surface.GlassBoxOpen, "a caixa fechada na mesa");
+            Assert.AreEqual(table.Pieces.Count, surface.Loose.Count, "as tiras e o vidro na caixa");
 
             // Todas as tiras menos uma no lugar pela mesa; a última com o mouse, por um ponto da própria tira.
             var cam = _rig.Model;
@@ -392,7 +393,14 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(piece.Placed, "a tira encaixou");
             CollectionAssert.AreEquivalent(leads.Select(p => p.Shape.SourceIndex), surface.PlacedLead);
             Assert.IsTrue(table.LeadNetworkComplete);
-            Assert.AreEqual(1, table.GlassBoxOpen, "a rede fechou e a caixa abriu");
+            Assert.GreaterOrEqual(table.NetworkShine, 0, "o brilho da rede começou");
+            Assert.Less(surface.GlassBoxOpen, 1, "a caixa ainda fechada");
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (table.GlassBoxOpen < 1 && Time.realtimeSinceStartupAsDouble - start < 5) yield return null;
+            Assert.AreEqual(1, table.GlassBoxOpen, "a caixa abriu");
+            Assert.GreaterOrEqual(Time.realtimeSinceStartupAsDouble - start, 1.5, "depois do brilho da rede");
+            yield return null;
+            Assert.AreEqual(1, surface.GlassBoxOpen);
             Assert.AreEqual(table.Pieces.Count(p => !p.IsLead && !p.Placed), surface.Loose.Count, "o vidro na mesa");
             Assert.IsTrue(surface.Loose.All(l => !l.IsLead));
         }

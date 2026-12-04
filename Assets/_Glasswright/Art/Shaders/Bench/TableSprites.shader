@@ -5,6 +5,8 @@
 // Mix monta a arte "mistura" das peças fora do tabuleiro (HTML: ftq_mix): a apagada e, por cima, a acesa com ,4.
 // LeadHalf e LeadRelief fazem o relevo da camada das tiras de chumbo encaixadas (HTML: gwGerarChumbo): a camada em
 // meia resolução (desfocada depois pelo WindowArtBack) e a composição da sombra deslocada, da camada e do realce.
+// BoxLid desenha a tampa da caixa de vidros do corte de estrutura (HTML: _desenharCaixaVidros "tampa") na camada das
+// soltas, depois das peças paradas e antes da arrastada.
 Shader "Glasswright/Bench/TableSprites"
 {
     Properties
@@ -26,6 +28,9 @@ Shader "Glasswright/Bench/TableSprites"
     float _LitFloor;
     float4 _LeadRelief;    // xy: deslocamento da sombra (px da camada); zw: deslocamento do realce (px inteiros)
     float4 _LeadHalfScale; // xy: px da fonte por px do destino entre a camada e a meia resolução
+    float4 _Lid;           // x: opacidade da tampa, y: quanto ela subiu (px da mesa)
+    float4 _LidCam;        // x: zoom, yz: deslocamento da câmera (px lógicos), w: px do canvas por px lógico
+    float4 _BoxRect;       // a caixa de vidros: x, y, largura, altura (px da mesa)
     CBUFFER_END
 
     struct Attributes
@@ -145,6 +150,35 @@ Shader "Glasswright/Bench/TableSprites"
         float4 m = l * _LitFloor + u * (1 - l.a * _LitFloor);
         return float4(m.a > 0 ? m.rgb / m.a : 0, m.a); // alfa reto, como as outras texturas da arte
     }
+    // Distância com sinal do ponto p ao retângulo arredondado r (x, y, largura, altura) de raio radius.
+    float SdRoundRect(float2 p, float4 r, float radius)
+    {
+        float2 q = abs(p - (r.xy + r.zw / 2)) - (r.zw / 2 - radius);
+        return length(max(q, 0)) + min(max(q.x, q.y), 0) - radius;
+    }
+
+    // HTML: _desenharCaixaVidros "tampa": com globalAlpha 1 − K2(r) e subida K2(r)·40, quatro ripas de raio 5, 8 px
+    // para dentro dos lados, a partir de 18 px do topo, cada uma (h − 36)/4 − 14 de altura, #62442F e #6A4A36
+    // alternadas, com o traço #2A1C14 de 2 px. Cada fill e cada stroke leva o alfa à parte, como no canvas.
+    float4 BoxLidFrag(Varyings i) : SV_Target
+    {
+        float aa = 1 / (_LidCam.x * _LidCam.w);
+        float2 p = (i.canvasPos / _LidCam.w - _LidCam.yz) / _LidCam.x + float2(0, _Lid.y);
+        float4 b = _BoxRect;
+        float step = (b.w - 36) / 4;
+        float4 o = 0;
+        for (int k = 0; k < 4; k++)
+        {
+            float d = SdRoundRect(p, float4(b.x + 8, b.y + 18 + k * step, b.z - 16, step - 14), 5);
+            float3 fill = ((k & 1) ? float3(106, 74, 54) : float3(98, 68, 47)) / 255;
+            float a = _Lid.x * saturate(.5 - d / aa);
+            o = o * (1 - a) + float4(fill * a, a);
+            a = _Lid.x * saturate(.5 - (abs(d) - 1) / aa);
+            o = o * (1 - a) + float4(float3(42, 28, 20) / 255 * a, a);
+        }
+        return o;
+    }
+
     ENDHLSL
 
     SubShader
@@ -189,6 +223,16 @@ Shader "Glasswright/Bench/TableSprites"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment LeadReliefFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "BoxLid"
+            Blend One OneMinusSrcAlpha
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment BoxLidFrag
             ENDHLSL
         }
     }
