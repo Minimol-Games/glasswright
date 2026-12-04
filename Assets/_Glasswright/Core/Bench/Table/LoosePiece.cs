@@ -5,13 +5,14 @@ namespace Glasswright.Core.Bench.Table
     /// <summary>
     /// D13 · uma peça solta na mesa: o índice no corte, o centro em px da mesa, o ângulo em radianos e se está virada
     /// (HTML: peca.x, peca.y, peca.ang, peca.verso). Uma tira de chumbo do corte de estrutura tem o índice do painel
-    /// (HTML: tipo "chumbo").
+    /// (HTML: tipo "chumbo"). A peça na mão é desenhada por cima da tampa da caixa de vidros (HTML: arrastando).
     /// </summary>
     public readonly struct LoosePiece
     {
-        public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false)
+        public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false)
         {
             IsLead = lead;
+            Held = held;
             Index = index;
             Position = position;
             Angle = angle;
@@ -28,5 +29,8 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>É uma tira de chumbo: <see cref="Index"/> é o painel do corte, não a peça de vidro.</summary>
         public bool IsLead { get; }
+
+        /// <summary>Está na mão, sendo arrastada (HTML: arrastando).</summary>
+        public bool Held { get; }
     }
 }
