@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using Glasswright.Core.Bench.Cuts;
 using Unity.Mathematics;
 
@@ -16,6 +17,8 @@ namespace Glasswright.Core.Bench.Table
             IReadOnlyList<int> neighbors = null, bool border = false)
         {
             Border = border;
+            // HTML: it, area: no vidro a soma de Fa dos polígonos; na tira de chumbo, a caixa bruta · ,2.
+            Area = isLead ? rawBounds.z * rawBounds.w * .2 : paths.Sum(HtmlArea);
             Index = index;
             IsLead = isLead;
             SourceIndex = sourceIndex;
@@ -58,6 +61,18 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Largura do chumbo do vitral (HTML: v.largura_chumbo); 0 no vidro.</summary>
         public double LeadWidth { get; }
+
+        /// <summary>Área da peça em px² do desenho, para a arrumação em grade (HTML: area).</summary>
+        public double Area { get; }
+
+        // HTML: Fa, a fórmula dos trapézios a partir da aresta (último, primeiro). A ordem das contas importa: áreas
+        // iguais no HTML decidem pela ordem das peças na arrumação em grade (sort estável).
+        private static double HtmlArea(double2[] e)
+        {
+            double a = 0;
+            for (int o = 0, t = e.Length - 1; o < e.Length; t = o++) a += (e[t].x + e[o].x) * (e[t].y - e[o].y);
+            return math.abs(a / 2);
+        }
 
         /// <summary>Peça de vidro que toca a borda do vitral (HTML: borda); falso nas tiras.</summary>
         public bool Border { get; }

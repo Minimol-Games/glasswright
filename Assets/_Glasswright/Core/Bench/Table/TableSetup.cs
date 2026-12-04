@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using Unity.Mathematics;
+
 namespace Glasswright.Core.Bench.Table
 {
     /// <summary>
@@ -65,5 +68,11 @@ namespace Glasswright.Core.Bench.Table
         /// padrão "desligado").
         /// </summary>
         public bool RadialFocus { get; set; }
+
+        /// <summary>
+        /// Só para os testes: as máscaras de 10 px de cada peça (por índice) que a arrumação em grade usa no lugar de
+        /// <see cref="TablePieceMask"/>, para conferir a grade com as células do canvas do HTML (Docs/desvios.md, D04).
+        /// </summary>
+        internal IReadOnlyList<List<int2>> GridMasks { get; set; }
     }
 }

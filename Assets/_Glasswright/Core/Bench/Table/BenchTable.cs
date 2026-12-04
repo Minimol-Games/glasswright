@@ -33,6 +33,13 @@ namespace Glasswright.Core.Bench.Table
         private const double BoundsSlack = 12; // HTML: $5, a caixa da peça mais 12 px do desenho
         private const double NearRadius = 14; // HTML: gw103_pecaPerto, 14 px de tela
         private const double UnstackCell = 6; // HTML: desempilhar, o = 6
+
+        // HTML: _espalharColunas sem casa: zCasa = ,6 e _layout com C2(7); a grade Qc = { C: 10, OX: −800, OY: −480,
+        // GW: 360, GH: 216 } e 400 tentativas por peça.
+        private const double GridHomeZoom = .6;
+        private const uint GridSeed = 7;
+        private const double GridCell = 10, GridOriginX = -800, GridOriginY = -480;
+        private const int GridWidth = 360, GridHeight = 216, GridTries = 400;
         private const int UnstackRings = 26; // HTML: desempilhar, i = 26
         private const double UnstackDuration = .22; // HTML: mover(a, x, M, .22)
         private const double JoinFactor = .6; // HTML: ftq_unirAoSoltar, achar().filter(x => x.d < tol·.6)
@@ -704,6 +711,104 @@ namespace Glasswright.Core.Bench.Table
 
         private static long Key(int x, int y) => (long)x * 4096 + y;
 
+        /// <summary>
+        /// HTML: _layout. Na grade livre (<see cref="FreeGrid"/>), cada peça, da maior para a menor, tenta 400 pontos
+        /// sorteados nas zonas e fica no de menor custo da máscara (célula livre 0, ocupada 1, fora das zonas 3, tabuleiro
+        /// 6, fora da grade 8), parando no primeiro sem custo; o lugar escolhido é marcado com uma célula de folga.
+        /// </summary>
+        private void Layout(IList<TablePiece> pieces, CutRandom o, IReadOnlyList<ScatterZone> zones, bool animate)
+        {
+            var grid = FreeGrid(zones);
+            const double l = GridCell;
+            List<int2> MaskOf(TablePiece p) => _setup.GridMasks?[p.Shape.Index] ?? TablePieceMask.Cells(p, BoardScale, l);
+
+            void Mark(List<int2> mask, int cx, int cy)
+            {
+                foreach (var c in mask)
+                {
+                    int v = c.x + cx, s = c.y + cy;
+                    for (var dz = -1; dz <= 1; dz++)
+                    for (var dc = -1; dc <= 1; dc++)
+                    {
+                        int e = v + dc, w = s + dz;
+                        if (e >= 0 && w >= 0 && e < GridWidth && w < GridHeight && grid[w * GridWidth + e] == 0)
+                            grid[w * GridWidth + e] = 1;
+                    }
+                }
+            }
+
+            var included = new HashSet<TablePiece>(pieces);
+            foreach (var y in _pieces)
+                if (!included.Contains(y) && !y.Placed)
+                    Mark(MaskOf(y), JsRound((y.Position.x - GridOriginX) / l),
+                        JsRound((y.Position.y - GridOriginY) / l));
+
+            int[] cost = { 0, 1, 2, 3, 6 };
+            foreach (var y in pieces.OrderByDescending(p => p.Shape.Area).ToList())
+            {
+                var mask = MaskOf(y);
+                int2? best = null;
+                var bestCost = int.MaxValue;
+                for (var z = 0; z < GridTries; z++)
+                {
+                    var r = zones[o.NextInt(zones.Count)].Rect;
+                    var e = JsRound((r.x + o.Next() * r.z - GridOriginX) / l);
+                    var w = JsRound((r.y + o.Next() * r.w - GridOriginY) / l);
+                    var b = 0;
+                    foreach (var c in mask)
+                    {
+                        int px = c.x + e, py = c.y + w;
+                        if (px < 0 || py < 0 || px >= GridWidth || py >= GridHeight)
+                        {
+                            b += 8;
+                            continue;
+                        }
+
+                        b += cost[grid[py * GridWidth + px]];
+                        if (b >= bestCost) break;
+                    }
+
+                    if (b >= bestCost) continue;
+                    bestCost = b;
+                    best = new int2(e, w);
+                    if (b == 0) break;
+                }
+
+                if (best == null) continue;
+                Mark(mask, best.Value.x, best.Value.y);
+                var to = new double2(best.Value.x * l + GridOriginX, best.Value.y * l + GridOriginY);
+                if (animate) Move(y, to, PieceMove.DefaultDuration, 0);
+                else y.Position = to;
+            }
+        }
+
+        /// <summary>
+        /// HTML: _gradeLivre, a grade de 10 px que cobre a mesa (Qc): 3 fora das zonas, 0 dentro, 4 no tabuleiro com 8
+        /// px de recuo. Os tapetes dos montes (que também valem 4) vêm com os montes (D08).
+        /// </summary>
+        private static byte[] FreeGrid(IReadOnlyList<ScatterZone> zones)
+        {
+            var g = new byte[GridWidth * GridHeight];
+            for (var k = 0; k < g.Length; k++) g[k] = 3;
+
+            void Fill(double4 r, byte value, bool onlyOutside)
+            {
+                int y0 = math.max(0, (int)math.floor((r.y - GridOriginY) / GridCell));
+                int y1 = math.min(GridHeight, (int)math.ceil((r.y + r.w - GridOriginY) / GridCell));
+                int x0 = math.max(0, (int)math.floor((r.x - GridOriginX) / GridCell));
+                int x1 = math.min(GridWidth, (int)math.ceil((r.x + r.z - GridOriginX) / GridCell));
+                for (var h = y0; h < y1; h++)
+                for (var x = x0; x < x1; x++)
+                    if (!onlyOutside || g[h * GridWidth + x] == 3)
+                        g[h * GridWidth + x] = value;
+            }
+
+            foreach (var z in zones) Fill(z.Rect, 0, true);
+            var j = TableLayout.Board;
+            Fill(new double4(j.x + 8, j.y + 8, j.z - 16, j.w - 16), 4, false);
+            return g;
+        }
+
         private static int JsRound(double v) => (int)math.floor(v + .5);
 
         /// <summary>Termina movimentos e assentares em curso (HTML: GWflush, por corte).</summary>
@@ -848,9 +953,15 @@ namespace Glasswright.Core.Bench.Table
         private void SpreadColumns(IList<TablePiece> pieces, bool animate)
         {
             var home = ChooseHome(pieces.ToList());
-            // HTML: sem casa, zCasa = ,6 e _layout (grade com máscaras). Não acontece ao abrir nenhuma mesa do jogo
-            // (verificado em todos os vitrais, cortes e tamanhos); fica para os montes (D08).
-            if (home == null) throw new NotSupportedException("As peças não cabem nas faixas livres da mesa.");
+            if (home == null)
+            {
+                // HTML: sem casa nas faixas livres, zCasa = ,6 e a arrumação em grade com C2(7) nas zonas a ,6.
+                HomeZoom = GridHomeZoom;
+                BigTableZoom = null;
+                Layout(pieces, new CutRandom(GridSeed), TableScatter.WorldZones(GridHomeZoom, _setup,
+                    Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile), animate);
+                return;
+            }
             HomeZoom = home.Zoom;
             BigTableZoom = home.BigTableZoom;
             var order = home.Positions
