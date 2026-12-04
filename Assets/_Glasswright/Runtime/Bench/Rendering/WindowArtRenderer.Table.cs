@@ -30,7 +30,8 @@ namespace Glasswright.Bench.Rendering
         public const double MaxLayerQuality = 3;
 
         // Passes do TableMask (ordem no .shader).
-        private const int MaskCoverageR = 0, MaskCoverageG = 1, MaskCoverageAll = 2, MaskBlur = 3, MaskBlurG = 4;
+        private const int MaskCoverageR = 0, MaskCoverageG = 1, MaskCoverageAll = 2, MaskBlur = 3, MaskBlurG = 4,
+            MaskCoverageB = 5;
 
         // HTML: _desenharTabuleiro, setLineDash([12, 7]) e lineWidth 1.6; _sombrasTabuleiro, shadowBlur 40 · o.
         private const double DashOn = 12, DashOff = 7, SilhouetteStroke = 1.6, HaloBlur = 40 * HaloScale;

@@ -169,6 +169,36 @@ namespace Glasswright.Core.Bench.Table
             }
         }
 
+        /// <summary>Alfa das peças dos anéis fora do foco no radial (HTML: _desenharPeca, b = ,32).</summary>
+        public const double UnfocusedRingFade = .32;
+
+        /// <summary>Alfa máximo do vidro do corte de estrutura antes de a caixa abrir (HTML: esmaecida, b ≤ ,45).</summary>
+        public const double BoxedGlassFade = .45;
+
+        /// <summary>
+        /// O alfa com que a peça é desenhada (HTML: _desenharPeca, b): 1 encaixada; ,32 no radial com foco
+        /// (<see cref="TableSetup.RadialFocus"/>) se o anel vem depois do ativo; no máximo ,45 no vidro do corte de
+        /// estrutura enquanto a rede não fecha e a caixa não abre (esmaecida). Os filtros da bancada (borda, cantos,
+        /// chumbo) entram com as ferramentas (D08).
+        /// </summary>
+        public double PieceFade(TablePiece piece) =>
+            PieceFade(piece, Kind == CutKind.Radial && _setup.RadialFocus ? ActiveRing : -1);
+
+        /// <summary>
+        /// <see cref="PieceFade(TablePiece)"/> com o anel ativo já calculado (<see cref="ActiveRing"/>), para várias
+        /// peças no mesmo quadro (HTML: _anelFoco, calculado uma vez por desenhar).
+        /// </summary>
+        public double PieceFade(TablePiece piece, int activeRing)
+        {
+            if (piece.Placed) return 1;
+            var b = 1.0;
+            if (Kind == CutKind.Radial && _setup.RadialFocus && (piece.Shape.Ring ?? 0) > activeRing)
+                b = UnfocusedRingFade;
+            if (Kind == CutKind.Structure && !piece.IsLead && !(LeadNetworkComplete && GlassBoxOpen >= 1))
+                b = math.min(b, BoxedGlassFade);
+            return b;
+        }
+
         /// <summary>
         /// Espalha de novo as peças soltas em volta do tabuleiro, com outra arrumação a cada vez (HTML: espalhar).
         /// Centraliza a câmera se alguma peça ficar fora da tela.
