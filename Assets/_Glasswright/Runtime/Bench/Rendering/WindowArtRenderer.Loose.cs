@@ -20,9 +20,9 @@ namespace Glasswright.Bench.Rendering
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
             SourceBack = 4, SourceFront = 5;
 
-        private static readonly int[] SrcIds = Enumerable.Range(0, 6).Select(i => Shader.PropertyToID("_Src" + i))
+        private static readonly int[] SrcIds = Enumerable.Range(0, 7).Select(i => Shader.PropertyToID("_Src" + i))
             .ToArray();
-        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 6)
+        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 7)
             .Select(i => Shader.PropertyToID("_SrcSize" + i)).ToArray();
         private static readonly int MixLitId = Shader.PropertyToID("_MixLit");
         private static readonly int MixUnlitId = Shader.PropertyToID("_MixUnlit");
@@ -74,11 +74,12 @@ namespace Glasswright.Bench.Rendering
         /// Desenha em <paramref name="target"/> (a tela lógica com <paramref name="pixelRatio"/> px por px, alfa
         /// pré-multiplicado, transparente onde não há peça) as peças soltas <paramref name="loose"/>, na ordem da lista
         /// (de baixo para cima), vistas pela câmera (<paramref name="zoom"/>, <paramref name="camX"/>,
-        /// <paramref name="camY"/>). <paramref name="centers"/> é o centro de cada peça no desenho.
+        /// <paramref name="camY"/>). <paramref name="centers"/> é o centro de cada peça no desenho. As tiras de chumbo
+        /// soltas (<see cref="LoosePiece.IsLead"/>) saem da folha de <paramref name="lead"/>.
         /// </summary>
         public void RenderLooseLayer(RenderTexture target, LoosePieceArt art, StainedGlass glass,
             IReadOnlyList<CutPiece> pieces, IReadOnlyList<double2> centers, IReadOnlyList<LoosePiece> loose,
-            double zoom, double camX, double camY, double pixelRatio)
+            double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null)
         {
             if (_sprites == null) throw new InvalidOperationException("WindowArtStyle sem o shader das peças soltas.");
             var s = PieceSpriteLayout.BoardScale(glass);
@@ -89,6 +90,15 @@ namespace Glasswright.Bench.Rendering
             foreach (var piece in loose)
             {
                 var i = piece.Index;
+                if (piece.IsLead)
+                {
+                    if (lead == null) continue;
+                    draws.Clear();
+                    LoosePieceDraws.Add(draws, piece, lead.Layouts[i], lead.Centers[i], s, q, art.Lit, camera);
+                    foreach (var d in draws) mesh.Quad(d, lead.Slot(i), SourceLead);
+                    continue;
+                }
+
                 var sprite = PieceSpriteLayout.For(glass, pieces[i], q);
                 draws.Clear();
                 LoosePieceDraws.Add(draws, piece, sprite, centers[i], s, q, art.Lit, camera);
@@ -133,6 +143,7 @@ namespace Glasswright.Bench.Rendering
                     cmd.SetGlobalTexture(SrcIds[i], sources[i]);
                     cmd.SetGlobalVector(SrcSizeIds[i], new Vector4(sources[i].width, sources[i].height));
                 }
+                BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
                 if (built.vertexCount > 0) cmd.DrawMesh(built, Matrix4x4.identity, _sprites, 0, SpritesPass);
                 Resolve(cmd, msaa, target);
                 Graphics.ExecuteCommandBuffer(cmd);

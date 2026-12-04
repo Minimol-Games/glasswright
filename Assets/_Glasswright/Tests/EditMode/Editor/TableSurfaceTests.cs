@@ -18,8 +18,9 @@ namespace Glasswright.Editor.Tests
     /// contra o _desenharFundo do HTML em Tests/Golden/bench-table (960 × 540, pxr 0,5, tirado por
     /// Tools/extract/extract-bench-table.mjs), e a mesa com a silhueta e as peças encaixadas contra o desenhar em
     /// Tests/Golden/bench-pieces (Tools/extract/extract-bench-pieces.mjs), e as peças soltas contra
-    /// Tests/Golden/bench-loose (Tools/extract/extract-bench-loose.mjs). A paridade é por média: a madeira reduzida
-    /// pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
+    /// Tests/Golden/bench-loose (Tools/extract/extract-bench-loose.mjs), e as tiras de chumbo e os feltros do corte de
+    /// estrutura contra Tests/Golden/bench-lead (Tools/extract/extract-bench-lead.mjs). A paridade é por média: a
+    /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
     {
@@ -27,6 +28,7 @@ namespace Glasswright.Editor.Tests
         private const string GoldenDir = "Assets/_Glasswright/Tests/Golden/bench-table";
         private const string PiecesGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-pieces";
         private const string LooseGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-loose";
+        private const string LeadGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-lead";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
@@ -162,6 +164,58 @@ namespace Glasswright.Editor.Tests
 
                 var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
                 expected.LoadImage(File.ReadAllBytes($"{LooseGoldenDir}/{name}.png"));
+                ArtComparison.AssertClose(expected, Read(rt), name, PiecesMaxMeanDifference, PiecesMinCloseFraction);
+            }
+            finally
+            {
+                surface.Release();
+                rt.Release();
+                Object.DestroyImmediate(rt);
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [TestCase("v05-tiras-soltas")]
+        [TestCase("v05-rede-metade-perto-apagada")]
+        [TestCase("v05-rede-e-vidro")]
+        public void Render_LeadStrips_MatchesDesenhar(string name)
+        {
+            // Tests/Golden/bench-lead: o corte de estrutura com os feltros, as tiras de chumbo soltas (só o sprite) ou
+            // encaixadas (a camada do chumbo com gwChumboRel) e parte do vidro no lugar; o resto do vidro escondido e a
+            // caixa de vidros aberta. Movimento reduzido, pxr 0,5 e sem a mesa 3D.
+            var c = ((JArray)Golden.File("bench-lead")["cases"]!).First(t => (string)t["name"]! == name);
+            var cam = c["cam"]!;
+            var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
+            var cut = CutGenerator.Generate(glass, CutKind.Structure, (int)c["size"]!);
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var surface = root.GetComponent<TableSurface>();
+            try
+            {
+                var rig = root.GetComponent<TableCameraRig>();
+                SetReducedMotion(rig);
+                rig.Model.Restore((double)cam["z"]!, (double)cam["tx"]!, (double)cam["ty"]!);
+                rig.Model.Tilted = false;
+                surface.Lit = (bool)c["lit"]!;
+                surface.TableLight = (float)c["light"]!;
+                surface.FixedQuality = (double)c["quality"]!;
+                surface.Show(glass, CutKind.Structure, cut.Pieces, cut.Panels);
+                surface.SetFelts(((JArray)c["felts"]!).Select(f => new double4((double)f[0]!, (double)f[1]!,
+                    (double)f[2]!, (double)f[3]!)));
+                foreach (var i in (JArray)c["placedLead"]!) surface.PlaceLead((int)i);
+                foreach (var i in (JArray)c["placed"]!) surface.Place((int)i);
+                surface.SetLoose(((JArray)c["loose"]!).Select(l => new LoosePiece((int)l[0]!,
+                    new double2((double)l[1]!, (double)l[2]!), (double)l[3]!, false, true)));
+                var camera = rig.Camera;
+                camera.scene = root.scene;
+                camera.targetTexture = rt;
+                rig.Apply(rt.width, rt.height);
+                surface.Apply();
+                camera.Render();
+                camera.targetTexture = null;
+
+                var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+                expected.LoadImage(File.ReadAllBytes($"{LeadGoldenDir}/{name}.png"));
                 ArtComparison.AssertClose(expected, Read(rt), name, PiecesMaxMeanDifference, PiecesMinCloseFraction);
             }
             finally

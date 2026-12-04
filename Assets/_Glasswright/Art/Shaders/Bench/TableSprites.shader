@@ -3,6 +3,8 @@
 // fonte em cada vértice. A camada sai em alfa pré-multiplicado, nos bytes sRGB crus como o canvas mistura; os passos
 // vão na ordem do HTML, então a ordem dos triângulos é a ordem do desenho.
 // Mix monta a arte "mistura" das peças fora do tabuleiro (HTML: ftq_mix): a apagada e, por cima, a acesa com ,4.
+// LeadHalf e LeadRelief fazem o relevo da camada das tiras de chumbo encaixadas (HTML: gwGerarChumbo): a camada em
+// meia resolução (desfocada depois pelo WindowArtBack) e a composição da sombra deslocada, da camada e do realce.
 Shader "Glasswright/Bench/TableSprites"
 {
     Properties
@@ -13,13 +15,17 @@ Shader "Glasswright/Bench/TableSprites"
     HLSLINCLUDE
     #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
-    // 0 sombra, 1 espessura, 2 relevo A, 3 relevo B, 4 verso, 5 arte acesa no lugar (máscara do brilho).
+    // 0 sombra, 1 espessura, 2 relevo A, 3 relevo B, 4 verso, 5 arte acesa no lugar (máscara do brilho), 6 folha das
+    // tiras de chumbo. No relevo do chumbo: 0 a camada das tiras, 1 a sombra em meia resolução (pré-multiplicadas).
     TEXTURE2D(_Src0); TEXTURE2D(_Src1); TEXTURE2D(_Src2); TEXTURE2D(_Src3); TEXTURE2D(_Src4); TEXTURE2D(_Src5);
-    float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5; // largura e altura de cada fonte
+    TEXTURE2D(_Src6);
+    float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5, _SrcSize6; // largura e altura de cada fonte
     TEXTURE2D(_MixLit); TEXTURE2D(_MixUnlit);
 
     CBUFFER_START(UnityPerMaterial)
     float _LitFloor;
+    float4 _LeadRelief;    // xy: deslocamento da sombra (px da camada); zw: deslocamento do realce (px inteiros)
+    float4 _LeadHalfScale; // xy: px da fonte por px do destino entre a camada e a meia resolução
     CBUFFER_END
 
     struct Attributes
@@ -78,7 +84,8 @@ Shader "Glasswright/Bench/TableSprites"
         if (index == 2) return BilinearP(_Src2, _SrcSize2.xy, p);
         if (index == 3) return BilinearP(_Src3, _SrcSize3.xy, p);
         if (index == 4) return BilinearP(_Src4, _SrcSize4.xy, p);
-        return BilinearP(_Src5, _SrcSize5.xy, p);
+        if (index == 5) return BilinearP(_Src5, _SrcSize5.xy, p);
+        return BilinearP(_Src6, _SrcSize6.xy, p);
     }
 
     float4 SpriteFrag(Varyings i) : SV_Target
@@ -92,6 +99,42 @@ Shader "Glasswright/Bench/TableSprites"
         float t = saturate(dot(i.uv.zw - i.gradient.xy, d) / max(dot(d, d), 1e-6));
         float g = 1 - abs(2 * t - 1);
         return float4(float3(255, 248, 228) / 255 * g * c.a * alpha, 0);
+    }
+
+    // O pixel p (y para baixo) de uma textura já pré-multiplicada; fora dela é transparente.
+    float4 LoadRaw(Texture2D t, float2 size, int2 p)
+    {
+        int2 s = int2(size);
+        if (any(p < 0) || any(p >= s)) return 0;
+        return LOAD_TEXTURE2D(t, int2(p.x, s.y - 1 - p.y));
+    }
+
+    float4 BilinearRaw(Texture2D t, float2 size, float2 p)
+    {
+        float2 q = p - 0.5;
+        int2 i = int2(floor(q));
+        float2 f = q - i;
+        float4 a = LoadRaw(t, size, i), b = LoadRaw(t, size, i + int2(1, 0));
+        float4 c = LoadRaw(t, size, i + int2(0, 1)), d = LoadRaw(t, size, i + int2(1, 1));
+        return lerp(lerp(a, b, f.x), lerp(c, d, f.x), f.y);
+    }
+
+    // HTML: gwGerarChumbo, drawImage(camada, 0, 0, hw, hh): a camada reduzida, bilinear.
+    float4 LeadHalfFrag(Varyings i) : SV_Target
+    {
+        return BilinearRaw(_Src0, _SrcSize0.xy, i.canvasPos * _LeadHalfScale.xy);
+    }
+
+    // HTML: gwGerarChumbo: a sombra (source-in (6, 3, 1, ,62)) esticada de volta e deslocada (2q, 3q), a camada por
+    // cima e o realce (source-in (255, 250, 236, ,5), destination-out da camada deslocada), tudo pré-multiplicado.
+    float4 LeadReliefFrag(Varyings i) : SV_Target
+    {
+        int2 p = int2(floor(i.canvasPos));
+        float4 layer = LoadRaw(_Src0, _SrcSize0.xy, p);
+        float sa = BilinearRaw(_Src1, _SrcSize1.xy, (i.canvasPos - _LeadRelief.xy) * _LeadHalfScale.xy).a * .62;
+        float4 c = layer + float4(float3(6, 3, 1) / 255 * sa, sa) * (1 - layer.a);
+        float ha = .5 * layer.a * (1 - LoadRaw(_Src0, _SrcSize0.xy, p - int2(_LeadRelief.zw)).a);
+        return float4(float3(255, 250, 236) / 255 * ha, ha) + c * (1 - ha);
     }
 
     float4 MixFrag(Varyings i) : SV_Target
@@ -126,6 +169,26 @@ Shader "Glasswright/Bench/TableSprites"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment MixFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "LeadHalf"
+            Blend One Zero
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment LeadHalfFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "LeadRelief"
+            Blend One Zero
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment LeadReliefFrag
             ENDHLSL
         }
     }

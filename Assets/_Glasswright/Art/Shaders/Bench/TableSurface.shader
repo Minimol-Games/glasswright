@@ -1,7 +1,8 @@
 // D13 · o fundo da mesa (HTML: _desenharFundo) e o que fica deitado nele, num quad que cobre a tela lógica. A conta é
 // a do canvas, nos bytes sRGB: a madeira do tampo (ir) em padrão que acompanha a câmera, a luz do tampo
-// (gwTampoLuz), o tabuleiro (_desenharTabuleiro, extraído em Board_*) com a silhueta do vitral (halo, preenchimento e
-// traço tracejado) e as camadas das peças encaixadas (desenhar: fio de luz, vidro, ftq_bloom e gwBrilhoMesa). As
+// (gwTampoLuz), os feltros sob as tiras de chumbo (_desenharFeltro), o tabuleiro (_desenharTabuleiro, extraído em
+// Board_*) com a silhueta do vitral (halo, preenchimento e traço tracejado) e as camadas das peças encaixadas
+// (desenhar: fio de luz, vidro, ftq_bloom, gwBrilhoMesa e o chumbo com gwChumboRel). As
 // texturas guardam os bytes do HTML (importadas sem sRGB, ou desenhadas pelo WindowArtRenderer); no fim a cor volta
 // a ser linear para o projeto (Linear Color Space), e o framebuffer sRGB grava de novo os mesmos bytes.
 Shader "Glasswright/Bench/TableSurface"
@@ -20,6 +21,12 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _PlacedGlow ("Fio de luz, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Bloom ("Bloom da camada do vidro (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Loose ("Peças soltas, na tela (pré-multiplicada)", 2D) = "clear" {}
+        [NoScaleOffset] _PlacedLead ("Chumbo encaixado com o relevo, pré-multiplicado (J ± 40)", 2D) = "clear" {}
+        _Lead ("Chumbo encaixado: há (0/1)", Vector) = (0, 0, 0, 0)
+        _Felts ("Feltros: quantos (0–3)", Vector) = (0, 0, 0, 0)
+        _Felt0 ("Feltro 0: x, y, largura, altura (px da mesa)", Vector) = (0, 0, 0, 0)
+        _Felt1 ("Feltro 1", Vector) = (0, 0, 0, 0)
+        _Felt2 ("Feltro 2", Vector) = (0, 0, 0, 0)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
         _Sheen ("Brilho: faixas k = −2…1, px da mesa (acima de 1e8 = sem faixa)", Vector) = (1000000000, 1000000000, 1000000000, 1000000000)
@@ -52,6 +59,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedGlow);
             TEXTURE2D(_Bloom); SAMPLER(sampler_Bloom);
             TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
+            TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -60,6 +68,8 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Layers;
             float4 _Sheen;
             float4 _Sheen2;
+            float4 _Lead;
+            float4 _Felts, _Felt0, _Felt1, _Felt2;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -106,6 +116,100 @@ Shader "Glasswright/Bench/TableSurface"
                 return t <= 0 || t >= 1 ? 0 : .075 * (1 - abs(2 * t - 1));
             }
 
+            // Sombra gaussiana de um retângulo arredondado (lower a upper, raio corner, desvio sigma) no ponto p: a
+            // integral exata em x e quatro amostras em y (Evan Wallace, Fast rounded rectangle shadows).
+            float2 Erf2(float2 x)
+            {
+                float2 s = sign(x), a = abs(x);
+                x = 1 + (0.278393 + (0.230389 + 0.078108 * (a * a)) * a) * a;
+                x *= x;
+                return s - s / (x * x);
+            }
+
+            float BoxShadowX(float x, float y, float sigma, float corner, float2 halfSize)
+            {
+                float delta = min(halfSize.y - corner - abs(y), 0);
+                float curved = halfSize.x - corner + sqrt(max(0, corner * corner - delta * delta));
+                float2 integral = .5 + .5 * Erf2((x + float2(-curved, curved)) * (sqrt(.5) / sigma));
+                return integral.y - integral.x;
+            }
+
+            float RoundedBoxShadow(float2 lower, float2 upper, float2 p, float sigma, float corner)
+            {
+                float2 center = (lower + upper) * .5, halfSize = (upper - lower) * .5;
+                p -= center;
+                float low = p.y - halfSize.y, high = p.y + halfSize.y;
+                float start = clamp(-3 * sigma, low, high), end = clamp(3 * sigma, low, high);
+                float step = (end - start) / 4, y = start + step * .5, v = 0;
+                for (int k = 0; k < 4; k++)
+                {
+                    v += BoxShadowX(p.x, p.y - y, sigma, corner, halfSize)
+                        * exp(-y * y / (2 * sigma * sigma)) / (sqrt(2 * PI) * sigma) * step;
+                    y += step;
+                }
+                return v;
+            }
+
+            // O ponto mais perto num trecho reto do contorno: distância e comprimento de arco desde o começo do caminho.
+            void PathSegment(float2 q, float2 a, float2 b, float start, inout float dist, inout float s)
+            {
+                float2 ab = b - a;
+                float len = max(length(ab), 1e-6);
+                float t = clamp(dot(q - a, ab) / (len * len), 0, 1);
+                float dd = length(q - (a + ab * t));
+                if (dd < dist) { dist = dd; s = start + t * len; }
+            }
+
+            // O mesmo num quarto de círculo de centro c e raio r, do ângulo a0 a a0 + pi/2.
+            void PathArc(float2 q, float2 c, float r, float a0, float start, inout float dist, inout float s)
+            {
+                float rel = atan2(q.y - c.y, q.x - c.x) - a0;
+                rel -= 2 * PI * floor(rel / (2 * PI));
+                rel = rel > PI * 1.25 ? 0 : min(rel, PI * .5);
+                float dd = length(q - (c + r * float2(cos(a0 + rel), sin(a0 + rel))));
+                if (dd < dist) { dist = dd; s = start + rel * r; }
+            }
+
+            // Distância de p ao contorno do retângulo arredondado rc (x, y, largura, altura) de raio r e o comprimento
+            // de arco até o ponto mais perto, a partir de (x + r, y) no sentido horário, como o caminho do roundRect.
+            void RoundRectPath(float2 p, float4 rc, float r, out float dist, out float s)
+            {
+                float2 q = p - rc.xy;
+                float w = rc.z, h = rc.w, lw = w - 2 * r, lh = h - 2 * r, arc = .5 * PI * r;
+                dist = 1e9;
+                s = 0;
+                PathSegment(q, float2(r, 0), float2(w - r, 0), 0, dist, s);
+                PathArc(q, float2(w - r, r), r, -.5 * PI, lw, dist, s);
+                PathSegment(q, float2(w, r), float2(w, h - r), lw + arc, dist, s);
+                PathArc(q, float2(w - r, h - r), r, 0, lw + arc + lh, dist, s);
+                PathSegment(q, float2(w - r, h), float2(r, h), lw + 2 * arc + lh, dist, s);
+                PathArc(q, float2(r, h - r), r, .5 * PI, 2 * lw + 2 * arc + lh, dist, s);
+                PathSegment(q, float2(0, h - r), float2(0, r), 2 * lw + 3 * arc + lh, dist, s);
+                PathArc(q, float2(r, r), r, PI, 2 * lw + 3 * arc + 2 * lh, dist, s);
+            }
+
+            // HTML: _desenharFeltro, no canvas do fundo com a câmera: a sombra (0, 0, 0, ,45) com shadowBlur 16 e
+            // shadowOffsetY 6 em px do canvas (a sombra não segue a escala), o retângulo arredondado (raio 16) com o
+            // gradiente #D9CBB0 a #C9B898 de cima para baixo e o tracejado [6, 6] de 1,5 px (120, 96, 64, ,45) 7 px
+            // para dentro, raio 11. world e d são o ponto em px da mesa e do canvas.
+            float3 Felt(float3 c, float4 f, float2 world, float2 d, float2 t, float z, float pxr)
+            {
+                float zp = z * pxr;
+                float2 lower = (f.xy * z + t) * pxr;
+                float2 upper = lower + f.zw * zp;
+                float shadow = RoundedBoxShadow(lower + float2(0, 6), upper + float2(0, 6), d, 8, 16 * zp);
+                c = Over(c, 0, .45 * shadow);
+                float g = saturate((world.y - f.y) / f.w);
+                c = Over(c, lerp(float3(217, 203, 176), float3(201, 184, 152), g) / 255,
+                    RoundRect(world, f, 16, 1 / zp));
+                float dist, s;
+                RoundRectPath(world, float4(f.xy + 7, f.zw - 14), 11, dist, s);
+                float m = s - 12 * floor(s / 12);
+                float dash = m < 6 ? saturate(min(m, 6 - m) * zp + .5) : saturate(.5 - min(m - 6, 12 - m) * zp);
+                float stroke = saturate((.75 - dist) * zp + .5);
+                return Over(c, float3(120, 96, 64) / 255, .45 * stroke * dash);
+            }
+
             float4 Frag(Varyings i) : SV_Target
             {
                 float z = _Cam.x, pxr = _Cam.w;
@@ -129,6 +233,11 @@ Shader "Glasswright/Bench/TableSurface"
                 c = Over(c, g.rgb / 255, g.a / 255);
                 float l = saturate((d.y - size.y * .55) / (size.y * .45));
                 c = Over(c, float3(18, 8, 2) / 255, .16 * l);
+
+                // Os feltros sob as tiras de chumbo (HTML: _desenharFundo, depois da luz do tampo).
+                float2 feltWorld = (canvas - t) / z;
+                for (int fk = 0; fk < (int)_Felts.x; fk++)
+                    c = Felt(c, fk == 0 ? _Felt0 : fk == 1 ? _Felt1 : _Felt2, feltWorld, d, t, z, pxr);
 
                 // Tabuleiro, no mundo da mesa (debaixo da câmera).
                 float2 world = (canvas - t) / z;
@@ -179,9 +288,10 @@ Shader "Glasswright/Bench/TableSurface"
 
                 // As peças encaixadas (HTML: desenhar, depois do fundo, no mundo da câmera).
                 float2 lb = (world - LayerMin) / LayerSize;
-                if (_Layers.x > .5 && all(lb >= 0) && all(lb <= 1))
+                bool inLayers = all(lb >= 0) && all(lb <= 1);
+                float2 luv = ImageUv(lb);
+                if (_Layers.x > .5 && inLayers)
                 {
-                    float2 luv = ImageUv(lb);
                     float4 glow = SAMPLE_TEXTURE2D(_PlacedGlow, sampler_PlacedGlass, luv);
                     c = c * (1 - glow.a * _Layers.y) + glow.rgb * _Layers.y;
                     float4 g = SAMPLE_TEXTURE2D(_PlacedGlass, sampler_PlacedGlass, luv);
@@ -205,6 +315,12 @@ Shader "Glasswright/Bench/TableSurface"
                             + Band(u, _Sheen2.x, _Sheen2.y);
                         c = min(1, c + float3(255, 246, 222) / 255 * a * inside * silFill * _Layers.w);
                     }
+                }
+                if (_Lead.x > .5 && inLayers)
+                {
+                    // gwChumboRel: a camada do chumbo com o relevo, depois do bloom e do brilho.
+                    float4 lead = SAMPLE_TEXTURE2D(_PlacedLead, sampler_PlacedLead, luv);
+                    c = c * (1 - lead.a) + lead.rgb;
                 }
 
                 // As peças soltas (HTML: desenhar, depois das camadas e dos tapetes): a camada na tela, pré-multiplicada.
