@@ -1,0 +1,44 @@
+# Glasswright · Lacunas do HTML para depois do porte
+
+O porte reproduz o HTML v10.3 (`../Ref/26-nova-demo-v10.3.html`), inclusive o que falta nele. Este arquivo junta as features que **o próprio HTML não tem** e que o jogo deve ganhar **depois** do porte. Exemplo: o HTML não tem como separar um bloco de peças pelo gamepad.
+
+Durante o porte, nada daqui é implementado: a regra continua sendo o HTML ([CONVENCOES §1](CONVENCOES.md#1-princípios)). O que diverge do HTML de propósito durante o porte vai para [desvios.md](desvios.md). Aqui fica o que entra depois, como melhoria.
+
+## Como usar
+
+- **Quem acrescenta:** quem achar a lacuna ao portar uma feature, pessoa ou agente, no mesmo PR. Uma linha por lacuna, com o ID da feature do [plano](PORTE-UNITY-PLANO.md#1-inventário-de-features) e onde ela aparece no HTML.
+- **O que entra:** só o que o HTML não faz e o jogo deveria fazer, como acesso pelo gamepad, acessibilidade, atalho que falta, informação que o jogador não tem, ou erro de design. Bug de paridade do porte não entra aqui: ele é um `fix`.
+- **Depois do porte:** cada linha vira uma tarefa (card ou issue), e a coluna **Situação** passa a apontar para ela.
+
+## Controles e gamepad
+
+O gamepad da bancada no HTML (`pointerdown` sintético no cursor) cobre: A pega e solta, X faz o clique duplo (virar), LB/RB giram, Y abre as bandejas, L3 ajusta, R3 mostra contra a luz, LT pinta a seleção, LT/RT e o analógico direito dão zoom, e B/Start fazem o Esc. O resto só existe no teclado e no mouse.
+
+| ID | Lacuna | Onde, no HTML | Proposta | Situação |
+|---|---|---|---|---|
+| D04, A08 | Não dá para separar um bloco de peças pelo gamepad: desfazer o bloco é só Shift + clique duplo | `dblclick` com `shiftKey` → `ftq_desfazerBloco`; o X do gamepad manda `dblclick` sem modificador | Um botão (ou X segurado) que desfaz o bloco sob o cursor, com a dica na barra de botões | Aberta |
+| D11, A08 | Desfazer não tem botão no gamepad: é só a tecla Z (remapeável) | atalho `desfazer: ["KeyZ"]`; nenhum botão do mapa do gamepad chega a ele | Um botão livre do gamepad para desfazer na bancada, com a dica na barra | Aberta |
+| D08, A08 | No gamepad, pôr e tirar uma peça da seleção é só pintar com LT; o Shift/Ctrl + clique (alternar), o retângulo e o laço não têm equivalente | `pointerdown` com `shiftKey`/`ctrlKey` → `ftq_alternarSelecao`; LT → `pintarSelecao` | Alternar a peça sob o cursor com um botão + A, e um modo de retângulo pelo analógico | Aberta |
+| D08, A08 | "Mover a mesa" com Espaço + mouse na peça contra a luz não tem versão no gamepad | `keydown` Espaço durante o contra a luz | Analógico direito arrasta a mesa enquanto R3 está ativo | Aberta |
+
+## Pendências do próprio HTML
+
+As notas da entrega v10.3 (`../Ref/26-nova-demo-v10.3-notas.md`, "Ficou para a próxima") deixaram estes itens da proposta P2 e da oficina sem fazer. Os números são os da proposta `v10.3-proposta.md` do repositório do HTML; o detalhe de cada um está lá.
+
+| ID | Lacuna | Onde | Proposta | Situação |
+|---|---|---|---|---|
+| A04, E11 | Esc duplicado (P2 #4) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| C11 | Pilha de cartas (P2 #6) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| C08 | Fala da visita (P2 #10) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| C09 | Medição num gesto, transição e lupa (P2 #11–13) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| D08 | Borda desde a primeira peça (P2 #16) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| C10, C15 | Pano e martelo (P2 #20–21) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| D13 | Moldura fraca sob as peças (P2 #23) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| D04 | Peça errada volta (P2 #25) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| — | P2 #30, #32 e #33 | Notas v10.3 | Ver a proposta v10.3 | Aberta |
+| C02 | Caixote de retalhos e varas de chumbo novas na oficina | Notas v10.3 | Objetos novos na oficina | Aberta |
+| C03 | A charrete sai pelo portão nas encomendas por carta, mas não nas entregas locais | Notas v10.3 | Mesma saída nas entregas locais | Aberta |
+
+## Histórico
+
+- 04/12/2026 · versão inicial: lacunas de gamepad achadas no porte do D04 e pendências das notas da v10.3.

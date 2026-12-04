@@ -1,6 +1,6 @@
 # Glasswright · Desvios em relação ao HTML
 
-Toda diferença intencional entre o porte e o HTML v10.3 (`../Ref/26-nova-demo-v10.3.html`) entra aqui, com o ID da feature e o motivo (CONVENCOES §1). Desvio que muda o que o jogador vê também vai na seção `## Para o jogador` do PR.
+Toda diferença intencional entre o porte e o HTML v10.3 (`../Ref/26-nova-demo-v10.3.html`) entra aqui, com o ID da feature e o motivo (CONVENCOES §1). Desvio que muda o que o jogador vê também vai na seção `## Para o jogador` do PR. Feature que o próprio HTML não tem e que deve entrar depois do porte vai para [pos-porte.md](pos-porte.md), não para cá.
 
 | ID | Desvio | Motivo | Origem |
 |---|---|---|---|
