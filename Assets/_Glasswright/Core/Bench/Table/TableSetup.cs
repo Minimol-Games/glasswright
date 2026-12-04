@@ -15,6 +15,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Parte das peças chega virada (HTML: mesa.viradas "ligada").</summary>
         public bool Flips { get; set; } = true;
 
+        /// <summary>
+        /// Blocos fora da moldura: vizinhas soltas na posição certa grudam e andam juntas (HTML: mesa.blocos, que vem
+        /// desligada; ligada nos presets Purista e Mestre e na mesa Desafio).
+        /// </summary>
+        public bool Clusters { get; set; }
+
         /// <summary>As peças ficam num monte para a separação à mão (HTML: oficio.separacao "manual").</summary>
         public bool ManualSeparation { get; set; }
 

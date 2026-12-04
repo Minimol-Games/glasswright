@@ -12,7 +12,8 @@ namespace Glasswright.Core.Bench.Table
     public sealed class TablePieceShape
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
-            IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0)
+            IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
+            IReadOnlyList<int> neighbors = null)
         {
             Index = index;
             IsLead = isLead;
@@ -24,6 +25,7 @@ namespace Glasswright.Core.Bench.Table
             Hull = hull;
             HitRadius = hitRadius;
             LeadWidth = leadWidth;
+            Neighbors = neighbors ?? System.Array.Empty<int>();
         }
 
         /// <summary>Posição na lista da mesa (HTML: peca.i).</summary>
@@ -56,6 +58,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Largura do chumbo do vitral (HTML: v.largura_chumbo); 0 no vidro.</summary>
         public double LeadWidth { get; }
 
+        /// <summary>
+        /// As peças de vidro vizinhas no desenho, por índice da mesa (HTML: viz, deslocado pelas tiras de chumbo como
+        /// em ftq_vizinhas); vazio nas tiras.
+        /// </summary>
+        public IReadOnlyList<int> Neighbors { get; }
+
         /// <summary>As peças de <paramref name="cut"/> do vitral <paramref name="glass"/>, na ordem da mesa.</summary>
         public static IReadOnlyList<TablePieceShape> For(StainedGlass glass, BenchCut cut)
         {
@@ -78,8 +86,10 @@ namespace Glasswright.Core.Bench.Table
             {
                 var p = cut.Pieces[k];
                 var bounds = Bounds(p.Piece.Polygons, out _);
+                var neighbors = new List<int>(p.Traits.Neighbors.Count);
+                foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
-                    p.Piece.Polygons));
+                    p.Piece.Polygons, neighbors: neighbors));
             }
 
             return shapes;
