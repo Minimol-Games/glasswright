@@ -95,6 +95,12 @@ namespace Glasswright.Bench.Table
                 _dirty = false;
                 Show();
             }
+            // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira.
+            if (_table != null && _table.CompleteTime >= 0 && _table.CompletionGlow < 1)
+            {
+                _table.AdvanceCompletion(Time.deltaTime);
+                Sync();
+            }
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
             if (_table == null || _rig == null || _table.Kind != CutKind.Structure || _table.GlassBoxOpen >= 1 ||
                 _table.NetworkShine < 0)
@@ -139,6 +145,7 @@ namespace Glasswright.Bench.Table
             if (_table == null || _surface == null) return;
             _surface.GlassBoxOpen = _table.GlassBoxOpen;
             _surface.NetworkShine = _table.NetworkShine;
+            _surface.CompleteTime = _table.CompleteTime;
             foreach (var p in _table.Pieces)
             {
                 if (!p.Placed) continue;
