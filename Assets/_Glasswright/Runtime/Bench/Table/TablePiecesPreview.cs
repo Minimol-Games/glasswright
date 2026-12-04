@@ -1,4 +1,5 @@
 using System.Linq;
+using Glasswright.Core.Bench;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Framework.Content;
@@ -9,8 +10,9 @@ namespace Glasswright.Bench.Table
     /// <summary>
     /// D04 · abre um vitral na mesa da cena de teste (Sandbox_Bench) com a <see cref="BenchTable"/>: as peças
     /// espalhadas como no HTML, que o mouse pega, arrasta, gira, vira e encaixa (<see cref="TablePieceInput"/>), e a
-    /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é o clássico, com as peças
-    /// figurativas do <see cref="FigureCatalog"/> quando a opção está ligada. Refaz quando um campo muda no Inspector durante o Play.
+    /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é escolhido no Inspector
+    /// (clássico, com as peças figurativas do <see cref="FigureCatalog"/> quando a opção está ligada, radial ou
+    /// chumbo); o de estrutura fica de fora até a mesa desenhar as tiras de chumbo (D13). Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
     {
@@ -23,7 +25,10 @@ namespace Glasswright.Bench.Table
         [Tooltip("Id do vitral no HTML: V01–V10, B01, B02.")]
         [SerializeField] private string _windowId = "V04";
 
-        [Tooltip("Número de peças do corte clássico (HTML: tamanho).")]
+        [Tooltip("Corte (HTML: corte). O de estrutura ainda não abre: as tiras de chumbo não são desenhadas (D13).")]
+        [SerializeField] private CutKind _cut = CutKind.Classic;
+
+        [Tooltip("Número de peças pedido; a mesa usa o tamanho do corte mais perto (HTML: tamanho, t5).")]
         [SerializeField] private int _size = 48;
 
         [Tooltip("Semente da mesa (HTML: sementeMesa).")]
@@ -53,6 +58,17 @@ namespace Glasswright.Bench.Table
         /// <summary>A mesa aberta, ou null.</summary>
         public BenchTable Table => _table;
 
+        /// <summary>O corte da mesa; trocar abre a mesa de novo.</summary>
+        public CutKind Cut
+        {
+            get => _cut;
+            set
+            {
+                _cut = value;
+                Show();
+            }
+        }
+
         private void Start() => Show();
 
         private void OnEnable()
@@ -80,7 +96,15 @@ namespace Glasswright.Bench.Table
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
-            var cut = CutGenerator.Generate(glass, CutKind.Classic, _size,
+            if (_cut == CutKind.Structure)
+            {
+                Debug.LogWarning("A prévia da mesa ainda não abre o corte de estrutura (as tiras de chumbo são do D13).",
+                    this);
+                return;
+            }
+            // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
+            var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
+            var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
             var fixedPieces = _fixedEvery > 0
                 ? Enumerable.Range(0, cut.Pieces.Count).Where(i => i % _fixedEvery == 0).ToList()
@@ -91,7 +115,7 @@ namespace Glasswright.Bench.Table
                 ReducedMotion = true,
             }, fixedPieces);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
-            _surface.Show(glass, CutKind.Classic, cut.Pieces);
+            _surface.Show(glass, _cut, cut.Pieces);
             if (_input != null) _input.Init(_table);
             Sync();
         }
