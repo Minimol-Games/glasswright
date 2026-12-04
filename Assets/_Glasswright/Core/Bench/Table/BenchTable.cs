@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Bench.Rendering;
 using Unity.Mathematics;
 
 namespace Glasswright.Core.Bench.Table
@@ -69,8 +70,9 @@ namespace Glasswright.Core.Bench.Table
                     var p = _pieces[i];
                     p.Fixed = p.Placed = true;
                 }
+            Restore(glass);
 
-            Open(fixedPieces != null && fixedPieces.Count > 0);
+            Open(_pieces.Any(p => p.Fixed));
         }
 
         /// <summary>As opções com que a mesa foi aberta (giros, viradas, encaixe…).</summary>
@@ -714,7 +716,75 @@ namespace Glasswright.Core.Bench.Table
             }
         }
 
-        /// <summary>HTML: _inicial, sem restauro parcial e sem sujeira (D01, D03).</summary>
+        /// <summary>
+        /// HTML: _inicial, com a semente da encomenda: o restauro parcial (a região das peças que já vêm no lugar cresce
+        /// pelas vizinhas a partir de uma peça sorteada, sem a do motivo escondido) e as peças sujas (as primeiras das
+        /// não fixas embaralhadas, as do meio antes das da borda).
+        /// </summary>
+        private void Restore(StainedGlass glass)
+        {
+            var o = new CutRandom(_setup.PieceSeed);
+            var glassPieces = _pieces.Where(p => !p.IsLead).ToList();
+            if (_setup.PartialPercent > 0 && glassPieces.Count > 0)
+            {
+                var n = JsRound(glassPieces.Count * _setup.PartialPercent / 100.0);
+                var motif = HiddenMotifs.Place(glass);
+                // HTML: c = b => !P0(v, b, $5), a peça com o motivo escondido não vem pronta.
+                bool Allowed(TablePiece b) => motif == null || !ContainsDesignPoint(b.Shape, motif.Center);
+                var allowed = glassPieces.Where(Allowed).ToList();
+                var first = allowed[o.NextInt(allowed.Count)];
+                var queue = new List<TablePiece> { first };
+                var seen = new HashSet<int> { first.Shape.Index };
+                var grown = new List<TablePiece>();
+                while (queue.Count > 0 && grown.Count < n)
+                {
+                    var b = queue[0];
+                    queue.RemoveAt(0);
+                    grown.Add(b);
+                    foreach (var y in o.Shuffle(b.Shape.Neighbors.ToList()))
+                    {
+                        var x = y >= 0 && y < _pieces.Count && !_pieces[y].IsLead ? _pieces[y] : null;
+                        if (x == null || seen.Contains(x.Shape.Index) || !Allowed(x)) continue;
+                        seen.Add(x.Shape.Index);
+                        queue.Add(x);
+                    }
+                    if (queue.Count == 0 && grown.Count < n)
+                    {
+                        var rest = allowed.Where(x => !seen.Contains(x.Shape.Index)).ToList();
+                        if (rest.Count == 0) continue;
+                        var x = rest[o.NextInt(rest.Count)];
+                        seen.Add(x.Shape.Index);
+                        queue.Add(x);
+                    }
+                }
+                foreach (var b in grown)
+                {
+                    b.Fixed = b.Placed = true;
+                    b.Position = b.Target;
+                }
+            }
+
+            if (_setup.DirtyCount > 0)
+            {
+                var free = glassPieces.Where(p => !p.Fixed).ToList();
+                var middle = o.Shuffle(free.Where(p => !p.Shape.Border).ToList());
+                var border = o.Shuffle(free.Where(p => p.Shape.Border).ToList());
+                foreach (var p in middle.Concat(border).Take(_setup.DirtyCount)) p.Dirty = true;
+            }
+        }
+
+        // HTML: $5 no vidro: fora da caixa bruta com 12 px de folga não pega; senão, algum polígono contém o ponto.
+        private static bool ContainsDesignPoint(TablePieceShape shape, double2 point)
+        {
+            var b = shape.RawBounds;
+            if (point.x < b.x - 12 || point.x > b.x + b.z + 12 || point.y < b.y - 12 || point.y > b.y + b.w + 12)
+                return false;
+            foreach (var poly in shape.Paths)
+                if (Polygons.Contains(poly, point.x, point.y)) return true;
+            return false;
+        }
+
+        /// <summary>HTML: _inicial, depois do restauro: giros, viradas e o espalhar com a sementeMesa.</summary>
         private void Open(bool partial)
         {
             var t = new CutRandom(_setup.Seed);
