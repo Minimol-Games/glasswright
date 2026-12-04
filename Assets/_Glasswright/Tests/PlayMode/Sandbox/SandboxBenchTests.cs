@@ -345,5 +345,56 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(table.Pieces.All(p => !p.IsLead));
             Assert.AreEqual(table.Pieces.Count(p => !p.Placed), surface.Loose.Count);
         }
+
+        [UnityTest]
+        public IEnumerator Preview_StructureCut_LeadFirstThenTheGlassBoxOpens()
+        {
+            // HTML: no corte de estrutura as tiras de chumbo vêm primeiro, sobre os feltros (_feltroSob); o vidro fica
+            // na caixa (caixaAberta 0) até a rede fechar (redeCompleta), e então a caixa abre e as peças se espalham.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            preview.Cut = CutKind.Structure;
+            yield return null;
+            var table = preview.Table;
+            Assert.AreEqual(CutKind.Structure, table.Kind);
+            var leads = table.Pieces.Where(p => p.IsLead).ToList();
+            Assert.Greater(leads.Count, 0);
+            Assert.Greater(surface.Felts.Count, 0, "feltros sob as tiras");
+            Assert.AreEqual(table.Felts.Count, surface.Felts.Count);
+            Assert.IsTrue(surface.Loose.All(l => l.IsLead), "o vidro fica na caixa");
+            Assert.AreEqual(leads.Count, surface.Loose.Count);
+
+            // Todas as tiras menos uma no lugar pela mesa; a última com o mouse, por um ponto da própria tira.
+            var cam = _rig.Model;
+            foreach (var p in leads.Skip(1))
+            {
+                while (p.Rotation != 0) table.Rotate(p);
+                table.MoveTo(p, p.Target);
+                Assert.IsTrue(table.TrySnap(p), "a tira encaixa");
+            }
+            var piece = leads[0];
+            while (piece.Rotation != 0) table.Rotate(piece);
+            table.BringToFront(piece);
+            table.FinishMotion();
+            var onStrip = piece.Position + (piece.Shape.Paths[0][0] - piece.Shape.Center);
+            Assume.That(table.PieceNear(onStrip, cam.Zoom), Is.SameAs(piece), "o ponto cai na tira");
+            Set(_mouse.position, Pixel(cam.WorldToScreen(onStrip)));
+            yield return null;
+            var offset = piece.Position - cam.ScreenToWorld(_rig.ToLogical(Pixel(cam.WorldToScreen(onStrip))));
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.AreSame(piece, table.Held, "pegou a tira");
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Target - offset + new double2(2, 2))));
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(piece.Placed, "a tira encaixou");
+            CollectionAssert.AreEquivalent(leads.Select(p => p.Shape.SourceIndex), surface.PlacedLead);
+            Assert.IsTrue(table.LeadNetworkComplete);
+            Assert.AreEqual(1, table.GlassBoxOpen, "a rede fechou e a caixa abriu");
+            Assert.AreEqual(table.Pieces.Count(p => !p.IsLead && !p.Placed), surface.Loose.Count, "o vidro na mesa");
+            Assert.IsTrue(surface.Loose.All(l => !l.IsLead));
+        }
     }
 }

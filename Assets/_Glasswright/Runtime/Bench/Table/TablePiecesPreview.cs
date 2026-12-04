@@ -12,7 +12,8 @@ namespace Glasswright.Bench.Table
     /// espalhadas como no HTML, que o mouse pega, arrasta, gira, vira e encaixa (<see cref="TablePieceInput"/>), e a
     /// <see cref="TableSurface"/> desenha o estado da mesa a cada mudança. O corte é escolhido no Inspector
     /// (clássico, com as peças figurativas do <see cref="FigureCatalog"/> quando a opção está ligada, radial ou
-    /// chumbo); o de estrutura fica de fora até a mesa desenhar as tiras de chumbo (D13). Refaz quando um campo muda no Inspector durante o Play.
+    /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro sai da caixa quando a rede fecha).
+    /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
     {
@@ -25,7 +26,7 @@ namespace Glasswright.Bench.Table
         [Tooltip("Id do vitral no HTML: V01–V10, B01, B02.")]
         [SerializeField] private string _windowId = "V04";
 
-        [Tooltip("Corte (HTML: corte). O de estrutura ainda não abre: as tiras de chumbo não são desenhadas (D13).")]
+        [Tooltip("Corte (HTML: corte).")]
         [SerializeField] private CutKind _cut = CutKind.Classic;
 
         [Tooltip("Número de peças pedido; a mesa usa o tamanho do corte mais perto (HTML: tamanho, t5).")]
@@ -96,12 +97,6 @@ namespace Glasswright.Bench.Table
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
-            if (_cut == CutKind.Structure)
-            {
-                Debug.LogWarning("A prévia da mesa ainda não abre o corte de estrutura (as tiras de chumbo são do D13).",
-                    this);
-                return;
-            }
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
@@ -115,23 +110,34 @@ namespace Glasswright.Bench.Table
                 ReducedMotion = true,
             }, fixedPieces);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
-            _surface.Show(glass, _cut, cut.Pieces);
+            _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
             if (_input != null) _input.Init(_table);
             Sync();
         }
 
         /// <summary>
         /// Leva o estado da mesa à superfície: as encaixadas na camada do vidro e as soltas por ordem de empilhar
-        /// (HTML: desenhar, peças sem enc ordenadas por z). As tiras de chumbo ainda não são desenhadas (D13).
+        /// (HTML: desenhar, peças sem enc ordenadas por z), com as tiras de chumbo e os feltros do corte de estrutura.
+        /// Quando a rede de chumbo fecha, a caixa do vidro abre e as peças de vidro se espalham (HTML: caixaAberta,
+        /// redeCompleta); enquanto ela está fechada o vidro fica dentro dela e não aparece (a caixa e a tampa ainda
+        /// não são desenhadas).
         /// </summary>
         private void Sync()
         {
             if (_table == null || _surface == null) return;
+            if (_table.Kind == CutKind.Structure && _table.GlassBoxOpen < 1 && _table.LeadNetworkComplete &&
+                _rig != null)
+                _table.OpenGlassBox(_rig.Model);
             foreach (var p in _table.Pieces)
-                if (p.Placed && !p.IsLead)
-                    _surface.Place(p.Shape.SourceIndex);
-            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed && !p.IsLead).OrderBy(p => p.Z)
-                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back)));
+            {
+                if (!p.Placed) continue;
+                if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
+                else _surface.Place(p.Shape.SourceIndex);
+            }
+            var boxed = _table.GlassBoxOpen < 1;
+            _surface.SetFelts(_table.Felts);
+            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed && (p.IsLead || !boxed)).OrderBy(p => p.Z)
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead)));
         }
     }
 }
