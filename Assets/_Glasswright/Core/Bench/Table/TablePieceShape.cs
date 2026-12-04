@@ -11,7 +11,8 @@ namespace Glasswright.Core.Bench.Table
     /// </summary>
     public sealed class TablePieceShape
     {
-        public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring)
+        public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
+            IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0)
         {
             Index = index;
             IsLead = isLead;
@@ -19,6 +20,9 @@ namespace Glasswright.Core.Bench.Table
             Center = center;
             RawBounds = rawBounds;
             Ring = ring;
+            Paths = paths;
+            Hull = hull;
+            HitRadius = hitRadius;
         }
 
         /// <summary>Posição na lista da mesa (HTML: peca.i).</summary>
@@ -39,9 +43,21 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Anel do corte radial, ou null (HTML: anel).</summary>
         public int? Ring { get; }
 
-        /// <summary>As peças de <paramref name="cut"/> na ordem da mesa.</summary>
-        public static IReadOnlyList<TablePieceShape> For(BenchCut cut)
+        /// <summary>Polígonos do vidro, ou linhas da tira de chumbo, no desenho (HTML: polys ou linhas).</summary>
+        public IReadOnlyList<double2[]> Paths { get; }
+
+        /// <summary>Casco convexo das linhas da tira, alargado, onde o clique pega a tira (HTML: casco); null no vidro.</summary>
+        public double2[] Hull { get; }
+
+        /// <summary>Distância das linhas da tira que ainda pega (HTML: raioHit); 0 no vidro.</summary>
+        public double HitRadius { get; }
+
+        /// <summary>As peças de <paramref name="cut"/> do vitral <paramref name="glass"/>, na ordem da mesa.</summary>
+        public static IReadOnlyList<TablePieceShape> For(StainedGlass glass, BenchCut cut)
         {
+            // HTML: it, chumbo: raioHit = largura_chumbo·1,7 + 2; casco = jn(linhas, (largura_chumbo || 3)·1,2).
+            var leadWidth = glass.LeadWidth != 0 ? glass.LeadWidth : 3;
+            var hitRadius = glass.LeadWidth * 1.7 + 2;
             var shapes = new List<TablePieceShape>(cut.Panels.Count + cut.Pieces.Count);
             for (var k = 0; k < cut.Panels.Count; k++)
             {
@@ -49,17 +65,73 @@ namespace Glasswright.Core.Bench.Table
                 // HTML: it, chumbo: cx = Math.round((x0 + x1)·5)/10, com o x1 medido (não x0 + largura)
                 var center = new double2(math.floor((b.x + max.x) * 5 + .5) / 10,
                     math.floor((b.y + max.y) * 5 + .5) / 10);
-                shapes.Add(new TablePieceShape(shapes.Count, true, k, center, b, null));
+                var lines = cut.Panels[k].Lines;
+                shapes.Add(new TablePieceShape(shapes.Count, true, k, center, b, null, lines,
+                    ExpandedHull(lines, leadWidth * 1.2), hitRadius));
             }
 
             for (var k = 0; k < cut.Pieces.Count; k++)
             {
                 var p = cut.Pieces[k];
                 var bounds = Bounds(p.Piece.Polygons, out _);
-                shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring));
+                shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
+                    p.Piece.Polygons));
             }
 
             return shapes;
+        }
+
+        /// <summary>
+        /// Casco convexo dos pontos (cadeia monótona, de baixo para cima e de volta), cada vértice afastado
+        /// <paramref name="grow"/> do centroide dos vértices (HTML: jn).
+        /// </summary>
+        public static double2[] ExpandedHull(IReadOnlyList<double2[]> paths, double grow)
+        {
+            var pts = new List<double2>();
+            foreach (var path in paths) pts.AddRange(path);
+            pts.Sort((l, d) => l.x != d.x ? l.x.CompareTo(d.x) : l.y.CompareTo(d.y));
+            if (pts.Count < 3) return pts.ToArray();
+            static double Cross(double2 l, double2 d, double2 m) => (d.x - l.x) * (m.y - l.y) - (d.y - l.y) * (m.x - l.x);
+            var lower = new List<double2>();
+            foreach (var l in pts)
+            {
+                while (lower.Count >= 2 && Cross(lower[lower.Count - 2], lower[lower.Count - 1], l) <= 0)
+                    lower.RemoveAt(lower.Count - 1);
+                lower.Add(l);
+            }
+
+            var upper = new List<double2>();
+            for (var k = pts.Count - 1; k >= 0; k--)
+            {
+                var d = pts[k];
+                while (upper.Count >= 2 && Cross(upper[upper.Count - 2], upper[upper.Count - 1], d) <= 0)
+                    upper.RemoveAt(upper.Count - 1);
+                upper.Add(d);
+            }
+
+            lower.RemoveAt(lower.Count - 1);
+            upper.RemoveAt(upper.Count - 1);
+            lower.AddRange(upper);
+            if (grow == 0) return lower.ToArray();
+            double cx = 0, cy = 0;
+            foreach (var p in lower)
+            {
+                cx += p.x;
+                cy += p.y;
+            }
+
+            cx /= lower.Count;
+            cy /= lower.Count;
+            var hull = new double2[lower.Count];
+            for (var k = 0; k < hull.Length; k++)
+            {
+                double m = lower[k].x - cx, h = lower[k].y - cy;
+                var g = Polygons.Hypot(m, h);
+                if (g == 0) g = 1;
+                hull[k] = new double2(lower[k].x + m / g * grow, lower[k].y + h / g * grow);
+            }
+
+            return hull;
         }
 
         private static double4 Bounds(IReadOnlyList<double2[]> paths, out double2 max)

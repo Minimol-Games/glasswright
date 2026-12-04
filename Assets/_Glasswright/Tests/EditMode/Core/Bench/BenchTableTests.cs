@@ -282,5 +282,128 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsNull(p.Move);
             Assert.AreEqual(target, p.Position);
         }
+
+        /// <summary>Um ponto do desenho da peça levado à mesa como ela está, girada e virada (inverso do contem).</summary>
+        private static double2 OnPiece(BenchTable table, TablePiece p, double2 drawing)
+        {
+            var v = (drawing - p.Shape.Center) * table.BoardScale;
+            if (p.Back) v.x = -v.x;
+            var a = p.Rotation * math.PI_DBL / 2;
+            return p.Position + new double2(v.x * math.cos(a) - v.y * math.sin(a), v.x * math.sin(a) + v.y * math.cos(a));
+        }
+
+        private static double2 InsidePoint(TablePiece p)
+        {
+            var poly = p.Shape.Paths[0];
+            // O centroide de um triângulo da borda fica dentro mesmo em peças côncavas.
+            for (var k = 1; k + 1 < poly.Length; k++)
+            {
+                var c = (poly[0] + poly[k] + poly[k + 1]) / 3;
+                if (Polygons.Contains(poly, c.x, c.y)) return c;
+            }
+
+            Assert.Fail("sem ponto interno");
+            return default;
+        }
+
+        [TestCase(0, false)]
+        [TestCase(1, false)]
+        [TestCase(2, true)]
+        [TestCase(3, true)]
+        public void Contains_RotatedAndFlippedGlass_FollowsThePiece(int quarters, bool back)
+        {
+            var (table, p) = Upright();
+            table.MoveTo(p, new double2(-2000, -2000));
+            for (var k = 0; k < quarters; k++) table.Rotate(p);
+            if (back) table.Flip(p);
+            var inside = InsidePoint(p);
+            Assert.IsTrue(table.Contains(p, OnPiece(table, p, inside)));
+            Assert.IsFalse(table.Contains(p, OnPiece(table, p, p.Shape.Center + new double2(500, 0))));
+            Assert.AreSame(p, table.PieceAt(OnPiece(table, p, inside)));
+        }
+
+        [Test]
+        public void Contains_LeadStrip_NearTheLinesOrInsideTheHull()
+        {
+            var (table, _) = Upright("V05", CutKind.Structure);
+            var lead = table.Pieces.First(p => p.IsLead);
+            var line = lead.Shape.Paths[0];
+            var mid = (line[0] + line[1]) / 2;
+            Assert.IsTrue(table.Contains(lead, OnPiece(table, lead, mid)));
+            Assert.Greater(lead.Shape.HitRadius, 2);
+            Assert.IsNotNull(lead.Shape.Hull);
+        }
+
+        [Test]
+        public void PieceAt_Overlapping_TheTopOneWins()
+        {
+            var (table, _) = Upright();
+            var a = table.Pieces[3];
+            var b = table.Pieces[4];
+            table.MoveTo(a, new double2(-2000, -2000));
+            var at = OnPiece(table, a, InsidePoint(a));
+            // b por cima de a, com um ponto interno de b no mesmo lugar
+            table.MoveTo(b, b.Position + at - OnPiece(table, b, InsidePoint(b)));
+            table.BringToFront(a);
+            Assert.AreSame(a, table.PieceAt(at));
+            table.BringToFront(b);
+            Assert.AreSame(b, table.PieceAt(at));
+        }
+
+        [Test]
+        public void PieceNear_JustOutside_FindsThePieceWithin14ScreenPixels()
+        {
+            var (table, p) = Upright();
+            table.MoveTo(p, new double2(-2000, -2000));
+            // o vértice mais à direita: fora da caixa da peça não há vidro, e logo à esquerda dele há
+            var poly = p.Shape.Paths[0];
+            var right = poly.Aggregate((l, d) => d.x > l.x ? d : l);
+            var edge = OnPiece(table, p, right);
+            Assert.IsNull(table.PieceAt(edge + new double2(4, 0)));
+            Assert.AreSame(p, table.PieceNear(edge + new double2(4, 0), 1), "7 px para a esquerda");
+            Assert.IsNull(table.PieceNear(edge + new double2(30, 0), 1));
+            Assert.AreSame(p, table.PieceNear(edge + new double2(20, 0), .5), "14 px de tela com zoom ,5 = 28 px");
+        }
+
+        [Test]
+        public void GrabDragDrop_NearTheTarget_SnapsTheHeldPiece()
+        {
+            var (table, p) = Upright();
+            var camera = new TableCamera();
+            camera.FocusBoard(true);
+            table.MoveTo(p, new double2(-2000, -2000));
+            var maxZ = table.MaxZ;
+            table.Grab(p, new double2(-1990, -2005));
+            Assert.AreSame(p, table.Held);
+            Assert.IsTrue(p.Held);
+            Assert.AreEqual(maxZ + 1, p.Z, "vai para cima");
+
+            table.Drag(p.Target + new double2(10, -5) + new double2(5, 3), camera);
+            AssertClose(p.Target + new double2(5, 3), p.Position);
+            Assert.IsTrue(table.Drop());
+            Assert.IsNull(table.Held);
+            Assert.IsFalse(p.Held);
+            Assert.IsTrue(p.Placed);
+        }
+
+        [Test]
+        public void Drag_PointerPastTheScreenEdge_StopsAtTheMargin()
+        {
+            var (table, p) = Upright();
+            var camera = new TableCamera();
+            camera.FocusBoard(true);
+            table.MoveTo(p, new double2(-2000, -2000));
+            table.Grab(p, new double2(-2000, -2000));
+            table.Drag(new double2(-400, 2000), camera);
+            AssertClose(new double2(120, 1060), p.Position);
+            Assert.IsFalse(table.Drop(), "longe do alvo");
+            Assert.IsFalse(p.Placed);
+        }
+
+        private static void AssertClose(double2 expected, double2 actual)
+        {
+            Assert.AreEqual(expected.x, actual.x, 1e-9);
+            Assert.AreEqual(expected.y, actual.y, 1e-9);
+        }
     }
 }
