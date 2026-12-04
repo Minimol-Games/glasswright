@@ -142,5 +142,32 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(expected.z, actual.z, 1e-6);
             Assert.AreEqual(expected.w, actual.w, 1e-6);
         }
+
+        [Test]
+        public void For_LeadStrip_OnlyTheStripSprite()
+        {
+            // HTML: _desenharPeca com tipo "chumbo": sem gwRelPeca, relevo nem brilho (só vidro); a tira nunca vira.
+            var glass = HtmlWindows.Get("V05");
+            var cut = CutGenerator.Generate(glass, CutKind.Structure, 48);
+            var lines = cut.Panels[3].Lines;
+            var sprite = PieceSpriteLayout.ForLines(glass, lines, 1);
+            var center = TablePieceShape.LeadCenter(lines);
+            var s = PieceSpriteLayout.BoardScale(glass);
+            var pos = new double2(250, 600);
+            var draws = LoosePieceDraws.For(new LoosePiece(3, pos, math.PI, false, true), sprite, center, s, 1, true,
+                Camera);
+
+            Assert.AreEqual(1, draws.Count);
+            var d = draws[0];
+            Assert.AreEqual(LooseSprite.Lead, d.Sprite);
+            Assert.AreEqual(LooseArt.Lit, d.Art);
+            AssertClose(pos, d.Position);
+            Assert.AreEqual(math.PI, d.Angle, Tolerance);
+            Assert.IsFalse(d.Mirrored);
+            Assert.IsFalse(d.Additive);
+            Assert.AreEqual(1, d.Alpha, Tolerance);
+            AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
+                sprite.Height * s), d.Rect);
+        }
     }
 }

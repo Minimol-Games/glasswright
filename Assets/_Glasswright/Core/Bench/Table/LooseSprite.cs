@@ -17,5 +17,8 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>A faixa do brilho, somada (HTML: gwBrilho).</summary>
         Specular,
+
+        /// <summary>O sprite da tira de chumbo do corte de estrutura (HTML: a6 com tipo "chumbo").</summary>
+        Lead,
     }
 }
