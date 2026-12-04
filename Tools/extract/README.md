@@ -24,6 +24,7 @@ node extract-bench-camera.mjs    # zoom, arrasto, limites, foco e inclinação d
 node extract-bench-table.mjs     # madeira do tampo, tabuleiro e fundo da mesa → Art/Textures/Html/Bench, Tests/Golden/bench-table(.json)
 node extract-bench-pieces.mjs    # mesa com a silhueta e peças encaixadas → Tests/Golden/bench-pieces(.json)
 node extract-bench-loose.mjs     # mesa com peças soltas (giradas, viradas, fora e dentro do tabuleiro) → Tests/Golden/bench-loose(.json)
+node extract-bench-scatter.mjs   # giros, viradas e espalhar das peças ao abrir a mesa → Tests/Golden/bench-scatter.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
@@ -62,6 +63,7 @@ Depois de rodar, gere os `.meta` pelo Editor (Unity CLI) e confira o `git diff`:
 | `Tests/Golden/bench-table.json`, `Tests/Golden/bench-table/<caso>.png` | bancada `C7._desenharFundo`, `gwTampoLuz` | o fundo da mesa (madeira, luz do tampo e tabuleiro) com pxr 0,5 (960 × 540) para quatro câmeras, acesa e apagada |
 | `Tests/Golden/bench-pieces.json`, `Tests/Golden/bench-pieces/<caso>.png` | bancada `new C7`, `C7.desenhar` (`_desenharTabuleiro` com a silhueta, `_sombrasTabuleiro`, `_atualizarCamadas`, `ftq_bloom`, `gwBrilhoMesa`) | numa mesa de verdade (V04 e V01, clássico 48) com metade ou quase todas as peças encaixadas e as soltas escondidas: a qualidade, a luz, a câmera, o encaixe do desenho (s, ox, oy), as peças encaixadas e o centro de cada uma, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
 | `Tests/Golden/bench-loose.json`, `Tests/Golden/bench-loose/<caso>.png` | bancada `new C7` (rotação e viradas ligadas), `espalhar`, `C7.desenhar` (`_desenharPeca` das soltas: `gwRelPeca`, `Hc`, `ftq_imgPeca`, `f9`, `gwBrilho`) | numa mesa de verdade (V04 e V01, clássico 48), com as peças soltas no monte inicial ou espalhadas e duas dentro do tabuleiro: a qualidade, a luz, a câmera, as encaixadas, cada solta (índice, x, y, ângulo, virada) na ordem do desenho, e o quadro inteiro com pxr 0,5 (960 × 540), movimento reduzido |
+| `Tests/Golden/bench-scatter.json` | bancada `new C7` (`_inicial`: `_sortearGiros`, `_sortearVersos`, `_espalharColunas`, `_escolherCasa`, `ftq_escolherCasa`, `_empacotar`, `_zonasMundo`, `_monte`, `_feltroSob`, `mover`), `espalhar` | ao abrir a mesa (V04, V01, V02, V07, V05, V09, B01, V06; os quatro cortes; de 48 a 1000 peças, com a mesa grande) e depois de espalhar de novo: zoom de casa, mesa grande, câmera, feltros e, de cada peça, onde fica, giro, virada, ordem de empilhar e a saída da caixa (de onde, atraso e duração), com e sem movimento reduzido, separação manual e zonas ocupadas pela interface |
 | `Art/Fonts/Html/*.ttf` | `@font-face` | Caveat, Cormorant Garamond, DM Sans; subconjuntos `latin` (PT/EN/ES) e `latin-ext` |
 | `Art/Textures/Html/*.png` | mapa de imagens da bancada | cômodos e reações do T05 e a textura de papel |
 
