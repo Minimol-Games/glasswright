@@ -9,7 +9,7 @@ Documentos irmãos: [PORTE-UNITY-PLANO.md](PORTE-UNITY-PLANO.md) (inventário de
 ## 1. Princípios
 
 1. **O HTML v10.3 é a especificação.** Fluxo, números, textos e tempos vêm de `../Ref/26-nova-demo-v10.3.html` (código montado; a pasta `Ref/` fica ao lado do repositório). Quando o código e as notas divergirem, vale o código.
-2. **Desvios são explícitos.** Toda diferença intencional em relação ao HTML (Kenney, persistência corrigida, código morto removido, limitações de plataforma) entra em `Docs/desvios.md`, com o ID da feature e o motivo.
+2. **Desvios são explícitos.** Toda diferença intencional em relação ao HTML (Kenney, persistência corrigida, código morto removido, limitações de plataforma) entra em `Docs/desvios.md`, com o ID da feature e o motivo. O que o HTML não tem e deveria ter (ex.: separar o bloco pelo gamepad) não é feito no porte: entra em `Docs/pos-porte.md`, para depois.
 3. **Testes primeiro (TDD).** Nenhuma regra de jogo entra sem um teste que falhou antes.
 4. **Core sem cena.** Regras e estado em C# puro (+ `Unity.Mathematics`); a Unity só apresenta, recebe input e persiste.
 5. **Editor fora do runtime.** Nada de `UnityEditor` em código de jogo.
@@ -329,6 +329,7 @@ Prefabs/
 
 ## Histórico
 
+- 04/12/2026 · §1: lacunas do próprio HTML ficam para depois do porte, listadas em `Docs/pos-porte.md`.
 - 02/12/2026 · §10: pasta `Prefabs/Sandbox/` para as cenas de teste de sistemas (a primeira é a `Scenes/Sandbox_Input`, checkpoint da Fase 2).
 - 02/12/2026 · §8: o save é serializado no `Glasswright.Persistence` (Newtonsoft JSON), já que o `Core` só depende de `Unity.Mathematics`; nomes das propriedades do `GameState` viram contrato do save; Play Mode Controls Settings em `Settings/` (§4).
 - 02/12/2026 · nova §10 (Cenas e prefabs): tudo montado no Editor em prefabs editáveis, runtime só instancia prefabs, cena só com instâncias, edições no prefab e não na instância, um dono por prefab/cena por PR. Seções seguintes renumeradas (TDD passa a §11, Definição de pronto a §16).
