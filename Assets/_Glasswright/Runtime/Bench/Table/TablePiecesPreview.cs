@@ -48,6 +48,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("Peças figurativas: algumas peças do clássico têm a forma de uma figura (HTML: mesa.figuras).")]
         [SerializeField] private bool _figuresOn = true;
 
+        [Tooltip("Radial com foco: as peças dos anéis depois do ativo ficam esmaecidas (HTML: mesa.radial_foco).")]
+        [SerializeField] private bool _radialFocus;
+
         [Tooltip("Folga do encaixe (HTML: mesa.encaixe).")]
         [SerializeField] private SnapTolerance _snap = SnapTolerance.Normal;
 
@@ -116,7 +119,7 @@ namespace Glasswright.Bench.Table
             _table = new BenchTable(glass, cut, new TableSetup
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
-                ReducedMotion = true,
+                RadialFocus = _radialFocus, ReducedMotion = true,
             }, fixedPieces);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
@@ -143,8 +146,11 @@ namespace Glasswright.Bench.Table
                 else _surface.Place(p.Shape.SourceIndex);
             }
             _surface.SetFelts(_table.Felts);
+            // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
+            var ring = _table.ActiveRing;
             _surface.SetLoose(_table.Pieces.Where(p => !p.Placed).OrderBy(p => p.Z)
-                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held)));
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
+                    _table.PieceFade(p, ring))));
         }
     }
 }

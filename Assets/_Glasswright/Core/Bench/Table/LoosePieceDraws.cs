@@ -60,15 +60,16 @@ namespace Glasswright.Core.Bench.Table
                 sprite.Height * s);
             var pos = piece.Position;
             var angle = piece.Angle;
+            var b = piece.Fade; // HTML: _desenharPeca, globalAlpha = b em todos os passos
             if (piece.IsLead)
             {
-                into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, 1, false));
+                into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
                 return;
             }
 
             if (piece.Back)
             {
-                into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, 1,
+                into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
                     false));
                 return;
             }
@@ -77,19 +78,19 @@ namespace Glasswright.Core.Bench.Table
             var shadow = PieceEffectLayout.For(PieceEffect.LooseShadow, sprite.PixelWidth, sprite.PixelHeight,
                 quality, 0);
             into.Add(new LooseDraw(LooseSprite.Shadow, LooseArt.Lit, pos + ShadowOffset, angle, false,
-                Grow(box, shadow.Margin / quality), ShadowAlpha, false));
+                Grow(box, shadow.Margin / quality), ShadowAlpha * b, false));
             for (var k = 1; k <= ThicknessLayers; k++)
                 into.Add(new LooseDraw(LooseSprite.Thickness, LooseArt.Lit, pos + new double2(0, k * ThicknessStep),
-                    angle, false, box, 1, false));
+                    angle, false, box, b, false));
 
             // HTML: o relevo com a margem E.margem · (S / l.width).
             var relief = PieceEffectLayout.For(PieceEffect.Relief, sprite.PixelWidth, sprite.PixelHeight, quality,
                 PieceEffectLayout.ReliefScale(sprite, s));
             into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, pos), pos, angle, false,
-                Grow(box, relief.Margin * box.z / sprite.PixelWidth), 1, false));
+                Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
 
             if (!lit) return;
-            var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, 1, false,
+            var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, b, false,
                 0);
             if (band.Drawn)
                 into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha, true,

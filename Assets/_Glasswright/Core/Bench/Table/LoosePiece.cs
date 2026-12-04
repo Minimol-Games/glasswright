@@ -5,12 +5,15 @@ namespace Glasswright.Core.Bench.Table
     /// <summary>
     /// D13 · uma peça solta na mesa: o índice no corte, o centro em px da mesa, o ângulo em radianos e se está virada
     /// (HTML: peca.x, peca.y, peca.ang, peca.verso). Uma tira de chumbo do corte de estrutura tem o índice do painel
-    /// (HTML: tipo "chumbo"). A peça na mão é desenhada por cima da tampa da caixa de vidros (HTML: arrastando).
+    /// (HTML: tipo "chumbo"). A peça na mão é desenhada por cima da tampa da caixa de vidros (HTML: arrastando). Esmaecida, todos os passos levam
+    /// o alfa <see cref="Fade"/>.
     /// </summary>
     public readonly struct LoosePiece
     {
-        public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false)
+        public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false,
+            double fade = 1)
         {
+            Fade = fade;
             IsLead = lead;
             Held = held;
             Index = index;
@@ -32,5 +35,10 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Está na mão, sendo arrastada (HTML: arrastando).</summary>
         public bool Held { get; }
+
+        /// <summary>
+        /// O alfa de todos os passos do desenho da peça (HTML: _desenharPeca, b; ver <see cref="BenchTable.PieceFade(TablePiece)"/>).
+        /// </summary>
+        public double Fade { get; }
     }
 }
