@@ -169,5 +169,37 @@ namespace Glasswright.Core.Tests.Bench
             AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
                 sprite.Height * s), d.Rect);
         }
+
+        [Test]
+        public void For_FadedPiece_EveryStepTakesTheFade()
+        {
+            // HTML: _desenharPeca, globalAlpha = b em todos os passos (gwRelPeca: sombra al·,95 e espessura al; arte;
+            // gwBrilho b·(,11 + …)).
+            var (_, piece, sprite, center, s) = Piece();
+            var camera = new SpecularBand.Camera(1, 0, 0);
+            for (var x = 200; x < 1800; x += 7)
+            {
+                var pos = new double2(x, 500);
+                var plain = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false), sprite, center, s, 1, true, camera);
+                var faded = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, fade: .32), sprite, center, s, 1,
+                    true, camera);
+                Assert.AreEqual(plain.Count, faded.Count);
+                for (var k = 0; k < plain.Count; k++)
+                    Assert.AreEqual(plain[k].Alpha * .32, faded[k].Alpha, Tolerance, $"passo {k} em x {x}");
+                if (plain.Count == 8) return;
+            }
+
+            Assert.Fail("nenhuma posição com o brilho");
+        }
+
+        [Test]
+        public void For_FadedBack_TheBackTakesTheFade()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(300, 400), 0, true, fade: .45), sprite,
+                center, s, 1, true, Camera);
+            Assert.AreEqual(1, draws.Count);
+            Assert.AreEqual(.45, draws[0].Alpha, Tolerance);
+        }
     }
 }

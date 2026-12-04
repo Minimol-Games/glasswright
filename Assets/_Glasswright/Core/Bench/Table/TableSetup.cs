@@ -44,5 +44,11 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Janela da referência aberta no canto, que as peças evitam (HTML: refModo "janela").</summary>
         public bool ReferenceWindow { get; set; }
+
+        /// <summary>
+        /// "Radial com foco": no radial, as peças dos anéis depois do ativo ficam esmaecidas (HTML: mesa.radial_foco,
+        /// padrão "desligado").
+        /// </summary>
+        public bool RadialFocus { get; set; }
     }
 }
