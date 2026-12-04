@@ -1,0 +1,57 @@
+using Unity.Mathematics;
+
+namespace Glasswright.Core.Bench.Table
+{
+    /// <summary>
+    /// D04 · uma peça na mesa: onde está, como está girada ou virada, se já encaixou e a ordem de empilhar (HTML: os
+    /// campos de estado de cada peça do C7: x, y, rot, ang, verso, enc, fixa, z, anim, settle). Só o
+    /// <see cref="BenchTable"/> muda o estado.
+    /// </summary>
+    public sealed class TablePiece
+    {
+        internal TablePiece(TablePieceShape shape, double2 target)
+        {
+            Shape = shape;
+            Target = target;
+            Position = target;
+        }
+
+        public TablePieceShape Shape { get; }
+
+        public int Index => Shape.Index;
+        public bool IsLead => Shape.IsLead;
+
+        /// <summary>Onde o centro da peça fica quando encaixada, em px da mesa (HTML: tx, ty).</summary>
+        public double2 Target { get; }
+
+        /// <summary>
+        /// Centro da peça em px da mesa (HTML: x, y). Durante um <see cref="Move"/>, já é o destino: a peça vai por
+        /// corte até os tweens da Fase 4.
+        /// </summary>
+        public double2 Position { get; internal set; }
+
+        /// <summary>Quartos de volta, 0–3 (HTML: rot).</summary>
+        public int Rotation { get; internal set; }
+
+        /// <summary>Ângulo desenhado em radianos (HTML: ang); acompanha <see cref="Rotation"/>.</summary>
+        public double Angle { get; internal set; }
+
+        /// <summary>Virada de costas, mostrando o verso (HTML: verso).</summary>
+        public bool Back { get; internal set; }
+
+        /// <summary>Encaixada no tabuleiro (HTML: enc).</summary>
+        public bool Placed { get; internal set; }
+
+        /// <summary>Já veio no lugar no restauro parcial (HTML: fixa).</summary>
+        public bool Fixed { get; internal set; }
+
+        /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
+        public int Z { get; internal set; }
+
+        /// <summary>Movimento em curso, ou null (HTML: anim).</summary>
+        public PieceMove? Move { get; internal set; }
+
+        /// <summary>Assentar em curso depois do encaixe, ou null (HTML: settle).</summary>
+        public PieceSettle? Settle { get; internal set; }
+    }
+}

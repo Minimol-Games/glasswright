@@ -33,5 +33,20 @@ namespace Glasswright.Core.Bench.Cuts
 
         /// <summary>Número entre a e b. HTML: o.entre(t, r) = t + (r − t)·o().</summary>
         public double Between(double a, double b) => a + (b - a) * Next();
+
+        /// <summary>
+        /// Embaralha <paramref name="list"/> no lugar e a devolve (HTML: o.embaralha, Fisher–Yates do fim para o
+        /// começo, um sorteio por troca).
+        /// </summary>
+        public System.Collections.Generic.IList<T> Shuffle<T>(System.Collections.Generic.IList<T> list)
+        {
+            for (var r = list.Count - 1; r > 0; r--)
+            {
+                var s = (int)math.floor(Next() * (r + 1));
+                (list[r], list[s]) = (list[s], list[r]);
+            }
+
+            return list;
+        }
     }
 }

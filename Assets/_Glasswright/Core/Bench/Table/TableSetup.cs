@@ -1,0 +1,42 @@
+namespace Glasswright.Core.Bench.Table
+{
+    /// <summary>
+    /// D04 · como a mesa abre: a semente da mesa e as opções que mudam o espalhar e o encaixe (HTML: o objeto passado
+    /// ao new C7 e as opções lidas por ele). Os padrões são os do HTML.
+    /// </summary>
+    public sealed class TableSetup
+    {
+        /// <summary>Semente dos giros, viradas e da arrumação (HTML: sementeMesa).</summary>
+        public uint Seed { get; set; }
+
+        /// <summary>Peças chegam giradas (HTML: mesa.rotacao "ligada").</summary>
+        public bool Rotation { get; set; } = true;
+
+        /// <summary>Parte das peças chega virada (HTML: mesa.viradas "ligada").</summary>
+        public bool Flips { get; set; } = true;
+
+        /// <summary>As peças ficam num monte para a separação à mão (HTML: oficio.separacao "manual").</summary>
+        public bool ManualSeparation { get; set; }
+
+        /// <summary>Movimento reduzido: sem a saída da caixa e sem o assentar (HTML: R.movReduzido).</summary>
+        public bool ReducedMotion { get; set; }
+
+        /// <summary>Mesa grande para muitas peças (HTML: mesa.legiveis "ligadas").</summary>
+        public bool LegibleTables { get; set; } = true;
+
+        /// <summary>Folga do encaixe (HTML: mesa.encaixe).</summary>
+        public SnapTolerance Snap { get; set; } = SnapTolerance.Normal;
+
+        /// <summary>Faixa do objetivo no alto da mesa, que as peças evitam (HTML: o.objetivo).</summary>
+        public bool Objective { get; set; }
+
+        /// <summary>Pires de ferramentas ao pé do tabuleiro, que as peças evitam (HTML: o.pires).</summary>
+        public bool Saucer { get; set; }
+
+        /// <summary>Reserva à esquerda para o painel do tutorial (HTML: o.ftqReserva).</summary>
+        public bool Reserve { get; set; }
+
+        /// <summary>Janela da referência aberta no canto, que as peças evitam (HTML: refModo "janela").</summary>
+        public bool ReferenceWindow { get; set; }
+    }
+}

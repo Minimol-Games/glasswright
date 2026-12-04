@@ -20,6 +20,16 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Shuffle_Seed11_MatchesHtmlEmbaralhaAndConsumesOneDrawPerSwap()
+        {
+            var r = new CutRandom(11u);
+            var a = new[] { 0, 1, 2, 3, 4, 5, 6, 7 };
+            Assert.AreSame(a, r.Shuffle(a));
+            CollectionAssert.AreEqual(new[] { 7, 0, 1, 5, 2, 6, 3, 4 }, a);
+            Assert.AreEqual(0.5305055116768926, r.Next(), 0);
+        }
+
+        [Test]
         public void Next_SeedZero_UsesHtmlFallbackSeed()
         {
             var r = new CutRandom(0u);
