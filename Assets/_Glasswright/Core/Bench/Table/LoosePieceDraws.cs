@@ -8,7 +8,8 @@ namespace Glasswright.Core.Bench.Table
     /// D13 · os passos do desenho de uma peça solta parada (HTML: _desenharPeca, sem arrastar, sem filtro e sem a escala
     /// da mesa). De frente: a sombra deslocada (7, 12) com alfa ,95 e cinco camadas da espessura descendo 1,5 px
     /// (gwRelPeca), a peça com o relevo (Hc, cvSolta) e, com a mesa acesa, a faixa do brilho (gwBrilho). Virada: só o
-    /// verso, espelhado, sem sombra nem relevo.
+    /// verso, espelhado, sem sombra nem relevo. A tira de chumbo do corte de estrutura é só o sprite dela: sombra,
+    /// espessura, relevo e brilho são do vidro, e a tira nunca vira.
     /// </summary>
     public static class LoosePieceDraws
     {
@@ -59,6 +60,12 @@ namespace Glasswright.Core.Bench.Table
                 sprite.Height * s);
             var pos = piece.Position;
             var angle = piece.Angle;
+            if (piece.IsLead)
+            {
+                into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, 1, false));
+                return;
+            }
+
             if (piece.Back)
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, 1,

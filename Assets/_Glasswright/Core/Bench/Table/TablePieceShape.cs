@@ -73,10 +73,8 @@ namespace Glasswright.Core.Bench.Table
             var shapes = new List<TablePieceShape>(cut.Panels.Count + cut.Pieces.Count);
             for (var k = 0; k < cut.Panels.Count; k++)
             {
-                var b = Bounds(cut.Panels[k].Lines, out var max);
-                // HTML: it, chumbo: cx = Math.round((x0 + x1)·5)/10, com o x1 medido (não x0 + largura)
-                var center = new double2(math.floor((b.x + max.x) * 5 + .5) / 10,
-                    math.floor((b.y + max.y) * 5 + .5) / 10);
+                var b = Bounds(cut.Panels[k].Lines, out _);
+                var center = LeadCenter(cut.Panels[k].Lines);
                 var lines = cut.Panels[k].Lines;
                 shapes.Add(new TablePieceShape(shapes.Count, true, k, center, b, null, lines,
                     ExpandedHull(lines, leadWidth * 1.2), hitRadius, glass.LeadWidth));
@@ -93,6 +91,16 @@ namespace Glasswright.Core.Bench.Table
             }
 
             return shapes;
+        }
+
+        /// <summary>
+        /// O centro de uma tira de chumbo: o meio da caixa das linhas, arredondado a 0,1 px (HTML: it, chumbo: cx =
+        /// Math.round((x0 + x1)·5)/10, com o x1 medido, não x0 + largura).
+        /// </summary>
+        public static double2 LeadCenter(IReadOnlyList<double2[]> lines)
+        {
+            var b = Bounds(lines, out var max);
+            return new double2(math.floor((b.x + max.x) * 5 + .5) / 10, math.floor((b.y + max.y) * 5 + .5) / 10);
         }
 
         /// <summary>
