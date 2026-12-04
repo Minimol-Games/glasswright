@@ -1,0 +1,94 @@
+{
+  "source": "bancada · new C7, C7.desenhar com completo: o vitral inteiro (j1) com K2(tCompleto / ,6) e o florescer (_florescer) em screen com min(,42, ,42·acesa), camadas",
+  "pxr": 0.5,
+  "cases": [
+    {
+      "name": "v04-acendendo",
+      "window": "V04",
+      "cut": "classico",
+      "size": 48,
+      "quality": 1,
+      "lit": true,
+      "light": 1,
+      "reduced": true,
+      "complete": 0.3,
+      "glow": 0.5,
+      "open": 1,
+      "cam": {
+        "z": 1,
+        "tx": 0,
+        "ty": 0
+      },
+      "placedLead": [],
+      "placed": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47],
+      "loose": [],
+      "felts": []
+    },
+    {
+      "name": "v04-aceso-perto",
+      "window": "V04",
+      "cut": "classico",
+      "size": 48,
+      "quality": 1.5,
+      "lit": true,
+      "light": 1,
+      "reduced": true,
+      "complete": 1,
+      "glow": 1,
+      "open": 1,
+      "cam": {
+        "z": 1.5,
+        "tx": -480,
+        "ty": -165
+      },
+      "placedLead": [],
+      "placed": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47],
+      "loose": [],
+      "felts": []
+    },
+    {
+      "name": "v01-surgindo",
+      "window": "V01",
+      "cut": "classico",
+      "size": 48,
+      "quality": 1,
+      "lit": true,
+      "light": 1,
+      "reduced": false,
+      "complete": 0.2,
+      "glow": 0.33333333333333337,
+      "open": 1,
+      "cam": {
+        "z": 1,
+        "tx": 0,
+        "ty": 0
+      },
+      "placedLead": [],
+      "placed": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47],
+      "loose": [],
+      "felts": []
+    },
+    {
+      "name": "v04-surgindo-apagada",
+      "window": "V04",
+      "cut": "classico",
+      "size": 48,
+      "quality": 1,
+      "lit": false,
+      "light": 0.5,
+      "reduced": false,
+      "complete": 0.45,
+      "glow": 0.75,
+      "open": 1,
+      "cam": {
+        "z": 1.2,
+        "tx": -192,
+        "ty": -108
+      },
+      "placedLead": [],
+      "placed": [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47],
+      "loose": [],
+      "felts": []
+    }
+  ]
+}

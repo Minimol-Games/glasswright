@@ -23,7 +23,8 @@ namespace Glasswright.Editor.Tests
     /// dentro contra Tests/Golden/bench-box (Tools/extract/extract-bench-box.mjs), e o brilho que corre a rede de
     /// chumbo contra Tests/Golden/bench-shine (Tools/extract/extract-bench-shine.mjs), e as soltas esmaecidas (radial com
     /// foco, vidro na caixa) contra Tests/Golden/bench-fade (Tools/extract/extract-bench-fade.mjs), e os anéis do radial
-    /// contra Tests/Golden/bench-rings (Tools/extract/extract-bench-rings.mjs). A paridade é por média: a
+    /// contra Tests/Golden/bench-rings (Tools/extract/extract-bench-rings.mjs), e a mesa completa contra
+    /// Tests/Golden/bench-complete (Tools/extract/extract-bench-complete.mjs). A paridade é por média: a
     /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
@@ -37,6 +38,7 @@ namespace Glasswright.Editor.Tests
         private const string ShineGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-shine";
         private const string FadeGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-fade";
         private const string RingsGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-rings";
+        private const string CompleteGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-complete";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
@@ -278,6 +280,17 @@ namespace Glasswright.Editor.Tests
             RenderStructure("bench-rings", RingsGoldenDir, name);
         }
 
+        [TestCase("v04-acendendo")]
+        [TestCase("v04-aceso-perto")]
+        [TestCase("v01-surgindo")]
+        [TestCase("v04-surgindo-apagada")]
+        public void Render_CompleteTable_MatchesDesenhar(string name)
+        {
+            // Tests/Golden/bench-complete: com todas as peças encaixadas, o vitral inteiro por cima das camadas com
+            // K2(tCompleto / ,6) (inteiro no movimento reduzido) e, acesa, o florescer em screen com min(,42, ,42·acesa).
+            RenderStructure("bench-complete", CompleteGoldenDir, name);
+        }
+
         // Um golden da mesa (corte de estrutura, ou o do campo cut) com a caixa (open), o brilho da rede (shine, se
         // houver), o anel ativo do radial (active, se houver), as tiras e o vidro encaixados e as soltas [tira, índice, x, y, ângulo, verso, alfa (se houver)].
         private static void RenderStructure(string file, string dir, string name)
@@ -285,15 +298,21 @@ namespace Glasswright.Editor.Tests
             var c = ((JArray)Golden.File(file)["cases"]!).First(t => (string)t["name"]! == name);
             var cam = c["cam"]!;
             var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
-            var kind = (string)c["cut"] == "radial" ? CutKind.Radial : CutKind.Structure;
-            var cut = CutGenerator.Generate(glass, kind, (int)c["size"]!);
+            var kind = (string)c["cut"] switch
+            {
+                "radial" => CutKind.Radial,
+                "classico" => CutKind.Classic,
+                _ => CutKind.Structure,
+            };
+            var cut = CutGenerator.Generate(glass, kind, (int)c["size"]!,
+                kind == CutKind.Classic ? HtmlFigures.Set : null);
             var root = PrefabUtility.LoadPrefabContents(PrefabPath);
             var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
             var surface = root.GetComponent<TableSurface>();
             try
             {
                 var rig = root.GetComponent<TableCameraRig>();
-                SetReducedMotion(rig);
+                SetReducedMotion(rig, c["reduced"] == null || (bool)c["reduced"]!);
                 rig.Model.Restore((double)cam["z"]!, (double)cam["tx"]!, (double)cam["ty"]!);
                 rig.Model.Tilted = false;
                 surface.Lit = (bool)c["lit"]!;
@@ -305,6 +324,7 @@ namespace Glasswright.Editor.Tests
                 surface.GlassBoxOpen = (double)c["open"]!;
                 surface.NetworkShine = c["shine"] != null ? (double)c["shine"]! : -1;
                 surface.ActiveRing = c["active"] != null ? (int)c["active"]! : -1;
+                surface.CompleteTime = c["complete"] != null ? (double)c["complete"]! : -1;
                 foreach (var i in (JArray)c["placedLead"]!) surface.PlaceLead((int)i);
                 if (c["placed"] is JArray placed)
                     foreach (var i in placed) surface.Place((int)i);
@@ -332,10 +352,10 @@ namespace Glasswright.Editor.Tests
             }
         }
 
-        private static void SetReducedMotion(TableCameraRig rig)
+        private static void SetReducedMotion(TableCameraRig rig, bool reduced = true)
         {
             var so = new SerializedObject(rig);
-            so.FindProperty("_reducedMotion").boolValue = true;
+            so.FindProperty("_reducedMotion").boolValue = reduced;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
