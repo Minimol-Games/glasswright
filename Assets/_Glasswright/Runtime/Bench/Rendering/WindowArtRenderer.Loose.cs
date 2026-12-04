@@ -16,7 +16,10 @@ namespace Glasswright.Bench.Rendering
     // peça (LoosePieceArt) e a camada das soltas na tela, que o shader TableSurface compõe por cima de tudo.
     public sealed partial class WindowArtRenderer
     {
-        private const int SpritesPass = 0, MixPass = 1;
+        private const int SpritesPass = 0, MixPass = 1, BoxLidPass = 4;
+        private static readonly int LidId = Shader.PropertyToID("_Lid");
+        private static readonly int LidCamId = Shader.PropertyToID("_LidCam");
+        private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
             SourceBack = 4, SourceFront = 5;
 
@@ -79,17 +82,20 @@ namespace Glasswright.Bench.Rendering
         /// </summary>
         public void RenderLooseLayer(RenderTexture target, LoosePieceArt art, StainedGlass glass,
             IReadOnlyList<CutPiece> pieces, IReadOnlyList<double2> centers, IReadOnlyList<LoosePiece> loose,
-            double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null)
+            double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null, double lidOpen = 1)
         {
             if (_sprites == null) throw new InvalidOperationException("WindowArtStyle sem o shader das peças soltas.");
             var s = PieceSpriteLayout.BoardScale(glass);
             var q = art.Quality;
             var camera = new SpecularBand.Camera(zoom, camX, camY);
-            var mesh = new LooseMesh(zoom, camX, camY, pixelRatio);
+            // HTML: desenhar, as soltas paradas, a tampa da caixa de vidros e por fim as que estão na mão (arrastando).
+            var resting = new LooseMesh(zoom, camX, camY, pixelRatio);
+            var held = new LooseMesh(zoom, camX, camY, pixelRatio);
             var draws = new List<LooseDraw>(8);
             foreach (var piece in loose)
             {
                 var i = piece.Index;
+                var mesh = piece.Held ? held : resting;
                 if (piece.IsLead)
                 {
                     if (lead == null) continue;
@@ -126,7 +132,21 @@ namespace Glasswright.Bench.Rendering
                 }
             }
 
-            var built = mesh.Build();
+            var built = resting.Build();
+            var builtHeld = held.Build();
+            var lid = lidOpen < 1;
+            Mesh lidQuad = null;
+            if (lid)
+            {
+                var b = new ArtMeshBuilder();
+                b.Add(Rect(0, 0, target.width, target.height));
+                lidQuad = b.Build("BoxLid");
+                var box = GlassBox.Rect;
+                _props.Clear();
+                _props.SetVector(LidId, new Vector4((float)GlassBox.LidAlpha(lidOpen), (float)GlassBox.LidLift(lidOpen)));
+                _props.SetVector(LidCamId, new Vector4((float)zoom, (float)camX, (float)camY, (float)pixelRatio));
+                _props.SetVector(BoxRectId, new Vector4((float)box.x, (float)box.y, (float)box.z, (float)box.w));
+            }
             var msaa = RenderTexture.GetTemporary(new RenderTextureDescriptor(target.width, target.height,
                 GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None) { msaaSamples = _msaa });
             msaa.Create();
@@ -145,6 +165,8 @@ namespace Glasswright.Bench.Rendering
                 }
                 BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
                 if (built.vertexCount > 0) cmd.DrawMesh(built, Matrix4x4.identity, _sprites, 0, SpritesPass);
+                if (lid) cmd.DrawMesh(lidQuad, Matrix4x4.identity, _sprites, 0, BoxLidPass, _props);
+                if (builtHeld.vertexCount > 0) cmd.DrawMesh(builtHeld, Matrix4x4.identity, _sprites, 0, SpritesPass);
                 Resolve(cmd, msaa, target);
                 Graphics.ExecuteCommandBuffer(cmd);
             }
@@ -152,6 +174,8 @@ namespace Glasswright.Bench.Rendering
             {
                 cmd.Release();
                 DestroyObject(built);
+                DestroyObject(builtHeld);
+                if (lidQuad != null) DestroyObject(lidQuad);
                 RenderTexture.ReleaseTemporary(msaa);
             }
         }

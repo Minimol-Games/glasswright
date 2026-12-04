@@ -2,7 +2,8 @@
 // a do canvas, nos bytes sRGB: a madeira do tampo (ir) em padrão que acompanha a câmera, a luz do tampo
 // (gwTampoLuz), os feltros sob as tiras de chumbo (_desenharFeltro), o tabuleiro (_desenharTabuleiro, extraído em
 // Board_*) com a silhueta do vitral (halo, preenchimento e traço tracejado) e as camadas das peças encaixadas
-// (desenhar: fio de luz, vidro, ftq_bloom, gwBrilhoMesa e o chumbo com gwChumboRel). As
+// (desenhar: fio de luz, vidro, ftq_bloom, gwBrilhoMesa e o chumbo com gwChumboRel), o fundo da caixa de vidros do
+// corte de estrutura (_desenharCaixaVidros "fundo") e, por cima, a camada das peças soltas. As
 // texturas guardam os bytes do HTML (importadas sem sRGB, ou desenhadas pelo WindowArtRenderer); no fim a cor volta
 // a ser linear para o projeto (Linear Color Space), e o framebuffer sRGB grava de novo os mesmos bytes.
 Shader "Glasswright/Bench/TableSurface"
@@ -27,6 +28,8 @@ Shader "Glasswright/Bench/TableSurface"
         _Felt0 ("Feltro 0: x, y, largura, altura (px da mesa)", Vector) = (0, 0, 0, 0)
         _Felt1 ("Feltro 1", Vector) = (0, 0, 0, 0)
         _Felt2 ("Feltro 2", Vector) = (0, 0, 0, 0)
+        _Box ("Caixa de vidros: desenhar o fundo (0/1)", Vector) = (0, 0, 0, 0)
+        _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
         _Sheen ("Brilho: faixas k = −2…1, px da mesa (acima de 1e8 = sem faixa)", Vector) = (1000000000, 1000000000, 1000000000, 1000000000)
@@ -70,6 +73,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Sheen2;
             float4 _Lead;
             float4 _Felts, _Felt0, _Felt1, _Felt2;
+            float4 _Box, _BoxRect;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -192,6 +196,28 @@ Shader "Glasswright/Bench/TableSurface"
             // shadowOffsetY 6 em px do canvas (a sombra não segue a escala), o retângulo arredondado (raio 16) com o
             // gradiente #D9CBB0 a #C9B898 de cima para baixo e o tracejado [6, 6] de 1,5 px (120, 96, 64, ,45) 7 px
             // para dentro, raio 11. world e d são o ponto em px da mesa e do canvas.
+            // Distância com sinal do ponto p ao retângulo arredondado r (x, y, largura, altura) de raio radius.
+            float SdRoundRect(float2 p, float4 r, float radius)
+            {
+                float2 q = abs(p - (r.xy + r.zw / 2)) - (r.zw / 2 - radius);
+                return length(max(q, 0)) + min(max(q.x, q.y), 0) - radius;
+            }
+
+            // HTML: _desenharCaixaVidros "fundo": a sombra (20, 12, 8, ,4) sem desfoque, 6 px para os lados e 8 para
+            // baixo, raio 14; a caixa #5A3E2E de raio 12 com o traço #2A1C14 de 3 px; o fundo #3E2A20 14 px para dentro.
+            // aa é o px do canvas em px da mesa.
+            float3 BoxBottom(float3 c, float2 world, float aa)
+            {
+                float4 b = _BoxRect;
+                c = Over(c, float3(20, 12, 8) / 255,
+                    .4 * saturate(.5 - SdRoundRect(world, float4(b.x - 6, b.y + 8, b.z + 12, b.w + 8), 14) / aa));
+                float d = SdRoundRect(world, b, 12);
+                c = Over(c, float3(90, 62, 46) / 255, saturate(.5 - d / aa));
+                c = Over(c, float3(42, 28, 20) / 255, saturate(.5 - (abs(d) - 1.5) / aa));
+                return Over(c, float3(62, 42, 32) / 255,
+                    saturate(.5 - SdRoundRect(world, float4(b.xy + 14, b.zw - 28), 0) / aa));
+            }
+
             float3 Felt(float3 c, float4 f, float2 world, float2 d, float2 t, float z, float pxr)
             {
                 float zp = z * pxr;
@@ -322,6 +348,9 @@ Shader "Glasswright/Bench/TableSurface"
                     float4 lead = SAMPLE_TEXTURE2D(_PlacedLead, sampler_PlacedLead, luv);
                     c = c * (1 - lead.a) + lead.rgb;
                 }
+
+                // O fundo da caixa de vidros, fechada ou abrindo (HTML: desenhar, antes das soltas).
+                if (_Box.x > .5) c = BoxBottom(c, world, 1 / (z * pxr));
 
                 // As peças soltas (HTML: desenhar, depois das camadas e dos tapetes): a camada na tela, pré-multiplicada.
                 if (_Silhouette.y > .5)
