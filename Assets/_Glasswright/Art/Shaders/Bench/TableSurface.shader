@@ -34,6 +34,9 @@ Shader "Glasswright/Bench/TableSurface"
         _Shine ("Brilho da rede: x desenhar (0/1), y redeBrilho", Vector) = (0, 0, 0, 0)
         [NoScaleOffset] _RingMask ("Anéis do radial: R contorno dos outros, G e B preenchimento e traço do ativo (J ± 40)", 2D) = "black" {}
         _Rings ("Anéis do radial: x desenhar (0/1), y alfa do preenchimento, z alfa do traço, w alfa do contorno", Vector) = (0, 0, 0, 0)
+        [NoScaleOffset] _V10Lead ("Chumbo v10 das encaixadas: R traço, G alma, B brilho (J ± 40)", 2D) = "black" {}
+        [NoScaleOffset] _V10Frame ("Perfil em U da moldura v10: R traço, G alma, B brilho (J ± 40)", 2D) = "black" {}
+        _V10 ("Chumbo v10: x encaixadas (0/1), y moldura (0/1), z alfa do brilho das encaixadas, w o da moldura", Vector) = (0, 0, .16, .14)
         [NoScaleOffset] _CompleteArt ("Mesa completa: o vitral inteiro, alfa reto", 2D) = "clear" {}
         [NoScaleOffset] _CompleteBloom ("Mesa completa: o florescer, alfa reto (retângulo do vitral + margem)", 2D) = "clear" {}
         _Complete ("Mesa completa: x alfa do vitral, y alfa do florescer, z margem do florescer (px da mesa)", Vector) = (0, 0, 60, 0)
@@ -74,6 +77,8 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
             TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
             TEXTURE2D(_RingMask); SAMPLER(sampler_RingMask);
+            TEXTURE2D(_V10Lead); SAMPLER(sampler_V10Lead);
+            TEXTURE2D(_V10Frame);
             TEXTURE2D(_CompleteArt); SAMPLER(sampler_CompleteArt);
             TEXTURE2D(_CompleteBloom); SAMPLER(sampler_CompleteBloom);
 
@@ -90,6 +95,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Shine;
             float4 _Rings;
             float4 _Complete, _CompleteRect;
+            float4 _V10;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -343,6 +349,26 @@ Shader "Glasswright/Bench/TableSurface"
                     c = c * (1 - glow.a * _Layers.y) + glow.rgb * _Layers.y;
                     float4 g = SAMPLE_TEXTURE2D(_PlacedGlass, sampler_PlacedGlass, luv);
                     c = Over(c, g.rgb, g.a);
+                }
+                if (_V10.y > .5 && inLayers)
+                {
+                    // gw10_chumbo: o chumbo das encaixadas (gw10_traco: O6, #4B4954 e o brilho branco) e o perfil em U da
+                    // moldura na silhueta, depois do vidro e antes do bloom.
+                    float3 O6 = float3(38, 36, 44) / 255, leadCore = float3(75, 73, 84) / 255;
+                    if (_V10.x > .5)
+                    {
+                        float3 l = SAMPLE_TEXTURE2D(_V10Lead, sampler_V10Lead, luv).rgb;
+                        c = Over(c, O6, l.r);
+                        c = Over(c, leadCore, l.g);
+                        c = Over(c, 1, _V10.z * l.b);
+                    }
+                    float3 f = SAMPLE_TEXTURE2D(_V10Frame, sampler_V10Lead, luv).rgb;
+                    c = Over(c, O6, f.r);
+                    c = Over(c, leadCore, f.g);
+                    c = Over(c, 1, _V10.w * f.b);
+                }
+                if (_Layers.x > .5 && inLayers)
+                {
                     if (_Layers.z > 0)
                     {
                         // ftq_bloom: screen com alfa global.
