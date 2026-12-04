@@ -186,6 +186,7 @@ GameObject:
   - component: {fileID: 2106760637500236461}
   - component: {fileID: 6650413223807329908}
   - component: {fileID: 7554433058504375566}
+  - component: {fileID: 5749191956410586202}
   m_Layer: 0
   m_Name: Table
   m_TagString: Untagged
@@ -258,6 +259,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableCameraInput
   _rig: {fileID: 8956547097205977005}
   _pieces: {fileID: 7554433058504375566}
+  _cursor: {fileID: 5749191956410586202}
   _point: {fileID: -7062343183234178504, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _press: {fileID: 6070785748809224981, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _scroll: {fileID: 3583632061388961538, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
@@ -283,7 +285,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TablePieceInput
   _rig: {fileID: 8956547097205977005}
+  _cursor: {fileID: 5749191956410586202}
   _point: {fileID: -7062343183234178504, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _press: {fileID: 6070785748809224981, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _rotate: {fileID: 5027236521220798006, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _scroll: {fileID: 3583632061388961538, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _padFlip: {fileID: 8327958539944542064, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+--- !u!114 &5749191956410586202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7997230467990919042}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1d8a03a9842a8740bd9984eacc73dff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableGamepadCursor
+  _rig: {fileID: 8956547097205977005}
+  _move: {fileID: 2490934306961144224, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _press: {fileID: 9182519819517919436, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}

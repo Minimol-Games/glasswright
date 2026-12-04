@@ -12,8 +12,9 @@ namespace Glasswright.Bench.Table
     /// 0 centraliza; no gamepad, gatilhos e analógico direito dão zoom e L3 centraliza. As ações vêm do mapa Bench
     /// do asset de Input Actions, ligadas no Inspector.
     /// A mesa só é arrastada vazia: onde as peças pegam o ponteiro (<see cref="TablePieceInput"/>), não. Com peça na
-    /// mão, a roda é delas (gira a peça, se a rotação estiver ligada). Sem o cursor virtual do gamepad (A08), o
-    /// analógico esquerdo arrasta a mesa direto e o zoom do gamepad é no centro da tela (desvio registrado).
+    /// mão, a roda é delas (gira a peça, se a rotação estiver ligada). No gamepad, A com o cursor
+    /// (<see cref="TableGamepadCursor"/>) na mesa vazia a arrasta, e gatilhos e analógico direito são a roda no
+    /// cursor. Sem cursor ligado, o analógico esquerdo arrasta a mesa direto e o zoom é no centro da tela.
     /// </summary>
     public sealed class TableCameraInput : MonoBehaviour
     {
@@ -24,6 +25,9 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("As peças da mesa; vazio = toda a mesa conta como vazia.")]
         [SerializeField] private TablePieceInput _pieces;
+
+        [Tooltip("O cursor do gamepad; vazio = o analógico esquerdo arrasta a mesa direto.")]
+        [SerializeField] private TableGamepadCursor _cursor;
 
         [Header("Input Actions (mapa Bench)")]
         [SerializeField] private InputActionReference _point;
@@ -44,6 +48,7 @@ namespace Glasswright.Bench.Table
         private readonly TableDrag _drag = new TableDrag();
         private readonly TablePad _pad = new TablePad();
         private double2 _pointer = new double2(TableLayout.ScreenWidth / 2, TableLayout.ScreenHeight / 2);
+        private bool _dragByPad;
 
         private void OnEnable()
         {
@@ -80,9 +85,21 @@ namespace Glasswright.Bench.Table
             _pointer = _rig.ToLogical(pixel);
 
             // Arrastar a mesa vazia (HTML: Q com Q.vazio, 4 px de limiar).
-            if (Pressed(_press) && onTable && (_pieces == null || !_pieces.Claims(_pointer))) _drag.Begin(_pointer);
-            if (Released(_press)) _drag.End();
-            var pan = _drag.Move(_pointer);
+            var pad = _cursor != null && _cursor.isActiveAndEnabled;
+            if (Pressed(_press) && onTable && !Claimed(_pointer))
+            {
+                _drag.Begin(_pointer);
+                _dragByPad = false;
+            }
+
+            if (pad && _cursor.PressedThisFrame && !Claimed(_cursor.Position))
+            {
+                _drag.Begin(_cursor.Position);
+                _dragByPad = true;
+            }
+
+            if (_dragByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press)) _drag.End();
+            var pan = _drag.Move(_dragByPad && pad ? _cursor.Position : _pointer);
             if (!pan.Equals(double2.zero)) cam.Pan(pan);
 
             // Roda (HTML: wheel da mesa): de lado arrasta, senão zoom no ponteiro.
@@ -107,13 +124,23 @@ namespace Glasswright.Bench.Table
                             (math.abs(stickY) > .4f ? (int)math.sign(stickY) : 0);
             var dt = Time.unscaledDeltaTime;
             var factor = _pad.ZoomTick(dt, direction, _invertWheel);
-            var center = new double2(TableLayout.ScreenWidth / 2, TableLayout.ScreenHeight / 2);
-            if (factor != 1) cam.ZoomAt(center, factor);
-            // O analógico leva o cursor para um lado; a mesa vai para o outro, como se ele a arrastasse.
+            // HTML: os gatilhos mandam a roda no cursor (m7 = t1): com a peça na mão, giram a peça.
+            if (factor != 1)
+            {
+                if (holding && _pieces.RotatesWithWheel) _pieces.WheelRotate();
+                else
+                    cam.ZoomAt(pad ? _cursor.Position
+                        : new double2(TableLayout.ScreenWidth / 2, TableLayout.ScreenHeight / 2), factor);
+            }
+
+            if (pad) return;
+            // Sem cursor: o analógico leva a mesa para o outro lado, como se o cursor a arrastasse.
             var move = Read<Vector2>(_padMove);
             var velocity = TablePad.StickVelocity(new double2(move.x, -move.y));
             if (!velocity.Equals(double2.zero)) cam.Pan(-velocity * dt);
         }
+
+        private bool Claimed(double2 screen) => _pieces != null && _pieces.Claims(screen);
 
         // InputSystem: um dente da roda vale 1 no modo uniforme e 120 no modo da plataforma (Windows).
         private static double ScrollUnitsPerNotch() =>

@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/GamepadCursor.uss" />
+    <ui:VisualElement name="gp-layer" class="gp-layer" picking-mode="Ignore">
+        <ui:VisualElement name="gp-cursor" class="gp-cursor" picking-mode="Ignore">
+            <ui:VisualElement class="gp-cursor__ring" picking-mode="Ignore">
+                <ui:VisualElement class="gp-cursor__gold" picking-mode="Ignore">
+                    <ui:VisualElement class="gp-cursor__dot" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

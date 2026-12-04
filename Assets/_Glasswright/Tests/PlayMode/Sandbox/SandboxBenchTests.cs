@@ -14,7 +14,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
     /// <summary>
     /// D13 · a vista da mesa (Sandbox_Bench, prefab Bench/Table) anda pelo Input System com mouse, teclado e gamepad.
     /// Cada gesto é conferido contra uma <see cref="TableCamera"/> do Core levada pelos mesmos passos.
-    /// D04 · o mouse pega, arrasta, encaixa e gira as peças da <see cref="BenchTable"/> da prévia.
+    /// D04 · o mouse e o cursor do gamepad pegam, arrastam, encaixam, giram e viram as peças da
+    /// <see cref="BenchTable"/> da prévia.
     /// </summary>
     public sealed class SandboxBenchTests : InputTestFixture
     {
@@ -145,32 +146,55 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         }
 
         [UnityTest]
-        public IEnumerator Gamepad_TriggerZoomsAndStickPans()
+        public IEnumerator Gamepad_TriggerZoomsAtTheCursorAndStickMovesIt()
         {
             yield return LoadScene();
-            var start = Reference();
+            var cursor = Object.FindAnyObjectByType<TableGamepadCursor>();
+            cursor.Model.Position = new double2(1300, 300);
+            yield return null;
+            var expected = Reference();
 
             Press(_gamepad.rightTrigger);
             yield return null;
             Release(_gamepad.rightTrigger);
             yield return null;
-            Assert.Greater(_rig.Model.TargetZoom, start.TargetZoom, "o gatilho aproxima");
+            expected.ZoomAt(new double2(1300, 300), TableCamera.WheelFactor(-TablePad.ZoomNotch, false, false));
+            AssertTarget(expected, _rig.Model, "gatilho no cursor");
 
-            var zoomed = Reference();
             Set(_gamepad.leftStick, new Vector2(1, 0));
             yield return new WaitForSecondsRealtime(.2f);
             Set(_gamepad.leftStick, Vector2.zero);
             yield return null;
-            // Analógico para a direita: a vista vai para a direita, a mesa para a esquerda.
-            Assert.Less(_rig.Model.TargetX, zoomed.TargetX, "o analógico arrasta a mesa");
+            Assert.Greater(cursor.Position.x, 1300, "o analógico leva o cursor");
+            Assert.IsTrue(cursor.Visible);
+            AssertTarget(expected, _rig.Model, "o analógico não arrasta a mesa");
 
             Press(_gamepad.leftStickButton);
             yield return null;
             Release(_gamepad.leftStickButton);
             yield return null;
-            zoomed.Center(false);
-            AssertTarget(zoomed, _rig.Model, "L3");
+            expected.Center(false);
+            AssertTarget(expected, _rig.Model, "L3");
         }
+
+        [UnityTest]
+        public IEnumerator Gamepad_AOnTheEmptyTable_PansWithTheCursor()
+        {
+            yield return LoadScene();
+            var cursor = Object.FindAnyObjectByType<TableGamepadCursor>();
+            cursor.Model.Position = new double2(900, 500);
+            yield return null;
+            var expected = Reference();
+            Press(_gamepad.buttonSouth);
+            yield return null;
+            cursor.Model.Position = new double2(860, 470);
+            yield return null;
+            Release(_gamepad.buttonSouth);
+            yield return null;
+            expected.Pan(new double2(-40, -30));
+            AssertTarget(expected, _rig.Model, "arrasto com A");
+        }
+
         /// <summary>Uma peça solta de frente e sem giro que o ponteiro pega no centro dela.</summary>
         private static TablePiece UprightUnderItsCenter(BenchTable table, TableCamera cam)
         {
@@ -228,6 +252,42 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual(1, piece.Rotation, "botão direito");
             yield return Tap(_keyboard.rKey);
             Assert.AreEqual(2, piece.Rotation, "R");
+        }
+        [UnityTest]
+        public IEnumerator Gamepad_ACarriesThePieceToItsPlace_AndShouldersAndXTurnIt()
+        {
+            yield return LoadScene();
+            var table = Object.FindAnyObjectByType<TablePiecesPreview>().Table;
+            var cursor = Object.FindAnyObjectByType<TableGamepadCursor>();
+            var cam = _rig.Model;
+            var piece = UprightUnderItsCenter(table, cam);
+            Assume.That(table.PieceAt(piece.Position), Is.SameAs(piece), "o centro cai dentro da peça");
+
+            cursor.Model.Position = cam.WorldToScreen(piece.Position);
+            yield return null;
+            yield return Tap(_gamepad.rightShoulder);
+            Assert.AreEqual(1, piece.Rotation, "RB");
+            yield return Tap(_gamepad.leftShoulder);
+            Assert.AreEqual(2, piece.Rotation, "LB");
+            yield return Tap(_gamepad.buttonWest);
+            Assert.IsTrue(piece.Back, "X vira");
+            yield return Tap(_gamepad.buttonWest);
+            yield return Tap(_gamepad.rightShoulder);
+            yield return Tap(_gamepad.rightShoulder);
+            Assert.AreEqual(0, piece.Rotation);
+            Assert.IsFalse(piece.Back);
+
+            var expected = Reference();
+            cursor.Model.Position = cam.WorldToScreen(piece.Position);
+            Press(_gamepad.buttonSouth);
+            yield return null;
+            Assert.AreSame(piece, table.Held, "A pega a peça no cursor");
+            cursor.Model.Position = cam.WorldToScreen(piece.Target + new double2(3, -2));
+            yield return null;
+            Release(_gamepad.buttonSouth);
+            yield return null;
+            Assert.IsTrue(piece.Placed, "encaixou");
+            AssertTarget(expected, _rig.Model, "a mesa não se mexe");
         }
     }
 }

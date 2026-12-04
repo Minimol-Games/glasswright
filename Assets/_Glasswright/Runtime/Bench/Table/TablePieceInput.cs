@@ -8,25 +8,32 @@ using UnityEngine.InputSystem;
 namespace Glasswright.Bench.Table
 {
     /// <summary>
-    /// D04 · pega, arrasta e solta as peças da mesa com o mouse, como a bancada do HTML (pointerdown, Q7,
-    /// pointermove, A6): o botão esquerdo pega a peça sob o ponteiro (ou a até 14 px de tela) e ela segue o ponteiro
-    /// até soltar, quando tenta encaixar; o botão direito ou R gira a peça na mão ou sob o ponteiro, a roda com a
-    /// peça na mão gira no máximo a cada 160 ms, e o clique duplo vira a peça. Girar e virar seguem as opções da mesa.
-    /// As ações vêm do mapa Bench do asset de Input Actions, ligadas no Inspector; a mesa vem por
-    /// <see cref="Init"/>. Sem o cursor virtual do gamepad (A08), o gamepad ainda não pega peças (desvio registrado).
+    /// D04 · pega, arrasta e solta as peças da mesa com o mouse e com o cursor do gamepad, como a bancada do HTML
+    /// (pointerdown, Q7, pointermove, A6): o botão esquerdo (ou A, no cursor) pega a peça sob o ponteiro (ou a até
+    /// 14 px de tela) e ela segue esse ponteiro até soltar, quando tenta encaixar; botão direito, R, LB ou RB giram a
+    /// peça na mão ou a do ponteiro (o cursor, nos botões do gamepad), a roda (ou gatilhos, pela câmera) com a peça na mão gira no
+    /// máximo a cada 160 ms, e o clique duplo (X no gamepad) vira a peça. O cursor parado é puxado para a peça mais
+    /// perto. Girar e virar seguem as opções da mesa. As ações vêm do mapa Bench, ligadas no Inspector; a mesa vem
+    /// por <see cref="Init"/>.
     /// </summary>
     public sealed class TablePieceInput : MonoBehaviour
     {
         [SerializeField] private TableCameraRig _rig;
+
+        [Tooltip("O cursor do gamepad; vazio = só o mouse.")]
+        [SerializeField] private TableGamepadCursor _cursor;
 
         [Header("Input Actions (mapa Bench)")]
         [SerializeField] private InputActionReference _point;
         [SerializeField] private InputActionReference _press;
         [SerializeField] private InputActionReference _rotate;
         [SerializeField] private InputActionReference _scroll;
+        [SerializeField] private InputActionReference _padFlip;
 
         private readonly PieceClickTiming _timing = new PieceClickTiming();
+        private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
+        private bool _heldByPad;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -56,6 +63,18 @@ namespace Glasswright.Bench.Table
             return _table.PieceNear(cam.ScreenToWorld(screen), cam.Zoom) != null;
         }
 
+        /// <summary>
+        /// Um giro da roda com a peça na mão (HTML: wheel com q): gira, no máximo a cada 160 ms. Para a roda do
+        /// gamepad (gatilhos), que a câmera lê.
+        /// </summary>
+        public void WheelRotate()
+        {
+            if (_table?.Held == null || !_table.Setup.Rotation || !_timing.WheelRotate(Time.unscaledTimeAsDouble))
+                return;
+            _table.Rotate(_table.Held);
+            Changed?.Invoke();
+        }
+
         private void OnEnable()
         {
             foreach (var a in Actions()) a?.action?.Enable();
@@ -77,61 +96,69 @@ namespace Glasswright.Bench.Table
             yield return _press;
             yield return _rotate;
             yield return _scroll;
+            yield return _padFlip;
         }
 
         private void Update()
         {
             if (_table == null || _rig == null) return;
             var cam = _rig.Model;
-            var pixel = Read<Vector2>(_point);
-            var onTable = _rig.Viewport.Contains(new double2(pixel.x, pixel.y));
-            var screen = _rig.ToLogical(pixel);
-            var world = cam.ScreenToWorld(screen);
             var time = Time.unscaledTimeAsDouble;
             var changed = false;
 
-            if (Pressed(_press) && onTable)
-            {
-                // HTML: dblclick vira a peça sob o ponteiro (pecaEm), com as viradas ligadas.
-                if (_timing.Click(time, screen) && _table.Setup.Flips)
-                {
-                    var under = _table.Held ?? _table.PieceAt(world);
-                    if (under != null)
-                    {
-                        _table.Flip(under);
-                        changed = true;
-                    }
-                }
+            var pixel = Read<Vector2>(_point);
+            var mouseOnTable = _rig.Viewport.Contains(new double2(pixel.x, pixel.y));
+            var mouse = _rig.ToLogical(pixel);
+            var pad = _cursor != null && _cursor.isActiveAndEnabled;
 
-                if (_table.Held == null)
-                {
-                    var piece = _table.PieceNear(world, cam.Zoom);
-                    if (piece != null)
-                    {
-                        _table.Grab(piece, world);
-                        _timing.NewGrab();
-                        changed = true;
-                    }
-                }
+            // HTML: dc/lc, o cursor parado vai à peça solta mais perto.
+            if (pad && !_cursor.MovedThisFrame)
+            {
+                _targets.Clear();
+                foreach (var p in _table.Pieces)
+                    if (!p.Placed && !p.Held)
+                        _targets.Add(cam.WorldToScreen(p.Position));
+                _cursor.Model.Attract(_targets, Time.unscaledDeltaTime, _cursor.Pressed);
+            }
+
+            // Mouse: pegar, com o clique duplo que vira.
+            if (Pressed(_press) && mouseOnTable)
+            {
+                var world = cam.ScreenToWorld(mouse);
+                if (_timing.Click(time, mouse) && _table.Setup.Flips) changed |= Flip(_table.Held ?? _table.PieceAt(world));
+                if (_table.Held == null) changed |= Grab(world, cam, false);
+            }
+
+            // Gamepad: A pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
+            if (pad && _cursor.PressedThisFrame && _table.Held == null)
+                changed |= Grab(cam.ScreenToWorld(_cursor.Position), cam, true);
+            if (pad && Pressed(_padFlip) && _table.Setup.Flips)
+            {
+                _cursor.Model.Show();
+                changed |= Flip(_table.PieceAt(cam.ScreenToWorld(_cursor.Position)));
             }
 
             if (_table.Held != null)
             {
                 var before = _table.Held.Position;
-                _table.Drag(world, cam);
+                var by = _heldByPad && pad ? _cursor.Position : mouse;
+                _table.Drag(cam.ScreenToWorld(by), cam);
                 changed |= !before.Equals(_table.Held.Position);
             }
 
-            if (Released(_press) && _table.Held != null)
+            var released = _heldByPad ? pad && _cursor.ReleasedThisFrame || !pad : Released(_press);
+            if (released && _table.Held != null)
             {
                 _table.Drop();
                 changed = true;
             }
 
-            // HTML: botão direito ou R giram a peça na mão, ou a do ponteiro, com a rotação ligada.
-            if (Pressed(_rotate) && onTable && _table.Setup.Rotation)
+            // HTML: botão direito, R, LB ou RB giram a peça na mão, ou a do ponteiro (o cursor, se veio do gamepad),
+            // com a rotação ligada.
+            if (Pressed(_rotate) && _table.Setup.Rotation)
             {
-                var piece = _table.Held ?? _table.PieceAt(world);
+                var byPad = pad && _rotate.action.activeControl?.device is Gamepad;
+                var piece = _table.Held ?? _table.PieceAt(cam.ScreenToWorld(byPad ? _cursor.Position : mouse));
                 if (piece != null)
                 {
                     _table.Rotate(piece);
@@ -141,13 +168,30 @@ namespace Glasswright.Bench.Table
 
             // HTML: wheel com q: gira a peça na mão, uma vez a cada 160 ms.
             var scroll = Read<Vector2>(_scroll);
-            if (_table.Held != null && _table.Setup.Rotation && scroll.y != 0 && _timing.WheelRotate(time))
+            if (scroll.y != 0 && _table.Held != null && _table.Setup.Rotation && _timing.WheelRotate(time))
             {
                 _table.Rotate(_table.Held);
                 changed = true;
             }
 
             if (changed) Changed?.Invoke();
+        }
+
+        private bool Grab(double2 world, TableCamera cam, bool byPad)
+        {
+            var piece = _table.PieceNear(world, cam.Zoom);
+            if (piece == null) return false;
+            _table.Grab(piece, world);
+            _heldByPad = byPad;
+            _timing.NewGrab();
+            return true;
+        }
+
+        private bool Flip(TablePiece piece)
+        {
+            if (piece == null) return false;
+            _table.Flip(piece);
+            return true;
         }
 
         private static T Read<T>(InputActionReference a) where T : struct =>
