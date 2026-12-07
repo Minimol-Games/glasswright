@@ -1,0 +1,119 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Flow;
+using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
+using Newtonsoft.Json.Linq;
+using NUnit.Framework;
+
+namespace Glasswright.Core.Tests.Flow
+{
+    /// <summary>
+    /// D01 · a mesa abre a partir da encomenda, contra o golden bench-order-opening.json: o aceitar sorteia a semente
+    /// (e5) e deriva a sementeMesa; a abertura (gr) entrega ao new C7 o vitral, o corte, o tamanho, a escala, as duas
+    /// sementes, o restauro parcial e as sujas do M2, zeradas quando a casa faz a limpeza (oficio.limpeza "pular");
+    /// reiniciar a mesa sorteia só a sementeMesa.
+    /// </summary>
+    public sealed class BenchOpeningFlowTests
+    {
+        private static readonly HtmlContent C = HtmlContent.Instance;
+
+        public static IEnumerable<TestCaseData> Cases() =>
+            ((JArray)Golden.File("bench-order-opening")["cases"]!).Select(c => new TestCaseData((string)c["name"])
+                .SetName("Open_" + (string)c["name"] + "_MatchesHtml"));
+
+        private static JObject Case(string name) =>
+            (JObject)((JArray)Golden.File("bench-order-opening")["cases"]!).First(c => (string)c["name"] == name);
+
+        /// <summary>O Math.random do caso, em ordem; falha se a regra sortear a mais.</summary>
+        private static Func<double> Random(JObject c)
+        {
+            var queue = new Queue<double>(((JArray)c["random"]!).Select(t => (double)t));
+            return () =>
+            {
+                Assert.IsTrue(queue.Count > 0, "sorteio a mais");
+                return queue.Dequeue();
+            };
+        }
+
+        private static GameState State(JObject c)
+        {
+            var s = NewGameFactory.Create(C);
+            if ((bool)c["skipCleaning"]!) s.AutoStages.Add(CraftStage.Cleaning);
+            return s;
+        }
+
+        [TestCaseSource(nameof(Cases))]
+        public void Open(string name)
+        {
+            var c = Case(name);
+            var order = (string)c["order"]!;
+            var s = State(c);
+            var random = Random(c);
+
+            OrderFlow.Accept(s, C, order, random);
+            var record = s.BenchOrders[order];
+            var accepted = (JObject)c["accepted"]!;
+            Assert.AreEqual((uint)accepted["seed"]!, record.Seed, "semente ao aceitar");
+            Assert.AreEqual((uint)accepted["tableSeed"]!, record.TableSeed, "sementeMesa ao aceitar");
+            Assert.AreEqual((int?)accepted["size"], record.Size, "tamanho ao aceitar");
+            Assert.AreEqual((string)accepted["scale"] == "curta", record.ShortScale, "escala ao aceitar");
+
+            var opening = BenchOpeningFlow.Open(s, C, order, random);
+            var expected = (JObject)c["opening"]!;
+            Assert.AreEqual((string)expected["window"], opening.StainedGlass, "vitral");
+            Assert.AreEqual((string)expected["cut"], opening.Cut, "corte");
+            Assert.AreEqual((int?)expected["size"], opening.Size, "tamanho");
+            Assert.AreEqual((string)expected["scale"] == "curta", opening.ShortScale, "escala");
+            var setup = opening.Setup;
+            Assert.AreEqual((uint)expected["seed"]!, setup.PieceSeed, "semente");
+            Assert.AreEqual((uint)expected["tableSeed"]!, setup.Seed, "sementeMesa");
+            Assert.AreEqual((int)expected["partial"]!, setup.PartialPercent, "parcial");
+            Assert.AreEqual((int)expected["dirty"]!, setup.DirtyCount, "sujas");
+
+            BenchOpeningFlow.Restart(s, order, random);
+            Assert.AreEqual((uint)c["restartTableSeed"]!, record.TableSeed, "sementeMesa ao reiniciar");
+            Assert.AreEqual((uint)accepted["seed"]!, record.Seed, "a semente fica ao reiniciar");
+        }
+
+        [Test]
+        public void Accept_AgainWithSeeds_KeepsThem()
+        {
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E01", () => .25);
+            var record = s.BenchOrders["E01"];
+            var seed = record.Seed;
+            var tableSeed = record.TableSeed;
+
+            OrderFlow.Accept(s, C, "E01", () => throw new AssertionException("não sorteia de novo"));
+
+            Assert.AreEqual(seed, record.Seed);
+            Assert.AreEqual(tableSeed, record.TableSeed);
+        }
+
+        [Test]
+        public void Open_WithoutTableSeed_DerivesItFromTheSeed()
+        {
+            // HTML: gr, c = A.sementeMesa ?? (A.semente ^ 1540483477) >>> 0.
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E02", () => .5);
+            var record = s.BenchOrders["E02"];
+            record.TableSeed = null;
+
+            var setup = BenchOpeningFlow.Open(s, C, "E02", () => throw new AssertionException("não sorteia")).Setup;
+
+            Assert.AreEqual(TableSetup.TableSeedFor(record.Seed!.Value), setup.Seed);
+        }
+
+        [Test]
+        public void Seed_FromRandom_TruncatesLikeE5()
+        {
+            // HTML: e5 = () => Math.random() * 4294967295 >>> 0.
+            Assert.AreEqual(0u, BenchOpeningFlow.Seed(() => 0));
+            Assert.AreEqual(2147483647u, BenchOpeningFlow.Seed(() => .5));
+            Assert.AreEqual(4294967294u, BenchOpeningFlow.Seed(() => .9999999999999999));
+        }
+    }
+}

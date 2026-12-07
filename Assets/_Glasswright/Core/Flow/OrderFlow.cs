@@ -1,3 +1,4 @@
+using System;
 using Glasswright.Core.Bench;
 using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
@@ -37,22 +38,24 @@ namespace Glasswright.Core.Flow
         /// sem vidro, aceita mesmo assim e marca "sem vidro" (o débito fica para quando o vidro chegar);
         /// com outra encomenda em produção, a carta fica guardada no quadro; senão debita o vidro e aceita.
         /// </summary>
-        public static void Accept(GameState s, IGameContent c, string orderId)
+        /// <param name="random">O Math.random do sorteio da semente (padrão: System.Random).</param>
+        public static void Accept(GameState s, IGameContent c, string orderId, Func<double> random = null)
         {
             GlassFlow.Init(s, c);
             var otherActive = HasActiveOrder(s) && s.CurrentOrder != orderId;
 
             if (!otherActive && s.GlassMode == GlassMode.On && !GlassFlow.HasGlassFor(s, c, orderId))
             {
-                AcceptCore(s, c, orderId, debitGlass: false);
+                AcceptCore(s, c, orderId, debitGlass: false, random);
                 s.Glass.AcceptedWithoutGlass = orderId;
                 s.Glass.HadShortage = orderId;
                 return;
             }
-            AcceptCore(s, c, orderId, debitGlass: true);
+            AcceptCore(s, c, orderId, debitGlass: true, random);
         }
 
-        private static void AcceptCore(GameState s, IGameContent c, string orderId, bool debitGlass)
+        private static void AcceptCore(GameState s, IGameContent c, string orderId, bool debitGlass,
+            Func<double> random)
         {
             if (HasActiveOrder(s) && s.CurrentOrder != orderId)
             {
@@ -67,6 +70,7 @@ namespace Glasswright.Core.Flow
             record.ShortScale = false;
             record.Size = BenchSizeRules.TableSize(c.Cut(orderId), c.NominalSize(orderId), record.ShortScale, c.Cut(orderId));
             record.Pieces = null;
+            BenchOpeningFlow.DrawSeeds(record, random);
 
             var isLetter = !c.IsCityOrder(orderId);
             s.CurrentOrder = orderId;
