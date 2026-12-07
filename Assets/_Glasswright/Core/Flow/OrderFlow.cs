@@ -95,7 +95,8 @@ namespace Glasswright.Core.Flow
 
             s.BenchOrders.TryGetValue(orderId, out var record);
             var payment = s.EconomyEnabled
-                ? PaymentRules.QuotePayment(c.Terms(orderId), record?.Pieces, record?.Size, record != null && record.ShortScale)
+                ? PaymentRules.QuotePayment(c.Terms(orderId), record?.Pieces, record?.Size, record != null && record.ShortScale,
+                    CraftFlow.IsAuto(s, CraftStage.Cleaning))
                 : new OrderPayment(0, 0, 0, 0, 0, 0);
 
             var titleBefore = TitleRules.CurrentTitleIndex(s.Prestige, c.TitleThresholds);

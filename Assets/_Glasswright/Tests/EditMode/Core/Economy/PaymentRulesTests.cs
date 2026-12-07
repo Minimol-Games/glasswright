@@ -10,6 +10,7 @@ namespace Glasswright.Core.Tests.Economy
     public sealed class PaymentRulesTests
     {
         private static IEnumerable<GoldenCase> OrderCases() => Golden.Cases("payment", "pagamento");
+        private static IEnumerable<GoldenCase> SkipCleaningCases() => Golden.Cases("payment", "pagamentoSemLimpeza");
         private static IEnumerable<GoldenCase> RequestCases() => Golden.Cases("payment", "pagamentoPedido");
 
         private static OrderTerms Terms(string orderId)
@@ -23,7 +24,12 @@ namespace Glasswright.Core.Tests.Economy
         }
 
         [TestCaseSource(nameof(OrderCases))]
-        public void OrderPayment_FreshGame_MatchesHtml(GoldenCase c)
+        public void OrderPayment_FreshGame_MatchesHtml(GoldenCase c) => AssertPayment(c, skipCleaning: false);
+
+        [TestCaseSource(nameof(SkipCleaningCases))]
+        public void OrderPayment_HouseDoesTheCleaning_PaysNoDirtySheets(GoldenCase c) => AssertPayment(c, skipCleaning: true);
+
+        private static void AssertPayment(GoldenCase c, bool skipCleaning)
         {
             var terms = Terms(c.Args[0].Value<string>());
             var piecesArg = c.Args[1];
@@ -32,8 +38,8 @@ namespace Glasswright.Core.Tests.Economy
             // e escala real, então a conta usa esse tamanho, com o desconto de restauro parcial.
             var nominalSize = HtmlData.Orders[c.Args[0].Value<string>()]!["tamanho"]!.Value<int>();
             var payment = piecesArg.Type == JTokenType.Null
-                ? PaymentRules.QuotePayment(terms, tablePieces: null, recordSize: nominalSize, shortScale: false)
-                : PaymentRules.OrderPayment(terms, piecesArg.Value<int>(), terms.DirtySheets);
+                ? PaymentRules.QuotePayment(terms, tablePieces: null, recordSize: nominalSize, shortScale: false, skipCleaning)
+                : PaymentRules.OrderPayment(terms, piecesArg.Value<int>(), PaymentRules.DirtySheets(terms, skipCleaning));
 
             var r = (JObject)c.Result;
             var parts = (JObject)r["partes"]!;
@@ -43,6 +49,15 @@ namespace Glasswright.Core.Tests.Economy
             Assert.AreEqual(parts["sujas"]!.Value<int>(), payment.Dirty, "sujas");
             Assert.AreEqual(parts["nivel"]!.Value<int>(), payment.Level, "nível");
             Assert.AreEqual(r["n"]!.Value<int>(), payment.PieceCount, "n");
+        }
+
+        [Test]
+        public void QuotePayment_WithTablePiecesAndHouseCleaning_PaysNoDirtySheets()
+        {
+            // HTML: f.pagamento, r.pecas != null → A0({...t, parcial: 0}, r.pecas, s), s = 0 com a limpeza "pular".
+            var terms = new OrderTerms(60, 1, 3, 25);
+            Assert.AreEqual(15, PaymentRules.QuotePayment(terms, 108, 108, false).Dirty);
+            Assert.AreEqual(0, PaymentRules.QuotePayment(terms, 108, 108, false, skipCleaning: true).Dirty);
         }
 
         [TestCaseSource(nameof(RequestCases))]
