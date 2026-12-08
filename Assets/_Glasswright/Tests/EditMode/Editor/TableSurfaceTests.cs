@@ -24,7 +24,8 @@ namespace Glasswright.Editor.Tests
     /// chumbo contra Tests/Golden/bench-shine (Tools/extract/extract-bench-shine.mjs), e as soltas esmaecidas (radial com
     /// foco, vidro na caixa) contra Tests/Golden/bench-fade (Tools/extract/extract-bench-fade.mjs), e os anéis do radial
     /// contra Tests/Golden/bench-rings (Tools/extract/extract-bench-rings.mjs), e a mesa completa contra
-    /// Tests/Golden/bench-complete (Tools/extract/extract-bench-complete.mjs). A paridade é por média: a
+    /// Tests/Golden/bench-complete (Tools/extract/extract-bench-complete.mjs), e o chumbo do corte de chumbo dos
+    /// desenhos da v10 contra Tests/Golden/bench-lead-v10 (Tools/extract/extract-bench-lead-v10.mjs). A paridade é por média: a
     /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
@@ -39,6 +40,7 @@ namespace Glasswright.Editor.Tests
         private const string FadeGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-fade";
         private const string RingsGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-rings";
         private const string CompleteGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-complete";
+        private const string LeadV10GoldenDir = "Assets/_Glasswright/Tests/Golden/bench-lead-v10";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
@@ -291,6 +293,17 @@ namespace Glasswright.Editor.Tests
             RenderStructure("bench-complete", CompleteGoldenDir, name);
         }
 
+        [TestCase("v01-metade")]
+        [TestCase("v05-vazia-apagada")]
+        [TestCase("v02-quase-perto")]
+        [TestCase("v09-metade-perto-apagada")]
+        public void Render_V10LeadCut_MatchesGw10Chumbo(string name)
+        {
+            // Tests/Golden/bench-lead-v10: no corte de chumbo dos desenhos da v10 o chumbo se fecha em volta de cada
+            // encaixada e o perfil em U contorna a silhueta, depois do vidro e antes do bloom.
+            RenderStructure("bench-lead-v10", LeadV10GoldenDir, name);
+        }
+
         // Um golden da mesa (corte de estrutura, ou o do campo cut) com a caixa (open), o brilho da rede (shine, se
         // houver), o anel ativo do radial (active, se houver), as tiras e o vidro encaixados e as soltas [tira, índice, x, y, ângulo, verso, alfa (se houver)].
         private static void RenderStructure(string file, string dir, string name)
@@ -302,6 +315,7 @@ namespace Glasswright.Editor.Tests
             {
                 "radial" => CutKind.Radial,
                 "classico" => CutKind.Classic,
+                "chumbo" => CutKind.Lead,
                 _ => CutKind.Structure,
             };
             var cut = CutGenerator.Generate(glass, kind, (int)c["size"]!,

@@ -44,6 +44,9 @@ namespace Glasswright.Bench.Table
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private static readonly int RingMaskId = Shader.PropertyToID("_RingMask");
         private static readonly int RingsId = Shader.PropertyToID("_Rings");
+        private static readonly int V10LeadId = Shader.PropertyToID("_V10Lead");
+        private static readonly int V10FrameId = Shader.PropertyToID("_V10Frame");
+        private static readonly int V10Id = Shader.PropertyToID("_V10");
         private static readonly int CompleteId = Shader.PropertyToID("_Complete");
         private static readonly int CompleteRectId = Shader.PropertyToID("_CompleteRect");
         private static readonly int CompleteArtId = Shader.PropertyToID("_CompleteArt");
@@ -90,6 +93,7 @@ namespace Glasswright.Bench.Table
         private RenderTexture _shineMask;
         private int _activeRing = -1;
         private RenderTexture _ringMask;
+        private RenderTexture _v10Lead, _v10Frame;
         private double _completeTime = -1;
         private RenderTexture _completeArt, _completeBloom;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
@@ -345,6 +349,12 @@ namespace Glasswright.Bench.Table
             _props.SetVector(RingsId, new Vector4(rings ? 1 : 0, (float)RadialRings.FillAlpha(pulse),
                 (float)RadialRings.StrokeAlpha(pulse), (float)RadialRings.OutlineAlpha));
             SetCompletion();
+            // HTML: gw10_chumbo, depois do vidro e antes do bloom, só nos desenhos da v10 no corte de chumbo.
+            var v10Lead = _v10Lead != null;
+            if (v10Lead) _props.SetTexture(V10LeadId, _v10Lead);
+            if (_v10Frame != null) _props.SetTexture(V10FrameId, _v10Frame);
+            _props.SetVector(V10Id, new Vector4(v10Lead ? 1 : 0, _v10Frame != null ? 1 : 0,
+                (float)V10Lead.PieceHighlightAlpha, (float)V10Lead.FrameHighlightAlpha));
             var hasLead = _placedLead.Count > 0 && _leadLayer != null;
             if (hasLead) _props.SetTexture(PlacedLeadId, _leadLayer);
             _props.SetVector(LeadId, new Vector4(hasLead ? 1 : 0, 0, 0, 0));
@@ -426,6 +436,13 @@ namespace Glasswright.Bench.Table
                 _leadArt = null;
                 Free(ref _shineMask);
                 Free(ref _ringMask);
+                Free(ref _v10Frame);
+            }
+            var v10 = V10Lead.IsActive(_glass, _cut);
+            if (v10 && _v10Frame == null)
+            {
+                _v10Frame = _renderer.RenderV10FrameMask(_glass, _quality.Current);
+                _layersDirty = true;
             }
             if (_cut == CutKind.Radial && _activeRing >= 0 && _ringMask == null)
                 _ringMask = _renderer.RenderRingMask(_glass, _pieces, _activeRing, _quality.Current);
@@ -448,6 +465,9 @@ namespace Glasswright.Bench.Table
                 Free(ref _layerGlass);
                 Free(ref _layerGlow);
                 Free(ref _bloom);
+                Free(ref _v10Lead);
+                if (v10 && _placed.Count > 0)
+                    _v10Lead = _renderer.RenderV10LeadMask(_glass, _pieces, _placed, _quality.Current);
                 if (_placed.Count > 0)
                 {
                     _layerGlass = _renderer.RenderPlacedLayers(lit ? _frontLit : _frontUnlit, _glass, _pieces, _placed,
@@ -533,6 +553,8 @@ namespace Glasswright.Bench.Table
             Free(ref _leadLayer);
             Free(ref _shineMask);
             Free(ref _ringMask);
+            Free(ref _v10Lead);
+            Free(ref _v10Frame);
             FreeCompletion();
             _leadArt?.Dispose();
             _leadArt = null;
