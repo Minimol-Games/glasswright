@@ -26,6 +26,20 @@ namespace Glasswright.Core.Tests.Bench
         private static JObject Case(string name) =>
             (JObject)((JArray)Golden.File("bench-scatter")["cases"]!).First(c => (string)c["name"] == name);
 
+        // Na grade, as células do canvas do HTML: o antisserrilhado do navegador decide as da borda e uma célula a mais
+        // muda o lugar escolhido (Docs/desvios.md, D04). Com elas, a grade bate com o HTML a 1e-6 px.
+        private static List<List<int2>> GridMasks(JObject c)
+        {
+            if (c["gridMasks"] is not JArray masks) return null;
+            return masks.Select(m =>
+            {
+                var flat = ((JArray)m).Select(v => (int)v).ToArray();
+                var cells = new List<int2>(flat.Length / 2);
+                for (var k = 0; k < flat.Length; k += 2) cells.Add(new int2(flat[k], flat[k + 1]));
+                return cells;
+            }).ToList();
+        }
+
         private static BenchTable Table(JObject c, out TableCamera camera)
         {
             var o = (JObject)c["options"]!;
@@ -39,6 +53,7 @@ namespace Glasswright.Core.Tests.Bench
                 Objective = (bool)o["objective"]!,
                 Saucer = (bool)o["saucer"]!,
                 Reserve = (bool)o["reserve"]!,
+                GridMasks = GridMasks(c),
             };
             var glass = HtmlWindows.Get((string)c["window"]);
             var kind = (string)c["cut"];
