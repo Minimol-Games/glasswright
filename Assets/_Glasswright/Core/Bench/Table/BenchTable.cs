@@ -125,6 +125,15 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Todas as peças encaixadas (HTML: completo).</summary>
         public bool Complete { get; private set; }
 
+        /// <summary>
+        /// Segundos desde que a última peça encaixou (HTML: tCompleto), andando com <see cref="AdvanceCompletion"/>; −1
+        /// com a mesa incompleta.
+        /// </summary>
+        public double CompleteTime { get; private set; } = -1;
+
+        /// <summary>O acender da mesa completa, 0–1 (HTML: acesa = o2(tCompleto / ,6)).</summary>
+        public double CompletionGlow => TableCompletion.Glow(CompleteTime);
+
         /// <summary>Folga do encaixe em px da mesa (HTML: distEncaixe).</summary>
         public double SnapDistance
         {
@@ -237,6 +246,12 @@ namespace Glasswright.Core.Bench.Table
             GlassBoxOpened?.Invoke();
         }
 
+        /// <summary>O passo da mesa completa: o relógio tCompleto anda <paramref name="dt"/> s (HTML: tCompleto += dt).</summary>
+        public void AdvanceCompletion(double dt)
+        {
+            if (Complete) CompleteTime += dt;
+        }
+
         /// <summary>Abre a caixa do vidro do corte de estrutura e espalha as peças (HTML: caixaAberta ≥ 1 → espalhar).</summary>
         public void OpenGlassBox(TableCamera camera)
         {
@@ -342,6 +357,7 @@ namespace Glasswright.Core.Bench.Table
             if (!Complete && _pieces.All(p => p.Placed))
             {
                 Complete = true;
+                CompleteTime = 0;
                 Completed?.Invoke();
             }
         }

@@ -18,6 +18,7 @@ Shader "Glasswright/Bench/WindowArtEffect"
         _P1 ("Gradient end", Vector) = (1, 1, 0, 0)
         _Shift ("Rim shift (px)", Float) = 1
         _Footprint ("Downsample footprint (px of the source)", Vector) = (1, 1, 0, 0)
+        _Saturation ("Saturate (CSS saturate())", Float) = 1
     }
 
     HLSLINCLUDE
@@ -27,7 +28,7 @@ Shader "Glasswright/Bench/WindowArtEffect"
     float4 _EffectSourceSize; // largura e altura da fonte (o _TexelSize não vem com SetGlobalTexture)
 
     CBUFFER_START(UnityPerMaterial)
-    float _Sigma, _Shift;
+    float _Sigma, _Shift, _Saturation;
     float4 _Direction, _Map, _Rect, _Color, _P0, _P1, _Footprint;
     CBUFFER_END
 
@@ -143,6 +144,19 @@ Shader "Glasswright/Bench/WindowArtEffect"
     {
         return Unpremultiply(Load(Pixel(i)));
     }
+
+    // 8: tira a pré-multiplicação e satura como o saturate(_Saturation) da CSS, na cor sem pré-multiplicar (saída do
+    // florescer da mesa completa).
+    float4 SaturateFrag(Varyings i) : SV_Target
+    {
+        float4 c = Unpremultiply(Load(Pixel(i)));
+        float s = _Saturation;
+        float3x3 m = float3x3(
+            0.213 + 0.787 * s, 0.715 - 0.715 * s, 0.072 - 0.072 * s,
+            0.213 - 0.213 * s, 0.715 + 0.285 * s, 0.072 - 0.072 * s,
+            0.213 - 0.213 * s, 0.715 - 0.715 * s, 0.072 + 0.928 * s);
+        return float4(saturate(mul(m, c.rgb)), c.a);
+    }
     ENDHLSL
 
     SubShader
@@ -212,6 +226,14 @@ Shader "Glasswright/Bench/WindowArtEffect"
             HLSLPROGRAM
             #pragma vertex WindowArtVert
             #pragma fragment UnpremultiplyFrag
+            ENDHLSL
+        }
+        Pass
+        {
+            Name "Saturate"
+            HLSLPROGRAM
+            #pragma vertex WindowArtVert
+            #pragma fragment SaturateFrag
             ENDHLSL
         }
     }

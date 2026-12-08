@@ -34,6 +34,10 @@ Shader "Glasswright/Bench/TableSurface"
         _Shine ("Brilho da rede: x desenhar (0/1), y redeBrilho", Vector) = (0, 0, 0, 0)
         [NoScaleOffset] _RingMask ("Anéis do radial: R contorno dos outros, G e B preenchimento e traço do ativo (J ± 40)", 2D) = "black" {}
         _Rings ("Anéis do radial: x desenhar (0/1), y alfa do preenchimento, z alfa do traço, w alfa do contorno", Vector) = (0, 0, 0, 0)
+        [NoScaleOffset] _CompleteArt ("Mesa completa: o vitral inteiro, alfa reto", 2D) = "clear" {}
+        [NoScaleOffset] _CompleteBloom ("Mesa completa: o florescer, alfa reto (retângulo do vitral + margem)", 2D) = "clear" {}
+        _Complete ("Mesa completa: x alfa do vitral, y alfa do florescer, z margem do florescer (px da mesa)", Vector) = (0, 0, 60, 0)
+        _CompleteRect ("Mesa completa: retângulo do vitral x, y, largura, altura (px da mesa)", Vector) = (0, 0, 1, 1)
         _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
@@ -70,6 +74,8 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
             TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
             TEXTURE2D(_RingMask); SAMPLER(sampler_RingMask);
+            TEXTURE2D(_CompleteArt); SAMPLER(sampler_CompleteArt);
+            TEXTURE2D(_CompleteBloom); SAMPLER(sampler_CompleteBloom);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -83,6 +89,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Box, _BoxRect;
             float4 _Shine;
             float4 _Rings;
+            float4 _Complete, _CompleteRect;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -361,6 +368,28 @@ Shader "Glasswright/Bench/TableSurface"
                     // gwChumboRel: a camada do chumbo com o relevo, depois do bloom e do brilho.
                     float4 lead = SAMPLE_TEXTURE2D(_PlacedLead, sampler_PlacedLead, luv);
                     c = c * (1 - lead.a) + lead.rgb;
+                }
+
+                // HTML: desenhar com completo: o vitral inteiro em (ox, oy, W·s, H·s) com K2(tCompleto / ,6) e, com a
+                // mesa acesa, o florescer em screen na margem de 60 px com min(,42, ,42·acesa).
+                if (_Complete.x > 0)
+                {
+                    float2 ab = (world - _CompleteRect.xy) / _CompleteRect.zw;
+                    if (all(ab >= 0) && all(ab <= 1))
+                    {
+                        float4 art = SAMPLE_TEXTURE2D(_CompleteArt, sampler_CompleteArt, ImageUv(ab));
+                        c = Over(c, art.rgb, art.a * _Complete.x);
+                    }
+                    if (_Complete.y > 0)
+                    {
+                        float2 bb = (world - (_CompleteRect.xy - _Complete.z)) / (_CompleteRect.zw + 2 * _Complete.z);
+                        if (all(bb >= 0) && all(bb <= 1))
+                        {
+                            float4 bl = SAMPLE_TEXTURE2D(_CompleteBloom, sampler_CompleteBloom, ImageUv(bb));
+                            float a = bl.a * _Complete.y;
+                            c = c * (1 - a) + (c + bl.rgb - c * bl.rgb) * a;
+                        }
+                    }
                 }
 
                 // HTML: desenhar, depois das camadas: o anel ativo preenchido de rgba(255,214,120,,1 + ,08·m) e

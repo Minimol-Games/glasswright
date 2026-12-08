@@ -44,6 +44,10 @@ namespace Glasswright.Bench.Table
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private static readonly int RingMaskId = Shader.PropertyToID("_RingMask");
         private static readonly int RingsId = Shader.PropertyToID("_Rings");
+        private static readonly int CompleteId = Shader.PropertyToID("_Complete");
+        private static readonly int CompleteRectId = Shader.PropertyToID("_CompleteRect");
+        private static readonly int CompleteArtId = Shader.PropertyToID("_CompleteArt");
+        private static readonly int CompleteBloomId = Shader.PropertyToID("_CompleteBloom");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
 
@@ -86,6 +90,8 @@ namespace Glasswright.Bench.Table
         private RenderTexture _shineMask;
         private int _activeRing = -1;
         private RenderTexture _ringMask;
+        private double _completeTime = -1;
+        private RenderTexture _completeArt, _completeBloom;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
         private bool _artDirty, _layersDirty, _looseDirty;
@@ -165,7 +171,19 @@ namespace Glasswright.Bench.Table
                 if (_activeRing == value) return;
                 _activeRing = value;
                 Free(ref _ringMask);
+                FreeCompletion();
             }
+        }
+
+        /// <summary>
+        /// Segundos desde que a mesa ficou completa (HTML: tCompleto): o vitral inteiro aparece por cima das camadas e,
+        /// com a mesa acesa, o florescer soma em screen (<see cref="TableCompletion"/>). −1 (o padrão) é a mesa
+        /// incompleta.
+        /// </summary>
+        public double CompleteTime
+        {
+            get => _completeTime;
+            set => _completeTime = value;
         }
 
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
@@ -198,6 +216,7 @@ namespace Glasswright.Bench.Table
             _glassBoxOpen = 1;
             _networkShine = -1;
             _activeRing = -1;
+            _completeTime = -1;
         }
 
         /// <summary>Encaixa a tira de chumbo <paramref name="index"/> (HTML: enc = true; entra na camada do chumbo).</summary>
@@ -302,6 +321,7 @@ namespace Glasswright.Bench.Table
                 _props.SetVector(LeadId, Vector4.zero);
                 _props.SetVector(ShineId, Vector4.zero);
                 _props.SetVector(RingsId, Vector4.zero);
+                _props.SetVector(CompleteId, Vector4.zero);
                 return;
             }
             var cam = _rig.Model;
@@ -324,6 +344,7 @@ namespace Glasswright.Bench.Table
             var pulse = RadialRings.Pulse(Time.unscaledTimeAsDouble, _rig.ReducedMotion);
             _props.SetVector(RingsId, new Vector4(rings ? 1 : 0, (float)RadialRings.FillAlpha(pulse),
                 (float)RadialRings.StrokeAlpha(pulse), (float)RadialRings.OutlineAlpha));
+            SetCompletion();
             var hasLead = _placedLead.Count > 0 && _leadLayer != null;
             if (hasLead) _props.SetTexture(PlacedLeadId, _leadLayer);
             _props.SetVector(LeadId, new Vector4(hasLead ? 1 : 0, 0, 0, 0));
@@ -343,6 +364,25 @@ namespace Glasswright.Bench.Table
             var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, null) : 0;
             _props.SetVector(LayersId, new Vector4(1, (float)glow, (float)bloom, _lit ? 1 : 0));
             SetSheen(cam);
+        }
+
+        // HTML: desenhar com completo: o vitral inteiro em (ox, oy, W·s, H·s) com K2(tCompleto / ,6) e o florescer com a
+        // margem em screen com min(,42, ,42·acesa), só com a mesa acesa.
+        private void SetCompletion()
+        {
+            var art = TableCompletion.ArtAlpha(_completeTime, _rig.ReducedMotion);
+            var bloom = _lit && _completeBloom != null ? TableCompletion.BloomAlpha(TableCompletion.Glow(_completeTime)) : 0;
+            if (_completeArt == null || art <= 0)
+            {
+                _props.SetVector(CompleteId, Vector4.zero);
+                return;
+            }
+            var fit = TableBoardFit.For(_glass);
+            _props.SetTexture(CompleteArtId, _completeArt);
+            if (bloom > 0) _props.SetTexture(CompleteBloomId, _completeBloom);
+            _props.SetVector(CompleteId, new Vector4((float)art, (float)bloom, (float)TableCompletion.BloomPad, 0));
+            _props.SetVector(CompleteRectId, new Vector4((float)fit.Origin.x, (float)fit.Origin.y,
+                (float)(_glass.Width * fit.Scale), (float)(_glass.Height * fit.Scale)));
         }
 
         // HTML: gwBrilhoMesa; cada faixa vai como o deslocamento do centro dela na diagonal do tabuleiro.
@@ -416,7 +456,19 @@ namespace Glasswright.Bench.Table
                 }
                 _layersDirty = false;
             }
-            if (_renderedLit != lit) FreeLooseArt();
+            if (_renderedLit != lit)
+            {
+                FreeLooseArt();
+                FreeCompletion();
+            }
+            if (_completeTime >= 0 && _completeArt == null)
+            {
+                // HTML: j1(v, d5(v, s·q), luz) e _florescer.
+                var fit = TableBoardFit.For(_glass);
+                _completeArt = _renderer.Render(_glass,
+                    WindowArtRenderer.ClampScale(_glass, fit.Scale * _quality.Current), lit);
+                if (lit) _completeBloom = _renderer.RenderCompletionBloom(_glass, true);
+            }
             _renderedLit = lit;
             RenderLoose();
         }
@@ -455,6 +507,12 @@ namespace Glasswright.Bench.Table
         /// <summary>Px da mesa por px do canvas do tabuleiro (as texturas Board_* têm q = 2).</summary>
         private const double TableBoardQuality = 2;
 
+        private void FreeCompletion()
+        {
+            Free(ref _completeArt);
+            Free(ref _completeBloom);
+        }
+
         private void FreeLooseArt()
         {
             _looseArt?.Dispose();
@@ -475,6 +533,7 @@ namespace Glasswright.Bench.Table
             Free(ref _leadLayer);
             Free(ref _shineMask);
             Free(ref _ringMask);
+            FreeCompletion();
             _leadArt?.Dispose();
             _leadArt = null;
             FreeLooseArt();

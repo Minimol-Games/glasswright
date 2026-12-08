@@ -43,7 +43,7 @@ namespace Glasswright.Bench.Rendering
         private const int GlassBase = 0, GlassJewelLight = 1, GlassSoftLight = 2;
         private const int BackCopy = 0, BackBlur = 1, BackComposite = 2;
         private const int EffectCopy = 0, EffectBlur = 1, EffectShadow = 2, EffectThickness = 3, EffectGlow = 4,
-            EffectRelief = 5, EffectDownsample = 6, EffectUnpremultiply = 7;
+            EffectRelief = 5, EffectDownsample = 6, EffectUnpremultiply = 7, EffectSaturate = 8;
 
         private static readonly int ModeId = Shader.PropertyToID("_Mode");
         private static readonly int ColorAId = Shader.PropertyToID("_ColorA");
