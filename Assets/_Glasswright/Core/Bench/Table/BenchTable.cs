@@ -874,7 +874,14 @@ namespace Glasswright.Core.Bench.Table
                 var free = glassPieces.Where(p => !p.Fixed).ToList();
                 var middle = o.Shuffle(free.Where(p => !p.Shape.Border).ToList());
                 var border = o.Shuffle(free.Where(p => p.Shape.Border).ToList());
-                foreach (var p in middle.Concat(border).Take(_setup.DirtyCount)) p.Dirty = true;
+                // HTML: d.suja = new e0(h9(d), Q1(d.id) ^ semente, false, sujeiraTipo).
+                foreach (var p in middle.Concat(border).Take(_setup.DirtyCount))
+                {
+                    var box = PieceSpriteLayout.ForPaths(glass, p.Shape.Paths, 1);
+                    var inside = DirtMask.InsideFor(new double4(box.X, box.Y, box.Width, box.Height),
+                        q => ContainsDesignPoint(p.Shape, q));
+                    p.Dirt = new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind);
+                }
             }
         }
 

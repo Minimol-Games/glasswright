@@ -87,6 +87,8 @@ namespace Glasswright.Core.Tests.Support
 
         public string OrderStainedGlass(string orderId) => HtmlData.Orders[orderId]!["vitral"]!.Value<string>()!.ToUpperInvariant();
 
+        public string OrderRoom(string orderId) => HtmlData.Orders[orderId]!["comodo"]?.Value<string>();
+
         /// <summary>Preço de venda na Glass Co. (GWL8.FERR, Data/Html/pt-BR/glassco.json); 0 para o estojo da Ada.</summary>
         public int ToolPrice(string toolId)
         {

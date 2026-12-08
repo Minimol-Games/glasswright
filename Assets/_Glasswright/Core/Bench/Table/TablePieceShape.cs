@@ -14,8 +14,9 @@ namespace Glasswright.Core.Bench.Table
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
-            IReadOnlyList<int> neighbors = null, bool border = false)
+            IReadOnlyList<int> neighbors = null, bool border = false, string id = null)
         {
+            Id = id;
             Border = border;
             // HTML: it, area: no vidro a soma de Fa dos polígonos; na tira de chumbo, a caixa bruta · ,2.
             Area = isLead ? rawBounds.z * rawBounds.w * .2 : paths.Sum(HtmlArea);
@@ -31,6 +32,9 @@ namespace Glasswright.Core.Bench.Table
             LeadWidth = leadWidth;
             Neighbors = neighbors ?? System.Array.Empty<int>();
         }
+
+        /// <summary>Id da peça, "&lt;vitral&gt;-&lt;corte&gt;&lt;tamanho&gt;-&lt;índice&gt;" (HTML: peca.id).</summary>
+        public string Id { get; }
 
         /// <summary>Posição na lista da mesa (HTML: peca.i).</summary>
         public int Index { get; }
@@ -96,7 +100,7 @@ namespace Glasswright.Core.Bench.Table
                 var center = LeadCenter(cut.Panels[k].Lines);
                 var lines = cut.Panels[k].Lines;
                 shapes.Add(new TablePieceShape(shapes.Count, true, k, center, b, null, lines,
-                    ExpandedHull(lines, leadWidth * 1.2), hitRadius, glass.LeadWidth));
+                    ExpandedHull(lines, leadWidth * 1.2), hitRadius, glass.LeadWidth, id: cut.PanelIds[k]));
             }
 
             for (var k = 0; k < cut.Pieces.Count; k++)
@@ -106,7 +110,7 @@ namespace Glasswright.Core.Bench.Table
                 var neighbors = new List<int>(p.Traits.Neighbors.Count);
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
-                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder));
+                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id));
             }
 
             return shapes;

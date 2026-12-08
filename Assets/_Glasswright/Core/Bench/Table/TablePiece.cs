@@ -45,8 +45,11 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Já veio no lugar no restauro parcial (HTML: fixa).</summary>
         public bool Fixed { get; internal set; }
 
-        /// <summary>Chega suja e precisa ser limpa (HTML: suja); a sujeira em si vem com o limpar (D03).</summary>
-        public bool Dirty { get; internal set; }
+        /// <summary>Chegou suja e tem a máscara de sujeira, limpa ou não (HTML: suja).</summary>
+        public bool Dirty => Dirt != null;
+
+        /// <summary>A sujeira da peça; null na peça que chegou limpa (HTML: suja, D03).</summary>
+        public DirtMask Dirt { get; internal set; }
 
         /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
         public int Z { get; internal set; }

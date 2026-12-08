@@ -107,6 +107,21 @@ namespace Glasswright.Core.Tests.Flow
             Assert.AreEqual(TableSetup.TableSeedFor(record.Seed!.Value), setup.Seed);
         }
 
+        [TestCase("E02", DirtKind.Dust)]
+        [TestCase("E05", DirtKind.Wax)]
+        [TestCase("E07", DirtKind.Moss)]
+        [TestCase("E09", DirtKind.Salt)]
+        [TestCase("E12", DirtKind.Soot)]
+        public void Open_DirtKind_FollowsTheOrderRoom(string order, DirtKind expected)
+        {
+            // HTML: gr, sujeiraTipo = { biblioteca: fuligem, estufa: musgo, lanterna: sal, capela: cera, nave: cera,
+            // estacao: fuligem }[M2[enc].comodo] || poeira (D03).
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, order, () => .5);
+
+            Assert.AreEqual(expected, BenchOpeningFlow.Open(s, C, order).Setup.DirtKind);
+        }
+
         [Test]
         public void Seed_FromRandom_TruncatesLikeE5()
         {
