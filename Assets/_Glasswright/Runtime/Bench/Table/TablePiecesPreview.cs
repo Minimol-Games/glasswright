@@ -148,6 +148,7 @@ namespace Glasswright.Bench.Table
             _surface.SetFelts(_table.Felts);
             // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
             var ring = _table.ActiveRing;
+            _surface.ActiveRing = ring;
             _surface.SetLoose(_table.Pieces.Where(p => !p.Placed).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring))));

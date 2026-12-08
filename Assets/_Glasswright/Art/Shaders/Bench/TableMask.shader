@@ -101,5 +101,15 @@ Shader "Glasswright/Bench/TableMask"
             #pragma fragment BlurFrag
             ENDHLSL
         }
+
+        Pass
+        {
+            Name "CoverageB"
+            ColorMask B
+            HLSLPROGRAM
+            #pragma vertex WindowArtVert
+            #pragma fragment CoverageFrag
+            ENDHLSL
+        }
     }
 }

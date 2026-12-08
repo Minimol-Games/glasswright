@@ -7,7 +7,8 @@
 //
 // Saída:
 // - Assets/_Glasswright/Tests/Golden/bench-fade.json:
-//   { source, pxr, cases: [ { name, window, cut, size, focus, quality, lit, light, open, cam: { z, tx, ty },
+//   { source, pxr, cases: [ { name, window, cut, size, focus, quality, lit, light, open, active (anel ativo do
+//     radial, −1 fora dele), cam: { z, tx, ty },
 //     placedLead: [ índices ], placed: [ índices do vidro ], loose: [ [tira (0/1), índice, x, y, ang, verso (0/1),
 //     alfa] na ordem de desenho (z) ], felts: [ [x, y, w, h] ] } ] }
 //   índices das tiras entre as peças de tipo "chumbo" e do vidro entre as de tipo "vidro"; x, y em px da mesa.
@@ -102,7 +103,7 @@ try {
         return b;
       };
       const order = [...loose].sort((a, b) => a.z - b.z);
-      return { png: await (${toPng})(cv), cam, placed, open: m.caixaAberta,
+      return { png: await (${toPng})(cv), cam, placed, open: m.caixaAberta, active: foco,
         placedLead: lead.map((p, i) => p.enc ? i : -1).filter((i) => i >= 0),
         felts: (m.feltros || []).map((f) => [f.x, f.y, f.w, f.h]),
         loose: order.map((p) => p.tipo === "chumbo" ? [1, lead.indexOf(p), p.x, p.y, p.ang, 0, alpha(p)]
@@ -110,7 +111,7 @@ try {
     })()`);
     writeFileSync(resolve(goldenDir, `${c.name}.png`), Buffer.from(r.png, "base64"));
     cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, focus: c.focus, quality: c.quality,
-      lit: c.lit, light: c.light, open: r.open, cam: r.cam, placedLead: r.placedLead, placed: r.placed, loose: r.loose,
+      lit: c.lit, light: c.light, open: r.open, active: r.active, cam: r.cam, placedLead: r.placedLead, placed: r.placed, loose: r.loose,
       felts: r.felts });
     const faded = r.loose.filter((l) => l[6] < 1).length;
     console.log(`  ${c.name}: ${r.loose.length} soltas, ${faded} esmaecidas, ${r.placed.length} vidros encaixados`);

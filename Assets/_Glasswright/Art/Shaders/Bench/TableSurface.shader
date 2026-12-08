@@ -32,6 +32,8 @@ Shader "Glasswright/Bench/TableSurface"
         _Box ("Caixa de vidros: desenhar o fundo (0/1)", Vector) = (0, 0, 0, 0)
         [NoScaleOffset] _ShineMask ("Traço do brilho da rede, cobertura no alfa (J ± 40)", 2D) = "clear" {}
         _Shine ("Brilho da rede: x desenhar (0/1), y redeBrilho", Vector) = (0, 0, 0, 0)
+        [NoScaleOffset] _RingMask ("Anéis do radial: R contorno dos outros, G e B preenchimento e traço do ativo (J ± 40)", 2D) = "black" {}
+        _Rings ("Anéis do radial: x desenhar (0/1), y alfa do preenchimento, z alfa do traço, w alfa do contorno", Vector) = (0, 0, 0, 0)
         _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
@@ -67,6 +69,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
             TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
+            TEXTURE2D(_RingMask); SAMPLER(sampler_RingMask);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -79,6 +82,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Felts, _Felt0, _Felt1, _Felt2;
             float4 _Box, _BoxRect;
             float4 _Shine;
+            float4 _Rings;
             CBUFFER_END
 
             // HTML: J (tabuleiro) e a margem de 150 px do canvas do tabuleiro.
@@ -321,6 +325,11 @@ Shader "Glasswright/Bench/TableSurface"
                 float2 lb = (world - LayerMin) / LayerSize;
                 bool inLayers = all(lb >= 0) && all(lb <= 1);
                 float2 luv = ImageUv(lb);
+
+                // HTML: _desenharFundo, por último no fundo: o contorno das peças dos anéis que não são o ativo,
+                // rgba(90,70,50,,28), 1 px.
+                float3 ring = _Rings.x > .5 && inLayers ? SAMPLE_TEXTURE2D(_RingMask, sampler_RingMask, luv).rgb : 0;
+                c = Over(c, float3(90, 70, 50) / 255, _Rings.w * ring.r);
                 if (_Layers.x > .5 && inLayers)
                 {
                     float4 glow = SAMPLE_TEXTURE2D(_PlacedGlow, sampler_PlacedGlass, luv);
@@ -353,6 +362,11 @@ Shader "Glasswright/Bench/TableSurface"
                     float4 lead = SAMPLE_TEXTURE2D(_PlacedLead, sampler_PlacedLead, luv);
                     c = c * (1 - lead.a) + lead.rgb;
                 }
+
+                // HTML: desenhar, depois das camadas: o anel ativo preenchido de rgba(255,214,120,,1 + ,08·m) e
+                // contornado de rgba(214,150,40,,55 + ,25·m) em 2,5 px.
+                c = Over(c, float3(255, 214, 120) / 255, _Rings.y * ring.g);
+                c = Over(c, float3(214, 150, 40) / 255, _Rings.z * ring.b);
 
                 // O fundo da caixa de vidros, fechada ou abrindo (HTML: desenhar, antes das soltas).
                 if (_Box.x > .5) c = BoxBottom(c, world, 1 / (z * pxr));

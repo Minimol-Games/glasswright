@@ -12,6 +12,7 @@
       "lit": true,
       "light": 1,
       "open": 0,
+      "active": -1,
       "cam": {
         "z": 2.6,
         "tx": -3044,
@@ -136,6 +137,7 @@
       "lit": true,
       "light": 1,
       "open": 1,
+      "active": 1,
       "cam": {
         "z": 0.9,
         "tx": 96,
@@ -217,6 +219,7 @@
       "lit": false,
       "light": 0.5,
       "open": 1,
+      "active": 1,
       "cam": {
         "z": 1.2,
         "tx": 48,

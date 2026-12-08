@@ -42,6 +42,8 @@ namespace Glasswright.Bench.Table
         private static readonly int ShineId = Shader.PropertyToID("_Shine");
         private static readonly int ShineMaskId = Shader.PropertyToID("_ShineMask");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
+        private static readonly int RingMaskId = Shader.PropertyToID("_RingMask");
+        private static readonly int RingsId = Shader.PropertyToID("_Rings");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
 
@@ -82,6 +84,8 @@ namespace Glasswright.Bench.Table
         private double _glassBoxOpen = 1;
         private double _networkShine = -1;
         private RenderTexture _shineMask;
+        private int _activeRing = -1;
+        private RenderTexture _ringMask;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
         private bool _artDirty, _layersDirty, _looseDirty;
@@ -148,6 +152,22 @@ namespace Glasswright.Bench.Table
             set => _networkShine = value;
         }
 
+        /// <summary>
+        /// O anel ativo do corte radial (HTML: anelAtivo; o número de anéis quando todos estão completos): a mesa
+        /// contorna no fundo as peças dos outros anéis e pinta o ativo em dourado, pulsando, por cima das camadas. −1
+        /// (o padrão, e fora do radial) é sem anéis.
+        /// </summary>
+        public int ActiveRing
+        {
+            get => _activeRing;
+            set
+            {
+                if (_activeRing == value) return;
+                _activeRing = value;
+                Free(ref _ringMask);
+            }
+        }
+
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
         public IReadOnlyList<double4> Felts => _felts;
 
@@ -177,6 +197,7 @@ namespace Glasswright.Bench.Table
             _felts.Clear();
             _glassBoxOpen = 1;
             _networkShine = -1;
+            _activeRing = -1;
         }
 
         /// <summary>Encaixa a tira de chumbo <paramref name="index"/> (HTML: enc = true; entra na camada do chumbo).</summary>
@@ -280,6 +301,7 @@ namespace Glasswright.Bench.Table
                 _props.SetVector(LayersId, Vector4.zero);
                 _props.SetVector(LeadId, Vector4.zero);
                 _props.SetVector(ShineId, Vector4.zero);
+                _props.SetVector(RingsId, Vector4.zero);
                 return;
             }
             var cam = _rig.Model;
@@ -296,6 +318,12 @@ namespace Glasswright.Bench.Table
             var shine = _networkShine >= 0 && _networkShine < 1 && _shineMask != null;
             if (shine) _props.SetTexture(ShineMaskId, _shineMask);
             _props.SetVector(ShineId, new Vector4(shine ? 1 : 0, (float)_networkShine, 0, 0));
+            var rings = _ringMask != null;
+            if (rings) _props.SetTexture(RingMaskId, _ringMask);
+            // HTML: desenhar, o pulso do anel ativo pelo mesmo relógio do fio de luz.
+            var pulse = RadialRings.Pulse(Time.unscaledTimeAsDouble, _rig.ReducedMotion);
+            _props.SetVector(RingsId, new Vector4(rings ? 1 : 0, (float)RadialRings.FillAlpha(pulse),
+                (float)RadialRings.StrokeAlpha(pulse), (float)RadialRings.OutlineAlpha));
             var hasLead = _placedLead.Count > 0 && _leadLayer != null;
             if (hasLead) _props.SetTexture(PlacedLeadId, _leadLayer);
             _props.SetVector(LeadId, new Vector4(hasLead ? 1 : 0, 0, 0, 0));
@@ -357,7 +385,10 @@ namespace Glasswright.Bench.Table
                 _leadArt?.Dispose();
                 _leadArt = null;
                 Free(ref _shineMask);
+                Free(ref _ringMask);
             }
+            if (_cut == CutKind.Radial && _activeRing >= 0 && _ringMask == null)
+                _ringMask = _renderer.RenderRingMask(_glass, _pieces, _activeRing, _quality.Current);
             if (_panels != null && _networkShine >= 0 && _networkShine < 1 && _shineMask == null)
                 _shineMask = _renderer.RenderNetworkShineMask(_glass, _panels, _quality.Current);
             if (_panels != null && _leadArt == null)
@@ -443,6 +474,7 @@ namespace Glasswright.Bench.Table
             Free(ref _looseLayer);
             Free(ref _leadLayer);
             Free(ref _shineMask);
+            Free(ref _ringMask);
             _leadArt?.Dispose();
             _leadArt = null;
             FreeLooseArt();

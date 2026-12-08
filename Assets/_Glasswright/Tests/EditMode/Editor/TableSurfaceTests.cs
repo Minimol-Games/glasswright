@@ -22,7 +22,8 @@ namespace Glasswright.Editor.Tests
     /// estrutura contra Tests/Golden/bench-lead (Tools/extract/extract-bench-lead.mjs), e a caixa de vidros com o vidro
     /// dentro contra Tests/Golden/bench-box (Tools/extract/extract-bench-box.mjs), e o brilho que corre a rede de
     /// chumbo contra Tests/Golden/bench-shine (Tools/extract/extract-bench-shine.mjs), e as soltas esmaecidas (radial com
-    /// foco, vidro na caixa) contra Tests/Golden/bench-fade (Tools/extract/extract-bench-fade.mjs). A paridade é por média: a
+    /// foco, vidro na caixa) contra Tests/Golden/bench-fade (Tools/extract/extract-bench-fade.mjs), e os anéis do radial
+    /// contra Tests/Golden/bench-rings (Tools/extract/extract-bench-rings.mjs). A paridade é por média: a
     /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
@@ -35,6 +36,7 @@ namespace Glasswright.Editor.Tests
         private const string BoxGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-box";
         private const string ShineGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-shine";
         private const string FadeGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-fade";
+        private const string RingsGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-rings";
         private const string CatalogPath = "Assets/_Glasswright/Data/StainedGlassCatalog.asset";
 
         // Com a madeira sem mipmap, como o padrão do canvas, a diferença fica perto de 0,5 nível e 98% dos pixels a
@@ -264,8 +266,20 @@ namespace Glasswright.Editor.Tests
             RenderStructure("bench-fade", FadeGoldenDir, name);
         }
 
+        [TestCase("v04-anel0")]
+        [TestCase("v04-anel2-perto")]
+        [TestCase("v01-anel1-apagada")]
+        [TestCase("v04-anel1-de-perto")]
+        [TestCase("v04-completo")]
+        public void Render_RadialRings_MatchDesenhar(string name)
+        {
+            // Tests/Golden/bench-rings: o contorno dos anéis fora do ativo no fundo e o anel ativo em dourado por cima
+            // das camadas, com o pulso em ,5 (movimento reduzido); completo, só os contornos.
+            RenderStructure("bench-rings", RingsGoldenDir, name);
+        }
+
         // Um golden da mesa (corte de estrutura, ou o do campo cut) com a caixa (open), o brilho da rede (shine, se
-        // houver), as tiras e o vidro encaixados e as soltas [tira, índice, x, y, ângulo, verso, alfa (se houver)].
+        // houver), o anel ativo do radial (active, se houver), as tiras e o vidro encaixados e as soltas [tira, índice, x, y, ângulo, verso, alfa (se houver)].
         private static void RenderStructure(string file, string dir, string name)
         {
             var c = ((JArray)Golden.File(file)["cases"]!).First(t => (string)t["name"]! == name);
@@ -290,6 +304,7 @@ namespace Glasswright.Editor.Tests
                     (double)f[2]!, (double)f[3]!)));
                 surface.GlassBoxOpen = (double)c["open"]!;
                 surface.NetworkShine = c["shine"] != null ? (double)c["shine"]! : -1;
+                surface.ActiveRing = c["active"] != null ? (int)c["active"]! : -1;
                 foreach (var i in (JArray)c["placedLead"]!) surface.PlaceLead((int)i);
                 if (c["placed"] is JArray placed)
                     foreach (var i in placed) surface.Place((int)i);
