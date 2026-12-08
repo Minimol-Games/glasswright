@@ -43,6 +43,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Figura (peça figurativa) | `Figure`, `FigureSet` | `figura`, `FTQ_FIG`, `ftq_figPts`, `FTQ_FIG_VITRAL` | estrela, folha, coração…; no clássico com mesa.figuras ligada, um bloco 2×2 vira 3 peças em volta da figura |
 | Escala | `Scale` | `curta`, `real` | `Short`, `Real` |
 | Chumbo | `Lead` | `chumbo` | |
+| Sujeira (da peça) | `Dirt` / `DirtMask` | `suja`, `e0` | grade 32 × 32 sobre a caixa da peça |
+| Tipo de sujeira | `DirtKind` | `sujeiraTipo` | Poeira `Dust`, Fuligem `Soot`, Musgo `Moss`, Sal `Salt`, Cera `Wax`; vem do cômodo |
+| Cômodo (do cliente) | `Room` | `comodo` | cozinha, capela…; o código guarda o id do HTML |
 | Rede de chumbo | `LeadNetwork` | `Ns`, `_rede` | as linhas de chumbo do desenho (silhueta e bordas das regiões), sem trechos repetidos |
 | Largura do chumbo | `LeadWidth` | `largura_chumbo` | em px do desenho, por vitral |
 | Nó da rede / junta com nó de solda | `LeadNode`, `IsJoint`, `LeadJoints` | `v0`, `_grafoJuntas`, `juncao` | vértice da rede com os próximos (< 1,6) fundidos; leva nó de solda onde 3+ regiões se encontram, ou 2 na borda da silhueta |
