@@ -7,7 +7,7 @@
 //   calendar        NV.dataD, NV.dataTxt (dias 1–60)
 //   glass           NV.r1, NV.vidArea, NV.vidNeed (por encomenda), NV.vidCusto (grade de pedidos)
 //   gallery         NV.galArea/galTamNome/galNeed (peças) e f.galValor (estreia, já exposto, cópia)
-//   payment         f.pagamento (encomenda × peças) e f.pagamentoPedido (tamanho)
+//   payment         f.pagamento (encomenda × peças, com e sem a limpeza) e f.pagamentoPedido (tamanho)
 //   titles          f.titulo (prestígio 0–220)
 //   pieces          __gwX.z1: número de peças por vitral × corte × tamanho × escala
 //
@@ -104,6 +104,16 @@ try {
       for (const p of [0, 12, 24, 48, 49, 50, 60, 100, 108, 125, 192, 300, 432]) pay.push({ args: [e, p], result: f.pagamento(e, p) });
     }
     out.pagamento = { source: "${BENCH_SRC}.f.pagamento (A0), jogo novo, limpeza padrão", cases: pay };
+    // Com a limpeza feita pela casa (oficio.limpeza "pular"), f.pagamento conta 0 folhas sujas.
+    const limpeza0 = f.s.opcoes["oficio.limpeza"];
+    f.s.opcoes["oficio.limpeza"] = "pular";
+    const paySem = [];
+    for (const e of Object.keys(X.M2)) {
+      paySem.push({ args: [e, null], result: f.pagamento(e) });
+      for (const p of [0, 48, 108, 192]) paySem.push({ args: [e, p], result: f.pagamento(e, p) });
+    }
+    f.s.opcoes["oficio.limpeza"] = limpeza0;
+    out.pagamentoSemLimpeza = { source: "${BENCH_SRC}.f.pagamento (A0), jogo novo, oficio.limpeza pular", cases: paySem };
     out.pagamentoPedido = { source: "${BENCH_SRC}.f.pagamentoPedido (Xa)", cases: [null, 0, 1, 12, 40, 48, 59, 60, 61, 100, 108, 192, 300, 432, 600, 1000].map((t) => ({ args: [t], result: f.pagamentoPedido(t == null ? {} : { tamanho: t }) })) };
 
     out.titulo = { source: "${BENCH_SRC}.f.titulo", cases: Array.from({ length: 45 }, (_, i) => i * 5).map((p) => { const t = f.titulo(p); return { args: [p], result: { nome: t.nome, pontos: t.pontos, prox: t.prox ? { nome: t.prox.nome, pontos: t.prox.pontos } : null } }; }) };
@@ -123,7 +133,7 @@ try {
   save("calendar", { calendar: house.calendar });
   save("glass", { r1: house.r1, m2Txt: house.m2Txt, vidArea: house.vidArea, vidNeed: house.vidNeed, vidCusto: house.vidCusto });
   save("gallery", { galArea: house.galArea, galTamNome: house.galTamNome, galNeed: house.galNeed, galValor: benchOut.galValor });
-  save("payment", { pagamento: benchOut.pagamento, pagamentoPedido: benchOut.pagamentoPedido });
+  save("payment", { pagamento: benchOut.pagamento, pagamentoSemLimpeza: benchOut.pagamentoSemLimpeza, pagamentoPedido: benchOut.pagamentoPedido });
   save("titles", { titulo: benchOut.titulo });
   save("pieces", { pieces: benchOut.pieces });
 } finally {

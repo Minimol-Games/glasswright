@@ -2188,6 +2188,791 @@
       }
     ]
   },
+  "pagamentoSemLimpeza": {
+    "source": "bancada · window.__gwX.f.pagamento (A0), jogo novo, oficio.limpeza pular",
+    "cases": [
+      {
+        "args": ["E01",null],
+        "result": {
+          "total": 25,
+          "partes": {
+            "carta": 12,
+            "pecas": 13,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 30
+        }
+      },
+      {
+        "args": ["E01",0],
+        "result": {
+          "total": 10,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E01",48],
+        "result": {
+          "total": 30,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E01",108],
+        "result": {
+          "total": 55,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E01",192],
+        "result": {
+          "total": 90,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E02",null],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E02",0],
+        "result": {
+          "total": 20,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E02",48],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E02",108],
+        "result": {
+          "total": 65,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E02",192],
+        "result": {
+          "total": 100,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E03",null],
+        "result": {
+          "total": 25,
+          "partes": {
+            "carta": 12,
+            "pecas": 3,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 10
+        }
+      },
+      {
+        "args": ["E03",0],
+        "result": {
+          "total": 20,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E03",48],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E03",108],
+        "result": {
+          "total": 65,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E03",192],
+        "result": {
+          "total": 100,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 10
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E05",null],
+        "result": {
+          "total": 85,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E05",0],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E05",48],
+        "result": {
+          "total": 60,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E05",108],
+        "result": {
+          "total": 85,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E05",192],
+        "result": {
+          "total": 120,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E06",null],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": 8,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 18
+        }
+      },
+      {
+        "args": ["E06",0],
+        "result": {
+          "total": 30,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E06",48],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E06",108],
+        "result": {
+          "total": 75,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E06",192],
+        "result": {
+          "total": 110,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E09",null],
+        "result": {
+          "total": 55,
+          "partes": {
+            "carta": 12,
+            "pecas": 23,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 60
+        }
+      },
+      {
+        "args": ["E09",0],
+        "result": {
+          "total": 30,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E09",48],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E09",108],
+        "result": {
+          "total": 75,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E09",192],
+        "result": {
+          "total": 110,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E04",null],
+        "result": {
+          "total": 65,
+          "partes": {
+            "carta": 12,
+            "pecas": 33,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E04",0],
+        "result": {
+          "total": 30,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E04",48],
+        "result": {
+          "total": 45,
+          "partes": {
+            "carta": 12,
+            "pecas": 13,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E04",108],
+        "result": {
+          "total": 65,
+          "partes": {
+            "carta": 12,
+            "pecas": 33,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E04",192],
+        "result": {
+          "total": 90,
+          "partes": {
+            "carta": 12,
+            "pecas": 58,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E07",null],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 8,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 16
+        }
+      },
+      {
+        "args": ["E07",0],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E07",48],
+        "result": {
+          "total": 60,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E07",108],
+        "result": {
+          "total": 85,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E07",192],
+        "result": {
+          "total": 120,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E08",null],
+        "result": {
+          "total": 15,
+          "partes": {
+            "carta": 12,
+            "pecas": 3,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 12
+        }
+      },
+      {
+        "args": ["E08",0],
+        "result": {
+          "total": 10,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E08",48],
+        "result": {
+          "total": 20,
+          "partes": {
+            "carta": 12,
+            "pecas": 8,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E08",108],
+        "result": {
+          "total": 35,
+          "partes": {
+            "carta": 12,
+            "pecas": 23,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E08",192],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 38,
+            "sujas": 0,
+            "nivel": 0
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E10",null],
+        "result": {
+          "total": 55,
+          "partes": {
+            "carta": 12,
+            "pecas": 13,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 31
+        }
+      },
+      {
+        "args": ["E10",0],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E10",48],
+        "result": {
+          "total": 60,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E10",108],
+        "result": {
+          "total": 85,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E10",192],
+        "result": {
+          "total": 120,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E11",null],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": 8,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 16
+        }
+      },
+      {
+        "args": ["E11",0],
+        "result": {
+          "total": 30,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E11",48],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E11",108],
+        "result": {
+          "total": 75,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E11",192],
+        "result": {
+          "total": 110,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 20
+          },
+          "n": 192
+        }
+      },
+      {
+        "args": ["E12",null],
+        "result": {
+          "total": 50,
+          "partes": {
+            "carta": 12,
+            "pecas": 8,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 25
+        }
+      },
+      {
+        "args": ["E12",0],
+        "result": {
+          "total": 40,
+          "partes": {
+            "carta": 12,
+            "pecas": -2,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 0
+        }
+      },
+      {
+        "args": ["E12",48],
+        "result": {
+          "total": 60,
+          "partes": {
+            "carta": 12,
+            "pecas": 18,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 48
+        }
+      },
+      {
+        "args": ["E12",108],
+        "result": {
+          "total": 85,
+          "partes": {
+            "carta": 12,
+            "pecas": 43,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 108
+        }
+      },
+      {
+        "args": ["E12",192],
+        "result": {
+          "total": 120,
+          "partes": {
+            "carta": 12,
+            "pecas": 78,
+            "sujas": 0,
+            "nivel": 30
+          },
+          "n": 192
+        }
+      }
+    ]
+  },
   "pagamentoPedido": {
     "source": "bancada · window.__gwX.f.pagamentoPedido (Xa)",
     "cases": [

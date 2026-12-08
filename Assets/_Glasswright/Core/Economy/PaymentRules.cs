@@ -39,18 +39,27 @@ namespace Glasswright.Core.Economy
         /// <summary>
         /// Quanto a encomenda vai pagar, com o que se sabe agora. HTML: bancada f.pagamento(eid):
         /// com peças na mesa, conta essas peças sem desconto de restauro parcial; senão, o tamanho do registro
-        /// (se a escala não é curta); senão, a estimativa pela carta.
+        /// (se a escala não é curta); senão, a estimativa pela carta. Com a limpeza feita pela casa, sem as folhas sujas.
         /// </summary>
-        public static OrderPayment QuotePayment(OrderTerms terms, int? tablePieces, int? recordSize, bool shortScale)
+        /// <param name="skipCleaning">A casa faz a limpeza (oficio.limpeza "pular").</param>
+        public static OrderPayment QuotePayment(OrderTerms terms, int? tablePieces, int? recordSize, bool shortScale,
+            bool skipCleaning = false)
         {
+            var dirty = DirtySheets(terms, skipCleaning);
             if (tablePieces.HasValue)
-                return OrderPayment(terms.WithoutPartial(), tablePieces.Value, terms.DirtySheets);
+                return OrderPayment(terms.WithoutPartial(), tablePieces.Value, dirty);
 
             var pieces = recordSize.HasValue && recordSize.Value != 0 && !shortScale
                 ? recordSize.Value
                 : EstimatedPieces(terms.LetterCoins);
-            return OrderPayment(terms, pieces, terms.DirtySheets);
+            return OrderPayment(terms, pieces, dirty);
         }
+
+        /// <summary>
+        /// Folhas sujas que o pagamento conta: as do M2, ou 0 com a limpeza feita pela casa. HTML: f.pagamento,
+        /// s = opcoes["oficio.limpeza"] === "pular" ? 0 : t.sujas || 0.
+        /// </summary>
+        public static int DirtySheets(OrderTerms terms, bool skipCleaning) => skipCleaning ? 0 : terms.DirtySheets;
 
         /// <summary>
         /// Peças estimadas quando ainda não há mesa: round(moedas × 1,6), com 60 moedas se a carta não diz.
