@@ -32,5 +32,8 @@ namespace Glasswright.Core.State
 
         /// <summary>Descarga do vidro da charrete (desc / descarga).</summary>
         Unload,
+
+        /// <summary>Limpeza das peças sujas na bancada (oficio.limpeza "pular": as peças já vêm limpas à mesa).</summary>
+        Cleaning,
     }
 }
