@@ -9,6 +9,21 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Semente dos giros, viradas e da arrumação (HTML: sementeMesa).</summary>
         public uint Seed { get; set; }
 
+        /// <summary>
+        /// Semente da encomenda, que sorteia o restauro parcial e as peças sujas (HTML: semente, C2(semente) no
+        /// _inicial).
+        /// </summary>
+        public uint PieceSeed { get; set; }
+
+        /// <summary>Restauro parcial: % do vidro que já vem no lugar (HTML: parcial, M2.parcial).</summary>
+        public int PartialPercent { get; set; }
+
+        /// <summary>Quantas peças de vidro chegam sujas (HTML: sujas, M2.sujas; 0 com oficio.limpeza "pular").</summary>
+        public int DirtyCount { get; set; }
+
+        /// <summary>A sementeMesa de uma encomenda com a semente <paramref name="seed"/> (HTML: aceitar).</summary>
+        public static uint TableSeedFor(uint seed) => seed ^ 1540483477u;
+
         /// <summary>Peças chegam giradas (HTML: mesa.rotacao "ligada").</summary>
         public bool Rotation { get; set; } = true;
 

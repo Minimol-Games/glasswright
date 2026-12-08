@@ -13,8 +13,9 @@ namespace Glasswright.Core.Bench.Table
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
-            IReadOnlyList<int> neighbors = null)
+            IReadOnlyList<int> neighbors = null, bool border = false)
         {
+            Border = border;
             Index = index;
             IsLead = isLead;
             SourceIndex = sourceIndex;
@@ -58,6 +59,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Largura do chumbo do vitral (HTML: v.largura_chumbo); 0 no vidro.</summary>
         public double LeadWidth { get; }
 
+        /// <summary>Peça de vidro que toca a borda do vitral (HTML: borda); falso nas tiras.</summary>
+        public bool Border { get; }
+
         /// <summary>
         /// As peças de vidro vizinhas no desenho, por índice da mesa (HTML: viz, deslocado pelas tiras de chumbo como
         /// em ftq_vizinhas); vazio nas tiras.
@@ -87,7 +91,7 @@ namespace Glasswright.Core.Bench.Table
                 var neighbors = new List<int>(p.Traits.Neighbors.Count);
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
-                    p.Piece.Polygons, neighbors: neighbors));
+                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder));
             }
 
             return shapes;
