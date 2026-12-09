@@ -104,6 +104,10 @@ namespace Glasswright.Bench.Rendering
             _glass.SetTexture("_Hatch", style.PaintedHatch);
             _glass.SetTexture("_Cathedral", style.Cathedral);
             _glass.SetTexture("_SoftLight", style.SoftLight);
+            // D03 · as texturas da sujeira das peças soltas, na ordem do HTML (N9: poeira, fuligem, musgo, sal, cera).
+            if (_sprites != null)
+                for (var k = 0; k < DirtKindOrder.Length; k++)
+                    _sprites.SetTexture(DirtIds[k], style.Dirt(DirtKindOrder[k]));
             _msaa = math.max(1, style.MsaaSamples);
             _maxChordError = style.MaxChordError;
         }

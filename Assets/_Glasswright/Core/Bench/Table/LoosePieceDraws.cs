@@ -8,7 +8,8 @@ namespace Glasswright.Core.Bench.Table
     /// D13 · os passos do desenho de uma peça solta parada (HTML: _desenharPeca, sem arrastar, sem filtro e sem a escala
     /// da mesa). De frente: a sombra deslocada (7, 12) com alfa ,95 e cinco camadas da espessura descendo 1,5 px
     /// (gwRelPeca), a peça com o relevo (Hc, cvSolta) e, com a mesa acesa, a faixa do brilho (gwBrilho). Virada: só o
-    /// verso, espelhado, sem sombra nem relevo. A tira de chumbo do corte de estrutura é só o sprite dela: sombra,
+    /// verso, espelhado, sem sombra nem relevo. Por cima, a
+    /// sujeira e o brilho da peça recém-limpa (D03), espelhados com o verso. A tira de chumbo do corte de estrutura é só o sprite dela: sombra,
     /// espessura, relevo e brilho são do vidro, e a tira nunca vira.
     /// </summary>
     public static class LoosePieceDraws
@@ -21,6 +22,7 @@ namespace Glasswright.Core.Bench.Table
         private const double ShadowAlpha = .95;
         private const int ThicknessLayers = 5;
         private const double ThicknessStep = 1.5;
+        private const double CleanGlowAlpha = .6; // HTML: limpaBrilho · ,6
 
         /// <summary>A peça está dentro do tabuleiro, a mais de 14 px da borda (HTML: ftq_dentroMesa).</summary>
         public static bool OnBoard(double2 position)
@@ -71,6 +73,7 @@ namespace Glasswright.Core.Bench.Table
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
                     false));
+                AddDirt(into, piece, box, b);
                 return;
             }
 
@@ -89,12 +92,28 @@ namespace Glasswright.Core.Bench.Table
             into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, pos), pos, angle, false,
                 Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
 
-            if (!lit) return;
-            var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, b, false,
-                0);
-            if (band.Drawn)
-                into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha, true,
-                    band));
+            if (lit)
+            {
+                var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, b,
+                    false, 0);
+                if (band.Drawn)
+                    into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha, true,
+                        band));
+            }
+            AddDirt(into, piece, box, b);
+        }
+
+        // D03 · HTML: _desenharPeca, depois do relevo e do brilho, ainda com o scale(M, 1) do verso: a sujeira (com
+        // alfa b, enquanto suja ou úmida) e o brilho da peça recém-limpa (somado, com alfa limpaBrilho · ,6).
+        private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b)
+        {
+            var dirt = piece.Dirt;
+            if (dirt != null && (!dirt.Clean || dirt.Active))
+                into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, piece.Position, piece.Angle, piece.Back, box, b,
+                    false));
+            if (piece.CleanGlow > 0)
+                into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, piece.Position, piece.Angle, piece.Back,
+                    box, piece.CleanGlow * CleanGlowAlpha, true));
         }
 
         private static double4 Grow(double4 r, double m) => new double4(r.x - m, r.y - m, r.z + m * 2, r.w + m * 2);

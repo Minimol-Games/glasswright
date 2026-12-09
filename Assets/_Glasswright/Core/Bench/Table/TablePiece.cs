@@ -51,6 +51,11 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>A sujeira da peça; null na peça que chegou limpa (HTML: suja, D03).</summary>
         public DirtMask Dirt { get; internal set; }
 
+        /// <summary>
+        /// D03 · o brilho de quando a peça foi limpa de vez: 1 ao limpar, apagando 1,6 por segundo (HTML: limpaBrilho).
+        /// </summary>
+        public double CleanGlow { get; internal set; }
+
         /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
         public int Z { get; internal set; }
 
