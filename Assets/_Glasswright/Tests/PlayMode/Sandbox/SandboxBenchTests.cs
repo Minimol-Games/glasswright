@@ -415,7 +415,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         }
 
         [UnityTest]
-        public IEnumerator Preview_CompleteTable_SoldersWithTheMouseAndTheGamepadCursor()
+        public IEnumerator Preview_CompleteTable_SoldersWithTheMouseTheGamepadCursorAndTheKeyboard()
         {
             // HTML: o passo do montar com completo chama ca depois do momento de janela (3,3 s); com S = "soldar",
             // pointerdown, pointermove e pointerup vão a r2.baixo, r2.mover e r2.cima, e a mesa não se arrasta.
@@ -468,6 +468,22 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Release(_gamepad.buttonSouth);
             yield return null;
             Assert.IsNull(solder.Held);
+
+            // Teclado (HTML: teclaChave): a seta escolhe a junta, e o Espaço segura e solta o ferro nela. Sem o
+            // gamepad, porque o cursor puxado para a junta anda e tira o foco, como o pointermove do dc no HTML.
+            InputSystem.RemoveDevice(_gamepad);
+            yield return null;
+            Press(_keyboard.rightArrowKey);
+            yield return null;
+            var focus = solder.Focus;
+            Assert.IsNotNull(focus, "a seta escolhe uma junta");
+            Release(_keyboard.rightArrowKey);
+            Press(_keyboard.spaceKey);
+            yield return null;
+            Assert.AreSame(focus, solder.Held, "Espaço segura o ferro na junta do foco");
+            Release(_keyboard.spaceKey);
+            yield return null;
+            Assert.IsNull(solder.Held, "soltar o Espaço solta o ferro");
 
             Set(_mouse.position, Pixel(new double2(200, 200)));
             yield return null;

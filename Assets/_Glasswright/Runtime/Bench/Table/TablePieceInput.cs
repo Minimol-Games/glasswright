@@ -38,6 +38,12 @@ namespace Glasswright.Bench.Table
         [SerializeField] private InputActionReference _padFlip;
         [SerializeField] private InputActionReference _clusterModifier;
 
+        [Tooltip("D06 · as setas escolhem a junta da solda (HTML: teclaChave).")]
+        [SerializeField] private InputActionReference _solderArrow;
+
+        [Tooltip("D06 · Espaço, Enter e A seguram e soltam o ferro (HTML: teclaChave).")]
+        [SerializeField] private InputActionReference _solderKey;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -49,6 +55,7 @@ namespace Glasswright.Bench.Table
         private bool _solderByPad;
         private double2? _solderAt;
         private double2? _solderPadAt;
+        private Vector2 _solderArrowAt;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -148,6 +155,8 @@ namespace Glasswright.Bench.Table
             yield return _scroll;
             yield return _padFlip;
             yield return _clusterModifier;
+            yield return _solderArrow;
+            yield return _solderKey;
         }
 
         private void Update()
@@ -263,6 +272,26 @@ namespace Glasswright.Bench.Table
         // D06 · HTML: baixo, mover e cima, com o ponto do mundo sob o ponteiro que apertou (ou o último que andou).
         private void Solder(double2 mouse, bool mouseOnTable, bool pad, TableCamera cam)
         {
+            // Teclado (HTML: teclaChave): cada seta que desce leva o foco à junta naquela direção; Espaço, Enter e A
+            // seguram o ferro na junta do foco e soltam.
+            var arrow = Read<Vector2>(_solderArrow);
+            if (arrow.x > .5f && _solderArrowAt.x <= .5f) _solder.Arrow(new int2(1, 0), true);
+            if (arrow.x < -.5f && _solderArrowAt.x >= -.5f) _solder.Arrow(new int2(-1, 0), true);
+            if (arrow.y > .5f && _solderArrowAt.y <= .5f) _solder.Arrow(new int2(0, -1), true);
+            if (arrow.y < -.5f && _solderArrowAt.y >= -.5f) _solder.Arrow(new int2(0, 1), true);
+            _solderArrowAt = arrow;
+            if (Pressed(_solderKey))
+            {
+                _solderByPad = false;
+                _solder.KeyPress(false);
+                return;
+            }
+            if (Released(_solderKey))
+            {
+                _solder.KeyRelease();
+                return;
+            }
+
             if (_solder.Held != null)
             {
                 var up = _solderByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press);
