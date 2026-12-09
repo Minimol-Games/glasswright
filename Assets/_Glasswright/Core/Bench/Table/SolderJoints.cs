@@ -98,7 +98,7 @@ namespace Glasswright.Core.Bench.Table
         /// multiplica a raiz pelo maior. Juntas espelhadas ficam à mesma distância do centro, e o desempate do sort
         /// estável (a ordem do resto) depende desta última casa, que o √(dx² + dy²) não reproduz.
         /// </summary>
-        private static double JsHypot(double x, double y)
+        internal static double JsHypot(double x, double y)
         {
             x = math.abs(x);
             y = math.abs(y);
