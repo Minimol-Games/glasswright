@@ -10,7 +10,8 @@
 // - Assets/_Glasswright/Tests/Golden/bench-dirt-frames.json:
 //   { source, pxr, cases: [ { name, window, cut, size, seed, dirty, kind, quality, lit, light, cam: { z, tx, ty },
 //     loose: [ [índice, x, y, ang, verso (0/1)] na ordem de desenho (z) ],
-//     dirt: [ { index, ops: [ [op, ...args] ], glow } ] } ] }
+//     placed?: [índices das limpas encaixadas], crop?: [x, y, w, h] (a área comparada),
+//     dirt: [ { index, ops: [ [op, ...args] ], glow, placed?, x?, y? (o alvo, encaixada) } ] } ] }
 //   índices em it(vitral, corte, tamanho), só vidro (o corte clássico não tem tiras). ops repete o roteiro do e0
 //   (esfregar, atualizar, limparTudo) sobre a máscara inicial da peça; glow é o limpaBrilho.
 // - Assets/_Glasswright/Tests/Golden/bench-dirt-frames/<caso>.png: o quadro inteiro (pxr 0,5, 960 × 540), sem a mesa
@@ -38,6 +39,9 @@ const SCRIPTS = [
   { ops: [["esfregar", .6, .3, .25, .25, -6, 8], ["esfregar", .62, .4, .25, .25, -6, 8], ["atualizar", .6]], glow: 0 },
   { ops: [], glow: 0 },
 ];
+// Nas encaixadas, a recém-limpa foi esfregada antes (fica ativa, fora da camada, como no jogo: sem esfregar, o
+// limparTudo não a ativa e o desenhar a põe na camada do vidro com o brilho congelado nela).
+const PLACED_SCRIPTS = SCRIPTS.map((sc, k) => (k === 3 ? { ops: [["esfregar", .5, .5, .3, .3], ["limparTudo"]], glow: .6 } : sc));
 const CASES = [
   { name: "v04-fuligem-perto", window: "V04", size: 48, seed: 7, dirty: 6, kind: "fuligem", quality: 2, lit: true,
     light: 1, z: 2 },
@@ -47,6 +51,12 @@ const CASES = [
     z: 1.5 },
   { name: "v06-sal-musgo-poeira", window: "V06", size: 48, seed: 99, dirty: 6, kind: "sal", quality: 1, lit: true,
     light: .5, z: 1.5, kinds: ["sal", "musgo", "poeira", "sal", "musgo", "poeira"] },
+  // Encaixadas ainda sujas: as cinco primeiras sujas no alvo, com 14 peças limpas encaixadas em volta (camada do
+  // vidro e fio de luz); o desenhar as tira das camadas e as desenha uma a uma.
+  { name: "v04-encaixadas", window: "V04", size: 48, seed: 7, dirty: 6, kind: "fuligem", quality: 2, lit: true,
+    light: 1, z: 1, placedDirty: 5, placedClean: 14, crop: [280, 70, 400, 400], scripts: PLACED_SCRIPTS },
+  { name: "v04-encaixadas-apagada", window: "V04", size: 48, seed: 7, dirty: 6, kind: "fuligem", quality: 2,
+    lit: false, light: 1, z: 1, placedDirty: 5, placedClean: 14, crop: [280, 70, 400, 400], scripts: PLACED_SCRIPTS },
 ];
 
 const replaceOnce = (html, from, to) => {
@@ -76,7 +86,7 @@ try {
   const cases = [];
   for (const c of CASES) {
     const r = await bench.evaluate(`(async () => {
-      const X = window.__gwX, J = X.J, c = ${JSON.stringify(c)}, S = ${JSON.stringify(SCRIPTS)};
+      const X = window.__gwX, J = X.J, c = ${JSON.stringify(c)}, S = c.scripts || ${JSON.stringify(SCRIPTS)};
       X.R.movReduzido = true;
       const opts = { "mesa.silhueta": "visivel", "mesa.luz": c.lit ? "ligada" : "desligada", "mesa.rotacao": "ligada",
         "mesa.viradas": "ligada", "acesso.contraste_ui": "desligado" };
@@ -91,7 +101,11 @@ try {
       if (c.kinds) dirty.forEach((p, k) => { p.suja = new X.e0(X.h9(p), X.Q1(p.id) ^ c.seed, false, c.kinds[k]); });
       // As sujas em duas fileiras no meio do tabuleiro (arte acesa), a última fora dele (mistura).
       const cx = J.x + J.w / 2, cy = J.y + J.h / 2;
+      const place = (p) => { p.enc = true; p.x = p.tx; p.y = p.ty; p.rot = 0; p.ang = 0; p.verso = false; };
+      const placedClean = glass.filter((p) => !p.suja).slice(0, c.placedClean || 0);
+      placedClean.forEach(place);
       dirty.forEach((p, k) => {
+        if (k < (c.placedDirty || 0)) { place(p); return; }
         const col = k % 3, row = Math.floor(k / 3);
         p.x = cx + (col - 1) * 150 + (k === dirty.length - 1 ? J.w * 0.55 : 0);
         p.y = cy + (row - .5) * 150;
@@ -106,7 +120,8 @@ try {
           else if (op === "limparTudo") p.suja.limparTudo();
         }
         if (sc.glow) p.limpaBrilho = sc.glow;
-        out.push({ index: glass.indexOf(p), ops: sc.ops, glow: sc.glow, kind: p.suja.tipo });
+        out.push({ index: glass.indexOf(p), ops: sc.ops, glow: sc.glow, kind: p.suja.tipo,
+          ...(p.enc ? { placed: true, x: p.tx, y: p.ty } : {}) });
       });
       const cam = { z: c.z, tx: Math.round((960 - cx * c.z) * 100) / 100, ty: Math.round((540 - cy * c.z) * 100) / 100 };
       m.renderizar(c.quality);
@@ -122,17 +137,17 @@ try {
       ctx.clearRect(0, 0, cv.width, cv.height);
       m.desenhar(ctx, { pxr: ${PXR} });
       const order = [...loose].sort((a, b) => a.z - b.z);
-      return { png: await (${toPng})(cv), cam, dirt: out,
+      return { png: await (${toPng})(cv), cam, dirt: out, placed: placedClean.map((p) => glass.indexOf(p)),
         loose: order.map((p) => [glass.indexOf(p), p.x, p.y, p.ang, p.verso ? 1 : 0]) };
     })()`);
     writeFileSync(resolve(goldenDir, `${c.name}.png`), Buffer.from(r.png, "base64"));
     cases.push({ name: c.name, window: c.window, cut: "classico", size: c.size, seed: c.seed, dirty: c.dirty,
       kind: c.kind, quality: c.quality, lit: c.lit, light: c.light, cam: r.cam, loose: r.loose,
-      dirt: r.dirt });
+      ...(c.crop ? { placed: r.placed, crop: c.crop } : {}), dirt: r.dirt });
     console.log(`  ${c.name}: ${r.loose.length} soltas, ${r.dirt.length} sujas ` +
       `(${r.dirt.map((d) => d.kind).join(", ")}; viradas: ${r.loose.filter((l) => l[4] && r.dirt.some((d) => d.index === l[0])).length})`);
   }
-  writeJson(goldenOut, { source: SRC, pxr: PXR, cases }, ["loose"]);
+  writeJson(goldenOut, { source: SRC, pxr: PXR, cases }, ["loose", "placed", "crop"]);
   console.log(`bench-dirt-frames: ${cases.length} casos -> ${goldenOut}`);
 } finally {
   await browser.close();
