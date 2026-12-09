@@ -1,10 +1,11 @@
+using Glasswright.Core.Bench.Table;
 using UnityEngine;
 
 namespace Glasswright.Bench.Rendering
 {
     /// <summary>
     /// D13 · o que o <see cref="WindowArtRenderer"/> usa para desenhar a arte do vitral: os shaders e as seis
-    /// texturas de padrão extraídas do HTML (Art/Textures/Html/Bench). Configurado no Inspector.
+    /// texturas de padrão extraídas do HTML (Art/Textures/Html/Bench), mais as cinco da sujeira das peças. Configurado no Inspector.
     /// </summary>
     [CreateAssetMenu(menuName = "Glasswright/Bench/Window Art Style", fileName = "WindowArtStyle")]
     public sealed class WindowArtStyle : ScriptableObject
@@ -28,6 +29,13 @@ namespace Glasswright.Bench.Rendering
         [SerializeField] private Texture2D _cathedral;
         [SerializeField] private Texture2D _softLight;
 
+        [Header("Sujeira das peças (HTML: Lc, D03)")]
+        [SerializeField] private Texture2D _dirtDust;
+        [SerializeField] private Texture2D _dirtSoot;
+        [SerializeField] private Texture2D _dirtMoss;
+        [SerializeField] private Texture2D _dirtSalt;
+        [SerializeField] private Texture2D _dirtWax;
+
         [Header("Qualidade")]
         [Tooltip("Amostras de MSAA do desenho (o canvas do HTML tem antisserrilhado).")]
         [SerializeField] private int _msaaSamples = 4;
@@ -48,6 +56,16 @@ namespace Glasswright.Bench.Rendering
         public Texture2D Cathedral => _cathedral;
         public Texture2D SoftLight => _softLight;
         public int MsaaSamples => _msaaSamples;
+
+        /// <summary>A textura da sujeira do tipo <paramref name="kind"/> (HTML: Lc, 192 × 192, repetida).</summary>
+        public Texture2D Dirt(DirtKind kind) => kind switch
+        {
+            DirtKind.Soot => _dirtSoot,
+            DirtKind.Moss => _dirtMoss,
+            DirtKind.Salt => _dirtSalt,
+            DirtKind.Wax => _dirtWax,
+            _ => _dirtDust,
+        };
         public float MaxChordError => _maxChordError;
     }
 }

@@ -20,7 +20,8 @@ namespace Glasswright.Core.Bench.Table
         public static List<int2> Cells(TablePiece piece, double boardScale, double cell)
         {
             var shape = piece.Shape;
-            var box = TableScatter.PieceBox(piece, boardScale, double2.zero);
+            // HTML: caixaPeca(a, 0, 0, 1) usa a escala vista (escalaVis); o desenho, não.
+            var box = TableScatter.PieceBox(piece, boardScale * piece.ShownScale, double2.zero);
             int w = (int)math.ceil(box.z / cell) + 2, h = (int)math.ceil(box.w / cell) + 2;
             // HTML: translate(−s.x/o + 1, −s.y/o + 1), scale(r/o), rotate(rot·π/2), [scale(−1, 1)], translate(−cx, −cy)
             var t = new double2(-box.x / cell + 1, -box.y / cell + 1);

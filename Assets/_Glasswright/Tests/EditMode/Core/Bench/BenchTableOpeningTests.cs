@@ -81,6 +81,88 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsFalse(table.Pieces.Any(p => p.Fixed || p.Dirty));
         }
 
+        // D03 · recomeçar o vitral mantém a sujeira (HTML: sujeiraAtual no za, sujeiraMantida no gr).
+        private static BenchTable DirtyTable(uint tableSeed, IReadOnlyDictionary<int, string> kept = null)
+        {
+            var c = Case("v02-chumbo-sujas-10");
+            var glass = HtmlWindows.Get((string)c["window"]);
+            var size = BenchSizeRules.TableSize((string)c["cut"], (int)c["size"]!, false) ?? 0;
+            var cut = CutGenerator.Generate(glass, CutKinds.FromHtmlId((string)c["cut"]), size, HtmlFigures.Set);
+            return new BenchTable(glass, cut, new TableSetup
+            {
+                Seed = tableSeed,
+                PieceSeed = (uint)c["seed"]!,
+                DirtyCount = (int)c["dirty"]!,
+                ReducedMotion = true,
+                KeptDirt = kept,
+            });
+        }
+
+        // Uma limpa de vez, uma esfregada pela metade e o resto como chegou.
+        private static BenchTable WorkedTable(out TablePiece cleaned, out TablePiece rubbed)
+        {
+            var table = DirtyTable((uint)Case("v02-chumbo-sujas-10")["tableSeed"]!);
+            var dirty = table.Pieces.Where(p => p.Dirty).ToList();
+            cleaned = dirty[0];
+            cleaned.Dirt.CleanAll();
+            rubbed = dirty[1];
+            for (var u = .05; u < .5; u += .03)
+                rubbed.Dirt.Rub(u, .5, .2, .2, .03, 0, 1);
+            return table;
+        }
+
+        [Test]
+        public void CurrentDirt_WorkedTable_TextPerDirtyPieceAndNullWhenClean()
+        {
+            var table = WorkedTable(out var cleaned, out var rubbed);
+            var current = table.CurrentDirt();
+
+            CollectionAssert.AreEquivalent(table.Pieces.Where(p => p.Dirty).Select(p => p.Shape.Index), current.Keys,
+                "só as peças que chegaram sujas");
+            Assert.IsNull(current[cleaned.Shape.Index], "a limpa vai como 0 (null)");
+            Assert.AreEqual(rubbed.Dirt.ToText(), current[rubbed.Shape.Index], "a esfregada vai em texto");
+            Assert.Less(rubbed.Dirt.CleanFraction(), .999, "a esfregada ainda está suja");
+        }
+
+        [Test]
+        public void Open_KeptDirt_SameDirtyPiecesKeepTheirMask()
+        {
+            var before = WorkedTable(out var cleaned, out var rubbed);
+            var kept = before.CurrentDirt();
+
+            var after = DirtyTable(12345, kept);
+
+            CollectionAssert.AreEqual(before.Pieces.Where(p => p.Dirty).Select(p => p.Shape.Index),
+                after.Pieces.Where(p => p.Dirty).Select(p => p.Shape.Index), "a semente da encomenda escolhe as mesmas");
+            Assert.IsTrue(after.Pieces[cleaned.Shape.Index].Dirt.Clean, "a limpa continua limpa");
+            Assert.AreEqual(rubbed.Dirt.ToText(), after.Pieces[rubbed.Shape.Index].Dirt.ToText(), "a esfregada");
+            Assert.IsFalse(after.Pieces[rubbed.Shape.Index].Dirt.Clean);
+            foreach (var p in before.Pieces.Where(p => p.Dirty && p != cleaned && p != rubbed))
+                Assert.AreEqual(p.Dirt.ToText(), after.Pieces[p.Shape.Index].Dirt.ToText(), "intocada " + p.Shape.Index);
+        }
+
+        [Test]
+        public void Open_KeptDirtAllClean_NoDirtyPieceLeft()
+        {
+            var before = DirtyTable(1);
+            foreach (var p in before.Pieces.Where(p => p.Dirty)) p.Dirt.CleanAll();
+
+            var after = DirtyTable(2, before.CurrentDirt());
+
+            Assert.IsTrue(after.Pieces.Where(p => p.Dirty).All(p => p.Dirt.Clean));
+            var cleaning = new TableCleaning(after, new TableCloth(after));
+            cleaning.Open(null);
+            Assert.AreEqual(BenchStage.Assemble, cleaning.Stage, "sem sujas, a mesa recomeça no montar");
+        }
+
+        [Test]
+        public void Open_KeptDirtForAPieceThatIsNotDirty_Ignored()
+        {
+            var clean = DirtyTable(1).Pieces.First(p => !p.Dirty && !p.IsLead).Shape.Index;
+            var after = DirtyTable(2, new Dictionary<int, string> { [clean] = null, [9999] = null });
+            Assert.IsFalse(after.Pieces[clean].Dirty, "HTML: só A.suja recebe a sujeira mantida");
+        }
+
         [Test]
         public void TableSeedFor_SeedXorTheHtmlConstant()
         {

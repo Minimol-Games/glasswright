@@ -27,6 +27,13 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>O tipo da sujeira das peças, pelo cômodo do cliente (HTML: sujeiraTipo, D03).</summary>
         public DirtKind DirtKind { get; set; }
 
+        /// <summary>
+        /// A sujeira mantida ao recomeçar o vitral, por índice de peça: o texto da máscara (<see cref="DirtMask.ToText"/>)
+        /// ou null para a peça já limpa. Só vale para as peças que chegam sujas; null quando a mesa não foi recomeçada
+        /// (HTML: sujeiraMantida, de v.sujeiraAtual(); 0 para a limpa).
+        /// </summary>
+        public IReadOnlyDictionary<int, string> KeptDirt { get; set; }
+
         /// <summary>A sementeMesa de uma encomenda com a semente <paramref name="seed"/> (HTML: aceitar).</summary>
         public static uint TableSeedFor(uint seed) => seed ^ 1540483477u;
 

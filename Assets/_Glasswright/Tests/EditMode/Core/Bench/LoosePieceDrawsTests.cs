@@ -129,6 +129,75 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(LooseArt.Unlit, unlit[0].Art);
         }
 
+        private static DirtMask Mask(bool clean = false) =>
+            new DirtMask(Enumerable.Repeat(true, DirtMask.Cells).ToList(), 5, DirtKind.Soot, clean);
+
+        [Test]
+        public void For_DirtyPiece_TheDirtOverTheSpriteBoxAfterTheSpecular()
+        {
+            // HTML: _desenharPeca, depois do gwBrilho: drawImage(suja.desenharOverlay(…), V, v, S, z) com alfa b.
+            var (_, _, sprite, center, s) = Piece();
+            var pos = new double2(900, 500);
+            var dirt = Mask();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, .3, false, fade: .5, dirt: dirt), sprite, center, s,
+                1, true, Camera);
+            var last = draws[draws.Count - 1];
+            Assert.AreEqual(LooseSprite.Dirt, last.Sprite);
+            Assert.AreEqual(LooseSprite.Specular, draws[draws.Count - 2].Sprite);
+            Assert.AreEqual(.5, last.Alpha, Tolerance);
+            Assert.IsFalse(last.Additive);
+            Assert.IsFalse(last.Mirrored);
+            Assert.AreEqual(.3, last.Angle, Tolerance);
+            AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
+                sprite.Height * s), last.Rect);
+        }
+
+        [Test]
+        public void For_CleanMask_DirtOnlyWhileStillActive()
+        {
+            var (_, _, sprite, center, s) = Piece();
+            var pos = new double2(900, 500);
+            var clean = Mask(true);
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, dirt: clean), sprite, center, s, 1,
+                true, Camera).Any(d => d.Sprite == LooseSprite.Dirt));
+
+            // HTML: o.suja && (!o.suja.limpa || o.suja.ativo): ainda úmida, a máscara limpa segue desenhada.
+            var wet = Mask();
+            wet.Rub(.5, .5, .2, .2);
+            wet.CleanAll();
+            Assert.IsTrue(wet.Clean && wet.Active);
+            Assert.IsTrue(LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, dirt: wet), sprite, center, s, 1, true,
+                Camera).Any(d => d.Sprite == LooseSprite.Dirt));
+        }
+
+        [Test]
+        public void For_FlippedDirtyPiece_DirtMirroredOverTheBack()
+        {
+            var (_, _, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, true, dirt: Mask()), sprite,
+                center, s, 1, false, Camera);
+            Assert.AreEqual(2, draws.Count);
+            Assert.AreEqual(LooseSprite.Back, draws[0].Sprite);
+            Assert.AreEqual(LooseSprite.Dirt, draws[1].Sprite);
+            Assert.IsTrue(draws[1].Mirrored);
+        }
+
+        [Test]
+        public void For_CleanGlow_TheLitArtAddedLastWithoutTheFade()
+        {
+            // HTML: limpaBrilho > 0: lighter, globalAlpha = limpaBrilho · ,6, drawImage(i.lit, V, v, S, z).
+            var (_, _, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, true, fade: .5,
+                cleanGlow: .5), sprite, center, s, 1, true, Camera);
+            var glow = draws[draws.Count - 1];
+            Assert.AreEqual(LooseSprite.CleanGlow, glow.Sprite);
+            Assert.IsTrue(glow.Additive);
+            Assert.IsTrue(glow.Mirrored);
+            Assert.AreEqual(.3, glow.Alpha, Tolerance);
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false), sprite, center, s,
+                1, true, Camera).Any(d => d.Sprite == LooseSprite.CleanGlow));
+        }
+
         private static void AssertClose(double2 expected, double2 actual)
         {
             Assert.AreEqual(expected.x, actual.x, 1e-6);
@@ -200,6 +269,60 @@ namespace Glasswright.Core.Tests.Bench
                 center, s, 1, true, Camera);
             Assert.AreEqual(1, draws.Count);
             Assert.AreEqual(.45, draws[0].Alpha, Tolerance);
+        }
+    
+        [Test]
+        public void For_EnlargedInTheCleaningTray_PlainPieceAtItsScale()
+        {
+            // D03 · HTML: _desenharPeca com escalaVis > 1,01: sem gwRelPeca nem cvSolta, n = s · escalaVis.
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(700, 480);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, scale: 2.5), sprite, center, s, 1, false,
+                Camera);
+            Assert.AreEqual(1, draws.Count);
+            Assert.AreEqual(LooseSprite.Front, draws[0].Sprite);
+            Assert.AreEqual(LooseArt.Unlit, draws[0].Art);
+            var k = s * 2.5;
+            AssertClose(new double4((sprite.X - center.x) * k, (sprite.Y - center.y) * k, sprite.Width * k,
+                sprite.Height * k), draws[0].Rect);
+        }
+
+        [Test]
+        public void For_ScaleAtTheThreshold_KeepsTheRelief()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(300, 400), 0, false, scale: 1.01), sprite,
+                center, s, 1, false, Camera);
+            Assert.AreEqual(LooseSprite.Relief, draws.Last().Sprite);
+        }
+    
+        [Test]
+        public void For_PlacedDirtyPiece_PlainLitArtAtTheTargetThenTheDirt()
+        {
+            // D03 · HTML: desenhar, as enc sujas fora da camada: _desenharPeca no alvo, sem giro, verso, relevo nem brilho.
+            var (_, piece, sprite, center, s) = Piece();
+            var mask = new DirtMask(Enumerable.Repeat(true, DirtMask.Side * DirtMask.Side).ToArray(), 1, DirtKind.Soot);
+            var target = new double2(900, 500);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, target, 0, false, dirt: mask, placed: true), sprite,
+                center, s, 1, true, Camera);
+            Assert.AreEqual(new[] { LooseSprite.Front, LooseSprite.Dirt }, draws.Select(d => d.Sprite).ToArray());
+            Assert.AreEqual(LooseArt.Lit, draws[0].Art);
+            AssertClose(target, draws[0].Position);
+            Assert.AreEqual(0, draws[0].Angle, Tolerance);
+            AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
+                sprite.Height * s), draws[0].Rect);
+        }
+    
+        [Test]
+        public void For_DirtFade_ScalesOnlyTheDirtAlpha()
+        {
+            // D03 · HTML: _desenharPeca, a sujeira com globalAlpha = b · (sujaFade ?? 1).
+            var (_, piece, sprite, center, s) = Piece();
+            var mask = new DirtMask(Enumerable.Repeat(true, DirtMask.Side * DirtMask.Side).ToArray(), 1, DirtKind.Soot);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, dirt: mask, placed: true,
+                dirtFade: .25), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(1, draws[0].Alpha, Tolerance);
+            Assert.AreEqual(.25, draws.Single(d => d.Sprite == LooseSprite.Dirt).Alpha, Tolerance);
         }
     }
 }

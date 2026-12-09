@@ -24,5 +24,10 @@ MonoBehaviour:
   _paintedHatch: {fileID: 2800000, guid: d4e0f64df11910d459abbaa3f99ac509, type: 3}
   _cathedral: {fileID: 2800000, guid: c647bc409fd8e6743b6af5873360c6eb, type: 3}
   _softLight: {fileID: 2800000, guid: 5a5dfdbc15dccdf458542e84b00ea6ed, type: 3}
+  _dirtDust: {fileID: 2800000, guid: fd9423578e575f642b46e9cf4336d04d, type: 3}
+  _dirtSoot: {fileID: 2800000, guid: fbf61e7f62f091040a89f212b5d77a8e, type: 3}
+  _dirtMoss: {fileID: 2800000, guid: 386552f4d4fb46b488d25301d39a9913, type: 3}
+  _dirtSalt: {fileID: 2800000, guid: b1869c533c5680647b369bfba4704575, type: 3}
+  _dirtWax: {fileID: 2800000, guid: 717067c078c50aa42bee12da09985e21, type: 3}
   _msaaSamples: 4
   _maxChordError: 0.1

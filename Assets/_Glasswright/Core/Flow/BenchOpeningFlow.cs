@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Content;
 using Glasswright.Core.State;
@@ -31,7 +32,12 @@ namespace Glasswright.Core.Flow
         /// com os padrões, para quem abre a mesa preencher. HTML: gr({enc}).
         /// </summary>
         /// <param name="random">Só se a encomenda ainda não tiver semente (o aceitar já sorteia).</param>
-        public static OrderTableOpening Open(GameState s, IGameContent c, string orderId, Func<double> random = null)
+        /// <param name="keptDirt">
+        /// Ao recomeçar o vitral, a sujeira da mesa anterior (<see cref="BenchTable.CurrentDirt"/>), para o que foi
+        /// limpo continuar limpo (HTML: za, L.ir("T06", { enc, sujeiraMantida })).
+        /// </param>
+        public static OrderTableOpening Open(GameState s, IGameContent c, string orderId, Func<double> random = null,
+            IReadOnlyDictionary<int, string> keptDirt = null)
         {
             if (!s.BenchOrders.TryGetValue(orderId, out var record)) s.BenchOrders[orderId] = record = new BenchOrderRecord();
             DrawSeeds(record, random);
@@ -45,6 +51,7 @@ namespace Glasswright.Core.Flow
                 DirtyCount = CraftFlow.IsAuto(s, CraftStage.Cleaning) ? 0 : terms.DirtySheets,
                 // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
                 DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId)),
+                KeptDirt = keptDirt,
             };
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
                 setup);
@@ -52,6 +59,7 @@ namespace Glasswright.Core.Flow
 
         /// <summary>
         /// Reiniciar a mesa: a sementeMesa é sorteada de novo e a semente da encomenda fica (HTML: F.sementeMesa = e5()).
+        /// A sujeira da mesa anterior vai ao <see cref="Open"/> seguinte (HTML: sujeiraMantida).
         /// </summary>
         public static void Restart(GameState s, string orderId, Func<double> random = null)
         {
