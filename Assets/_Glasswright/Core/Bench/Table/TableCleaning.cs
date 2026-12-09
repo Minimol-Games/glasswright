@@ -159,6 +159,20 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
+        /// A limpeza passou a ser da casa no meio da mesa (opção "A casa faz", oficio.limpeza = pular): as sujas ficam
+        /// limpas na hora, sem o brilho nem a vaga das limpas, e no preparar o montar vem sozinho ,6 s depois (HTML: bs,
+        /// limparTudo em cada suja e v6). A mesa nova com a opção já vem sem sujas (<c>BenchOpeningFlow</c>).
+        /// </summary>
+        public void SkipCleaning()
+        {
+            foreach (var p in _table.Pieces)
+                if (p.Dirt != null && !p.Dirt.Clean)
+                    p.Dirt.CleanAll();
+            // HTML: v6, só no preparar e sem a separação manual (que o porte ainda não tem, D08).
+            if (Stage == BenchStage.Prepare && !AnyDirty) AutoAssembleIn = AutoAssembleDelay;
+        }
+
+        /// <summary>
         /// Passa a montar (HTML: y6, também o botão "Montar já"): as peças voltam à mesa, as da bandeja no tamanho
         /// normal e arrumadas em volta do tabuleiro, e a câmera volta ao centro.
         /// </summary>
