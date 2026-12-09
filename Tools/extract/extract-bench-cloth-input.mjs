@@ -16,6 +16,7 @@
 //   índices em v.pecas; x, y é o destino da peça (anim.x1, y1 se está andando). assemble: o que o _layout do y6 leu
 //   ao entrar (homeZoom = zCasa, zones: _zonasMundo(zCasa), flags: as opções da mesa que mudam as zonas, pieces: [ { x, y, rot, back, placed, scale } ], gridMasks: as células da _mascara).
 //
+// houseCleans: a opção "A casa faz" na limpeza (oficio.limpeza = pular) trocada no preparar (bs).
 // completeDirty: "Montar já" com sujas, todas as peças direto no lugar (colocarDireto) e o sujaFade do ns.
 // Uso: node extract-bench-cloth-input.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
@@ -35,7 +36,7 @@ const patch = (h) => {
   h = rep(h, "__gwX={f,L,R,U,", "__gwX={get gr(){return gr},get M2(){return M2},get I1(){return I1},get y5(){return y5},f,L,R,U,");
   h = rep(h, 'function ts(){S="preparar"',
     "window.__gwT={get S(){return S},get B(){return B},get K(){return K},get Q2(){return Q2},get _2(){return _2}," +
-    "get q(){return q},get v(){return v},get H2(){return H2},y6:()=>y6(),L2:()=>L2(),Vs:(A)=>Vs(A)};" +
+    "get q(){return q},get v(){return v},get H2(){return H2},y6:()=>y6(),L2:()=>L2(),Vs:(A)=>Vs(A),bs:(A,F)=>bs(A,F)};" +
     'function ts(){S="preparar"');
   // O que o _layout do y6 lê: as posições, o zCasa e as máscaras (_mascara, com a escala vista do momento).
   h = rep(h, 'function y6(){if(S==="montar")return;', 'function y6(){if(S==="montar")return;window.__gwY6&&window.__gwY6(v);');
@@ -49,6 +50,7 @@ const CASES = [
   { name: "e10-rapida", order: "E10", seed: 424242, options: { "oficio.limpeza": "rapida" }, script: "quick" },
   { name: "e07-montar-ja", order: "E07", seed: 99991, options: {}, script: "assembleNow" },
   { name: "e02-completa-suja", order: "E02", seed: 2468, options: {}, script: "completeDirty" },
+  { name: "e07-casa-limpa", order: "E07", seed: 13579, options: {}, script: "houseCleans" },
 ];
 
 const { browser, bench } = await openGame({ patchHtml: patch });
@@ -168,6 +170,22 @@ try {
         tick(6);
         T.L2();
         steps.push({ op: "pano", snap: snap() });
+      } else if (c.script === "houseCleans") {
+        // Uma suja meio esfregada e, no preparar, a opção "A casa faz" na limpeza (bs, oficio.limpeza = pular): todas
+        // limpas na hora, sem o E5, e o montar sozinho ,6 s depois (v6).
+        const p = dirtyLeft()[0];
+        const pts = zigzag(p).slice(0, 12);
+        down(pts[0]);
+        for (let k = 1; k < pts.length; k++) { move(pts[k], k % 6 === 0); tick(1, false); }
+        up(pts.at(-1));
+        tick(6);
+        f.s.opcoes["oficio.limpeza"] = "pular";
+        T.bs("oficio.limpeza", "pular");
+        steps.push({ op: "casaLimpa", snap: snap() });
+        tick(12);
+        tick(24);
+        tick(1);
+        tick(30);
       } else if (c.script === "completeDirty") {
         // "Montar já" com as sujas e todas as peças direto no lugar (colocarDireto): a última fecha a janela (ns), que
         // dá o sujaFade às ainda sujas; o laço apaga a sujeira em ,8 s e limpa a máscara.
