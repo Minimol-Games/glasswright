@@ -25,6 +25,12 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public const double StartDelay = 3.3;
 
+        /// <summary>
+        /// Segundos que o bilhete final do tutorial fica na mesa antes de sair (HTML: _gwTutSet, setTimeout de 4,2 s e o
+        /// .sai de ,5 s).
+        /// </summary>
+        public const double TutorialNoteStay = 4.2, TutorialNoteFade = .5;
+
         // HTML: _gwPerto, raio de 30 px em volta da junta.
         private const double PickRadius = 30;
 
@@ -152,6 +158,24 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>O tutorial da primeira solda está em curso: volta mais lenta e faixa larga (HTML: _gwTutOn).</summary>
         public bool TutorialActive => _tutorial && !_tutorialDone && !_automatic && !_click;
 
+        /// <summary>O passo do tutorial, o bilhete que a Ada mostra (HTML: _tut.passo).</summary>
+        public SolderTutorialStep TutorialStep { get; private set; }
+
+        /// <summary>O bilhete do passo está na mesa (HTML: _tut.el).</summary>
+        public bool TutorialNoteShown { get; private set; }
+
+        /// <summary>O bilhete fala das teclas: escolhido quando o passo mudou (HTML: tec = _tecla || foco).</summary>
+        public bool TutorialKeyboard { get; private set; }
+
+        /// <summary>Segundos desde que o bilhete apareceu; o final sai depois de <see cref="TutorialNoteStay"/>.</summary>
+        public double TutorialNoteAge { get; private set; }
+
+        /// <summary>O bilhete final está saindo (HTML: .sai, a opacidade vai a 0 em ,45 s).</summary>
+        public bool TutorialNoteLeaving => TutorialNoteShown && _tutorialDone && TutorialNoteAge >= TutorialNoteStay;
+
+        /// <summary>A barra de dicas embaixo da mesa (HTML: _gwUI).</summary>
+        public SolderHints Hints { get; private set; }
+
         /// <summary>Uma gota assentou numa chave pelo ferro, com a nota (HTML: _gwSenta: faíscas, nota do acorde, chip).</summary>
         public event Action<SolderJoint, SolderGrade> Seated;
 
@@ -234,6 +258,7 @@ namespace Glasswright.Core.Bench.Table
             Held = j;
             HeldTime = 0;
             Hover = j;
+            if (TutorialActive) SetTutorial(SolderTutorialStep.Release);
             return true;
         }
 
@@ -244,7 +269,7 @@ namespace Glasswright.Core.Bench.Table
             Pointer = point;
             if (Held != null) return;
             Focus = null;
-            Hover = Near(point);
+            HoverTo(Near(point));
         }
 
         /// <summary>
@@ -287,7 +312,7 @@ namespace Glasswright.Core.Bench.Table
             {
                 Focus = best;
                 Pointer = best.Position;
-                Hover = best;
+                HoverTo(best);
             }
             return true;
         }
@@ -338,6 +363,12 @@ namespace Glasswright.Core.Bench.Table
         public void Update(double dt)
         {
             Time += dt;
+            if (TutorialNoteShown)
+            {
+                TutorialNoteAge += dt;
+                if (_tutorialDone && TutorialNoteAge >= TutorialNoteStay + TutorialNoteFade) TutorialNoteShown = false;
+            }
+            UpdateHints();
             // HTML: atualizar, as falhas envelhecem e somem com ,4 s.
             for (var i = _failures.Count - 1; i >= 0; i--)
             {
@@ -480,6 +511,7 @@ namespace Glasswright.Core.Bench.Table
             if (fraction < TouchFraction)
             {
                 AddChip(ChipAt(j), SolderChipText.Hold);
+                if (TutorialActive) SetTutorial(SolderTutorialStep.Tap);
                 TooShort?.Invoke(j);
                 return;
             }
@@ -494,6 +526,8 @@ namespace Glasswright.Core.Bench.Table
             Sequence = 0;
             _failures.Add(new SolderFailure(j.Position, 0, grade == SolderGrade.Runny));
             AddChip(ChipAt(j), grade == SolderGrade.Runny ? SolderChipText.Runny : SolderChipText.Little);
+            if (TutorialActive)
+                SetTutorial(grade == SolderGrade.Runny ? SolderTutorialStep.Runny : SolderTutorialStep.Little);
             Failed?.Invoke(j, grade);
         }
 
@@ -509,12 +543,49 @@ namespace Glasswright.Core.Bench.Table
             if (!_automatic && !_click)
                 AddChip(ChipAt(j), grade == SolderGrade.Good ? SolderChipText.Good : SolderChipText.Clean);
             Seated?.Invoke(j, grade);
-            if (tutorial)
-            {
-                _tutorialDone = true;
-                TutorialFinished?.Invoke();
-            }
+            if (tutorial) SetTutorial(grade == SolderGrade.Good ? SolderTutorialStep.Good : SolderTutorialStep.Clean);
             CloseIfDone();
+        }
+
+        // HTML: _gwTutSet. O bilhete troca pelo do passo, com as teclas se o teclado já foi usado ou há foco; a gota
+        // limpa ou boa encerra o tutorial (o bilhete da Ada "ferro" no caderno fica para o D10).
+        private void SetTutorial(SolderTutorialStep step)
+        {
+            if (!_tutorial || _tutorialDone) return;
+            TutorialStep = step;
+            TutorialNoteShown = true;
+            TutorialNoteAge = 0;
+            TutorialKeyboard = KeyboardUsed || Focus != null;
+            if (step != SolderTutorialStep.Clean && step != SolderTutorialStep.Good) return;
+            _tutorialDone = true;
+            TutorialFinished?.Invoke();
+        }
+
+        // HTML: _gwHover. Com o tutorial, chegar à junta pede para segurar, e sair dela volta ao primeiro bilhete.
+        private void HoverTo(SolderJoint j)
+        {
+            if (Hover == j) return;
+            Hover = j;
+            if (!TutorialActive || Held != null) return;
+            if (j != null && TutorialStep == SolderTutorialStep.Approach) SetTutorial(SolderTutorialStep.Hold);
+            else if (j == null && TutorialStep == SolderTutorialStep.Hold) SetTutorial(SolderTutorialStep.Approach);
+        }
+
+        // HTML: _gwUI. A barra de dicas muda quando a solda passa a esperar o ferro (ou deixa de esperar); ao começar,
+        // o tutorial mostra o primeiro bilhete, e ao parar some o bilhete de um tutorial que não acabou.
+        private void UpdateHints()
+        {
+            var active = State == SolderState.Waiting && !_automatic && Cascade == null;
+            var hints = !active ? SolderHints.None : _click ? SolderHints.Click : SolderHints.Gesture;
+            if (hints == Hints) return;
+            Hints = hints;
+            if (!active)
+            {
+                if (_tutorial && !_tutorialDone) TutorialNoteShown = false;
+                return;
+            }
+            TutorialNoteShown = false;
+            if (_tutorial && !_tutorialDone && !_click) SetTutorial(SolderTutorialStep.Approach);
         }
 
         // HTML: _gwChip.
@@ -547,6 +618,7 @@ namespace Glasswright.Core.Bench.Table
             State = SolderState.Light;
             Light = 0;
             Finished?.Invoke(Seal);
+            UpdateHints();
         }
     }
 }

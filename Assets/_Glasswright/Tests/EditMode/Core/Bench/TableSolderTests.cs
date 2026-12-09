@@ -119,6 +119,7 @@ namespace Glasswright.Core.Tests.Bench
                 Assert.AreEqual((int)a["ended"]!, ended, at + " aoFim");
                 if (down != null) Assert.AreEqual((bool)a["down"]!, down.Value, at + " baixo");
                 CollectionAssert.AreEqual(Chips((JArray)a["chips"]!), chips, at + " chips");
+                CheckTutorial(a, solder, at);
 
                 var keys = (JArray)a["keys"]!;
                 for (var k = 0; k < keys.Count; k++)
@@ -139,6 +140,75 @@ namespace Glasswright.Core.Tests.Bench
                 }
             }
         }
+
+        // HTML: _gwTutSet e _gwUI, o passo do tutorial, o bilhete da Ada na tela e a barra de dicas.
+        private static void CheckTutorial(JObject a, TableSolder solder, string at)
+        {
+            var tut = a["tut"]!;
+            var step = tut.Type == JTokenType.Null ? SolderTutorialStep.None : TutorialStep((string)tut[0]);
+            Assert.AreEqual(step, solder.TutorialStep, at + " passo do tutorial");
+            var note = a["note"]!;
+            var final = step == SolderTutorialStep.Clean || step == SolderTutorialStep.Good;
+            if (note.Type == JTokenType.Null) Assert.IsFalse(solder.TutorialNoteShown, at + " sem bilhete");
+            else
+            {
+                // O bilhete final sai por um setTimeout de 4,2 s do relógio, que o extrator síncrono não deixa correr;
+                // no porte ele conta o tempo da solda.
+                if (!final || solder.TutorialNoteAge < TableSolder.TutorialNoteStay)
+                    Assert.IsTrue(solder.TutorialNoteShown, at + " bilhete");
+                Assert.AreEqual((string)note[0], NotePt(step), at + " texto do bilhete");
+                Assert.AreEqual((string)note[1], KeyPt(step, solder.TutorialKeyboard),
+                    at + " tecla do bilhete");
+            }
+            var hints = (JArray)a["hints"]!;
+            var expected = hints.Count == 0 ? SolderHints.None : hints.Count == 1 ? SolderHints.Click : SolderHints.Gesture;
+            Assert.AreEqual(expected, solder.Hints, at + " dicas");
+            if (expected == SolderHints.Click)
+                Assert.AreEqual("Clique em cada junção marcada", string.Concat(hints[0]), at + " dica do clique");
+            if (expected == SolderHints.Gesture)
+            {
+                CollectionAssert.AreEqual(new[] { "1", "Segure o ferro na junção" }, hints[0].Select(x => (string)x));
+                CollectionAssert.AreEqual(new[] { "2", "Solte na faixa dourada" }, hints[1].Select(x => (string)x));
+                CollectionAssert.AreEqual(new[] { "Setas", "Espaço", "no teclado" }, hints[2].Select(x => (string)x));
+            }
+        }
+
+        // O bilhete em português (a Localization tem o mesmo na tabela UI).
+        private static string NotePt(SolderTutorialStep step) => step switch
+        {
+            SolderTutorialStep.Approach => "Leve o ferro até a junção que pisca.",
+            SolderTutorialStep.Hold => "Agora segure. O estanho vai derretendo e o ponteiro anda.",
+            SolderTutorialStep.Release => "Solte quando o ponteiro entrar na faixa dourada.",
+            SolderTutorialStep.Tap => "Um toque só não derrete o estanho. Segure o ferro na junção.",
+            SolderTutorialStep.Little => "Soltou cedo, ficou pouca solda. De novo, com calma: só solte na faixa dourada.",
+            SolderTutorialStep.Runny =>
+                "Passou do ponto e escorreu. Não tem problema, a gente refaz: solte na faixa dourada.",
+            SolderTutorialStep.Clean => "Isso, gota limpa. As outras são do mesmo jeito.",
+            SolderTutorialStep.Good => "Já segura. Mais no meio da faixa, ela sai limpa. As outras são do mesmo jeito.",
+            _ => null,
+        };
+
+        private static string KeyPt(SolderTutorialStep step, bool keyboard) => step switch
+        {
+            SolderTutorialStep.Approach => keyboard ? "Setas escolhem a junção" : null,
+            SolderTutorialStep.Hold or SolderTutorialStep.Tap => keyboard ? "Segure Espaço" : "Segure o clique",
+            SolderTutorialStep.Release => keyboard ? "Solte Espaço na faixa dourada" : "Solte na faixa dourada",
+            _ => null,
+        };
+
+        private static SolderTutorialStep TutorialStep(string passo) => passo switch
+        {
+            "-1" => SolderTutorialStep.None,
+            "0" => SolderTutorialStep.Approach,
+            "1" => SolderTutorialStep.Hold,
+            "2" => SolderTutorialStep.Release,
+            "toque" => SolderTutorialStep.Tap,
+            "pouca" => SolderTutorialStep.Little,
+            "escorreu" => SolderTutorialStep.Runny,
+            "limpa" => SolderTutorialStep.Clean,
+            "boa" => SolderTutorialStep.Good,
+            _ => throw new System.ArgumentException(passo),
+        };
 
         private static int Index(SolderPlan plan, SolderJoint j) =>
             j == null ? -1 : plan.Keys.ToList().IndexOf(j);
