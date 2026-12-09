@@ -43,6 +43,7 @@ node extract-bench-clusters.mjs  # blocos: vizinhas certas grudam, giram, encaix
 node extract-bench-solder.mjs    # solda: juntas-chave, resto, raio, duração, faixa dourada e notas (_gwInit, _gwDur, _gwFaixa, _gwNota) → Tests/Golden/bench-solder.json
 node extract-bench-solder-gesture.mjs # solda por roteiros: segurar, soltar, notas, erros, cascata, luz, fim, clique, automática, tutorial (bilhete e barra de dicas, também no teclado) → Tests/Golden/bench-solder-gesture.json
 node extract-bench-solder-art.mjs # desenho da solda nos mesmos roteiros: pó, marcas, gotas, base, ferro, vapor, medidor, brilho do ferro, rede acesa, rótulos com texto, chips das notas (chamadas do canvas e o _canvasJuntas) e o selo do fim (.gw-selo) → Tests/Golden/bench-solder-art.json
+node extract-bench-polish.mjs     # polimento: o pó de giz real (gwPoPrepara) com os pontos da solda, as células, os cantos, as máscaras do raster em duas mesas e o pano por roteiros (escovar) → Tests/Golden/bench-polish.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
