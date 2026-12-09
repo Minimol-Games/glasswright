@@ -1,0 +1,194 @@
+// Extrai da bancada do HTML montado o desenho da solda (D06): dirige a solda REAL (new V7 com o GWSoldaInstall) sobre
+// a mesa real (new C7) por roteiros, como o extract-bench-solder-gesture, e depois de cada passo chama o desenhar dela
+// sobre um contexto 2D falso que grava cada fill e stroke: o caminho (arcos, elipses e linhas), a tinta (cor ou
+// gradiente radial), o globalAlpha, a largura do traço e a mistura (source-over ou lighter). Fica de fora o que é de
+// outra fatia: o ferro, a base e o vapor (_desenharBase, _desenharFerro, _vapor), a fumaça (_ftxFumos), os chips
+// (_gwChips), os rótulos com texto (o "Pontos k de n" e o do medidor: caminhos com roundRect/rect e fillText) e a luz
+// que corre a rede (_canvasJuntas, desenhada por drawImage num recorte). Nunca editar a saída à mão (CONVENCOES §11).
+//
+// Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
+//   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, steps: [ { op, x, y,
+//   n, draw } ] } ] }; draw: [ [tipo, mistura, alfa, largura, tinta, caminho] ], tipo "f" (fill) ou "s" (stroke),
+//   mistura 0 (source-over) ou 1 (lighter); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
+//   caminho [ ["arc", x, y, r, a0, a1] | ["ellipse", x, y, rx, ry, rot, a0, a1] | ["move", x, y] | ["line", x, y] ].
+//
+// Uso: node extract-bench-solder-art.mjs   (GW_BROWSER para escolher o navegador)
+import { resolve } from "node:path";
+import { openGame, repoRoot } from "./lib/game.mjs";
+import { writeJson } from "./lib/write.mjs";
+
+const goldenOut = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-solder-art.json");
+const SRC = "bancada · V7 com GWSoldaInstall (desenhar, _gwGota, _gwPo, _gwMedidor) sobre new C7, quadros de 1/60 s, " +
+  "contexto 2D falso";
+const DT = 1 / 60;
+
+const hold = (key, n) => [{ op: "move", key }, { op: "down", key }, { op: "frames", n }, { op: "up" }];
+// O gesto inteiro, com o medidor em cada trecho da volta: antes da faixa, dentro, passou e tarde.
+const GESTURE = [
+  { op: "frames", n: 3 },
+  { op: "move", at: [700, 900] },
+  { op: "frames", n: 5 },
+  { op: "move", key: 0 }, { op: "frames", n: 2 },
+  { op: "down", key: 0 }, { op: "frames", n: 30 }, { op: "frames", n: 30 }, { op: "up" },
+  { op: "frames", n: 4 }, { op: "frames", n: 6 }, { op: "frames", n: 30 },
+  ...hold(1, 18),
+  { op: "frames", n: 6 }, { op: "frames", n: 12 },
+  { op: "move", key: 1 }, { op: "down", key: 1 }, { op: "frames", n: 60 }, { op: "frames", n: 20 },
+  { op: "frames", n: 10 }, { op: "up" },
+  { op: "frames", n: 10 },
+  { op: "move", key: 2 }, { op: "down", key: 2 }, { op: "frames", n: 95 }, { op: "frames", n: 10 },
+  ...hold(2, 60), ...hold(3, 50),
+  { op: "frames", n: 30 },
+  { op: "move", at: [1300, 300] }, { op: "frames", n: 2 },
+  ...hold(4, 70),
+  { op: "frames", n: 20 }, { op: "frames", n: 20 }, { op: "frames", n: 40 }, { op: "frames", n: 30 },
+  { op: "frames", n: 30 }, { op: "frames", n: 30 }, { op: "frames", n: 40 }, { op: "frames", n: 60 },
+];
+const CASES = [
+  { name: "v04-gesto", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", steps: GESTURE },
+  { name: "v04-gesto-reduzido", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", reduced: true,
+    steps: GESTURE },
+  {
+    name: "v01-clique", window: "V01", cut: "radial", size: 60, short: true, mode: "gesto", click: true,
+    steps: [
+      { op: "move", key: 2 }, { op: "frames", n: 2 },
+      { op: "down", key: 2 }, { op: "up" }, { op: "frames", n: 5 }, { op: "frames", n: 40 },
+      { op: "down", key: 0 }, { op: "up" }, { op: "down", key: 1 }, { op: "up" },
+      { op: "down", key: 3 }, { op: "up" }, { op: "down", key: 4 }, { op: "up" },
+      { op: "frames", n: 30 }, { op: "frames", n: 60 }, { op: "frames", n: 60 },
+    ],
+  },
+  {
+    name: "v05-automatica", window: "V05", cut: "estrutura", size: 48, short: false, mode: "automatica",
+    steps: [
+      { op: "frames", n: 20 }, { op: "frames", n: 31 }, { op: "frames", n: 60 }, { op: "frames", n: 300 },
+      { op: "frames", n: 300 }, { op: "frames", n: 40 }, { op: "frames", n: 60 }, { op: "frames", n: 60 },
+    ],
+  },
+  {
+    name: "v04-tutorial", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", tutorial: true,
+    steps: [
+      { op: "frames", n: 2 },
+      { op: "move", key: 1 }, { op: "frames", n: 2 },
+      ...hold(0, 60), { op: "frames", n: 10 },
+      ...hold(1, 60),
+    ],
+  },
+];
+
+const replaceOnce = (html, from, to) => {
+  if (!html.includes(from)) throw new Error("trecho do HTML não encontrado: " + from);
+  return html.replace(from, to);
+};
+const expose = (html) => replaceOnce(html, "__gwX={f,L,R,U,", "__gwX={get C7(){return C7},get V7(){return V7},f,L,R,U,");
+
+const r6 = (x) => Math.round(x * 1e6) / 1e6;
+
+const { browser, bench } = await openGame({ patchHtml: expose });
+try {
+  const cases = [];
+  for (const c of CASES) {
+    const { pieces, steps } = await bench.evaluate(({ c, dt }) => {
+      const X = window.__gwX;
+      X.R.movReduzido = !!c.reduced;
+      X.R.baixoConsumo = false;
+      X.f.s.flags.gwSoldaTut = !c.tutorial;
+      let root = document.querySelector(".t06");
+      if (!root) {
+        root = document.createElement("div");
+        root.className = "t06";
+        document.body.append(root);
+      }
+      const m = new X.C7({ v: X.Z2[c.window], corte: c.cut, tamanho: c.size, escala: "real", semente: 7,
+        sementeMesa: 11, opcao: () => null });
+      const v = new X.V7(m, { curto: !!c.short, modo: c.mode, clique: !!c.click, aoFim: () => {} });
+      const g = v._gwInit();
+      // O que é de outra fatia não desenha.
+      for (const k of ["_desenharBase", "_desenharFerro", "_vapor", "_ftxFumos", "_gwChips"]) v[k] = () => {};
+      v._canvasJuntas = () => ({ pad: 0, width: 1, height: 1 });
+
+      // O contexto falso: guarda o estado do canvas e grava cada fill/stroke com o caminho atual.
+      const color = (s) => {
+        if (typeof s !== "string") return s;
+        s = s.trim();
+        if (s[0] === "#") {
+          let h = s.slice(1);
+          if (h.length === 3) h = h.split("").map((x) => x + x).join("");
+          return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16), 1];
+        }
+        const n = s.slice(s.indexOf("(") + 1, s.indexOf(")")).split(",").map(Number);
+        return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
+      };
+      const paint = (s) => s && s.radial ? ["r", ...s.radial, ...s.stops] : ["c", ...color(s)];
+      const make = () => {
+        let st = { globalAlpha: 1, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1,
+          globalCompositeOperation: "source-over", lineCap: "butt", font: "", textAlign: "", textBaseline: "" };
+        const stack = [];
+        let path = [], label = false, clipped = 0;
+        const draws = [];
+        const rec = (kind) => {
+          if (label || clipped) return;
+          draws.push([kind, st.globalCompositeOperation === "lighter" ? 1 : 0, st.globalAlpha,
+            kind === "s" ? st.lineWidth : 0, paint(kind === "f" ? st.fillStyle : st.strokeStyle), path.slice()]);
+        };
+        const ctx = {
+          save() { stack.push({ ...st, clipped }); },
+          restore() { const s = stack.pop(); if (s) { clipped = s.clipped; delete s.clipped; st = s; } },
+          beginPath() { path = []; label = false; },
+          arc(x, y, r, a0, a1) { path.push(["arc", x, y, r, a0, a1]); },
+          ellipse(x, y, rx, ry, rot, a0, a1) { path.push(["ellipse", x, y, rx, ry, rot, a0, a1]); },
+          moveTo(x, y) { path.push(["move", x, y]); },
+          lineTo(x, y) { path.push(["line", x, y]); },
+          roundRect() { label = true; },
+          rect() { label = true; },
+          fill() { rec("f"); },
+          stroke() { rec("s"); },
+          clip() { clipped = 1; },
+          drawImage() {},
+          fillText() {},
+          strokeText() {},
+          measureText(t) { return { width: String(t).length * 9 }; },
+          setLineDash() {},
+          createRadialGradient(x0, y0, r0, x1, y1, r1) {
+            const gr = { radial: [x0, y0, r0, x1, y1, r1], stops: [] };
+            gr.addColorStop = (o, s) => gr.stops.push([o, ...color(s)]);
+            return gr;
+          },
+          createLinearGradient() { return { stops: [], addColorStop() {} }; },
+        };
+        for (const k of Object.keys(st))
+          Object.defineProperty(ctx, k, { get: () => st[k], set: (x) => { st[k] = x; } });
+        return { ctx, draws };
+      };
+
+      const at = (s) => (s.at ? s.at : [g.chaves[s.key].x, g.chaves[s.key].y]);
+      const out = [];
+      for (const s of c.steps) {
+        const step = { op: s.op };
+        if (s.op === "move") { const p = at(s); step.x = p[0]; step.y = p[1]; v.mover(p[0], p[1]); }
+        else if (s.op === "down") { const p = at(s); step.x = p[0]; step.y = p[1]; v.baixo(p[0], p[1]); }
+        else if (s.op === "up") v.cima();
+        else { step.n = s.n; for (let k = 0; k < s.n; k++) v.atualizar(dt); }
+        const { ctx, draws } = make();
+        v.desenhar(ctx);
+        step.draw = draws;
+        out.push(step);
+      }
+      root.remove();
+      return { pieces: m.pecas.length, steps: out };
+    }, { c, dt: DT });
+    const rp = (p) => p[0] === "c" ? ["c", ...p.slice(1).map(r6)]
+      : ["r", ...p.slice(1, 7).map(r6), ...p.slice(7).map((s) => s.map(r6))];
+    const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)])];
+    cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, pieces, short: !!c.short, mode: c.mode,
+      click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced,
+      steps: steps.map((s) => ({ op: s.op, x: s.x == null ? undefined : r6(s.x), y: s.y == null ? undefined : r6(s.y),
+        n: s.n, draw: s.draw.map(rd) })) });
+    const total = steps.reduce((a, s) => a + s.draw.length, 0);
+    console.log(`  ${c.name}: ${steps.length} passos, ${total} desenhos`);
+  }
+  writeJson(goldenOut, { source: SRC, dt: DT, cases }, ["draw"]);
+  console.log(`bench-solder-art: ${cases.length} casos -> ${goldenOut}`);
+} finally {
+  await browser.close();
+}

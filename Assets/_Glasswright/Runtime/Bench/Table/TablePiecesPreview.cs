@@ -15,7 +15,8 @@ namespace Glasswright.Bench.Table
     /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro na caixa, que abre depois que a rede
     /// fecha).
     /// D06 · a mesa completa passa a soldar depois do momento de janela (<see cref="TableSolder.Due"/>), com o
-    /// ferro no input (<see cref="TablePieceInput.SetSolder"/>); a solda ainda não tem desenho.
+    /// ferro no input (<see cref="TablePieceInput.SetSolder"/>) e o desenho na camada da solda da superfície
+    /// (<see cref="TableSolderLayer"/>).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -178,6 +179,7 @@ namespace Glasswright.Bench.Table
             if (glass == null) return;
             _glass = glass;
             _solder = null;
+            if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
@@ -203,6 +205,11 @@ namespace Glasswright.Bench.Table
             var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
             _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
             if (_input != null) _input.SetSolder(_solder);
+            if (_surface != null && _surface.SolderLayer != null)
+            {
+                _surface.SolderLayer.ReducedMotion = _table.Setup.ReducedMotion;
+                _surface.SolderLayer.Solder = _solder;
+            }
         }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
