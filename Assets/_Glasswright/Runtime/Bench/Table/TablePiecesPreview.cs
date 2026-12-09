@@ -198,7 +198,7 @@ namespace Glasswright.Bench.Table
             _surface.CompleteTime = _table.CompleteTime;
             foreach (var p in _table.Pieces)
             {
-                if (!p.Placed) continue;
+                if (!p.Placed || DirtShown(p)) continue;
                 if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
                 else _surface.Place(p.Shape.SourceIndex);
             }
@@ -206,10 +206,17 @@ namespace Glasswright.Bench.Table
             // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
             var ring = _table.ActiveRing;
             _surface.ActiveRing = ring;
-            // D03 · HTML: as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista (escalaVis).
-            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
+            // D03 · HTML: desenhar, as encaixadas ainda sujas (ou úmidas) ficam fora da camada do vidro e vão antes das
+            // soltas, sozinhas no alvo; as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista.
+            var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
+                    p.CleanGlow, 1, true));
+            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
-                    _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale)));
+                    _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));
         }
+
+        // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.
+        private static bool DirtShown(TablePiece p) => p.Dirt != null && (!p.Dirt.Clean || p.Dirt.Active);
     }
 }

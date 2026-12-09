@@ -295,5 +295,22 @@ namespace Glasswright.Core.Tests.Bench
                 center, s, 1, false, Camera);
             Assert.AreEqual(LooseSprite.Relief, draws.Last().Sprite);
         }
+    
+        [Test]
+        public void For_PlacedDirtyPiece_PlainLitArtAtTheTargetThenTheDirt()
+        {
+            // D03 · HTML: desenhar, as enc sujas fora da camada: _desenharPeca no alvo, sem giro, verso, relevo nem brilho.
+            var (_, piece, sprite, center, s) = Piece();
+            var mask = new DirtMask(Enumerable.Repeat(true, DirtMask.Side * DirtMask.Side).ToArray(), 1, DirtKind.Soot);
+            var target = new double2(900, 500);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, target, 0, false, dirt: mask, placed: true), sprite,
+                center, s, 1, true, Camera);
+            Assert.AreEqual(new[] { LooseSprite.Front, LooseSprite.Dirt }, draws.Select(d => d.Sprite).ToArray());
+            Assert.AreEqual(LooseArt.Lit, draws[0].Art);
+            AssertClose(target, draws[0].Position);
+            Assert.AreEqual(0, draws[0].Angle, Tolerance);
+            AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
+                sprite.Height * s), draws[0].Rect);
+        }
     }
 }
