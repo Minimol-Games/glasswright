@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Unity.Mathematics;
@@ -11,8 +12,10 @@ namespace Glasswright.Bench.Table
     /// as gotas, a base, o ferro e o vapor, o medidor e o brilho do ferro) e monta uma malha com um quad por forma, no
     /// mundo da mesa (px, y para cima). O shader CanvasShapes desenha cada quad como o canvas: arco, elipse, segmento,
     /// retângulo de cantos redondos ou triângulo, preenchido ou traçado, com a cor ou o gradiente radial, o globalAlpha
-    /// e a mistura (lighter soma). A malha, o material e o renderer ficam no prefab; sem solda, a malha fica vazia.
-    /// Depois da superfície (<see cref="TableSurface"/>) em cada quadro.
+    /// e a mistura (lighter soma). A rede acesa do fim (<see cref="CanvasShapeKind.NetworkLight"/>) é um quad à parte, no
+    /// submesh do meio, com o material da rede (screen, a textura de <see cref="SetNetwork"/>); as formas antes dela vão
+    /// no primeiro submesh e as depois, no último. A malha, os materiais e o renderer ficam no prefab; sem solda, a malha
+    /// fica vazia. Depois da superfície (<see cref="TableSurface"/>) em cada quadro.
     /// </summary>
     [DefaultExecutionOrder(110)]
     public sealed class TableSolderLayer : MonoBehaviour
@@ -22,6 +25,9 @@ namespace Glasswright.Bench.Table
 
         [SerializeField] private MeshFilter _filter;
 
+        [Tooltip("O renderer da malha, com três materiais: as formas, a rede acesa (screen) e as formas de novo.")]
+        [SerializeField] private MeshRenderer _renderer;
+
         [Tooltip("Movimento reduzido: sem o pulso da junta mais perto e sem o estalo da gota (HTML: R.movReduzido). " +
                  "Provisório até as opções (A10).")]
         [SerializeField] private bool _reducedMotion = true;
@@ -30,9 +36,18 @@ namespace Glasswright.Bench.Table
         private readonly List<double2> _points = new List<double2>();
         private readonly List<Vector3> _positions = new List<Vector3>();
         private readonly List<Vector4>[] _uv = new List<Vector4>[8];
-        private readonly List<int> _indices = new List<int>();
+        private readonly List<int> _before = new List<int>();
+        private readonly List<int> _network = new List<int>();
+        private readonly List<int> _after = new List<int>();
+        private List<int> _indices;
+        private MaterialPropertyBlock _props;
+        private Texture _networkTexture;
+        private double _networkQuality = 1;
         private Mesh _mesh;
         private TableSolder _solder;
+
+        private static readonly int NetworkTexId = Shader.PropertyToID("_NetworkTex");
+        private static readonly int NetworkRectId = Shader.PropertyToID("_NetworkRect");
 
         /// <summary>A solda que a camada desenha; null apaga.</summary>
         public TableSolder Solder
@@ -50,6 +65,22 @@ namespace Glasswright.Bench.Table
             get => _reducedMotion;
             set => _reducedMotion = value;
         }
+
+        /// <summary>
+        /// O canvas da rede (<see cref="WindowArtRenderer.RenderSolderNetwork"/>) feito na qualidade
+        /// <paramref name="quality"/>; null enquanto não há rede. Quem passa continua dono da textura.
+        /// </summary>
+        public void SetNetwork(Texture texture, double quality)
+        {
+            _networkTexture = texture;
+            _networkQuality = quality;
+        }
+
+        /// <summary>A textura da rede em uso; null sem rede.</summary>
+        public Texture NetworkTexture => _networkTexture;
+
+        /// <summary>Os índices da rede acesa no último quadro (seis por quadro, ou nenhum).</summary>
+        public int NetworkIndexCount => _network.Count;
 
         /// <summary>As formas do último quadro desenhado.</summary>
         public IReadOnlyList<CanvasShape> Shapes => _shapes;
@@ -71,7 +102,10 @@ namespace Glasswright.Bench.Table
                 _filter.sharedMesh = _mesh;
             }
             _positions.Clear();
-            _indices.Clear();
+            _before.Clear();
+            _network.Clear();
+            _after.Clear();
+            _indices = _before;
             for (var i = 0; i < _uv.Length; i++)
             {
                 _uv[i] ??= new List<Vector4>();
@@ -83,7 +117,18 @@ namespace Glasswright.Bench.Table
             _mesh.Clear();
             _mesh.SetVertices(_positions);
             for (var i = 0; i < _uv.Length; i++) _mesh.SetUVs(i, _uv[i]);
-            _mesh.SetIndices(_indices, MeshTopology.Triangles, 0, false);
+            _mesh.subMeshCount = 3;
+            _mesh.SetIndices(_before, MeshTopology.Triangles, 0, false);
+            _mesh.SetIndices(_network, MeshTopology.Triangles, 1, false);
+            _mesh.SetIndices(_after, MeshTopology.Triangles, 2, false);
+            if (_renderer != null && _networkTexture != null)
+            {
+                _props ??= new MaterialPropertyBlock();
+                var rect = SolderNetwork.Rect(_networkQuality);
+                _props.SetTexture(NetworkTexId, _networkTexture);
+                _props.SetVector(NetworkRectId, new Vector4((float)rect.x, (float)rect.y, (float)rect.z, (float)rect.w));
+                _renderer.SetPropertyBlock(_props, 1);
+            }
             // A malha cobre a mesa inteira; sem recorte pela câmera.
             _mesh.bounds = new Bounds(Vector3.zero, new Vector3(1e5f, 1e5f, 10));
         }
@@ -100,6 +145,11 @@ namespace Glasswright.Bench.Table
             var u2 = new Vector4((float)s.Angles.x, (float)s.Angles.y, (float)s.Alpha, 0);
             switch (s.Kind)
             {
+                case CanvasShapeKind.NetworkLight:
+                    // Sem a textura não há o que pintar; as formas seguintes vão depois da rede mesmo assim.
+                    if (_networkTexture != null) NetworkQuad(s);
+                    _indices = _after;
+                    break;
                 case CanvasShapeKind.Line:
                     Quad(math.min(s.Center, s.End) - half, math.max(s.Center, s.End) + half, s.Center,
                         (int)s.Kind + bits, s.LineWidth, default, 0, u2, s.End - s.Center, s.Paint);
@@ -146,6 +196,28 @@ namespace Glasswright.Bench.Table
                     break;
                 }
             }
+        }
+
+        // O retângulo do canvas da rede, com a posição na mesa em uv0 e o círculo da luz e o alfa em uv1.
+        private void NetworkQuad(CanvasShape s)
+        {
+            var rect = SolderNetwork.Rect(_networkQuality);
+            var light = new Vector4((float)s.Center.x, (float)s.Center.y, (float)s.Radii.x, (float)s.Alpha);
+            var first = _positions.Count;
+            for (var k = 0; k < 4; k++)
+            {
+                var corner = new double2(rect.x + (k == 1 || k == 2 ? rect.z : 0), rect.y + (k >= 2 ? rect.w : 0));
+                _positions.Add(new Vector3((float)corner.x, (float)-corner.y, 0));
+                _uv[0].Add(new Vector4((float)corner.x, (float)corner.y, 0, 0));
+                _uv[1].Add(light);
+                for (var i = 2; i < _uv.Length; i++) _uv[i].Add(Vector4.zero);
+            }
+            _network.Add(first);
+            _network.Add(first + 2);
+            _network.Add(first + 1);
+            _network.Add(first);
+            _network.Add(first + 3);
+            _network.Add(first + 2);
         }
 
         // O quad de min a max (px da mesa), com tudo o que o shader precisa em cada vértice, relativo a origin.

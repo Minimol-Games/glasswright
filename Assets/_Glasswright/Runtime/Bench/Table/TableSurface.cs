@@ -94,6 +94,7 @@ namespace Glasswright.Bench.Table
         private double _glassBoxOpen = 1;
         private double _networkShine = -1;
         private RenderTexture _shineMask;
+        private RenderTexture _solderNetwork;
         private int _activeRing = -1;
         private RenderTexture _ringMask;
         private RenderTexture _v10Lead, _v10Frame;
@@ -443,6 +444,7 @@ namespace Glasswright.Bench.Table
                 Free(ref _shineMask);
                 Free(ref _ringMask);
                 Free(ref _v10Frame);
+                Free(ref _solderNetwork);
             }
             var v10 = V10Lead.IsActive(_glass, _cut);
             if (v10 && _v10Frame == null)
@@ -454,6 +456,12 @@ namespace Glasswright.Bench.Table
                 _ringMask = _renderer.RenderRingMask(_glass, _pieces, _activeRing, _quality.Current);
             if (_panels != null && _networkShine >= 0 && _networkShine < 1 && _shineMask == null)
                 _shineMask = _renderer.RenderNetworkShineMask(_glass, _panels, _quality.Current);
+            // D06 · o canvas da rede acesa, feito quando a solda chega à luz (HTML: _canvasJuntas, guardado por q).
+            var solder = _solderLayer != null ? _solderLayer.Solder : null;
+            var networkLit = solder != null && (solder.State == SolderState.Light || solder.State == SolderState.End);
+            if (networkLit && _solderNetwork == null)
+                _solderNetwork = _renderer.RenderSolderNetwork(_glass, _quality.Current);
+            if (_solderLayer != null) _solderLayer.SetNetwork(networkLit ? _solderNetwork : null, _quality.Current);
             if (_panels != null && _leadArt == null)
             {
                 _leadArt = _renderer.RenderLeadArt(_glass, _panels, _quality.Current);
@@ -573,6 +581,8 @@ namespace Glasswright.Bench.Table
             Free(ref _looseLayer);
             Free(ref _leadLayer);
             Free(ref _shineMask);
+            Free(ref _solderNetwork);
+            if (_solderLayer != null) _solderLayer.SetNetwork(null, 1);
             Free(ref _ringMask);
             Free(ref _v10Lead);
             Free(ref _v10Frame);
