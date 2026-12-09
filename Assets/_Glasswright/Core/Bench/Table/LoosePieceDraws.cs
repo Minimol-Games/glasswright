@@ -136,8 +136,8 @@ namespace Glasswright.Core.Bench.Table
         {
             var dirt = piece.Dirt;
             if (dirt != null && (!dirt.Clean || dirt.Active))
-                into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, piece.Position, piece.Angle, piece.Back, box, b,
-                    false));
+                into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, piece.Position, piece.Angle, piece.Back, box,
+                    b * piece.DirtFade, false));
             if (piece.CleanGlow > 0)
                 into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, piece.Position, piece.Angle, piece.Back,
                     box, piece.CleanGlow * CleanGlowAlpha, true));

@@ -62,6 +62,12 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public double? ClickCleaning { get; internal set; }
 
+        /// <summary>
+        /// D03 · a sujeira que some ao fechar a janela ainda suja: de 1 a 0 em ,8 s, depois a máscara fica limpa; null
+        /// fora disso (HTML: sujaFade, dado pelo ns).
+        /// </summary>
+        public double? DirtFade { get; internal set; }
+
         /// <summary>D03 · fora da mesa enquanto as sujas são limpas na bandeja: não aparece nem é pega (HTML: oculta).</summary>
         public bool Hidden { get; internal set; }
 

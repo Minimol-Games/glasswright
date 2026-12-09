@@ -11,8 +11,10 @@ namespace Glasswright.Core.Bench.Table
     public readonly struct LoosePiece
     {
         public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false,
-            double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1, bool placed = false)
+            double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1, bool placed = false,
+            double dirtFade = 1)
         {
+            DirtFade = dirtFade;
             Placed = placed;
             Scale = scale;
             Dirt = dirt;
@@ -27,6 +29,9 @@ namespace Glasswright.Core.Bench.Table
         }
 
         public int Index { get; }
+
+        /// <summary>D03 · o alfa da sujeira, que some ao fechar a janela ainda suja (HTML: sujaFade ?? 1).</summary>
+        public double DirtFade { get; }
 
         public double2 Position { get; }
 

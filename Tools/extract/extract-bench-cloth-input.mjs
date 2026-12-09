@@ -16,6 +16,7 @@
 //   índices em v.pecas; x, y é o destino da peça (anim.x1, y1 se está andando). assemble: o que o _layout do y6 leu
 //   ao entrar (homeZoom = zCasa, zones: _zonasMundo(zCasa), flags: as opções da mesa que mudam as zonas, pieces: [ { x, y, rot, back, placed, scale } ], gridMasks: as células da _mascara).
 //
+// completeDirty: "Montar já" com sujas, todas as peças direto no lugar (colocarDireto) e o sujaFade do ns.
 // Uso: node extract-bench-cloth-input.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
 import { openGame, repoRoot } from "./lib/game.mjs";
@@ -47,6 +48,7 @@ const CASES = [
   { name: "e05-clique", order: "E05", seed: 7654321, options: { "acesso.gestos_clique": "ligado" }, script: "clicks" },
   { name: "e10-rapida", order: "E10", seed: 424242, options: { "oficio.limpeza": "rapida" }, script: "quick" },
   { name: "e07-montar-ja", order: "E07", seed: 99991, options: {}, script: "assembleNow" },
+  { name: "e02-completa-suja", order: "E02", seed: 2468, options: {}, script: "completeDirty" },
 ];
 
 const { browser, bench } = await openGame({ patchHtml: patch });
@@ -81,7 +83,7 @@ try {
         const pieces = v.pecas.filter((p) => p.suja || trayEver.has(p)).map((p) => ({
           index: idx(p), id: p.id, x: tx(p), y: ty(p), rot: p.rot, back: !!p.verso, scale: p.escalaAlvo ?? 1, tray: !!p.naBandejaLimpeza,
           hidden: !!p.oculta, clean: !p.suja || p.suja.limpa, fraction: p.suja ? p.suja.fracaoLimpa() : 1,
-          click: p.limpandoClique ?? null, glow: p.limpaBrilho ?? 0 }));
+          click: p.limpandoClique ?? null, glow: p.limpaBrilho ?? 0, placed: !!p.enc, fade: p.sujaFade ?? null }));
         return { stage: T.S, cloth: T.B, stroke: T.K ? { quick: !!T.K.rapida,
           touched: T.K.tocadas ? [...T.K.tocadas].map(idx) : [] } : null, sweep: !!T._2,
           auto: T.Q2?.auto ?? null, held: T.q ? idx(T.q.pecas[0]) : null,
@@ -166,6 +168,17 @@ try {
         tick(6);
         T.L2();
         steps.push({ op: "pano", snap: snap() });
+      } else if (c.script === "completeDirty") {
+        // "Montar já" com as sujas e todas as peças direto no lugar (colocarDireto): a última fecha a janela (ns), que
+        // dá o sujaFade às ainda sujas; o laço apaga a sujeira em ,8 s e limpa a máscara.
+        T.y6();
+        steps.push({ op: "montarJa", snap: snap() });
+        tick(30);
+        for (const p of v.pecas) if (!p.enc) v.colocarDireto(p);
+        steps.push({ op: "colocarTudo", snap: snap() });
+        for (let n = 0; n < 4; n++) tick(12);
+        tick(1);
+        tick(1);
       }
       window.__gwY6 = null;
       scr.sair?.();

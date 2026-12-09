@@ -37,6 +37,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Quanto o brilho da peça limpa apaga por segundo (HTML: limpaBrilho − A · 1,6).</summary>
         public const double CleanGlowFade = 1.6;
 
+        /// <summary>D03 · quanto dura o sumir da sujeira da janela fechada ainda suja, em segundos (HTML: sujaFade, ,8).</summary>
+        public const double DirtFadeDuration = .8;
+
         private readonly List<TablePiece> _stroke = new List<TablePiece>();
         private readonly HashSet<TablePiece> _strokeSet = new HashSet<TablePiece>();
         private double2 _strokeFrom;
@@ -207,8 +210,8 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>
         /// Avança <paramref name="dt"/> segundos, na ordem do laço da bancada: seca cada máscara e apaga o brilho das
-        /// limpas, avança o gesto por clique, a limpeza rápida e, no traço, confere as tocadas a cada ,1 s (HTML:
-        /// suja.atualizar, limpaBrilho, limpandoClique, _2 e K.t).
+        /// limpas, avança o gesto por clique e o sumir da sujeira da janela fechada, a limpeza rápida e, no traço,
+        /// confere as tocadas a cada ,1 s (HTML: suja.atualizar, limpaBrilho, limpandoClique, sujaFade, _2 e K.t).
         /// </summary>
         public void Update(double dt)
         {
@@ -226,6 +229,17 @@ namespace Glasswright.Core.Bench.Table
                         p.ClickCleaning = null;
                         Clean(p);
                     }
+                }
+                // HTML: sujaFade -= dt / ,8; a zero, sai e limparTudo (sem o E5: nem brilho nem vaga).
+                if (p.DirtFade is double fade)
+                {
+                    fade -= dt / DirtFadeDuration;
+                    if (fade <= 0)
+                    {
+                        p.DirtFade = null;
+                        p.Dirt?.CleanAll();
+                    }
+                    else p.DirtFade = fade;
                 }
             }
             if (_quick != null)
