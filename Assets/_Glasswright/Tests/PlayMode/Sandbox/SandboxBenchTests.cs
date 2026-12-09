@@ -332,6 +332,88 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         }
 
         [UnityTest]
+        public IEnumerator Preview_DirtyPieces_MouseRubsInTheTrayWithoutGrabbingOrPanning()
+        {
+            // D03 · HTML: ts põe as sujas na bandeja de limpeza e tira as outras da mesa; no preparar, o aperto numa
+            // suja começa o traço do pano (K), que esfrega pelo caminho do ponteiro e não pega a peça nem arrasta a mesa.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            preview.DirtyPieces = 3;
+            yield return null;
+            var table = preview.Table;
+            Assert.AreEqual(BenchStage.Prepare, preview.Cleaning.Stage);
+            var tray = table.Pieces.Where(p => p.InCleaningTray).ToList();
+            Assert.AreEqual(3, tray.Count);
+            Assert.AreEqual(3, surface.Loose.Count, "só as da bandeja ficam na mesa");
+            Assert.IsTrue(tray.All(p => p.Scale >= 1), "na escala da bandeja");
+
+            var cam = _rig.Model;
+            var before = Copy(cam);
+            var piece = tray[0];
+            var fraction = piece.Dirt.CleanFraction();
+            var r = math.max(piece.Shape.RawBounds.z, piece.Shape.RawBounds.w) * table.BoardScale * piece.Scale * .4;
+            Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Position + new double2(-r, -r))));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(preview.Cleaning.Stroking, "o aperto na suja começa o traço");
+            for (var k = 1; k <= 8; k++)
+            {
+                var t = k / 8.0;
+                Set(_mouse.position, Pixel(cam.WorldToScreen(piece.Position +
+                    new double2(k % 2 == 0 ? -r : r, -r + 2 * r * t))));
+                yield return null;
+            }
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsFalse(preview.Cleaning.Stroking, "soltou");
+            Assert.IsNull(table.Held, "o pano não pega a peça");
+            Assert.Greater(piece.Dirt.Clean ? 1 : piece.Dirt.CleanFraction(), fraction, "o pano esfregou a peça");
+            AssertTarget(before, cam, "a mesa não andou");
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_PlacedDirtyPiece_StaysOffTheGlassLayerUntilCleanAndDry()
+        {
+            // D03 · HTML: desenhar, a encaixada ainda suja (ou úmida) sai das camadas (_atualizarCamadas) e é desenhada
+            // sozinha no alvo, com a sujeira; limpa e seca, volta à camada do vidro.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            preview.DirtyPieces = 3;
+            yield return null;
+            var table = preview.Table;
+            preview.Cleaning.Assemble(_rig.Model);
+            table.FinishMotion();
+            yield return null;
+            var piece = table.Pieces.First(p => p.Dirt != null && !p.Dirt.Clean && !p.Placed);
+            while (piece.Rotation != 0) table.Rotate(piece);
+            if (piece.Back) table.Flip(piece);
+            table.FinishMotion();
+            piece.Position = piece.Target;
+            table.Grab(piece, piece.Target);
+            Assert.IsTrue(table.Drop(), "encaixou suja");
+            piece.Dirt.Rub(.5, .5, .3, .3);
+            yield return null;
+            yield return null;
+            CollectionAssert.DoesNotContain(surface.Placed, piece.Shape.SourceIndex, "fora da camada enquanto suja");
+            var drawn = surface.Loose.Single(l => l.Index == piece.Shape.SourceIndex);
+            Assert.IsTrue(drawn.Placed, "desenhada como encaixada");
+            Assert.AreSame(piece.Dirt, drawn.Dirt);
+            Assert.AreEqual(piece.Target.x, drawn.Position.x, 1e-9);
+            Assert.AreEqual(piece.Target.y, drawn.Position.y, 1e-9);
+            Assert.AreEqual(0, drawn.Angle);
+
+            piece.Dirt.CleanAll();
+            for (var k = 0; k < 600 && piece.Dirt.Active; k++) yield return null;
+            Assert.IsFalse(piece.Dirt.Active, "secou");
+            yield return null;
+            CollectionAssert.Contains(surface.Placed, piece.Shape.SourceIndex, "limpa e seca, volta à camada");
+            Assert.IsFalse(surface.Loose.Any(l => l.Index == piece.Shape.SourceIndex));
+        }
+
+        [UnityTest]
         public IEnumerator Preview_LeadCut_OpensOnePiecePerCell()
         {
             // HTML: o corte de chumbo não tem tabela de tamanhos (t5 dá null): cada célula do chumbo é uma peça.

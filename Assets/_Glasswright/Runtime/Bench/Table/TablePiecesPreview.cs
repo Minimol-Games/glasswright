@@ -57,17 +57,44 @@ namespace Glasswright.Bench.Table
         [Tooltip("Restauro parcial: % do vidro que já vem no lugar, numa região que cresce pelas vizinhas (HTML: parcial).")]
         [SerializeField, Range(0, 100)] private int _partial;
 
-        [Tooltip("Peças de vidro que chegam sujas (HTML: sujas); a sujeira aparece com o limpar (D03).")]
+        [Tooltip("Peças de vidro que chegam sujas (HTML: sujas): a mesa abre no preparar, com elas na bandeja de limpeza (D03).")]
         [SerializeField, Min(0)] private int _dirtyPieces;
+
+        [Tooltip("Tipo da sujeira (HTML: tipo, pelo cômodo).")]
+        [SerializeField] private DirtKind _dirtKind = DirtKind.Dust;
+
+        [Tooltip("Limpeza rápida: uma varrida na bandeja limpa tudo (HTML: oficio.limpeza \"rapida\").")]
+        [SerializeField] private bool _quickCleaning;
+
+        [Tooltip("Gestos por clique: um clique na peça suja a limpa sozinha (HTML: acesso.gestos_clique).")]
+        [SerializeField] private bool _clickGestures;
+
+        [Tooltip("Ferramenta Pano macio: pano maior (40 px) e a varrida rápida (HTML: f.panoMacio()).")]
+        [SerializeField] private bool _softCloth;
 
         [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
         [SerializeField, Min(0)] private int _orderSeed = 7;
 
         private BenchTable _table;
+        private TableCleaning _cleaning;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
         public BenchTable Table => _table;
+
+        /// <summary>D03 · quantas peças chegam sujas; trocar abre a mesa de novo.</summary>
+        public int DirtyPieces
+        {
+            get => _dirtyPieces;
+            set
+            {
+                _dirtyPieces = value;
+                Show();
+            }
+        }
+
+        /// <summary>D03 · a etapa de preparar e o pano da mesa aberta, ou null.</summary>
+        public TableCleaning Cleaning => _cleaning;
 
         /// <summary>O corte da mesa; trocar abre a mesa de novo.</summary>
         public CutKind Cut
@@ -101,6 +128,12 @@ namespace Glasswright.Bench.Table
                 _dirty = false;
                 Show();
             }
+            // D03 · HTML: Vs, a escala das peças, o pano (sujeira, brilho, gestos) e o montar sozinho.
+            if (_cleaning != null && _rig != null && CleaningBusy())
+            {
+                _cleaning.Update(Time.deltaTime, _rig.Model);
+                Sync();
+            }
             // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira.
             if (_table != null && _table.CompleteTime >= 0 && _table.CompletionGlow < 1)
             {
@@ -129,12 +162,25 @@ namespace Glasswright.Bench.Table
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
-                PartialPercent = _partial, DirtyCount = _dirtyPieces,
+                PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind,
             });
+            _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
-            if (_input != null) _input.Init(_table);
+            if (_rig != null) _cleaning.Open(_rig.Model);
+            if (_input != null) _input.Init(_table, _cleaning);
             Sync();
+        }
+
+        // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
+        private bool CleaningBusy()
+        {
+            if (_cleaning.Stage == BenchStage.Prepare || _cleaning.Stroking) return true;
+            foreach (var p in _table.Pieces)
+                if (p.ClickCleaning != null || p.CleanGlow > 0 || p.DirtFade != null || p.Scale != p.ScaleTarget ||
+                    p.Dirt != null && p.Dirt.Active)
+                    return true;
+            return false;
         }
 
         /// <summary>
@@ -152,7 +198,7 @@ namespace Glasswright.Bench.Table
             _surface.CompleteTime = _table.CompleteTime;
             foreach (var p in _table.Pieces)
             {
-                if (!p.Placed) continue;
+                if (!p.Placed || DirtShown(p)) continue;
                 if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
                 else _surface.Place(p.Shape.SourceIndex);
             }
@@ -160,9 +206,17 @@ namespace Glasswright.Bench.Table
             // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
             var ring = _table.ActiveRing;
             _surface.ActiveRing = ring;
-            _surface.SetLoose(_table.Pieces.Where(p => !p.Placed).OrderBy(p => p.Z)
+            // D03 · HTML: desenhar, as encaixadas ainda sujas (ou úmidas) ficam fora da camada do vidro e vão antes das
+            // soltas, sozinhas no alvo; as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista.
+            var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
+                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
+                    p.CleanGlow, 1, true, p.DirtFade ?? 1));
+            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
-                    _table.PieceFade(p, ring))));
+                    _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));
         }
+
+        // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.
+        private static bool DirtShown(TablePiece p) => p.Dirt != null && (!p.Dirt.Clean || p.Dirt.Active);
     }
 }

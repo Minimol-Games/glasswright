@@ -136,6 +136,14 @@ namespace Glasswright.Core.Tests.Bench
                 Assert.AreEqual((bool)step["cleanFlag"], d.Clean, at + " limpa");
                 Assert.AreEqual((double)step["clean"]!, d.CleanFraction(), Tolerance, at + " fração limpa");
                 AssertGrid(step, d, at);
+                // D03 · HTML: paraTexto é o base64 das 1024 células; deTexto numa máscara nova as devolve e marca
+                // limpa com ,999.
+                Assert.AreEqual((string)step["mask"], d.ToText(), at + " texto");
+                var back = new DirtMask(piece.Dirt.Inside, DirtMask.SeedFor(piece.Shape.Id, (uint)c["seed"]!),
+                    piece.Dirt.Kind);
+                back.FromText(d.ToText());
+                CollectionAssert.AreEqual(d.Dirt, back.Dirt, at + " máscara do texto");
+                Assert.AreEqual((bool)step["textClean"], back.Clean, at + " limpa pelo texto");
             }
         }
 
@@ -206,6 +214,30 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(v0, d.Version, "esfregar fora não muda");
             Assert.IsTrue(d.Rub(.5, .5, .2, .2));
             Assert.Greater(d.Version, v0);
+        }
+    
+        [Test]
+        public void FromText_Invalid_KeepsTheMask()
+        {
+            // HTML: deTexto, try/catch em volta do atob.
+            var d = new DirtMask(Enumerable.Repeat(true, DirtMask.Cells).ToArray(), 5, DirtKind.Dust);
+            var before = d.Dirt.ToArray();
+            var v0 = d.Version;
+            d.FromText("não é base64!");
+            CollectionAssert.AreEqual(before, d.Dirt);
+            Assert.AreEqual(v0, d.Version);
+            Assert.IsFalse(d.Clean);
+        }
+
+        [Test]
+        public void FromText_Shorter_CopiesTheCellsItHas()
+        {
+            // HTML: deTexto, for (t < S2·S2 && t < o.length) m[t] = o.charCodeAt(t).
+            var d = new DirtMask(Enumerable.Repeat(true, DirtMask.Cells).ToArray(), 5, DirtKind.Dust);
+            var before = d.Dirt.ToArray();
+            d.FromText(Convert.ToBase64String(new byte[] { 0, 0, 0 }));
+            Assert.AreEqual(0, d.Dirt[0] + d.Dirt[1] + d.Dirt[2]);
+            CollectionAssert.AreEqual(before.Skip(3), d.Dirt.Skip(3));
         }
     }
 }

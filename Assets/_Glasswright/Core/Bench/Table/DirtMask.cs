@@ -30,8 +30,11 @@ namespace Glasswright.Core.Bench.Table
         /// <param name="seed">A semente da carga (HTML: Q1(peça.id) ^ semente, ver <see cref="SeedFor"/>).</param>
         /// <param name="kind">O tipo de sujeira (HTML: tipo).</param>
         /// <param name="clean">Já começa limpa, sem carga (HTML: t).</param>
-        public DirtMask(IReadOnlyList<bool> inside, uint seed, DirtKind kind, bool clean = false)
+        /// <param name="box">A caixa da peça que a grade cobre, em px do desenho: x, y, largura e altura (HTML: bb).
+        /// </param>
+        public DirtMask(IReadOnlyList<bool> inside, uint seed, DirtKind kind, bool clean = false, double4 box = default)
         {
+            Box = box;
             _inside = new bool[Cells];
             var count = 0;
             for (var i = 0; i < Cells; i++)
@@ -50,6 +53,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>O tipo de sujeira (HTML: tipo).</summary>
         public DirtKind Kind { get; }
+
+        /// <summary>A caixa da peça que a grade cobre, em px do desenho: x, y, largura e altura (HTML: peca.bb).</summary>
+        public double4 Box { get; }
 
         /// <summary>As células dentro da peça (HTML: dentro).</summary>
         public IReadOnlyList<bool> Inside => _inside;
@@ -182,6 +188,35 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>Tira toda a sujeira de uma vez e marca a peça limpa (HTML: e0.limparTudo).</summary>
+        /// <summary>
+        /// A grade em texto, para o save da mesa: o base64 das 1024 células, linha a linha (HTML: paraTexto). O úmido e
+        /// o brilho não entram.
+        /// </summary>
+        public string ToText() => System.Convert.ToBase64String(_dirt);
+
+        /// <summary>
+        /// Devolve a grade de um <see cref="ToText"/>: as células que o texto tem, e limpa com ,999 da fração limpa;
+        /// texto inválido não muda nada (HTML: deTexto, sem o formato antigo de 16 × 16, que nenhum save do porte tem).
+        /// </summary>
+        public void FromText(string text)
+        {
+            byte[] bytes;
+            try
+            {
+                bytes = System.Convert.FromBase64String(text ?? "");
+            }
+            catch (System.FormatException)
+            {
+                return;
+            }
+            System.Array.Copy(bytes, _dirt, math.min(bytes.Length, Cells));
+            Version++;
+            Clean = CleanFraction() >= TextCleanFraction;
+        }
+
+        // HTML: deTexto, limpa = fracaoLimpa() >= ,999.
+        private const double TextCleanFraction = .999;
+
         public void CleanAll()
         {
             System.Array.Clear(_dirt, 0, Cells);
