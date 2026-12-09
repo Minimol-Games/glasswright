@@ -5,9 +5,37 @@
         <ui:Label name="solder-points" class="gw-solda__rotulo gw-solda__rotulo--pontos" picking-mode="Ignore" />
         <ui:Label name="solder-meter" class="gw-solda__rotulo gw-solda__rotulo--medidor" picking-mode="Ignore" />
         <ui:VisualElement name="solder-chips" class="gw-solda" picking-mode="Ignore" />
-        <ui:VisualElement name="solder-seal" class="gw-selo" picking-mode="Ignore">
-            <ui:VisualElement class="gw-selo__friso" picking-mode="Ignore" />
-            <ui:Label name="solder-seal-text" class="gw-selo__texto" picking-mode="Ignore" />
+        <ui:VisualElement name="solder-hints" class="gw-dicas" picking-mode="Ignore">
+            <ui:VisualElement name="solder-hints-gesture" class="gw-dicas__grupo" picking-mode="Ignore">
+                <ui:VisualElement class="gw-dicas__it" picking-mode="Ignore">
+                    <ui:Label text="1" class="gw-ds-n" picking-mode="Ignore" />
+                    <ui:Label name="solder-hint-hold" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-dicas__it" picking-mode="Ignore">
+                    <ui:Label text="2" class="gw-ds-n" picking-mode="Ignore" />
+                    <ui:Label name="solder-hint-release" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-dicas__it" picking-mode="Ignore">
+                    <ui:Label name="solder-hint-arrows" class="gw-kbd" picking-mode="Ignore" />
+                    <ui:Label name="solder-hint-space" class="gw-kbd" picking-mode="Ignore" />
+                    <ui:Label name="solder-hint-keyboard" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Label name="solder-hint-click" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="solder-tutorial-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:VisualElement name="solder-tutorial" class="ada-tag gw-solda-tut" picking-mode="Ignore">
+                <ui:VisualElement class="ada-tag__fio" picking-mode="Ignore" />
+                <ui:Label name="solder-tutorial-text" class="ada-tag__texto" picking-mode="Ignore" />
+                <ui:Label name="solder-tutorial-key" class="ada-tag__tecla" picking-mode="Ignore" />
+                <ui:Label name="solder-tutorial-signature" class="ada-tag__ass" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="solder-seal-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:VisualElement name="solder-seal" class="gw-selo" picking-mode="Ignore">
+                <ui:VisualElement class="gw-selo__friso" picking-mode="Ignore" />
+                <ui:Label name="solder-seal-text" class="gw-selo__texto" picking-mode="Ignore" />
+            </ui:VisualElement>
         </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

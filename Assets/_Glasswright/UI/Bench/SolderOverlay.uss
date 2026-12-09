@@ -43,10 +43,177 @@
     transform-origin: 50% 50%;
 }
 
+/* A âncora de um elemento da tela da mesa: o SolderOverlayView a põe no ponto e na escala da mesa, a partir do canto,
+   e o filho gira em volta da própria origem, como no HTML. */
+.gw-ancora {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+/* HTML: .gw-dicas.gw-dicas-solda, a barra de dicas centrada a 44 px do pé da tela da mesa: padding 10px 24px, raio 12,
+   borda 1px #b99a62, 600 19px DM Sans (o 600 vira o 700, que o projeto tem), cor #2c2116. O gradiente
+   (#f4ecd9 → #e7d9bb) vira a cor do meio, e a sombra fica de fora. O SolderOverlayView põe o ponto de baixo, no meio, e
+   a escala. */
+.gw-dicas {
+    position: absolute;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 24px 10px 24px;
+    border-width: 1px;
+    border-color: #b99a62;
+    border-radius: 12px;
+    background-color: #EDE2CA;
+    translate: -50% -100%;
+    transform-origin: 50% 100%;
+}
+
+.gw-dicas--visivel {
+    display: flex;
+}
+
+.gw-dicas Label {
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 19px;
+    color: #2c2116;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+
+.gw-dicas__grupo {
+    flex-direction: row;
+    align-items: center;
+}
+
+/* HTML: gap 26px entre os itens, 9px dentro deles. */
+.gw-dicas__it {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 26px;
+}
+
+.gw-dicas__it:first-child {
+    margin-left: 0;
+}
+
+.gw-dicas__it > Label {
+    margin-left: 9px;
+}
+
+.gw-dicas__it > Label:first-child {
+    margin-left: 0;
+}
+
+/* HTML: .gw-ds-n, o número num círculo de 26 px. */
+.gw-dicas .gw-ds-n {
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background-color: #2B1C11;
+    color: #FBF4E0;
+    font-size: 16px;
+    -unity-text-align: middle-center;
+}
+
+/* HTML: .gw-kbd, a tecla. */
+.gw-dicas .gw-kbd {
+    padding: 3px 9px 3px 9px;
+    border-width: 1.5px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.55);
+    font-size: 17px;
+}
+
+/* HTML: .ada-tag.gw-solda-tut, o bilhete da Ada a (176, 300) da tela da mesa, 340 px de largura, girado −1,5°: papel
+   #F1E6CC, tinta #2B1C11, padding 14px 18px 12px, raio 3 3 6 6, 500 24px/1.22 Caveat. O grão do papel e a sombra ficam
+   de fora; a entrada (gwTutEntra, ,28 s) é Juice (A03). O .sai esmaece em ,45 s. */
+.ada-tag {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    width: 340px;
+    padding: 14px 18px 12px 18px;
+    background-color: #F1E6CC;
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.18);
+    rotate: -1.5deg;
+    transform-origin: 50% -30px;
+    opacity: 1;
+    transition-property: opacity;
+    transition-duration: 0.45s;
+}
+
+.ada-tag--visivel {
+    display: flex;
+}
+
+.ada-tag--sai {
+    opacity: 0;
+}
+
+/* HTML: .ada-tag-fio, o barbante de 2 × 36 px acima do meio, girado 4°. */
+.ada-tag__fio {
+    position: absolute;
+    left: 50%;
+    top: -34px;
+    width: 2px;
+    height: 36px;
+    background-color: #B89A6A;
+    border-radius: 1px;
+    translate: -1px 0;
+    rotate: 4deg;
+}
+
+.ada-tag__texto {
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    font-size: 24px;
+    color: #2B1C11;
+    white-space: normal;
+}
+
+/* HTML: .t06 .ada-tag.gw-solda-tut .ada-tag-tecla. */
+.ada-tag__tecla {
+    align-self: flex-start;
+    margin: 8px 0 0 0;
+    padding: 5px 12px 5px 12px;
+    border-width: 1.5px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.55);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 17px;
+    color: #2c2116;
+}
+
+/* HTML: .ada-tag-ass, "— A." à direita, 22 px, opacidade ,85. */
+.ada-tag__ass {
+    margin: 2px 0 0 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    font-size: 22px;
+    color: #2B1C11;
+    opacity: 0.85;
+    -unity-text-align: upper-right;
+}
+
 /* HTML: padding 10px 26px 11px, borda 2px #7a5a22, raio 6, fundo linear-gradient(#f0d58a, #c99d4f), 700 26px DM Sans,
    letter-spacing .04em, cor #2a1c0b. O gradiente vira a cor do meio; o friso de dentro (inset 3px) é um filho. */
 .gw-selo {
     position: absolute;
+    left: 0;
+    top: 0;
     display: none;
     padding: 10px 26px 11px 26px;
     border-width: 2px;

@@ -3,7 +3,9 @@
 // (atualizar) e soltar (cima). Cobre a gota limpa e a boa, o toque curto, a pouca solda e a que escorre (com o erro e a
 // sujeira da junta e a faixa que alarga), o aperto fora das juntas, a soltura sozinha no fim da volta, a cascata do
 // resto, a luz e o fim, a solda por clique, a automática, o tutorial da primeira solda e o teclado (teclaChave: as setas
-// escolhem a junta, Espaço, Enter e A seguram e soltam). Depois de cada passo guarda o estado da solda. Nunca editar a saída à mão (CONVENCOES §11).
+// escolhem a junta, Espaço, Enter e A seguram e soltam). Depois de cada passo guarda o estado da solda, o passo do
+// tutorial e o que a tela da mesa mostra: o bilhete da Ada (_gwTutSet, o .gw-solda-tut) e a barra de dicas (_gwUI, o
+// .gw-dicas-solda). Nunca editar a saída à mão (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-gesture.json:
 //   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, steps: [ { op, x, y, n, after } ] } ] }
@@ -11,7 +13,9 @@
 //   after = { state, t, seq, held: [chave, t] ou null, hover, target, focus (índices das chaves ou −1), key (o que o
 //   teclaChave devolveu), pointer, cascade, light, endTime, returnTime, iron: [x, y],
 //   lightCenter, tutorial, down (o que o baixo devolveu), chips: [ [texto, q] ], keys: [ [t, q, err, suj, prim] ],
-//   rest: [ [t, q] ] }. q: null, "limpo", "boa"; chips só os criados no passo.
+//   rest: [ [t, q] ], tut: [passo, fim] ou null, note: [texto, tecla] ou null (o bilhete na tela), hints: [ [textos] ]
+//   (os itens da barra de dicas, cada um com os textos dos filhos) }. q: null, "limpo", "boa"; chips só os criados no
+//   passo.
 //
 // Uso: node extract-bench-solder-gesture.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
@@ -128,11 +132,27 @@ const CASES = [
   {
     name: "v04-tutorial", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", tutorial: true,
     steps: [
-      // Com o tutorial: volta de 2,1 s e faixa [,48; ,88]. ,476 é boa e encerra o tutorial.
+      // Com o tutorial: volta de 2,1 s e faixa [,48; ,88]. O bilhete anda com o hover, o toque, a pouca solda e a que
+      // escorre; ,476 é boa e encerra o tutorial.
+      { op: "frames", n: 2 },
+      { op: "move", key: 0 }, { op: "move", at: [1500, 200] }, { op: "move", key: 0 },
+      { op: "down", key: 0 }, { op: "up" }, { op: "frames", n: 2 },
+      ...hold(0, 30), { op: "frames", n: 2 },
+      ...hold(0, 125), { op: "frames", n: 2 },
       ...hold(0, 60),
       ...hold(1, 60),
       ...hold(2, 70), ...hold(3, 70), ...hold(4, 70),
       { op: "frames", n: 60 }, { op: "frames", n: 60 }, { op: "frames", n: 60 },
+    ],
+  },
+  {
+    // No teclado o bilhete fala das setas e do Espaço (HTML: tec = _tecla || foco).
+    name: "v04-tutorial-teclado", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", tutorial: true,
+    steps: [
+      { op: "frames", n: 2 },
+      key("ArrowRight"), key("ArrowRight", false),
+      key("Space"), { op: "frames", n: 30 }, key("Space", false), { op: "frames", n: 2 },
+      key("Space"), { op: "frames", n: 70 }, key("Space", false), { op: "frames", n: 60 },
     ],
   },
 ];
@@ -182,6 +202,7 @@ try {
           keyOut = v.teclaChave({ code: s.code, repeat: s.repeat }, s.press);
         }
         else { step.n = s.n; for (let k = 0; k < s.n; k++) v.atualizar(dt); }
+        const note = root.querySelector(".gw-solda-tut");
         step.after = {
           state: v.estado, t: v.t, seq: v.seq, held: v.seg ? [idx(v.seg.j), v.seg.t] : null,
           hover: idx(v.hover), target: idx(v.alvo), focus: idx(v.foco), key: keyOut, pointer: v.ptr, cascade: v.casc ? v.casc.t : null,
@@ -190,10 +211,16 @@ try {
           chips: v.chips.filter((x) => !chips0.includes(x)).map((x) => [x.txt, x.q]),
           keys: g.chaves.map((j) => [j.t, j.q, j.err || 0, j.suj || 0, j.prim === undefined ? null : !!j.prim]),
           rest: g.resto.map((j) => [j.t, j.q]),
+          tut: v._tut ? [String(v._tut.passo), !!v._tut.fim] : null,
+          note: note ? [note.querySelector("p").textContent, note.querySelector(".ada-tag-tecla")?.textContent ?? null]
+            : null,
+          hints: [...root.querySelectorAll(".gw-dicas-solda .it")].map((e) => [...e.childNodes].map((n) => n.textContent)),
         };
         out.push(step);
       }
       root.remove();
+      // O próximo caso começa com a tela limpa (o bilhete e a barra ficam no root).
+      root.innerHTML = "";
       return { pieces: m.pecas.length, steps: out };
     }, { c, dt: DT });
     const round = (a) => ({ ...a, t: r6(a.t), held: a.held && [a.held[0], r6(a.held[1])], cascade: r6(a.cascade),
@@ -207,7 +234,7 @@ try {
     console.log(`  ${c.name}: ${steps.length} passos, fim em "${last.state}", ${last.keys.length} chaves, ` +
       `${last.rest.length} no resto, aoFim ${last.ended}×`);
   }
-  writeJson(goldenOut, { source: SRC, dt: DT, cases }, ["keys", "rest", "chips"]);
+  writeJson(goldenOut, { source: SRC, dt: DT, cases }, ["keys", "rest", "chips", "hints"]);
   console.log(`bench-solder-gesture: ${cases.length} casos -> ${goldenOut}`);
 } finally {
   await browser.close();

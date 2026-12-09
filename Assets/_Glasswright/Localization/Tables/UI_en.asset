@@ -130,6 +130,86 @@ MonoBehaviour:
     m_Localized: good
     m_Metadata:
       m_Items: []
+  - m_Id: 2536734445174784
+    m_Localized: Bring the iron to the blinking joint.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734554226688
+    m_Localized: Now hold it. The tin melts and the needle moves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420992
+    m_Localized: Release when the needle enters the golden band.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420993
+    m_Localized: A single tap won't melt the tin. Hold the iron on the joint.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420994
+    m_Localized: 'You let go early, so there''s too little solder. Again, calmly: only release in the golden band.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420995
+    m_Localized: 'It went too far and ran. No harm done, we''ll redo it: release in the golden band.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420996
+    m_Localized: That's it, a clean drop. The others work the same way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420997
+    m_Localized: That holds. A bit nearer the middle of the band and it comes out clean. The others work the same way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420998
+    m_Localized: Arrows pick the joint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420999
+    m_Localized: Hold Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421000
+    m_Localized: Hold the click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421001
+    m_Localized: Release Space in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421002
+    m_Localized: Release in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421003
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421004
+    m_Localized: Hold the iron on the joint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421005
+    m_Localized: Release in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421006
+    m_Localized: Arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421007
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421008
+    m_Localized: on the keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421009
+    m_Localized: Click each marked joint
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
