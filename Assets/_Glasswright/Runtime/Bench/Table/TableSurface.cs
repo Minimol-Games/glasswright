@@ -493,6 +493,8 @@ namespace Glasswright.Bench.Table
             RenderLoose();
         }
 
+        private long _looseDirtVersion;
+
         private void RenderLoose()
         {
             if (_loose.Count == 0 && _glassBoxOpen >= 1) return;
@@ -517,11 +519,24 @@ namespace Glasswright.Bench.Table
                 _looseDirty = true;
             }
             var view = new double4(cam.Zoom, cam.X, cam.Y, pxr);
+            // D03 · a sujeira muda a cada esfregada e a cada quadro em que seca: a camada é refeita quando alguma
+            // máscara mudou de versão.
+            var dirt = DirtVersion();
+            if (dirt != _looseDirtVersion) _looseDirty = true;
             if (!_looseDirty && view.Equals(_looseView)) return;
             _renderer.RenderLooseLayer(_looseLayer, _looseArt, _glass, _pieces, _centers, _loose, cam.Zoom, cam.X,
                 cam.Y, pxr, _leadArt, _glassBoxOpen);
             _looseView = view;
             _looseDirty = false;
+            _looseDirtVersion = dirt;
+        }
+
+        private long DirtVersion()
+        {
+            long v = 0;
+            foreach (var p in _loose)
+                if (p.Dirt != null) v = v * 31 + p.Dirt.Version + 1;
+            return v;
         }
 
         /// <summary>Px da mesa por px do canvas do tabuleiro (as texturas Board_* têm q = 2).</summary>
