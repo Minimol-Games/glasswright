@@ -43,6 +43,8 @@ namespace Glasswright.Core.Flow
                 PartialPercent = terms.PartialPercent,
                 // HTML: f.opcao("oficio.limpeza") === "pular" ? 0 : M2.sujas.
                 DirtyCount = CraftFlow.IsAuto(s, CraftStage.Cleaning) ? 0 : terms.DirtySheets,
+                // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
+                DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId)),
             };
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
                 setup);

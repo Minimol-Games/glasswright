@@ -24,6 +24,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Quantas peças de vidro chegam sujas (HTML: sujas, M2.sujas; 0 com oficio.limpeza "pular").</summary>
         public int DirtyCount { get; set; }
 
+        /// <summary>O tipo da sujeira das peças, pelo cômodo do cliente (HTML: sujeiraTipo, D03).</summary>
+        public DirtKind DirtKind { get; set; }
+
         /// <summary>A sementeMesa de uma encomenda com a semente <paramref name="seed"/> (HTML: aceitar).</summary>
         public static uint TableSeedFor(uint seed) => seed ^ 1540483477u;
 

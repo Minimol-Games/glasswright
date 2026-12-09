@@ -55,6 +55,9 @@ namespace Glasswright.Core.Content
         /// <summary>Vitral de uma encomenda, em maiúsculas (M2.vitral → V01…).</summary>
         string OrderStainedGlass(string orderId);
 
+        /// <summary>Cômodo do cliente da encomenda (M2.comodo: cozinha, capela…), que decide o tipo de sujeira (D03).</summary>
+        string OrderRoom(string orderId);
+
         /// <summary>O disco está à venda na demo (NV.DISCOS: com preço e demo diferente de false).</summary>
         bool RecordForSale(string recordId);
 

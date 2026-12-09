@@ -56,6 +56,10 @@ namespace Glasswright.Core.Bench.Rendering
         public static PieceSpriteLayout For(StainedGlass glass, CutPiece piece, double quality) =>
             FromPoints(glass, piece.Polygons, quality);
 
+        /// <summary>O sprite de uma peça de vidro pelos polígonos dela (HTML: a6, a caixa bb).</summary>
+        public static PieceSpriteLayout ForPaths(StainedGlass glass, IReadOnlyList<double2[]> paths, double quality) =>
+            FromPoints(glass, paths, quality);
+
         /// <summary>
         /// O sprite de uma tira de chumbo do corte de estrutura (HTML: a6 com tipo "chumbo"): a caixa é a das linhas do
         /// painel (bbBruto das tiras).
