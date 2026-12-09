@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using Unity.Mathematics;
 
@@ -48,6 +49,9 @@ namespace Glasswright.Core.Bench.Table
         // HTML: atualizar, o ferro segue o alvo com 1 − e^(−dt·40), e o resto com 26.
         private const double IronFollowTarget = 40, IronFollow = 26;
 
+        // HTML: atualizar, a gota que falhou cai por ,4 s.
+        private const double FailureLife = .4;
+
         // HTML: _terminar, a solda limpa pede 70% das gotas limpas.
         private const double CleanSealShare = .7;
 
@@ -58,6 +62,7 @@ namespace Glasswright.Core.Bench.Table
         private bool _tutorialDone;
         private double _autoTime;
         private double _lastHint = -9;
+        private readonly List<SolderFailure> _failures = new List<SolderFailure>();
 
         /// <param name="automatic">Solda automática: a mesa fecha as juntas sozinha (HTML: oficio.solda).</param>
         /// <param name="clickGestures">Gestos por clique: um clique fecha a junta (HTML: acesso.gestos_clique).</param>
@@ -74,6 +79,15 @@ namespace Glasswright.Core.Bench.Table
         }
 
         public SolderPlan Plan { get; }
+
+        /// <summary>A solda automática (HTML: modo "automatica").</summary>
+        public bool Automatic => _automatic;
+
+        /// <summary>Os gestos por clique (HTML: clique).</summary>
+        public bool ClickGestures => _click;
+
+        /// <summary>As gotas que falharam e ainda caem (HTML: falhas).</summary>
+        public IReadOnlyList<SolderFailure> Failures => _failures;
 
         public SolderState State { get; private set; }
 
@@ -226,6 +240,13 @@ namespace Glasswright.Core.Bench.Table
         public void Update(double dt)
         {
             Time += dt;
+            // HTML: atualizar, as falhas envelhecem e somem com ,4 s.
+            for (var i = _failures.Count - 1; i >= 0; i--)
+            {
+                var f = _failures[i].Older(dt);
+                if (f.Age < FailureLife) _failures[i] = f;
+                else _failures.RemoveAt(i);
+            }
             var keys = Plan.Keys;
             var rest = Plan.Rest;
             if (State == SolderState.Auto)
@@ -366,6 +387,7 @@ namespace Glasswright.Core.Bench.Table
             j.Errors++;
             j.Dirt += grade == SolderGrade.Runny ? 1 : .5;
             Sequence = 0;
+            _failures.Add(new SolderFailure(j.Position, 0, grade == SolderGrade.Runny));
             Failed?.Invoke(j, grade);
         }
 
