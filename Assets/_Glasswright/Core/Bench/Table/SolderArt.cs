@@ -32,12 +32,15 @@ namespace Glasswright.Core.Bench.Table
         /// Põe em <paramref name="into"/> (esvaziada antes) as formas da solda neste quadro, e em
         /// <paramref name="points"/> (também esvaziada) os pontos das linhas quebradas. Com
         /// <paramref name="reducedMotion"/>, sem o pulso da junta mais perto, sem o estalo da gota, sem o vapor e com o
-        /// brilho do ferro parado (HTML: R.movReduzido).
+        /// brilho do ferro parado (HTML: R.movReduzido). Em <paramref name="labels"/> (esvaziada antes, quando vem), os
+        /// rótulos de texto: a contagem das chaves e a dica do medidor.
         /// </summary>
-        public static void Draw(TableSolder solder, bool reducedMotion, List<CanvasShape> into, List<double2> points)
+        public static void Draw(TableSolder solder, bool reducedMotion, List<CanvasShape> into, List<double2> points,
+            List<SolderLabel> labels = null)
         {
             into.Clear();
             points.Clear();
+            labels?.Clear();
             var plan = solder.Plan;
             var keys = plan.Keys;
             var rest = plan.Rest;
@@ -132,6 +135,16 @@ namespace Glasswright.Core.Bench.Table
                 }
                 else meterJoint = null;
 
+                // A contagem das chaves fechadas, enquanto espera o ferro (HTML: "Pontos k de n").
+                if (labels != null && !end && state == SolderState.Waiting)
+                {
+                    var seated = 0;
+                    foreach (var j in keys)
+                        if (j.Seated)
+                            seated++;
+                    labels.Add(SolderLabel.Points(seated, keys.Count));
+                }
+
                 // As gotas que falharam caem (a gorda, ao dobro).
                 foreach (var f in solder.Failures)
                 {
@@ -165,7 +178,7 @@ namespace Glasswright.Core.Bench.Table
             }
 
             if (!end && al > 0 && meterJoint != null)
-                Meter(into, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r);
+                Meter(into, labels, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r);
 
             if (end)
             {
@@ -335,12 +348,23 @@ namespace Glasswright.Core.Bench.Table
         }
 
         // HTML: _gwMedidor, o anel da volta com a faixa dourada, as marcas da faixa e, com o ferro seguro, o ponteiro.
-        private static void Meter(List<CanvasShape> into, double2 p, double fr, bool active, double2 w, double r)
+        private static void Meter(List<CanvasShape> into, List<SolderLabel> labels, double2 p, double fr, bool active,
+            double2 w, double r)
         {
             var g = math.max(r + 28, 44);
             const double mg = SolderMeter.Margin;
             var inside = active && fr >= w.x && fr <= w.y;
             var past = active && fr > w.y;
+            if (labels != null)
+            {
+                // A dica abaixo da junta, ou acima quando passaria de 70 px sob o tabuleiro.
+                var board = TableLayout.Board;
+                var ty = p.y + g + 30 > board.y + board.w + 70 ? p.y - g - 30 : p.y + g + 30;
+                labels.Add(SolderLabel.Meter(new double2(p.x, ty), !active ? SolderMeterText.Hold
+                    : inside ? SolderMeterText.ReleaseNow
+                    : past ? SolderMeterText.Passed
+                    : SolderMeterText.Holding));
+            }
             var alpha = active ? 1 : .8;
             if (inside)
                 into.Add(CanvasShape.Arc(p, g * 1.7, 0, Full, CanvasPaint.Radial(p, g * .5, p, g * 1.7,
