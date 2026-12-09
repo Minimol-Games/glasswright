@@ -103,6 +103,30 @@ MonoBehaviour:
     m_Key: bench.solder.seal.firm
     m_Metadata:
       m_Items: []
+  - m_Id: 2532393860628480
+    m_Key: bench.solder.chip.joints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393973874688
+    m_Key: bench.solder.chip.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068992
+    m_Key: bench.solder.chip.little
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068993
+    m_Key: bench.solder.chip.runny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068994
+    m_Key: bench.solder.chip.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068995
+    m_Key: bench.solder.chip.good
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

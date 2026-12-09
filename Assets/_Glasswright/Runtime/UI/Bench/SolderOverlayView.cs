@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Framework.Bench;
@@ -11,7 +12,7 @@ namespace Glasswright.UI.Bench
 {
     /// <summary>
     /// D06 · os textos da solda por cima da mesa: os rótulos que o HTML escreve no canvas (o "Pontos k de n" acima do
-    /// tabuleiro e a dica do medidor junto da junta), que seguem a câmera da mesa, e o selo de latão do fim (HTML:
+    /// tabuleiro, a dica do medidor junto da junta e os chips das notas que sobem dela), que seguem a câmera da mesa, e o selo de latão do fim (HTML:
     /// gwSelo), na tela. Só mostra: os rótulos vêm do <see cref="ISolderOverlay"/> ligado no Inspector, e os textos,
     /// da Localization (tabela UI). O selo aparece quando a solda termina e sai em 2,3 s (1,8 s com o movimento
     /// reduzido), sem a entrada animada, que fica para o Juice (A03, Fase 4).
@@ -21,6 +22,7 @@ namespace Glasswright.UI.Bench
     public sealed class SolderOverlayView : MonoBehaviour
     {
         private const string SealVisibleClass = "gw-selo--visivel";
+        private const string ChipClasses = "gw-solda__rotulo gw-solda__rotulo--chip";
 
         // HTML: gwSelo, o .sai aos 2,3 s (1,8 s no movimento reduzido).
         private const float SealTime = 2.3f;
@@ -42,6 +44,14 @@ namespace Glasswright.UI.Bench
         [SerializeField] private LocalizedString _releaseNow;
         [SerializeField] private LocalizedString _passed;
 
+        [Header("Chips (HTML: _gwChip)")]
+        [SerializeField] private LocalizedString _chipJoints;
+        [SerializeField] private LocalizedString _chipHold;
+        [SerializeField] private LocalizedString _chipLittle;
+        [SerializeField] private LocalizedString _chipRunny;
+        [SerializeField] private LocalizedString _chipClean;
+        [SerializeField] private LocalizedString _chipGood;
+
         [Header("Selo do fim (HTML: gwSelo)")]
         [Tooltip("{0} chaves, todas limpas.")]
         [SerializeField] private LocalizedString _sealMaster;
@@ -53,6 +63,11 @@ namespace Glasswright.UI.Bench
         private ISolderOverlay _overlay;
         private Label _pointsLabel;
         private Label _meterLabel;
+        private VisualElement _chipLayer;
+
+        // Os chips na tela, reaproveitados de quadro em quadro, e o texto de cada um (null para refazer).
+        private readonly List<Label> _chips = new List<Label>();
+        private readonly List<SolderChipText?> _chipShown = new List<SolderChipText?>();
         private VisualElement _seal;
         private Label _sealText;
         private Locale _locale;
@@ -69,6 +84,17 @@ namespace Glasswright.UI.Bench
         /// <summary>O texto da dica do medidor na tela; null escondida.</summary>
         internal string MeterText => Shown(_meterLabel) ? _meterLabel.text : null;
 
+        /// <summary>Os textos dos chips na tela, na ordem em que nasceram.</summary>
+        internal IEnumerable<string> ChipTexts
+        {
+            get
+            {
+                foreach (var c in _chips)
+                    if (Shown(c))
+                        yield return c.text;
+            }
+        }
+
         /// <summary>O texto do selo na tela; null escondido.</summary>
         internal string SealText => _seal != null && _seal.ClassListContains(SealVisibleClass) ? _sealText.text : null;
 
@@ -78,6 +104,7 @@ namespace Glasswright.UI.Bench
             var root = _document != null ? _document.rootVisualElement : null;
             _pointsLabel = root?.Q<Label>("solder-points");
             _meterLabel = root?.Q<Label>("solder-meter");
+            _chipLayer = root?.Q("solder-chips");
             _seal = root?.Q("solder-seal");
             _sealText = root?.Q<Label>("solder-seal-text");
         }
@@ -90,9 +117,11 @@ namespace Glasswright.UI.Bench
                 _locale = LocalizationSettings.SelectedLocale;
                 _pointsShown = (-1, -1);
                 _meterShown = null;
+                for (var i = 0; i < _chipShown.Count; i++) _chipShown[i] = null;
             }
 
             bool points = false, meter = false;
+            var chips = 0;
             var labels = _overlay?.Labels;
             // Por índice: o foreach na interface alocaria o enumerador a cada quadro.
             for (var i = 0; labels != null && i < labels.Count; i++)
@@ -108,6 +137,7 @@ namespace Glasswright.UI.Bench
                     }
                     Place(_pointsLabel, l);
                 }
+                else if (l.Kind == SolderLabelKind.Chip) PlaceChip(chips++, l);
                 else
                 {
                     meter = true;
@@ -121,6 +151,7 @@ namespace Glasswright.UI.Bench
             }
             _pointsLabel.style.display = points ? DisplayStyle.Flex : DisplayStyle.None;
             _meterLabel.style.display = meter ? DisplayStyle.Flex : DisplayStyle.None;
+            for (var i = chips; i < _chips.Count; i++) _chips[i].style.display = DisplayStyle.None;
             UpdateSeal();
         }
 
@@ -132,12 +163,49 @@ namespace Glasswright.UI.Bench
             _ => _holding,
         };
 
+        private LocalizedString ChipString(SolderChipText text) => text switch
+        {
+            SolderChipText.Joints => _chipJoints,
+            SolderChipText.Hold => _chipHold,
+            SolderChipText.Little => _chipLittle,
+            SolderChipText.Runny => _chipRunny,
+            SolderChipText.Clean => _chipClean,
+            _ => _chipGood,
+        };
+
+        // O chip i do quadro: a pílula do pool (criada na primeira vez), o texto quando muda, e o centro preso ao
+        // tabuleiro pela largura do texto (a do quadro anterior; no primeiro, o chip ainda é transparente).
+        private void PlaceChip(int i, SolderLabel l)
+        {
+            if (_chipLayer == null) return;
+            if (i == _chips.Count)
+            {
+                var chip = new Label { pickingMode = PickingMode.Ignore };
+                foreach (var c in ChipClasses.Split(' ')) chip.AddToClassList(c);
+                _chipLayer.Add(chip);
+                _chips.Add(chip);
+                _chipShown.Add(null);
+            }
+            var e = _chips[i];
+            if (_chipShown[i] != l.ChipText)
+            {
+                _chipShown[i] = l.ChipText;
+                e.text = ChipString(l.ChipText).GetLocalizedString();
+            }
+            var width = e.resolvedStyle.width;
+            var x = float.IsNaN(width) || width <= 0 ? l.Position.x : l.CenterX(width);
+            e.style.display = DisplayStyle.Flex;
+            Place(e, l, new double2(x, l.Position.y));
+        }
+
+        private void Place(Label e, SolderLabel l) => Place(e, l, l.Position);
+
         // A pílula no lugar e no tamanho da mesa: os valores em px da mesa, e a escala do zoom (a distância de 100 px
         // da mesa no painel).
-        private void Place(Label e, SolderLabel l)
+        private void Place(Label e, SolderLabel l, double2 position)
         {
-            var at = ToPanel(_overlay.TableToScreenPixel(l.Position));
-            var probe = ToPanel(_overlay.TableToScreenPixel(l.Position + new double2(100, 0)));
+            var at = ToPanel(_overlay.TableToScreenPixel(position));
+            var probe = ToPanel(_overlay.TableToScreenPixel(position + new double2(100, 0)));
             var k = Vector2.Distance(at, probe) / 100;
             var s = e.style;
             s.left = at.x;
@@ -162,7 +230,9 @@ namespace Glasswright.UI.Bench
             s.borderRightColor = border;
             s.borderTopColor = border;
             s.borderBottomColor = border;
-            s.backgroundColor = ToColor(l.Fill);
+            // O gradiente do chip limpo vira a cor do meio (sem gradiente no USS).
+            s.backgroundColor = Color.Lerp(ToColor(l.Fill), ToColor(l.FillBottom), .5f);
+            s.opacity = (float)l.Alpha;
             s.color = ToColor(l.Ink);
         }
 
