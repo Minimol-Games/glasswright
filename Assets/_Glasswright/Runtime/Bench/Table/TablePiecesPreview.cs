@@ -17,6 +17,9 @@ namespace Glasswright.Bench.Table
     /// D06 · a mesa completa passa a soldar depois do momento de janela (<see cref="TableSolder.Due"/>), com o
     /// ferro no input (<see cref="TablePieceInput.SetSolder"/>) e o desenho na camada da solda da superfície
     /// (<see cref="TableSolderLayer"/>).
+    /// D07 · no fim da solda (<see cref="TableSolder.Ended"/>, HTML: aoFim) vem o polimento, se a opção não pula:
+    /// o pó de giz com os pontos da solda, o pano no input (<see cref="TablePieceInput.SetPolish"/>) e o desenho na
+    /// camada do pó (<see cref="TablePolishLayer"/>); depois dele a mesa seguiria para o cs, que ainda não entrou.
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -87,17 +90,24 @@ namespace Glasswright.Bench.Table
         [Tooltip("Tempo dos gestos da solda (HTML: acesso.tempo_gestos).")]
         [SerializeField] private GestureTime _gestureTime = GestureTime.Normal;
 
+        [Tooltip("Polimento depois da solda (HTML: oficio.polimento): à mão, a casa passa o pano em 1,7 s, ou pular.")]
+        [SerializeField] private PolishMode _polishMode = PolishMode.Gesture;
+
         [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
         [SerializeField, Min(0)] private int _orderSeed = 7;
 
         private BenchTable _table;
         private TableCleaning _cleaning;
         private TableSolder _solder;
+        private TablePolish _polish;
         private StainedGlass _glass;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
         public BenchTable Table => _table;
+
+        /// <summary>O vitral da mesa aberta, ou null.</summary>
+        public StainedGlass Glass => _glass;
 
         /// <summary>D03 · quantas peças chegam sujas; trocar abre a mesa de novo.</summary>
         public int DirtyPieces
@@ -112,6 +122,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D06 · a solda da mesa aberta, depois que ela fica completa; null antes.</summary>
         public TableSolder Solder => _solder;
+
+        /// <summary>D07 · o polimento da mesa, depois da solda; null antes e depois de sair.</summary>
+        public TablePolish Polish => _polish;
+
+        /// <summary>D07 · o polimento acabou e o pó saiu: a mesa seguiria para o cs (HTML: seguir).</summary>
+        public bool PolishDone { get; private set; }
 
         /// <summary>D03 · a etapa de preparar e o pano da mesa aberta, ou null.</summary>
         public TableCleaning Cleaning => _cleaning;
@@ -163,6 +179,7 @@ namespace Glasswright.Bench.Table
             // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
             _solder?.Update(Time.deltaTime);
+            _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
             if (_table == null || _rig == null || _table.Kind != CutKind.Structure || _table.GlassBoxOpen >= 1 ||
                 _table.NetworkShine < 0)
@@ -179,6 +196,8 @@ namespace Glasswright.Bench.Table
             if (glass == null) return;
             _glass = glass;
             _solder = null;
+            EndPolish();
+            PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
@@ -204,12 +223,47 @@ namespace Glasswright.Bench.Table
             _cleaning?.BeginSolder(_rig != null ? _rig.Model : null);
             var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
             _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
+            _solder.Ended += BeginPolish;
             if (_input != null) _input.SetSolder(_solder);
             if (_surface != null && _surface.SolderLayer != null)
             {
                 _surface.SolderLayer.ReducedMotion = _table.Setup.ReducedMotion;
                 _surface.SolderLayer.Solder = _solder;
             }
+        }
+
+        // D07 · HTML: aoFim → ftq_polir(v, cs). Sem polimento, segue direto (seguir()).
+        private void BeginPolish()
+        {
+            var solder = _solder;
+            if (solder == null || _table == null) return;
+            if (!TablePolish.Applies(_polishMode, false))
+            {
+                PolishDone = true;
+                return;
+            }
+            var origin = TableBoardFit.For(_glass).Origin;
+            var dust = new PolishDust(_glass, _cut, PolishPoint.From(solder.Plan, origin));
+            _polish = new TablePolish(dust, _polishMode, _table.Setup.ReducedMotion, false);
+            _polish.Closed += OnPolishClosed;
+            _cleaning?.BeginPolish();
+            if (_input != null) _input.SetPolish(_polish, origin);
+            if (_surface != null && _surface.PolishLayer != null) _surface.PolishLayer.Show(_polish, _glass, origin);
+        }
+
+        private void OnPolishClosed()
+        {
+            EndPolish();
+            PolishDone = true;
+        }
+
+        private void EndPolish()
+        {
+            if (_polish == null) return;
+            _polish.Closed -= OnPolishClosed;
+            _polish = null;
+            if (_input != null) _input.SetPolish(null, default);
+            if (_surface != null && _surface.PolishLayer != null) _surface.PolishLayer.Hide();
         }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.

@@ -617,6 +617,84 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         }
 
         [UnityTest]
+        public IEnumerator Preview_AfterSolder_PolishesTheChalkDustWithTheMouse()
+        {
+            // D07 · HTML: aoFim da solda → ftq_polir: o pó de giz cobre o vitral, o pano tira o pó por onde passa
+            // segurando, e a 90% o polimento acaba e o pó sai (na hora com o movimento reduzido) → seguir.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            typeof(TablePiecesPreview).GetField("_automaticSolder",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(preview, true);
+            var table = preview.Table;
+            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            table.FinishMotion();
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (preview.Polish == null && Time.realtimeSinceStartupAsDouble - start < 20) yield return null;
+            var polish = preview.Polish;
+            Assert.IsNotNull(polish, "a solda automática acabou e o polimento começou");
+            Assert.AreEqual(BenchStage.Polish, preview.Cleaning.Stage);
+            var layer = Object.FindAnyObjectByType<TablePolishLayer>();
+            Assert.IsNotNull(layer, "a mesa tem a camada do pó");
+            Assert.AreSame(polish, layer.Polish);
+            Assert.IsTrue(layer.GetComponent<MeshRenderer>().enabled, "o pó aparece");
+            Assert.Greater(layer.GetComponent<MeshFilter>().sharedMesh.triangles.Length, 0, "a silhueta");
+
+            var cam = _rig.Model;
+            cam.FocusBoard(true);
+            yield return null;
+            var origin = TableBoardFit.For(preview.Glass).Origin;
+            var dust = polish.Dust;
+            var center = new double2(dust.Width / 2, dust.Height / 2);
+            var before = LayerAlpha(layer, center);
+            Assert.Greater(before, 0, "há pó no meio");
+
+            // Mover sem segurar não tira pó.
+            Set(_mouse.position, Pixel(cam.WorldToScreen(origin + center)));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(0, dust.Progress, 1e-12);
+
+            Press(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.Greater(dust.Progress, 0, "o aperto tira pó");
+            Assert.Greater(layer.StampsErased, 0, "a estampa apagou as camadas");
+            Assert.Less(LayerAlpha(layer, center), before, "o pó do meio diminuiu");
+
+            for (double y = 20; y < dust.Height && !polish.Finished; y += 40)
+                for (double x = 0; x <= dust.Width && !polish.Finished; x += 15)
+                {
+                    Set(_mouse.position, Pixel(cam.WorldToScreen(origin + new double2(x, y))));
+                    yield return null;
+                }
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(polish.Finished, "tirou 90% do pó");
+            Assert.IsTrue(polish.Polished);
+            Assert.IsTrue(preview.PolishDone, "com o movimento reduzido, o pó sai na hora");
+            Assert.IsNull(preview.Polish);
+            Assert.IsNull(layer.Polish);
+            Assert.IsFalse(layer.GetComponent<MeshRenderer>().enabled, "o pó saiu");
+        }
+
+        // O alfa da primeira camada do pó no ponto do tabuleiro, lido da textura das camadas.
+        private static float LayerAlpha(TablePolishLayer layer, double2 board)
+        {
+            var rt = layer.Layers;
+            var tex = new Texture2D(1, 1, TextureFormat.RGBAHalf, false, true);
+            var previous = RenderTexture.active;
+            RenderTexture.active = rt;
+            var x = (int)board.x;
+            var y = rt.height - 1 - (int)board.y;
+            tex.ReadPixels(new Rect(x, y, 1, 1), 0, 0, false);
+            tex.Apply();
+            RenderTexture.active = previous;
+            var a = tex.GetPixel(0, 0).r;
+            Object.Destroy(tex);
+            return a;
+        }
+
+        [UnityTest]
         public IEnumerator Preview_LeadCut_OpensOnePiecePerCell()
         {
             // HTML: o corte de chumbo não tem tabela de tamanhos (t5 dá null): cada célula do chumbo é uma peça.

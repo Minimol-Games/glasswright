@@ -65,6 +65,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D06 · a camada da solda, por cima da mesa.")]
         [SerializeField] private TableSolderLayer _solderLayer;
 
+        [Tooltip("D07 · a camada do pó de giz do polimento, por cima da solda.")]
+        [SerializeField] private TablePolishLayer _polishLayer;
+
         [Tooltip("Mesa de luz acesa (HTML: mesa.luz).")]
         [SerializeField] private bool _lit = true;
 
@@ -108,6 +111,9 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D06 · a camada que desenha a solda por cima da mesa (pode faltar).</summary>
         public TableSolderLayer SolderLayer => _solderLayer;
+
+        /// <summary>D07 · a camada que desenha o pó de giz do polimento (pode faltar).</summary>
+        public TablePolishLayer PolishLayer => _polishLayer;
 
         public bool Lit
         {
