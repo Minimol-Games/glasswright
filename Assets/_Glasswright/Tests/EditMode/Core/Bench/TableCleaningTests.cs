@@ -135,6 +135,9 @@ namespace Glasswright.Core.Tests.Bench
                     case "pano":
                         Assert.IsTrue(cleaning.ToggleCloth(), where);
                         break;
+                    case "casaLimpa":
+                        cleaning.SkipCleaning();
+                        break;
                     case "colocarTudo":
                         foreach (var p in table.Pieces.Where(p => !p.Placed).ToList()) table.PlaceDirect(p);
                         break;
