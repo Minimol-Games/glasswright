@@ -63,6 +63,15 @@ namespace Glasswright.Core.Bench.Table
             ClickGestures = clickGestures;
             cloth.Radius = softCloth ? TableCloth.SoftClothRadius : TableCloth.DefaultRadius;
             cloth.PieceCleaned += OnCleaned;
+            table.Completed += OnCompleted;
+        }
+
+        // D03 · HTML: ns, ao fechar a janela as peças ainda sujas começam a apagar a sujeira (sujaFade = 1).
+        private void OnCompleted()
+        {
+            foreach (var p in _table.Pieces)
+                if (p.Dirt != null && !p.Dirt.Clean)
+                    p.DirtFade = 1;
         }
 
         /// <summary>A etapa da mesa (HTML: S).</summary>

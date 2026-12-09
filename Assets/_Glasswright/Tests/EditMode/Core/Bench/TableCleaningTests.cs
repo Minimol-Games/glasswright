@@ -135,6 +135,9 @@ namespace Glasswright.Core.Tests.Bench
                     case "pano":
                         Assert.IsTrue(cleaning.ToggleCloth(), where);
                         break;
+                    case "colocarTudo":
+                        foreach (var p in table.Pieces.Where(p => !p.Placed).ToList()) table.PlaceDirect(p);
+                        break;
                     default:
                         Assert.Fail("passo desconhecido " + where);
                         break;
@@ -175,6 +178,10 @@ namespace Glasswright.Core.Tests.Bench
                 if (click.Type == JTokenType.Null) Assert.IsNull(p.ClickCleaning, "clique, " + at);
                 else Assert.AreEqual((double)click, p.ClickCleaning ?? double.NaN, Tolerance, "clique, " + at);
                 Assert.AreEqual((double)g["glow"]!, p.CleanGlow, Tolerance, "brilho, " + at);
+                Assert.AreEqual((bool)g["placed"], p.Placed, "encaixada, " + at);
+                var fade = g["fade"];
+                if (fade.Type == JTokenType.Null) Assert.IsNull(p.DirtFade, "sumir da sujeira, " + at);
+                else Assert.AreEqual((double)fade, p.DirtFade ?? double.NaN, Tolerance, "sumir da sujeira, " + at);
             }
         }
 

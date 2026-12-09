@@ -436,6 +436,19 @@ namespace Glasswright.Core.Bench.Table
             }
         }
 
+        /// <summary>
+        /// Põe a peça direto no lugar, de frente, sem giro e com o ângulo na volta inteira mais perto, assentando como
+        /// num encaixe; a última fecha a janela (HTML: colocarDireto, usado pela revisão e pelo bloco).
+        /// </summary>
+        public void PlaceDirect(TablePiece piece)
+        {
+            if (piece == null || piece.Placed || piece.Held) return;
+            piece.Rotation = 0;
+            piece.Back = false;
+            piece.Angle = math.floor(piece.Angle / (2 * math.PI_DBL) + .5) * (2 * math.PI_DBL);
+            Place(piece, new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion, 0));
+        }
+
         /// <summary>As peças soltas do bloco da peça, ou só ela (HTML: ftq_membros).</summary>
         public IReadOnlyList<TablePiece> Members(TablePiece piece)
         {

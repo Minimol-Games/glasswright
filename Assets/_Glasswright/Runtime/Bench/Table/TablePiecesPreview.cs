@@ -177,7 +177,7 @@ namespace Glasswright.Bench.Table
         {
             if (_cleaning.Stage == BenchStage.Prepare || _cleaning.Stroking) return true;
             foreach (var p in _table.Pieces)
-                if (p.ClickCleaning != null || p.CleanGlow > 0 || p.Scale != p.ScaleTarget ||
+                if (p.ClickCleaning != null || p.CleanGlow > 0 || p.DirtFade != null || p.Scale != p.ScaleTarget ||
                     p.Dirt != null && p.Dirt.Active)
                     return true;
             return false;
@@ -210,7 +210,7 @@ namespace Glasswright.Bench.Table
             // soltas, sozinhas no alvo; as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista.
             var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
-                    p.CleanGlow, 1, true));
+                    p.CleanGlow, 1, true, p.DirtFade ?? 1));
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));

@@ -312,5 +312,17 @@ namespace Glasswright.Core.Tests.Bench
             AssertClose(new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
                 sprite.Height * s), draws[0].Rect);
         }
+    
+        [Test]
+        public void For_DirtFade_ScalesOnlyTheDirtAlpha()
+        {
+            // D03 · HTML: _desenharPeca, a sujeira com globalAlpha = b · (sujaFade ?? 1).
+            var (_, piece, sprite, center, s) = Piece();
+            var mask = new DirtMask(Enumerable.Repeat(true, DirtMask.Side * DirtMask.Side).ToArray(), 1, DirtKind.Soot);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, dirt: mask, placed: true,
+                dirtFade: .25), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(1, draws[0].Alpha, Tolerance);
+            Assert.AreEqual(.25, draws.Single(d => d.Sprite == LooseSprite.Dirt).Alpha, Tolerance);
+        }
     }
 }

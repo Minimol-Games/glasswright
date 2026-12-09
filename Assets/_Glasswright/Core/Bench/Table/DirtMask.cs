@@ -188,6 +188,35 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>Tira toda a sujeira de uma vez e marca a peça limpa (HTML: e0.limparTudo).</summary>
+        /// <summary>
+        /// A grade em texto, para o save da mesa: o base64 das 1024 células, linha a linha (HTML: paraTexto). O úmido e
+        /// o brilho não entram.
+        /// </summary>
+        public string ToText() => System.Convert.ToBase64String(_dirt);
+
+        /// <summary>
+        /// Devolve a grade de um <see cref="ToText"/>: as células que o texto tem, e limpa com ,999 da fração limpa;
+        /// texto inválido não muda nada (HTML: deTexto, sem o formato antigo de 16 × 16, que nenhum save do porte tem).
+        /// </summary>
+        public void FromText(string text)
+        {
+            byte[] bytes;
+            try
+            {
+                bytes = System.Convert.FromBase64String(text ?? "");
+            }
+            catch (System.FormatException)
+            {
+                return;
+            }
+            System.Array.Copy(bytes, _dirt, math.min(bytes.Length, Cells));
+            Version++;
+            Clean = CleanFraction() >= TextCleanFraction;
+        }
+
+        // HTML: deTexto, limpa = fracaoLimpa() >= ,999.
+        private const double TextCleanFraction = .999;
+
         public void CleanAll()
         {
             System.Array.Clear(_dirt, 0, Cells);
