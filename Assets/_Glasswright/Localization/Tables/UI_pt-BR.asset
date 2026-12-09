@@ -130,6 +130,86 @@ MonoBehaviour:
     m_Localized: boa
     m_Metadata:
       m_Items: []
+  - m_Id: 2536734445174784
+    m_Localized: "Leve o ferro at\xE9 a jun\xE7\xE3o que pisca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734554226688
+    m_Localized: Agora segure. O estanho vai derretendo e o ponteiro anda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420992
+    m_Localized: Solte quando o ponteiro entrar na faixa dourada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420993
+    m_Localized: "Um toque s\xF3 n\xE3o derrete o estanho. Segure o ferro na jun\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420994
+    m_Localized: "Soltou cedo, ficou pouca solda. De novo, com calma: s\xF3 solte na faixa dourada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420995
+    m_Localized: "Passou do ponto e escorreu. N\xE3o tem problema, a gente refaz: solte na faixa dourada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420996
+    m_Localized: "Isso, gota limpa. As outras s\xE3o do mesmo jeito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420997
+    m_Localized: "J\xE1 segura. Mais no meio da faixa, ela sai limpa. As outras s\xE3o do mesmo jeito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420998
+    m_Localized: "Setas escolhem a jun\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420999
+    m_Localized: "Segure Espa\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421000
+    m_Localized: Segure o clique
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421001
+    m_Localized: "Solte Espa\xE7o na faixa dourada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421002
+    m_Localized: Solte na faixa dourada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421003
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421004
+    m_Localized: "Segure o ferro na jun\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421005
+    m_Localized: Solte na faixa dourada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421006
+    m_Localized: Setas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421007
+    m_Localized: "Espa\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421008
+    m_Localized: no teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421009
+    m_Localized: "Clique em cada jun\xE7\xE3o marcada"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

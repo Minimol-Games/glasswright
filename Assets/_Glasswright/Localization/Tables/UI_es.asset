@@ -130,6 +130,86 @@ MonoBehaviour:
     m_Localized: buena
     m_Metadata:
       m_Items: []
+  - m_Id: 2536734445174784
+    m_Localized: Lleva el soldador hasta la junta que parpadea.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734554226688
+    m_Localized: "Ahora mant\xE9n. El esta\xF1o se va derritiendo y la aguja avanza."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420992
+    m_Localized: Suelta cuando la aguja entre en la franja dorada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420993
+    m_Localized: "Un toque no derrite el esta\xF1o. Mant\xE9n el soldador en la junta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420994
+    m_Localized: "Soltaste pronto y qued\xF3 poca soldadura. Otra vez, con calma: suelta solo en la franja dorada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420995
+    m_Localized: "Se pas\xF3 y se escurri\xF3. No pasa nada, lo rehacemos: suelta en la franja dorada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420996
+    m_Localized: "Eso es, gota limpia. Las dem\xE1s son igual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420997
+    m_Localized: "Ya aguanta. M\xE1s en el medio de la franja, sale limpia. Las dem\xE1s son igual."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420998
+    m_Localized: Las flechas eligen la junta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420999
+    m_Localized: "Mant\xE9n Espacio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421000
+    m_Localized: "Mant\xE9n el clic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421001
+    m_Localized: Suelta Espacio en la franja dorada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421002
+    m_Localized: Suelta en la franja dorada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421003
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421004
+    m_Localized: "Mant\xE9n el soldador en la junta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421005
+    m_Localized: Suelta en la franja dorada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421006
+    m_Localized: Flechas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421007
+    m_Localized: Espacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421008
+    m_Localized: en el teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421009
+    m_Localized: Haz clic en cada junta marcada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

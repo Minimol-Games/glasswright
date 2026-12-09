@@ -127,6 +127,86 @@ MonoBehaviour:
     m_Key: bench.solder.chip.good
     m_Metadata:
       m_Items: []
+  - m_Id: 2536734445174784
+    m_Key: bench.solder.tut.approach
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734554226688
+    m_Key: bench.solder.tut.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420992
+    m_Key: bench.solder.tut.release
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420993
+    m_Key: bench.solder.tut.tap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420994
+    m_Key: bench.solder.tut.little
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420995
+    m_Key: bench.solder.tut.runny
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420996
+    m_Key: bench.solder.tut.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420997
+    m_Key: bench.solder.tut.good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420998
+    m_Key: bench.solder.tut.key.arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420999
+    m_Key: bench.solder.tut.key.holdspace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421000
+    m_Key: bench.solder.tut.key.holdclick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421001
+    m_Key: bench.solder.tut.key.releasespace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421002
+    m_Key: bench.solder.tut.key.releaseclick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421003
+    m_Key: bench.solder.tut.signature
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421004
+    m_Key: bench.solder.hints.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421005
+    m_Key: bench.solder.hints.release
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421006
+    m_Key: bench.solder.hints.arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421007
+    m_Key: bench.solder.hints.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421008
+    m_Key: bench.solder.hints.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421009
+    m_Key: bench.solder.hints.click
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

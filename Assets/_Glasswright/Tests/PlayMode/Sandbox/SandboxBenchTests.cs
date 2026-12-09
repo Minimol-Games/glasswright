@@ -461,6 +461,10 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Assert.AreEqual("Pontos 0 de 5", overlay.PointsText);
             Assert.IsNull(overlay.MeterText, "sem junta sob o ponteiro, sem dica");
+            CollectionAssert.AreEqual(
+                new[] { "1", "Segure o ferro na junção", "2", "Solte na faixa dourada", "Setas", "Espaço", "no teclado" },
+                overlay.HintTexts.ToList(), "a barra de dicas do gesto (HTML: _gwUI)");
+            Assert.IsNull(overlay.NoteText, "sem tutorial, sem bilhete");
 
             var cam = _rig.Model;
             cam.FocusBoard(true);
@@ -555,6 +559,61 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual(seal, overlay.SealText);
             Assert.IsNull(overlay.PointsText, "sem a contagem na luz");
             CollectionAssert.IsEmpty(overlay.ChipTexts.ToList(), "sem chips na luz");
+            CollectionAssert.IsEmpty(overlay.HintTexts.ToList(), "sem a barra de dicas na luz");
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_FirstSolder_ShowsAdasNoteUntilTheFirstDrop()
+        {
+            // HTML: _gwTutSet, o bilhete da Ada na primeira solda feita à mão: leve o ferro, segure, solte na faixa; a
+            // primeira gota boa ou limpa encerra o tutorial.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            typeof(TablePiecesPreview).GetField("_solderTutorial",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(preview, true);
+            var table = preview.Table;
+            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            table.FinishMotion();
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (preview.Solder == null && Time.realtimeSinceStartupAsDouble - start < 8) yield return null;
+            var solder = preview.Solder;
+            Assert.IsNotNull(solder, "passou a soldar");
+            var overlay = Object.FindAnyObjectByType<SolderOverlayView>();
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(("Leve o ferro até a junção que pisca.", (string)null), overlay.NoteText, "o primeiro bilhete");
+
+            var cam = _rig.Model;
+            cam.FocusBoard(true);
+            var key = solder.Plan.Keys[0];
+            Set(_mouse.position, Pixel(cam.WorldToScreen(key.Position)));
+            yield return null;
+            yield return null;
+            Assert.AreEqual(("Agora segure. O estanho vai derretendo e o ponteiro anda.", "Segure o clique"),
+                overlay.NoteText, "sobre a junta");
+
+            // Segura até o meio da faixa larga do tutorial e solta.
+            Press(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(("Solte quando o ponteiro entrar na faixa dourada.", "Solte na faixa dourada"),
+                overlay.NoteText, "com o ferro seguro");
+            var band = solder.Band(key);
+            start = Time.realtimeSinceStartupAsDouble;
+            while (solder.HeldTime / solder.Duration(key) < (band.x + band.y) / 2 &&
+                   Time.realtimeSinceStartupAsDouble - start < 5)
+                yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(key.Seated, "a gota assentou");
+            Assert.IsFalse(solder.TutorialActive, "o tutorial acabou");
+            var final = solder.TutorialStep == SolderTutorialStep.Clean
+                ? "Isso, gota limpa. As outras são do mesmo jeito."
+                : "Já segura. Mais no meio da faixa, ela sai limpa. As outras são do mesmo jeito.";
+            Assert.AreEqual((final, (string)null), overlay.NoteText, "o bilhete final");
         }
 
         [UnityTest]
