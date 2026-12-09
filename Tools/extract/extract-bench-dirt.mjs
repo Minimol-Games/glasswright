@@ -12,7 +12,8 @@
 //     scripts: [ { piece, steps: [ { op, args, ret, active, cleanFlag, clean, mask, wet, live } ] } ] } ] }
 //   inside: as 1024 células (linha a linha) em hex, 4 células por dígito, a 1ª célula no bit mais alto. mask: os
 //   1024 bytes da sujeira em base64 (como o paraTexto). wet e live: as células não nulas, [célula, valor float32].
-//   clean: fracaoLimpa(); cleanFlag: limpa; active: ativo; ret: o retorno de esfregar (null nas outras).
+//   clean: fracaoLimpa(); cleanFlag: limpa; active: ativo; ret: o retorno de esfregar (null nas outras);
+//   mask é também o paraTexto (conferido); textClean: o limpa de uma máscara nova depois do deTexto(mask).
 //
 // Uso: node extract-bench-dirt.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
@@ -84,8 +85,18 @@ try {
       const run = (p, script) => {
         const d = new X.e0(X.h9(p), X.Q1(p.id) ^ c.seed, false, c.kind);
         const steps = [];
+        // O save da mesa guarda a máscara pelo paraTexto (o mesmo base64 de mask); o deTexto numa máscara nova
+        // devolve as células e marca limpa com ,999 (textClean).
+        const text = () => {
+          const t = d.paraTexto();
+          if (t !== b64(d.m)) throw new Error("paraTexto difere do base64 da máscara");
+          const e = new X.e0(X.h9(p), X.Q1(p.id) ^ c.seed, false, c.kind);
+          e.deTexto(t);
+          if (b64(e.m) !== t) throw new Error("deTexto não devolve a máscara");
+          return e.limpa;
+        };
         const snap = (op, args, ret) => steps.push({ op, args, ret, active: d.ativo, cleanFlag: d.limpa,
-          clean: d.fracaoLimpa(), mask: b64(d.m), wet: sparse(d.umido), live: sparse(d.vivo) });
+          clean: d.fracaoLimpa(), mask: b64(d.m), textClean: text(), wet: sparse(d.umido), live: sparse(d.vivo) });
         for (const [op, ...args] of script) {
           if (op === "esfregar") snap(op, args, d.esfregar(...args));
           else if (op === "atualizar") { d.atualizar(args[0]); snap(op, args, null); }

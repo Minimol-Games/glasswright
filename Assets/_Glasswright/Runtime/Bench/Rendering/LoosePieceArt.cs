@@ -11,11 +11,12 @@ namespace Glasswright.Bench.Rendering
     /// os canvases de cada peça: cvSil, cvSolta, cvVerso): a sombra e a espessura (da arte acesa), o relevo da arte
     /// (acesa e mistura com a mesa acesa, apagada com ela apagada) e o verso, com a folha de cada um. Guarda também a
     /// malha de cada peça no desenho, para o verso e o brilho. É dona das texturas que fez (<see cref="Dispose"/>); a
-    /// arte acesa no lugar (<see cref="FrontLit"/>) é de quem a passou.
+    /// arte acesa no lugar (<see cref="FrontLit"/>) e a apagada (<see cref="FrontUnlit"/>) são de quem as passou.
     /// </summary>
     public sealed class LoosePieceArt : IDisposable
     {
-        internal LoosePieceArt(bool lit, double quality, double k, RenderTexture frontLit, RenderTexture shadow,
+        internal LoosePieceArt(bool lit, double quality, double k, RenderTexture frontLit, RenderTexture frontUnlit,
+            RenderTexture shadow,
             PieceSpriteSheet shadowSheet, RenderTexture thickness, PieceSpriteSheet thicknessSheet,
             RenderTexture relief, RenderTexture reliefMixed, PieceSpriteSheet reliefSheet, RenderTexture back,
             IReadOnlyList<TriangleMesh> meshes)
@@ -24,6 +25,7 @@ namespace Glasswright.Bench.Rendering
             Quality = quality;
             K = k;
             FrontLit = frontLit;
+            FrontUnlit = frontUnlit;
             Shadow = shadow;
             ShadowSheet = shadowSheet;
             Thickness = thickness;
@@ -44,6 +46,9 @@ namespace Glasswright.Bench.Rendering
         public double K { get; }
 
         public RenderTexture FrontLit { get; }
+
+        /// <summary>A arte apagada no lugar, que a sujeira mostra por baixo com a mesa acesa (D03); de quem a passou.</summary>
+        public RenderTexture FrontUnlit { get; }
 
         public RenderTexture Shadow { get; }
 

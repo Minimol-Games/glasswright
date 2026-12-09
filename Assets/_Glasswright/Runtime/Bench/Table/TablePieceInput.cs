@@ -16,6 +16,9 @@ namespace Glasswright.Bench.Table
     /// (HTML: ftq_desfazerBloco). Peça de um bloco leva o bloco junto (<see cref="BenchTable.HeldPieces"/>). O cursor
     /// parado é puxado para a peça mais perto. Girar e virar seguem as opções da mesa. As ações vêm do mapa Bench, ligadas no Inspector; a mesa vem
     /// por <see cref="Init"/>.
+    /// D03 · com a limpeza (<see cref="TableCleaning"/>), o aperto vai primeiro ao pano (HTML: pointerdown, o ramo de
+    /// K antes de pecaEm): no preparar e com o pano ligado, o botão esquerdo (ou A, no cursor) passa o pano, e o
+    /// ponteiro que apertou leva o traço até soltar.
     /// </summary>
     public sealed class TablePieceInput : MonoBehaviour
     {
@@ -35,17 +38,28 @@ namespace Glasswright.Bench.Table
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
+        private TableCleaning _cleaning;
         private bool _heldByPad;
+        private bool _clothByPad;
+        private double2 _clothAt;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
 
-        /// <summary>A mesa que o jogador mexe; null desliga.</summary>
-        public void Init(BenchTable table)
+        /// <summary>A mesa que o jogador mexe e a limpeza dela (D03, opcional); null desliga.</summary>
+        public void Init(BenchTable table, TableCleaning cleaning = null)
         {
             if (_table?.Held != null) _table.Drop();
+            _cleaning?.Release();
             _table = table;
+            _cleaning = cleaning;
         }
+
+        /// <summary>
+        /// D03 · liga ou desliga o pano no montar (HTML: L2, o botão do pano). Devolve false fora do montar ou sem a
+        /// limpeza.
+        /// </summary>
+        public bool ToggleCloth() => _cleaning != null && _cleaning.ToggleCloth();
 
         /// <summary>Há peça na mão (HTML: q).</summary>
         public bool Holding => _table?.Held != null;
@@ -61,6 +75,9 @@ namespace Glasswright.Bench.Table
         {
             if (_table == null || _rig == null) return false;
             if (_table.Held != null) return true;
+            // D03 · HTML: no preparar e com o pano ligado, o aperto nunca arrasta a mesa.
+            if (_cleaning != null && (_cleaning.Stage == BenchStage.Prepare || _cleaning.ClothOn ||
+                _cleaning.Stroking)) return true;
             var cam = _rig.Model;
             return _table.PieceNear(cam.ScreenToWorld(screen), cam.Zoom) != null;
         }
@@ -90,6 +107,7 @@ namespace Glasswright.Bench.Table
                 _table.Drop();
                 Changed?.Invoke();
             }
+            _cleaning?.Release();
         }
 
         private IEnumerable<InputActionReference> Actions()
@@ -119,13 +137,30 @@ namespace Glasswright.Bench.Table
             {
                 _targets.Clear();
                 foreach (var p in _table.Pieces)
-                    if (!p.Placed && !p.Held)
+                    if (!p.Placed && !p.Held && !p.Hidden)
                         _targets.Add(cam.WorldToScreen(p.Position));
                 _cursor.Model.Attract(_targets, Time.unscaledDeltaTime, _cursor.Pressed);
             }
 
-            // Mouse: pegar, com o clique duplo que vira (com Shift, desfaz o bloco: HTML ftq_desfazerBloco).
-            if (Pressed(_press) && mouseOnTable)
+            // D03 · o pano: o traço segue o ponteiro que apertou, só quando ele anda (HTML: ha com K), e termina ao
+            // soltar (HTML: A6).
+            if (_cleaning != null && _cleaning.Stroking)
+            {
+                var at = _clothByPad ? (pad ? _cursor.Position : _clothAt) : mouse;
+                if (!at.Equals(_clothAt))
+                {
+                    _clothAt = at;
+                    changed |= _cleaning.Move(cam.ScreenToWorld(at), at);
+                }
+                var up = _clothByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press);
+                if (up) changed |= _cleaning.Release();
+            }
+
+            // Mouse: o pano primeiro; senão pegar, com o clique duplo que vira (com Shift, desfaz o bloco: HTML
+            // ftq_desfazerBloco).
+            if (Pressed(_press) && mouseOnTable && Cloth(mouse, cam, false))
+                changed = true;
+            else if (Pressed(_press) && mouseOnTable)
             {
                 var world = cam.ScreenToWorld(mouse);
                 if (_timing.Click(time, mouse))
@@ -137,9 +172,9 @@ namespace Glasswright.Bench.Table
                 if (_table.Held == null) changed |= Grab(world, cam, false);
             }
 
-            // Gamepad: A pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
+            // Gamepad: A passa o pano ou pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
             if (pad && _cursor.PressedThisFrame && _table.Held == null)
-                changed |= Grab(cam.ScreenToWorld(_cursor.Position), cam, true);
+                changed |= Cloth(_cursor.Position, cam, true) || Grab(cam.ScreenToWorld(_cursor.Position), cam, true);
             if (pad && Pressed(_padFlip) && _table.Setup.Flips)
             {
                 _cursor.Model.Show();
@@ -185,9 +220,23 @@ namespace Glasswright.Bench.Table
             if (changed) Changed?.Invoke();
         }
 
+        // D03 · o aperto vai ao pano (HTML: pointerdown, o ramo de K); true se o pano usou o aperto.
+        private bool Cloth(double2 screen, TableCamera cam, bool byPad)
+        {
+            if (_cleaning == null || _cleaning.Stroking) return false;
+            var press = _cleaning.Press(cam.ScreenToWorld(screen), screen);
+            if (press == ClothPress.None) return false;
+            _clothByPad = byPad;
+            _clothAt = screen;
+            return true;
+        }
+
         private bool Grab(double2 world, TableCamera cam, bool byPad)
         {
-            var piece = _table.PieceNear(world, cam.Zoom);
+            // HTML: no preparar só pecaEm; o gw103_pecaPerto é do montar.
+            var piece = _cleaning != null && _cleaning.Stage == BenchStage.Prepare
+                ? _table.PieceAt(world)
+                : _table.PieceNear(world, cam.Zoom);
             if (piece == null) return false;
             _table.Grab(piece, world);
             _heldByPad = byPad;
