@@ -41,6 +41,8 @@ namespace Glasswright.Core.Tests.Bench
             var q = (double)c["network"]!["q"]!;
             var shapes = new List<CanvasShape>();
             var points = new List<double2>();
+            var labels = new List<SolderLabel>();
+            var sealShown = false;
             var steps = (JArray)c["steps"]!;
             for (var i = 0; i < steps.Count; i++)
             {
@@ -61,12 +63,95 @@ namespace Glasswright.Core.Tests.Bench
                         break;
                 }
 
-                SolderArt.Draw(solder, reduced, shapes, points);
+                SolderArt.Draw(solder, reduced, shapes, points, labels);
                 var draw = (JArray)s["draw"]!;
                 var at = $"passo {i} ({s["op"]})";
+                CheckLabels((JArray)s["labels"]!, labels, at);
+
+                // O selo aparece uma vez, no passo em que a solda termina (HTML: gwSelo no _terminar).
+                var seal = (JArray)s["seal"];
+                var sealNow = !sealShown && solder.Seal != SolderSeal.None;
+                sealShown |= sealNow;
+                Assert.AreEqual(seal != null, sealNow, at + " selo");
+                if (seal != null)
+                {
+                    Assert.AreEqual(1, seal.Count, at + " um selo");
+                    Assert.AreEqual((string)seal[0], SealPt(solder), at + " texto do selo");
+                }
                 Assert.AreEqual(draw.Count, shapes.Count, at + " formas: " + string.Join(" | ", shapes.Select(x => x.ToString())));
                 for (var k = 0; k < draw.Count; k++) Check((JArray)draw[k], shapes[k], points, q, $"{at} forma {k}");
             }
+        }
+
+        // O texto que o HTML escreve, em português (a Localization tem o mesmo na tabela UI).
+        private static string LabelPt(SolderLabel l) => l.Kind == SolderLabelKind.Points
+            ? $"Pontos {l.Count} de {l.Total}"
+            : l.MeterText switch
+            {
+                SolderMeterText.Hold => "segure",
+                SolderMeterText.ReleaseNow => "solte agora",
+                SolderMeterText.Passed => "passou",
+                _ => "segurando…",
+            };
+
+        private static string SealPt(TableSolder solder)
+        {
+            int n = solder.Plan.Keys.Count, clean = solder.SealCleanDrops;
+            return solder.Seal switch
+            {
+                SolderSeal.Master => $"solda de mestre · {n} de {n} gotas limpas",
+                SolderSeal.Clean => $"solda limpa · {clean} de {n} gotas limpas",
+                _ => $"solda firme · {n} pontos",
+            };
+        }
+
+        // Cada rótulo do HTML é a pílula preenchida, a borda e o texto, nessa ordem.
+        private static void CheckLabels(JArray e, List<SolderLabel> labels, string at)
+        {
+            Assert.AreEqual(e.Count, labels.Count * 3, at + " rótulos");
+            for (var i = 0; i < labels.Count; i++)
+            {
+                var l = labels[i];
+                var what = $"{at} rótulo {i}";
+                JArray fill = (JArray)e[i * 3], edge = (JArray)e[i * 3 + 1], text = (JArray)e[i * 3 + 2];
+                Assert.AreEqual("box", (string)fill[0]);
+                Assert.AreEqual("f", (string)fill[1]);
+                Assert.AreEqual("s", (string)edge[1]);
+                Assert.AreEqual("text", (string)text[0]);
+                Assert.AreEqual((string)text[1], LabelPt(l), what + " texto");
+                double x = (double)fill[2]!, y = (double)fill[3]!, w = (double)fill[4]!, h = (double)fill[5]!;
+                Near(h, l.Height, what + " altura");
+                Near((double)fill[6]!, l.Radius, what + " raio");
+                Near((double)text[9]! + 2 * l.Padding, w, what + " margem");
+                Near((double)edge[8]!, l.BorderWidth, what + " borda");
+                CheckColor((JArray)fill[7], l.Fill, what + " fundo");
+                CheckColor((JArray)edge[7], l.Border, what + " cor da borda");
+                CheckColor((JArray)text[7], l.Ink, what + " tinta");
+                StringAssert.Contains($" {l.FontSize}px 'DM Sans'", (string)text[4], what + " fonte");
+                if (l.Kind == SolderLabelKind.Points)
+                {
+                    Near(x, l.Position.x, what + " x");
+                    Near(y, l.Position.y, what + " y");
+                    Assert.AreEqual("left", (string)text[5]);
+                    Near((double)text[2]!, x + l.Padding, what + " x do texto");
+                }
+                else
+                {
+                    Near(x + w / 2, l.Position.x, what + " x");
+                    Near(y + h / 2, l.Position.y, what + " y");
+                    Assert.AreEqual("center", (string)text[5]);
+                    Near((double)text[2]!, l.Position.x, what + " x do texto");
+                }
+            }
+        }
+
+        private static void CheckColor(JArray e, ArtColor c, string what)
+        {
+            Assert.AreEqual("c", (string)e[0], what);
+            Near((double)e[1]!, c.R, what + " r");
+            Near((double)e[2]!, c.G, what + " g");
+            Near((double)e[3]!, c.B, what + " b");
+            Near((double)e[4]!, c.A, what + " a");
         }
 
         private static void Near(double expected, double actual, string what) =>

@@ -139,6 +139,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>O selo da solda, depois que todas as juntas fecharam (HTML: gwSelo no _terminar).</summary>
         public SolderSeal Seal { get; private set; }
 
+        /// <summary>As chaves com a gota limpa quando a solda terminou (HTML: limpos, no texto do selo).</summary>
+        public int SealCleanDrops { get; private set; }
+
         /// <summary>O tutorial da primeira solda está em curso: volta mais lenta e faixa larga (HTML: _gwTutOn).</summary>
         public bool TutorialActive => _tutorial && !_tutorialDone && !_automatic && !_click;
 
@@ -508,9 +511,8 @@ namespace Glasswright.Core.Bench.Table
             Held = null;
             if (State == SolderState.Light || State == SolderState.End) return;
             var keys = Plan.Keys;
-            Seal = !_automatic && State != SolderState.Auto
-                ? SealFor(keys.Count(j => j.Grade == SolderGrade.Clean), keys.Count)
-                : SolderSeal.None;
+            SealCleanDrops = keys.Count(j => j.Grade == SolderGrade.Clean);
+            Seal = !_automatic && State != SolderState.Auto ? SealFor(SealCleanDrops, keys.Count) : SolderSeal.None;
             State = SolderState.Light;
             Light = 0;
             Finished?.Invoke(Seal);

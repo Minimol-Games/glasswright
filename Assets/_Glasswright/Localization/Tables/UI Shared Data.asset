@@ -71,6 +71,38 @@ MonoBehaviour:
     m_Key: 3c9702fc
     m_Metadata:
       m_Items: []
+  - m_Id: 2526880087310336
+    m_Key: bench.solder.points
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167936
+    m_Key: bench.solder.hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167937
+    m_Key: bench.solder.holding
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167938
+    m_Key: bench.solder.release
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362240
+    m_Key: bench.solder.passed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362241
+    m_Key: bench.solder.seal.master
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362242
+    m_Key: bench.solder.seal.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362243
+    m_Key: bench.solder.seal.firm
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,0 +1,76 @@
+/* D06 · os textos da solda por cima da mesa. Os rótulos (HTML: o "Pontos k de n" e a dica do _gwMedidor, desenhados no
+   canvas) seguem a mesa: posição, escala, cores, altura, raio, margem e corpo da fonte vêm do SolderLabel pelo
+   SolderOverlayView; aqui só a fonte e o alinhamento. O selo de latão (HTML: .t06 .gw-selo) fica na tela, a 128 px do
+   topo, centrado e girado −3°. */
+.gw-solda {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-solda__rotulo {
+    position: absolute;
+    display: none;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-font-style: normal;
+    white-space: nowrap;
+}
+
+/* HTML: textAlign left, a 12 px da borda. */
+.gw-solda__rotulo--pontos {
+    -unity-text-align: middle-left;
+    transform-origin: 0 0;
+}
+
+/* HTML: textAlign center, textBaseline middle, no centro da pílula. */
+.gw-solda__rotulo--medidor {
+    -unity-text-align: middle-center;
+    translate: -50% -50%;
+    transform-origin: 50% 50%;
+}
+
+/* HTML: padding 10px 26px 11px, borda 2px #7a5a22, raio 6, fundo linear-gradient(#f0d58a, #c99d4f), 700 26px DM Sans,
+   letter-spacing .04em, cor #2a1c0b. O gradiente vira a cor do meio; o friso de dentro (inset 3px) é um filho. */
+.gw-selo {
+    position: absolute;
+    display: none;
+    padding: 10px 26px 11px 26px;
+    border-width: 2px;
+    border-color: #7a5a22;
+    border-radius: 6px;
+    background-color: #DCB76D;
+    translate: -50% 0;
+    rotate: -3deg;
+    transform-origin: 50% 50%;
+}
+
+.gw-selo--visivel {
+    display: flex;
+}
+
+.gw-selo__friso {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-width: 3px;
+    border-color: rgba(255, 236, 170, 0.55);
+    border-radius: 4px;
+}
+
+.gw-selo__texto {
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 26px;
+    letter-spacing: 1px;
+    color: #2a1c0b;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+}

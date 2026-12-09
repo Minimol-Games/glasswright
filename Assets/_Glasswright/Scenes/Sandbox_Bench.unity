@@ -180,6 +180,67 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7c982ae3e4682241a83b62dadcf4037, type: 3}
+--- !u!1001 &306492210
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2829651714196952185, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_Name
+      value: Hud_SolderOverlay
+      objectReference: {fileID: 0}
+    - target: {fileID: 3429300931948356633, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: _source
+      value: 
+      objectReference: {fileID: 1309221735}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7879074536227351744, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
 --- !u!1001 &690010861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -350,6 +411,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d1d8a03a9842a8740bd9984eacc73dff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableGamepadCursor
+--- !u!114 &1309221735 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4550798594259360205, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+  m_PrefabInstance: {fileID: 1309221730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f131f100482f28f48b997b83264eba43, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableSolderLayer
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -357,3 +429,4 @@ SceneRoots:
   - {fileID: 1309221730}
   - {fileID: 690010861}
   - {fileID: 143748906}
+  - {fileID: 306492210}

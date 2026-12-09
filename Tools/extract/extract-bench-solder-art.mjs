@@ -4,13 +4,15 @@
 // redondos), a transformação (translate e rotate, a do ferro), a tinta (cor ou gradiente radial), o globalAlpha, a
 // largura do traço e a mistura (source-over ou lighter). Entram a base, o ferro e o vapor (_desenharBase,
 // _desenharFerro, _vapor) e a rede acesa pela luz: o drawImage do _canvasJuntas em screen, recortado pelo círculo
-// da luz, e o próprio _canvasJuntas (os caminhos do Path2D e cada stroke, espiados no canvas real). Fica de fora o que é
-// de outra fatia: a fumaça (_ftxFumos), os chips (_gwChips) e os rótulos com texto (o "Pontos k de n" e o do medidor:
-// caminhos desenhados com a fonte ligada, ou com rect, e fillText). Nunca editar a saída à mão (CONVENCOES §11).
+// da luz, e o próprio _canvasJuntas (os caminhos do Path2D e cada stroke, espiados no canvas real). Os rótulos com texto
+// (o "Pontos k de n" e o do medidor: o roundRect desenhado com a fonte ligada e o fillText, com a largura medida pelo
+// canvas real na fonte da bancada) vão à parte, em labels, e o selo do fim (o div .gw-selo do gwSelo), em seal. Fica de
+// fora o que é de outra fatia: a fumaça (_ftxFumos) e os chips (_gwChips). Nunca editar a saída à mão (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
 //   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, network, steps: [
-//   { op, x, y, n, draw } ] } ] }; network = { pad, q, width, height, strokes: [ [largura, cor, filtro, junção, ponta] ],
+//   { op, x, y, n, draw, labels, seal? } ] } ] }; labels: [ ["box", "f" | "s", x, y, w, h, r, tinta, largura, alfa] |
+//   ["text", texto, x, y, fonte, alinhamento, linha de base, tinta, alfa, largura medida] ]; seal: [texto]; network = { pad, q, width, height, strokes: [ [largura, cor, filtro, junção, ponta] ],
 //   paths: [ [ [x, y]… ] ], closed: [bool] } (o canvas da rede, em px da mesa); draw: [ [tipo, mistura, alfa, largura,
 //   tinta, caminho, matriz?] ], tipo "f" (fill), "s" (stroke) ou "i" (drawImage da rede: tinta ["img", x, y, w, h] e
 //   caminho o do recorte), mistura 0 (source-over), 1 (lighter) ou 2 (screen); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
@@ -25,7 +27,7 @@ import { writeJson } from "./lib/write.mjs";
 
 const goldenOut = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-solder-art.json");
 const SRC = "bancada · V7 com GWSoldaInstall (desenhar, _gwGota, _gwPo, _gwMedidor, _desenharBase, _desenharFerro, " +
-  "_vapor) sobre new C7, quadros de 1/60 s, " +
+  "_vapor, rótulos e gwSelo) sobre new C7, quadros de 1/60 s, " +
   "contexto 2D falso";
 const DT = 1 / 60;
 
@@ -95,6 +97,8 @@ const { browser, bench } = await openGame({ patchHtml: expose });
 try {
   const cases = [];
   for (const c of CASES) {
+    // As fontes dos rótulos, para o measureText medir como na mesa.
+    await bench.evaluate(() => Promise.all(["700 19px 'DM Sans'", "bold 22px 'DM Sans'"].map((f) => document.fonts.load(f))));
     const { pieces, steps, network } = await bench.evaluate(({ c, dt }) => {
       const X = window.__gwX;
       X.R.movReduzido = !!c.reduced;
@@ -145,10 +149,15 @@ try {
         let st = { globalAlpha: 1, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1,
           globalCompositeOperation: "source-over", lineCap: "butt", font: "", textAlign: "", textBaseline: "" };
         const stack = [];
-        let path = [], label = false, clipped = 0, clip = null, m = [1, 0, 0, 1, 0, 0];
-        const draws = [];
+        let path = [], label = false, box = null, clipped = 0, clip = null, m = [1, 0, 0, 1, 0, 0];
+        const draws = [], labels = [];
         const blend = () => ({ lighter: 1, screen: 2 })[st.globalCompositeOperation] || 0;
         const rec = (kind) => {
+          if (label && box && !clipped) {
+            labels.push(["box", kind, ...box, paint(kind === "f" ? st.fillStyle : st.strokeStyle),
+              kind === "s" ? st.lineWidth : 0, st.globalAlpha]);
+            return;
+          }
           if (label || clipped) return;
           const d = [kind, blend(), st.globalAlpha,
             kind === "s" ? st.lineWidth : 0, paint(kind === "f" ? st.fillStyle : st.strokeStyle), path.slice()];
@@ -166,13 +175,15 @@ try {
             const c = Math.cos(r), s = Math.sin(r), [a, b, cc, d] = m;
             m[0] = a * c + cc * s; m[1] = b * c + d * s; m[2] = cc * c - a * s; m[3] = d * c - b * s;
           },
-          beginPath() { path = []; label = false; },
+          beginPath() { path = []; label = false; box = null; },
           arc(x, y, r, a0, a1) { path.push(["arc", x, y, r, a0, a1]); },
           ellipse(x, y, rx, ry, rot, a0, a1) { path.push(["ellipse", x, y, rx, ry, rot, a0, a1]); },
           moveTo(x, y) { path.push(["move", x, y]); },
           lineTo(x, y) { path.push(["line", x, y]); },
           // O roundRect dos rótulos vem com a fonte ligada (o "Pontos k de n"); o da base e o do ferro, sem.
-          roundRect(x, y, w, h, r) { if (st.font) label = true; else path.push(["rrect", x, y, w, h, r]); },
+          roundRect(x, y, w, h, r) {
+            if (st.font) { label = true; box = [x, y, w, h, r]; } else path.push(["rrect", x, y, w, h, r]);
+          },
           closePath() { path.push(["close"]); },
           rect() { label = true; },
           fill() { rec("f"); },
@@ -181,9 +192,15 @@ try {
           drawImage(img, x, y, w, h) {
             if (img === net) draws.push(["i", blend(), st.globalAlpha, 0, ["img", x, y, w, h], clip || []]);
           },
-          fillText() {},
+          // O texto do rótulo, com a largura medida pelo canvas real na mesma fonte.
+          fillText(t, x, y) {
+            if (clipped) return;
+            measure.font = st.font;
+            labels.push(["text", String(t), x, y, st.font, st.textAlign, st.textBaseline, paint(st.fillStyle),
+              st.globalAlpha, measure.measureText(String(t)).width]);
+          },
           strokeText() {},
-          measureText(t) { return { width: String(t).length * 9 }; },
+          measureText(t) { measure.font = st.font; return measure.measureText(String(t)); },
           setLineDash() {},
           createRadialGradient(x0, y0, r0, x1, y1, r1) {
             const gr = { radial: [x0, y0, r0, x1, y1, r1], stops: [] };
@@ -194,8 +211,9 @@ try {
         };
         for (const k of Object.keys(st))
           Object.defineProperty(ctx, k, { get: () => st[k], set: (x) => { st[k] = x; } });
-        return { ctx, draws };
+        return { ctx, draws, labels };
       };
+      const measure = document.createElement("canvas").getContext("2d");
 
       const at = (s) => (s.at ? s.at : [g.chaves[s.key].x, g.chaves[s.key].y]);
       const out = [];
@@ -205,9 +223,14 @@ try {
         else if (s.op === "down") { const p = at(s); step.x = p[0]; step.y = p[1]; v.baixo(p[0], p[1]); }
         else if (s.op === "up") v.cima();
         else { step.n = s.n; for (let k = 0; k < s.n; k++) v.atualizar(dt); }
-        const { ctx, draws } = make();
+        const { ctx, draws, labels } = make();
         v.desenhar(ctx);
         step.draw = draws;
+        step.labels = labels;
+        // O selo do fim (gwSelo): o div .gw-selo que a solda põe na tela da bancada.
+        const seals = [...root.querySelectorAll(".gw-selo")];
+        if (seals.length) step.seal = seals.map((e) => e.textContent);
+        for (const e of seals) e.remove();
         out.push(step);
       }
       root.remove();
@@ -218,15 +241,19 @@ try {
       : ["r", ...p.slice(1, 7).map(r6), ...p.slice(7).map((s) => s.map(r6))];
     const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)]),
       ...(d[6] ? [d[6].map(r6)] : [])];
+    // Rótulo: ["box", tipo, x, y, w, h, r, tinta, largura, alfa] ou ["text", texto, x, y, fonte, alinhamento,
+    // linha de base, tinta, alfa, largura medida].
+    const rl = (l) => l[0] === "box" ? ["box", l[1], ...l.slice(2, 7).map(r6), rp(l[7]), r6(l[8]), r6(l[9])]
+      : ["text", l[1], r6(l[2]), r6(l[3]), l[4], l[5], l[6], rp(l[7]), r6(l[8]), r6(l[9])];
     cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, pieces, short: !!c.short, mode: c.mode,
       click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced,
       network: { ...network, paths: network.paths.map((p) => p.map((q) => q.map(r6))) },
       steps: steps.map((s) => ({ op: s.op, x: s.x == null ? undefined : r6(s.x), y: s.y == null ? undefined : r6(s.y),
-        n: s.n, draw: s.draw.map(rd) })) });
+        n: s.n, draw: s.draw.map(rd), labels: s.labels.map(rl), seal: s.seal })) });
     const total = steps.reduce((a, s) => a + s.draw.length, 0);
     console.log(`  ${c.name}: ${steps.length} passos, ${total} desenhos`);
   }
-  writeJson(goldenOut, { source: SRC, dt: DT, cases }, ["draw"]);
+  writeJson(goldenOut, { source: SRC, dt: DT, cases }, ["draw", "labels"]);
   console.log(`bench-solder-art: ${cases.length} casos -> ${goldenOut}`);
 } finally {
   await browser.close();

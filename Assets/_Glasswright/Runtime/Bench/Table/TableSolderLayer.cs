@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Framework.Bench;
 using Unity.Mathematics;
 using UnityEngine;
 
@@ -15,10 +16,11 @@ namespace Glasswright.Bench.Table
     /// e a mistura (lighter soma). A rede acesa do fim (<see cref="CanvasShapeKind.NetworkLight"/>) é um quad à parte, no
     /// submesh do meio, com o material da rede (screen, a textura de <see cref="SetNetwork"/>); as formas antes dela vão
     /// no primeiro submesh e as depois, no último. A malha, os materiais e o renderer ficam no prefab; sem solda, a malha
-    /// fica vazia. Depois da superfície (<see cref="TableSurface"/>) em cada quadro.
+    /// fica vazia. Depois da superfície (<see cref="TableSurface"/>) em cada quadro. Os rótulos de texto do mesmo
+    /// quadro ficam para a interface (<see cref="ISolderOverlay"/>), que os põe na tela pela câmera da mesa.
     /// </summary>
     [DefaultExecutionOrder(110)]
-    public sealed class TableSolderLayer : MonoBehaviour
+    public sealed class TableSolderLayer : MonoBehaviour, ISolderOverlay
     {
         // A borda em volta da forma, em px da mesa, para o antisserrilhado.
         private const float Pad = 3;
@@ -28,12 +30,16 @@ namespace Glasswright.Bench.Table
         [Tooltip("O renderer da malha, com três materiais: as formas, a rede acesa (screen) e as formas de novo.")]
         [SerializeField] private MeshRenderer _renderer;
 
+        [Tooltip("A câmera da mesa, para levar os rótulos da mesa à janela.")]
+        [SerializeField] private TableCameraRig _rig;
+
         [Tooltip("Movimento reduzido: sem o pulso da junta mais perto e sem o estalo da gota (HTML: R.movReduzido). " +
                  "Provisório até as opções (A10).")]
         [SerializeField] private bool _reducedMotion = true;
 
         private readonly List<CanvasShape> _shapes = new List<CanvasShape>();
         private readonly List<double2> _points = new List<double2>();
+        private readonly List<SolderLabel> _labels = new List<SolderLabel>();
         private readonly List<Vector3> _positions = new List<Vector3>();
         private readonly List<Vector4>[] _uv = new List<Vector4>[8];
         private readonly List<int> _before = new List<int>();
@@ -82,6 +88,21 @@ namespace Glasswright.Bench.Table
         /// <summary>Os índices da rede acesa no último quadro (seis por quadro, ou nenhum).</summary>
         public int NetworkIndexCount => _network.Count;
 
+        /// <inheritdoc />
+        public IReadOnlyList<SolderLabel> Labels => _labels;
+
+        /// <inheritdoc />
+        public Vector2 TableToScreenPixel(double2 table) =>
+            _rig != null ? LogicalToScreenPixel(_rig.Model.WorldToScreen(table)) : Vector2.zero;
+
+        /// <inheritdoc />
+        public Vector2 LogicalToScreenPixel(double2 logical)
+        {
+            if (_rig == null) return Vector2.zero;
+            var p = _rig.Viewport.ToPixel(logical);
+            return new Vector2((float)p.x, (float)p.y);
+        }
+
         /// <summary>As formas do último quadro desenhado.</summary>
         public IReadOnlyList<CanvasShape> Shapes => _shapes;
 
@@ -111,8 +132,12 @@ namespace Glasswright.Bench.Table
                 _uv[i] ??= new List<Vector4>();
                 _uv[i].Clear();
             }
-            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes, _points);
-            else _shapes.Clear();
+            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes, _points, _labels);
+            else
+            {
+                _shapes.Clear();
+                _labels.Clear();
+            }
             foreach (var s in _shapes) Add(s);
             _mesh.Clear();
             _mesh.SetVertices(_positions);

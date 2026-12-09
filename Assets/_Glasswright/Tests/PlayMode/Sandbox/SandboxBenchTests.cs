@@ -3,11 +3,13 @@ using System.Linq;
 using Glasswright.Bench.Table;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
+using Glasswright.UI.Bench;
 using NUnit.Framework;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Controls;
+using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -448,6 +450,18 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual(0, vertices % 4, "quads");
             Assert.Greater(vertices, layer.Shapes.Count * 4, "a mola da base tem um quad por trecho");
 
+            // Os rótulos de texto por cima da mesa, pela Localization (HTML: "Pontos k de n", em português só).
+            var overlay = Object.FindAnyObjectByType<SolderOverlayView>();
+            Assert.IsNotNull(overlay, "a cena tem os textos da solda");
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
+            yield return null;
+            Assert.AreEqual("Joints 0 of 5", overlay.PointsText);
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            yield return null;
+            Assert.AreEqual("Pontos 0 de 5", overlay.PointsText);
+            Assert.IsNull(overlay.MeterText, "sem junta sob o ponteiro, sem dica");
+
             var cam = _rig.Model;
             cam.FocusBoard(true);
             var expected = Reference();
@@ -455,6 +469,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Set(_mouse.position, Pixel(cam.WorldToScreen(key.Position)));
             yield return null;
             Assert.AreSame(key, solder.Hover, "o ponteiro marca a junta");
+            yield return null;
+            Assert.AreEqual("segure", overlay.MeterText, "a dica do medidor sobre a junta");
             Press(_mouse.leftButton);
             yield return null;
             Assert.AreSame(key, solder.Held, "o botão esquerdo segura o ferro na junta");
@@ -523,6 +539,15 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsNotNull(layer.NetworkTexture, "o canvas da rede");
             Assert.AreEqual(6, layer.NetworkIndexCount, "um quad da rede acesa");
             Assert.AreEqual(3, layer.GetComponent<MeshFilter>().sharedMesh.subMeshCount, "formas, rede, formas");
+
+            // O selo de latão do fim (HTML: gwSelo), uma vez; a contagem some com a luz.
+            Assert.AreNotEqual(SolderSeal.None, solder.Seal);
+            int n = solder.Plan.Keys.Count, clean = solder.SealCleanDrops;
+            var seal = solder.Seal == SolderSeal.Master ? $"solda de mestre · {n} de {n} gotas limpas"
+                : solder.Seal == SolderSeal.Clean ? $"solda limpa · {clean} de {n} gotas limpas"
+                : $"solda firme · {n} pontos";
+            Assert.AreEqual(seal, overlay.SealText);
+            Assert.IsNull(overlay.PointsText, "sem a contagem na luz");
         }
 
         [UnityTest]

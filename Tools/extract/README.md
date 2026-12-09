@@ -42,7 +42,7 @@ node extract-bench-dirt-frames.mjs # sujeira desenhada: texturas Lc → Art/Text
 node extract-bench-clusters.mjs  # blocos: vizinhas certas grudam, giram, encaixam em cascata e se desfazem → Tests/Golden/bench-clusters.json
 node extract-bench-solder.mjs    # solda: juntas-chave, resto, raio, duração, faixa dourada e notas (_gwInit, _gwDur, _gwFaixa, _gwNota) → Tests/Golden/bench-solder.json
 node extract-bench-solder-gesture.mjs # solda por roteiros: segurar, soltar, notas, erros, cascata, luz, fim, clique, automática, tutorial → Tests/Golden/bench-solder-gesture.json
-node extract-bench-solder-art.mjs # desenho da solda nos mesmos roteiros: pó, marcas, gotas, base, ferro, vapor, medidor, brilho do ferro, rede acesa (chamadas do canvas e o _canvasJuntas) → Tests/Golden/bench-solder-art.json
+node extract-bench-solder-art.mjs # desenho da solda nos mesmos roteiros: pó, marcas, gotas, base, ferro, vapor, medidor, brilho do ferro, rede acesa, rótulos com texto (chamadas do canvas e o _canvasJuntas) e o selo do fim (.gw-selo) → Tests/Golden/bench-solder-art.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
