@@ -62,6 +62,9 @@ namespace Glasswright.Bench.Table
         [SerializeField] private Renderer _surface;
         [SerializeField] private WindowArtStyle _style;
 
+        [Tooltip("D06 · a camada da solda, por cima da mesa.")]
+        [SerializeField] private TableSolderLayer _solderLayer;
+
         [Tooltip("Mesa de luz acesa (HTML: mesa.luz).")]
         [SerializeField] private bool _lit = true;
 
@@ -101,6 +104,9 @@ namespace Glasswright.Bench.Table
         private bool _artDirty, _layersDirty, _looseDirty;
         private bool _renderedLit;
         private double4 _looseView;
+
+        /// <summary>D06 · a camada que desenha a solda por cima da mesa (pode faltar).</summary>
+        public TableSolderLayer SolderLayer => _solderLayer;
 
         public bool Lit
         {
