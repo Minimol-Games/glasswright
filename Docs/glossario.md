@@ -91,6 +91,10 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Malha da peça (triangulação) | `Triangulator`, `TriangleMesh` | — (o HTML recorta o canvas pelo caminho, `e.clip`) | triângulos que cobrem os polígonos da peça, para desenhar o vidro na Unity |
 | Cores do vidro | `GlassColors` | `V3`, `D1`, `X2`, `Ci` | mistura de bytes, clarear, escurecer e a variação de cor de cada região (`RegionTint`) |
 | Solda | `Solder` | `solda` | |
+| Junta-chave / resto (da solda) | `SolderJoint.IsKey`, `SolderPlan.Keys` / `Rest` | `chave`, `chaves`, `resto` (`_gwInit`) | as juntas que o ferro fecha uma a uma; o resto fecha em cascata depois |
+| Medidor e faixa dourada (da solda) | `SolderMeter`, `Band` | `_gwDur`, `_gwFaixa` | o ponteiro dá uma volta enquanto o ferro está seguro; soltar na faixa dá gota limpa |
+| Nota da gota: pouca, boa, limpa, escorreu | `SolderGrade`: `Little`, `Good`, `Clean`, `Runny` | `_gwNota` | |
+| Tempo dos gestos: normal, folgado, sem pressa | `GestureTime`: `Normal`, `Relaxed`, `NoRush` | `acesso.tempo_gestos` | opção de acessibilidade (H) |
 | Massa | `Putty` | `massa` | |
 | Polir | `Polish` | `polir` | |
 | Medição / cota | `Measurement` / `Dimension` | `medicao`, `cotas` | |
