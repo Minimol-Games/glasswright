@@ -38,6 +38,7 @@ node extract-bench-unstack.mjs   # peça solta em cima de outra sai para o lado 
 node extract-bench-dirt.mjs      # sujeira das peças: carga, esfregar, secar, varrer e limpar (e0) → Tests/Golden/bench-dirt.json
 node extract-bench-clusters.mjs  # blocos: vizinhas certas grudam, giram, encaixam em cascata e se desfazem → Tests/Golden/bench-clusters.json
 node extract-bench-solder.mjs    # solda: juntas-chave, resto, raio, duração, faixa dourada e notas (_gwInit, _gwDur, _gwFaixa, _gwNota) → Tests/Golden/bench-solder.json
+node extract-bench-solder-gesture.mjs # solda por roteiros: segurar, soltar, notas, erros, cascata, luz, fim, clique, automática, tutorial → Tests/Golden/bench-solder-gesture.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
