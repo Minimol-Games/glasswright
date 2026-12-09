@@ -5,9 +5,10 @@
 // largura do traço e a mistura (source-over ou lighter). Entram a base, o ferro e o vapor (_desenharBase,
 // _desenharFerro, _vapor) e a rede acesa pela luz: o drawImage do _canvasJuntas em screen, recortado pelo círculo
 // da luz, e o próprio _canvasJuntas (os caminhos do Path2D e cada stroke, espiados no canvas real). Os rótulos com texto
-// (o "Pontos k de n" e o do medidor: o roundRect desenhado com a fonte ligada e o fillText, com a largura medida pelo
-// canvas real na fonte da bancada) vão à parte, em labels, e o selo do fim (o div .gw-selo do gwSelo), em seal. Fica de
-// fora o que é de outra fatia: a fumaça (_ftxFumos) e os chips (_gwChips). Nunca editar a saída à mão (CONVENCOES §11).
+// (o "Pontos k de n", o do medidor e os chips das notas do _gwChips: o roundRect desenhado com a fonte ligada e o
+// fillText, com a largura medida pelo canvas real na fonte da bancada) vão à parte, em labels, e o selo do fim (o div
+// .gw-selo do gwSelo), em seal. Fica de fora o que é de outra fatia: a fumaça (_ftxFumos). Nunca editar a saída à mão
+// (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
 //   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, network, steps: [
@@ -15,7 +16,7 @@
 //   ["text", texto, x, y, fonte, alinhamento, linha de base, tinta, alfa, largura medida] ]; seal: [texto]; network = { pad, q, width, height, strokes: [ [largura, cor, filtro, junção, ponta] ],
 //   paths: [ [ [x, y]… ] ], closed: [bool] } (o canvas da rede, em px da mesa); draw: [ [tipo, mistura, alfa, largura,
 //   tinta, caminho, matriz?] ], tipo "f" (fill), "s" (stroke) ou "i" (drawImage da rede: tinta ["img", x, y, w, h] e
-//   caminho o do recorte), mistura 0 (source-over), 1 (lighter) ou 2 (screen); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
+//   caminho o do recorte), mistura 0 (source-over), 1 (lighter) ou 2 (screen); tinta ["c", r, g, b, a], ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…] ou ["l", x0, y0, x1, y1, [o, r, g, b, a]…];
 //   caminho [ ["arc", x, y, r, a0, a1] | ["ellipse", x, y, rx, ry, rot, a0, a1] | ["move", x, y] | ["line", x, y] |
 //   ["rrect", x, y, w, h, r] | ["close"] ], nas coordenadas locais; matriz [a, b, c, d, e, f] da transformação, só
 //   quando não é a identidade.
@@ -27,17 +28,22 @@ import { writeJson } from "./lib/write.mjs";
 
 const goldenOut = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-solder-art.json");
 const SRC = "bancada · V7 com GWSoldaInstall (desenhar, _gwGota, _gwPo, _gwMedidor, _desenharBase, _desenharFerro, " +
-  "_vapor, rótulos e gwSelo) sobre new C7, quadros de 1/60 s, " +
+  "_vapor, rótulos, _gwChips e gwSelo) sobre new C7, quadros de 1/60 s, " +
   "contexto 2D falso";
 const DT = 1 / 60;
 
 const hold = (key, n) => [{ op: "move", key }, { op: "down", key }, { op: "frames", n }, { op: "up" }];
-// O gesto inteiro, com o medidor em cada trecho da volta: antes da faixa, dentro, passou e tarde.
+// O gesto inteiro, com o medidor em cada trecho da volta: antes da faixa, dentro, passou e tarde. Antes, os avisos
+// dos chips: o aperto fora das juntas (de novo antes de 1,2 s, sem aviso, e depois, na beira da direita) e o toque.
 const GESTURE = [
   { op: "frames", n: 3 },
   { op: "move", at: [700, 900] },
   { op: "frames", n: 5 },
+  { op: "down", at: [700, 900] }, { op: "up" }, { op: "frames", n: 4 }, { op: "frames", n: 10 },
+  { op: "down", at: [720, 880] }, { op: "up" }, { op: "frames", n: 70 },
+  { op: "down", at: [1700, 500] }, { op: "up" }, { op: "frames", n: 30 },
   { op: "move", key: 0 }, { op: "frames", n: 2 },
+  { op: "down", key: 0 }, { op: "up" }, { op: "frames", n: 8 },
   { op: "down", key: 0 }, { op: "frames", n: 30 }, { op: "frames", n: 30 }, { op: "up" },
   { op: "frames", n: 4 }, { op: "frames", n: 6 }, { op: "frames", n: 30 },
   ...hold(1, 18),
@@ -98,7 +104,7 @@ try {
   const cases = [];
   for (const c of CASES) {
     // As fontes dos rótulos, para o measureText medir como na mesa.
-    await bench.evaluate(() => Promise.all(["700 19px 'DM Sans'", "bold 22px 'DM Sans'"].map((f) => document.fonts.load(f))));
+    await bench.evaluate(() => Promise.all(["700 17px 'DM Sans'", "700 19px 'DM Sans'", "bold 22px 'DM Sans'"].map((f) => document.fonts.load(f))));
     const { pieces, steps, network } = await bench.evaluate(({ c, dt }) => {
       const X = window.__gwX;
       X.R.movReduzido = !!c.reduced;
@@ -115,7 +121,7 @@ try {
       const v = new X.V7(m, { curto: !!c.short, modo: c.mode, clique: !!c.click, aoFim: () => {} });
       const g = v._gwInit();
       // O que é de outra fatia não desenha.
-      for (const k of ["_ftxFumos", "_gwChips"]) v[k] = () => {};
+      for (const k of ["_ftxFumos"]) v[k] = () => {};
       // O canvas da rede, feito uma vez pelo _canvasJuntas real, com o Path2D e o stroke espiados.
       const P = Path2D.prototype, C = CanvasRenderingContext2D.prototype;
       const saved = { m: P.moveTo, l: P.lineTo, c: P.closePath, s: C.stroke };
@@ -144,7 +150,8 @@ try {
         const n = s.slice(s.indexOf("(") + 1, s.indexOf(")")).split(",").map(Number);
         return [n[0], n[1], n[2], n.length > 3 ? n[3] : 1];
       };
-      const paint = (s) => s && s.radial ? ["r", ...s.radial, ...s.stops] : ["c", ...color(s)];
+      const paint = (s) => s && s.radial ? ["r", ...s.radial, ...s.stops] : s && s.linear ? ["l", ...s.linear, ...s.stops]
+        : ["c", ...color(s)];
       const make = () => {
         let st = { globalAlpha: 1, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1,
           globalCompositeOperation: "source-over", lineCap: "butt", font: "", textAlign: "", textBaseline: "" };
@@ -207,7 +214,11 @@ try {
             gr.addColorStop = (o, s) => gr.stops.push([o, ...color(s)]);
             return gr;
           },
-          createLinearGradient() { return { stops: [], addColorStop() {} }; },
+          createLinearGradient(x0, y0, x1, y1) {
+            const gr = { linear: [x0, y0, x1, y1], stops: [] };
+            gr.addColorStop = (o, s) => gr.stops.push([o, ...color(s)]);
+            return gr;
+          },
         };
         for (const k of Object.keys(st))
           Object.defineProperty(ctx, k, { get: () => st[k], set: (x) => { st[k] = x; } });
@@ -238,6 +249,7 @@ try {
         height: net.height, strokes: netStrokes, paths: netPaths.map((p) => p.pts), closed: netPaths.map((p) => p.closed) } };
     }, { c, dt: DT });
     const rp = (p) => p[0] === "c" ? ["c", ...p.slice(1).map(r6)] : p[0] === "img" ? ["img", ...p.slice(1).map(r6)]
+      : p[0] === "l" ? ["l", ...p.slice(1, 5).map(r6), ...p.slice(5).map((s) => s.map(r6))]
       : ["r", ...p.slice(1, 7).map(r6), ...p.slice(7).map((s) => s.map(r6))];
     const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)]),
       ...(d[6] ? [d[6].map(r6)] : [])];

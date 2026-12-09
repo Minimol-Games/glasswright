@@ -106,6 +106,30 @@ MonoBehaviour:
     m_Localized: "firm solder \xB7 {0} joints"
     m_Metadata:
       m_Items: []
+  - m_Id: 2532393860628480
+    m_Localized: the iron goes on the marked joints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393973874688
+    m_Localized: hold it, don't click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068992
+    m_Localized: "too little solder \xB7 hold longer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068993
+    m_Localized: "it ran \xB7 release sooner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068994
+    m_Localized: "\u2713 clean"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068995
+    m_Localized: good
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

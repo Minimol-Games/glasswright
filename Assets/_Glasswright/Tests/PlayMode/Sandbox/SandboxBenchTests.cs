@@ -478,6 +478,9 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Assert.IsNull(solder.Held, "soltar o botão solta o ferro");
             Assert.IsFalse(key.Seated, "toque curto não fecha a junta");
+            yield return null;
+            CollectionAssert.AreEqual(new[] { "segure, não é clique" }, overlay.ChipTexts.ToList(),
+                "o chip do toque curto (HTML: _gwChip)");
 
             var other = solder.Plan.Keys[1];
             cursor.Model.Position = cam.WorldToScreen(other.Position);
@@ -508,6 +511,9 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Press(_mouse.leftButton);
             yield return null;
+            yield return null;
+            CollectionAssert.Contains(overlay.ChipTexts.ToList(), "o ferro vai nas junções marcadas",
+                "o aviso do aperto fora das juntas");
             Set(_mouse.position, Pixel(new double2(400, 300)));
             yield return null;
             Release(_mouse.leftButton);
@@ -548,6 +554,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
                 : $"solda firme · {n} pontos";
             Assert.AreEqual(seal, overlay.SealText);
             Assert.IsNull(overlay.PointsText, "sem a contagem na luz");
+            CollectionAssert.IsEmpty(overlay.ChipTexts.ToList(), "sem chips na luz");
         }
 
         [UnityTest]

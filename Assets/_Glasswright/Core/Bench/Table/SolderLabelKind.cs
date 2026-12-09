@@ -8,5 +8,8 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>A dica do medidor, abaixo (ou acima) da junta (HTML: "segure", "solte agora"…).</summary>
         Meter,
+
+        /// <summary>O chip de uma nota ou de um aviso, que sobe da junta (HTML: _gwChips).</summary>
+        Chip,
     }
 }

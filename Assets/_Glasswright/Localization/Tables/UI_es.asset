@@ -106,6 +106,30 @@ MonoBehaviour:
     m_Localized: "soldadura firme \xB7 {0} puntos"
     m_Metadata:
       m_Items: []
+  - m_Id: 2532393860628480
+    m_Localized: el soldador va en las juntas marcadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393973874688
+    m_Localized: "mant\xE9n, no es un clic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068992
+    m_Localized: "poca soldadura \xB7 mant\xE9n m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068993
+    m_Localized: "se escurri\xF3 \xB7 suelta antes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068994
+    m_Localized: "\u2713 limpia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068995
+    m_Localized: buena
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

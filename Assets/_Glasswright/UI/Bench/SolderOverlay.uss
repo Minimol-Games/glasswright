@@ -1,7 +1,7 @@
 /* D06 · os textos da solda por cima da mesa. Os rótulos (HTML: o "Pontos k de n" e a dica do _gwMedidor, desenhados no
-   canvas) seguem a mesa: posição, escala, cores, altura, raio, margem e corpo da fonte vêm do SolderLabel pelo
-   SolderOverlayView; aqui só a fonte e o alinhamento. O selo de latão (HTML: .t06 .gw-selo) fica na tela, a 128 px do
-   topo, centrado e girado −3°. */
+   canvas, e os chips das notas do _gwChips) seguem a mesa: posição, escala, cores, opacidade, altura, raio, margem e
+   corpo da fonte vêm do SolderLabel pelo SolderOverlayView; aqui só a fonte e o alinhamento. O selo de latão (HTML:
+   .t06 .gw-selo) fica na tela, a 128 px do topo, centrado e girado −3°. */
 .gw-solda {
     position: absolute;
     left: 0;
@@ -29,6 +29,15 @@
 
 /* HTML: textAlign center, textBaseline middle, no centro da pílula. */
 .gw-solda__rotulo--medidor {
+    -unity-text-align: middle-center;
+    translate: -50% -50%;
+    transform-origin: 50% 50%;
+}
+
+/* HTML: _gwChips, centrado no ponto (textAlign center, textBaseline middle); o gradiente do chip limpo vira a cor do
+   meio. */
+.gw-solda__rotulo--chip {
+    display: flex;
     -unity-text-align: middle-center;
     translate: -50% -50%;
     transform-origin: 50% 50%;

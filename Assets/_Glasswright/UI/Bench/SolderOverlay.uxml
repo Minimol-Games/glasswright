@@ -4,6 +4,7 @@
     <ui:VisualElement name="solder-overlay" class="gw-solda" picking-mode="Ignore">
         <ui:Label name="solder-points" class="gw-solda__rotulo gw-solda__rotulo--pontos" picking-mode="Ignore" />
         <ui:Label name="solder-meter" class="gw-solda__rotulo gw-solda__rotulo--medidor" picking-mode="Ignore" />
+        <ui:VisualElement name="solder-chips" class="gw-solda" picking-mode="Ignore" />
         <ui:VisualElement name="solder-seal" class="gw-selo" picking-mode="Ignore">
             <ui:VisualElement class="gw-selo__friso" picking-mode="Ignore" />
             <ui:Label name="solder-seal-text" class="gw-selo__texto" picking-mode="Ignore" />

@@ -84,15 +84,26 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         // O texto que o HTML escreve, em português (a Localization tem o mesmo na tabela UI).
-        private static string LabelPt(SolderLabel l) => l.Kind == SolderLabelKind.Points
-            ? $"Pontos {l.Count} de {l.Total}"
-            : l.MeterText switch
+        private static string LabelPt(SolderLabel l) => l.Kind switch
+        {
+            SolderLabelKind.Points => $"Pontos {l.Count} de {l.Total}",
+            SolderLabelKind.Meter => l.MeterText switch
             {
                 SolderMeterText.Hold => "segure",
                 SolderMeterText.ReleaseNow => "solte agora",
                 SolderMeterText.Passed => "passou",
                 _ => "segurando…",
-            };
+            },
+            _ => l.ChipText switch
+            {
+                SolderChipText.Joints => "o ferro vai nas junções marcadas",
+                SolderChipText.Hold => "segure, não é clique",
+                SolderChipText.Little => "pouca solda · segure mais",
+                SolderChipText.Runny => "escorreu · solte antes",
+                SolderChipText.Clean => "✓ limpa",
+                _ => "boa",
+            },
+        };
 
         private static string SealPt(TableSolder solder)
         {
@@ -124,7 +135,19 @@ namespace Glasswright.Core.Tests.Bench
                 Near((double)fill[6]!, l.Radius, what + " raio");
                 Near((double)text[9]! + 2 * l.Padding, w, what + " margem");
                 Near((double)edge[8]!, l.BorderWidth, what + " borda");
-                CheckColor((JArray)fill[7], l.Fill, what + " fundo");
+                var paint = (JArray)fill[7];
+                if (l.FillBottom.Equals(l.Fill)) CheckColor(paint, l.Fill, what + " fundo");
+                else
+                {
+                    // HTML: createLinearGradient(0, y − h/2, 0, y + h/2), do topo ao pé da pílula.
+                    Assert.AreEqual("l", (string)paint[0], what + " gradiente");
+                    Near((double)paint[2]!, y, what + " gradiente y0");
+                    Near((double)paint[4]!, y + h, what + " gradiente y1");
+                    CheckStop((JArray)paint[5], 0, l.Fill, what + " topo");
+                    CheckStop((JArray)paint[6], 1, l.FillBottom, what + " pé");
+                }
+                foreach (var b in new[] { fill, edge }) Near((double)b[9]!, l.Alpha, what + " alfa da caixa");
+                Near((double)text[8]!, l.Alpha, what + " alfa do texto");
                 CheckColor((JArray)edge[7], l.Border, what + " cor da borda");
                 CheckColor((JArray)text[7], l.Ink, what + " tinta");
                 StringAssert.Contains($" {l.FontSize}px 'DM Sans'", (string)text[4], what + " fonte");
@@ -137,12 +160,18 @@ namespace Glasswright.Core.Tests.Bench
                 }
                 else
                 {
-                    Near(x + w / 2, l.Position.x, what + " x");
+                    Near(x + w / 2, l.CenterX(w), what + " x");
                     Near(y + h / 2, l.Position.y, what + " y");
                     Assert.AreEqual("center", (string)text[5]);
-                    Near((double)text[2]!, l.Position.x, what + " x do texto");
+                    Near((double)text[2]!, l.CenterX(w), what + " x do texto");
                 }
             }
+        }
+
+        private static void CheckStop(JArray e, double offset, ArtColor c, string what)
+        {
+            Near((double)e[0]!, offset, what + " posição");
+            CheckColor(new JArray("c", e[1], e[2], e[3], e[4]), c, what);
         }
 
         private static void CheckColor(JArray e, ArtColor c, string what)

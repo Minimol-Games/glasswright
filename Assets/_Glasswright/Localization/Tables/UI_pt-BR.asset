@@ -106,6 +106,30 @@ MonoBehaviour:
     m_Localized: "solda firme \xB7 {0} pontos"
     m_Metadata:
       m_Items: []
+  - m_Id: 2532393860628480
+    m_Localized: "o ferro vai nas jun\xE7\xF5es marcadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393973874688
+    m_Localized: "segure, n\xE3o \xE9 clique"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068992
+    m_Localized: "pouca solda \xB7 segure mais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068993
+    m_Localized: "escorreu \xB7 solte antes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068994
+    m_Localized: "\u2713 limpa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068995
+    m_Localized: boa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
