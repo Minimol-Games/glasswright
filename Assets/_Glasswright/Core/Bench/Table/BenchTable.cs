@@ -878,9 +878,10 @@ namespace Glasswright.Core.Bench.Table
                 foreach (var p in middle.Concat(border).Take(_setup.DirtyCount))
                 {
                     var box = PieceSpriteLayout.ForPaths(glass, p.Shape.Paths, 1);
-                    var inside = DirtMask.InsideFor(new double4(box.X, box.Y, box.Width, box.Height),
-                        q => ContainsDesignPoint(p.Shape, q));
-                    p.Dirt = new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind);
+                    var bb = new double4(box.X, box.Y, box.Width, box.Height);
+                    var inside = DirtMask.InsideFor(bb, q => ContainsDesignPoint(p.Shape, q));
+                    p.Dirt = new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind,
+                        box: bb);
                 }
             }
         }
