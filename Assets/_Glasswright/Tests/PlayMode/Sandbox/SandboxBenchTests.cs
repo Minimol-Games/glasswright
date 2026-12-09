@@ -498,6 +498,31 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Assert.AreEqual(5, solder.Plan.Keys.Count(j => !j.Seated), "nenhuma junta fechou");
             AssertTarget(expected, _rig.Model, "na solda a mesa não se arrasta");
+
+            // Fecha as juntas soltando o ferro no meio da faixa dourada; a luz corre a rede e a camada pinta a rede
+            // acesa (HTML: _canvasJuntas em screen, recortado pelo círculo da luz).
+            start = Time.realtimeSinceStartupAsDouble;
+            while (solder.State == SolderState.Waiting && Time.realtimeSinceStartupAsDouble - start < 30)
+            {
+                var open = solder.OpenKeys.FirstOrDefault();
+                if (open == null || solder.Cascade != null || !solder.Press(open.Position))
+                {
+                    yield return null;
+                    continue;
+                }
+                var band = solder.Band(open);
+                while (solder.Held != null && solder.HeldTime / solder.Duration(open) < (band.x + band.y) / 2)
+                    yield return null;
+                solder.Release();
+                yield return null;
+            }
+            while (solder.State != SolderState.Light && Time.realtimeSinceStartupAsDouble - start < 30)
+                yield return null;
+            Assert.AreEqual(SolderState.Light, solder.State, "a luz corre a rede");
+            yield return null;
+            Assert.IsNotNull(layer.NetworkTexture, "o canvas da rede");
+            Assert.AreEqual(6, layer.NetworkIndexCount, "um quad da rede acesa");
+            Assert.AreEqual(3, layer.GetComponent<MeshFilter>().sharedMesh.subMeshCount, "formas, rede, formas");
         }
 
         [UnityTest]

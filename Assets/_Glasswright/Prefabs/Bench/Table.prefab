@@ -241,6 +241,8 @@ MeshRenderer:
   m_RendererPriority: 0
   m_Materials:
   - {fileID: 2100000, guid: a1fa58d81f6cfdf4597b3d7f53d38736, type: 2}
+  - {fileID: 2100000, guid: 38e2e42ccd2237c49b74f4351fa0c751, type: 2}
+  - {fileID: 2100000, guid: a1fa58d81f6cfdf4597b3d7f53d38736, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -277,6 +279,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableSolderLayer
   _filter: {fileID: 1051480237721533407}
+  _renderer: {fileID: 6862217580042510081}
   _reducedMotion: 1
 --- !u!1 &7997230467990919042
 GameObject:

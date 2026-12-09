@@ -23,5 +23,11 @@ namespace Glasswright.Core.Bench.Rendering
         /// fechada ou não (HTML: moveTo, lineTo…, closePath).
         /// </summary>
         Path,
+
+        /// <summary>
+        /// D06 · a rede acesa da solda (<c>SolderNetwork</c>), pintada em screen no seu retângulo e recortada pelo
+        /// círculo de centro <c>Center</c> e raio <c>Radii.x</c> (HTML: clip, drawImage do _canvasJuntas).
+        /// </summary>
+        NetworkLight,
     }
 }
