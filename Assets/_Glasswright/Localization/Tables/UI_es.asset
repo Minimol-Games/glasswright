@@ -74,6 +74,38 @@ MonoBehaviour:
     m_Localized: "Para repasar despu\xE9s: Herramientas de Ada, en la repisa del taller."
     m_Metadata:
       m_Items: []
+  - m_Id: 2526880087310336
+    m_Localized: Puntos {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167936
+    m_Localized: "mant\xE9n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167937
+    m_Localized: "manteniendo\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167938
+    m_Localized: suelta ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362240
+    m_Localized: te pasaste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362241
+    m_Localized: "soldadura de maestro \xB7 {0} de {0} gotas limpias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362242
+    m_Localized: "soldadura limpia \xB7 {0} de {1} gotas limpias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362243
+    m_Localized: "soldadura firme \xB7 {0} puntos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

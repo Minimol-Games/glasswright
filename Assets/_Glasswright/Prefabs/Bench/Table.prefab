@@ -280,6 +280,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableSolderLayer
   _filter: {fileID: 1051480237721533407}
   _renderer: {fileID: 6862217580042510081}
+  _rig: {fileID: 8956547097205977005}
   _reducedMotion: 1
 --- !u!1 &7997230467990919042
 GameObject:

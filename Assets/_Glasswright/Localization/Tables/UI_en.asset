@@ -74,6 +74,38 @@ MonoBehaviour:
     m_Localized: "To review later: Ada\u2019s Tools, on the workshop shelf."
     m_Metadata:
       m_Items: []
+  - m_Id: 2526880087310336
+    m_Localized: Joints {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167936
+    m_Localized: hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167937
+    m_Localized: "holding\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167938
+    m_Localized: release now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362240
+    m_Localized: too late
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362241
+    m_Localized: "master solder \xB7 {0} of {0} clean drops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362242
+    m_Localized: "clean solder \xB7 {0} of {1} clean drops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362243
+    m_Localized: "firm solder \xB7 {0} joints"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

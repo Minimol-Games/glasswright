@@ -74,6 +74,38 @@ MonoBehaviour:
     m_Localized: 'Para rever depois: Ferramentas da Ada, na prateleira da oficina.'
     m_Metadata:
       m_Items: []
+  - m_Id: 2526880087310336
+    m_Localized: Pontos {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167936
+    m_Localized: segure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167937
+    m_Localized: "segurando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167938
+    m_Localized: solte agora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362240
+    m_Localized: passou
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362241
+    m_Localized: "solda de mestre \xB7 {0} de {0} gotas limpas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362242
+    m_Localized: "solda limpa \xB7 {0} de {1} gotas limpas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362243
+    m_Localized: "solda firme \xB7 {0} pontos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
