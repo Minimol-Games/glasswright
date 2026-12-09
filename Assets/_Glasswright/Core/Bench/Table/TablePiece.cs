@@ -56,6 +56,30 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public double CleanGlow { get; internal set; }
 
+        /// <summary>
+        /// D03 · quanto falta do gesto de limpar por clique, em segundos desde o clique, ou null fora dele (HTML:
+        /// limpandoClique).
+        /// </summary>
+        public double? ClickCleaning { get; internal set; }
+
+        /// <summary>D03 · fora da mesa enquanto as sujas são limpas na bandeja: não aparece nem é pega (HTML: oculta).</summary>
+        public bool Hidden { get; internal set; }
+
+        /// <summary>D03 · foi para a bandeja de limpeza ao preparar a mesa, e fica nela até montar (HTML: naBandejaLimpeza).</summary>
+        public bool InCleaningTray { get; internal set; }
+
+        /// <summary>
+        /// D03 · a escala da peça solta, que segue <see cref="ScaleTarget"/> (HTML: escalaVis): as sujas aparecem maiores
+        /// na bandeja de limpeza. Vale no desenho, no clique e no pano; a encaixada é sempre 1.
+        /// </summary>
+        public double Scale { get; internal set; } = 1;
+
+        /// <summary>D03 · a escala para onde <see cref="Scale"/> vai (HTML: escalaAlvo).</summary>
+        public double ScaleTarget { get; internal set; } = 1;
+
+        /// <summary>A escala em que a peça é desenhada e tocada: 1 encaixada (HTML: enc ? 1 : escalaVis || 1).</summary>
+        public double ShownScale => Placed ? 1 : Scale;
+
         /// <summary>Ordem de empilhar: maior fica por cima (HTML: z).</summary>
         public int Z { get; internal set; }
 

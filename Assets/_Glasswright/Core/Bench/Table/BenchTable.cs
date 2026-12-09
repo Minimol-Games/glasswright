@@ -164,8 +164,8 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>As peças na mão: a pega e o resto do bloco dela (HTML: q.pecas).</summary>
         public IReadOnlyList<TablePiece> HeldPieces => _held;
 
-        /// <summary>Peças fora do lugar (HTML: soltas()).</summary>
-        public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed);
+        /// <summary>Peças fora do lugar e à vista (HTML: soltas(), sem as ocultas).</summary>
+        public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed && !p.Hidden);
 
         /// <summary>A rede de chumbo do corte de estrutura está toda no lugar (HTML: redeCompleta).</summary>
         public bool LeadNetworkComplete => Kind != CutKind.Structure || _pieces.All(p => !p.IsLead || p.Placed);
@@ -311,6 +311,46 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Põe a peça por cima das outras (HTML: z = ++zmax).</summary>
         public void BringToFront(TablePiece piece) => piece.Z = ++MaxZ;
+
+        /// <summary>
+        /// D03 · leva a peça solta a <paramref name="to"/> em <paramref name="duration"/> s depois de
+        /// <paramref name="delay"/> s (HTML: mover). Sem tweens até a Fase 4: chega por corte (<see cref="PieceMove"/>).
+        /// </summary>
+        public void Slide(TablePiece piece, double2 to, double duration = PieceMove.DefaultDuration, double delay = 0) =>
+            Move(piece, to, duration, delay);
+
+        /// <summary>D03 · quanto a escala da peça anda por segundo para o alvo (HTML: min(1, dt · 9)).</summary>
+        public const double ScaleRate = 9;
+
+        /// <summary>D03 · diferença em que a escala chega ao alvo (HTML: |escalaVis − alvo| &lt; ,005).</summary>
+        public const double ScaleSnap = .005;
+
+        /// <summary>
+        /// D03 · avança <paramref name="dt"/> s a escala das peças rumo ao alvo (HTML: atualizar, escalaVis += (alvo −
+        /// escalaVis) · min(1, dt · 9), direto com movimento reduzido).
+        /// </summary>
+        public void AdvanceScales(double dt)
+        {
+            foreach (var p in _pieces)
+            {
+                var target = p.ScaleTarget;
+                if (p.Scale == target) continue;
+                p.Scale = _setup.ReducedMotion ? target : p.Scale + (target - p.Scale) * math.min(1, dt * ScaleRate);
+                if (math.abs(p.Scale - target) < ScaleSnap) p.Scale = target;
+            }
+        }
+
+        /// <summary>
+        /// D03 · arruma em volta do tabuleiro as peças que saíram da bandeja de limpeza, na grade livre da casa (HTML:
+        /// y6, _layout(D, C2(semente ^ 99), zonas da casa, 1, true)).
+        /// </summary>
+        public void LayoutFromTray(IList<TablePiece> pieces)
+        {
+            Layout(pieces, new CutRandom(_setup.PieceSeed ^ TraySalt), TableScatter.WorldZones(HomeZoom, _setup,
+                Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile), true);
+        }
+
+        private const uint TraySalt = 99; // HTML: C2(n ^ 99)
 
         /// <summary>Leva a peça solta a <paramref name="position"/> (arrastar).</summary>
         public void MoveTo(TablePiece piece, double2 position)
@@ -495,7 +535,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public bool Contains(TablePiece piece, double2 world)
         {
-            var s = BoardScale;
+            var s = BoardScale * piece.ShownScale; // HTML: this.s · (enc ? 1 : escalaVis || 1)
             var at = piece.Placed ? piece.Target : piece.Position;
             double c = (world.x - at.x) / s, l = (world.y - at.y) / s;
             var d = -(piece.Placed ? 0 : piece.Rotation) * math.PI_DBL / 2;
@@ -529,7 +569,7 @@ namespace Glasswright.Core.Bench.Table
         {
             TablePiece best = null;
             foreach (var p in _pieces)
-                if (!p.Placed && (best == null || p.Z > best.Z) && Contains(p, world))
+                if (!p.Placed && !p.Hidden && (best == null || p.Z > best.Z) && Contains(p, world))
                     best = p;
             return best;
         }
@@ -739,7 +779,7 @@ namespace Glasswright.Core.Bench.Table
 
             var included = new HashSet<TablePiece>(pieces);
             foreach (var y in _pieces)
-                if (!included.Contains(y) && !y.Placed)
+                if (!included.Contains(y) && !y.Placed && !y.Hidden)
                     Mark(MaskOf(y), JsRound((y.Position.x - GridOriginX) / l),
                         JsRound((y.Position.y - GridOriginY) / l));
 

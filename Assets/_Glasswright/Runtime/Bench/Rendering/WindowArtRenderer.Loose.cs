@@ -115,6 +115,7 @@ namespace Glasswright.Bench.Rendering
                 }
 
                 var sprite = PieceSpriteLayout.For(glass, pieces[i], q);
+                var ps = s * piece.Scale; // D03 · HTML: n = this.s · escalaVis
                 draws.Clear();
                 LoosePieceDraws.Add(draws, piece, sprite, centers[i], s, q, art.Lit, camera);
                 foreach (var d in draws)
@@ -134,13 +135,15 @@ namespace Glasswright.Bench.Rendering
                             break;
                         case LooseSprite.Dirt:
                             masks.Add(piece.Dirt);
-                            mesh.Dirt(d, art.Meshes[i], centers[i], s, art.K, sprite, piece.Dirt, masks.Count - 1,
+                            mesh.Dirt(d, art.Meshes[i], centers[i], ps, art.K, sprite, piece.Dirt, masks.Count - 1,
                                 art.Lit);
                             break;
                         default:
-                            // Verso, brilho e brilho da peça limpa: os triângulos da peça, lidos da arte no lugar (p · k).
-                            mesh.Piece(d, art.Meshes[i], centers[i], s, art.K,
-                                d.Sprite == LooseSprite.Back ? SourceBack : SourceFront,
+                            // Verso, peça lisa, brilho e brilho da peça limpa: os triângulos da peça, lidos da arte no
+                            // lugar (p · k).
+                            mesh.Piece(d, art.Meshes[i], centers[i], ps, art.K,
+                                d.Sprite == LooseSprite.Back ? SourceBack :
+                                d.Sprite == LooseSprite.Front && d.Art == LooseArt.Unlit ? SourceFrontUnlit : SourceFront,
                                 d.Sprite == LooseSprite.Specular ? ModeSpecular : d.Additive ? ModeAdd : ModeOver);
                             break;
                     }

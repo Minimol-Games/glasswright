@@ -28,6 +28,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>De quanto em quanto tempo o traço confere as peças tocadas (HTML: K.t &gt; ,1).</summary>
         public const double StrokeCheckInterval = .1;
 
+        /// <summary>Duração do gesto de limpar por clique (HTML: limpandoClique / ,4).</summary>
+        public const double ClickCleanDuration = .4;
+
         /// <summary>Duração da limpeza rápida (HTML: _2, o2(t / ,8)).</summary>
         public const double QuickCleanDuration = .8;
 
@@ -63,12 +66,11 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>
         /// Onde o ponto <paramref name="world"/> (px da mesa) cai na caixa da peça, em frações da caixa (u, v), com a
-        /// peça girada e virada como está; a encaixada fica no alvo, sem giro nem verso. HTML: C7.localUV (com
-        /// escalaVis 1: a escala das soltas ainda não foi portada).
+        /// peça girada, virada e na escala em que está; a encaixada fica no alvo, sem giro nem verso. HTML: C7.localUV.
         /// </summary>
         public double2 LocalUv(TablePiece piece, double2 world)
         {
-            var r = Table.BoardScale;
+            var r = Table.BoardScale * piece.ShownScale;
             var at = piece.Placed ? piece.Target : piece.Position;
             double n = (world.x - at.x) / r, c = (world.y - at.y) / r;
             var l = -(piece.Placed ? 0 : piece.Rotation) * math.PI_DBL / 2;
@@ -101,7 +103,7 @@ namespace Glasswright.Core.Bench.Table
                 foreach (var p in Table.Pieces)
                 {
                     var dirt = p.Dirt;
-                    if (dirt == null || dirt.Clean) continue;
+                    if (dirt == null || dirt.Clean || p.Hidden) continue;
                     var bb = dirt.Box;
                     var reach = math.max(bb.z, bb.w) * s * .7 + Radius;
                     var pos = p.Placed ? p.Target : p.Position;
@@ -151,6 +153,16 @@ namespace Glasswright.Core.Bench.Table
             PieceCleaned?.Invoke(piece);
         }
 
+        /// <summary>
+        /// Começa o gesto de limpar por clique na peça: ela se limpa sozinha em ,4 s (HTML: limpandoClique = 0, com
+        /// acesso.gestos_clique).
+        /// </summary>
+        public void StartClickClean(TablePiece piece)
+        {
+            if (piece?.Dirt == null || piece.Dirt.Clean) return;
+            piece.ClickCleaning = 0;
+        }
+
         /// <summary>Começa um traço do pano no ponto <paramref name="at"/> (HTML: K = {…}, l0(D, null)).</summary>
         public void BeginStroke(double2 at)
         {
@@ -186,7 +198,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public bool StartQuickClean()
         {
-            var dirty = Table.Pieces.Where(p => p.Dirt != null && !p.Dirt.Clean).ToList();
+            var dirty = Table.Pieces.Where(p => p.Dirt != null && !p.Dirt.Clean && !p.Hidden).ToList();
             if (dirty.Count == 0) return false;
             _quick = dirty;
             _quickTime = 0;
@@ -195,8 +207,8 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>
         /// Avança <paramref name="dt"/> segundos, na ordem do laço da bancada: seca cada máscara e apaga o brilho das
-        /// limpas, avança a limpeza rápida e, no traço, confere as tocadas a cada ,1 s (HTML: suja.atualizar,
-        /// limpaBrilho, _2 e K.t).
+        /// limpas, avança o gesto por clique, a limpeza rápida e, no traço, confere as tocadas a cada ,1 s (HTML:
+        /// suja.atualizar, limpaBrilho, limpandoClique, _2 e K.t).
         /// </summary>
         public void Update(double dt)
         {
@@ -204,6 +216,17 @@ namespace Glasswright.Core.Bench.Table
             {
                 p.Dirt?.Update(dt);
                 if (p.CleanGlow > 0) p.CleanGlow = math.max(0, p.CleanGlow - dt * CleanGlowFade);
+                if (p.ClickCleaning is double click)
+                {
+                    click += dt;
+                    p.ClickCleaning = click;
+                    p.Dirt?.Sweep(click / ClickCleanDuration);
+                    if (click >= ClickCleanDuration)
+                    {
+                        p.ClickCleaning = null;
+                        Clean(p);
+                    }
+                }
             }
             if (_quick != null)
             {
