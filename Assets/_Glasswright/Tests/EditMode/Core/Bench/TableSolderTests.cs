@@ -211,6 +211,16 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(expected, TableSolder.SealFor(clean, keys));
         }
 
+        [TestCase(-1, false)]
+        [TestCase(0, false)]
+        [TestCase(3.3, false)]
+        [TestCase(3.31, true)]
+        public void Due_AfterTheWindowMoment_StartsTheSolder(double completeTime, bool expected)
+        {
+            // HTML: o passo do montar com completo, m2 > (__gw103jan ? 3,4 : 2,1) e o momento de janela de 3,3 s.
+            Assert.AreEqual(expected, TableSolder.Due(completeTime));
+        }
+
         [Test]
         public void Tutorial_FirstSeat_RaisesTutorialFinished()
         {

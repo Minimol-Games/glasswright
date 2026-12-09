@@ -18,6 +18,12 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public static readonly double2 IronHome = TableLayout.Board.xy + TableLayout.Board.zw + new double2(78, -150);
 
+        /// <summary>
+        /// Quanto a mesa completa espera antes de passar a soldar: o momento de janela (HTML: o passo do montar com
+        /// completo, m2 &gt; (__gw103jan ? 3,4 : 2,1), e o gw103_janela solta o __gw103jan aos 3,3 s).
+        /// </summary>
+        public const double StartDelay = 3.3;
+
         // HTML: _gwPerto, raio de 30 px em volta da junta.
         private const double PickRadius = 30;
 
@@ -154,6 +160,11 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>A faixa dourada desta junta, que alarga com os erros dela (HTML: _gwFaixa).</summary>
         public double2 Band(SolderJoint joint) => SolderMeter.Band(_gestureTime, TutorialActive, joint.Errors);
+
+        /// <summary>
+        /// A mesa completa há <paramref name="completeTime"/> s já passa a soldar (HTML: ca); negativo é incompleta.
+        /// </summary>
+        public static bool Due(double completeTime) => completeTime > StartDelay;
 
         /// <summary>
         /// O selo pelas gotas limpas: todas, mestre; 70% ou mais, limpa; senão, firme (HTML: _terminar, gwSelo).
