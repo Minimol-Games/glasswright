@@ -11,8 +11,9 @@ namespace Glasswright.Core.Bench.Table
     public readonly struct LoosePiece
     {
         public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false,
-            double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1)
+            double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1, bool placed = false)
         {
+            Placed = placed;
             Scale = scale;
             Dirt = dirt;
             CleanGlow = cleanGlow;
@@ -46,6 +47,12 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D03 · a sujeira da peça, ou null se ela nunca esteve suja (HTML: peca.suja).</summary>
         public DirtMask Dirt { get; }
+
+        /// <summary>
+        /// D03 · encaixada mas ainda suja (ou úmida): fora da camada do vidro, desenhada sozinha no alvo, lisa, com a
+        /// sujeira por cima (HTML: desenhar, as enc com suja não limpa ou ativa). <see cref="Position"/> é o alvo.
+        /// </summary>
+        public bool Placed { get; }
 
         /// <summary>D03 · a escala da peça (HTML: escalaVis): maior na bandeja de limpeza.</summary>
         public double Scale { get; }

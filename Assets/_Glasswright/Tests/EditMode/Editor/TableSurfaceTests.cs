@@ -200,10 +200,13 @@ namespace Glasswright.Editor.Tests
         [TestCase("v04-fuligem-apagada")]
         [TestCase("v01-cera")]
         [TestCase("v06-sal-musgo-poeira")]
+        [TestCase("v04-encaixadas")]
+        [TestCase("v04-encaixadas-apagada")]
         public void Render_DirtyPieces_MatchesDesenhar(string name)
         {
             // Tests/Golden/bench-dirt-frames: peças sujas soltas no tabuleiro, esfregadas, úmidas, com o brilho da célula
-            // limpa e uma recém-limpa acesa, pelo roteiro do golden repetido nas máscaras (D03).
+            // limpa e uma recém-limpa acesa, pelo roteiro do golden repetido nas máscaras (D03). Nos casos "encaixadas",
+            // as sujas no alvo ficam fora da camada do vidro e são desenhadas sozinhas, antes das soltas.
             var c = ((JArray)Golden.File("bench-dirt-frames")["cases"]!).First(t => (string)t["name"]! == name);
             var cam = c["cam"]!;
             var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
@@ -233,7 +236,8 @@ namespace Glasswright.Editor.Tests
                             break;
                     }
                 }
-                return (mask, glow: (double)d["glow"]!);
+                return (mask, glow: (double)d["glow"]!, placed: (bool?)d["placed"] ?? false,
+                    at: d["x"] != null ? new double2((double)d["x"]!, (double)d["y"]!) : default);
             });
             var root = PrefabUtility.LoadPrefabContents(PrefabPath);
             var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
@@ -248,13 +252,20 @@ namespace Glasswright.Editor.Tests
                 surface.TableLight = (float)c["light"]!;
                 surface.FixedQuality = (double)c["quality"]!;
                 surface.Show(glass, CutKind.Classic, cut.Pieces);
-                surface.SetLoose(((JArray)c["loose"]!).Select(l =>
+                if (c["placed"] is JArray placed)
+                    foreach (var i in placed) surface.Place((int)i);
+                // Como o desenhar do HTML: a encaixada limpa e seca volta à camada do vidro.
+                foreach (var d in dirt.Where(d => d.Value.placed && d.Value.mask.Clean && !d.Value.mask.Active))
+                    surface.Place(d.Key);
+                var placedDirty = dirt.Where(d => d.Value.placed && (!d.Value.mask.Clean || d.Value.mask.Active)).Select(d => new LoosePiece(d.Key, d.Value.at, 0,
+                    false, dirt: d.Value.mask, cleanGlow: d.Value.glow, placed: true));
+                surface.SetLoose(placedDirty.Concat(((JArray)c["loose"]!).Select(l =>
                 {
                     var i = (int)l[0]!;
                     var has = dirt.TryGetValue(i, out var d);
                     return new LoosePiece(i, new double2((double)l[1]!, (double)l[2]!), (double)l[3]!, (int)l[4]! == 1,
                         dirt: has ? d.mask : null, cleanGlow: has ? d.glow : 0);
-                }));
+                })).ToList());
                 var camera = rig.Camera;
                 camera.scene = root.scene;
                 camera.targetTexture = rt;
@@ -267,11 +278,18 @@ namespace Glasswright.Editor.Tests
                 expected.LoadImage(File.ReadAllBytes($"{DirtGoldenDir}/{name}.png"));
                 // Só o miolo do tabuleiro, onde estão as sujas: no quadro inteiro a sujeira pesa pouco na média.
                 var actual = Read(rt);
-                var expectedArea = Crop(expected, DirtArea);
-                var actualArea = Crop(actual, DirtArea);
+                var area = c["crop"] is JArray k
+                    ? new RectInt((int)k[0]!, (int)k[1]!, (int)k[2]!, (int)k[3]!)
+                    : DirtArea;
+                var expectedArea = Crop(expected, area);
+                var actualArea = Crop(actual, area);
                 Object.DestroyImmediate(expected);
                 Object.DestroyImmediate(actual);
-                ArtComparison.AssertClose(expectedArea, actualArea, name, DirtMaxMeanDifference, DirtMinCloseFraction);
+                // Com a camada do vidro encaixado no recorte, a tolerância é a das peças (bordas da camada).
+                var withLayer = c["placed"] != null;
+                ArtComparison.AssertClose(expectedArea, actualArea, name,
+                    withLayer ? PiecesMaxMeanDifference : DirtMaxMeanDifference,
+                    withLayer ? PiecesMinCloseFraction : DirtMinCloseFraction);
             }
             finally
             {

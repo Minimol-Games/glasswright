@@ -63,6 +63,16 @@ namespace Glasswright.Core.Bench.Table
             var pos = piece.Position;
             var angle = piece.Angle;
             var b = piece.Fade; // HTML: _desenharPeca, globalAlpha = b em todos os passos
+            // D03 · HTML: _desenharPeca da enc: no alvo, sem giro, verso nem gwRelPeca/cvSolta/gwBrilho; a arte acesa
+            // (ftq_imgPeca dá a acesa à enc) ou a apagada, a sujeira e o brilho da recém-limpa.
+            if (piece.Placed && !piece.IsLead)
+            {
+                into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, 0, false, box, b,
+                    false));
+                AddDirt(into, piece, box, b);
+                return;
+            }
+
             if (piece.IsLead)
             {
                 into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
