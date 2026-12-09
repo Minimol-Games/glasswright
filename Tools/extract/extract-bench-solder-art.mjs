@@ -3,14 +3,17 @@
 // sobre um contexto 2D falso que grava cada fill e stroke: o caminho (arcos, elipses, linhas e retângulos de cantos
 // redondos), a transformação (translate e rotate, a do ferro), a tinta (cor ou gradiente radial), o globalAlpha, a
 // largura do traço e a mistura (source-over ou lighter). Entram a base, o ferro e o vapor (_desenharBase,
-// _desenharFerro, _vapor). Fica de fora o que é de outra fatia: a fumaça (_ftxFumos), os chips (_gwChips), os rótulos
-// com texto (o "Pontos k de n" e o do medidor: caminhos desenhados com a fonte ligada, ou com rect, e fillText) e a luz
-// que corre a rede (_canvasJuntas, desenhada por drawImage num recorte). Nunca editar a saída à mão (CONVENCOES §11).
+// _desenharFerro, _vapor) e a rede acesa pela luz: o drawImage do _canvasJuntas em screen, recortado pelo círculo
+// da luz, e o próprio _canvasJuntas (os caminhos do Path2D e cada stroke, espiados no canvas real). Fica de fora o que é
+// de outra fatia: a fumaça (_ftxFumos), os chips (_gwChips) e os rótulos com texto (o "Pontos k de n" e o do medidor:
+// caminhos desenhados com a fonte ligada, ou com rect, e fillText). Nunca editar a saída à mão (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
-//   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, steps: [ { op, x, y,
-//   n, draw } ] } ] }; draw: [ [tipo, mistura, alfa, largura, tinta, caminho, matriz?] ], tipo "f" (fill) ou "s" (stroke),
-//   mistura 0 (source-over) ou 1 (lighter); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
+//   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, network, steps: [
+//   { op, x, y, n, draw } ] } ] }; network = { pad, q, width, height, strokes: [ [largura, cor, filtro, junção, ponta] ],
+//   paths: [ [ [x, y]… ] ], closed: [bool] } (o canvas da rede, em px da mesa); draw: [ [tipo, mistura, alfa, largura,
+//   tinta, caminho, matriz?] ], tipo "f" (fill), "s" (stroke) ou "i" (drawImage da rede: tinta ["img", x, y, w, h] e
+//   caminho o do recorte), mistura 0 (source-over), 1 (lighter) ou 2 (screen); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
 //   caminho [ ["arc", x, y, r, a0, a1] | ["ellipse", x, y, rx, ry, rot, a0, a1] | ["move", x, y] | ["line", x, y] |
 //   ["rrect", x, y, w, h, r] | ["close"] ], nas coordenadas locais; matriz [a, b, c, d, e, f] da transformação, só
 //   quando não é a identidade.
@@ -92,7 +95,7 @@ const { browser, bench } = await openGame({ patchHtml: expose });
 try {
   const cases = [];
   for (const c of CASES) {
-    const { pieces, steps } = await bench.evaluate(({ c, dt }) => {
+    const { pieces, steps, network } = await bench.evaluate(({ c, dt }) => {
       const X = window.__gwX;
       X.R.movReduzido = !!c.reduced;
       X.R.baixoConsumo = false;
@@ -109,7 +112,21 @@ try {
       const g = v._gwInit();
       // O que é de outra fatia não desenha.
       for (const k of ["_ftxFumos", "_gwChips"]) v[k] = () => {};
-      v._canvasJuntas = () => ({ pad: 0, width: 1, height: 1 });
+      // O canvas da rede, feito uma vez pelo _canvasJuntas real, com o Path2D e o stroke espiados.
+      const P = Path2D.prototype, C = CanvasRenderingContext2D.prototype;
+      const saved = { m: P.moveTo, l: P.lineTo, c: P.closePath, s: C.stroke };
+      const netPaths = [], netStrokes = [];
+      P.moveTo = function (x, y) { netPaths.push({ pts: [[x, y]], closed: false }); return saved.m.call(this, x, y); };
+      P.lineTo = function (x, y) { netPaths.at(-1).pts.push([x, y]); return saved.l.call(this, x, y); };
+      P.closePath = function () { netPaths.at(-1).closed = true; return saved.c.call(this); };
+      C.stroke = function (...a) {
+        netStrokes.push([this.lineWidth, this.strokeStyle, this.filter, this.lineJoin, this.lineCap]);
+        return saved.s.apply(this, a);
+      };
+      // Fora da tela o q da mesa é 0 (canvas 1 × 1); 1,5 exercita o ceil do tamanho do canvas.
+      m.q = 1.5;
+      let net;
+      try { net = v._canvasJuntas(); } finally { P.moveTo = saved.m; P.lineTo = saved.l; P.closePath = saved.c; C.stroke = saved.s; }
 
       // O contexto falso: guarda o estado do canvas e grava cada fill/stroke com o caminho atual.
       const color = (s) => {
@@ -128,20 +145,21 @@ try {
         let st = { globalAlpha: 1, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1,
           globalCompositeOperation: "source-over", lineCap: "butt", font: "", textAlign: "", textBaseline: "" };
         const stack = [];
-        let path = [], label = false, clipped = 0, m = [1, 0, 0, 1, 0, 0];
+        let path = [], label = false, clipped = 0, clip = null, m = [1, 0, 0, 1, 0, 0];
         const draws = [];
+        const blend = () => ({ lighter: 1, screen: 2 })[st.globalCompositeOperation] || 0;
         const rec = (kind) => {
           if (label || clipped) return;
-          const d = [kind, st.globalCompositeOperation === "lighter" ? 1 : 0, st.globalAlpha,
+          const d = [kind, blend(), st.globalAlpha,
             kind === "s" ? st.lineWidth : 0, paint(kind === "f" ? st.fillStyle : st.strokeStyle), path.slice()];
           if (m.join() !== "1,0,0,1,0,0") d.push(m.slice());
           draws.push(d);
         };
         const ctx = {
-          save() { stack.push({ ...st, clipped, m: m.slice() }); },
+          save() { stack.push({ ...st, clipped, clip, m: m.slice() }); },
           restore() {
             const s = stack.pop();
-            if (s) { clipped = s.clipped; m = s.m; delete s.clipped; delete s.m; st = s; }
+            if (s) { clipped = s.clipped; clip = s.clip; m = s.m; delete s.clipped; delete s.clip; delete s.m; st = s; }
           },
           translate(x, y) { m[4] += m[0] * x + m[2] * y; m[5] += m[1] * x + m[3] * y; },
           rotate(r) {
@@ -159,8 +177,10 @@ try {
           rect() { label = true; },
           fill() { rec("f"); },
           stroke() { rec("s"); },
-          clip() { clipped = 1; },
-          drawImage() {},
+          clip() { clipped = 1; clip = path.slice(); },
+          drawImage(img, x, y, w, h) {
+            if (img === net) draws.push(["i", blend(), st.globalAlpha, 0, ["img", x, y, w, h], clip || []]);
+          },
           fillText() {},
           strokeText() {},
           measureText(t) { return { width: String(t).length * 9 }; },
@@ -191,14 +211,16 @@ try {
         out.push(step);
       }
       root.remove();
-      return { pieces: m.pecas.length, steps: out };
+      return { pieces: m.pecas.length, steps: out, network: { pad: net.pad, q: m.q, width: net.width,
+        height: net.height, strokes: netStrokes, paths: netPaths.map((p) => p.pts), closed: netPaths.map((p) => p.closed) } };
     }, { c, dt: DT });
-    const rp = (p) => p[0] === "c" ? ["c", ...p.slice(1).map(r6)]
+    const rp = (p) => p[0] === "c" ? ["c", ...p.slice(1).map(r6)] : p[0] === "img" ? ["img", ...p.slice(1).map(r6)]
       : ["r", ...p.slice(1, 7).map(r6), ...p.slice(7).map((s) => s.map(r6))];
     const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)]),
       ...(d[6] ? [d[6].map(r6)] : [])];
     cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, pieces, short: !!c.short, mode: c.mode,
       click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced,
+      network: { ...network, paths: network.paths.map((p) => p.map((q) => q.map(r6))) },
       steps: steps.map((s) => ({ op: s.op, x: s.x == null ? undefined : r6(s.x), y: s.y == null ? undefined : r6(s.y),
         n: s.n, draw: s.draw.map(rd) })) });
     const total = steps.reduce((a, s) => a + s.draw.length, 0);

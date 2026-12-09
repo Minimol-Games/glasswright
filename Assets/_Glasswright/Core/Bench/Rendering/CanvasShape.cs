@@ -65,6 +65,14 @@ namespace Glasswright.Core.Bench.Rendering
             new CanvasShape(CanvasShapeKind.Path, default, default, 0, default, default, width > 0, width, paint, alpha,
                 false, 0, start, count, closed);
 
+        /// <summary>
+        /// A rede acesa da solda, em screen, recortada pelo círculo de <paramref name="center"/> e
+        /// <paramref name="radius"/> (HTML: globalCompositeOperation = "screen", arc, clip, drawImage).
+        /// </summary>
+        public static CanvasShape NetworkLight(double2 center, double radius, double alpha) =>
+            new CanvasShape(CanvasShapeKind.NetworkLight, center, new double2(radius, radius), 0, default, default,
+                false, 0, default, alpha, false);
+
         public CanvasShapeKind Kind { get; }
 
         /// <summary>O raio dos cantos do retângulo.</summary>

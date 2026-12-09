@@ -38,6 +38,7 @@ namespace Glasswright.Core.Tests.Bench
             var solder = new TableSolder(plan, (string)c["mode"] == "automatica", (bool)c["click"]!,
                 (bool)c["tutorial"]!, GestureTime.Normal);
             var reduced = (bool)c["reduced"]!;
+            var q = (double)c["network"]!["q"]!;
             var shapes = new List<CanvasShape>();
             var points = new List<double2>();
             var steps = (JArray)c["steps"]!;
@@ -64,15 +65,85 @@ namespace Glasswright.Core.Tests.Bench
                 var draw = (JArray)s["draw"]!;
                 var at = $"passo {i} ({s["op"]})";
                 Assert.AreEqual(draw.Count, shapes.Count, at + " formas: " + string.Join(" | ", shapes.Select(x => x.ToString())));
-                for (var k = 0; k < draw.Count; k++) Check((JArray)draw[k], shapes[k], points, $"{at} forma {k}");
+                for (var k = 0; k < draw.Count; k++) Check((JArray)draw[k], shapes[k], points, q, $"{at} forma {k}");
             }
         }
 
         private static void Near(double expected, double actual, string what) =>
             Assert.AreEqual(expected, actual, Tolerance, what);
 
-        private static void Check(JArray e, CanvasShape a, List<double2> points, string at)
+        [TestCaseSource(nameof(Cases))]
+        public void Network(string name)
         {
+            // HTML: _canvasJuntas, os caminhos do Path2D e cada stroke, espiados no canvas real.
+            var c = (JObject)((JArray)GoldenFile["cases"]!).First(t => (string)t["name"] == name);
+            var glass = HtmlWindows.Get((string)c["window"]);
+            var n = (JObject)c["network"]!;
+            var q = (double)n["q"]!;
+            Assert.AreEqual((double)n["pad"]!, SolderNetwork.Pad, "margem");
+            var size = SolderNetwork.CanvasSize(q);
+            Assert.AreEqual((int)n["width"]!, size.x, "largura do canvas");
+            Assert.AreEqual((int)n["height"]!, size.y, "altura do canvas");
+
+            var strokes = (JArray)n["strokes"]!;
+            Assert.AreEqual(2, strokes.Count, "dois traços");
+            CheckNetworkStroke((JArray)strokes[0], SolderNetwork.GlowWidth(glass), SolderNetwork.GlowColor,
+                $"blur({SolderNetwork.Blur}px)", "brilho");
+            CheckNetworkStroke((JArray)strokes[1], SolderNetwork.LineWidth(glass), SolderNetwork.LineColor, "none",
+                "fio");
+
+            var paths = SolderNetwork.Paths(glass);
+            var expected = (JArray)n["paths"]!;
+            Assert.AreEqual(expected.Count, paths.Count, "caminhos");
+            Assert.IsTrue(((JArray)n["closed"]!).All(x => (bool)x), "todos fechados");
+            for (var i = 0; i < paths.Count; i++)
+            {
+                var e = (JArray)expected[i];
+                Assert.AreEqual(e.Count, paths[i].Length, $"caminho {i} pontos");
+                for (var k = 0; k < e.Count; k++)
+                {
+                    Near((double)e[k][0]!, paths[i][k].x, $"caminho {i} ponto {k} x");
+                    Near((double)e[k][1]!, paths[i][k].y, $"caminho {i} ponto {k} y");
+                }
+            }
+        }
+
+        // O canvas guarda o lineWidth em float.
+        private static void CheckNetworkStroke(JArray e, double width, ArtColor color, string filter, string what)
+        {
+            Assert.AreEqual((double)e[0]!, width, 1e-5 * math.max(1, width), what + " largura");
+            var parts = ((string)e[1]!).Replace("rgba(", "").Replace(")", "").Split(',')
+                .Select(x => double.Parse(x, System.Globalization.CultureInfo.InvariantCulture)).ToArray();
+            Near(parts[0], color.R, what + " r");
+            Near(parts[1], color.G, what + " g");
+            Near(parts[2], color.B, what + " b");
+            Near(parts[3], color.A, what + " a");
+            Assert.AreEqual(filter, (string)e[2], what + " filtro");
+            Assert.AreEqual("round", (string)e[3], what + " junção");
+            Assert.AreEqual("round", (string)e[4], what + " ponta");
+        }
+
+        private static void Check(JArray e, CanvasShape a, List<double2> points, double q, string at)
+        {
+            if ((string)e[0] == "i")
+            {
+                // A rede acesa: screen, no retângulo do canvas, recortada pelo círculo da luz.
+                Assert.AreEqual(CanvasShapeKind.NetworkLight, a.Kind, at + " tipo");
+                Assert.AreEqual(2, (int)e[1]!, at + " screen");
+                Near((double)e[2]!, a.Alpha, at + " alfa");
+                var img = (JArray)e[4]!;
+                var rect = SolderNetwork.Rect(q);
+                Near((double)img[1]!, rect.x, at + " x");
+                Near((double)img[2]!, rect.y, at + " y");
+                Near((double)img[3]!, rect.z, at + " w");
+                Near((double)img[4]!, rect.w, at + " h");
+                var clip = (JArray)((JArray)e[5]!)[0];
+                Assert.AreEqual("arc", (string)clip[0]);
+                Near((double)clip[1]!, a.Center.x, at + " cx");
+                Near((double)clip[2]!, a.Center.y, at + " cy");
+                Near((double)clip[3]!, a.Radii.x, at + " r");
+                return;
+            }
             Assert.AreEqual((string)e[0] == "s", a.Stroke, at + " fill/stroke");
             Assert.AreEqual((int)e[1]! == 1, a.Lighter, at + " lighter");
             Near((double)e[2]!, a.Alpha, at + " alfa");
@@ -134,9 +205,9 @@ namespace Glasswright.Core.Tests.Bench
                     Assert.AreEqual(n, a.PointCount, at + " pontos");
                     for (var k = 0; k < n; k++)
                     {
-                        var q = World((double)path[k][1]!, (double)path[k][2]!);
-                        NearT(q.x, points[a.PointStart + k].x, $"{at} ponto {k} x");
-                        NearT(q.y, points[a.PointStart + k].y, $"{at} ponto {k} y");
+                        var pt = World((double)path[k][1]!, (double)path[k][2]!);
+                        NearT(pt.x, points[a.PointStart + k].x, $"{at} ponto {k} x");
+                        NearT(pt.y, points[a.PointStart + k].y, $"{at} ponto {k} y");
                     }
                     break;
                 }

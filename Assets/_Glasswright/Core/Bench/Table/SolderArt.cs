@@ -11,8 +11,9 @@ namespace Glasswright.Core.Bench.Table
     /// em volta das gotas (_gwPo), as marcas das juntas abertas com o pulso da mais perto, as gotas que assentam quentes
     /// e esfriam (_gwGota), a gota que cresce com o ferro seguro e escorre, as que falharam e caem, as do resto, a base
     /// com a mola (_desenharBase), o ferro (_desenharFerro) e o vapor (_vapor), o brilho da ponta do ferro, o medidor da
-    /// volta com a faixa dourada (_gwMedidor) e o anel da luz que corre a rede. Ficam de fora a fumaça, os chips e os
-    /// rótulos com texto (o "Pontos k de n" e o do medidor), e a rede acesa pela luz (_canvasJuntas).
+    /// volta com a faixa dourada (_gwMedidor), a rede acesa pela luz (_canvasJuntas, ver <see cref="SolderNetwork"/>) e o
+    /// anel da luz que corre a rede. Ficam de fora a fumaça, os chips e os rótulos com texto (o "Pontos k de n" e o do
+    /// medidor).
     /// </summary>
     public static class SolderArt
     {
@@ -165,6 +166,18 @@ namespace Glasswright.Core.Bench.Table
 
             if (!end && al > 0 && meterJoint != null)
                 Meter(into, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r);
+
+            if (end)
+            {
+                // A rede acesa (SolderNetwork) dentro do círculo da luz, que cresce da última chave; no fim, cheia e
+                // sumindo em 1,2 s.
+                var bb = state == SolderState.End ? 1 : GlassBox.Ease(solder.Light);
+                var c = solder.LightCenter ?? TableLayout.Board.xy + TableLayout.Board.zw / 2;
+                var alpha = state == SolderState.End
+                    ? math.max(0, .35 * (1 - (solder.EndTime ?? 0) / 1.2))
+                    : .62 - .27 * bb;
+                into.Add(CanvasShape.NetworkLight(c, math.max(1, 1300 * bb), alpha));
+            }
 
             // O anel da luz que corre a rede a partir da última chave.
             if (state == SolderState.Light)
