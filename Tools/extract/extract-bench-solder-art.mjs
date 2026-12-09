@@ -1,16 +1,19 @@
 // Extrai da bancada do HTML montado o desenho da solda (D06): dirige a solda REAL (new V7 com o GWSoldaInstall) sobre
 // a mesa real (new C7) por roteiros, como o extract-bench-solder-gesture, e depois de cada passo chama o desenhar dela
-// sobre um contexto 2D falso que grava cada fill e stroke: o caminho (arcos, elipses e linhas), a tinta (cor ou
-// gradiente radial), o globalAlpha, a largura do traço e a mistura (source-over ou lighter). Fica de fora o que é de
-// outra fatia: o ferro, a base e o vapor (_desenharBase, _desenharFerro, _vapor), a fumaça (_ftxFumos), os chips
-// (_gwChips), os rótulos com texto (o "Pontos k de n" e o do medidor: caminhos com roundRect/rect e fillText) e a luz
+// sobre um contexto 2D falso que grava cada fill e stroke: o caminho (arcos, elipses, linhas e retângulos de cantos
+// redondos), a transformação (translate e rotate, a do ferro), a tinta (cor ou gradiente radial), o globalAlpha, a
+// largura do traço e a mistura (source-over ou lighter). Entram a base, o ferro e o vapor (_desenharBase,
+// _desenharFerro, _vapor). Fica de fora o que é de outra fatia: a fumaça (_ftxFumos), os chips (_gwChips), os rótulos
+// com texto (o "Pontos k de n" e o do medidor: caminhos desenhados com a fonte ligada, ou com rect, e fillText) e a luz
 // que corre a rede (_canvasJuntas, desenhada por drawImage num recorte). Nunca editar a saída à mão (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
 //   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, steps: [ { op, x, y,
-//   n, draw } ] } ] }; draw: [ [tipo, mistura, alfa, largura, tinta, caminho] ], tipo "f" (fill) ou "s" (stroke),
+//   n, draw } ] } ] }; draw: [ [tipo, mistura, alfa, largura, tinta, caminho, matriz?] ], tipo "f" (fill) ou "s" (stroke),
 //   mistura 0 (source-over) ou 1 (lighter); tinta ["c", r, g, b, a] ou ["r", x0, y0, r0, x1, y1, r1, [o, r, g, b, a]…];
-//   caminho [ ["arc", x, y, r, a0, a1] | ["ellipse", x, y, rx, ry, rot, a0, a1] | ["move", x, y] | ["line", x, y] ].
+//   caminho [ ["arc", x, y, r, a0, a1] | ["ellipse", x, y, rx, ry, rot, a0, a1] | ["move", x, y] | ["line", x, y] |
+//   ["rrect", x, y, w, h, r] | ["close"] ], nas coordenadas locais; matriz [a, b, c, d, e, f] da transformação, só
+//   quando não é a identidade.
 //
 // Uso: node extract-bench-solder-art.mjs   (GW_BROWSER para escolher o navegador)
 import { resolve } from "node:path";
@@ -18,7 +21,8 @@ import { openGame, repoRoot } from "./lib/game.mjs";
 import { writeJson } from "./lib/write.mjs";
 
 const goldenOut = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden", "bench-solder-art.json");
-const SRC = "bancada · V7 com GWSoldaInstall (desenhar, _gwGota, _gwPo, _gwMedidor) sobre new C7, quadros de 1/60 s, " +
+const SRC = "bancada · V7 com GWSoldaInstall (desenhar, _gwGota, _gwPo, _gwMedidor, _desenharBase, _desenharFerro, " +
+  "_vapor) sobre new C7, quadros de 1/60 s, " +
   "contexto 2D falso";
 const DT = 1 / 60;
 
@@ -104,7 +108,7 @@ try {
       const v = new X.V7(m, { curto: !!c.short, modo: c.mode, clique: !!c.click, aoFim: () => {} });
       const g = v._gwInit();
       // O que é de outra fatia não desenha.
-      for (const k of ["_desenharBase", "_desenharFerro", "_vapor", "_ftxFumos", "_gwChips"]) v[k] = () => {};
+      for (const k of ["_ftxFumos", "_gwChips"]) v[k] = () => {};
       v._canvasJuntas = () => ({ pad: 0, width: 1, height: 1 });
 
       // O contexto falso: guarda o estado do canvas e grava cada fill/stroke com o caminho atual.
@@ -124,22 +128,34 @@ try {
         let st = { globalAlpha: 1, fillStyle: "#000", strokeStyle: "#000", lineWidth: 1,
           globalCompositeOperation: "source-over", lineCap: "butt", font: "", textAlign: "", textBaseline: "" };
         const stack = [];
-        let path = [], label = false, clipped = 0;
+        let path = [], label = false, clipped = 0, m = [1, 0, 0, 1, 0, 0];
         const draws = [];
         const rec = (kind) => {
           if (label || clipped) return;
-          draws.push([kind, st.globalCompositeOperation === "lighter" ? 1 : 0, st.globalAlpha,
-            kind === "s" ? st.lineWidth : 0, paint(kind === "f" ? st.fillStyle : st.strokeStyle), path.slice()]);
+          const d = [kind, st.globalCompositeOperation === "lighter" ? 1 : 0, st.globalAlpha,
+            kind === "s" ? st.lineWidth : 0, paint(kind === "f" ? st.fillStyle : st.strokeStyle), path.slice()];
+          if (m.join() !== "1,0,0,1,0,0") d.push(m.slice());
+          draws.push(d);
         };
         const ctx = {
-          save() { stack.push({ ...st, clipped }); },
-          restore() { const s = stack.pop(); if (s) { clipped = s.clipped; delete s.clipped; st = s; } },
+          save() { stack.push({ ...st, clipped, m: m.slice() }); },
+          restore() {
+            const s = stack.pop();
+            if (s) { clipped = s.clipped; m = s.m; delete s.clipped; delete s.m; st = s; }
+          },
+          translate(x, y) { m[4] += m[0] * x + m[2] * y; m[5] += m[1] * x + m[3] * y; },
+          rotate(r) {
+            const c = Math.cos(r), s = Math.sin(r), [a, b, cc, d] = m;
+            m[0] = a * c + cc * s; m[1] = b * c + d * s; m[2] = cc * c - a * s; m[3] = d * c - b * s;
+          },
           beginPath() { path = []; label = false; },
           arc(x, y, r, a0, a1) { path.push(["arc", x, y, r, a0, a1]); },
           ellipse(x, y, rx, ry, rot, a0, a1) { path.push(["ellipse", x, y, rx, ry, rot, a0, a1]); },
           moveTo(x, y) { path.push(["move", x, y]); },
           lineTo(x, y) { path.push(["line", x, y]); },
-          roundRect() { label = true; },
+          // O roundRect dos rótulos vem com a fonte ligada (o "Pontos k de n"); o da base e o do ferro, sem.
+          roundRect(x, y, w, h, r) { if (st.font) label = true; else path.push(["rrect", x, y, w, h, r]); },
+          closePath() { path.push(["close"]); },
           rect() { label = true; },
           fill() { rec("f"); },
           stroke() { rec("s"); },
@@ -179,7 +195,8 @@ try {
     }, { c, dt: DT });
     const rp = (p) => p[0] === "c" ? ["c", ...p.slice(1).map(r6)]
       : ["r", ...p.slice(1, 7).map(r6), ...p.slice(7).map((s) => s.map(r6))];
-    const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)])];
+    const rd = (d) => [d[0], d[1], r6(d[2]), r6(d[3]), rp(d[4]), d[5].map((s) => [s[0], ...s.slice(1).map(r6)]),
+      ...(d[6] ? [d[6].map(r6)] : [])];
     cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, pieces, short: !!c.short, mode: c.mode,
       click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced,
       steps: steps.map((s) => ({ op: s.op, x: s.x == null ? undefined : r6(s.x), y: s.y == null ? undefined : r6(s.y),
