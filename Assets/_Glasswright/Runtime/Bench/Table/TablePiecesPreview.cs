@@ -14,6 +14,8 @@ namespace Glasswright.Bench.Table
     /// (clássico, com as peças figurativas do <see cref="FigureCatalog"/> quando a opção está ligada, radial ou
     /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro na caixa, que abre depois que a rede
     /// fecha).
+    /// D06 · a mesa completa passa a soldar depois do momento de janela (<see cref="TableSolder.Due"/>), com o
+    /// ferro no input (<see cref="TablePieceInput.SetSolder"/>); a solda ainda não tem desenho.
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -72,11 +74,25 @@ namespace Glasswright.Bench.Table
         [Tooltip("Ferramenta Pano macio: pano maior (40 px) e a varrida rápida (HTML: f.panoMacio()).")]
         [SerializeField] private bool _softCloth;
 
+        [Tooltip("Solda curta: 5 juntas-chave (HTML: curto, flags.primeiraSolda).")]
+        [SerializeField] private bool _shortSolder = true;
+
+        [Tooltip("Solda automática: a mesa fecha uma junta a cada ,5 s (HTML: oficio.solda \"automatica\").")]
+        [SerializeField] private bool _automaticSolder;
+
+        [Tooltip("Tutorial da primeira solda: volta mais lenta e faixa larga até a primeira gota (HTML: !flags.gwSoldaTut).")]
+        [SerializeField] private bool _solderTutorial;
+
+        [Tooltip("Tempo dos gestos da solda (HTML: acesso.tempo_gestos).")]
+        [SerializeField] private GestureTime _gestureTime = GestureTime.Normal;
+
         [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
         [SerializeField, Min(0)] private int _orderSeed = 7;
 
         private BenchTable _table;
         private TableCleaning _cleaning;
+        private TableSolder _solder;
+        private StainedGlass _glass;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
@@ -92,6 +108,9 @@ namespace Glasswright.Bench.Table
                 Show();
             }
         }
+
+        /// <summary>D06 · a solda da mesa aberta, depois que ela fica completa; null antes.</summary>
+        public TableSolder Solder => _solder;
 
         /// <summary>D03 · a etapa de preparar e o pano da mesa aberta, ou null.</summary>
         public TableCleaning Cleaning => _cleaning;
@@ -134,12 +153,15 @@ namespace Glasswright.Bench.Table
                 _cleaning.Update(Time.deltaTime, _rig.Model);
                 Sync();
             }
-            // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira.
-            if (_table != null && _table.CompleteTime >= 0 && _table.CompletionGlow < 1)
+            // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira, e até a solda.
+            if (_table != null && _table.CompleteTime >= 0 && (_table.CompletionGlow < 1 || _solder == null))
             {
                 _table.AdvanceCompletion(Time.deltaTime);
                 Sync();
             }
+            // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
+            if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
+            _solder?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
             if (_table == null || _rig == null || _table.Kind != CutKind.Structure || _table.GlassBoxOpen >= 1 ||
                 _table.NetworkShine < 0)
@@ -154,6 +176,8 @@ namespace Glasswright.Bench.Table
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
+            _glass = glass;
+            _solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
@@ -170,6 +194,15 @@ namespace Glasswright.Bench.Table
             if (_rig != null) _cleaning.Open(_rig.Model);
             if (_input != null) _input.Init(_table, _cleaning);
             Sync();
+        }
+
+        // D06 · HTML: ca, a etapa de soldar com o plano das juntas pelas peças da mesa (V7).
+        private void BeginSolder()
+        {
+            _cleaning?.BeginSolder(_rig != null ? _rig.Model : null);
+            var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
+            _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
+            if (_input != null) _input.SetSolder(_solder);
         }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.

@@ -225,6 +225,29 @@ namespace Glasswright.Core.Tests.Bench
         }
     
         [Test]
+        public void BeginSolder_FromAssembleWithTheCloth_TurnsItOffAndFocusesTheBoard()
+        {
+            // D06 · HTML: ca, S = "soldar" e v.focarTabuleiro(); o pano é do montar (L2).
+            var table = Table(Case("e07-montar-ja"));
+            var cleaning = new TableCleaning(table, new TableCloth(table));
+            cleaning.Open(new TableCamera());
+            cleaning.Assemble(new TableCamera());
+            Assume.That(cleaning.ToggleCloth(), "o pano liga no montar");
+            var camera = new TableCamera();
+            camera.Restore(2, 100, 50);
+            BenchStage? changed = null;
+            cleaning.StageChanged += s => changed = s;
+            cleaning.BeginSolder(camera);
+            Assert.AreEqual(BenchStage.Solder, cleaning.Stage);
+            Assert.AreEqual(BenchStage.Solder, changed);
+            Assert.IsFalse(cleaning.ClothOn);
+            Assert.IsFalse(cleaning.ToggleCloth(), "na solda o pano não liga");
+            Assert.AreEqual(1, camera.TargetZoom, 1e-12);
+            Assert.AreEqual(0, camera.TargetX, 1e-12);
+            Assert.AreEqual(0, camera.TargetY, 1e-12);
+        }
+
+        [Test]
         public void AdvanceScales_WithoutReducedMotion_ApproachesTheTargetAtNinePerSecond()
         {
             // HTML: atualizar, escalaVis += (escalaAlvo − escalaVis) · min(1, dt · 9); a ,005 do alvo, chega.

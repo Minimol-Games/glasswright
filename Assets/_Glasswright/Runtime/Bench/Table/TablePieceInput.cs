@@ -19,6 +19,9 @@ namespace Glasswright.Bench.Table
     /// D03 · com a limpeza (<see cref="TableCleaning"/>), o aperto vai primeiro ao pano (HTML: pointerdown, o ramo de
     /// K antes de pecaEm): no preparar e com o pano ligado, o botão esquerdo (ou A, no cursor) passa o pano, e o
     /// ponteiro que apertou leva o traço até soltar.
+    /// D06 · com a solda (<see cref="SetSolder"/>), o aperto vai ao ferro e as peças ficam paradas (HTML: pointerdown,
+    /// pointermove e pointerup com S = "soldar"): o botão esquerdo (ou A, no cursor) segura o ferro na junta, o
+    /// ponteiro que apertou marca a junta sob ele, e soltar o botão solta a gota.
     /// </summary>
     public sealed class TablePieceInput : MonoBehaviour
     {
@@ -42,6 +45,10 @@ namespace Glasswright.Bench.Table
         private bool _heldByPad;
         private bool _clothByPad;
         private double2 _clothAt;
+        private TableSolder _solder;
+        private bool _solderByPad;
+        private double2? _solderAt;
+        private double2? _solderPadAt;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -53,6 +60,26 @@ namespace Glasswright.Bench.Table
             _cleaning?.Release();
             _table = table;
             _cleaning = cleaning;
+            _solder?.Release();
+            _solder = null;
+        }
+
+        /// <summary>
+        /// D06 · liga a solda: o aperto passa ao ferro (HTML: ca, S = "soldar"); null volta às peças. A peça na mão
+        /// cai.
+        /// </summary>
+        public void SetSolder(TableSolder solder)
+        {
+            if (_table?.Held != null)
+            {
+                _table.Drop();
+                Changed?.Invoke();
+            }
+            _cleaning?.Release();
+            _solder?.Release();
+            _solder = solder;
+            _solderAt = null;
+            _solderPadAt = null;
         }
 
         /// <summary>
@@ -75,6 +102,8 @@ namespace Glasswright.Bench.Table
         {
             if (_table == null || _rig == null) return false;
             if (_table.Held != null) return true;
+            // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa.
+            if (_solder != null) return true;
             // D03 · HTML: no preparar e com o pano ligado, o aperto nunca arrasta a mesa.
             if (_cleaning != null && (_cleaning.Stage == BenchStage.Prepare || _cleaning.ClothOn ||
                 _cleaning.Stroking)) return true;
@@ -108,6 +137,7 @@ namespace Glasswright.Bench.Table
                 Changed?.Invoke();
             }
             _cleaning?.Release();
+            _solder?.Release();
         }
 
         private IEnumerable<InputActionReference> Actions()
@@ -132,14 +162,24 @@ namespace Glasswright.Bench.Table
             var mouse = _rig.ToLogical(pixel);
             var pad = _cursor != null && _cursor.isActiveAndEnabled;
 
-            // HTML: dc/lc, o cursor parado vai à peça solta mais perto.
+            // HTML: dc/lc, o cursor parado vai à peça solta mais perto, ou à junta aberta da solda (D06, soldaAlvos).
             if (pad && !_cursor.MovedThisFrame)
             {
                 _targets.Clear();
                 foreach (var p in _table.Pieces)
                     if (!p.Placed && !p.Held && !p.Hidden)
                         _targets.Add(cam.WorldToScreen(p.Position));
+                if (_solder != null && _solder.State == SolderState.Waiting)
+                    foreach (var j in _solder.Plan.Keys)
+                        if (!j.Seated)
+                            _targets.Add(cam.WorldToScreen(j.Position));
                 _cursor.Model.Attract(_targets, Time.unscaledDeltaTime, _cursor.Pressed);
+            }
+
+            if (_solder != null)
+            {
+                Solder(mouse, mouseOnTable, pad, cam);
+                return;
             }
 
             // D03 · o pano: o traço segue o ponteiro que apertou, só quando ele anda (HTML: ha com K), e termina ao
@@ -218,6 +258,44 @@ namespace Glasswright.Bench.Table
             }
 
             if (changed) Changed?.Invoke();
+        }
+
+        // D06 · HTML: baixo, mover e cima, com o ponto do mundo sob o ponteiro que apertou (ou o último que andou).
+        private void Solder(double2 mouse, bool mouseOnTable, bool pad, TableCamera cam)
+        {
+            if (_solder.Held != null)
+            {
+                var up = _solderByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press);
+                if (up)
+                {
+                    _solder.Release();
+                    return;
+                }
+            }
+            if (Pressed(_press) && mouseOnTable && _solder.Held == null)
+            {
+                _solderByPad = false;
+                _solderAt = mouse;
+                _solder.Press(cam.ScreenToWorld(mouse));
+                return;
+            }
+            if (pad && _cursor.PressedThisFrame && _solder.Held == null)
+            {
+                _solderByPad = true;
+                _solder.Press(cam.ScreenToWorld(_cursor.Position));
+                return;
+            }
+            // O ponteiro que andou marca a junta sob ele (HTML: pointermove, também o do cursor do gamepad).
+            if (pad && _cursor.Visible && !_cursor.Position.Equals(_solderPadAt))
+            {
+                _solderPadAt = _cursor.Position;
+                _solder.Move(cam.ScreenToWorld(_cursor.Position));
+            }
+            else if (mouseOnTable && !mouse.Equals(_solderAt))
+            {
+                _solderAt = mouse;
+                _solder.Move(cam.ScreenToWorld(mouse));
+            }
         }
 
         // D03 · o aperto vai ao pano (HTML: pointerdown, o ramo de K); true se o pano usou o aperto.

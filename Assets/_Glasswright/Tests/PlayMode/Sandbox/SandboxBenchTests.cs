@@ -18,6 +18,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
     /// Cada gesto é conferido contra uma <see cref="TableCamera"/> do Core levada pelos mesmos passos.
     /// D04 · o mouse e o cursor do gamepad pegam, arrastam, encaixam, giram e viram as peças da
     /// <see cref="BenchTable"/> da prévia.
+    /// D06 · a mesa completa passa a soldar, e o mouse e o cursor do gamepad seguram o ferro nas juntas.
     /// </summary>
     public sealed class SandboxBenchTests : InputTestFixture
     {
@@ -411,6 +412,65 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             CollectionAssert.Contains(surface.Placed, piece.Shape.SourceIndex, "limpa e seca, volta à camada");
             Assert.IsFalse(surface.Loose.Any(l => l.Index == piece.Shape.SourceIndex));
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_CompleteTable_SoldersWithTheMouseAndTheGamepadCursor()
+        {
+            // HTML: o passo do montar com completo chama ca depois do momento de janela (3,3 s); com S = "soldar",
+            // pointerdown, pointermove e pointerup vão a r2.baixo, r2.mover e r2.cima, e a mesa não se arrasta.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var cursor = Object.FindAnyObjectByType<TableGamepadCursor>();
+            var table = preview.Table;
+            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            table.FinishMotion();
+            Assert.IsTrue(table.Complete, "mesa completa");
+            yield return null;
+            Assert.IsNull(preview.Solder, "a solda espera o momento de janela");
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (preview.Solder == null && Time.realtimeSinceStartupAsDouble - start < 8) yield return null;
+            var solder = preview.Solder;
+            Assert.IsNotNull(solder, "passou a soldar");
+            Assert.GreaterOrEqual(Time.realtimeSinceStartupAsDouble - start, TableSolder.StartDelay - .1);
+            Assert.AreEqual(BenchStage.Solder, preview.Cleaning.Stage);
+            Assert.AreEqual(SolderState.Waiting, solder.State);
+            Assert.AreEqual(5, solder.Plan.Keys.Count, "solda curta");
+
+            var cam = _rig.Model;
+            cam.FocusBoard(true);
+            var expected = Reference();
+            var key = solder.Plan.Keys[0];
+            Set(_mouse.position, Pixel(cam.WorldToScreen(key.Position)));
+            yield return null;
+            Assert.AreSame(key, solder.Hover, "o ponteiro marca a junta");
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.AreSame(key, solder.Held, "o botão esquerdo segura o ferro na junta");
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsNull(solder.Held, "soltar o botão solta o ferro");
+            Assert.IsFalse(key.Seated, "toque curto não fecha a junta");
+
+            var other = solder.Plan.Keys[1];
+            cursor.Model.Position = cam.WorldToScreen(other.Position);
+            Press(_gamepad.buttonSouth);
+            yield return null;
+            Assert.AreSame(other, solder.Held, "A segura o ferro na junta do cursor");
+            Release(_gamepad.buttonSouth);
+            yield return null;
+            Assert.IsNull(solder.Held);
+
+            Set(_mouse.position, Pixel(new double2(200, 200)));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Set(_mouse.position, Pixel(new double2(400, 300)));
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.AreEqual(5, solder.Plan.Keys.Count(j => !j.Seated), "nenhuma junta fechou");
+            AssertTarget(expected, _rig.Model, "na solda a mesa não se arrasta");
         }
 
         [UnityTest]
