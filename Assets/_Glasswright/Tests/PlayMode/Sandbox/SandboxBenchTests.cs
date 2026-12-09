@@ -437,13 +437,16 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual(SolderState.Waiting, solder.State);
             Assert.AreEqual(5, solder.Plan.Keys.Count, "solda curta");
 
-            // A camada da solda desenha as marcas das juntas abertas (HTML: desenhar), um quad por forma.
+            // A camada da solda desenha as marcas das juntas abertas, a base e o ferro (HTML: desenhar): um quad por
+            // forma, e um por trecho da linha quebrada (a mola da base e a ponta do ferro).
             var layer = Object.FindAnyObjectByType<TableSolderLayer>();
             Assert.IsNotNull(layer, "a mesa tem a camada da solda");
             Assert.AreSame(solder, layer.Solder);
             yield return null;
             Assert.Greater(layer.Shapes.Count, 0, "desenha as juntas");
-            Assert.AreEqual(layer.Shapes.Count * 4, layer.GetComponent<MeshFilter>().sharedMesh.vertexCount);
+            var vertices = layer.GetComponent<MeshFilter>().sharedMesh.vertexCount;
+            Assert.AreEqual(0, vertices % 4, "quads");
+            Assert.Greater(vertices, layer.Shapes.Count * 4, "a mola da base tem um quad por trecho");
 
             var cam = _rig.Model;
             cam.FocusBoard(true);

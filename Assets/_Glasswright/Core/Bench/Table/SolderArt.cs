@@ -9,10 +9,10 @@ namespace Glasswright.Core.Bench.Table
     /// <summary>
     /// D06 · o desenho da solda sobre a mesa, como formas de canvas na ordem do HTML (desenhar do GWSoldaInstall): o pó
     /// em volta das gotas (_gwPo), as marcas das juntas abertas com o pulso da mais perto, as gotas que assentam quentes
-    /// e esfriam (_gwGota), a gota que cresce com o ferro seguro e escorre, as que falharam e caem, as do resto, o brilho
-    /// da ponta do ferro, o medidor da volta com a faixa dourada (_gwMedidor) e o anel da luz que corre a rede.
-    /// Ficam de fora o ferro, a base e o vapor, a fumaça, os chips e os rótulos com texto (o "Pontos k de n" e o do
-    /// medidor), e a rede acesa pela luz (_canvasJuntas).
+    /// e esfriam (_gwGota), a gota que cresce com o ferro seguro e escorre, as que falharam e caem, as do resto, a base
+    /// com a mola (_desenharBase), o ferro (_desenharFerro) e o vapor (_vapor), o brilho da ponta do ferro, o medidor da
+    /// volta com a faixa dourada (_gwMedidor) e o anel da luz que corre a rede. Ficam de fora a fumaça, os chips e os
+    /// rótulos com texto (o "Pontos k de n" e o do medidor), e a rede acesa pela luz (_canvasJuntas).
     /// </summary>
     public static class SolderArt
     {
@@ -28,13 +28,15 @@ namespace Glasswright.Core.Bench.Table
         private static readonly ArtColor Dark = ArtColor.Rgba(26, 15, 8, .92);
 
         /// <summary>
-        /// Põe em <paramref name="into"/> (esvaziada antes) as formas da solda neste quadro. Com
-        /// <paramref name="reducedMotion"/>, sem o pulso da junta mais perto, sem o estalo da gota e com o brilho do
-        /// ferro parado (HTML: R.movReduzido).
+        /// Põe em <paramref name="into"/> (esvaziada antes) as formas da solda neste quadro, e em
+        /// <paramref name="points"/> (também esvaziada) os pontos das linhas quebradas. Com
+        /// <paramref name="reducedMotion"/>, sem o pulso da junta mais perto, sem o estalo da gota, sem o vapor e com o
+        /// brilho do ferro parado (HTML: R.movReduzido).
         /// </summary>
-        public static void Draw(TableSolder solder, bool reducedMotion, List<CanvasShape> into)
+        public static void Draw(TableSolder solder, bool reducedMotion, List<CanvasShape> into, List<double2> points)
         {
             into.Clear();
+            points.Clear();
             var plan = solder.Plan;
             var keys = plan.Keys;
             var rest = plan.Rest;
@@ -144,6 +146,10 @@ namespace Glasswright.Core.Bench.Table
                 }
             }
 
+            Base(into, points);
+            Iron(into, points, solder.Iron, solder.Target != null ? -.55 : -.7);
+            if (!reducedMotion) Steam(into, solder.Iron, solder.Time);
+
             // O brilho da ponta do ferro: seguro, pulsando; sobre uma junta, parado.
             var hover = solder.Hover != null && solder.Held == null && state == SolderState.Waiting;
             var glow = solder.Held != null ? reducedMotion ? .6 : .6 + .4 * math.sin(solder.Time * 22) : hover ? .45 : 0;
@@ -167,6 +173,60 @@ namespace Glasswright.Core.Bench.Table
                 var c = solder.LightCenter ?? TableLayout.Board.xy + TableLayout.Board.zw / 2;
                 into.Add(CanvasShape.Arc(c, 1300 * bb, 0, Full, CanvasPaint.Solid(ArtColor.Rgba(255, 240, 200, .5)),
                     1 - bb, 3, true));
+            }
+        }
+
+        // HTML: _desenharBase, a sombra, o bloco de madeira e a mola do descanso do ferro.
+        private static void Base(List<CanvasShape> into, List<double2> points)
+        {
+            var o = TableSolder.IronHome.x;
+            var t = TableSolder.IronHome.y;
+            into.Add(CanvasShape.Ellipse(new double2(o + 4, t + 46), new double2(46, 12), 0, 0, Full,
+                CanvasPaint.Solid(ArtColor.Rgba(0, 0, 0, .35)), 1));
+            var center = new double2(o - 42 + 42, t + 30 + 8);
+            into.Add(CanvasShape.RoundRect(center, new double2(42, 8), 6, 0,
+                CanvasPaint.Solid(ArtColor.Rgba(107, 74, 52, 1)), 1)); // #6B4A34
+            into.Add(CanvasShape.RoundRect(center, new double2(42, 8), 6, 0,
+                CanvasPaint.Solid(ArtColor.Rgba(42, 28, 20, 1)), 1, 2.5)); // #2A1C14
+            var start = points.Count;
+            for (var r = 0; r <= 40; r++)
+            {
+                var s = r / 40.0;
+                var i = s * math.PI_DBL * 9;
+                var n = 12 - 4 * s;
+                points.Add(new double2(o - 20 + s * 34 + math.cos(i) * 3, t + 26 - s * 30 + math.sin(i) * n * .35));
+            }
+            into.Add(CanvasShape.Path(start, 41, false, CanvasPaint.Solid(ArtColor.Rgba(142, 140, 150, 1)), 1, 3));
+        }
+
+        // HTML: _desenharFerro, o cabo de madeira e a ponta de metal, girados em volta da ponta.
+        private static void Iron(List<CanvasShape> into, List<double2> points, double2 at, double rotation)
+        {
+            var c = math.cos(rotation);
+            var s = math.sin(rotation);
+            double2 World(double x, double y) => at + new double2(c * x - s * y, s * x + c * y);
+            var edge = CanvasPaint.Solid(ArtColor.Rgba(30, 22, 18, 1)); // #1E1612
+            var center = World(45, 0);
+            into.Add(CanvasShape.RoundRect(center, new double2(35, 7), 6, rotation,
+                CanvasPaint.Solid(ArtColor.Rgba(91, 70, 54, 1)), 1)); // #5B4636
+            into.Add(CanvasShape.RoundRect(center, new double2(35, 7), 6, rotation, edge, 1, 2.5));
+            var start = points.Count;
+            points.Add(World(10, -4));
+            points.Add(World(-6, 0));
+            points.Add(World(10, 4));
+            into.Add(CanvasShape.Path(start, 3, true, CanvasPaint.Solid(ArtColor.Rgba(154, 152, 162, 1)), 1)); // #9A98A2
+            into.Add(CanvasShape.Path(start, 3, true, edge, 1, 2.5));
+        }
+
+        // HTML: _vapor, cinco bolhas que sobem da ponta e somem; nascem com o ferro (t·2).
+        private static void Steam(List<CanvasShape> into, double2 at, double time)
+        {
+            for (var r = 0; r < 5; r++)
+            {
+                var s = (time * .7 + r / 5.0) % 1;
+                var a = (1 - s) * .22 * math.min(1, time * 2);
+                into.Add(CanvasShape.Arc(new double2(at.x - 4 + math.sin(s * 7 + r) * 6, at.y - 10 - s * 46), 4 + s * 9,
+                    0, Full, CanvasPaint.Solid(ArtColor.Rgba(250, 246, 240, a)), 1));
             }
         }
 

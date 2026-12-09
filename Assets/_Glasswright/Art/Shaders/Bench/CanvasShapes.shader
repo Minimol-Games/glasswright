@@ -1,12 +1,16 @@
-// D06 · formas do canvas por cima da mesa (TableSolderLayer): cada quad é uma forma do SolderArt, um arco, uma elipse ou
-// um segmento, preenchido ou traçado (lineCap butt), com uma cor ou um gradiente radial de duas circunferências
+// D06 · formas do canvas por cima da mesa (TableSolderLayer): cada quad é uma forma do SolderArt, um arco, uma elipse, um
+// segmento (ponta reta, ou redonda nos trechos de uma linha quebrada), um retângulo de cantos redondos girado ou um
+// triângulo (o leque de uma linha quebrada preenchida), preenchido ou traçado, com uma cor ou um gradiente radial de duas
+// circunferências
 // (createRadialGradient, até 3 paradas), o globalAlpha e a mistura. Pré-multiplicado com Blend One OneMinusSrcAlpha:
 // a forma "lighter" sai com alfa 0 e soma. As cores chegam em bytes sRGB (0–1), como no HTML; a interpolação do
 // gradiente é nesses bytes, e no fim a cor vira linear para o projeto (Linear Color Space).
 //
-// Vértice: uv0 = local (px da mesa, y para baixo, a partir do centro), flags (tipo + 4 traço + 8 lighter), parada do
-// meio; uv1 = largura, rx, ry, rotação; uv2 = ângulo inicial, final, alfa, paradas (0 = cor); uv3 = fim do segmento
-// e centro 0 do gradiente; uv4 = centro 1, r0, r1; uv5–uv7 = cores das paradas (uv5 é a cor sem gradiente).
+// Vértice: uv0 = local (px da mesa, y para baixo, a partir do centro), flags (tipo 0–4 + 8 traço + 16 lighter + 32 ponta
+// redonda), parada do meio; uv1 = largura, rx, ry (no retângulo, meia largura e meia altura), rotação; uv2 = ângulo
+// inicial (no retângulo, o raio do canto), final, alfa, paradas (0 = cor); uv3 = fim do segmento e centro 0 do gradiente
+// (no triângulo, o segundo e o terceiro vértice); uv4 = centro 1, r0, r1; uv5–uv7 = cores das paradas (uv5 é a cor sem
+// gradiente).
 Shader "Glasswright/Bench/CanvasShapes"
 {
     SubShader
@@ -113,9 +117,10 @@ Shader "Glasswright/Bench/CanvasShapes"
             {
                 float2 p = i.uv0.xy;
                 int flags = (int)round(i.uv0.z);
-                int kind = flags & 3;
-                bool stroke = (flags & 4) != 0;
-                bool lighter = (flags & 8) != 0;
+                int kind = flags & 7;
+                bool stroke = (flags & 8) != 0;
+                bool lighter = (flags & 16) != 0;
+                bool roundCap = (flags & 32) != 0;
                 float width = i.uv1.x;
                 float2 radii = i.uv1.yz;
                 float aa = max(fwidth(p.x), fwidth(p.y));
@@ -129,7 +134,34 @@ Shader "Glasswright/Bench/CanvasShapes"
                     float2 dir = e / len;
                     float u = dot(p, dir);
                     float v = abs(dot(p, float2(-dir.y, dir.x)));
-                    float sd = max(max(-u, u - len), v - width / 2);
+                    float sd = roundCap ? length(p - dir * clamp(u, 0, len)) - width / 2
+                                     : max(max(-u, u - len), v - width / 2);
+                    cov = saturate(.5 - sd / aa);
+                }
+                else if (kind == 3)
+                {
+                    // Retângulo de cantos redondos, girado em volta do centro.
+                    float cs = cos(i.uv1.w), sn = sin(i.uv1.w);
+                    float2 q = float2(cs * p.x + sn * p.y, -sn * p.x + cs * p.y);
+                    float cr = i.uv2.x;
+                    float2 d = abs(q) - radii + cr;
+                    float sd = length(max(d, 0)) + min(max(d.x, d.y), 0) - cr;
+                    cov = stroke ? saturate(.5 - (abs(sd) - width / 2) / aa) : saturate(.5 - sd / aa);
+                }
+                else if (kind == 4)
+                {
+                    // Triângulo de (0, 0), uv3.xy e uv3.zw, preenchido (a distância com sinal do triângulo).
+                    float2 p0 = 0, p1 = i.uv3.xy, p2 = i.uv3.zw;
+                    float2 e0 = p1 - p0, e1 = p2 - p1, e2 = p0 - p2;
+                    float2 v0 = p - p0, v1 = p - p1, v2 = p - p2;
+                    float2 pq0 = v0 - e0 * saturate(dot(v0, e0) / dot(e0, e0));
+                    float2 pq1 = v1 - e1 * saturate(dot(v1, e1) / dot(e1, e1));
+                    float2 pq2 = v2 - e2 * saturate(dot(v2, e2) / dot(e2, e2));
+                    float sg = sign(e0.x * e2.y - e0.y * e2.x);
+                    float2 d = min(min(float2(dot(pq0, pq0), sg * (v0.x * e0.y - v0.y * e0.x)),
+                                       float2(dot(pq1, pq1), sg * (v1.x * e1.y - v1.y * e1.x))),
+                                   float2(dot(pq2, pq2), sg * (v2.x * e2.y - v2.y * e2.x)));
+                    float sd = -sqrt(d.x) * sign(d.y);
                     cov = saturate(.5 - sd / aa);
                 }
                 else

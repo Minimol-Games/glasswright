@@ -8,10 +8,11 @@ namespace Glasswright.Bench.Table
 {
     /// <summary>
     /// D06 · desenha a solda por cima da mesa: a cada quadro pega as formas do <see cref="SolderArt"/> (o pó, as marcas,
-    /// as gotas, o medidor e o brilho do ferro) e monta uma malha com um quad por forma, no mundo da mesa (px, y para
-    /// cima). O shader CanvasShapes desenha cada quad como o canvas: arco, elipse ou segmento, preenchido ou traçado,
-    /// com a cor ou o gradiente radial, o globalAlpha e a mistura (lighter soma). A malha, o material e o renderer
-    /// ficam no prefab; sem solda, a malha fica vazia. Depois da superfície (<see cref="TableSurface"/>) em cada quadro.
+    /// as gotas, a base, o ferro e o vapor, o medidor e o brilho do ferro) e monta uma malha com um quad por forma, no
+    /// mundo da mesa (px, y para cima). O shader CanvasShapes desenha cada quad como o canvas: arco, elipse, segmento,
+    /// retângulo de cantos redondos ou triângulo, preenchido ou traçado, com a cor ou o gradiente radial, o globalAlpha
+    /// e a mistura (lighter soma). A malha, o material e o renderer ficam no prefab; sem solda, a malha fica vazia.
+    /// Depois da superfície (<see cref="TableSurface"/>) em cada quadro.
     /// </summary>
     [DefaultExecutionOrder(110)]
     public sealed class TableSolderLayer : MonoBehaviour
@@ -26,6 +27,7 @@ namespace Glasswright.Bench.Table
         [SerializeField] private bool _reducedMotion = true;
 
         private readonly List<CanvasShape> _shapes = new List<CanvasShape>();
+        private readonly List<double2> _points = new List<double2>();
         private readonly List<Vector3> _positions = new List<Vector3>();
         private readonly List<Vector4>[] _uv = new List<Vector4>[8];
         private readonly List<int> _indices = new List<int>();
@@ -75,7 +77,7 @@ namespace Glasswright.Bench.Table
                 _uv[i] ??= new List<Vector4>();
                 _uv[i].Clear();
             }
-            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes);
+            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes, _points);
             else _shapes.Clear();
             foreach (var s in _shapes) Add(s);
             _mesh.Clear();
@@ -86,35 +88,79 @@ namespace Glasswright.Bench.Table
             _mesh.bounds = new Bounds(Vector3.zero, new Vector3(1e5f, 1e5f, 10));
         }
 
-        // Um quad por forma, com tudo o que o shader precisa em cada vértice (ver CanvasShapes.shader).
+        // Bits do tipo no shader (ver CanvasShapes.shader): 0–4 o tipo, 8 traço, 16 lighter, 32 ponta redonda.
+        private const int KindTriangle = 4, StrokeBit = 8, LighterBit = 16, RoundBit = 32;
+
+        // Um quad por forma; a linha quebrada vira um segmento de pontas redondas por trecho (traço) ou um triângulo
+        // por leque (preenchimento).
         private void Add(CanvasShape s)
         {
-            double2 min, max, origin = s.Center;
             var half = s.Stroke ? s.LineWidth / 2 : 0;
+            var bits = (s.Stroke ? StrokeBit : 0) + (s.Lighter ? LighterBit : 0);
+            var u2 = new Vector4((float)s.Angles.x, (float)s.Angles.y, (float)s.Alpha, 0);
             switch (s.Kind)
             {
                 case CanvasShapeKind.Line:
-                    min = math.min(s.Center, s.End) - half;
-                    max = math.max(s.Center, s.End) + half;
+                    Quad(math.min(s.Center, s.End) - half, math.max(s.Center, s.End) + half, s.Center,
+                        (int)s.Kind + bits, s.LineWidth, default, 0, u2, s.End - s.Center, s.Paint);
                     break;
+                case CanvasShapeKind.RoundRect:
+                {
+                    var r = math.length(s.Radii) + half;
+                    u2.x = (float)s.CornerRadius;
+                    Quad(s.Center - r, s.Center + r, s.Center, (int)s.Kind + bits, s.LineWidth, s.Radii, s.Rotation, u2,
+                        default, s.Paint);
+                    break;
+                }
+                case CanvasShapeKind.Path when s.Stroke:
+                {
+                    var segments = s.Closed ? s.PointCount : s.PointCount - 1;
+                    for (var k = 0; k < segments; k++)
+                    {
+                        var a = _points[s.PointStart + k];
+                        var b = _points[s.PointStart + (k + 1) % s.PointCount];
+                        Quad(math.min(a, b) - half, math.max(a, b) + half, a, (int)CanvasShapeKind.Line + bits + RoundBit,
+                            s.LineWidth, default, 0, u2, b - a, s.Paint);
+                    }
+                    break;
+                }
+                case CanvasShapeKind.Path:
+                {
+                    var o = _points[s.PointStart];
+                    for (var k = 1; k + 1 < s.PointCount; k++)
+                    {
+                        var a = _points[s.PointStart + k];
+                        var b = _points[s.PointStart + k + 1];
+                        // O triângulo leva o segundo e o terceiro vértice em u3 (a partir do primeiro); só cor sólida.
+                        var u3 = new Vector4((float)(a.x - o.x), (float)(a.y - o.y), (float)(b.x - o.x), (float)(b.y - o.y));
+                        Quad(math.min(o, math.min(a, b)), math.max(o, math.max(a, b)), o, KindTriangle + bits, 0, default,
+                            0, u2, default, s.Paint, u3);
+                    }
+                    break;
+                }
                 default:
+                {
                     var r = math.max(s.Radii.x, s.Radii.y) + half;
-                    min = s.Center - r;
-                    max = s.Center + r;
+                    Quad(s.Center - r, s.Center + r, s.Center, (int)s.Kind + bits, s.LineWidth, s.Radii, s.Rotation, u2,
+                        default, s.Paint);
                     break;
+                }
             }
+        }
+
+        // O quad de min a max (px da mesa), com tudo o que o shader precisa em cada vértice, relativo a origin.
+        private void Quad(double2 min, double2 max, double2 origin, int flags, double width, double2 radii,
+            double rotation, Vector4 u2, double2 end, CanvasPaint p, Vector4? triangle = null)
+        {
             min -= Pad;
             max += Pad;
-
-            var p = s.Paint;
-            var flags = (int)s.Kind + (s.Stroke ? 4 : 0) + (s.Lighter ? 8 : 0);
             var stops = p.IsGradient ? p.StopCount : 0;
+            u2.w = stops;
             var mid = stops == 3 ? (float)p.Stop(1).Offset : .5f;
             var c0 = p.IsGradient ? p.Center0 - origin : default;
             var c1 = p.IsGradient ? p.Center1 - origin : default;
-            var u1 = new Vector4((float)s.LineWidth, (float)s.Radii.x, (float)s.Radii.y, (float)s.Rotation);
-            var u2 = new Vector4((float)s.Angles.x, (float)s.Angles.y, (float)s.Alpha, stops);
-            var u3 = new Vector4((float)(s.End.x - origin.x), (float)(s.End.y - origin.y), (float)c0.x, (float)c0.y);
+            var u1 = new Vector4((float)width, (float)radii.x, (float)radii.y, (float)rotation);
+            var u3 = triangle ?? new Vector4((float)end.x, (float)end.y, (float)c0.x, (float)c0.y);
             var u4 = new Vector4((float)c1.x, (float)c1.y, (float)p.Radius0, (float)p.Radius1);
             var u5 = Color(p.IsGradient ? p.Stop(0).Color : p.Color);
             // Com duas paradas a segunda é a última; com três, a do meio (u7 leva a última).
