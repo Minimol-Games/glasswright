@@ -935,8 +935,28 @@ namespace Glasswright.Core.Bench.Table
                     var inside = DirtMask.InsideFor(bb, q => ContainsDesignPoint(p.Shape, q));
                     p.Dirt = new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind,
                         box: bb);
+                    // HTML: gr, sujeiraMantida[A.i] === 0 ? suja.limparTudo() : suja.deTexto(F), só nas A.suja.
+                    if (_setup.KeptDirt != null && _setup.KeptDirt.TryGetValue(p.Shape.Index, out var kept))
+                    {
+                        if (kept == null) p.Dirt.CleanAll();
+                        else p.Dirt.FromText(kept);
+                    }
                 }
             }
+        }
+
+        /// <summary>
+        /// A sujeira de cada peça que chegou suja, para recomeçar o vitral sem sujar de novo o que já foi limpo: o
+        /// texto da máscara, ou null para a peça limpa (HTML: sujeiraAtual, 0 para a limpa). Vai para o
+        /// <see cref="TableSetup.KeptDirt"/> da mesa nova.
+        /// </summary>
+        public Dictionary<int, string> CurrentDirt()
+        {
+            var kept = new Dictionary<int, string>();
+            foreach (var p in _pieces)
+                if (p.Dirt != null)
+                    kept[p.Shape.Index] = p.Dirt.Clean ? null : p.Dirt.ToText();
+            return kept;
         }
 
         // HTML: $5 no vidro: fora da caixa bruta com 12 px de folga não pega; senão, algum polígono contém o ponto.
