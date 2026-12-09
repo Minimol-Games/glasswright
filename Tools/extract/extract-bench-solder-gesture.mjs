@@ -2,13 +2,14 @@
 // a mesa real (new C7) por roteiros: mover o ferro (mover), apertar numa junta (baixo), segurar por quadros de 1/60 s
 // (atualizar) e soltar (cima). Cobre a gota limpa e a boa, o toque curto, a pouca solda e a que escorre (com o erro e a
 // sujeira da junta e a faixa que alarga), o aperto fora das juntas, a soltura sozinha no fim da volta, a cascata do
-// resto, a luz e o fim, a solda por clique, a automática e o tutorial da primeira solda. Depois de cada passo guarda o
-// estado da solda. Nunca editar a saída à mão (CONVENCOES §11).
+// resto, a luz e o fim, a solda por clique, a automática, o tutorial da primeira solda e o teclado (teclaChave: as setas
+// escolhem a junta, Espaço, Enter e A seguram e soltam). Depois de cada passo guarda o estado da solda. Nunca editar a saída à mão (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-gesture.json:
 //   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, steps: [ { op, x, y, n, after } ] } ] }
-//   op: "move" | "down" | "up" | "frames" (n quadros); x, y em px da mesa. after = { state, t, seq, held: [chave, t]
-//   ou null, hover, target (índices das chaves ou −1), pointer, cascade, light, endTime, returnTime, iron: [x, y],
+//   op: "move" | "down" | "up" | "frames" (n quadros) | "key" (code, press, repeat); x, y em px da mesa.
+//   after = { state, t, seq, held: [chave, t] ou null, hover, target, focus (índices das chaves ou −1), key (o que o
+//   teclaChave devolveu), pointer, cascade, light, endTime, returnTime, iron: [x, y],
 //   lightCenter, tutorial, down (o que o baixo devolveu), chips: [ [texto, q] ], keys: [ [t, q, err, suj, prim] ],
 //   rest: [ [t, q] ] }. q: null, "limpo", "boa"; chips só os criados no passo.
 //
@@ -22,8 +23,10 @@ const SRC = "bancada · V7 com GWSoldaInstall (baixo, mover, cima, _gwSolta, _gw
   "_terminar) sobre new C7, quadros de 1/60 s";
 const DT = 1 / 60;
 
-// Passos: { op: "move" | "down", key } vai à chave (ou { at: [x, y] }); { op: "up" }; { op: "frames", n }.
+// Passos: { op: "move" | "down", key } vai à chave (ou { at: [x, y] }); { op: "up" }; { op: "frames", n };
+// { op: "key", code, press, repeat } é a tecla apertada (press) ou solta.
 const hold = (key, n) => [{ op: "move", key }, { op: "down", key }, { op: "frames", n }, { op: "up" }];
+const key = (code, press = true, repeat = false) => ({ op: "key", code, press, repeat });
 const CASES = [
   {
     name: "v04-gesto", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto",
@@ -98,6 +101,31 @@ const CASES = [
     ],
   },
   {
+    name: "v02-teclado", window: "V02", cut: "chumbo", size: 48, short: true, mode: "gesto",
+    steps: [
+      { op: "frames", n: 2 },
+      // Sem foco nem hover, a seta parte do ferro em descanso; sem junta nessa direção, a primeira aberta.
+      key("ArrowRight"), key("ArrowRight", false),
+      key("ArrowLeft"), key("ArrowUp"), key("ArrowUp"), key("ArrowDown"), key("ArrowLeft"), key("ArrowRight"),
+      // Espaço segura a junta do foco; a repetição e as setas com o ferro seguro não fazem nada.
+      key("Space"), { op: "frames", n: 30 }, key("Space", true, true), key("ArrowLeft"), { op: "frames", n: 30 },
+      key("Space", false),
+      { op: "frames", n: 20 },
+      // O foco fechou: Enter vai ao hover aberto ou à primeira aberta.
+      key("Enter"), { op: "frames", n: 62 }, key("Enter", false),
+      // O mouse que anda tira o foco.
+      key("ArrowDown"), { op: "move", at: [1400, 200] }, { op: "frames", n: 1 },
+      key("KeyA"), { op: "frames", n: 64 }, key("KeyA", false),
+      // Outra tecla não é da solda.
+      key("KeyB"), key("KeyB", false),
+      key("ArrowUp"), key("ArrowRight"), key("Enter"), { op: "frames", n: 66 }, key("Enter", false),
+      key("ArrowLeft"), key("Space"), { op: "frames", n: 58 }, key("Space", false),
+      { op: "frames", n: 60 }, { op: "frames", n: 60 }, { op: "frames", n: 60 },
+      // Depois do fim a solda não pega as teclas.
+      key("ArrowLeft"), key("Space"), key("Space", false),
+    ],
+  },
+  {
     name: "v04-tutorial", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", tutorial: true,
     steps: [
       // Com o tutorial: volta de 2,1 s e faixa [,48; ,88]. ,476 é boa e encerra o tutorial.
@@ -144,15 +172,19 @@ try {
       const out = [];
       for (const s of c.steps) {
         const chips0 = v.chips.slice();
-        let down = null;
+        let down = null, keyOut = null;
         const step = { op: s.op };
         if (s.op === "move") { const p = at(s); step.x = p[0]; step.y = p[1]; v.mover(p[0], p[1]); }
         else if (s.op === "down") { const p = at(s); step.x = p[0]; step.y = p[1]; down = v.baixo(p[0], p[1]); }
         else if (s.op === "up") v.cima();
+        else if (s.op === "key") {
+          step.code = s.code; step.press = s.press; step.repeat = s.repeat;
+          keyOut = v.teclaChave({ code: s.code, repeat: s.repeat }, s.press);
+        }
         else { step.n = s.n; for (let k = 0; k < s.n; k++) v.atualizar(dt); }
         step.after = {
           state: v.estado, t: v.t, seq: v.seq, held: v.seg ? [idx(v.seg.j), v.seg.t] : null,
-          hover: idx(v.hover), target: idx(v.alvo), pointer: v.ptr, cascade: v.casc ? v.casc.t : null,
+          hover: idx(v.hover), target: idx(v.alvo), focus: idx(v.foco), key: keyOut, pointer: v.ptr, cascade: v.casc ? v.casc.t : null,
           light: v.luz, endTime: v.tFim ?? null, returnTime: v.tVolta ?? null, iron: [v.fx_, v.fy_],
           lightCenter: v._luzC ?? null, tutorial: v._gwTutOn(), ended, down,
           chips: v.chips.filter((x) => !chips0.includes(x)).map((x) => [x.txt, x.q]),

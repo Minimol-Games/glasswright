@@ -112,6 +112,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>O último ponto do ponteiro na mesa, ou null (HTML: ptr).</summary>
         public double2? Pointer { get; private set; }
 
+        /// <summary>A junta escolhida pelas setas; o ponteiro que anda a tira (HTML: foco).</summary>
+        public SolderJoint Focus { get; private set; }
+
+        /// <summary>O ferro já foi seguro pelo teclado, para as dicas do tutorial falarem das teclas (HTML: _tecla).</summary>
+        public bool KeyboardUsed { get; private set; }
+
         /// <summary>Segundos da cascata do resto, ou null antes dela (HTML: casc.t).</summary>
         public double? Cascade { get; private set; }
 
@@ -223,7 +229,85 @@ namespace Glasswright.Core.Bench.Table
             if (State != SolderState.Waiting) return;
             Pointer = point;
             if (Held != null) return;
+            Focus = null;
             Hover = Near(point);
+        }
+
+        /// <summary>
+        /// Uma seta (<paramref name="direction"/> em px da mesa, y para baixo) apertada ou solta: leva o foco à junta
+        /// aberta mais à frente nessa direção, a partir do foco, do hover ou do ferro em descanso, pesando o desvio
+        /// lateral 2,2×; sem nenhuma e sem foco, a primeira aberta. Com o ferro seguro não muda. Devolve se a tecla é
+        /// da solda (HTML: teclaChave, setas).
+        /// </summary>
+        public bool Arrow(int2 direction, bool press)
+        {
+            if (State != SolderState.Waiting) return false;
+            if (!press || Held != null) return true;
+            SolderJoint first = null, current = null;
+            foreach (var j in Plan.Keys)
+            {
+                if (j.Seated) continue;
+                first ??= j;
+                if (j == Focus) current = j;
+            }
+            if (first == null) return true;
+            var from = current?.Position ?? Hover?.Position ?? IronHome;
+            SolderJoint best = null;
+            var bs = 1e9;
+            foreach (var j in Plan.Keys)
+            {
+                if (j.Seated || j == current) continue;
+                var d = j.Position - from;
+                var ahead = d.x * direction.x + d.y * direction.y;
+                var side = math.abs(d.x * direction.y - d.y * direction.x);
+                if (ahead <= 4) continue;
+                var score = ahead + side * 2.2;
+                if (score < bs)
+                {
+                    bs = score;
+                    best = j;
+                }
+            }
+            if (best == null && current == null) best = first;
+            if (best != null)
+            {
+                Focus = best;
+                Pointer = best.Position;
+                Hover = best;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// Espaço, Enter ou A apertado: segura o ferro na junta do foco, no hover aberto ou na primeira aberta (a
+        /// repetição da tecla e o ferro já seguro não fazem nada). Devolve se a tecla é da solda (HTML: teclaChave).
+        /// </summary>
+        public bool KeyPress(bool repeat)
+        {
+            if (State != SolderState.Waiting) return false;
+            if (repeat || Held != null) return true;
+            SolderJoint first = null, focus = null;
+            foreach (var j in Plan.Keys)
+            {
+                if (j.Seated) continue;
+                first ??= j;
+                if (j == Focus) focus = j;
+            }
+            var joint = focus ?? (Hover != null && !Hover.Seated ? Hover : first);
+            if (joint == null) return true;
+            Focus = joint;
+            Pointer = joint.Position;
+            KeyboardUsed = true;
+            Press(joint.Position);
+            return true;
+        }
+
+        /// <summary>Espaço, Enter ou A solto: solta o ferro (HTML: teclaChave, cima).</summary>
+        public bool KeyRelease()
+        {
+            if (State != SolderState.Waiting) return false;
+            Release();
+            return true;
         }
 
         /// <summary>Soltou o ferro: a nota pela fração da volta em que soltou (HTML: cima, _gwSolta).</summary>

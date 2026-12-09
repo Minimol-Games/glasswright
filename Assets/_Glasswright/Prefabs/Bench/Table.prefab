@@ -399,6 +399,8 @@ MonoBehaviour:
   _scroll: {fileID: 3583632061388961538, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _padFlip: {fileID: 8327958539944542064, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _clusterModifier: {fileID: 4944176669399682695, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _solderArrow: {fileID: 5420729230415439720, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _solderKey: {fileID: 1401903968543113031, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
 --- !u!114 &5749191956410586202
 MonoBehaviour:
   m_ObjectHideFlags: 0
