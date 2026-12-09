@@ -56,7 +56,7 @@ namespace Glasswright.Core.Bench.Table
         public static void Add(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double2 center,
             double boardScale, double quality, bool lit, SpecularBand.Camera camera)
         {
-            var s = boardScale;
+            var s = boardScale * piece.Scale; // HTML: n = this.s · escalaVis
             // HTML: V, v, S, z: a caixa do sprite em volta do centro da peça, em px da mesa.
             var box = new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
                 sprite.Height * s);
@@ -77,6 +77,16 @@ namespace Glasswright.Core.Bench.Table
                 return;
             }
 
+            // D03 · HTML: com escalaVis > 1,01, sem gwRelPeca nem o cvSolta: a peça lisa, na escala.
+            if (piece.Scale > EnlargedScale)
+            {
+                into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, false, box,
+                    b, false));
+                AddSpecular(into, piece, sprite, box, b, lit, camera);
+                AddDirt(into, piece, box, b);
+                return;
+            }
+
             // HTML: gwRelPeca, a sombra com a margem B = margem / q.
             var shadow = PieceEffectLayout.For(PieceEffect.LooseShadow, sprite.PixelWidth, sprite.PixelHeight,
                 quality, 0);
@@ -92,15 +102,22 @@ namespace Glasswright.Core.Bench.Table
             into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, pos), pos, angle, false,
                 Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
 
-            if (lit)
-            {
-                var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, b,
-                    false, 0);
-                if (band.Drawn)
-                    into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha, true,
-                        band));
-            }
+            AddSpecular(into, piece, sprite, box, b, lit, camera);
             AddDirt(into, piece, box, b);
+        }
+
+        /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
+        public const double EnlargedScale = 1.01;
+
+        private static void AddSpecular(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double4 box,
+            double b, bool lit, SpecularBand.Camera camera)
+        {
+            if (!lit) return;
+            var band = SpecularBand.ForPiece(camera, piece.Position, piece.Angle, box, sprite.PixelWidth,
+                sprite.PixelHeight, b, false, 0);
+            if (band.Drawn)
+                into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, piece.Position, piece.Angle, false, box,
+                    band.Alpha, true, band));
         }
 
         // D03 · HTML: _desenharPeca, depois do relevo e do brilho, ainda com o scale(M, 1) do verso: a sujeira (com

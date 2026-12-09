@@ -270,5 +270,30 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(1, draws.Count);
             Assert.AreEqual(.45, draws[0].Alpha, Tolerance);
         }
+    
+        [Test]
+        public void For_EnlargedInTheCleaningTray_PlainPieceAtItsScale()
+        {
+            // D03 · HTML: _desenharPeca com escalaVis > 1,01: sem gwRelPeca nem cvSolta, n = s · escalaVis.
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(700, 480);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, scale: 2.5), sprite, center, s, 1, false,
+                Camera);
+            Assert.AreEqual(1, draws.Count);
+            Assert.AreEqual(LooseSprite.Front, draws[0].Sprite);
+            Assert.AreEqual(LooseArt.Unlit, draws[0].Art);
+            var k = s * 2.5;
+            AssertClose(new double4((sprite.X - center.x) * k, (sprite.Y - center.y) * k, sprite.Width * k,
+                sprite.Height * k), draws[0].Rect);
+        }
+
+        [Test]
+        public void For_ScaleAtTheThreshold_KeepsTheRelief()
+        {
+            var (_, piece, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(300, 400), 0, false, scale: 1.01), sprite,
+                center, s, 1, false, Camera);
+            Assert.AreEqual(LooseSprite.Relief, draws.Last().Sprite);
+        }
     }
 }
