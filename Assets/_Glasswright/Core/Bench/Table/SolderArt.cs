@@ -180,6 +180,13 @@ namespace Glasswright.Core.Bench.Table
             if (!end && al > 0 && meterJoint != null)
                 Meter(into, labels, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r);
 
+            // Os chips das notas e dos avisos, até a luz (HTML: _gwChips).
+            if (!end && labels != null)
+            {
+                var chips = solder.Chips;
+                for (var i = 0; i < chips.Count; i++) labels.Add(SolderLabel.Chip(chips[i]));
+            }
+
             if (end)
             {
                 // A rede acesa (SolderNetwork) dentro do círculo da luz, que cresce da última chave; no fim, cheia e

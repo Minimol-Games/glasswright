@@ -52,6 +52,9 @@ namespace Glasswright.Core.Bench.Table
         // HTML: atualizar, a gota que falhou cai por ,4 s.
         private const double FailureLife = .4;
 
+        // HTML: atualizar, os chips somem com 1,9 s; _gwChip, o novo tira o que está a até 4 px.
+        private const double ChipLife = 1.9, ChipSpacing = 4;
+
         // HTML: _terminar, a solda limpa pede 70% das gotas limpas.
         private const double CleanSealShare = .7;
 
@@ -63,6 +66,7 @@ namespace Glasswright.Core.Bench.Table
         private double _autoTime;
         private double _lastHint = -9;
         private readonly List<SolderFailure> _failures = new List<SolderFailure>();
+        private readonly List<SolderChip> _chips = new List<SolderChip>();
 
         /// <param name="automatic">Solda automática: a mesa fecha as juntas sozinha (HTML: oficio.solda).</param>
         /// <param name="clickGestures">Gestos por clique: um clique fecha a junta (HTML: acesso.gestos_clique).</param>
@@ -88,6 +92,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>As gotas que falharam e ainda caem (HTML: falhas).</summary>
         public IReadOnlyList<SolderFailure> Failures => _failures;
+
+        /// <summary>Os chips das notas e dos avisos, na ordem em que nasceram (HTML: chips).</summary>
+        public IReadOnlyList<SolderChip> Chips => _chips;
 
         public SolderState State { get; private set; }
 
@@ -211,7 +218,11 @@ namespace Glasswright.Core.Bench.Table
             if (j == null)
             {
                 var hint = Time - _lastHint > HintInterval && !_automatic;
-                if (hint) _lastHint = Time;
+                if (hint)
+                {
+                    _lastHint = Time;
+                    AddChip(point, SolderChipText.Joints);
+                }
                 Missed?.Invoke(point, hint);
                 return false;
             }
@@ -333,6 +344,12 @@ namespace Glasswright.Core.Bench.Table
                 var f = _failures[i].Older(dt);
                 if (f.Age < FailureLife) _failures[i] = f;
                 else _failures.RemoveAt(i);
+            }
+            for (var i = _chips.Count - 1; i >= 0; i--)
+            {
+                var c = _chips[i].Older(dt);
+                if (c.Age < ChipLife) _chips[i] = c;
+                else _chips.RemoveAt(i);
             }
             var keys = Plan.Keys;
             var rest = Plan.Rest;
@@ -462,6 +479,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (fraction < TouchFraction)
             {
+                AddChip(ChipAt(j), SolderChipText.Hold);
                 TooShort?.Invoke(j);
                 return;
             }
@@ -475,6 +493,7 @@ namespace Glasswright.Core.Bench.Table
             j.Dirt += grade == SolderGrade.Runny ? 1 : .5;
             Sequence = 0;
             _failures.Add(new SolderFailure(j.Position, 0, grade == SolderGrade.Runny));
+            AddChip(ChipAt(j), grade == SolderGrade.Runny ? SolderChipText.Runny : SolderChipText.Little);
             Failed?.Invoke(j, grade);
         }
 
@@ -487,6 +506,8 @@ namespace Glasswright.Core.Bench.Table
             j.FirstTry = j.Errors == 0;
             Sequence++;
             Hover = null;
+            if (!_automatic && !_click)
+                AddChip(ChipAt(j), grade == SolderGrade.Good ? SolderChipText.Good : SolderChipText.Clean);
             Seated?.Invoke(j, grade);
             if (tutorial)
             {
@@ -495,6 +516,16 @@ namespace Glasswright.Core.Bench.Table
             }
             CloseIfDone();
         }
+
+        // HTML: _gwChip.
+        private void AddChip(double2 at, SolderChipText text)
+        {
+            _chips.RemoveAll(c => SolderJoints.JsHypot(c.Position.x - at.x, c.Position.y - at.y) <= ChipSpacing);
+            _chips.Add(new SolderChip(at, text, 0));
+        }
+
+        // HTML: _gwRaio, o chip da junta nasce acima do anel do medidor.
+        private double2 ChipAt(SolderJoint j) => j.Position - new double2(0, math.max(Plan.Radius + 28, 44));
 
         // HTML: _gwFechaSe, com todas as chaves fechadas começa a cascata, e a luz parte da última da lista.
         private void CloseIfDone()
