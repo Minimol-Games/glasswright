@@ -6,13 +6,15 @@ namespace Glasswright.Core.Bench.Table
     /// D13 · uma peça solta na mesa: o índice no corte, o centro em px da mesa, o ângulo em radianos e se está virada
     /// (HTML: peca.x, peca.y, peca.ang, peca.verso). Uma tira de chumbo do corte de estrutura tem o índice do painel
     /// (HTML: tipo "chumbo"). A peça na mão é desenhada por cima da tampa da caixa de vidros (HTML: arrastando). Esmaecida, todos os passos levam
-    /// o alfa <see cref="Fade"/>.
+    /// o alfa <see cref="Fade"/>. Suja, leva a máscara da sujeira e o brilho de quando foi limpa (D03).
     /// </summary>
     public readonly struct LoosePiece
     {
         public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false,
-            double fade = 1)
+            double fade = 1, DirtMask dirt = null, double cleanGlow = 0)
         {
+            Dirt = dirt;
+            CleanGlow = cleanGlow;
             Fade = fade;
             IsLead = lead;
             Held = held;
@@ -40,5 +42,11 @@ namespace Glasswright.Core.Bench.Table
         /// O alfa de todos os passos do desenho da peça (HTML: _desenharPeca, b; ver <see cref="BenchTable.PieceFade(TablePiece)"/>).
         /// </summary>
         public double Fade { get; }
+
+        /// <summary>D03 · a sujeira da peça, ou null se ela nunca esteve suja (HTML: peca.suja).</summary>
+        public DirtMask Dirt { get; }
+
+        /// <summary>D03 · o brilho da peça recém-limpa, de 1 a 0 (HTML: peca.limpaBrilho).</summary>
+        public double CleanGlow { get; }
     }
 }

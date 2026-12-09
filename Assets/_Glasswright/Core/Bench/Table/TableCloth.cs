@@ -31,6 +31,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Duração da limpeza rápida (HTML: _2, o2(t / ,8)).</summary>
         public const double QuickCleanDuration = .8;
 
+        /// <summary>Quanto o brilho da peça limpa apaga por segundo (HTML: limpaBrilho − A · 1,6).</summary>
+        public const double CleanGlowFade = 1.6;
+
         private readonly List<TablePiece> _stroke = new List<TablePiece>();
         private readonly HashSet<TablePiece> _strokeSet = new HashSet<TablePiece>();
         private double2 _strokeFrom;
@@ -137,13 +140,14 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
-        /// Deixa a peça limpa de vez (HTML: E5, sem o brilho, as faíscas, o som e a volta da bandeja de limpeza, que
-        /// são da apresentação e vêm com o desenho da sujeira).
+        /// Deixa a peça limpa de vez e acesa (HTML: E5, limparTudo e limpaBrilho = 1; as faíscas, o som e a volta da
+        /// bandeja de limpeza são da apresentação).
         /// </summary>
         public void Clean(TablePiece piece)
         {
             if (piece.Dirt == null) return;
             piece.Dirt.CleanAll();
+            piece.CleanGlow = 1;
             PieceCleaned?.Invoke(piece);
         }
 
@@ -190,12 +194,17 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
-        /// Avança <paramref name="dt"/> segundos, na ordem do laço da bancada: seca cada máscara, avança a limpeza
-        /// rápida e, no traço, confere as tocadas a cada ,1 s (HTML: suja.atualizar, _2 e K.t).
+        /// Avança <paramref name="dt"/> segundos, na ordem do laço da bancada: seca cada máscara e apaga o brilho das
+        /// limpas, avança a limpeza rápida e, no traço, confere as tocadas a cada ,1 s (HTML: suja.atualizar,
+        /// limpaBrilho, _2 e K.t).
         /// </summary>
         public void Update(double dt)
         {
-            foreach (var p in Table.Pieces) p.Dirt?.Update(dt);
+            foreach (var p in Table.Pieces)
+            {
+                p.Dirt?.Update(dt);
+                if (p.CleanGlow > 0) p.CleanGlow = math.max(0, p.CleanGlow - dt * CleanGlowFade);
+            }
             if (_quick != null)
             {
                 _quickTime += dt;

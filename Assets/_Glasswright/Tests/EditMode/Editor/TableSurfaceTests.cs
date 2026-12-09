@@ -2,6 +2,7 @@ using System.IO;
 using System.Linq;
 using Glasswright.Bench.Table;
 using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Tests.Support;
 using Glasswright.Framework.Content;
@@ -25,7 +26,8 @@ namespace Glasswright.Editor.Tests
     /// foco, vidro na caixa) contra Tests/Golden/bench-fade (Tools/extract/extract-bench-fade.mjs), e os anéis do radial
     /// contra Tests/Golden/bench-rings (Tools/extract/extract-bench-rings.mjs), e a mesa completa contra
     /// Tests/Golden/bench-complete (Tools/extract/extract-bench-complete.mjs), e o chumbo do corte de chumbo dos
-    /// desenhos da v10 contra Tests/Golden/bench-lead-v10 (Tools/extract/extract-bench-lead-v10.mjs). A paridade é por média: a
+    /// desenhos da v10 contra Tests/Golden/bench-lead-v10 (Tools/extract/extract-bench-lead-v10.mjs), e a sujeira das peças
+    /// soltas (D03) contra Tests/Golden/bench-dirt-frames (Tools/extract/extract-bench-dirt-frames.mjs). A paridade é por média: a
     /// madeira reduzida pelo drawImage do Chrome e amostrada pela Unity não dá exatamente os mesmos pixels.
     /// </summary>
     public sealed class TableSurfaceTests
@@ -35,6 +37,7 @@ namespace Glasswright.Editor.Tests
         private const string PiecesGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-pieces";
         private const string LooseGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-loose";
         private const string LeadGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-lead";
+        private const string DirtGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-dirt-frames";
         private const string BoxGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-box";
         private const string ShineGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-shine";
         private const string FadeGoldenDir = "Assets/_Glasswright/Tests/Golden/bench-fade";
@@ -52,6 +55,12 @@ namespace Glasswright.Editor.Tests
         // HTML reamostra duas vezes (sprite → camada → tela): média de 0,7 a 1,1 nível e 92–97% dos pixels a até 8.
         private const double PiecesMaxMeanDifference = 2;
         private const double PiecesMinCloseFraction = 0.88;
+
+        // A sujeira (D03): no miolo do tabuleiro, média de 0,3 a 0,9 nível e 97–99% dos pixels a até 8; sem a sujeira,
+        // 84–92%.
+        private static readonly RectInt DirtArea = new RectInt(250, 100, 460, 340);
+        private const double DirtMaxMeanDifference = 1.5;
+        private const double DirtMinCloseFraction = 0.95;
 
         private static JObject GoldenFile => Golden.File("bench-table");
 
@@ -177,6 +186,92 @@ namespace Glasswright.Editor.Tests
                 var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
                 expected.LoadImage(File.ReadAllBytes($"{LooseGoldenDir}/{name}.png"));
                 ArtComparison.AssertClose(expected, Read(rt), name, PiecesMaxMeanDifference, PiecesMinCloseFraction);
+            }
+            finally
+            {
+                surface.Release();
+                rt.Release();
+                Object.DestroyImmediate(rt);
+                PrefabUtility.UnloadPrefabContents(root);
+            }
+        }
+
+        [TestCase("v04-fuligem-perto")]
+        [TestCase("v04-fuligem-apagada")]
+        [TestCase("v01-cera")]
+        [TestCase("v06-sal-musgo-poeira")]
+        public void Render_DirtyPieces_MatchesDesenhar(string name)
+        {
+            // Tests/Golden/bench-dirt-frames: peças sujas soltas no tabuleiro, esfregadas, úmidas, com o brilho da célula
+            // limpa e uma recém-limpa acesa, pelo roteiro do golden repetido nas máscaras (D03).
+            var c = ((JArray)Golden.File("bench-dirt-frames")["cases"]!).First(t => (string)t["name"]! == name);
+            var cam = c["cam"]!;
+            var glass = AssetDatabase.LoadAssetAtPath<StainedGlassCatalog>(CatalogPath).Get((string)c["window"]!);
+            var cut = CutGenerator.Generate(glass, CutKind.Classic, (int)c["size"]!, HtmlFigures.Set);
+            var seed = (uint)(int)c["seed"]!;
+            var dirt = ((JArray)c["dirt"]!).ToDictionary(d => (int)d["index"]!, d =>
+            {
+                var piece = cut.Pieces[(int)d["index"]!];
+                var box = PieceSpriteLayout.ForPaths(glass, piece.Piece.Polygons, 1);
+                var bb = new double4(box.X, box.Y, box.Width, box.Height);
+                var inside = DirtMask.InsideFor(bb, q => piece.Piece.Polygons.Any(poly => Polygons.Contains(poly, q.x, q.y)));
+                var mask = new DirtMask(inside, DirtMask.SeedFor(piece.Id, seed),
+                    DirtKinds.FromHtmlId((string)d["kind"]!), box: bb);
+                foreach (JArray op in (JArray)d["ops"]!)
+                {
+                    var a = op.Skip(1).Select(x => (double)x).ToArray();
+                    switch ((string)op[0]!)
+                    {
+                        case "esfregar":
+                            mask.Rub(a[0], a[1], a[2], a[3], a.Length > 4 ? a[4] : 0, a.Length > 5 ? a[5] : 0);
+                            break;
+                        case "atualizar":
+                            mask.Update(a[0]);
+                            break;
+                        case "limparTudo":
+                            mask.CleanAll();
+                            break;
+                    }
+                }
+                return (mask, glow: (double)d["glow"]!);
+            });
+            var root = PrefabUtility.LoadPrefabContents(PrefabPath);
+            var rt = new RenderTexture(960, 540, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+            var surface = root.GetComponent<TableSurface>();
+            try
+            {
+                var rig = root.GetComponent<TableCameraRig>();
+                SetReducedMotion(rig);
+                rig.Model.Restore((double)cam["z"]!, (double)cam["tx"]!, (double)cam["ty"]!);
+                rig.Model.Tilted = false;
+                surface.Lit = (bool)c["lit"]!;
+                surface.TableLight = (float)c["light"]!;
+                surface.FixedQuality = (double)c["quality"]!;
+                surface.Show(glass, CutKind.Classic, cut.Pieces);
+                surface.SetLoose(((JArray)c["loose"]!).Select(l =>
+                {
+                    var i = (int)l[0]!;
+                    var has = dirt.TryGetValue(i, out var d);
+                    return new LoosePiece(i, new double2((double)l[1]!, (double)l[2]!), (double)l[3]!, (int)l[4]! == 1,
+                        dirt: has ? d.mask : null, cleanGlow: has ? d.glow : 0);
+                }));
+                var camera = rig.Camera;
+                camera.scene = root.scene;
+                camera.targetTexture = rt;
+                rig.Apply(rt.width, rt.height);
+                surface.Apply();
+                camera.Render();
+                camera.targetTexture = null;
+
+                var expected = new Texture2D(2, 2, TextureFormat.RGBA32, false, true);
+                expected.LoadImage(File.ReadAllBytes($"{DirtGoldenDir}/{name}.png"));
+                // Só o miolo do tabuleiro, onde estão as sujas: no quadro inteiro a sujeira pesa pouco na média.
+                var actual = Read(rt);
+                var expectedArea = Crop(expected, DirtArea);
+                var actualArea = Crop(actual, DirtArea);
+                Object.DestroyImmediate(expected);
+                Object.DestroyImmediate(actual);
+                ArtComparison.AssertClose(expectedArea, actualArea, name, DirtMaxMeanDifference, DirtMinCloseFraction);
             }
             finally
             {
@@ -371,6 +466,14 @@ namespace Glasswright.Editor.Tests
             var so = new SerializedObject(rig);
             so.FindProperty("_reducedMotion").boolValue = reduced;
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static Texture2D Crop(Texture2D source, RectInt r)
+        {
+            var tex = new Texture2D(r.width, r.height, TextureFormat.RGBA32, false, true);
+            tex.SetPixels(source.GetPixels(r.x, r.y, r.width, r.height));
+            tex.Apply();
+            return tex;
         }
 
         private static Texture2D Read(RenderTexture rt)

@@ -21,14 +21,22 @@ namespace Glasswright.Bench.Rendering
         private static readonly int LidCamId = Shader.PropertyToID("_LidCam");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
-            SourceBack = 4, SourceFront = 5;
+            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7;
 
-        private static readonly int[] SrcIds = Enumerable.Range(0, 7).Select(i => Shader.PropertyToID("_Src" + i))
+        // Modo de cada passo da camada (TableSprites, draw.z).
+        private const int ModeOver = 0, ModeSpecular = 1, ModeAdd = 2, ModeDirt = 3;
+
+        private static readonly int[] SrcIds = Enumerable.Range(0, 8).Select(i => Shader.PropertyToID("_Src" + i))
             .ToArray();
-        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 7)
+        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 8)
             .Select(i => Shader.PropertyToID("_SrcSize" + i)).ToArray();
         private static readonly int MixLitId = Shader.PropertyToID("_MixLit");
         private static readonly int MixUnlitId = Shader.PropertyToID("_MixUnlit");
+        private static readonly int DirtMaskId = Shader.PropertyToID("_DirtMask");
+        private static readonly int[] DirtIds = Enumerable.Range(0, 5).Select(i => Shader.PropertyToID("_Dirt" + i))
+            .ToArray();
+        private static readonly DirtKind[] DirtKindOrder =
+            { DirtKind.Dust, DirtKind.Soot, DirtKind.Moss, DirtKind.Salt, DirtKind.Wax };
 
         /// <summary>
         /// As texturas das peças soltas a partir da arte das peças no lugar, acesa (<paramref name="frontLit"/>) e
@@ -69,7 +77,7 @@ namespace Glasswright.Bench.Rendering
             }
             var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
             var meshes = pieces.Select(p => Triangulator.Triangulate(p.Polygons)).ToList();
-            return new LoosePieceArt(lit, quality, k, frontLit, shadow, shadowSheet, thickness, thicknessSheet, relief,
+            return new LoosePieceArt(lit, quality, k, frontLit, frontUnlit, shadow, shadowSheet, thickness, thicknessSheet, relief,
                 reliefMixed, reliefSheet, back, meshes);
         }
 
@@ -92,6 +100,7 @@ namespace Glasswright.Bench.Rendering
             var resting = new LooseMesh(zoom, camX, camY, pixelRatio);
             var held = new LooseMesh(zoom, camX, camY, pixelRatio);
             var draws = new List<LooseDraw>(8);
+            var masks = new List<DirtMask>();
             foreach (var piece in loose)
             {
                 var i = piece.Index;
@@ -123,10 +132,16 @@ namespace Glasswright.Bench.Rendering
                             mesh.Quad(d, SlotOf(art.ReliefSheet, i, PieceEffect.Relief, sprite, q, s),
                                 d.Art == LooseArt.Mixed ? SourceReliefMixed : SourceRelief);
                             break;
+                        case LooseSprite.Dirt:
+                            masks.Add(piece.Dirt);
+                            mesh.Dirt(d, art.Meshes[i], centers[i], s, art.K, sprite, piece.Dirt, masks.Count - 1,
+                                art.Lit);
+                            break;
                         default:
-                            // Verso e brilho: os triângulos da peça, lidos da arte no lugar (p · k).
+                            // Verso, brilho e brilho da peça limpa: os triângulos da peça, lidos da arte no lugar (p · k).
                             mesh.Piece(d, art.Meshes[i], centers[i], s, art.K,
-                                d.Sprite == LooseSprite.Back ? SourceBack : SourceFront);
+                                d.Sprite == LooseSprite.Back ? SourceBack : SourceFront,
+                                d.Sprite == LooseSprite.Specular ? ModeSpecular : d.Additive ? ModeAdd : ModeOver);
                             break;
                     }
                 }
@@ -147,6 +162,7 @@ namespace Glasswright.Bench.Rendering
                 _props.SetVector(LidCamId, new Vector4((float)zoom, (float)camX, (float)camY, (float)pixelRatio));
                 _props.SetVector(BoxRectId, new Vector4((float)box.x, (float)box.y, (float)box.z, (float)box.w));
             }
+            var dirtMask = masks.Count > 0 ? DirtMaskTexture(masks) : null;
             var msaa = RenderTexture.GetTemporary(new RenderTextureDescriptor(target.width, target.height,
                 GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None) { msaaSamples = _msaa });
             msaa.Create();
@@ -164,6 +180,10 @@ namespace Glasswright.Bench.Rendering
                     cmd.SetGlobalVector(SrcSizeIds[i], new Vector4(sources[i].width, sources[i].height));
                 }
                 BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
+                var unlit = art.FrontUnlit != null ? art.FrontUnlit : art.FrontLit;
+                cmd.SetGlobalTexture(SrcIds[SourceFrontUnlit], unlit);
+                cmd.SetGlobalVector(SrcSizeIds[SourceFrontUnlit], new Vector4(unlit.width, unlit.height));
+                if (dirtMask != null) cmd.SetGlobalTexture(DirtMaskId, dirtMask);
                 if (built.vertexCount > 0) cmd.DrawMesh(built, Matrix4x4.identity, _sprites, 0, SpritesPass);
                 if (lid) cmd.DrawMesh(lidQuad, Matrix4x4.identity, _sprites, 0, BoxLidPass, _props);
                 if (builtHeld.vertexCount > 0) cmd.DrawMesh(builtHeld, Matrix4x4.identity, _sprites, 0, SpritesPass);
@@ -176,9 +196,41 @@ namespace Glasswright.Bench.Rendering
                 DestroyObject(built);
                 DestroyObject(builtHeld);
                 if (lidQuad != null) DestroyObject(lidQuad);
+                if (dirtMask != null) DestroyObject(dirtMask);
                 RenderTexture.ReleaseTemporary(msaa);
             }
         }
+
+        // D03 · as máscaras da sujeira, uma faixa de 32 × 32 por peça (de cima para baixo): r a sujeira (HTML: m), g o
+        // úmido e b o brilho da célula limpa, como o _mascara as faz (alfa = round(clamp(v · t / 255) · 255)).
+        private static Texture2D DirtMaskTexture(IReadOnlyList<DirtMask> masks)
+        {
+            const int side = DirtMask.Side;
+            var h = side * masks.Count;
+            var tex = new Texture2D(side, h, TextureFormat.RGBA32, false, true)
+            {
+                name = "DirtMasks",
+                filterMode = FilterMode.Point,
+                wrapMode = TextureWrapMode.Clamp,
+            };
+            var px = new Color32[side * h];
+            for (var m = 0; m < masks.Count; m++)
+            {
+                var mask = masks[m];
+                for (var c = 0; c < DirtMask.Cells; c++)
+                {
+                    int x = c % side, y = m * side + c / side;
+                    // A linha 0 da textura fica embaixo: as faixas vão de cabeça para baixo, como as outras fontes.
+                    px[(h - 1 - y) * side + x] = new Color32(mask.Dirt[c], MaskByte(mask.Wet[c]),
+                        MaskByte(mask.Live[c]), 255);
+                }
+            }
+            tex.SetPixels32(px);
+            tex.Apply(false, true);
+            return tex;
+        }
+
+        private static byte MaskByte(float v) => (byte)math.floor(math.clamp(v, 0, 1) * 255 + .5);
 
         // O canvas do efeito da peça i na folha: x, y, largura e altura em px.
         private static double4 SlotOf(PieceSpriteSheet sheet, int i, PieceEffect effect, PieceSpriteLayout sprite,
@@ -265,7 +317,8 @@ namespace Glasswright.Bench.Rendering
             }
 
             // Os triângulos da peça (px do desenho), com a fonte em p · k; no brilho, o px no sprite do brilho.
-            public void Piece(LooseDraw d, TriangleMesh piece, double2 center, double boardScale, double k, int source)
+            public void Piece(LooseDraw d, TriangleMesh piece, double2 center, double boardScale, double k, int source,
+                int mode)
             {
                 var start = _pos.Count;
                 var band = d.Band;
@@ -279,11 +332,41 @@ namespace Glasswright.Bench.Rendering
                     _pos.Add(ToScreen(d, local));
                     var sp = (local - r.xy) * spriteScale;
                     _uv.Add(new Vector4((float)(p.x * k), (float)(p.y * k), (float)sp.x, (float)sp.y));
-                    _draw.Add(new Vector4(source, (float)d.Alpha, d.Additive ? 1 : 0, 0));
+                    _draw.Add(new Vector4(source, (float)d.Alpha, mode, 0));
                     _gradient.Add(new Vector4((float)band.Start.x, (float)band.Start.y, (float)band.End.x,
                         (float)band.End.y));
                 }
                 foreach (var t in piece.Triangles) _tris.Add(start + t);
+            }
+
+            // D03 · a sujeira (HTML: e0.desenharOverlay) nos triângulos da peça: uv.xy o px da arte no lugar (p · k),
+            // uv.zw o px no sprite da peça; a faixa da máscara, o tamanho do sprite, a escala da textura
+            // (max(,6, k · ,9)), o tipo e o que desenhar (1 a apagada por baixo, 2 o úmido, 4 o brilho).
+            public void Dirt(LooseDraw d, TriangleMesh piece, double2 center, double boardScale, double k,
+                PieceSpriteLayout sprite, DirtMask mask, int slot, bool lit)
+            {
+                var start = _pos.Count;
+                var origin = new double2(sprite.X, sprite.Y);
+                var flags = (lit ? 1 : 0) | (Any(mask.Wet) ? 2 : 0) | (Any(mask.Live) ? 4 : 0);
+                var kind = System.Array.IndexOf(DirtKindOrder, mask.Kind) + 8 * flags;
+                var scale = math.max(.6, sprite.K * .9);
+                foreach (var p in piece.Vertices)
+                {
+                    _pos.Add(ToScreen(d, (p - center) * boardScale));
+                    var sp = (p - origin) * sprite.K;
+                    _uv.Add(new Vector4((float)(p.x * k), (float)(p.y * k), (float)sp.x, (float)sp.y));
+                    _draw.Add(new Vector4(SourceFront, (float)d.Alpha, ModeDirt, slot));
+                    _gradient.Add(new Vector4(sprite.PixelWidth, sprite.PixelHeight, (float)scale, kind));
+                }
+                foreach (var t in piece.Triangles) _tris.Add(start + t);
+            }
+
+            // HTML: desenharOverlay, o úmido e o brilho só entram com alguma célula acima de ,01.
+            private static bool Any(IReadOnlyList<float> cells)
+            {
+                for (var c = 0; c < cells.Count; c++)
+                    if (cells[c] > .01f) return true;
+                return false;
             }
 
             public Mesh Build()

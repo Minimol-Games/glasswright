@@ -231,6 +231,29 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Clean_LightsThePieceAndUpdateFadesItAtOnePointSixPerSecond()
+        {
+            // HTML: E5, limpaBrilho = 1; no laço, limpaBrilho = max(0, limpaBrilho − dt · 1,6).
+            var (_, cloth, piece) = Simple();
+            Assert.AreEqual(0, piece.CleanGlow);
+            cloth.Clean(piece);
+            Assert.AreEqual(1, piece.CleanGlow);
+            cloth.Update(.25);
+            Assert.AreEqual(.6, piece.CleanGlow, 1e-12);
+            cloth.Update(.5);
+            Assert.AreEqual(0, piece.CleanGlow);
+        }
+
+        [Test]
+        public void QuickClean_LightsEveryPieceInTheFrameItEnds()
+        {
+            var (table, cloth, _) = Simple();
+            cloth.StartQuickClean();
+            cloth.Update(.8);
+            Assert.IsTrue(table.Pieces.Where(p => p.Dirty).All(p => p.CleanGlow == 1));
+        }
+
+        [Test]
         public void Radius_DefaultsToTheHtmlCloth()
         {
             // HTML: c0, 40 com o Pano macio, senão 26.
