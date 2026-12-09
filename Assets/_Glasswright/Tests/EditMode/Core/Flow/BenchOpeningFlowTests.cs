@@ -123,6 +123,21 @@ namespace Glasswright.Core.Tests.Flow
         }
 
         [Test]
+        public void Open_AfterRestartWithKeptDirt_PassesItToTheTable()
+        {
+            // HTML: za, L.ir("T06", { enc, sujeiraMantida: v.sujeiraAtual() }) até o gr (D03).
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E02", () => .5);
+            var kept = new Dictionary<int, string> { [3] = null, [7] = "AAAA" };
+
+            BenchOpeningFlow.Restart(s, "E02", () => .25);
+            var setup = BenchOpeningFlow.Open(s, C, "E02", keptDirt: kept).Setup;
+
+            Assert.AreSame(kept, setup.KeptDirt);
+            Assert.IsNull(BenchOpeningFlow.Open(s, C, "E02").Setup.KeptDirt, "abrir sem recomeçar não mantém nada");
+        }
+
+        [Test]
         public void Seed_FromRandom_TruncatesLikeE5()
         {
             // HTML: e5 = () => Math.random() * 4294967295 >>> 0.
