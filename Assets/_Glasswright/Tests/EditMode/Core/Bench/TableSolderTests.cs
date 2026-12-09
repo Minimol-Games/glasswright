@@ -72,7 +72,7 @@ namespace Glasswright.Core.Tests.Bench
                 var s = (JObject)steps[i];
                 var at = $"passo {i} ({s["op"]})";
                 chips.Clear();
-                bool? down = null;
+                bool? down = null, key = null;
                 switch ((string)s["op"])
                 {
                     case "move":
@@ -83,6 +83,9 @@ namespace Glasswright.Core.Tests.Bench
                         break;
                     case "up":
                         solder.Release();
+                        break;
+                    case "key":
+                        key = Key(solder, (string)s["code"], (bool)s["press"]!, (bool)s["repeat"]!);
                         break;
                     default:
                         for (var k = 0; k < (int)s["n"]!; k++) solder.Update(dt);
@@ -101,6 +104,8 @@ namespace Glasswright.Core.Tests.Bench
                 }
                 Assert.AreEqual((int)a["hover"]!, Index(plan, solder.Hover), at + " hover");
                 Assert.AreEqual((int)a["target"]!, Index(plan, solder.Target), at + " alvo");
+                Assert.AreEqual((int)a["focus"]!, Index(plan, solder.Focus), at + " foco");
+                if (key != null) Assert.AreEqual((bool)a["key"]!, key.Value, at + " teclaChave");
                 if (a["pointer"]!.Type == JTokenType.Null) Assert.IsNull(solder.Pointer, at + " ptr");
                 else AssertPoint(Point(a["pointer"]!), solder.Pointer!.Value, at + " ptr");
                 AssertOptional(a["cascade"]!, solder.Cascade, at + " casc");
@@ -198,6 +203,35 @@ namespace Glasswright.Core.Tests.Bench
             solder.Finished += s => seal = s;
             for (var k = 0; k < 400; k++) solder.Update(1 / 60.0);
             Assert.AreEqual(SolderSeal.None, seal);
+        }
+
+        // HTML: teclaChave, as setas escolhem a junta; Espaço, Enter e A seguram e soltam; outra tecla não é da solda.
+        private static bool Key(TableSolder solder, string code, bool press, bool repeat)
+        {
+            switch (code)
+            {
+                case "ArrowLeft": return solder.Arrow(new int2(-1, 0), press);
+                case "ArrowRight": return solder.Arrow(new int2(1, 0), press);
+                case "ArrowUp": return solder.Arrow(new int2(0, -1), press);
+                case "ArrowDown": return solder.Arrow(new int2(0, 1), press);
+                case "Space":
+                case "Enter":
+                case "KeyA":
+                    return press ? solder.KeyPress(repeat) : solder.KeyRelease();
+                default: return false;
+            }
+        }
+
+        [Test]
+        public void KeyPress_WithTheKeyboard_MarksTheKeyboardAsUsed()
+        {
+            var plan = SolderJoints.Plan(HtmlWindows.Get("V04"), 48, true);
+            var solder = new TableSolder(plan, false, false, false, GestureTime.Normal);
+            Assert.IsFalse(solder.KeyboardUsed);
+            Assert.IsTrue(solder.Arrow(new int2(1, 0), true));
+            Assert.IsFalse(solder.KeyboardUsed, "as setas só escolhem (HTML: _tecla só no Espaço)");
+            Assert.IsTrue(solder.KeyPress(false));
+            Assert.IsTrue(solder.KeyboardUsed);
         }
 
         [TestCase(5, 5, SolderSeal.Master)]
