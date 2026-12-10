@@ -51,6 +51,8 @@ namespace Glasswright.Bench.Table
         private static readonly int CompleteRectId = Shader.PropertyToID("_CompleteRect");
         private static readonly int CompleteArtId = Shader.PropertyToID("_CompleteArt");
         private static readonly int CompleteBloomId = Shader.PropertyToID("_CompleteBloom");
+        private static readonly int ReferenceId = Shader.PropertyToID("_Reference");
+        private static readonly int TemplateMaskId = Shader.PropertyToID("_TemplateMask");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
 
@@ -103,6 +105,10 @@ namespace Glasswright.Bench.Table
         private RenderTexture _v10Lead, _v10Frame;
         private double _completeTime = -1;
         private RenderTexture _completeArt, _completeBloom;
+        private bool _referenceOnBoard;
+        private RenderTexture _templateMask, _referenceThumb;
+        private double _referenceThumbK;
+        private bool _referenceThumbLit;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
         private bool _artDirty, _layersDirty, _looseDirty;
@@ -201,6 +207,32 @@ namespace Glasswright.Bench.Table
         {
             get => _completeTime;
             set => _completeTime = value;
+        }
+
+        /// <summary>
+        /// D08 · a referência está no tabuleiro (HTML: refModo "mesa"): o vitral inteiro a ,25 por cima da silhueta e, no
+        /// chumbo e na estrutura, o contorno das peças de vidro (pathGabarito).
+        /// </summary>
+        public bool ReferenceOnBoard
+        {
+            get => _referenceOnBoard;
+            set => _referenceOnBoard = value;
+        }
+
+        /// <summary>
+        /// D08 · o desenho do vitral para o cartão da referência em escala <paramref name="k"/>, com a luz da mesa
+        /// (HTML: C5, j1(t, Z·A, mesa.luz)); refeito quando a escala, a luz ou o vitral mudam. Null sem vitral.
+        /// </summary>
+        public Texture ReferenceThumbnail(double k)
+        {
+            if (_glass == null || _style == null) return null;
+            if (_referenceThumb != null && _referenceThumbK == k && _referenceThumbLit == _lit) return _referenceThumb;
+            Free(ref _referenceThumb);
+            _renderer ??= new WindowArtRenderer(_style);
+            _referenceThumb = _renderer.RenderReferenceThumb(_glass, k, _lit);
+            _referenceThumbK = k;
+            _referenceThumbLit = _lit;
+            return _referenceThumb;
         }
 
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
@@ -339,6 +371,7 @@ namespace Glasswright.Bench.Table
                 _props.SetVector(ShineId, Vector4.zero);
                 _props.SetVector(RingsId, Vector4.zero);
                 _props.SetVector(CompleteId, Vector4.zero);
+                _props.SetVector(ReferenceId, Vector4.zero);
                 return;
             }
             var cam = _rig.Model;
@@ -396,17 +429,26 @@ namespace Glasswright.Bench.Table
         {
             var art = TableCompletion.ArtAlpha(_completeTime, _rig.ReducedMotion);
             var bloom = _lit && _completeBloom != null ? TableCompletion.BloomAlpha(TableCompletion.Glow(_completeTime)) : 0;
+            var fit = TableBoardFit.For(_glass);
+            if (_completeArt != null)
+            {
+                _props.SetTexture(CompleteArtId, _completeArt);
+                _props.SetVector(CompleteRectId, new Vector4((float)fit.Origin.x, (float)fit.Origin.y,
+                    (float)(_glass.Width * fit.Scale), (float)(_glass.Height * fit.Scale)));
+            }
+            // D08 · HTML: _desenharFundo com refModo "mesa": o vitral inteiro a ,25 e o pathGabarito.
+            var reference = _referenceOnBoard && _completeArt != null;
+            var template = reference && _templateMask != null;
+            if (template) _props.SetTexture(TemplateMaskId, _templateMask);
+            _props.SetVector(ReferenceId, new Vector4(reference ? (float)TableReference.BoardAlpha : 0,
+                template ? (float)TableReference.TemplateColor.A : 0, 0, 0));
             if (_completeArt == null || art <= 0)
             {
                 _props.SetVector(CompleteId, Vector4.zero);
                 return;
             }
-            var fit = TableBoardFit.For(_glass);
-            _props.SetTexture(CompleteArtId, _completeArt);
             if (bloom > 0) _props.SetTexture(CompleteBloomId, _completeBloom);
             _props.SetVector(CompleteId, new Vector4((float)art, (float)bloom, (float)TableCompletion.BloomPad, 0));
-            _props.SetVector(CompleteRectId, new Vector4((float)fit.Origin.x, (float)fit.Origin.y,
-                (float)(_glass.Width * fit.Scale), (float)(_glass.Height * fit.Scale)));
         }
 
         // HTML: gwBrilhoMesa; cada faixa vai como o deslocamento do centro dela na diagonal do tabuleiro.
@@ -452,7 +494,10 @@ namespace Glasswright.Bench.Table
                 Free(ref _ringMask);
                 Free(ref _v10Frame);
                 Free(ref _solderNetwork);
+                Free(ref _templateMask);
             }
+            if (_referenceOnBoard && TableReference.HasTemplate(_cut) && _templateMask == null)
+                _templateMask = _renderer.RenderTemplateMask(_glass, _pieces, _quality.Current);
             var v10 = V10Lead.IsActive(_glass, _cut);
             if (v10 && _v10Frame == null)
             {
@@ -502,14 +547,15 @@ namespace Glasswright.Bench.Table
                 FreeLooseArt();
                 FreeCompletion();
             }
-            if (_completeTime >= 0 && _completeArt == null)
+            if ((_completeTime >= 0 || _referenceOnBoard) && _completeArt == null)
             {
-                // HTML: j1(v, d5(v, s·q), luz) e _florescer.
+                // HTML: j1(v, d5(v, s·q), luz), o mesmo desenho da referência no tabuleiro (j1(v, s·q, luz)).
                 var fit = TableBoardFit.For(_glass);
                 _completeArt = _renderer.Render(_glass,
                     WindowArtRenderer.ClampScale(_glass, fit.Scale * _quality.Current), lit);
-                if (lit) _completeBloom = _renderer.RenderCompletionBloom(_glass, true);
             }
+            if (_completeTime >= 0 && lit && _completeBloom == null)
+                _completeBloom = _renderer.RenderCompletionBloom(_glass, true);
             _renderedLit = lit;
             RenderLoose();
         }
@@ -593,6 +639,8 @@ namespace Glasswright.Bench.Table
             Free(ref _ringMask);
             Free(ref _v10Lead);
             Free(ref _v10Frame);
+            Free(ref _templateMask);
+            Free(ref _referenceThumb);
             FreeCompletion();
             _leadArt?.Dispose();
             _leadArt = null;

@@ -42,6 +42,7 @@ namespace Glasswright.UI.Bench
         [SerializeField] private InputActionReference _leadKey;
         [SerializeField] private InputActionReference _spreadKey;
         [SerializeField] private InputActionReference _gatherKey;
+        [SerializeField] private InputActionReference _referenceKey;
 
         private readonly Dictionary<BenchTool, Button> _buttons = new Dictionary<BenchTool, Button>();
         private readonly List<(Button Button, ToolbarButton Data)> _all = new List<(Button, ToolbarButton)>();
@@ -61,6 +62,16 @@ namespace Glasswright.UI.Bench
         private Button _selSpread, _selGather, _selClear;
         private readonly SelectionMarks _drawn = new SelectionMarks();
         private int _countShown = -1;
+        private VisualElement _refCorner, _refFrame, _refCard;
+        private Label _refFrameText, _refKey, _refText;
+        private Button _refLabel;
+        private Image _refArt;
+        private readonly ReferenceCard _refShown = new ReferenceCard();
+        private bool _refTexts;
+
+        // HTML: .gw-refcanto.clara .qd, borda 2,5 px dashed rgba(58,36,19,,55), raio 5 (a madeira é clara: gwRCcor).
+        private static readonly Color RefFrameColor = new Color(58 / 255f, 36 / 255f, 19 / 255f, .55f);
+        private const float RefFrameWidth = 2.5f, RefFrameRadius = 5, RefDash = 7.5f;
 
         // HTML: rgba(111,143,224,,9) nas caixas, ,95 no traço tracejado [8, 6] e rgba(47,79,168,,15) no preenchimento.
         private static readonly Color BoxColor = new Color(111 / 255f, 143 / 255f, 224 / 255f, .9f);
@@ -113,6 +124,17 @@ namespace Glasswright.UI.Bench
             _selSpread.clicked += OnSelSpread;
             _selGather.clicked += OnSelGather;
             _selClear.clicked += OnSelClear;
+            _refCorner = _root.Q("tools-ref-corner");
+            _refFrame = _root.Q("tools-ref-frame");
+            _refFrame.generateVisualContent += DrawRefFrame;
+            _refFrameText = _root.Q<Label>("tools-ref-frame-text");
+            _refLabel = _root.Q<Button>("tools-ref-label");
+            _refKey = _root.Q<Label>("tools-ref-key");
+            _refText = _root.Q<Label>("tools-ref-text");
+            _refCard = _root.Q("tools-ref");
+            _refArt = _root.Q<Image>("tools-ref-art");
+            _refArt.scaleMode = ScaleMode.StretchToFill;
+            _refLabel.clicked += OnRefLabel;
             _filterAll.clicked += OnShowAll;
             _kitClose.clicked += CloseKit;
             // HTML: o clique no véu (fora da caixa) fecha.
@@ -130,6 +152,8 @@ namespace Glasswright.UI.Bench
             if (_selSpread != null) _selSpread.clicked -= OnSelSpread;
             if (_selGather != null) _selGather.clicked -= OnSelGather;
             if (_selClear != null) _selClear.clicked -= OnSelClear;
+            if (_refLabel != null) _refLabel.clicked -= OnRefLabel;
+            if (_refFrame != null) _refFrame.generateVisualContent -= DrawRefFrame;
             if (_marks != null) _marks.generateVisualContent -= DrawMarks;
             if (_kitClose != null) _kitClose.clicked -= CloseKit;
             _texts.TableChanged -= OnTable;
@@ -139,8 +163,112 @@ namespace Glasswright.UI.Bench
         {
             _table = table;
             _countShown = -1;
+            _refTexts = false;
             Rebuild();
             RefreshSelection();
+            RefreshReference();
+        }
+
+        private void OnRefLabel() => ToolClicked?.Invoke(BenchTool.Reference);
+
+        /// <inheritdoc />
+        public void SetReference(ReferenceCard card)
+        {
+            var corner = card != null && card.Corner;
+            var open = card != null && card.Card && card.Art != null;
+            if (corner == _refShown.Corner && open == _refShown.Card && (card?.Frame ?? false) == _refShown.Frame &&
+                (card?.Shown ?? false) == _refShown.Shown && (!open || card.Art == _refShown.Art &&
+                    card.ArtRect == _refShown.ArtRect))
+                return;
+            if (corner && (card.Shown != _refShown.Shown)) _refTexts = false;
+            _refShown.Corner = corner;
+            _refShown.Card = open;
+            _refShown.Frame = card?.Frame ?? false;
+            _refShown.Shown = card?.Shown ?? false;
+            _refShown.Art = open ? card.Art : null;
+            _refShown.ArtRect = open ? card.ArtRect : default;
+            RefreshReference();
+        }
+
+        /// <summary>Para os testes: o texto da legenda da referência à vista, ou null.</summary>
+        public string ReferenceText =>
+            _refCorner == null || _refCorner.ClassListContains(Hidden) ? null : _refText.text;
+
+        /// <summary>Para os testes: o cartão da referência está à vista.</summary>
+        public bool ReferenceCardShown => _refCard != null && !_refCard.ClassListContains(Hidden);
+
+        // HTML: gwRCr (a moldura e a legenda com a tecla) e C5 (o cartão com o desenho no papel #F2E2C2).
+        private void RefreshReference()
+        {
+            if (_refCorner == null) return;
+            var corner = _refShown.Corner && _table != null;
+            _refCorner.EnableInClassList(Hidden, !corner);
+            _refFrame.EnableInClassList(Hidden, !_refShown.Frame);
+            _refCard.EnableInClassList(Hidden, !_refShown.Card);
+            if (_refShown.Card)
+            {
+                _refArt.image = _refShown.Art;
+                var r = _refShown.ArtRect;
+                _refArt.style.left = r.x;
+                _refArt.style.top = r.y;
+                _refArt.style.width = r.width;
+                _refArt.style.height = r.height;
+            }
+            else _refArt.image = null;
+            if (!corner || _refTexts) return;
+            _refTexts = true;
+            _refFrameText.text = Text("bench.reference.drawing");
+            _refText.text = Text(_refShown.Shown ? "bench.reference.hide" : "bench.reference.show");
+            _refLabel.tooltip = Text(_refShown.Shown ? "bench.reference.hide.aria" : "bench.reference.show.aria");
+            var a = _referenceKey;
+            _refKey.text = a != null && a.action != null ? a.action.GetBindingDisplayString() : "Q";
+        }
+
+        // HTML: .gw-refcanto .qd, a borda tracejada; o UI Toolkit não tem borda tracejada, então ela é desenhada.
+        private void DrawRefFrame(MeshGenerationContext ctx)
+        {
+            var r = _refFrame.contentRect;
+            if (r.width <= 0) return;
+            var p = ctx.painter2D;
+            p.strokeColor = RefFrameColor;
+            p.lineWidth = RefFrameWidth;
+            float h = RefFrameWidth / 2, x0 = h, y0 = h, x1 = r.width - h, y1 = r.height - h, k = RefFrameRadius - h;
+            var pts = new List<Vector2>();
+            void Arc(Vector2 c, float a0)
+            {
+                for (var i = 0; i <= 6; i++)
+                {
+                    var a = (a0 + 90 * i / 6f) * Mathf.Deg2Rad;
+                    pts.Add(c + new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * k);
+                }
+            }
+            Arc(new Vector2(x1 - k, y0 + k), -90);
+            Arc(new Vector2(x1 - k, y1 - k), 0);
+            Arc(new Vector2(x0 + k, y1 - k), 90);
+            Arc(new Vector2(x0 + k, y0 + k), 180);
+            p.BeginPath();
+            var on = true;
+            var left = RefDash;
+            for (var i = 0; i < pts.Count; i++)
+            {
+                var a = pts[i];
+                var b = pts[(i + 1) % pts.Count];
+                var len = Vector2.Distance(a, b);
+                var at = 0f;
+                if (on) p.MoveTo(a);
+                while (len - at > left)
+                {
+                    at += left;
+                    var q = Vector2.Lerp(a, b, at / len);
+                    if (on) p.LineTo(q);
+                    else p.MoveTo(q);
+                    on = !on;
+                    left = RefDash;
+                }
+                left -= len - at;
+                if (on) p.LineTo(b);
+            }
+            p.Stroke();
         }
 
         private void OnSelSpread() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.SpreadHere);
@@ -279,7 +407,9 @@ namespace Glasswright.UI.Bench
         /// <inheritdoc />
         public bool IsOver(Vector2 screenPixel)
         {
-            if (_root?.panel == null || !Shown) return false;
+            if (_root?.panel == null) return false;
+            var refOn = _refShown.Corner || _refShown.Card;
+            if (!Shown && !refOn) return false;
             var picked = _root.panel.Pick(ToPanel(screenPixel));
             return picked != null && picked != _root && picked != _stage;
         }
@@ -319,7 +449,8 @@ namespace Glasswright.UI.Bench
         {
             var picked = _root.panel.Pick(ToPanel(pixel));
             for (var e = picked; e != null && e != _root; e = e.parent)
-                if (KitOpen ? e == _kitClose : e.ClassListContains(ButtonClass) || e.ClassListContains("t06-selbar__btn"))
+                if (KitOpen ? e == _kitClose : e.ClassListContains(ButtonClass) || e.ClassListContains("t06-selbar__btn") ||
+                                               e == _refLabel)
                     return e;
             return null;
         }
@@ -532,6 +663,7 @@ namespace Glasswright.UI.Bench
                 BenchTool.Lead => _leadKey,
                 BenchTool.Spread => _spreadKey,
                 BenchTool.Gather => _gatherKey,
+                BenchTool.Reference => _referenceKey,
                 _ => null,
             };
             return a != null && a.action != null ? a.action.GetBindingDisplayString() : null;

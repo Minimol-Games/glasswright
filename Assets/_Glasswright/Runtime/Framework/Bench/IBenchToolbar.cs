@@ -39,7 +39,13 @@ namespace Glasswright.Framework.Bench
         /// </summary>
         void SetSelection(SelectionMarks marks);
 
-        /// <summary>O pixel da janela (y para cima) está sobre a barra, a dica, a faixa ou o Estojo.</summary>
+        /// <summary>
+        /// D08 · mostra a referência no canto (HTML: gwRCr e C5); null esconde. A legenda do canto aperta a
+        /// ferramenta (<see cref="ToolClicked"/> com <see cref="BenchTool.Reference"/>).
+        /// </summary>
+        void SetReference(ReferenceCard card);
+
+        /// <summary>O pixel da janela (y para cima) está sobre a barra, a dica, a faixa, o Estojo ou o cartão da referência.</summary>
         bool IsOver(UnityEngine.Vector2 screenPixel);
     }
 }

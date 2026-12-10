@@ -678,6 +678,26 @@ MonoBehaviour:
     m_Localized: Clear the selection
     m_Metadata:
       m_Items: []
+  - m_Id: 2935715348250624
+    m_Localized: drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051264
+    m_Localized: see the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051265
+    m_Localized: hide the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051266
+    m_Localized: See the reference drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051267
+    m_Localized: Hide the reference drawing
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

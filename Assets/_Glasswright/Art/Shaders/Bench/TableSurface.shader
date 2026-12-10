@@ -40,6 +40,8 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _CompleteArt ("Mesa completa: o vitral inteiro, alfa reto", 2D) = "clear" {}
         [NoScaleOffset] _CompleteBloom ("Mesa completa: o florescer, alfa reto (retângulo do vitral + margem)", 2D) = "clear" {}
         _Complete ("Mesa completa: x alfa do vitral, y alfa do florescer, z margem do florescer (px da mesa)", Vector) = (0, 0, 60, 0)
+        [NoScaleOffset] _TemplateMask ("Referência: R contorno das peças de vidro, 2 px (J ± 40)", 2D) = "black" {}
+        _Reference ("Referência no tabuleiro: x alfa do vitral (,25), y alfa do contorno (,5)", Vector) = (0, 0, 0, 0)
         _CompleteRect ("Mesa completa: retângulo do vitral x, y, largura, altura (px da mesa)", Vector) = (0, 0, 1, 1)
         _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
         _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
@@ -81,6 +83,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_V10Frame);
             TEXTURE2D(_CompleteArt); SAMPLER(sampler_CompleteArt);
             TEXTURE2D(_CompleteBloom); SAMPLER(sampler_CompleteBloom);
+            TEXTURE2D(_TemplateMask);
 
             CBUFFER_START(UnityPerMaterial)
             float4 _Cam;
@@ -95,6 +98,7 @@ Shader "Glasswright/Bench/TableSurface"
             float4 _Shine;
             float4 _Rings;
             float4 _Complete, _CompleteRect;
+            float4 _Reference;
             float4 _V10;
             CBUFFER_END
 
@@ -338,6 +342,20 @@ Shader "Glasswright/Bench/TableSurface"
                 float2 lb = (world - LayerMin) / LayerSize;
                 bool inLayers = all(lb >= 0) && all(lb <= 1);
                 float2 luv = ImageUv(lb);
+
+                // D08 · HTML: _desenharFundo com refModo "mesa", depois do tabuleiro: o vitral inteiro (j1) a ,25 em
+                // (ox, oy, W·s, H·s) e, no chumbo e na estrutura, o pathGabarito em rgba(38,36,44,,5), 2 px.
+                if (_Reference.x > 0)
+                {
+                    float2 rb = (world - _CompleteRect.xy) / _CompleteRect.zw;
+                    if (all(rb >= 0) && all(rb <= 1))
+                    {
+                        float4 ra = SAMPLE_TEXTURE2D(_CompleteArt, sampler_CompleteArt, ImageUv(rb));
+                        c = Over(c, ra.rgb, ra.a * _Reference.x);
+                    }
+                }
+                float tpl = _Reference.y > 0 && inLayers ? SAMPLE_TEXTURE2D(_TemplateMask, sampler_RingMask, luv).r : 0;
+                c = Over(c, float3(38, 36, 44) / 255, _Reference.y * tpl);
 
                 // HTML: _desenharFundo, por último no fundo: o contorno das peças dos anéis que não são o ativo,
                 // rgba(90,70,50,,28), 1 px.
