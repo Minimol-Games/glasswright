@@ -4,6 +4,7 @@ using Glasswright.Core.Bench.Table;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 namespace Glasswright.Bench.Table
 {
@@ -31,6 +32,9 @@ namespace Glasswright.Bench.Table
         [SerializeField] private TableGamepadCursor _cursor;
 
         [Header("Input Actions (mapa Bench)")]
+        [Tooltip("D07 · as telas por cima da mesa: o aperto sobre um elemento delas (o botão de pular) não pega o pano.")]
+        [SerializeField] private UIDocument[] _overlays;
+
         [SerializeField] private InputActionReference _point;
         [SerializeField] private InputActionReference _press;
         [SerializeField] private InputActionReference _rotate;
@@ -379,20 +383,38 @@ namespace Glasswright.Bench.Table
                 }
                 return;
             }
-            if (Pressed(_press) && mouseOnTable && OnDust(Local(mouse)))
+            if (Pressed(_press) && mouseOnTable && OnDust(Local(mouse)) && !OverUi(Read<Vector2>(_point)))
             {
                 _polishByPad = false;
                 _polishAt = mouse;
                 _polish.Press(Local(mouse));
                 return;
             }
-            if (pad && _cursor.PressedThisFrame && OnDust(Local(_cursor.Position)))
+            if (pad && _cursor.PressedThisFrame && OnDust(Local(_cursor.Position)) &&
+                !OverUi(_rig.Viewport.ToPixel(_cursor.Position)))
             {
                 _polishByPad = true;
                 _polishAt = _cursor.Position;
                 _polish.Press(Local(_cursor.Position));
             }
         }
+
+        // O pixel da janela (y para cima) cai num elemento de uma das telas por cima da mesa.
+        private bool OverUi(Vector2 pixel)
+        {
+            if (_overlays == null) return false;
+            foreach (var doc in _overlays)
+            {
+                var root = doc != null ? doc.rootVisualElement : null;
+                if (root?.panel == null) continue;
+                var at = RuntimePanelUtils.ScreenToPanel(root.panel, new Vector2(pixel.x, Screen.height - pixel.y));
+                var picked = root.panel.Pick(at);
+                if (picked != null && picked != root) return true;
+            }
+            return false;
+        }
+
+        private bool OverUi(double2 pixel) => OverUi(new Vector2((float)pixel.x, (float)pixel.y));
 
         // D03 · o aperto vai ao pano (HTML: pointerdown, o ramo de K); true se o pano usou o aperto.
         private bool Cloth(double2 screen, TableCamera cam, bool byPad)

@@ -210,6 +210,22 @@ MonoBehaviour:
     m_Localized: Haz clic en cada junta marcada
     m_Metadata:
       m_Items: []
+  - m_Id: 2863705578438656
+    m_Localized: Saltar el pulido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210816
+    m_Localized: "Mant\xE9n el bot\xF3n y pasa el pa\xF1o por la ventana hasta que no quede polvo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210817
+    m_Localized: vidrio limpio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210818
+    m_Localized: limpio hasta las esquinas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

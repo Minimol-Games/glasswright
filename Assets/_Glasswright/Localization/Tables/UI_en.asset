@@ -210,6 +210,22 @@ MonoBehaviour:
     m_Localized: Click each marked joint
     m_Metadata:
       m_Items: []
+  - m_Id: 2863705578438656
+    m_Localized: Skip polishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210816
+    m_Localized: Hold the button and wipe the cloth over the window until all the dust is gone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210817
+    m_Localized: clean glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210818
+    m_Localized: clean to the corners
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
