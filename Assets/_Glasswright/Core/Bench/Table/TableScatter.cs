@@ -80,11 +80,40 @@ namespace Glasswright.Core.Bench.Table
         /// interface ocupa (HTML: _zonasTela).
         /// </summary>
         public static List<ScatterZone> ScreenZones(double zoom, TableSetup setup, bool glassBoxClosed,
+            bool manualPile) =>
+            Zones(zoom, 960 * (1 - zoom), 540 * (1 - zoom), setup, glassBoxClosed, manualPile, MinZone);
+
+        /// <summary>
+        /// D08 · as faixas livres em volta do tabuleiro com a câmera como vai ficar (zoom e posição alvo), sem o que a
+        /// interface ocupa, levadas ao mundo da mesa; zonas menores que 60 px somem e, se nada sobra, fica uma faixa de
+        /// 300 px à esquerda (HTML: _zonasCam, sem os tapetes dos montes, que vêm com os montes).
+        /// </summary>
+        public static List<ScatterZone> CameraZones(TableCamera camera, TableSetup setup, bool glassBoxClosed,
             bool manualPile)
         {
+            double z = camera.TargetZoom, ox = camera.TargetX, oy = camera.TargetY;
+            var zones = Zones(z, ox, oy, setup, glassBoxClosed, manualPile, CameraMinZone);
+            if (zones.Count == 0)
+                zones.Add(new ScatterZone(new double4(UsableX0, UsableY0, 300, UsableY1 - UsableY0), -1));
+            for (var k = 0; k < zones.Count; k++)
+            {
+                var r = zones[k].Rect;
+                zones[k] = new ScatterZone(new double4((r.x - ox) / z, (r.y - oy) / z, r.z / z, r.w / z),
+                    zones[k].Side);
+            }
+
+            return zones;
+        }
+
+        private const double CameraMinZone = 60; // HTML: _zonasCam, h.w >= 60 && h.h >= 60
+
+        // As faixas na tela com o mundo levado por x·zoom + ox, y·zoom + oy.
+        private static List<ScatterZone> Zones(double zoom, double ox, double oy, TableSetup setup,
+            bool glassBoxClosed, bool manualPile, double minZone)
+        {
             var j = TableLayout.Board;
-            double left = 960 + (j.x - 960) * zoom - BoardMargin, right = 960 + (j.x + j.z - 960) * zoom + BoardMargin;
-            double top = 540 + (j.y - 540) * zoom - BoardMargin, bottom = 540 + (j.y + j.w - 540) * zoom + BoardMargin;
+            double left = j.x * zoom + ox - BoardMargin, right = (j.x + j.z) * zoom + ox + BoardMargin;
+            double top = j.y * zoom + oy - BoardMargin, bottom = (j.y + j.w) * zoom + oy + BoardMargin;
             var zones = new List<ScatterZone>
             {
                 new ScatterZone(new double4(UsableX0, UsableY0, left - UsableX0, UsableY1 - UsableY0), -1),
@@ -93,26 +122,27 @@ namespace Glasswright.Core.Bench.Table
                 new ScatterZone(new double4(left, bottom, right - left, UsableY1 - bottom), 1),
             };
 
+            double4 ToScreen(double4 r) => new double4(r.x * zoom + ox, r.y * zoom + oy, r.z * zoom, r.w * zoom);
             var blocked = new List<double4> { Toolbar, TopRight };
             if (setup.Reserve) blocked.Add(ReserveArea);
-            if (setup.Saucer) blocked.Add(WorldToScreen(new double4(j.x - 240, j.y + j.w - 120, 220, 130), zoom));
+            if (setup.Saucer) blocked.Add(ToScreen(new double4(j.x - 240, j.y + j.w - 120, 220, 130)));
             if (setup.Objective) blocked.Add(ObjectiveStrip);
             if (setup.ReferenceWindow) blocked.Add(ReferenceArea);
             if (glassBoxClosed)
-                blocked.Add(WorldToScreen(new double4(GlassBox.x - 14, GlassBox.y - 14, GlassBox.z + 28,
-                    GlassBox.w + 40), zoom));
+                blocked.Add(ToScreen(new double4(GlassBox.x - 14, GlassBox.y - 14, GlassBox.z + 28,
+                    GlassBox.w + 40)));
             if (manualPile)
-                blocked.Add(WorldToScreen(new double4(ManualPile.x - 14, ManualPile.y - 14, ManualPile.z + 28,
-                    ManualPile.w + 70), zoom));
+                blocked.Add(ToScreen(new double4(ManualPile.x - 14, ManualPile.y - 14, ManualPile.z + 28,
+                    ManualPile.w + 70)));
 
             foreach (var b in blocked)
             {
                 var next = new List<ScatterZone>(zones.Count + 4);
-                foreach (var z in zones) Subtract(z, b, next);
+                foreach (var zz in zones) Subtract(zz, b, next);
                 zones = next;
             }
 
-            zones.RemoveAll(z => z.Rect.z < MinZone || z.Rect.w < MinZone);
+            zones.RemoveAll(zz => zz.Rect.z < minZone || zz.Rect.w < minZone);
             return zones;
         }
 
@@ -307,12 +337,6 @@ namespace Glasswright.Core.Bench.Table
             var list = new List<TablePiece>(count);
             for (var k = 0; k < count; k++) list.Add(pieces[start + k]);
             return list;
-        }
-
-        private static double4 WorldToScreen(double4 r, double zoom)
-        {
-            double cx = 960 * (1 - zoom), cy = 540 * (1 - zoom);
-            return new double4(r.x * zoom + cx, r.y * zoom + cy, r.z * zoom, r.w * zoom);
         }
 
         /// <summary>
