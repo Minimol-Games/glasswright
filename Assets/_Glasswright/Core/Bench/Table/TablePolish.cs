@@ -67,6 +67,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>O selo do fim (HTML: gwSelo, só à mão).</summary>
         public PolishSeal Seal { get; private set; }
 
+        /// <summary>O botão "Pular polimento" na tela: do começo ao fim (HTML: pular, removido no fim).</summary>
+        public bool SkipVisible => !Finished;
+
+        /// <summary>Movimento reduzido: o pó sai na hora e o selo fica menos tempo (HTML: R.movReduzido).</summary>
+        public bool ReducedMotion => _reducedMotion;
+
         /// <summary>A dica "segure o botão e passe o pano" está na tela (HTML: .ftq-polir-dica, sem .some).</summary>
         public bool HintVisible => Mode == PolishMode.Gesture && !_hintGone && !Finished;
 

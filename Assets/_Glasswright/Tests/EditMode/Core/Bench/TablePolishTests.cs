@@ -83,6 +83,19 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsFalse(polish.HintVisible);
         }
 
+        [TestCase(PolishMode.Gesture)]
+        [TestCase(PolishMode.Quick)]
+        public void SkipButton_ShowsUntilTheEnd(PolishMode mode)
+        {
+            // HTML: o botão "Pular polimento" entra com o pó (no rápido também) e sai no fim (pular.remove()).
+            var polish = new TablePolish(Dust(), mode, true, false);
+            Assert.IsTrue(polish.SkipVisible);
+            Assert.IsTrue(polish.ReducedMotion);
+            polish.Skip();
+            Assert.IsFalse(polish.SkipVisible);
+            Assert.IsFalse(new TablePolish(Dust(), mode, false, false).ReducedMotion);
+        }
+
         [Test]
         public void Move_WithoutPress_DoesNothing()
         {
