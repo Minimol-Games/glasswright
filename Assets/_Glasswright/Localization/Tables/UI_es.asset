@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: es
   m_SharedData: {fileID: 11400000, guid: 03bd086075ba3654994cd53275c33f1a, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 202720499833765978
   m_TableData:
   - m_Id: 1727954944
     m_Localized: haz clic para continuar
@@ -226,6 +227,161 @@ MonoBehaviour:
     m_Localized: limpio hasta las esquinas
     m_Metadata:
       m_Items: []
+  - m_Id: 2885379086516224
+    m_Localized: Mesa de corte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151040
+    m_Localized: "{0} \xB7 elige la hoja de cada color y corta los patrones"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379208151041
+    m_Localized: "{0} \xB7 elige la hoja de cada color y corta los patrones \xB7 {1} vidrios vinieron del cliente"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379208151042
+    m_Localized: La casa corta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151043
+    m_Localized: "las hojas quedan como est\xE1n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151044
+    m_Localized: Patrones por color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151045
+    m_Localized: Rojos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151046
+    m_Localized: Amarillos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151047
+    m_Localized: Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151048
+    m_Localized: Azules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151049
+    m_Localized: Morados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151050
+    m_Localized: Claros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151051
+    m_Localized: "{0} {0:plural:patr\xF3n|patrones}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379208151052
+    m_Localized: " \xB7 Ada cort\xF3 {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379224928256
+    m_Localized: "{0} {0:plural:pieza cortada|piezas cortadas} \xB7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379224928257
+    m_Localized: patrones de papel sobre la hoja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928258
+    m_Localized: "Ada dej\xF3 {0} {0:plural:pieza|piezas} de este color ya {0:plural:cortada|cortadas} en el mont\xF3n."
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379224928259
+    m_Localized: Rinde de la hoja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928260
+    m_Localized: "{0}% va al vitral \xB7 el resto vuelve al estante"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2885379224928261
+    m_Localized: Todo cortado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928262
+    m_Localized: "Las piezas est\xE1n en montones, separadas por color. Ahora toca asentarlas en el plomo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928263
+    m_Localized: En el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928264
+    m_Localized: Catedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928265
+    m_Localized: Opalescente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928266
+    m_Localized: Martillado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928267
+    m_Localized: 'Transparente: la luz pasa limpia.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928268
+    m_Localized: 'Lechoso: el color se vuelve suave.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928269
+    m_Localized: 'Batido a martillo: el color se vuelve hondo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928270
+    m_Localized: "Ada: \u201CEl vidrio se elige a contraluz.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928271
+    m_Localized: teclas 1, 2, 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928272
+    m_Localized: Rayar y separar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928273
+    m_Localized: "Rayando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928274
+    m_Localized: "Separando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928275
+    m_Localized: Llevar al banco de trabajo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 202720499833765978
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2885379208151040
+        - id: 2885379208151041
+        - id: 2885379208151051
+        - id: 2885379208151052
+        - id: 2885379224928256
+        - id: 2885379224928258
+        - id: 2885379224928260
