@@ -48,6 +48,19 @@ namespace Glasswright.Bench.Table
         [Tooltip("D06 · Espaço, Enter e A seguram e soltam o ferro (HTML: teclaChave).")]
         [SerializeField] private InputActionReference _solderKey;
 
+        [Header("D08 · ferramentas pelas teclas (HTML: vs)")]
+        [Tooltip("B: \"Ver só: borda\", só na montagem.")]
+        [SerializeField] private InputActionReference _borderFilter;
+
+        [Tooltip("K: \"Ver só: chumbo\", só na montagem.")]
+        [SerializeField] private InputActionReference _leadFilter;
+
+        [Tooltip("E: espalhar as peças soltas (fora da solda).")]
+        [SerializeField] private InputActionReference _spread;
+
+        [Tooltip("J: juntar as peças soltas, só na montagem.")]
+        [SerializeField] private InputActionReference _gather;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -183,6 +196,10 @@ namespace Glasswright.Bench.Table
             yield return _clusterModifier;
             yield return _solderArrow;
             yield return _solderKey;
+            yield return _borderFilter;
+            yield return _leadFilter;
+            yield return _spread;
+            yield return _gather;
         }
 
         private void Update()
@@ -221,6 +238,8 @@ namespace Glasswright.Bench.Table
                 Solder(mouse, mouseOnTable, pad, cam);
                 return;
             }
+
+            changed |= Tools(cam);
 
             // D03 · o pano: o traço segue o ponteiro que apertou, só quando ele anda (HTML: ha com K), e termina ao
             // soltar (HTML: A6).
@@ -445,6 +464,36 @@ namespace Glasswright.Bench.Table
             if (piece == null) return false;
             _table.Flip(piece);
             return true;
+        }
+
+        // D08 · HTML: vs, as teclas das ferramentas. A solda e o polimento já saíram antes; a montagem é a mesa sem
+        // vidro sujo (HTML: S === "montar", depois de "preparar").
+        private bool Tools(TableCamera cam)
+        {
+            var assembling = _cleaning == null || !_cleaning.AnyDirty;
+            var changed = false;
+            if (Pressed(_spread))
+            {
+                _table.Respread(cam);
+                changed = true;
+            }
+            if (!assembling) return changed;
+            if (Pressed(_borderFilter))
+            {
+                _table.ToggleFilter(TableFilter.Border);
+                changed = true;
+            }
+            if (Pressed(_leadFilter))
+            {
+                _table.ToggleFilter(TableFilter.Lead);
+                changed = true;
+            }
+            if (Pressed(_gather))
+            {
+                _table.Gather(cam);
+                changed = true;
+            }
+            return changed;
         }
 
         private static T Read<T>(InputActionReference a) where T : struct =>
