@@ -431,10 +431,19 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(table.Complete, "mesa completa");
             yield return null;
             Assert.IsNull(preview.Solder, "a solda espera o momento de janela");
+            // D05 · HTML: gw103_janela, o tabuleiro grande e centrado enquanto a interface some.
+            Assert.IsTrue(preview.WindowMoment, "o momento de janela começou");
+            var window = new TableCamera();
+            window.FocusWindow(true);
+            Assert.AreEqual(window.TargetZoom, _rig.Model.TargetZoom, 1e-9, "a câmera enquadra o vitral");
+            Assert.AreEqual(window.TargetX, _rig.Model.TargetX, 1e-9);
+            Assert.AreEqual(window.TargetY, _rig.Model.TargetY, 1e-9);
             var start = Time.realtimeSinceStartupAsDouble;
             while (preview.Solder == null && Time.realtimeSinceStartupAsDouble - start < 8) yield return null;
             var solder = preview.Solder;
             Assert.IsNotNull(solder, "passou a soldar");
+            Assert.IsFalse(preview.WindowMoment, "o momento acabou");
+            Assert.AreEqual(1, _rig.Model.TargetZoom, 1e-12, "a solda volta ao tabuleiro (HTML: ca → focarTabuleiro)");
             Assert.GreaterOrEqual(Time.realtimeSinceStartupAsDouble - start, TableSolder.StartDelay - .1);
             Assert.AreEqual(BenchStage.Solder, preview.Cleaning.Stage);
             Assert.AreEqual(SolderState.Waiting, solder.State);
