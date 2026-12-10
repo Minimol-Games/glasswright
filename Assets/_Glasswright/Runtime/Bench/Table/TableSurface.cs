@@ -4,6 +4,7 @@ using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Framework.Bench;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -111,6 +112,8 @@ namespace Glasswright.Bench.Table
         private bool _referenceThumbLit;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
+        private RenderTexture _pileSheet, _pileLeadSheet; // D08 · cópias sRGB das folhas para a grade do monte
+        private LoosePieceArt _pileSheetArt;
         private bool _artDirty, _layersDirty, _looseDirty;
         private bool _renderedLit;
         private double4 _looseView;
@@ -233,6 +236,56 @@ namespace Glasswright.Bench.Table
             _referenceThumbK = k;
             _referenceThumbLit = _lit;
             return _referenceThumb;
+        }
+
+        /// <summary>
+        /// D08 · o desenho da peça para a grade do monte aberto (HTML: z5, o cv da peça com a luz da mesa): o relevo
+        /// das peças soltas, ou a tira de chumbo, numa cópia sRGB da folha. Sem textura enquanto a arte não existe.
+        /// </summary>
+        public PieceThumb PileThumb(TablePiece piece)
+        {
+            if (_glass == null || _pieces == null || _renderer == null || piece == null) return default;
+            var s = PieceSpriteLayout.BoardScale(_glass);
+            RenderTexture sheet;
+            double4 r;
+            Vector2 size;
+            if (piece.IsLead)
+            {
+                if (_leadArt == null) return default;
+                var i = piece.Shape.SourceIndex;
+                r = _leadArt.Slot(i);
+                var l = _leadArt.Layouts[i];
+                size = new Vector2((float)(l.Width * s), (float)(l.Height * s));
+                sheet = _leadArt.Texture;
+                if (_pileLeadSheet == null) _pileLeadSheet = WindowArtRenderer.SrgbCopy(sheet, "PileLeadSheet");
+                return Thumb(_pileLeadSheet, r, size, piece);
+            }
+
+            if (_looseArt == null)
+            {
+                if (_frontLit == null || _frontUnlit == null) return default;
+                _looseArt = _renderer.RenderLooseArt(_frontLit, _frontUnlit, _glass, _pieces, _quality.Current, _lit);
+                _looseDirty = true;
+            }
+            var k = piece.Shape.SourceIndex;
+            r = WindowArtRenderer.ReliefRect(_looseArt, _glass, _pieces[k], k);
+            var sprite = PieceSpriteLayout.For(_glass, _pieces[k], _looseArt.Quality);
+            size = new Vector2((float)(sprite.Width * s), (float)(sprite.Height * s));
+            if (_pileSheet == null || _pileSheetArt != _looseArt)
+            {
+                Free(ref _pileSheet);
+                _pileSheet = WindowArtRenderer.SrgbCopy(_looseArt.Relief, "PileReliefSheet");
+                _pileSheetArt = _looseArt;
+            }
+            return Thumb(_pileSheet, r, size, piece);
+        }
+
+        private static PieceThumb Thumb(RenderTexture sheet, double4 r, Vector2 size, TablePiece piece)
+        {
+            float w = sheet.width, h = sheet.height;
+            // A folha tem y para baixo (canvas); a UV do UI Toolkit, y para cima.
+            var uv = new Rect((float)(r.x / w), (float)(1 - (r.y + r.w) / h), (float)(r.z / w), (float)(r.w / h));
+            return new PieceThumb(sheet, uv, size, piece.Rotation, piece.Back);
         }
 
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
@@ -490,6 +543,7 @@ namespace Glasswright.Bench.Table
                 FreeLooseArt();
                 _leadArt?.Dispose();
                 _leadArt = null;
+                Free(ref _pileLeadSheet);
                 Free(ref _shineMask);
                 Free(ref _ringMask);
                 Free(ref _v10Frame);
@@ -619,6 +673,8 @@ namespace Glasswright.Bench.Table
         {
             _looseArt?.Dispose();
             _looseArt = null;
+            Free(ref _pileSheet);
+            _pileSheetArt = null;
             _looseDirty = true;
         }
 
@@ -644,6 +700,7 @@ namespace Glasswright.Bench.Table
             FreeCompletion();
             _leadArt?.Dispose();
             _leadArt = null;
+            Free(ref _pileLeadSheet);
             FreeLooseArt();
             _artDirty = true;
             _layersDirty = true;

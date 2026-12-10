@@ -687,6 +687,154 @@ MonoBehaviour:
     m_Key: bench.reference.hide.aria
     m_Metadata:
       m_Items: []
+  - m_Id: 2952499367411712
+    m_Key: bench.piles.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046528
+    m_Key: bench.piles.stored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046529
+    m_Key: bench.piles.pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046530
+    m_Key: bench.piles.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046531
+    m_Key: bench.piles.pileEmpty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046532
+    m_Key: bench.piles.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046533
+    m_Key: bench.piles.returnAll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046534
+    m_Key: bench.piles.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046535
+    m_Key: bench.piles.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046536
+    m_Key: bench.piles.renameHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046537
+    m_Key: bench.piles.menu
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046538
+    m_Key: bench.piles.up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046539
+    m_Key: bench.piles.down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046540
+    m_Key: bench.piles.return
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046541
+    m_Key: bench.piles.spreadHere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046542
+    m_Key: bench.piles.rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046543
+    m_Key: bench.piles.color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046544
+    m_Key: bench.piles.moveUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046545
+    m_Key: bench.piles.moveDown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046546
+    m_Key: bench.piles.delete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046547
+    m_Key: bench.piles.base.number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046548
+    m_Key: bench.piles.base.corner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046549
+    m_Key: bench.piles.base.border
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046550
+    m_Key: bench.piles.base.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046551
+    m_Key: bench.piles.color.vermelho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046552
+    m_Key: bench.piles.color.laranja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046553
+    m_Key: bench.piles.color.amarelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046554
+    m_Key: bench.piles.color.marrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046555
+    m_Key: bench.piles.color.verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046556
+    m_Key: bench.piles.color.turquesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046557
+    m_Key: bench.piles.color.azul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046558
+    m_Key: bench.piles.color.roxo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046559
+    m_Key: bench.piles.color.rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046560
+    m_Key: bench.piles.color.branco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046561
+    m_Key: bench.piles.color.cinza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046562
+    m_Key: bench.piles.color.preto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046563
+    m_Key: bench.selection.newPile
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

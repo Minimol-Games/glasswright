@@ -78,12 +78,14 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(view.Shown);
             var table = preview.Table;
 
-            // HTML: R1 com nível 2 e sem a loja: borda, referência, espalhar, juntar, chumbo, os trancados e o estojo.
+            // HTML: R1 com nível 2 e sem a loja: borda, referência, espalhar, juntar, chumbo, montes, os trancados e o
+            // estojo.
             var bar = view.Element("tools-bar");
             CollectionAssert.AreEqual(
                 new[]
                 {
-                    "tools-border", "tools-reference", "tools-spread", "tools-gather", "tools-lead", "tools-locator",
+                    "tools-border", "tools-reference", "tools-spread", "tools-gather", "tools-lead", "tools-piles",
+                    "tools-locator",
                     "tools-magnifier",
                     "tools-kit-button",
                 },

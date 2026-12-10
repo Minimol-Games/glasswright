@@ -1,0 +1,20 @@
+using System;
+using System.Collections.Generic;
+
+namespace Glasswright.Framework.Bench
+{
+    /// <summary>D08 · o que o trilho de montes mostra (HTML: dr, montar): os montes, na ordem, e o desenho das peças.</summary>
+    public sealed class PilesPanel
+    {
+        public List<PileRow> Rows { get; } = new List<PileRow>();
+
+        /// <summary>Quantas peças estão guardadas em todos os montes (HTML: pecasEmMontes).</summary>
+        public int Stored { get; set; }
+
+        /// <summary>O desenho da peça pelo índice na mesa, para a grade do monte aberto (HTML: z5).</summary>
+        public Func<int, PieceThumb> Thumb { get; set; }
+
+        /// <summary>A mesa acesa: a grade usa o desenho aceso (HTML: mesa.luz).</summary>
+        public bool Lit { get; set; }
+    }
+}

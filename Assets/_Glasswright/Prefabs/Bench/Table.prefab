@@ -417,6 +417,8 @@ MonoBehaviour:
   _lassoModifier: {fileID: 7023842380177946842, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _cancel: {fileID: 1278166641718320822, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _padPaint: {fileID: 4599826332190184315, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _piles: {fileID: 1171219741465221620, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _newPile: {fileID: -2009304327301452247, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
 --- !u!114 &5749191956410586202
 MonoBehaviour:
   m_ObjectHideFlags: 0

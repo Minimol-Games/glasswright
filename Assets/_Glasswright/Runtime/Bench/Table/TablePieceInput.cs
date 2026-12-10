@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Bench.Tools;
+using Glasswright.Framework.Bench;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -79,6 +80,13 @@ namespace Glasswright.Bench.Table
         [Tooltip("Gatilho esquerdo: o cursor do gamepad pinta a seleção (HTML: pintarSelecao).")]
         [SerializeField] private InputActionReference _padPaint;
 
+        [Header("D08 · montes (HTML: bandejas e novo_monte)")]
+        [Tooltip("T ou Y: mostrar ou esconder o trilho de montes.")]
+        [SerializeField] private InputActionReference _piles;
+
+        [Tooltip("N: novo monte com a seleção, ou com a peça sob o ponteiro.")]
+        [SerializeField] private InputActionReference _newPile;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -103,6 +111,11 @@ namespace Glasswright.Bench.Table
 
         // HTML: t2, um ponto novo no laço quando o ponteiro anda mais de 6 px.
         private const double LassoStep = 6;
+        private const double ReturnDistance = 6; // HTML: A6, a peça tirada do trilho e solta a até 6 px volta à mesa
+
+        // D08 · HTML: q.doTrilho, a peça na mão veio da grade de um monte: o monte e o ponto da tela onde saiu.
+        private string _fromPile;
+        private double2 _fromPileAt;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -122,7 +135,15 @@ namespace Glasswright.Bench.Table
             _solder = null;
             _polish?.Release();
             _polish = null;
+            _fromPile = null;
+            PilesShown = false;
         }
+
+        /// <summary>D08 · o trilho de montes na tela, para soltar peças nele e perguntar onde cairiam.</summary>
+        public IBenchPiles Piles { get; set; }
+
+        /// <summary>D08 · o trilho de montes está ligado (HTML: x2.visivel), mudado pela tecla, pelo botão e pelo N.</summary>
+        public bool PilesShown { get; set; }
 
         /// <summary>
         /// D06 · liga a solda: o aperto passa ao ferro (HTML: ca, S = "soldar"); null volta às peças. A peça na mão
@@ -138,6 +159,8 @@ namespace Glasswright.Bench.Table
             _cleaning?.Release();
             _solder?.Release();
             _solder = solder;
+            // D08 · HTML: ca, a solda esconde o trilho (x2.mostrar(false)).
+            if (solder != null) PilesShown = false;
             _solderAt = null;
             _solderPadAt = null;
         }
@@ -215,6 +238,8 @@ namespace Glasswright.Bench.Table
         {
             if (_table == null || _rig == null) return false;
             if (_table.Held != null) return true;
+            // D08 · o aperto numa tela por cima (barra, trilho de montes) não arrasta a mesa (HTML: o DOM fica com ele).
+            if (OverUi(_rig.Viewport.ToPixel(screen))) return true;
             // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa; D07 · e no polir também.
             if (_solder != null || _polish != null) return true;
             // D08 · HTML: na montagem, Shift/Ctrl e Alt na mesa vazia fazem o retângulo e o laço, não arrastam a mesa.
@@ -276,6 +301,8 @@ namespace Glasswright.Bench.Table
             yield return _lassoModifier;
             yield return _cancel;
             yield return _padPaint;
+            yield return _piles;
+            yield return _newPile;
         }
 
         private void Update()
@@ -295,7 +322,7 @@ namespace Glasswright.Bench.Table
             {
                 _targets.Clear();
                 foreach (var p in _table.Pieces)
-                    if (!p.Placed && !p.Held && !p.Hidden)
+                    if (!p.Placed && !p.Held && !p.OffTable)
                         _targets.Add(cam.WorldToScreen(p.Position));
                 if (_solder != null && _solder.State == SolderState.Waiting)
                     foreach (var j in _solder.Plan.Keys)
@@ -378,10 +405,14 @@ namespace Glasswright.Bench.Table
                 changed |= !before.Equals(_table.Held.Position);
             }
 
+            // D08 · HTML: ha, a peça na mão acende o monte (ou o "+ Novo monte") sob o ponteiro.
+            var heldPixel = _heldByPad && pad ? ToVector(_rig.Viewport.ToPixel(_cursor.Position)) : pixel;
+            if (_table.Held != null && Piles != null) Piles.MarkTarget(Piles.TargetAt(heldPixel));
+
             var released = _heldByPad ? pad && _cursor.ReleasedThisFrame || !pad : Released(_press);
             if (released && _table.Held != null)
             {
-                _table.Drop();
+                Release(heldPixel, _heldByPad && pad ? _cursor.Position : mouse, cam);
                 changed = true;
             }
 
@@ -525,6 +556,12 @@ namespace Glasswright.Bench.Table
 
         private bool OverUi(double2 pixel) => OverUi(new Vector2((float)pixel.x, (float)pixel.y));
 
+        /// <summary>
+        /// D08 · o ponto <paramref name="screen"/> (px lógicos da tela) cai numa tela por cima da mesa (barra, trilho
+        /// de montes): a roda fica com ela (HTML: o wheel do DOM não chega ao canvas).
+        /// </summary>
+        public bool OverInterface(double2 screen) => _rig != null && OverUi(_rig.Viewport.ToPixel(screen));
+
         // D03 · o aperto vai ao pano (HTML: pointerdown, o ramo de K); true se o pano usou o aperto.
         private bool Cloth(double2 screen, TableCamera cam, bool byPad)
         {
@@ -621,12 +658,18 @@ namespace Glasswright.Bench.Table
         // D08 · HTML: vs, as teclas das ferramentas. A solda e o polimento já saíram antes.
         private bool Tools(TableCamera cam)
         {
+            // D08 · o renomear e o menu do monte ficam com o teclado (HTML: ocupado).
+            if (Piles != null && Piles.Busy) return false;
             var changed = false;
             if (Pressed(_spread)) changed |= Use(BenchTool.Spread, false, cam);
             if (Pressed(_borderFilter)) changed |= Use(BenchTool.Border, false, cam);
             if (Pressed(_leadFilter)) changed |= Use(BenchTool.Lead, false, cam);
             if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
             if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
+            if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
+            // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
+            if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
+                changed |= NewPileFromKey(cam);
             return changed;
         }
 
@@ -683,10 +726,156 @@ namespace Glasswright.Bench.Table
                 case BenchTool.Reference:
                     // HTML: b2, em qualquer etapa; com a opção desligada não faz nada.
                     return _table.ToggleReference();
+                case BenchTool.Piles:
+                    // HTML: n1, fora da solda.
+                    if (_solder != null || _polish != null) return false;
+                    PilesShown = !PilesShown;
+                    return true;
                 default:
                     return false;
             }
         }
+
+        // D08 · HTML: A6 com doTrilho e alvoSob. A peça tirada de um monte e solta perto de onde saiu (até 6 px), ou
+        // solta no fundo do trilho, volta à mesa; solta no mesmo monte, volta a ele; num monte ou no "+ Novo monte",
+        // é guardada; fora do trilho cai na mesa como sempre.
+        private void Release(Vector2 pixel, double2 screen, TableCamera cam)
+        {
+            var target = Piles != null && Assembling ? Piles.TargetAt(pixel) : PileDropTarget.None;
+            Piles?.MarkTarget(PileDropTarget.None);
+            var from = _fromPile;
+            _fromPile = null;
+            var piles = _table.Piles;
+            if (from != null && math.distance(screen, _fromPileAt) <= ReturnDistance || target.Kind == PileDropKind.Rail)
+                piles.ReturnPieces(_table.ReleaseHeld(), cam);
+            else if (target.Kind == PileDropKind.Pile && piles.Find(target.PileId) is TablePile pile)
+                piles.StoreIn(_table.ReleaseHeld(), pile);
+            else if (target.Kind == PileDropKind.New)
+            {
+                piles.Create(_table.ReleaseHeld());
+                PilesShown = true;
+            }
+            else
+                _table.Drop();
+            _selection?.Prune();
+        }
+
+        /// <summary>
+        /// D08 · uma peça da grade de um monte foi apertada (HTML: R2): sai do monte no ponto do mundo sob o
+        /// ponteiro e vai para a mão, que a leva até soltar.
+        /// </summary>
+        public void TakeFromPile(int pieceIndex, Vector2 screenPixel, bool byPad)
+        {
+            if (_table == null || _rig == null || !Assembling || _table.Held != null) return;
+            if (pieceIndex < 0 || pieceIndex >= _table.Pieces.Count) return;
+            var piece = _table.Pieces[pieceIndex];
+            if (piece.Pile == null || piece.Placed) return;
+            var cam = _rig.Model;
+            var screen = byPad && _cursor != null ? _cursor.Position : _rig.ToLogical(screenPixel);
+            var world = cam.ScreenToWorld(screen);
+            _fromPile = piece.Pile.Id;
+            _fromPileAt = screen;
+            _table.Piles.Take(piece, world);
+            _table.Grab(piece, new List<TablePiece> { piece }, world);
+            _heldByPad = byPad;
+            _timing.NewGrab();
+            Changed?.Invoke();
+        }
+
+        /// <summary>D08 · um pedido do trilho de montes (HTML: os handlers de dr).</summary>
+        public void PileCommand(PileCommand command)
+        {
+            if (_table == null || _rig == null) return;
+            var cam = _rig.Model;
+            var piles = _table.Piles;
+            var pile = command.PileId != null ? piles.Find(command.PileId) : null;
+            switch (command.Kind)
+            {
+                case PileCommandKind.New:
+                    NewPile(_selection != null ? _selection.Pieces : Array.Empty<TablePiece>());
+                    break;
+                case PileCommandKind.ReturnAll:
+                    piles.ReturnAll(cam);
+                    break;
+                case PileCommandKind.Return when pile != null:
+                    piles.Return(pile, cam);
+                    break;
+                case PileCommandKind.Spread when pile != null:
+                    piles.Spread(pile, cam);
+                    break;
+                case PileCommandKind.Delete when pile != null:
+                    piles.Delete(pile, cam);
+                    break;
+                case PileCommandKind.Rename when pile != null:
+                    piles.Rename(pile, command.Text);
+                    break;
+                case PileCommandKind.Paint when pile != null:
+                    piles.Paint(pile, command.Text);
+                    break;
+                case PileCommandKind.MoveUp when pile != null:
+                    piles.MoveBy(pile, -1);
+                    break;
+                case PileCommandKind.MoveDown when pile != null:
+                    piles.MoveBy(pile, 1);
+                    break;
+                case PileCommandKind.Merge when pile != null:
+                    if (piles.Find(command.Target) is TablePile into) piles.Merge(pile, into);
+                    break;
+                case PileCommandKind.ReturnPiece:
+                    // HTML: s1, a peça apertada pelo teclado volta à mesa.
+                    if (int.TryParse(command.Text, out var i) && i >= 0 && i < _table.Pieces.Count &&
+                        _table.Pieces[i].Pile != null && _table.Held == null)
+                        piles.ReturnPieces(new[] { _table.Pieces[i] }, cam);
+                    break;
+                default:
+                    return;
+            }
+            _selection?.Prune();
+            Changed?.Invoke();
+        }
+
+        /// <summary>D08 · "Novo monte" da barra da seleção (HTML: t06-sel-novo, x2.novoMonte(f6())).</summary>
+        public void NewPileFromSelection()
+        {
+            if (_selection == null || !Assembling) return;
+            NewPile(_selection.Pieces);
+            Changed?.Invoke();
+        }
+
+        // HTML: novo_monte, a seleção (fora as encaixadas e as guardadas), ou a peça sob o ponteiro.
+        private bool NewPileFromKey(TableCamera cam)
+        {
+            if (!Assembling || _table.Held != null) return false;
+            var chosen = new List<TablePiece>();
+            if (_selection != null)
+                foreach (var p in _selection.Pieces)
+                    if (!p.Placed && p.Pile == null)
+                        chosen.Add(p);
+            if (chosen.Count == 0)
+            {
+                var pad = _cursor != null && _cursor.isActiveAndEnabled && _cursor.Visible;
+                var at = pad ? _cursor.Position : _rig.ToLogical(Read<Vector2>(_point));
+                var under = _table.PieceAt(cam.ScreenToWorld(at));
+                if (under != null && !under.Placed) chosen.Add(under);
+            }
+            NewPile(chosen);
+            return true;
+        }
+
+        // HTML: p3, cria o monte, mostra o trilho; a seleção perde as guardadas.
+        private void NewPile(IReadOnlyList<TablePiece> pieces)
+        {
+            if (!Assembling) return;
+            var chosen = new List<TablePiece>();
+            foreach (var p in pieces)
+                if (!p.Placed && p.Pile == null && !p.Held)
+                    chosen.Add(p);
+            _table.Piles.Create(chosen);
+            PilesShown = true;
+            _selection?.Prune();
+        }
+
+        private static Vector2 ToVector(double2 v) => new Vector2((float)v.x, (float)v.y);
 
         private static T Read<T>(InputActionReference a) where T : struct =>
             a != null && a.action != null ? a.action.ReadValue<T>() : default;

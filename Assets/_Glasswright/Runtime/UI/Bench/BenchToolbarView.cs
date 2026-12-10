@@ -59,7 +59,7 @@ namespace Glasswright.UI.Bench
         private VisualElement _padHover;
         private VisualElement _marks, _selbar;
         private Label _selCount;
-        private Button _selSpread, _selGather, _selClear;
+        private Button _selNew, _selSpread, _selGather, _selClear;
         private readonly SelectionMarks _drawn = new SelectionMarks();
         private int _countShown = -1;
         private VisualElement _refCorner, _refFrame, _refCard;
@@ -118,9 +118,11 @@ namespace Glasswright.UI.Bench
             _marks.generateVisualContent += DrawMarks;
             _selbar = _root.Q("tools-selbar");
             _selCount = _root.Q<Label>("tools-sel-n");
+            _selNew = _root.Q<Button>("tools-sel-new");
             _selSpread = _root.Q<Button>("tools-sel-spread");
             _selGather = _root.Q<Button>("tools-sel-gather");
             _selClear = _root.Q<Button>("tools-sel-clear");
+            _selNew.clicked += OnSelNew;
             _selSpread.clicked += OnSelSpread;
             _selGather.clicked += OnSelGather;
             _selClear.clicked += OnSelClear;
@@ -149,6 +151,7 @@ namespace Glasswright.UI.Bench
         private void OnDisable()
         {
             if (_filterAll != null) _filterAll.clicked -= OnShowAll;
+            if (_selNew != null) _selNew.clicked -= OnSelNew;
             if (_selSpread != null) _selSpread.clicked -= OnSelSpread;
             if (_selGather != null) _selGather.clicked -= OnSelGather;
             if (_selClear != null) _selClear.clicked -= OnSelClear;
@@ -271,6 +274,8 @@ namespace Glasswright.UI.Bench
             p.Stroke();
         }
 
+        private void OnSelNew() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.NewPile);
+
         private void OnSelSpread() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.SpreadHere);
 
         private void OnSelGather() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.GatherHere);
@@ -304,7 +309,7 @@ namespace Glasswright.UI.Bench
         public string SelectionText =>
             _selbar == null || _selbar.ClassListContains(Hidden) ? null : _selCount.text;
 
-        // HTML: as, a barra com "N peças", "Espalhar aqui", "Juntar aqui" e o ✕ (o "Novo monte" chega com os montes).
+        // HTML: as, a barra com "N peças", "Novo monte", "Espalhar aqui", "Juntar aqui" e o ✕.
         private void RefreshSelection()
         {
             if (_selbar == null) return;
@@ -313,6 +318,8 @@ namespace Glasswright.UI.Bench
             _countShown = _drawn.Count;
             _selbar.tooltip = Text("bench.selection.title");
             _selCount.text = Text("bench.selection.count", _drawn.Count);
+            _selNew.text = Text("bench.selection.newPile");
+            _selNew.tooltip = "N";
             _selSpread.text = Text("bench.selection.spread");
             _selGather.text = Text("bench.selection.gather");
             _selClear.tooltip = Text("bench.selection.clear");

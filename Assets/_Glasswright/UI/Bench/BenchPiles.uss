@@ -1,0 +1,512 @@
+/* D08 · o trilho de montes da mesa (HTML: dr, .t06-band.t06-trilho), o menu do monte (.t06-menu-monte), o fantasma
+   do monte arrastado (.t06-fantasma-monte) e a prévia da peça sob o ponteiro (desenharLupa). Coordenadas da tela de
+   1920 × 1080. Cores do tema escuro da bancada (:root: --perg #F4ECDC, --perg-2 ,74, --perg-3 ,52; --linha
+   rgba(226,196,146,,17)). A textura de feltro e as sombras ficam de fora: o fundo é o gradiente. */
+
+.gw-montes-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-montes-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+}
+
+.gw-escondido {
+    display: none;
+}
+
+/* HTML: .t06-band, com a madeira (#3D2B1F, 7 px) e o feltro verde (#24372E → #1A2A23). */
+.t06-band {
+    position: absolute;
+    left: 1712px;
+    top: 160px;
+    width: 184px;
+    height: 780px;
+    flex-direction: column;
+    padding: 10px 8px;
+    background-color: #1F3029;
+    border-width: 7px;
+    border-color: #3D2B1F;
+    border-radius: 16px;
+    color: #F4ECDC;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    font-size: 18px;
+}
+
+.t06-trilho__modo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-direction: column;
+}
+
+.t06-trilho__cab {
+    flex-shrink: 0;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding: 2px 4px 0;
+    margin-bottom: 8px;
+}
+
+.t06-trilho__titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    letter-spacing: 2px; /* HTML: .12em */
+    color: rgba(244, 236, 220, 0.74);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-trilho__total {
+    margin: 0 0 0 6px;
+    padding: 0;
+    font-size: 18px;
+    color: rgba(244, 236, 220, 0.52);
+    white-space: nowrap;
+}
+
+.t06-trilho__linhas {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-bottom: 8px;
+}
+
+.t06-trilho__linhas .unity-scroll-view__content-container {
+    padding: 2px;
+}
+
+.t06-trilho__vazio {
+    margin: 8px 4px;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    color: rgba(244, 236, 220, 0.52);
+}
+
+/* HTML: .monte-linha, com o fundo e a borda da bancada. */
+.t06-trilho__linha {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    min-height: 52px;
+    margin-bottom: 6px;
+    padding: 0 8px;
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: rgba(226, 196, 146, 0.16);
+    background-color: rgba(0, 0, 0, 0.16);
+    color: #F4ECDC;
+    transition-property: border-color, background-color, scale;
+    transition-duration: 0.15s;
+}
+
+.t06-trilho__linha:hover,
+.t06-trilho__linha:focus,
+.t06-trilho__linha--gp {
+    border-color: rgba(230, 178, 76, 0.55);
+}
+
+.t06-trilho__linha--vazio {
+    color: rgba(244, 236, 220, 0.52);
+}
+
+.t06-trilho__linha--alvo {
+    border-color: #F4D58D;
+    background-color: rgba(230, 178, 76, 0.28);
+    scale: 1.04 1.04;
+}
+
+.t06-trilho__linha--arrastando {
+    opacity: 0.45;
+}
+
+/* HTML: .amostra, 22 × 22, raio 6, borda 2 px rgba(0,0,0,,4); o desenho por cima (Xc). */
+.t06-amostra {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    border-radius: 6px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.4);
+    overflow: hidden;
+}
+
+.t06-amostra__padrao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.t06-trilho__nome {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 18px;
+}
+
+.t06-trilho__n {
+    flex-shrink: 0;
+    min-width: 30px;
+    margin: 0 0 0 8px;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background-color: rgba(0, 0, 0, 0.28);
+    -unity-text-align: middle-center;
+    font-size: 18px;
+    color: rgba(244, 236, 220, 0.74);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-trilho__n--zero {
+    color: rgba(244, 236, 220, 0.52);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-trilho__pe {
+    flex-shrink: 0;
+    flex-direction: column;
+}
+
+/* HTML: .btn pequeno do tema escuro (--cartao #261C15, borda --linha-forte), 44 px, a largura toda. */
+.t06-trilho__btn {
+    min-height: 44px;
+    margin: 0 0 6px;
+    padding: 0 8px;
+    border-radius: 12px;
+    border-width: 1.5px;
+    border-color: rgba(226, 196, 146, 0.34);
+    background-color: #261C15;
+    color: #F4ECDC;
+    font-size: 18px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-trilho__btn:hover,
+.t06-trilho__btn:focus,
+.t06-trilho__btn--gp {
+    border-color: rgba(230, 178, 76, 0.8);
+    background-color: #30241A;
+}
+
+.t06-trilho__btn:disabled {
+    opacity: 0.4;
+}
+
+.t06-trilho__btn--alvo {
+    border-color: #F4D58D;
+    background-color: rgba(230, 178, 76, 0.28);
+}
+
+/* HTML: .btn.link, sem caixa, sublinhado, 34 px. */
+.t06-trilho__link {
+    min-height: 34px;
+    border-color: transparent;
+    background-color: transparent;
+    color: rgba(244, 236, 220, 0.74);
+}
+
+.t06-trilho__link:hover,
+.t06-trilho__link:focus,
+.t06-trilho__link.t06-trilho__btn--gp {
+    border-color: transparent;
+    background-color: rgba(243, 238, 228, 0.06);
+    color: #F4D58D;
+}
+
+.t06-trilho__dica {
+    margin: 2px 2px 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    color: rgba(244, 236, 220, 0.52);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+/* O monte aberto (HTML: .cab-monte, .info-monte, .acoes, .janela, .setas). */
+.t06-trilho__cab-monte {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: transparent;
+}
+
+.t06-trilho__mini {
+    flex-shrink: 0;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: rgba(244, 236, 220, 0.74);
+    font-size: 18px;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-trilho__mini:hover,
+.t06-trilho__mini:focus,
+.t06-trilho__mini.t06-trilho__btn--gp {
+    background-color: rgba(230, 178, 76, 0.2);
+    color: #F4ECDC;
+}
+
+.t06-trilho__cab-nome {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0 6px;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    overflow: hidden;
+    max-height: 42px; /* HTML: -webkit-line-clamp 2, 1,15 de entrelinha */
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-trilho__renomear {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+}
+
+.t06-trilho__renomear > .unity-base-text-field__input {
+    margin: 0;
+    padding: 0 6px;
+    border-radius: 6px;
+    border-width: 1.5px;
+    border-color: #E6B24C;
+    background-color: rgba(0, 0, 0, 0.35);
+    color: #F4ECDC;
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-trilho__info {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+    padding: 0 4px;
+    color: rgba(244, 236, 220, 0.74);
+}
+
+.t06-trilho__info-texto {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+}
+
+.t06-trilho__acoes {
+    flex-shrink: 0;
+    flex-direction: column;
+    margin-bottom: 2px;
+}
+
+.t06-trilho__janela {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+    margin-bottom: 8px;
+    border-radius: 10px;
+    border-width: 1.5px;
+    border-color: transparent;
+    overflow: hidden;
+}
+
+.t06-trilho__janela--alvo {
+    border-color: #F4D58D;
+    background-color: rgba(230, 178, 76, 0.28);
+}
+
+/* HTML: as células da grade (e4), raio 10, rgba(255,243,214,,07) e, sob o ponteiro, rgba(230,178,76,,22). */
+.t06-trilho__cel {
+    position: absolute;
+    border-radius: 10px;
+    background-color: rgba(255, 243, 214, 0.07);
+}
+
+.t06-trilho__cel:hover,
+.t06-trilho__cel:focus,
+.t06-trilho__cel--gp {
+    background-color: rgba(230, 178, 76, 0.22);
+}
+
+.t06-trilho__cel:focus {
+    border-width: 3px;
+    border-color: #E6B24C;
+}
+
+.t06-trilho__peca {
+    position: absolute;
+}
+
+.t06-trilho__setas {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.t06-trilho__seta {
+    width: 44px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    border-radius: 8px;
+    border-width: 1.5px;
+    border-color: rgba(226, 196, 146, 0.17);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: rgba(244, 236, 220, 0.74);
+    font-size: 14px;
+    -unity-text-align: middle-center;
+}
+
+.t06-trilho__seta:disabled {
+    opacity: 0.35;
+}
+
+.t06-trilho__pag {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    color: rgba(244, 236, 220, 0.52);
+}
+
+/* HTML: .t06-menu-monte.hud-caixa, 280 de largura, no couro escuro do HUD. */
+.t06-menu-monte {
+    position: absolute;
+    width: 280px;
+    padding: 12px;
+    flex-direction: column;
+    background-color: rgba(37, 27, 20, 0.95);
+    border-width: 1px;
+    border-color: rgba(214, 170, 98, 0.24);
+    border-radius: 6px;
+    color: #F4ECDC;
+}
+
+.t06-menu-monte__nome {
+    margin: 0;
+    padding: 2px 6px 6px;
+    font-size: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-menu-monte__item {
+    min-height: 44px;
+    margin: 0 0 4px;
+    padding: 0 12px;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #F4ECDC;
+    font-size: 18px;
+    -unity-text-align: middle-left;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-menu-monte__item:hover,
+.t06-menu-monte__item:focus,
+.t06-menu-monte__item.t06-trilho__btn--gp {
+    background-color: rgba(230, 178, 76, 0.18);
+}
+
+.t06-menu-monte__item:disabled {
+    opacity: 0.4;
+}
+
+.t06-menu-monte__perigo {
+    color: #F2A38F;
+}
+
+.t06-menu-monte__cores {
+    flex-direction: row;
+    flex-wrap: wrap;
+    padding: 4px 0 8px 6px; /* HTML: gap 5; aqui a margem à direita de cada cor, então sem folga à direita */
+}
+
+/* HTML: .cor, 26 × 26, raio 7; a escolhida com o contorno de ouro (.sel). */
+.t06-menu-monte__cor {
+    width: 26px;
+    height: 26px;
+    margin: 0 5px 5px 0;
+    padding: 0;
+    border-radius: 7px;
+    border-width: 2px;
+    border-color: rgba(0, 0, 0, 0.45);
+}
+
+.t06-menu-monte__cor--sel,
+.t06-menu-monte__cor:hover,
+.t06-menu-monte__cor.t06-trilho__btn--gp {
+    border-color: #E6B24C;
+}
+
+/* HTML: .t06-fantasma-monte. */
+.t06-fantasma-monte {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background-color: rgba(22, 18, 28, 0.92);
+    border-width: 1.5px;
+    border-color: #E6B24C;
+    color: #F4ECDC;
+}
+
+.t06-fantasma-monte .t06-amostra {
+    width: 18px;
+    height: 18px;
+    border-radius: 5px;
+}
+
+.t06-fantasma-monte__nome {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: desenharLupa (w5), a peça sob o ponteiro, 236 × 236 à esquerda do trilho. */
+.t06-trilho__previa {
+    position: absolute;
+    left: 1462px;
+    width: 236px;
+    height: 236px;
+    border-radius: 16px;
+    border-width: 1.5px;
+    border-color: rgba(230, 178, 76, 0.55);
+    background-color: rgba(22, 18, 28, 0.92);
+}

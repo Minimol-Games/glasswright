@@ -698,6 +698,157 @@ MonoBehaviour:
     m_Localized: Ocultar el dibujo de referencia
     m_Metadata:
       m_Items: []
+  - m_Id: 2952499367411712
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046528
+    m_Localized: '{0} guardadas'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2952499489046529
+    m_Localized: '{0:plural:1 pieza|{} piezas}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2952499489046530
+    m_Localized: "Arrastra piezas aqu\xED, o selecciona varias y pulsa N."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046531
+    m_Localized: "Vac\xEDo. Arrastra piezas aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046532
+    m_Localized: "+ Mont\xF3n nuevo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046533
+    m_Localized: Devolver todo a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046534
+    m_Localized: "May\xFAs o Ctrl + clic a\xF1ade piezas \xB7 May\xFAs + arrastrar dibuja un recuadro \xB7 Alt + arrastrar dibuja un lazo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046535
+    m_Localized: Volver a los montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046536
+    m_Localized: Doble clic para cambiar el nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046537
+    m_Localized: "Opciones del mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046538
+    m_Localized: Piezas de arriba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046539
+    m_Localized: Piezas de abajo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046540
+    m_Localized: Devolver todo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046541
+    m_Localized: "Esparcir aqu\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046542
+    m_Localized: Cambiar el nombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046543
+    m_Localized: "Color del mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046544
+    m_Localized: Subir en el riel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046545
+    m_Localized: Bajar en el riel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046546
+    m_Localized: "Deshacer el mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046547
+    m_Localized: "Mont\xF3n {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2952499489046548
+    m_Localized: Esquinas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046549
+    m_Localized: Bordes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046550
+    m_Localized: Plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046551
+    m_Localized: Rojos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046552
+    m_Localized: Naranjas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046553
+    m_Localized: Amarillos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046554
+    m_Localized: Marrones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046555
+    m_Localized: Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046556
+    m_Localized: Turquesas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046557
+    m_Localized: Azules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046558
+    m_Localized: Morados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046559
+    m_Localized: Rosas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046560
+    m_Localized: Blancos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046561
+    m_Localized: Grises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046562
+    m_Localized: Negros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046563
+    m_Localized: "Mont\xF3n nuevo"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -713,3 +864,6 @@ MonoBehaviour:
         - id: 2885379224928256
         - id: 2885379224928258
         - id: 2885379224928260
+        - id: 2952499489046528
+        - id: 2952499489046529
+        - id: 2952499489046547

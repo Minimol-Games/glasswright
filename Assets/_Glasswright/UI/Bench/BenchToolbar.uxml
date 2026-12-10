@@ -20,6 +20,7 @@
             </ui:VisualElement>
             <ui:VisualElement name="tools-selbar" class="t06-selbar gw-escondido">
                 <ui:Label name="tools-sel-n" class="t06-selbar__n" picking-mode="Ignore" />
+                <ui:Button name="tools-sel-new" class="t06-selbar__btn" />
                 <ui:Button name="tools-sel-spread" class="t06-selbar__btn" />
                 <ui:Button name="tools-sel-gather" class="t06-selbar__btn" />
                 <ui:Button name="tools-sel-clear" class="t06-selbar__btn t06-selbar__fechar" text="×" />

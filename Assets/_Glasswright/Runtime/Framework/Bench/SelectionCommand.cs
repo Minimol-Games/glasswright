@@ -11,5 +11,8 @@ namespace Glasswright.Framework.Bench
 
         /// <summary>O ✕, "Soltar a seleção" (HTML: selecao.clear()).</summary>
         Clear,
+
+        /// <summary>"Novo monte" com a seleção (HTML: t06-sel-novo, tecla N).</summary>
+        NewPile,
     }
 }
