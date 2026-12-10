@@ -647,6 +647,26 @@ MonoBehaviour:
     m_Key: bench.tools.store.L04
     m_Metadata:
       m_Items: []
+  - m_Id: 2927746682355712
+    m_Key: bench.selection.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213312
+    m_Key: bench.selection.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213313
+    m_Key: bench.selection.spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213314
+    m_Key: bench.selection.gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213315
+    m_Key: bench.selection.clear
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

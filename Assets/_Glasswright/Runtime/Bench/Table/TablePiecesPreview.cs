@@ -150,6 +150,7 @@ namespace Glasswright.Bench.Table
         };
 
         private readonly List<BenchTool> _pressed = new List<BenchTool>();
+        private readonly SelectionMarks _marks = new SelectionMarks();
 
         private BenchTable _table;
         private TableCleaning _cleaning;
@@ -242,6 +243,7 @@ namespace Glasswright.Bench.Table
             {
                 bar.ToolClicked += OnToolClicked;
                 bar.ShowAll += OnShowAll;
+                bar.SelectionCommand += OnSelectionCommand;
             }
         }
 
@@ -252,12 +254,31 @@ namespace Glasswright.Bench.Table
             {
                 bar.ToolClicked -= OnToolClicked;
                 bar.ShowAll -= OnShowAll;
+                bar.SelectionCommand -= OnSelectionCommand;
             }
         }
 
         private void OnToolClicked(BenchTool tool) => _input?.UseTool(tool);
 
         private void OnShowAll() => _input?.ShowAllPieces();
+
+        // D08 · HTML: t06-sel-espalhar, t06-sel-juntar e o ✕ da barra da seleção.
+        private void OnSelectionCommand(SelectionCommand command)
+        {
+            if (_input == null) return;
+            switch (command)
+            {
+                case SelectionCommand.SpreadHere:
+                    _input.SpreadSelectionHere();
+                    break;
+                case SelectionCommand.GatherHere:
+                    _input.GatherSelectionHere();
+                    break;
+                default:
+                    _input.ClearSelection();
+                    break;
+            }
+        }
 
         /// <summary>D08 · as ferramentas da Glass Co. compradas (L01–L05), para a cena de teste e os testes.</summary>
         public string[] OwnedTools
@@ -281,8 +302,11 @@ namespace Glasswright.Bench.Table
             if (_table == null || _cutting != null || WindowMoment || _input == null)
             {
                 bar.Show(null, null);
+                bar.SetSelection(null);
+                if (_input != null) _input.Blocked = false;
                 return;
             }
+            _input.Blocked = bar.KitOpen;
 
             var setup = new BenchToolbarSetup
             {
@@ -309,6 +333,34 @@ namespace Glasswright.Bench.Table
             if (_table.Filter == TableFilter.Lead) _pressed.Add(BenchTool.Lead);
             if (_input.ClothOn) _pressed.Add(BenchTool.Cloth);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
+            bar.SetSelection(SelectionMarks());
+        }
+
+        // D08 · HTML: o desenho do canvas com G, t2 e selecao: a caixa de cada selecionada na tela, o retângulo e o
+        // laço em curso; e as, a barra com 2 ou mais.
+        private SelectionMarks SelectionMarks()
+        {
+            _marks.Clear();
+            var selection = _input.Selection;
+            if (selection == null || _rig == null) return _marks;
+            var cam = _rig.Model;
+            foreach (var p in selection.Pieces)
+            {
+                var b = TableScatter.PieceBox(p, _table.BoardScale, p.Position);
+                var a = cam.WorldToScreen(b.xy);
+                var c = cam.WorldToScreen(b.xy + b.zw);
+                _marks.Boxes.Add(Rect.MinMaxRect((float)a.x, (float)a.y, (float)c.x, (float)c.y));
+            }
+            if (_input.Marquee is var (from, to))
+            {
+                var lo = math.min(from, to);
+                var hi = math.max(from, to);
+                _marks.Marquee = Rect.MinMaxRect((float)lo.x, (float)lo.y, (float)hi.x, (float)hi.y);
+            }
+            foreach (var q in _input.Lasso) _marks.Lasso.Add(new Vector2((float)q.x, (float)q.y));
+            _marks.Count = selection.Count;
+            _marks.ShowBar = _input.SelectionBarVisible;
+            return _marks;
         }
 
         // As ferramentas já portadas (D08, fatia 2): as outras entram com as suas fatias.

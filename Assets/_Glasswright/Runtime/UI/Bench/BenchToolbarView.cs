@@ -56,12 +56,26 @@ namespace Glasswright.UI.Bench
         private TableFilter _filterShown;
         private bool _padWasPressed;
         private VisualElement _padHover;
+        private VisualElement _marks, _selbar;
+        private Label _selCount;
+        private Button _selSpread, _selGather, _selClear;
+        private readonly SelectionMarks _drawn = new SelectionMarks();
+        private int _countShown = -1;
+
+        // HTML: rgba(111,143,224,,9) nas caixas, ,95 no traço tracejado [8, 6] e rgba(47,79,168,,15) no preenchimento.
+        private static readonly Color BoxColor = new Color(111 / 255f, 143 / 255f, 224 / 255f, .9f);
+        private static readonly Color MarqueeStroke = new Color(111 / 255f, 143 / 255f, 224 / 255f, .95f);
+        private static readonly Color MarqueeFill = new Color(47 / 255f, 79 / 255f, 168 / 255f, .15f);
+        private const float Dash = 8, Gap = 6;
 
         /// <inheritdoc />
         public event Action<BenchTool> ToolClicked;
 
         /// <inheritdoc />
         public event Action ShowAll;
+
+        /// <inheritdoc />
+        public event Action<SelectionCommand> SelectionCommand;
 
         /// <inheritdoc />
         public bool KitOpen => _kitPanel != null && !_kitPanel.ClassListContains(Hidden);
@@ -89,6 +103,16 @@ namespace Glasswright.UI.Bench
             _kitPanel = _root.Q("tools-kit");
             _kitRows = _root.Q<ScrollView>("tools-kit-rows");
             _kitClose = _root.Q<Button>("tools-kit-close");
+            _marks = _root.Q("tools-marks");
+            _marks.generateVisualContent += DrawMarks;
+            _selbar = _root.Q("tools-selbar");
+            _selCount = _root.Q<Label>("tools-sel-n");
+            _selSpread = _root.Q<Button>("tools-sel-spread");
+            _selGather = _root.Q<Button>("tools-sel-gather");
+            _selClear = _root.Q<Button>("tools-sel-clear");
+            _selSpread.clicked += OnSelSpread;
+            _selGather.clicked += OnSelGather;
+            _selClear.clicked += OnSelClear;
             _filterAll.clicked += OnShowAll;
             _kitClose.clicked += CloseKit;
             // HTML: o clique no véu (fora da caixa) fecha.
@@ -103,6 +127,10 @@ namespace Glasswright.UI.Bench
         private void OnDisable()
         {
             if (_filterAll != null) _filterAll.clicked -= OnShowAll;
+            if (_selSpread != null) _selSpread.clicked -= OnSelSpread;
+            if (_selGather != null) _selGather.clicked -= OnSelGather;
+            if (_selClear != null) _selClear.clicked -= OnSelClear;
+            if (_marks != null) _marks.generateVisualContent -= DrawMarks;
             if (_kitClose != null) _kitClose.clicked -= CloseKit;
             _texts.TableChanged -= OnTable;
         }
@@ -110,7 +138,122 @@ namespace Glasswright.UI.Bench
         private void OnTable(StringTable table)
         {
             _table = table;
+            _countShown = -1;
             Rebuild();
+            RefreshSelection();
+        }
+
+        private void OnSelSpread() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.SpreadHere);
+
+        private void OnSelGather() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.GatherHere);
+
+        private void OnSelClear() => SelectionCommand?.Invoke(Framework.Bench.SelectionCommand.Clear);
+
+        /// <inheritdoc />
+        public void SetSelection(SelectionMarks marks)
+        {
+            var same = marks == null
+                ? _drawn.Count == 0 && _drawn.Boxes.Count == 0 && _drawn.Lasso.Count == 0 && _drawn.Marquee == null &&
+                  !_drawn.ShowBar
+                : marks.Count == _drawn.Count && marks.ShowBar == _drawn.ShowBar &&
+                  Nullable.Equals(marks.Marquee, _drawn.Marquee) && marks.Boxes.SequenceEqual(_drawn.Boxes) &&
+                  marks.Lasso.SequenceEqual(_drawn.Lasso);
+            if (same) return;
+            _drawn.Clear();
+            if (marks != null)
+            {
+                _drawn.Boxes.AddRange(marks.Boxes);
+                _drawn.Lasso.AddRange(marks.Lasso);
+                _drawn.Marquee = marks.Marquee;
+                _drawn.Count = marks.Count;
+                _drawn.ShowBar = marks.ShowBar;
+            }
+            _marks?.MarkDirtyRepaint();
+            RefreshSelection();
+        }
+
+        /// <summary>Para os testes: o texto "N peças" da barra da seleção à vista, ou null.</summary>
+        public string SelectionText =>
+            _selbar == null || _selbar.ClassListContains(Hidden) ? null : _selCount.text;
+
+        // HTML: as, a barra com "N peças", "Espalhar aqui", "Juntar aqui" e o ✕ (o "Novo monte" chega com os montes).
+        private void RefreshSelection()
+        {
+            if (_selbar == null) return;
+            _selbar.EnableInClassList(Hidden, !_drawn.ShowBar || _table == null);
+            if (!_drawn.ShowBar || _table == null || _drawn.Count == _countShown) return;
+            _countShown = _drawn.Count;
+            _selbar.tooltip = Text("bench.selection.title");
+            _selCount.text = Text("bench.selection.count", _drawn.Count);
+            _selSpread.text = Text("bench.selection.spread");
+            _selGather.text = Text("bench.selection.gather");
+            _selClear.tooltip = Text("bench.selection.clear");
+        }
+
+        // HTML: as caixas das selecionadas (2 px), o retângulo e o laço tracejados com preenchimento.
+        private void DrawMarks(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            if (_drawn.Boxes.Count > 0)
+            {
+                p.strokeColor = BoxColor;
+                p.lineWidth = 2;
+                foreach (var r in _drawn.Boxes)
+                {
+                    p.BeginPath();
+                    p.MoveTo(new Vector2(r.xMin, r.yMin));
+                    p.LineTo(new Vector2(r.xMax, r.yMin));
+                    p.LineTo(new Vector2(r.xMax, r.yMax));
+                    p.LineTo(new Vector2(r.xMin, r.yMax));
+                    p.ClosePath();
+                    p.Stroke();
+                }
+            }
+
+            if (_drawn.Marquee is Rect m)
+                DrawDashed(p, new[]
+                {
+                    new Vector2(m.xMin, m.yMin), new Vector2(m.xMax, m.yMin), new Vector2(m.xMax, m.yMax),
+                    new Vector2(m.xMin, m.yMax),
+                });
+            if (_drawn.Lasso.Count > 1) DrawDashed(p, _drawn.Lasso);
+        }
+
+        private static void DrawDashed(Painter2D p, IReadOnlyList<Vector2> poly)
+        {
+            p.fillColor = MarqueeFill;
+            p.BeginPath();
+            p.MoveTo(poly[0]);
+            for (var i = 1; i < poly.Count; i++) p.LineTo(poly[i]);
+            p.ClosePath();
+            p.Fill();
+
+            // HTML: setLineDash([8, 6]) no contorno fechado.
+            p.strokeColor = MarqueeStroke;
+            p.lineWidth = 2;
+            p.BeginPath();
+            var on = true;
+            var left = Dash;
+            for (var i = 0; i < poly.Count; i++)
+            {
+                var a = poly[i];
+                var b = poly[(i + 1) % poly.Count];
+                var len = Vector2.Distance(a, b);
+                var at = 0f;
+                if (on) p.MoveTo(a);
+                while (len - at > left)
+                {
+                    at += left;
+                    var q = Vector2.Lerp(a, b, at / len);
+                    if (on) p.LineTo(q);
+                    else p.MoveTo(q);
+                    on = !on;
+                    left = on ? Dash : Gap;
+                }
+                left -= len - at;
+                if (on) p.LineTo(b);
+            }
+            p.Stroke();
         }
 
         /// <inheritdoc />
@@ -157,7 +300,7 @@ namespace Glasswright.UI.Bench
                 _padHover?.RemoveFromClassList("gw103-estojo__fechar--gp");
                 _padHover = under;
                 _padHover?.AddToClassList(KitOpen ? "gw103-estojo__fechar--gp" : PadHoverClass);
-                if (under != null && !KitOpen) ShowTip(under);
+                if (under != null && !KitOpen && under.ClassListContains(ButtonClass)) ShowTip(under);
                 else if (!KitOpen && visible) HideTip();
             }
 
@@ -176,7 +319,7 @@ namespace Glasswright.UI.Bench
         {
             var picked = _root.panel.Pick(ToPanel(pixel));
             for (var e = picked; e != null && e != _root; e = e.parent)
-                if (KitOpen ? e == _kitClose : e.ClassListContains(ButtonClass))
+                if (KitOpen ? e == _kitClose : e.ClassListContains(ButtonClass) || e.ClassListContains("t06-selbar__btn"))
                     return e;
             return null;
         }
