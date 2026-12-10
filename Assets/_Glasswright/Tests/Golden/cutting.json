@@ -1,0 +1,6249 @@
+{
+  "sheet": {
+    "x": 500,
+    "y": 178,
+    "w": 900,
+    "h": 560
+  },
+  "options": [
+    {
+      "id": "catedral",
+      "glass": null,
+      "dh": 0,
+      "ds": 1,
+      "dl": 0
+    },
+    {
+      "id": "opalescente",
+      "glass": "opalescente",
+      "dh": 0,
+      "ds": 0.72,
+      "dl": 0.075
+    },
+    {
+      "id": "martelado",
+      "glass": "martelado",
+      "dh": -7,
+      "ds": 1.15,
+      "dl": -0.075
+    }
+  ],
+  "colors": [
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "verdes",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "azuis",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "roxos",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 0,
+      "family": "neutros",
+      "color": "#1F2E62"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#344273"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#344273"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "verdes",
+      "color": "#344273"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "azuis",
+      "color": "#344273"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "roxos",
+      "color": "#344273"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 1,
+      "family": "neutros",
+      "color": "#2E3B66"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#122548"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#122548"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "verdes",
+      "color": "#121648"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "azuis",
+      "color": "#121848"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "roxos",
+      "color": "#122548"
+    },
+    {
+      "hex": "#1F2E62",
+      "option": 2,
+      "family": "neutros",
+      "color": "#162C58"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "verdes",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "azuis",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "roxos",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 0,
+      "family": "neutros",
+      "color": "#2B4A93"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#45609F"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#45609F"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "verdes",
+      "color": "#45609F"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "azuis",
+      "color": "#45609F"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "roxos",
+      "color": "#45609F"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 1,
+      "family": "neutros",
+      "color": "#3F5892"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#1C447C"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#1C447C"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "verdes",
+      "color": "#1C297C"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "azuis",
+      "color": "#1C2D7C"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "roxos",
+      "color": "#1C447C"
+    },
+    {
+      "hex": "#2B4A93",
+      "option": 2,
+      "family": "neutros",
+      "color": "#204C8B"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "verdes",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "azuis",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "roxos",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 0,
+      "family": "neutros",
+      "color": "#2E7556"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#458469"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#458469"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "verdes",
+      "color": "#458469"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "azuis",
+      "color": "#458469"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "roxos",
+      "color": "#458469"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 1,
+      "family": "neutros",
+      "color": "#3F785F"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#1F5E3B"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#1F5E3B"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "verdes",
+      "color": "#1F5E4D"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "azuis",
+      "color": "#1F5E4A"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "roxos",
+      "color": "#1F5E3B"
+    },
+    {
+      "hex": "#2E7556",
+      "option": 2,
+      "family": "neutros",
+      "color": "#246C44"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "verdes",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "azuis",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "roxos",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 0,
+      "family": "neutros",
+      "color": "#2F6E8E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#497F9B"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#497F9B"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "verdes",
+      "color": "#497F9B"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "azuis",
+      "color": "#497F9B"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "roxos",
+      "color": "#497F9B"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 1,
+      "family": "neutros",
+      "color": "#42748E"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#206477"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#206477"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "verdes",
+      "color": "#204B77"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "azuis",
+      "color": "#204F77"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "roxos",
+      "color": "#206477"
+    },
+    {
+      "hex": "#2F6E8E",
+      "option": 2,
+      "family": "neutros",
+      "color": "#247086"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "verdes",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "azuis",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "roxos",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 0,
+      "family": "neutros",
+      "color": "#3F8F8C"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#589C9A"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#589C9A"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "verdes",
+      "color": "#589C9A"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "azuis",
+      "color": "#589C9A"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "roxos",
+      "color": "#589C9A"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 1,
+      "family": "neutros",
+      "color": "#51908E"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#2E796E"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#2E796E"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "verdes",
+      "color": "#2E7079"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "azuis",
+      "color": "#2E7379"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "roxos",
+      "color": "#2E796E"
+    },
+    {
+      "hex": "#3F8F8C",
+      "option": 2,
+      "family": "neutros",
+      "color": "#34877A"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "verdes",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "azuis",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "roxos",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 0,
+      "family": "neutros",
+      "color": "#4A3220"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#5D4534"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#5D4534"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "verdes",
+      "color": "#5D4534"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "azuis",
+      "color": "#5D4534"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "roxos",
+      "color": "#5D4534"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 1,
+      "family": "neutros",
+      "color": "#503C2D"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#311C12"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#311C12"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "verdes",
+      "color": "#312512"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "azuis",
+      "color": "#312312"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "roxos",
+      "color": "#311C12"
+    },
+    {
+      "hex": "#4A3220",
+      "option": 2,
+      "family": "neutros",
+      "color": "#3F2418"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#4B2E5A"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#5E436B"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#5E436B"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#5E436B"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#5E436B"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#5E436B"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#533B60"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#321F43"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#321F43"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#3D1F43"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#3B1F43"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#321F43"
+    },
+    {
+      "hex": "#4B2E5A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#3C2550"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "verdes",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "azuis",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "roxos",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 0,
+      "family": "neutros",
+      "color": "#4C74B5"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#748CB4"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#748CB4"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "verdes",
+      "color": "#748CB4"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "azuis",
+      "color": "#748CB4"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "roxos",
+      "color": "#748CB4"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 1,
+      "family": "neutros",
+      "color": "#6782AD"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#396DA2"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#396DA2"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "verdes",
+      "color": "#3950A2"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "azuis",
+      "color": "#3955A2"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "roxos",
+      "color": "#396DA2"
+    },
+    {
+      "hex": "#4C74B5",
+      "option": 2,
+      "family": "neutros",
+      "color": "#3E77B0"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#55545A"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#68676D"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#68676D"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#68676D"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#68676D"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#68676D"
+    },
+    {
+      "hex": "#55545A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#5F5E63"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#414147"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#414147"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#434147"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#434147"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#414147"
+    },
+    {
+      "hex": "#55545A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#4B4A51"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#56703A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#698050"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#698050"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#698050"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#698050"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#698050"
+    },
+    {
+      "hex": "#56703A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#5F7449"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#485A2A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#485A2A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#3B5A2A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#3D5A2A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#485A2A"
+    },
+    {
+      "hex": "#56703A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#536730"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#5E4A8A"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#736298"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#736298"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#736298"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#736298"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#736298"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#6A5A8D"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#453975"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#453975"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#553975"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#533975"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#453975"
+    },
+    {
+      "hex": "#5E4A8A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#4C3F82"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "verdes",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "azuis",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "roxos",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 0,
+      "family": "neutros",
+      "color": "#6E4A2C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#7E5D42"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#7E5D42"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "verdes",
+      "color": "#7E5D42"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "azuis",
+      "color": "#7E5D42"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "roxos",
+      "color": "#7E5D42"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 1,
+      "family": "neutros",
+      "color": "#71543C"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#56311D"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#56311D"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "verdes",
+      "color": "#56411D"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "azuis",
+      "color": "#563E1D"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "roxos",
+      "color": "#56311D"
+    },
+    {
+      "hex": "#6E4A2C",
+      "option": 2,
+      "family": "neutros",
+      "color": "#653922"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "verdes",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "azuis",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "roxos",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 0,
+      "family": "neutros",
+      "color": "#6F8A3C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#809855"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#809855"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "verdes",
+      "color": "#809855"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "azuis",
+      "color": "#809855"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "roxos",
+      "color": "#809855"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 1,
+      "family": "neutros",
+      "color": "#768B4E"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#63742C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#63742C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "verdes",
+      "color": "#4F742C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "azuis",
+      "color": "#53742C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "roxos",
+      "color": "#63742C"
+    },
+    {
+      "hex": "#6F8A3C",
+      "option": 2,
+      "family": "neutros",
+      "color": "#6F8231"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "verdes",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "azuis",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "roxos",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 0,
+      "family": "neutros",
+      "color": "#7C1A2B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#8A3241"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#8A3241"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "verdes",
+      "color": "#8A3241"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "azuis",
+      "color": "#8A3241"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "roxos",
+      "color": "#8A3241"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 1,
+      "family": "neutros",
+      "color": "#7C2D3B"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#620E26"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#620E26"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "verdes",
+      "color": "#620E0F"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "azuis",
+      "color": "#620E13"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "roxos",
+      "color": "#620E26"
+    },
+    {
+      "hex": "#7C1A2B",
+      "option": 2,
+      "family": "neutros",
+      "color": "#73102D"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#7FA36A"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#95AB88"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#95AB88"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#95AB88"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#95AB88"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#95AB88"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#8BA37D"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#729354"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#729354"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#619354"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#649354"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#729354"
+    },
+    {
+      "hex": "#7FA36A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#7C9F5B"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#93653A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#A07854"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#A07854"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#A07854"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#A07854"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#A07854"
+    },
+    {
+      "hex": "#93653A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#936F4D"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#7D482A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#7D482A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#7D602A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#7D5C2A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#7D482A"
+    },
+    {
+      "hex": "#93653A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#8B512F"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "verdes",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "azuis",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "roxos",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 0,
+      "family": "neutros",
+      "color": "#9A7FAE"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#AC9CB7"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#AC9CB7"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "verdes",
+      "color": "#AC9CB7"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "azuis",
+      "color": "#AC9CB7"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "roxos",
+      "color": "#AC9CB7"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 1,
+      "family": "neutros",
+      "color": "#A291AF"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#8163A3"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#8163A3"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "verdes",
+      "color": "#9363A3"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "azuis",
+      "color": "#9063A3"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "roxos",
+      "color": "#8163A3"
+    },
+    {
+      "hex": "#9A7FAE",
+      "option": 2,
+      "family": "neutros",
+      "color": "#8A6FAA"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#9DB58A"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#B1BFA6"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#B1BFA6"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#B1BFA6"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#B1BFA6"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#B1BFA6"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#A7B79B"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#90AA6F"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#90AA6F"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#7FAA6F"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#82AA6F"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#90AA6F"
+    },
+    {
+      "hex": "#9DB58A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#99B17B"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "verdes",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "azuis",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "roxos",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 0,
+      "family": "neutros",
+      "color": "#9DBCDD"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#C0D0E0"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#C0D0E0"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "verdes",
+      "color": "#C0D0E0"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "azuis",
+      "color": "#C0D0E0"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "roxos",
+      "color": "#C0D0E0"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 1,
+      "family": "neutros",
+      "color": "#B3C6DA"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#7AB3D9"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#7AB3D9"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "verdes",
+      "color": "#7A99D9"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "azuis",
+      "color": "#7A9DD9"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "roxos",
+      "color": "#7AB3D9"
+    },
+    {
+      "hex": "#9DBCDD",
+      "option": 2,
+      "family": "neutros",
+      "color": "#89BCDE"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "verdes",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "azuis",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "roxos",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 0,
+      "family": "neutros",
+      "color": "#9E2536"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#A9414F"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#A9414F"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "verdes",
+      "color": "#A9414F"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "azuis",
+      "color": "#A9414F"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "roxos",
+      "color": "#A9414F"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 1,
+      "family": "neutros",
+      "color": "#9B3B49"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#861633"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#861633"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "verdes",
+      "color": "#861916"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "azuis",
+      "color": "#861619"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "roxos",
+      "color": "#861633"
+    },
+    {
+      "hex": "#9E2536",
+      "option": 2,
+      "family": "neutros",
+      "color": "#971939"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "verdes",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "azuis",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "roxos",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 0,
+      "family": "neutros",
+      "color": "#B8741F"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#C0863E"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#C0863E"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "verdes",
+      "color": "#C0863E"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "azuis",
+      "color": "#C0863E"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "roxos",
+      "color": "#C0863E"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 1,
+      "family": "neutros",
+      "color": "#B17C39"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#A15010"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#A15010"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "verdes",
+      "color": "#A17810"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "azuis",
+      "color": "#A17110"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "roxos",
+      "color": "#A15010"
+    },
+    {
+      "hex": "#B8741F",
+      "option": 2,
+      "family": "neutros",
+      "color": "#B25812"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "verdes",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "azuis",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "roxos",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 0,
+      "family": "neutros",
+      "color": "#BCD3A2"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#CEDAC1"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#CEDAC1"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "verdes",
+      "color": "#CEDAC1"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "azuis",
+      "color": "#CEDAC1"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "roxos",
+      "color": "#CEDAC1"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 1,
+      "family": "neutros",
+      "color": "#C5D3B5"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#B2CB83"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#B2CB83"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "verdes",
+      "color": "#9ECB83"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "azuis",
+      "color": "#A1CB83"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "roxos",
+      "color": "#B2CB83"
+    },
+    {
+      "hex": "#BCD3A2",
+      "option": 2,
+      "family": "neutros",
+      "color": "#BAD191"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "verdes",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "azuis",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "roxos",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 0,
+      "family": "neutros",
+      "color": "#C1B2D4"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#D5CEDE"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#D5CEDE"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "verdes",
+      "color": "#D5CEDE"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "azuis",
+      "color": "#D5CEDE"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "roxos",
+      "color": "#D5CEDE"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 1,
+      "family": "neutros",
+      "color": "#CBC2D7"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#A796CA"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#A796CA"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "verdes",
+      "color": "#B596CA"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "azuis",
+      "color": "#B396CA"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "roxos",
+      "color": "#A796CA"
+    },
+    {
+      "hex": "#C1B2D4",
+      "option": 2,
+      "family": "neutros",
+      "color": "#B1A3D0"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "verdes",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "azuis",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "roxos",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 0,
+      "family": "neutros",
+      "color": "#C9DCEA"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#E7EEF2"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#E7EEF2"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "verdes",
+      "color": "#E7EEF2"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "azuis",
+      "color": "#E7EEF2"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "roxos",
+      "color": "#E7EEF2"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 1,
+      "family": "neutros",
+      "color": "#DAE4EC"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#AAD1E3"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#AAD1E3"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "verdes",
+      "color": "#AAC1E3"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "azuis",
+      "color": "#AAC4E3"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "roxos",
+      "color": "#AAD1E3"
+    },
+    {
+      "hex": "#C9DCEA",
+      "option": 2,
+      "family": "neutros",
+      "color": "#B8D9E8"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "verdes",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "azuis",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "roxos",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 0,
+      "family": "neutros",
+      "color": "#D2B27C"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#D2C0A2"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#D2C0A2"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "verdes",
+      "color": "#D2C0A2"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "azuis",
+      "color": "#D2C0A2"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "roxos",
+      "color": "#D2C0A2"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 1,
+      "family": "neutros",
+      "color": "#CCB895"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#D09558"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#D09558"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "verdes",
+      "color": "#D0B758"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "azuis",
+      "color": "#D0B158"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "roxos",
+      "color": "#D09558"
+    },
+    {
+      "hex": "#D2B27C",
+      "option": 2,
+      "family": "neutros",
+      "color": "#D49F67"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "verdes",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "azuis",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "roxos",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 0,
+      "family": "neutros",
+      "color": "#D48A97"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#D6AEB5"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#D6AEB5"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "verdes",
+      "color": "#D6AEB5"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "azuis",
+      "color": "#D6AEB5"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "roxos",
+      "color": "#D6AEB5"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 1,
+      "family": "neutros",
+      "color": "#D0A1A9"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#D16786"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#D16786"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "verdes",
+      "color": "#D16768"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "azuis",
+      "color": "#D1676D"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "roxos",
+      "color": "#D16786"
+    },
+    {
+      "hex": "#D48A97",
+      "option": 2,
+      "family": "neutros",
+      "color": "#D57692"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "verdes",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "azuis",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "roxos",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 0,
+      "family": "neutros",
+      "color": "#D9714E"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#D0927D"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#D0927D"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "verdes",
+      "color": "#D0927D"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "azuis",
+      "color": "#D0927D"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "roxos",
+      "color": "#D0927D"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 1,
+      "family": "neutros",
+      "color": "#CB866F"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#DF3C22"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#DF3C22"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "verdes",
+      "color": "#DF7022"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "azuis",
+      "color": "#DF6822"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "roxos",
+      "color": "#DF3C22"
+    },
+    {
+      "hex": "#D9714E",
+      "option": 2,
+      "family": "neutros",
+      "color": "#E14A33"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "verdes",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "azuis",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "roxos",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 0,
+      "family": "neutros",
+      "color": "#D99A2E"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#CBA463"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#CBA463"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "verdes",
+      "color": "#CBA463"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "azuis",
+      "color": "#CBA463"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "roxos",
+      "color": "#CBA463"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 1,
+      "family": "neutros",
+      "color": "#C69C54"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#CA7317"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#CA7317"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "verdes",
+      "color": "#CAA517"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "azuis",
+      "color": "#CA9D17"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "roxos",
+      "color": "#CA7317"
+    },
+    {
+      "hex": "#D99A2E",
+      "option": 2,
+      "family": "neutros",
+      "color": "#DB7D19"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "verdes",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "azuis",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "roxos",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 0,
+      "family": "neutros",
+      "color": "#DDE5D2"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#EFF2EB"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#EFF2EB"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "verdes",
+      "color": "#EFF2EB"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "azuis",
+      "color": "#EFF2EB"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "roxos",
+      "color": "#EFF2EB"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 1,
+      "family": "neutros",
+      "color": "#E6EAE0"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#CFD9B8"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#CFD9B8"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "verdes",
+      "color": "#C6D9B8"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "azuis",
+      "color": "#C7D9B8"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "roxos",
+      "color": "#CFD9B8"
+    },
+    {
+      "hex": "#DDE5D2",
+      "option": 2,
+      "family": "neutros",
+      "color": "#D7E0C4"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#E5B85A"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#DBC18B"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#DBC18B"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#DBC18B"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#DBC18B"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#DBC18B"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#D6B97C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#EC982C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#EC982C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#ECCE2C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#ECC52C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#EC982C"
+    },
+    {
+      "hex": "#E5B85A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#EEA03E"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#E8B93A"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#D8BC70"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#D8BC70"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#D8BC70"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#D8BC70"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#D8BC70"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#D4B561"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#F0980B"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#F0980B"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#F0D80B"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#F0CD0B"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#F0980B"
+    },
+    {
+      "hex": "#E8B93A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#F4A01B"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "verdes",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "azuis",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "roxos",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 0,
+      "family": "neutros",
+      "color": "#E9B9BE"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#EEDADC"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#EEDADC"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "verdes",
+      "color": "#EEDADC"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "azuis",
+      "color": "#EEDADC"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "roxos",
+      "color": "#EEDADC"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 1,
+      "family": "neutros",
+      "color": "#E8CDD0"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#E597A8"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#E597A8"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "verdes",
+      "color": "#E59B97"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "azuis",
+      "color": "#E59897"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "roxos",
+      "color": "#E597A8"
+    },
+    {
+      "hex": "#E9B9BE",
+      "option": 2,
+      "family": "neutros",
+      "color": "#E9A6B5"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "verdes",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "azuis",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "roxos",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 0,
+      "family": "neutros",
+      "color": "#E9E0C4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#F1EDE3"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#F1EDE3"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "verdes",
+      "color": "#F1EDE3"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "azuis",
+      "color": "#F1EDE3"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "roxos",
+      "color": "#F1EDE3"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 1,
+      "family": "neutros",
+      "color": "#EAE5D6"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#E3CCA4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#E3CCA4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "verdes",
+      "color": "#E3DEA4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "azuis",
+      "color": "#E3DBA4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "roxos",
+      "color": "#E3CCA4"
+    },
+    {
+      "hex": "#E9E0C4",
+      "option": 2,
+      "family": "neutros",
+      "color": "#E7D4B3"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "verdes",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "azuis",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "roxos",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 0,
+      "family": "neutros",
+      "color": "#EDD28A"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#E8DAB5"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#E8DAB5"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "verdes",
+      "color": "#E8DAB5"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "azuis",
+      "color": "#E8DAB5"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "roxos",
+      "color": "#E8DAB5"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 1,
+      "family": "neutros",
+      "color": "#E4D3A6"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#F1B95F"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#F1B95F"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "verdes",
+      "color": "#F1E15F"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "azuis",
+      "color": "#F1DB5F"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "roxos",
+      "color": "#F1B95F"
+    },
+    {
+      "hex": "#EDD28A",
+      "option": 2,
+      "family": "neutros",
+      "color": "#F3C071"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "verdes",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "azuis",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "roxos",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 0,
+      "family": "neutros",
+      "color": "#F2EBDA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#FBFAF7"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#FBFAF7"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "verdes",
+      "color": "#FBFAF7"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "azuis",
+      "color": "#FBFAF7"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "roxos",
+      "color": "#FBFAF7"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 1,
+      "family": "neutros",
+      "color": "#F5F2EA"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#EBD7BB"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#EBD7BB"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "verdes",
+      "color": "#EBE5BB"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "azuis",
+      "color": "#EBE3BB"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "roxos",
+      "color": "#EBD7BB"
+    },
+    {
+      "hex": "#F2EBDA",
+      "option": 2,
+      "family": "neutros",
+      "color": "#F0E0C9"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "vermelhos",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "amarelos",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "verdes",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "azuis",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "roxos",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 0,
+      "family": "neutros",
+      "color": "#F4EEDD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "vermelhos",
+      "color": "#FDFCFA"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "amarelos",
+      "color": "#FDFCFA"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "verdes",
+      "color": "#FDFCFA"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "azuis",
+      "color": "#FDFCFA"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "roxos",
+      "color": "#FDFCFA"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 1,
+      "family": "neutros",
+      "color": "#F7F4ED"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "vermelhos",
+      "color": "#EEDBBD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "amarelos",
+      "color": "#EEDBBD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "verdes",
+      "color": "#EEE9BD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "azuis",
+      "color": "#EEE7BD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "roxos",
+      "color": "#EEDBBD"
+    },
+    {
+      "hex": "#F4EEDD",
+      "option": 2,
+      "family": "neutros",
+      "color": "#F2E4CC"
+    }
+  ],
+  "layouts": [
+    {
+      "pieces": [
+        {
+          "area": 526.2,
+          "bounds": [240,29.9,40.6,21.6]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.010691047619047619,
+      "count": 1,
+      "preCut": 0,
+      "total": 1,
+      "height": 97.12,
+      "items": [
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 14,
+          "w": 129.92000000000002,
+          "h": 69.12
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 6231,
+          "bounds": [376.9,95.7,105.7,78.6]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.12659809523809523,
+      "count": 1,
+      "preCut": 0,
+      "total": 1,
+      "height": 279.52,
+      "items": [
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 14,
+          "w": 338.24,
+          "h": 251.51999999999998
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 268.8,
+          "bounds": [443.3,11.3,37.1,16.1]
+        },
+        {
+          "area": 891.1,
+          "bounds": [418.8,511.9,22.1,44.8]
+        },
+        {
+          "area": 731.6,
+          "bounds": [127.4,310.5,47.4,34.3]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.038430476190476195,
+      "count": 3,
+      "preCut": 0,
+      "total": 3,
+      "height": 171.35999999999999,
+      "items": [
+        {
+          "piece": 1,
+          "x": 14,
+          "y": 14,
+          "w": 70.72000000000001,
+          "h": 143.35999999999999
+        },
+        {
+          "piece": 2,
+          "x": 98.72000000000001,
+          "y": 14,
+          "w": 151.68,
+          "h": 109.75999999999999
+        },
+        {
+          "piece": 0,
+          "x": 264.40000000000003,
+          "y": 14,
+          "w": 118.72000000000001,
+          "h": 51.52000000000001
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 6767.9,
+          "bounds": [504.4,564.6,69.5,108.2]
+        },
+        {
+          "area": 251.8,
+          "bounds": [462.8,142.5,15.6,26.9]
+        },
+        {
+          "area": 3958.5,
+          "bounds": [159.9,290.7,72.7,121]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.22304914285714286,
+      "count": 3,
+      "preCut": 0,
+      "total": 3,
+      "height": 415.20000000000005,
+      "items": [
+        {
+          "piece": 2,
+          "x": 14,
+          "y": 14,
+          "w": 232.64000000000001,
+          "h": 387.20000000000005
+        },
+        {
+          "piece": 0,
+          "x": 260.64,
+          "y": 14,
+          "w": 222.4,
+          "h": 346.24
+        },
+        {
+          "piece": 1,
+          "x": 497.03999999999996,
+          "y": 14,
+          "w": 49.92,
+          "h": 86.08
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 77.8,
+          "bounds": [464.2,99.8,9.5,18.2]
+        },
+        {
+          "area": 39.4,
+          "bounds": [422.1,171.7,8.1,10.8]
+        },
+        {
+          "area": 120.2,
+          "bounds": [524.3,86.1,16.7,9.6]
+        },
+        {
+          "area": 1278,
+          "bounds": [372.6,467,32.2,44.1]
+        },
+        {
+          "area": 350.9,
+          "bounds": [346.7,49.5,19.3,40.4]
+        },
+        {
+          "area": 484.6,
+          "bounds": [70.6,346.8,21.2,25.4]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.047764317460317465,
+      "count": 6,
+      "preCut": 0,
+      "total": 6,
+      "height": 169.12,
+      "items": [
+        {
+          "piece": 3,
+          "x": 14,
+          "y": 14,
+          "w": 103.04000000000002,
+          "h": 141.12
+        },
+        {
+          "piece": 4,
+          "x": 131.04000000000002,
+          "y": 14,
+          "w": 61.760000000000005,
+          "h": 129.28
+        },
+        {
+          "piece": 5,
+          "x": 206.8,
+          "y": 14,
+          "w": 67.84,
+          "h": 81.28
+        },
+        {
+          "piece": 0,
+          "x": 288.64,
+          "y": 14,
+          "w": 30.400000000000002,
+          "h": 58.24
+        },
+        {
+          "piece": 1,
+          "x": 333.03999999999996,
+          "y": 14,
+          "w": 25.92,
+          "h": 34.56
+        },
+        {
+          "piece": 2,
+          "x": 372.96,
+          "y": 14,
+          "w": 53.44,
+          "h": 30.72
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 1997.3,
+          "bounds": [279.6,516.1,39.7,111.8]
+        },
+        {
+          "area": 6007.6,
+          "bounds": [286.5,426,144.9,69.1]
+        },
+        {
+          "area": 1876.7,
+          "bounds": [48.9,522.7,131.7,19]
+        },
+        {
+          "area": 11188.7,
+          "bounds": [235.2,297.1,145.8,127.9]
+        },
+        {
+          "area": 178.9,
+          "bounds": [291.6,151,31.8,12.5]
+        },
+        {
+          "area": 1982,
+          "bounds": [509.1,64,143,15.4]
+        }
+      ],
+      "scale": 2.4760989999999996,
+      "usage": 0.2826032270798146,
+      "count": 6,
+      "preCut": 0,
+      "total": 6,
+      "height": 405.7389431,
+      "items": [
+        {
+          "piece": 3,
+          "x": 14,
+          "y": 14,
+          "w": 361.01523419999995,
+          "h": 316.69306209999996
+        },
+        {
+          "piece": 0,
+          "x": 389.01523419999995,
+          "y": 14,
+          "w": 98.3011303,
+          "h": 276.82786819999995
+        },
+        {
+          "piece": 1,
+          "x": 501.31636449999996,
+          "y": 14,
+          "w": 358.78674509999996,
+          "h": 171.09844089999996
+        },
+        {
+          "piece": 2,
+          "x": 14,
+          "y": 344.69306209999996,
+          "w": 326.1022382999999,
+          "h": 47.045880999999994
+        },
+        {
+          "piece": 5,
+          "x": 354.1022382999999,
+          "y": 344.69306209999996,
+          "w": 354.08215699999994,
+          "h": 38.1319246
+        },
+        {
+          "piece": 4,
+          "x": 722.1843952999998,
+          "y": 344.69306209999996,
+          "w": 78.73994819999999,
+          "h": 30.951237499999994
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 443.6,
+          "bounds": [289.4,460.1,46.5,21.2]
+        },
+        {
+          "area": 723.9,
+          "bounds": [412.1,474.7,45.7,35.2]
+        },
+        {
+          "area": 525.8,
+          "bounds": [301.3,220.5,34.1,25.7]
+        },
+        {
+          "area": 236.3,
+          "bounds": [492.2,455.1,17.7,17.8]
+        },
+        {
+          "area": 557.5,
+          "bounds": [97.7,246.9,23.2,26.7]
+        },
+        {
+          "area": 148.8,
+          "bounds": [75.4,442.3,9.4,21.1]
+        },
+        {
+          "area": 945.7,
+          "bounds": [293.6,332,44.4,35.5]
+        },
+        {
+          "area": 370.4,
+          "bounds": [598.7,117.8,30.6,26.9]
+        },
+        {
+          "area": 560.2,
+          "bounds": [481.4,179.4,15.6,39.9]
+        },
+        {
+          "area": 334.1,
+          "bounds": [343.6,140.8,9.9,37.5]
+        },
+        {
+          "area": 552.1,
+          "bounds": [165,137.3,31.3,39.2]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.10968177777777781,
+      "count": 11,
+      "preCut": 0,
+      "total": 11,
+      "height": 237.52,
+      "items": [
+        {
+          "piece": 8,
+          "x": 14,
+          "y": 14,
+          "w": 49.92,
+          "h": 127.68
+        },
+        {
+          "piece": 10,
+          "x": 77.92,
+          "y": 14,
+          "w": 100.16000000000001,
+          "h": 125.44000000000001
+        },
+        {
+          "piece": 9,
+          "x": 192.08,
+          "y": 14,
+          "w": 31.680000000000003,
+          "h": 120
+        },
+        {
+          "piece": 6,
+          "x": 237.76000000000002,
+          "y": 14,
+          "w": 142.08,
+          "h": 113.60000000000001
+        },
+        {
+          "piece": 1,
+          "x": 393.84000000000003,
+          "y": 14,
+          "w": 146.24,
+          "h": 112.64000000000001
+        },
+        {
+          "piece": 7,
+          "x": 554.08,
+          "y": 14,
+          "w": 97.92000000000002,
+          "h": 86.08
+        },
+        {
+          "piece": 4,
+          "x": 666,
+          "y": 14,
+          "w": 74.24,
+          "h": 85.44
+        },
+        {
+          "piece": 2,
+          "x": 754.24,
+          "y": 14,
+          "w": 109.12,
+          "h": 82.24000000000001
+        },
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 155.68,
+          "w": 148.8,
+          "h": 67.84
+        },
+        {
+          "piece": 5,
+          "x": 176.8,
+          "y": 155.68,
+          "w": 30.080000000000002,
+          "h": 67.52000000000001
+        },
+        {
+          "piece": 3,
+          "x": 220.88,
+          "y": 155.68,
+          "w": 56.64,
+          "h": 56.96000000000001
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 2291.5,
+          "bounds": [369.4,81.7,36.9,138]
+        },
+        {
+          "area": 6277.3,
+          "bounds": [92.3,531.6,111.3,75.2]
+        },
+        {
+          "area": 5357.8,
+          "bounds": [46.5,355.4,79.8,74.6]
+        },
+        {
+          "area": 2815.6,
+          "bounds": [389.4,199.4,31,121.1]
+        },
+        {
+          "area": 1894.3,
+          "bounds": [189.6,354.3,17.1,147.7]
+        },
+        {
+          "area": 5119.8,
+          "bounds": [293.3,222.1,69.8,97.8]
+        },
+        {
+          "area": 1383.1,
+          "bounds": [591.3,582.3,28.6,80.6]
+        },
+        {
+          "area": 1288.3,
+          "bounds": [85.4,259,23.7,60.4]
+        },
+        {
+          "area": 2487.1,
+          "bounds": [355.3,387.4,71.1,58.3]
+        },
+        {
+          "area": 699.7,
+          "bounds": [425.1,80.5,41.5,28.1]
+        },
+        {
+          "area": 8996.4,
+          "bounds": [429.9,295.6,142.8,105]
+        }
+      ],
+      "scale": 2.2346793474999993,
+      "usage": 0.38256903824521743,
+      "count": 11,
+      "preCut": 0,
+      "total": 11,
+      "height": 540.1100265577498,
+      "items": [
+        {
+          "piece": 4,
+          "x": 14,
+          "y": 14,
+          "w": 38.21301684224999,
+          "h": 330.06213962574986
+        },
+        {
+          "piece": 0,
+          "x": 66.21301684225,
+          "y": 14,
+          "w": 82.45966792274997,
+          "h": 308.3857499549999
+        },
+        {
+          "piece": 3,
+          "x": 162.67268476499999,
+          "y": 14,
+          "w": 69.27505977249997,
+          "h": 270.6196689822499
+        },
+        {
+          "piece": 10,
+          "x": 245.94774453749994,
+          "y": 14,
+          "w": 319.11221082299994,
+          "h": 234.64133148749994
+        },
+        {
+          "piece": 5,
+          "x": 579.0599553604999,
+          "y": 14,
+          "w": 155.98061845549995,
+          "h": 218.55164018549993
+        },
+        {
+          "piece": 6,
+          "x": 749.0405738159998,
+          "y": 14,
+          "w": 63.911829338499984,
+          "h": 180.11515540849993
+        },
+        {
+          "piece": 1,
+          "x": 14,
+          "y": 358.06213962574986,
+          "w": 248.7198113767499,
+          "h": 168.04788693199995
+        },
+        {
+          "piece": 2,
+          "x": 276.71981137674993,
+          "y": 358.06213962574986,
+          "w": 178.32741193049995,
+          "h": 166.70707932349993
+        },
+        {
+          "piece": 7,
+          "x": 469.04722330724985,
+          "y": 358.06213962574986,
+          "w": 52.96190053574998,
+          "h": 134.97463258899995
+        },
+        {
+          "piece": 8,
+          "x": 536.0091238429998,
+          "y": 358.06213962574986,
+          "w": 158.88570160724993,
+          "h": 130.28180595924997
+        },
+        {
+          "piece": 9,
+          "x": 708.8948254502498,
+          "y": 358.06213962574986,
+          "w": 92.73919292124997,
+          "h": 62.79448966474998
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 543.5,
+          "bounds": [282.7,301.3,33,36.6]
+        },
+        {
+          "area": 1006.6,
+          "bounds": [540.9,543.9,28.9,38.7]
+        },
+        {
+          "area": 205.2,
+          "bounds": [73,514.1,36,9.5]
+        },
+        {
+          "area": 349.3,
+          "bounds": [125.3,13.9,9.8,39.6]
+        },
+        {
+          "area": 272.6,
+          "bounds": [388.6,222.7,11.3,26.8]
+        },
+        {
+          "area": 603.6,
+          "bounds": [264.7,364.6,24.3,27.6]
+        },
+        {
+          "area": 623,
+          "bounds": [533.2,175,39.9,34.7]
+        },
+        {
+          "area": 103.2,
+          "bounds": [18.3,366.7,8,21.5]
+        },
+        {
+          "area": 177.3,
+          "bounds": [455,497.1,14.7,13.4]
+        },
+        {
+          "area": 707.4,
+          "bounds": [356.4,234.8,46.6,25.3]
+        },
+        {
+          "area": 442.1,
+          "bounds": [79.9,426,22.5,26.2]
+        },
+        {
+          "area": 96.4,
+          "bounds": [94,361.5,10.5,10.2]
+        },
+        {
+          "area": 219.6,
+          "bounds": [244.9,243.1,33.2,14.7]
+        },
+        {
+          "area": 590.7,
+          "bounds": [23.5,450.6,17.9,44]
+        },
+        {
+          "area": 195.2,
+          "bounds": [431.5,7.8,15.2,21.4]
+        },
+        {
+          "area": 1192,
+          "bounds": [248.6,250.1,43,46.2]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.148880253968254,
+      "count": 16,
+      "preCut": 0,
+      "total": 16,
+      "height": 270.8,
+      "items": [
+        {
+          "piece": 15,
+          "x": 14,
+          "y": 14,
+          "w": 137.6,
+          "h": 147.84
+        },
+        {
+          "piece": 13,
+          "x": 165.6,
+          "y": 14,
+          "w": 57.28,
+          "h": 140.8
+        },
+        {
+          "piece": 3,
+          "x": 236.88,
+          "y": 14,
+          "w": 31.360000000000003,
+          "h": 126.72000000000001
+        },
+        {
+          "piece": 1,
+          "x": 282.24,
+          "y": 14,
+          "w": 92.48,
+          "h": 123.84000000000002
+        },
+        {
+          "piece": 0,
+          "x": 388.72,
+          "y": 14,
+          "w": 105.60000000000001,
+          "h": 117.12
+        },
+        {
+          "piece": 6,
+          "x": 508.32000000000005,
+          "y": 14,
+          "w": 127.68,
+          "h": 111.04000000000002
+        },
+        {
+          "piece": 5,
+          "x": 650,
+          "y": 14,
+          "w": 77.76,
+          "h": 88.32000000000001
+        },
+        {
+          "piece": 4,
+          "x": 741.76,
+          "y": 14,
+          "w": 36.160000000000004,
+          "h": 85.76
+        },
+        {
+          "piece": 10,
+          "x": 791.92,
+          "y": 14,
+          "w": 72,
+          "h": 83.84
+        },
+        {
+          "piece": 9,
+          "x": 14,
+          "y": 175.84,
+          "w": 149.12,
+          "h": 80.96000000000001
+        },
+        {
+          "piece": 7,
+          "x": 177.12,
+          "y": 175.84,
+          "w": 25.6,
+          "h": 68.8
+        },
+        {
+          "piece": 14,
+          "x": 216.72,
+          "y": 175.84,
+          "w": 48.64,
+          "h": 68.48
+        },
+        {
+          "piece": 12,
+          "x": 279.36,
+          "y": 175.84,
+          "w": 106.24000000000001,
+          "h": 47.04
+        },
+        {
+          "piece": 8,
+          "x": 399.6,
+          "y": 175.84,
+          "w": 47.04,
+          "h": 42.88
+        },
+        {
+          "piece": 11,
+          "x": 460.64000000000004,
+          "y": 175.84,
+          "w": 33.6,
+          "h": 32.64
+        },
+        {
+          "piece": 2,
+          "x": 508.24000000000007,
+          "y": 175.84,
+          "w": 115.2,
+          "h": 30.400000000000002
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 7701,
+          "bounds": [499,490.4,111.9,114.7]
+        },
+        {
+          "area": 1324.8,
+          "bounds": [317.6,86.1,92,16]
+        },
+        {
+          "area": 6949.6,
+          "bounds": [417.7,305.7,117.8,131.1]
+        },
+        {
+          "area": 1552.5,
+          "bounds": [356.4,595.5,138,25]
+        },
+        {
+          "area": 1970.4,
+          "bounds": [402.4,46.3,64.9,50.6]
+        },
+        {
+          "area": 592.4,
+          "bounds": [201.9,459.9,69.9,11.3]
+        },
+        {
+          "area": 1642.2,
+          "bounds": [245.8,215.9,132.7,16.5]
+        },
+        {
+          "area": 2362.1,
+          "bounds": [135.8,538.5,103.6,30.4]
+        },
+        {
+          "area": 9210.8,
+          "bounds": [251.5,162.7,138.3,74]
+        },
+        {
+          "area": 8166.4,
+          "bounds": [217.1,1.6,107.7,101.1]
+        },
+        {
+          "area": 3841.1,
+          "bounds": [167.8,412.6,79.7,107.1]
+        },
+        {
+          "area": 2500.9,
+          "bounds": [16.4,64.2,54.7,50.8]
+        },
+        {
+          "area": 464.9,
+          "bounds": [320.4,2.6,74.5,10.4]
+        },
+        {
+          "area": 1604,
+          "bounds": [548.3,318.7,144.9,12.3]
+        },
+        {
+          "area": 7746.2,
+          "bounds": [146.5,214.2,110.7,93.3]
+        },
+        {
+          "area": 1215,
+          "bounds": [5.6,268.8,45,36]
+        }
+      ],
+      "scale": 1.7291522805204373,
+      "usage": 0.34909236307094393,
+      "count": 16,
+      "preCut": 0,
+      "total": 16,
+      "height": 531.8565741270088,
+      "items": [
+        {
+          "piece": 2,
+          "x": 14,
+          "y": 14,
+          "w": 203.6941386453075,
+          "h": 226.6918639762293
+        },
+        {
+          "piece": 0,
+          "x": 231.6941386453075,
+          "y": 14,
+          "w": 193.49214019023694,
+          "h": 198.33376657569417
+        },
+        {
+          "piece": 10,
+          "x": 439.18627883554444,
+          "y": 14,
+          "w": 137.81343675747885,
+          "h": 185.19220924373883
+        },
+        {
+          "piece": 9,
+          "x": 590.9997155930233,
+          "y": 14,
+          "w": 186.22970061205112,
+          "h": 174.8172955606162
+        },
+        {
+          "piece": 14,
+          "x": 14,
+          "y": 254.6918639762293,
+          "w": 191.41715745361242,
+          "h": 161.3299077725568
+        },
+        {
+          "piece": 8,
+          "x": 219.41715745361242,
+          "y": 254.6918639762293,
+          "w": 239.14176039597652,
+          "h": 127.95726875851237
+        },
+        {
+          "piece": 11,
+          "x": 472.55891784958897,
+          "y": 254.6918639762293,
+          "w": 94.58462974446793,
+          "h": 87.84093585043821
+        },
+        {
+          "piece": 4,
+          "x": 581.1435475940569,
+          "y": 254.6918639762293,
+          "w": 112.2219830057764,
+          "h": 87.49510539433413
+        },
+        {
+          "piece": 15,
+          "x": 707.3655305998334,
+          "y": 254.6918639762293,
+          "w": 77.81185262341968,
+          "h": 62.24948209873575
+        },
+        {
+          "piece": 7,
+          "x": 14,
+          "y": 430.02177174878614,
+          "w": 179.1401762619173,
+          "h": 52.56622932782129
+        },
+        {
+          "piece": 3,
+          "x": 207.1401762619173,
+          "y": 430.02177174878614,
+          "w": 238.62301471182036,
+          "h": 43.228807013010936
+        },
+        {
+          "piece": 6,
+          "x": 459.76319097373766,
+          "y": 430.02177174878614,
+          "w": 229.45850762506203,
+          "h": 28.531012628587217
+        },
+        {
+          "piece": 1,
+          "x": 703.2216985987997,
+          "y": 430.02177174878614,
+          "w": 159.08200980788024,
+          "h": 27.666436488326998
+        },
+        {
+          "piece": 13,
+          "x": 14,
+          "y": 496.58800107660744,
+          "w": 250.55416544741138,
+          "h": 21.26857305040138
+        },
+        {
+          "piece": 5,
+          "x": 278.5541654474114,
+          "y": 496.58800107660744,
+          "w": 120.86774440837858,
+          "h": 19.539420769880945
+        },
+        {
+          "piece": 12,
+          "x": 413.42190985579,
+          "y": 496.58800107660744,
+          "w": 128.82184489877258,
+          "h": 17.983183717412548
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 216.8,
+          "bounds": [127.6,306.7,14.6,16.5]
+        },
+        {
+          "area": 265.9,
+          "bounds": [91.9,62.8,16.6,26.7]
+        },
+        {
+          "area": 129.8,
+          "bounds": [522.8,250.4,14.5,19.9]
+        },
+        {
+          "area": 181.9,
+          "bounds": [155.4,426.6,14.1,21.5]
+        },
+        {
+          "area": 1183.2,
+          "bounds": [502.6,260.1,42.5,46.4]
+        },
+        {
+          "area": 192,
+          "bounds": [121.9,597.2,18,23.7]
+        },
+        {
+          "area": 113.9,
+          "bounds": [81.8,128.5,9.2,27.5]
+        },
+        {
+          "area": 343.8,
+          "bounds": [228.6,256,38.2,15]
+        },
+        {
+          "area": 750.6,
+          "bounds": [53,159.2,32.6,30.7]
+        },
+        {
+          "area": 975.2,
+          "bounds": [556.8,62.3,43,37.8]
+        },
+        {
+          "area": 555.8,
+          "bounds": [519.8,100.5,47.2,15.7]
+        },
+        {
+          "area": 717.7,
+          "bounds": [366,186.6,21.6,44.3]
+        },
+        {
+          "area": 372.1,
+          "bounds": [430.5,278.1,39,15.9]
+        },
+        {
+          "area": 173.6,
+          "bounds": [226.3,443.6,32.7,11.8]
+        },
+        {
+          "area": 472.1,
+          "bounds": [510.9,129.2,28.2,27.9]
+        },
+        {
+          "area": 816.3,
+          "bounds": [352.7,225.8,40.4,44.9]
+        },
+        {
+          "area": 802.8,
+          "bounds": [598.1,135.3,38.2,46.7]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.16557917460317464,
+      "count": 16,
+      "preCut": 1,
+      "total": 17,
+      "height": 332.48,
+      "items": [
+        {
+          "piece": 16,
+          "x": 14,
+          "y": 14,
+          "w": 122.24000000000001,
+          "h": 149.44000000000003
+        },
+        {
+          "piece": 4,
+          "x": 150.24,
+          "y": 14,
+          "w": 136,
+          "h": 148.48
+        },
+        {
+          "piece": 15,
+          "x": 300.24,
+          "y": 14,
+          "w": 129.28,
+          "h": 143.68
+        },
+        {
+          "piece": 11,
+          "x": 443.52,
+          "y": 14,
+          "w": 69.12,
+          "h": 141.76
+        },
+        {
+          "piece": 9,
+          "x": 526.64,
+          "y": 14,
+          "w": 137.6,
+          "h": 120.96
+        },
+        {
+          "piece": 8,
+          "x": 678.24,
+          "y": 14,
+          "w": 104.32000000000001,
+          "h": 98.24000000000001
+        },
+        {
+          "piece": 14,
+          "x": 14,
+          "y": 177.44000000000003,
+          "w": 90.24000000000001,
+          "h": 89.28
+        },
+        {
+          "piece": 1,
+          "x": 118.24000000000001,
+          "y": 177.44000000000003,
+          "w": 53.120000000000005,
+          "h": 85.44
+        },
+        {
+          "piece": 5,
+          "x": 185.36,
+          "y": 177.44000000000003,
+          "w": 57.6,
+          "h": 75.84
+        },
+        {
+          "piece": 3,
+          "x": 256.96000000000004,
+          "y": 177.44000000000003,
+          "w": 45.120000000000005,
+          "h": 68.8
+        },
+        {
+          "piece": 2,
+          "x": 316.08000000000004,
+          "y": 177.44000000000003,
+          "w": 46.400000000000006,
+          "h": 63.68
+        },
+        {
+          "piece": 0,
+          "x": 376.48,
+          "y": 177.44000000000003,
+          "w": 46.72,
+          "h": 52.800000000000004
+        },
+        {
+          "piece": 12,
+          "x": 437.20000000000005,
+          "y": 177.44000000000003,
+          "w": 124.80000000000001,
+          "h": 50.88
+        },
+        {
+          "piece": 10,
+          "x": 576,
+          "y": 177.44000000000003,
+          "w": 151.04000000000002,
+          "h": 50.24
+        },
+        {
+          "piece": 7,
+          "x": 741.04,
+          "y": 177.44000000000003,
+          "w": 122.24000000000001,
+          "h": 48
+        },
+        {
+          "piece": 13,
+          "x": 14,
+          "y": 280.72,
+          "w": 104.64000000000001,
+          "h": 37.760000000000005
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 1767.5,
+          "bounds": [537.8,37.1,35.6,66.2]
+        },
+        {
+          "area": 93.4,
+          "bounds": [373.6,555.5,17.1,9.1]
+        },
+        {
+          "area": 5939,
+          "bounds": [485.2,425.6,74.2,133.4]
+        },
+        {
+          "area": 3942.5,
+          "bounds": [496.6,560.3,77.6,112.9]
+        },
+        {
+          "area": 5918.1,
+          "bounds": [543.1,117.1,95.3,82.8]
+        },
+        {
+          "area": 10895.4,
+          "bounds": [537.6,164.5,127.7,142.2]
+        },
+        {
+          "area": 3074.7,
+          "bounds": [437.4,548.8,76.6,89.2]
+        },
+        {
+          "area": 7119.5,
+          "bounds": [311.2,160.7,87.7,90.2]
+        },
+        {
+          "area": 5498.1,
+          "bounds": [205.2,2,145.8,41.9]
+        },
+        {
+          "area": 3887,
+          "bounds": [410.1,52.5,44.1,146.9]
+        },
+        {
+          "area": 2808.1,
+          "bounds": [327.9,136.2,145.8,42.8]
+        },
+        {
+          "area": 7828.7,
+          "bounds": [138.1,588.2,140.3,124]
+        },
+        {
+          "area": 1739.8,
+          "bounds": [464.8,321.5,131.8,17.6]
+        },
+        {
+          "area": 7830.7,
+          "bounds": [43.2,93.6,141.4,92.3]
+        },
+        {
+          "area": 8856.3,
+          "bounds": [386.3,173,122.8,120.2]
+        },
+        {
+          "area": 4273.3,
+          "bounds": [51.4,205.8,71.4,133]
+        },
+        {
+          "area": 4273.6,
+          "bounds": [107.1,83,86.1,110.3]
+        }
+      ],
+      "scale": 1.3379850727013667,
+      "usage": 0.3042362991280169,
+      "count": 16,
+      "preCut": 1,
+      "total": 17,
+      "height": 492.18313370064556,
+      "items": [
+        {
+          "piece": 9,
+          "x": 14,
+          "y": 14,
+          "w": 59.005141706130274,
+          "h": 196.55000717983077
+        },
+        {
+          "piece": 5,
+          "x": 87.00514170613027,
+          "y": 14,
+          "w": 170.86069378396454,
+          "h": 190.26147733813434
+        },
+        {
+          "piece": 2,
+          "x": 271.8658354900948,
+          "y": 14,
+          "w": 99.27849239444141,
+          "h": 178.4872086983623
+        },
+        {
+          "piece": 15,
+          "x": 385.1443278845362,
+          "y": 14,
+          "w": 95.53213419087758,
+          "h": 177.95201466928177
+        },
+        {
+          "piece": 11,
+          "x": 494.6764620754138,
+          "y": 14,
+          "w": 187.71930570000177,
+          "h": 165.91014901496948
+        },
+        {
+          "piece": 14,
+          "x": 696.3957677754156,
+          "y": 14,
+          "w": 164.30456692772782,
+          "h": 160.82580573870428
+        },
+        {
+          "piece": 3,
+          "x": 14,
+          "y": 224.55000717983077,
+          "w": 103.82764164162604,
+          "h": 151.0585147079843
+        },
+        {
+          "piece": 16,
+          "x": 131.82764164162603,
+          "y": 224.55000717983077,
+          "w": 115.20051475958766,
+          "h": 147.57975351896073
+        },
+        {
+          "piece": 13,
+          "x": 261.02815640121366,
+          "y": 224.55000717983077,
+          "w": 189.19108927997326,
+          "h": 123.49602221033614
+        },
+        {
+          "piece": 7,
+          "x": 464.2192456811869,
+          "y": 224.55000717983077,
+          "w": 117.34129087590986,
+          "h": 120.68625355766328
+        },
+        {
+          "piece": 6,
+          "x": 595.5605365570968,
+          "y": 224.55000717983077,
+          "w": 102.48965656892469,
+          "h": 119.3482684849619
+        },
+        {
+          "piece": 4,
+          "x": 712.0501931260216,
+          "y": 224.55000717983077,
+          "w": 127.50997742844024,
+          "h": 110.78516401967316
+        },
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 389.6085218878151,
+          "w": 47.63226858816866,
+          "h": 88.57461181283048
+        },
+        {
+          "piece": 10,
+          "x": 75.63226858816866,
+          "y": 389.6085218878151,
+          "w": 195.07822359985929,
+          "h": 57.26576111161849
+        },
+        {
+          "piece": 8,
+          "x": 284.71049218802796,
+          "y": 389.6085218878151,
+          "w": 195.07822359985929,
+          "h": 56.06157454618726
+        },
+        {
+          "piece": 12,
+          "x": 493.7887157878872,
+          "y": 389.6085218878151,
+          "w": 176.34643258204014,
+          "h": 23.548537279544057
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 381.3,
+          "bounds": [399.8,6.3,35.7,17.8]
+        },
+        {
+          "area": 222,
+          "bounds": [420,355.4,9.9,29.9]
+        },
+        {
+          "area": 1430.2,
+          "bounds": [569.7,154.3,43.3,36.7]
+        },
+        {
+          "area": 268.5,
+          "bounds": [228.5,138.3,33.9,17.6]
+        },
+        {
+          "area": 362,
+          "bounds": [420.5,220.3,38,12.7]
+        },
+        {
+          "area": 128.1,
+          "bounds": [280.8,357.6,8.4,33.9]
+        },
+        {
+          "area": 993.6,
+          "bounds": [522.5,18.9,38.6,42.9]
+        },
+        {
+          "area": 538.4,
+          "bounds": [102.9,450.4,33.8,35.4]
+        },
+        {
+          "area": 217.4,
+          "bounds": [490.6,142.8,9,32.2]
+        },
+        {
+          "area": 134.6,
+          "bounds": [131.8,298.1,13.2,17]
+        },
+        {
+          "area": 389.2,
+          "bounds": [117.3,495.8,40.6,21.3]
+        },
+        {
+          "area": 262.3,
+          "bounds": [49,160,8.4,34.7]
+        },
+        {
+          "area": 861.9,
+          "bounds": [306.4,425.9,41.1,23.3]
+        },
+        {
+          "area": 225.6,
+          "bounds": [513.7,406.5,21.8,13.8]
+        },
+        {
+          "area": 334.1,
+          "bounds": [205.9,459.1,9.9,45]
+        },
+        {
+          "area": 682.5,
+          "bounds": [496.2,452.4,45.5,25]
+        },
+        {
+          "area": 251.5,
+          "bounds": [141.9,232.5,20.7,16.2]
+        },
+        {
+          "area": 398.5,
+          "bounds": [411.5,490.2,16.9,26.2]
+        },
+        {
+          "area": 457.5,
+          "bounds": [151.4,427.4,29.9,25.5]
+        },
+        {
+          "area": 969,
+          "bounds": [252.2,23.7,40.5,31.9]
+        },
+        {
+          "area": 322.3,
+          "bounds": [115.7,303.2,32.7,21.9]
+        },
+        {
+          "area": 474.2,
+          "bounds": [521.8,401,37.5,28.1]
+        },
+        {
+          "area": 647.8,
+          "bounds": [294.3,430.2,44.8,24.1]
+        },
+        {
+          "area": 326.3,
+          "bounds": [568.6,548.1,20.6,35.2]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.1944137142857143,
+      "count": 16,
+      "preCut": 8,
+      "total": 24,
+      "height": 338.56000000000006,
+      "items": [
+        {
+          "piece": 14,
+          "x": 14,
+          "y": 14,
+          "w": 31.680000000000003,
+          "h": 144
+        },
+        {
+          "piece": 6,
+          "x": 59.68000000000001,
+          "y": 14,
+          "w": 123.52000000000001,
+          "h": 137.28
+        },
+        {
+          "piece": 2,
+          "x": 197.20000000000002,
+          "y": 14,
+          "w": 138.56,
+          "h": 117.44000000000001
+        },
+        {
+          "piece": 7,
+          "x": 349.76,
+          "y": 14,
+          "w": 108.16,
+          "h": 113.28
+        },
+        {
+          "piece": 23,
+          "x": 471.91999999999996,
+          "y": 14,
+          "w": 65.92,
+          "h": 112.64000000000001
+        },
+        {
+          "piece": 19,
+          "x": 551.8399999999999,
+          "y": 14,
+          "w": 129.6,
+          "h": 102.08
+        },
+        {
+          "piece": 21,
+          "x": 695.4399999999999,
+          "y": 14,
+          "w": 120,
+          "h": 89.92000000000002
+        },
+        {
+          "piece": 17,
+          "x": 829.4399999999999,
+          "y": 14,
+          "w": 54.08,
+          "h": 83.84
+        },
+        {
+          "piece": 18,
+          "x": 14,
+          "y": 172,
+          "w": 95.68,
+          "h": 81.60000000000001
+        },
+        {
+          "piece": 15,
+          "x": 123.68,
+          "y": 172,
+          "w": 145.6,
+          "h": 80
+        },
+        {
+          "piece": 22,
+          "x": 283.28,
+          "y": 172,
+          "w": 143.35999999999999,
+          "h": 77.12
+        },
+        {
+          "piece": 12,
+          "x": 440.64,
+          "y": 172,
+          "w": 131.52,
+          "h": 74.56
+        },
+        {
+          "piece": 20,
+          "x": 586.16,
+          "y": 172,
+          "w": 104.64000000000001,
+          "h": 70.08
+        },
+        {
+          "piece": 10,
+          "x": 704.8,
+          "y": 172,
+          "w": 129.92000000000002,
+          "h": 68.16000000000001
+        },
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 267.6,
+          "w": 114.24000000000001,
+          "h": 56.96000000000001
+        },
+        {
+          "piece": 4,
+          "x": 142.24,
+          "y": 267.6,
+          "w": 121.60000000000001,
+          "h": 40.64
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 4359.8,
+          "bounds": [457.5,423.3,90.8,106.7]
+        },
+        {
+          "area": 5209.7,
+          "bounds": [318.4,302,108.4,106.8]
+        },
+        {
+          "area": 2388.7,
+          "bounds": [20,75,63.8,83.2]
+        },
+        {
+          "area": 815,
+          "bounds": [8.4,544.2,35.1,25.8]
+        },
+        {
+          "area": 3309.2,
+          "bounds": [374.5,289.1,48.7,90.6]
+        },
+        {
+          "area": 721.1,
+          "bounds": [320,133.9,141.4,8.5]
+        },
+        {
+          "area": 7309.6,
+          "bounds": [424.7,213.7,95.7,127.3]
+        },
+        {
+          "area": 1801.8,
+          "bounds": [512.5,441.4,109.2,27.5]
+        },
+        {
+          "area": 303.1,
+          "bounds": [318.7,174.6,16.4,30.8]
+        },
+        {
+          "area": 12380.9,
+          "bounds": [556.2,81.8,144.3,143]
+        },
+        {
+          "area": 892.9,
+          "bounds": [182.4,209.1,21.6,68.9]
+        },
+        {
+          "area": 2342.5,
+          "bounds": [65.9,247.4,120.5,21.6]
+        },
+        {
+          "area": 3333.5,
+          "bounds": [453,198.5,52.6,84.5]
+        },
+        {
+          "area": 4041.4,
+          "bounds": [34.3,242,77.6,86.8]
+        },
+        {
+          "area": 3622.7,
+          "bounds": [211.8,402,45.5,132.7]
+        },
+        {
+          "area": 8708.9,
+          "bounds": [165.1,13.8,112.3,103.4]
+        },
+        {
+          "area": 733.4,
+          "bounds": [118.2,590.2,8.8,92.6]
+        },
+        {
+          "area": 4754.4,
+          "bounds": [206.3,88.6,82.8,95.7]
+        },
+        {
+          "area": 3527.9,
+          "bounds": [342.4,177.7,54.9,71.4]
+        },
+        {
+          "area": 9438.2,
+          "bounds": [483.9,103.6,106.9,98.1]
+        },
+        {
+          "area": 5844.3,
+          "bounds": [99.4,557.2,104.4,62.2]
+        },
+        {
+          "area": 2031.5,
+          "bounds": [435.1,140.2,32.2,140.2]
+        },
+        {
+          "area": 5356.1,
+          "bounds": [581.7,32.4,103.5,115]
+        },
+        {
+          "area": 4003.7,
+          "bounds": [541.1,57.7,121.6,43.9]
+        }
+      ],
+      "scale": 1.4825319365112097,
+      "usage": 0.3819681461840849,
+      "count": 16,
+      "preCut": 8,
+      "total": 24,
+      "height": 551.4621731820463,
+      "items": [
+        {
+          "piece": 9,
+          "x": 14,
+          "y": 14,
+          "w": 213.9293584385676,
+          "h": 212.002066921103
+        },
+        {
+          "piece": 14,
+          "x": 241.9293584385676,
+          "y": 14,
+          "w": 67.45520311126005,
+          "h": 196.73198797503753
+        },
+        {
+          "piece": 6,
+          "x": 323.38456154982765,
+          "y": 14,
+          "w": 141.87830632412278,
+          "h": 188.726315517877
+        },
+        {
+          "piece": 22,
+          "x": 479.2628678739504,
+          "y": 14,
+          "w": 153.4420554289102,
+          "h": 170.49117269878911
+        },
+        {
+          "piece": 1,
+          "x": 646.7049233028606,
+          "y": 14,
+          "w": 160.70646191781515,
+          "h": 158.3344108193972
+        },
+        {
+          "piece": 0,
+          "x": 14,
+          "y": 240.002066921103,
+          "w": 134.61389983521784,
+          "h": 158.1861576257461
+        },
+        {
+          "piece": 15,
+          "x": 162.61389983521784,
+          "y": 240.002066921103,
+          "w": 166.48833647020885,
+          "h": 153.2938022352591
+        },
+        {
+          "piece": 19,
+          "x": 343.1022363054267,
+          "y": 240.002066921103,
+          "w": 158.48266401304832,
+          "h": 145.43638297174968
+        },
+        {
+          "piece": 17,
+          "x": 515.584900318475,
+          "y": 240.002066921103,
+          "w": 122.75364434312816,
+          "h": 141.87830632412278
+        },
+        {
+          "piece": 4,
+          "x": 652.3385446616031,
+          "y": 240.002066921103,
+          "w": 72.19930530809592,
+          "h": 134.3173934479156
+        },
+        {
+          "piece": 13,
+          "x": 738.537849969699,
+          "y": 240.002066921103,
+          "w": 115.04447827326987,
+          "h": 128.683772089173
+        },
+        {
+          "piece": 12,
+          "x": 14,
+          "y": 412.1882245468491,
+          "w": 77.98117986048963,
+          "h": 125.27394863519723
+        },
+        {
+          "piece": 2,
+          "x": 105.98117986048963,
+          "y": 412.1882245468491,
+          "w": 94.58553754941518,
+          "h": 123.34665711773265
+        },
+        {
+          "piece": 18,
+          "x": 214.5667174099048,
+          "y": 412.1882245468491,
+          "w": 81.39100331446541,
+          "h": 105.85278026690038
+        },
+        {
+          "piece": 20,
+          "x": 309.95772072437023,
+          "y": 412.1882245468491,
+          "w": 154.77633417177032,
+          "h": 92.21348645099725
+        },
+        {
+          "piece": 23,
+          "x": 478.73405489614055,
+          "y": 412.1882245468491,
+          "w": 180.2758834797631,
+          "h": 65.0831520128421
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 286.4,
+          "bounds": [493,551.4,21.7,17.6]
+        },
+        {
+          "area": 39.2,
+          "bounds": [461.3,426.4,8.7,10]
+        },
+        {
+          "area": 589.9,
+          "bounds": [381.4,440.1,47.5,20.7]
+        },
+        {
+          "area": 669.6,
+          "bounds": [566.1,261.1,45,24.8]
+        },
+        {
+          "area": 1121.2,
+          "bounds": [173,135.7,39.8,31.3]
+        },
+        {
+          "area": 412.5,
+          "bounds": [270.3,554.5,20.1,34.2]
+        },
+        {
+          "area": 192.4,
+          "bounds": [104.6,519.5,8.3,30.9]
+        },
+        {
+          "area": 138.2,
+          "bounds": [366.5,410.3,11.9,25.8]
+        },
+        {
+          "area": 686.2,
+          "bounds": [257.9,450.9,41.4,22.1]
+        },
+        {
+          "area": 814.1,
+          "bounds": [358.4,176.5,34.7,39.1]
+        },
+        {
+          "area": 183.8,
+          "bounds": [492,100.1,8.3,36.9]
+        },
+        {
+          "area": 577.9,
+          "bounds": [394,179.2,34.9,27.6]
+        },
+        {
+          "area": 455.3,
+          "bounds": [177.4,482.1,47.8,12.7]
+        },
+        {
+          "area": 544.1,
+          "bounds": [599.5,455.3,32.5,27.9]
+        },
+        {
+          "area": 277.9,
+          "bounds": [128.8,389.4,43.8,14.1]
+        },
+        {
+          "area": 228.1,
+          "bounds": [211.7,286.3,10.8,35.2]
+        },
+        {
+          "area": 1506.5,
+          "bounds": [138.8,325.7,47.6,42.2]
+        },
+        {
+          "area": 354.4,
+          "bounds": [112.2,531.5,31.5,25]
+        },
+        {
+          "area": 1256.3,
+          "bounds": [511.2,239.1,47,29.7]
+        },
+        {
+          "area": 661.8,
+          "bounds": [360.2,361.4,17.1,43]
+        },
+        {
+          "area": 439.7,
+          "bounds": [394.1,55.7,41.4,23.6]
+        },
+        {
+          "area": 950.4,
+          "bounds": [526.1,390.5,39.8,39.8]
+        },
+        {
+          "area": 369.6,
+          "bounds": [113.5,12.3,24.3,33.8]
+        },
+        {
+          "area": 218,
+          "bounds": [424.7,211.7,36.7,13.2]
+        },
+        {
+          "area": 695,
+          "bounds": [306.2,190.6,32.4,28.6]
+        },
+        {
+          "area": 520.7,
+          "bounds": [48.7,528.6,32.5,17.8]
+        },
+        {
+          "area": 580.3,
+          "bounds": [253.9,449.7,20.8,37.2]
+        },
+        {
+          "area": 1009.6,
+          "bounds": [501.6,289.2,28.4,39.5]
+        },
+        {
+          "area": 1554.6,
+          "bounds": [215.9,160.1,45.1,38.3]
+        },
+        {
+          "area": 417.4,
+          "bounds": [531.8,219.7,37,18.8]
+        },
+        {
+          "area": 500.6,
+          "bounds": [562.3,136.5,30.9,36]
+        },
+        {
+          "area": 214.9,
+          "bounds": [65,156.9,25.4,18.8]
+        },
+        {
+          "area": 270.8,
+          "bounds": [108.2,171.6,8.7,41.5]
+        },
+        {
+          "area": 688.5,
+          "bounds": [538.3,382.4,43.3,21.2]
+        },
+        {
+          "area": 635,
+          "bounds": [246,569,16.6,42.5]
+        },
+        {
+          "area": 328.3,
+          "bounds": [233.2,355.4,19.2,28.5]
+        },
+        {
+          "area": 500.7,
+          "bounds": [479.5,476.9,28.9,38.5]
+        },
+        {
+          "area": 436.9,
+          "bounds": [209,246.3,22.2,32.8]
+        },
+        {
+          "area": 553.3,
+          "bounds": [356.9,221.2,31.8,23.2]
+        },
+        {
+          "area": 158.7,
+          "bounds": [436.1,469.9,31.2,11.3]
+        }
+      ],
+      "scale": 3.2,
+      "usage": 0.28438146031746037,
+      "count": 16,
+      "preCut": 24,
+      "total": 40,
+      "height": 383.36,
+      "items": [
+        {
+          "piece": 19,
+          "x": 14,
+          "y": 14,
+          "w": 54.720000000000006,
+          "h": 137.6
+        },
+        {
+          "piece": 34,
+          "x": 82.72,
+          "y": 14,
+          "w": 53.120000000000005,
+          "h": 136
+        },
+        {
+          "piece": 16,
+          "x": 149.84,
+          "y": 14,
+          "w": 152.32000000000002,
+          "h": 135.04000000000002
+        },
+        {
+          "piece": 21,
+          "x": 316.16,
+          "y": 14,
+          "w": 127.36,
+          "h": 127.36
+        },
+        {
+          "piece": 27,
+          "x": 457.52000000000004,
+          "y": 14,
+          "w": 90.88,
+          "h": 126.4
+        },
+        {
+          "piece": 9,
+          "x": 562.4000000000001,
+          "y": 14,
+          "w": 111.04000000000002,
+          "h": 125.12
+        },
+        {
+          "piece": 28,
+          "x": 687.44,
+          "y": 14,
+          "w": 144.32000000000002,
+          "h": 122.56
+        },
+        {
+          "piece": 26,
+          "x": 14,
+          "y": 165.6,
+          "w": 66.56,
+          "h": 119.04000000000002
+        },
+        {
+          "piece": 4,
+          "x": 94.56,
+          "y": 165.6,
+          "w": 127.36,
+          "h": 100.16000000000001
+        },
+        {
+          "piece": 18,
+          "x": 235.92000000000002,
+          "y": 165.6,
+          "w": 150.4,
+          "h": 95.04
+        },
+        {
+          "piece": 24,
+          "x": 400.32000000000005,
+          "y": 165.6,
+          "w": 103.68,
+          "h": 91.52000000000001
+        },
+        {
+          "piece": 11,
+          "x": 518,
+          "y": 165.6,
+          "w": 111.68,
+          "h": 88.32000000000001
+        },
+        {
+          "piece": 3,
+          "x": 643.6800000000001,
+          "y": 165.6,
+          "w": 144,
+          "h": 79.36000000000001
+        },
+        {
+          "piece": 8,
+          "x": 14,
+          "y": 298.64,
+          "w": 132.48,
+          "h": 70.72000000000001
+        },
+        {
+          "piece": 33,
+          "x": 160.48,
+          "y": 298.64,
+          "w": 138.56,
+          "h": 67.84
+        },
+        {
+          "piece": 2,
+          "x": 313.03999999999996,
+          "y": 298.64,
+          "w": 152,
+          "h": 66.24
+        }
+      ]
+    },
+    {
+      "pieces": [
+        {
+          "area": 9974.1,
+          "bounds": [4,438.9,139.4,95.4]
+        },
+        {
+          "area": 894.1,
+          "bounds": [529.1,418.9,14.7,81.1]
+        },
+        {
+          "area": 958.8,
+          "bounds": [457.9,411.7,26.5,60.3]
+        },
+        {
+          "area": 1238.9,
+          "bounds": [280.9,596.8,14.5,142.4]
+        },
+        {
+          "area": 922.1,
+          "bounds": [200,398.6,108.8,11.3]
+        },
+        {
+          "area": 2946.3,
+          "bounds": [594.9,352,45.3,108.4]
+        },
+        {
+          "area": 5553.1,
+          "bounds": [489.7,170,114.9,107.4]
+        },
+        {
+          "area": 6806.2,
+          "bounds": [19.5,210.2,105.4,143.5]
+        },
+        {
+          "area": 459.2,
+          "bounds": [297.3,340.9,17.2,35.6]
+        },
+        {
+          "area": 3431.7,
+          "bounds": [80.5,408.5,32.2,142.1]
+        },
+        {
+          "area": 995,
+          "bounds": [37.6,503.7,16,69.1]
+        },
+        {
+          "area": 9378.7,
+          "bounds": [214.9,428.4,93.6,133.6]
+        },
+        {
+          "area": 3082.4,
+          "bounds": [303.2,162.2,58,118.1]
+        },
+        {
+          "area": 7959.9,
+          "bounds": [304.3,129.2,132.5,80.1]
+        },
+        {
+          "area": 11778.6,
+          "bounds": [397.8,64.6,146.5,134]
+        },
+        {
+          "area": 2717.2,
+          "bounds": [7.9,81.3,64.1,47.1]
+        },
+        {
+          "area": 1333.5,
+          "bounds": [269.6,336.7,46.4,47.9]
+        },
+        {
+          "area": 2068.9,
+          "bounds": [296,499.3,47.3,48.6]
+        },
+        {
+          "area": 4508.6,
+          "bounds": [444.5,215.6,62,80.8]
+        },
+        {
+          "area": 2763.2,
+          "bounds": [583.5,576.1,49.4,124.3]
+        },
+        {
+          "area": 1522.5,
+          "bounds": [559.5,582.7,87.8,28.9]
+        },
+        {
+          "area": 5194.9,
+          "bounds": [463,15.1,63.5,90.9]
+        },
+        {
+          "area": 326.4,
+          "bounds": [96.1,297.4,13.3,40.9]
+        },
+        {
+          "area": 9094.5,
+          "bounds": [38.2,364.7,139.7,86.8]
+        },
+        {
+          "area": 4288,
+          "bounds": [113.5,130,80.3,89]
+        },
+        {
+          "area": 3600.6,
+          "bounds": [57.2,150.7,89.5,89.4]
+        },
+        {
+          "area": 3145.5,
+          "bounds": [582.2,495.3,74.6,93.7]
+        },
+        {
+          "area": 4834,
+          "bounds": [46,10.1,123.9,86.7]
+        },
+        {
+          "area": 630.4,
+          "bounds": [517,185.9,9.9,141.5]
+        },
+        {
+          "area": 2030.8,
+          "bounds": [441.5,424.5,44.1,61.4]
+        },
+        {
+          "area": 3805.2,
+          "bounds": [310.4,305.5,66.2,95.8]
+        },
+        {
+          "area": 3410.8,
+          "bounds": [325.4,453.1,66.1,68.8]
+        },
+        {
+          "area": 5094,
+          "bounds": [266.1,202.3,60,141.5]
+        },
+        {
+          "area": 4497,
+          "bounds": [356.7,466.2,58.6,127.9]
+        },
+        {
+          "area": 2686.9,
+          "bounds": [132.3,402.2,129.8,23]
+        },
+        {
+          "area": 6608,
+          "bounds": [106,478.7,133.9,65.8]
+        },
+        {
+          "area": 5547.9,
+          "bounds": [235,542.2,112.9,54.6]
+        },
+        {
+          "area": 853.7,
+          "bounds": [587.9,83.2,72.5,15.7]
+        },
+        {
+          "area": 15580.1,
+          "bounds": [11.1,103.8,137.5,125.9]
+        },
+        {
+          "area": 1257.7,
+          "bounds": [595.2,583.4,100.9,27.7]
+        }
+      ],
+      "scale": 1.2710858190662984,
+      "usage": 0.3740943379437831,
+      "count": 16,
+      "preCut": 24,
+      "total": 40,
+      "height": 485.11857251678236,
+      "items": [
+        {
+          "piece": 7,
+          "x": 14,
+          "y": 14,
+          "w": 133.97244532958786,
+          "h": 182.40081503601382
+        },
+        {
+          "piece": 32,
+          "x": 161.97244532958786,
+          "y": 14,
+          "w": 76.26514914397791,
+          "h": 179.85864339788122
+        },
+        {
+          "piece": 14,
+          "x": 252.23759447356576,
+          "y": 14,
+          "w": 186.2140724932127,
+          "h": 170.325499754884
+        },
+        {
+          "piece": 11,
+          "x": 452.4516669667785,
+          "y": 14,
+          "w": 118.97363266460552,
+          "h": 169.81706542725746
+        },
+        {
+          "piece": 33,
+          "x": 585.425299631384,
+          "y": 14,
+          "w": 74.48562899728509,
+          "h": 162.57187625857958
+        },
+        {
+          "piece": 38,
+          "x": 673.910928628669,
+          "y": 14,
+          "w": 174.77430012161602,
+          "h": 160.02970462044698
+        },
+        {
+          "piece": 6,
+          "x": 14,
+          "y": 210.40081503601382,
+          "w": 146.0477606107177,
+          "h": 136.51461696772046
+        },
+        {
+          "piece": 0,
+          "x": 174.0477606107177,
+          "y": 210.40081503601382,
+          "w": 177.189363177842,
+          "h": 121.26158713892487
+        },
+        {
+          "piece": 21,
+          "x": 365.2371237885597,
+          "y": 210.40081503601382,
+          "w": 80.71394951070995,
+          "h": 115.54170095312652
+        },
+        {
+          "piece": 24,
+          "x": 459.95107329926964,
+          "y": 210.40081503601382,
+          "w": 102.06819127102375,
+          "h": 113.12663789690055
+        },
+        {
+          "piece": 23,
+          "x": 576.0192645702934,
+          "y": 210.40081503601382,
+          "w": 177.57068892356187,
+          "h": 110.3302490949547
+        },
+        {
+          "piece": 27,
+          "x": 14,
+          "y": 360.9154320037343,
+          "w": 157.48753298231438,
+          "h": 110.20314051304807
+        },
+        {
+          "piece": 18,
+          "x": 185.48753298231438,
+          "y": 360.9154320037343,
+          "w": 78.8073207821105,
+          "h": 102.7037341805569
+        },
+        {
+          "piece": 13,
+          "x": 278.2948537644249,
+          "y": 360.9154320037343,
+          "w": 168.41887102628453,
+          "h": 101.8139741072105
+        },
+        {
+          "piece": 35,
+          "x": 460.7137247907094,
+          "y": 360.9154320037343,
+          "w": 170.19839117297735,
+          "h": 83.63744689456243
+        },
+        {
+          "piece": 36,
+          "x": 644.9121159636868,
+          "y": 360.9154320037343,
+          "w": 143.5055889725851,
+          "h": 69.40128572101989
+        }
+      ]
+    }
+  ]
+}
