@@ -176,6 +176,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4a5e2c98dd98e484eb2f89ce46343b95, type: 3}
+--- !u!114 &121343245 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2852457748437544028, guid: 4a5e2c98dd98e484eb2f89ce46343b95, type: 3}
+  m_PrefabInstance: {fileID: 121343244}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b06a1ecdfa60d1748b7c32f8fe19061e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Bench.CuttingTableView
 --- !u!1001 &143748906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -405,6 +416,18 @@ PrefabInstance:
       propertyPath: _surface
       value: 
       objectReference: {fileID: 1309221731}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _cameraInput
+      value: 
+      objectReference: {fileID: 1329458824}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _cuttingScreen
+      value: 
+      objectReference: {fileID: 121343245}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _gamepadCursor
+      value: 
+      objectReference: {fileID: 1309221734}
     - target: {fileID: 5029303722074369462, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -574,6 +597,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f131f100482f28f48b997b83264eba43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableSolderLayer
+--- !u!114 &1329458824 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6650413223807329908, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+  m_PrefabInstance: {fileID: 1309221730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a103faeb7ef17cf49a032625330618d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableCameraInput
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
