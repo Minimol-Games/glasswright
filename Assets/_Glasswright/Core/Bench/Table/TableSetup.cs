@@ -70,6 +70,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Reserva à esquerda para o painel do tutorial (HTML: o.ftqReserva).</summary>
         public bool Reserve { get; set; }
 
+        /// <summary>D08 · a opção da referência (HTML: mesa.referencia); a mesa abre com ela à vista.</summary>
+        public ReferenceMode Reference { get; set; }
+
         /// <summary>Janela da referência aberta no canto, que as peças evitam (HTML: refModo "janela").</summary>
         public bool ReferenceWindow { get; set; }
 

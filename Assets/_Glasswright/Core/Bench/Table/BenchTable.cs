@@ -70,6 +70,9 @@ namespace Glasswright.Core.Bench.Table
             IReadOnlyCollection<int> fixedPieces = null)
         {
             _setup = setup ?? throw new ArgumentNullException(nameof(setup));
+            // D08 · HTML: refModo = mesa.referencia; com o cartão aberto as peças já abrem fora do canto.
+            Reference = new TableReference(setup.Reference);
+            if (Reference.WindowOpen) setup.ReferenceWindow = true;
             Kind = cut.Kind;
             var fit = TableBoardFit.For(glass);
             BoardScale = fit.Scale;
@@ -91,6 +94,20 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>As opções com que a mesa foi aberta (giros, viradas, encaixe…).</summary>
         public TableSetup Setup => _setup;
+
+        /// <summary>D08 · a referência da mesa: o desenho no tabuleiro, no cartão do canto ou nenhum (HTML: refModo).</summary>
+        public TableReference Reference { get; }
+
+        /// <summary>
+        /// D08 · mostra ou esconde a referência (HTML: b2); com o cartão aberto as peças evitam o canto
+        /// (<see cref="TableSetup.ReferenceWindow"/>, HTML: _areasEvitar). False com a opção desligada.
+        /// </summary>
+        public bool ToggleReference()
+        {
+            if (!Reference.Toggle()) return false;
+            _setup.ReferenceWindow = Reference.WindowOpen;
+            return true;
+        }
 
         /// <summary>Uma peça acabou de encaixar (HTML: cb.encaixe).</summary>
         public event Action<TablePiece> Snapped;
