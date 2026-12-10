@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -32,7 +33,8 @@ namespace Glasswright.Bench.Table
         [SerializeField] private TableGamepadCursor _cursor;
 
         [Header("Input Actions (mapa Bench)")]
-        [Tooltip("D07 · as telas por cima da mesa: o aperto sobre um elemento delas (o botão de pular) não pega o pano.")]
+        [Tooltip("D07, D08 · as telas por cima da mesa: o aperto sobre um elemento delas (o botão de pular, a barra de " +
+                 "ferramentas) não pega o pano nem a peça.")]
         [SerializeField] private UIDocument[] _overlays;
 
         [SerializeField] private InputActionReference _point;
@@ -257,9 +259,12 @@ namespace Glasswright.Bench.Table
 
             // Mouse: o pano primeiro; senão pegar, com o clique duplo que vira (com Shift, desfaz o bloco: HTML
             // ftq_desfazerBloco).
-            if (Pressed(_press) && mouseOnTable && Cloth(mouse, cam, false))
+            // D08 · o aperto sobre a barra de ferramentas, a faixa ou o Estojo fica com a UI.
+            var mouseDown = Pressed(_press) && mouseOnTable && !OverUi(pixel);
+            var padDown = pad && _cursor.PressedThisFrame && !OverUi(_rig.Viewport.ToPixel(_cursor.Position));
+            if (mouseDown && Cloth(mouse, cam, false))
                 changed = true;
-            else if (Pressed(_press) && mouseOnTable)
+            else if (mouseDown)
             {
                 var world = cam.ScreenToWorld(mouse);
                 if (_timing.Click(time, mouse))
@@ -272,7 +277,7 @@ namespace Glasswright.Bench.Table
             }
 
             // Gamepad: A passa o pano ou pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
-            if (pad && _cursor.PressedThisFrame && _table.Held == null)
+            if (padDown && _table.Held == null)
                 changed |= Cloth(_cursor.Position, cam, true) || Grab(cam.ScreenToWorld(_cursor.Position), cam, true);
             if (pad && Pressed(_padFlip) && _table.Setup.Flips)
             {
@@ -466,34 +471,70 @@ namespace Glasswright.Bench.Table
             return true;
         }
 
-        // D08 · HTML: vs, as teclas das ferramentas. A solda e o polimento já saíram antes; a montagem é a mesa sem
-        // vidro sujo (HTML: S === "montar", depois de "preparar").
+        // D08 · HTML: vs, as teclas das ferramentas. A solda e o polimento já saíram antes.
         private bool Tools(TableCamera cam)
         {
-            var assembling = _cleaning == null || !_cleaning.AnyDirty;
             var changed = false;
-            if (Pressed(_spread))
-            {
-                _table.Respread(cam);
-                changed = true;
-            }
-            if (!assembling) return changed;
-            if (Pressed(_borderFilter))
-            {
-                _table.ToggleFilter(TableFilter.Border);
-                changed = true;
-            }
-            if (Pressed(_leadFilter))
-            {
-                _table.ToggleFilter(TableFilter.Lead);
-                changed = true;
-            }
-            if (Pressed(_gather))
-            {
-                _table.Gather(cam);
-                changed = true;
-            }
+            if (Pressed(_spread)) changed |= Use(BenchTool.Spread, false, cam);
+            if (Pressed(_borderFilter)) changed |= Use(BenchTool.Border, false, cam);
+            if (Pressed(_leadFilter)) changed |= Use(BenchTool.Lead, false, cam);
+            if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
             return changed;
+        }
+
+        /// <summary>
+        /// A montagem: fora da preparação, da solda e do polimento (HTML: S === "montar").
+        /// </summary>
+        public bool Assembling => _table != null && _solder == null && _polish == null &&
+                                  (_cleaning == null || _cleaning.Stage == BenchStage.Assemble);
+
+        /// <summary>A mesa tem vidro sujo: o pano entra na barra (HTML: z()).</summary>
+        public bool HasDirt => _cleaning != null && _cleaning.AnyDirty;
+
+        /// <summary>O pano da limpeza está na mão (HTML: B, o botão Pano apertado).</summary>
+        public bool ClothOn => _cleaning != null && _cleaning.ClothOn;
+
+        /// <summary>
+        /// D08 · o botão da barra de ferramentas (HTML: o click do botão de R1). O da borda passa de borda a cantos e
+        /// desliga (HTML: gw103_cicloBorda); a tecla B só liga e desliga a borda.
+        /// </summary>
+        public void UseTool(BenchTool tool)
+        {
+            if (_table != null && _rig != null && Use(tool, true, _rig.Model)) Changed?.Invoke();
+        }
+
+        /// <summary>D08 · "Ver todas" na faixa do filtro: desliga o filtro (HTML: T(A) com o filtro atual).</summary>
+        public void ShowAllPieces()
+        {
+            if (_table == null || _table.Filter == TableFilter.None) return;
+            _table.ToggleFilter(_table.Filter);
+            Changed?.Invoke();
+        }
+
+        // HTML: T, v2, V2, L2: borda e chumbo e juntar só na montagem; espalhar fora da solda; o pano com limpeza.
+        private bool Use(BenchTool tool, bool button, TableCamera cam)
+        {
+            switch (tool)
+            {
+                case BenchTool.Spread:
+                    if (_solder != null || _polish != null) return false;
+                    _table.Respread(cam);
+                    return true;
+                case BenchTool.Border when Assembling:
+                    if (button) _table.CycleBorderFilter();
+                    else _table.ToggleFilter(TableFilter.Border);
+                    return true;
+                case BenchTool.Lead when Assembling:
+                    _table.ToggleFilter(TableFilter.Lead);
+                    return true;
+                case BenchTool.Gather when Assembling:
+                    _table.Gather(cam);
+                    return true;
+                case BenchTool.Cloth:
+                    return _cleaning != null && _cleaning.ToggleCloth();
+                default:
+                    return false;
+            }
         }
 
         private static T Read<T>(InputActionReference a) where T : struct =>

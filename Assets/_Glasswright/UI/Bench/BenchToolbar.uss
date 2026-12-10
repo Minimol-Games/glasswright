@@ -1,0 +1,328 @@
+/* D08 · a barra de ferramentas da mesa (HTML: .t06-ferr, R1), a dica (.t06-dica), a faixa do filtro (.t06-verso) e
+   o Estojo (gw103_estojo). Coordenadas da tela de 1920 × 1080. Valores das regras que valem por último no HTML (o
+   papel da hud-caixa com !important, a largura de 112/100 px do 50_qualidade). Georgia → Cormorant Garamond. */
+
+.gw-ferr-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-ferr-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+}
+
+.gw-escondido {
+    display: none;
+}
+
+.hud-caixa {
+    background-color: #F1E6CE; /* HTML: linear-gradient(#F6EFDC, #EDE0C2) */
+    border-width: 1px;
+    border-color: #C9B386;
+    border-radius: 6px;
+}
+
+.t06-ferr {
+    position: absolute;
+    left: 24px;
+    top: 170px;
+    width: 112px;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 6px;
+}
+
+.t06-ferr__botao {
+    width: 100px;
+    height: 72px;
+    margin: 0 0 8px 0;
+    padding: 0;
+    border-radius: 12px;
+    border-width: 1.5px;
+    border-color: rgba(0, 0, 0, 0);
+    background-color: rgba(0, 0, 0, 0);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.t06-ferr__botao:last-child {
+    margin-bottom: 0;
+}
+
+.t06-ferr__botao:hover,
+.t06-ferr__botao--gp {
+    background-color: #FBF4E0;
+}
+
+.t06-ferr__icone {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 4px;
+    -unity-background-image-tint-color: #5A4630;
+}
+
+.t06-ferr__rotulo {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    color: #2B1C11;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-ferr__botao--apertado {
+    background-color: rgba(230, 178, 76, 0.16);
+    border-color: #8A6420;
+}
+
+.t06-ferr__botao--apertado .t06-ferr__icone {
+    -unity-background-image-tint-color: #8A6420;
+}
+
+.t06-ferr__botao--apertado .t06-ferr__rotulo {
+    color: #8A6420;
+}
+
+/* HTML: .gw103-tranc, opacidade ,5, borda tracejada e ícone cinza (o UI Toolkit não tem borda tracejada). */
+.gw103-tranc {
+    opacity: 0.5;
+    border-color: #B9A274;
+}
+
+.gw103-tranc .t06-ferr__icone {
+    -unity-background-image-tint-color: #8C8C8C;
+}
+
+/* HTML: .gw103-ajuda b, o "?" num círculo de 30 px. */
+.gw103-ajuda__marca {
+    width: 30px;
+    height: 30px;
+    margin-bottom: 4px;
+    border-radius: 15px;
+    border-width: 2px;
+    border-color: #5A4630;
+    color: #5A4630;
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.t06-ferr__icone--Border { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Border.svg"); }
+.t06-ferr__icone--Reference { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Reference.svg"); }
+.t06-ferr__icone--Spread { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Spread.svg"); }
+.t06-ferr__icone--Gather { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Gather.svg"); }
+.t06-ferr__icone--Lead { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Lead.svg"); }
+.t06-ferr__icone--Piles { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Piles.svg"); }
+.t06-ferr__icone--Locator { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Locator.svg"); }
+.t06-ferr__icone--Magnifier { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Magnifier.svg"); }
+.t06-ferr__icone--Cloth { background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Tools/Tool_Cloth.svg"); }
+
+/* HTML: .t06-dica, à direita do botão (+12 px) e 18 px abaixo do topo dele; papel, Georgia 600 20 px, -0,5°. */
+.t06-dica {
+    position: absolute;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #F1E6CE;
+    border-width: 1px;
+    border-color: #C9B386;
+    border-radius: 4px;
+    rotate: -0.5deg;
+}
+
+.t06-dica__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: #2B1C11;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.t06-dica__tecla {
+    margin: 0 0 0 10px;
+    padding: 2px 8px;
+    border-width: 1px;
+    border-color: #B9A274;
+    border-radius: 6px;
+    font-size: 18px;
+    color: #8A6420;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: .t06-verso, centrada a 108 px do topo, só na montagem com um filtro. */
+.t06-verso {
+    position: absolute;
+    top: 108px;
+    left: 960px;
+    translate: -50% 0;
+    flex-direction: row;
+    align-items: center;
+    padding: 6px 8px 6px 18px;
+}
+
+.t06-verso__texto {
+    margin: 0 12px 0 0;
+    padding: 0;
+    font-size: 18px;
+    color: #2B1C11;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-verso__todas {
+    min-height: 40px;
+    margin: 0;
+    padding: 0 12px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0;
+    font-size: 18px;
+    color: #8A6420;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-verso__todas:hover {
+    color: #2B1C11;
+}
+
+/* HTML: .gw103-estojo, véu rgba(20,12,6,,55) e a caixa de 1180 px. */
+.gw103-estojo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    background-color: rgba(20, 12, 6, 0.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.gw103-estojo__cx {
+    width: 1180px;
+    max-height: 900px;
+    padding: 34px 40px;
+    background-color: #F4EAD3;
+    border-radius: 10px;
+}
+
+.gw103-estojo__titulo {
+    margin: 0 0 6px 0;
+    padding: 0;
+    font-size: 40px;
+    color: #2A1C10;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw103-estojo__sub {
+    margin: 0 0 18px 0;
+    padding: 0;
+    font-size: 20px;
+    color: #2A1C10;
+    opacity: 0.8;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+.gw103-estojo__tabela {
+    flex-shrink: 1;
+}
+
+.gw103-estojo__linha {
+    flex-direction: row;
+    border-top-width: 1px;
+    border-color: #D9C9A3;
+}
+
+.gw103-estojo__nome {
+    width: 290px;
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+}
+
+.gw103-estojo__faz {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    padding: 10px 12px;
+}
+
+.gw103-estojo__de {
+    width: 250px;
+    flex-shrink: 0;
+    padding: 10px 12px;
+}
+
+.gw103-estojo Label {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    color: #2A1C10;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+.gw103-estojo .gw103-estojo__titulo {
+    font-size: 40px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw103-estojo .gw103-estojo__sub {
+    font-size: 20px;
+}
+
+.gw103-estojo .gw103-estojo__nome-texto {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw103-estojo .gw103-estojo__kbd {
+    margin-left: 8px;
+    padding: 1px 6px;
+    border-width: 1.5px;
+    border-color: #2A1C10;
+    border-radius: 5px;
+    font-size: 14px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw103-estojo .gw103-estojo__de Label {
+    color: #5A4630;
+}
+
+.gw103-estojo .gw103-estojo__linha--loja Label {
+    color: #7A6243;
+}
+
+.gw103-estojo .gw103-estojo__linha--loja .gw103-estojo__de Label {
+    color: #8D2F22;
+}
+
+.gw103-estojo__fechar {
+    align-self: flex-start;
+    margin: 18px 0 0 0;
+    padding: 10px 20px;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: #3F5A45;
+    color: #F6EFDC;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw103-estojo__fechar--gp,
+.gw103-estojo__fechar:hover {
+    background-color: #4C6B53;
+}

@@ -370,6 +370,294 @@ MonoBehaviour:
     m_Localized: Take to the bench
     m_Metadata:
       m_Items: []
+  - m_Id: 2903308389744640
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573760
+    m_Localized: 'Show only: edges'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573761
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573762
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573763
+    m_Localized: Spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573764
+    m_Localized: Spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573765
+    m_Localized: Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573766
+    m_Localized: Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573767
+    m_Localized: Lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573768
+    m_Localized: 'Show only: lead'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573769
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573770
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573771
+    m_Localized: Locate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573772
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573773
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573774
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573775
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573776
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573777
+    m_Localized: "{0} \xB7 Merrowby Glass Co. \xB7 {1} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573778
+    m_Localized: "{0} \xB7 arrives early tomorrow, in Mr Hale\u2019s parcel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573779
+    m_Localized: Kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573780
+    m_Localized: 'The kit: what each tool does and where it comes from'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573781
+    m_Localized: The kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350976
+    m_Localized: "Ada\u2019s tools are already on the table. Glass Co. tools join the bar when they arrive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350977
+    m_Localized: "Close \xB7 Esc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350978
+    m_Localized: 'Second click: just the four corners.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350979
+    m_Localized: "Ada\u2019s kit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350980
+    m_Localized: "Glass Co. \xB7 yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350981
+    m_Localized: "Glass Co. \xB7 arrives tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350982
+    m_Localized: "Glass Co. \xB7 {0} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350983
+    m_Localized: "Showing only edge pieces \xB7 the others are locked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350984
+    m_Localized: "Showing only pieces with lead \xB7 the others are locked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350985
+    m_Localized: Only the four corners. One more click turns it off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350986
+    m_Localized: Show all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350987
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350988
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350989
+    m_Localized: Shows only the edge pieces; the rest fade to 25%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350990
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350991
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350992
+    m_Localized: The drawing on the table (at 25%) or in a window you can drag.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350993
+    m_Localized: Zoom and selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350994
+    m_Localized: "Wheel \xB7 Shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350995
+    m_Localized: "The wheel zooms from 0.6\xD7 to 2.5\xD7; Shift + drag selects a group."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350996
+    m_Localized: Spread and gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350997
+    m_Localized: "E \xB7 J"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350998
+    m_Localized: Spreads the loose pieces in a grid or gathers everything in a pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350999
+    m_Localized: Adjustable snap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351000
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351001
+    m_Localized: 'Snap distance: 36, 22 or 10 px.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351002
+    m_Localized: Light table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351003
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351004
+    m_Localized: 'Lights the glass from behind: the true color shows before you pick it up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351005
+    m_Localized: Piles by color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351006
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351007
+    m_Localized: Suggests piles from the window's own palette, with two-color pieces aside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351008
+    m_Localized: Piles by shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351009
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351010
+    m_Localized: Suggests corners, edges, tabs, rings, lead and details.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351011
+    m_Localized: Lead filter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351012
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351013
+    m_Localized: Highlights the pieces with the most lead line.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351014
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351015
+    m_Localized: F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351016
+    m_Localized: 'The area of the piece''s target: quadrant, then ninth, then the spot.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351017
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351018
+    m_Localized: L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351019
+    m_Localized: "A 260 px circle that magnifies 2.5\xD7 without changing the zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351020
+    m_Localized: Piece against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351021
+    m_Localized: Space (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351022
+    m_Localized: "Lifts the piece under the cursor: 2\xD7 bigger, with light and texture."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351023
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351024
+    m_Localized: Loupe
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
