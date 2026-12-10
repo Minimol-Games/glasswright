@@ -94,11 +94,11 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
-        /// Tira as que encaixaram, sumiram, foram para a bandeja ou ficaram travadas pelo filtro (HTML: as, a cada
+        /// Tira as que encaixaram, sumiram, foram para a bandeja ou para um monte, ou ficaram travadas pelo filtro (HTML: as, a cada
         /// quadro; tentarEncaixe e T também tiram).
         /// </summary>
         public void Prune() => _pieces.RemoveAll(p =>
-            p.Placed || p.Hidden || p.InCleaningTray || _table.IsLocked(p));
+            p.Placed || p.OffTable || p.InCleaningTray || _table.IsLocked(p));
 
         /// <summary>
         /// O que vai para a mão ao pegar <paramref name="piece"/>: o grupo todo se ela está selecionada com outras,

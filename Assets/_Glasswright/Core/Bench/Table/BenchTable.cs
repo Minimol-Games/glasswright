@@ -72,6 +72,7 @@ namespace Glasswright.Core.Bench.Table
             _setup = setup ?? throw new ArgumentNullException(nameof(setup));
             // D08 · HTML: refModo = mesa.referencia; com o cartão aberto as peças já abrem fora do canto.
             Reference = new TableReference(setup.Reference);
+            Piles = new TablePiles(this);
             if (Reference.WindowOpen) setup.ReferenceWindow = true;
             Kind = cut.Kind;
             var fit = TableBoardFit.For(glass);
@@ -97,6 +98,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D08 · a referência da mesa: o desenho no tabuleiro, no cartão do canto ou nenhum (HTML: refModo).</summary>
         public TableReference Reference { get; }
+
+        /// <summary>D08 · os montes do trilho (HTML: montes).</summary>
+        public TablePiles Piles { get; }
 
         /// <summary>
         /// D08 · mostra ou esconde a referência (HTML: b2); com o cartão aberto as peças evitam o canto
@@ -189,7 +193,7 @@ namespace Glasswright.Core.Bench.Table
         public IReadOnlyList<TablePiece> HeldPieces => _held;
 
         /// <summary>Peças fora do lugar e à vista (HTML: soltas(), sem as ocultas).</summary>
-        public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed && !p.Hidden);
+        public IEnumerable<TablePiece> Loose => _pieces.Where(p => !p.Placed && !p.OffTable);
 
         /// <summary>A rede de chumbo do corte de estrutura está toda no lugar (HTML: redeCompleta).</summary>
         public bool LeadNetworkComplete => Kind != CutKind.Structure || _pieces.All(p => !p.IsLead || p.Placed);
@@ -313,7 +317,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public void Gather(TableCamera camera)
         {
-            var pieces = _pieces.Where(p => !p.Placed && !p.Hidden && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
+            var pieces = _pieces.Where(p => !p.Placed && !p.OffTable && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
                                             p.Cluster == null).ToList();
             if (pieces.Count == 0) return;
             var zones = TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1,
@@ -521,7 +525,7 @@ namespace Glasswright.Core.Bench.Table
         public void LayoutCutPiles(TableCamera camera, IReadOnlyList<BenchPiece> cutPieces)
         {
             // HTML: tipo "vidro", sem enc, fora da bandeja, não oculta e não suja.
-            var loose = _pieces.Where(p => !p.IsLead && !p.Placed && !p.InCleaningTray && !p.Hidden && !p.Dirty)
+            var loose = _pieces.Where(p => !p.IsLead && !p.Placed && !p.InCleaningTray && !p.OffTable && !p.Dirty)
                 .ToList();
             if (loose.Count == 0) return;
             ColorFamily FamilyOf(TablePiece p) => cutPieces[p.Shape.SourceIndex].Traits.Family;
@@ -768,7 +772,7 @@ namespace Glasswright.Core.Bench.Table
         {
             TablePiece best = null;
             foreach (var p in _pieces)
-                if (!p.Placed && !p.Hidden && !IsLocked(p) && (best == null || p.Z > best.Z) && Contains(p, world))
+                if (!p.Placed && !p.OffTable && !IsLocked(p) && (best == null || p.Z > best.Z) && Contains(p, world))
                     best = p;
             return best;
         }
@@ -798,6 +802,20 @@ namespace Glasswright.Core.Bench.Table
         /// (HTML: Q7).
         /// </summary>
         public void Grab(TablePiece piece, double2 world) => Grab(piece, Members(piece), world);
+
+        /// <summary>
+        /// D08 · solta o que está na mão sem encaixar nem arrumar, para guardar num monte (HTML: soltarEm com q).
+        /// Devolve as peças que estavam na mão.
+        /// </summary>
+        public IReadOnlyList<TablePiece> ReleaseHeld()
+        {
+            var dropped = _held.ToList();
+            Held = null;
+            _held.Clear();
+            _grabOffsets.Clear();
+            foreach (var p in dropped) p.Held = false;
+            return dropped;
+        }
 
         /// <summary>
         /// D08 · pega um grupo: a peça <paramref name="piece"/> e as outras de <paramref name="pieces"/> (a seleção já
@@ -956,6 +974,26 @@ namespace Glasswright.Core.Bench.Table
 
         private static long Key(int x, int y) => (long)x * 4096 + y;
 
+        // D08 · o z seguinte, por cima de todas (HTML: ++zmax).
+        internal int NextZ() => ++MaxZ;
+
+        // D08 · as faixas livres que a câmera vê, em coordenadas da mesa (HTML: _zonasCam).
+        internal List<ScatterZone> CameraZones(TableCamera camera) =>
+            TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile);
+
+        // D08 · arruma as peças na grade livre do que a câmera vê, com animação (HTML: _layout(a, r, _zonasCam(), 1, o)).
+        internal void LayoutInView(IList<TablePiece> pieces, TableCamera camera, CutRandom random) =>
+            Layout(pieces, random, CameraZones(camera), true);
+
+        // D08 · a peça sai do bloco; se sobra uma só, ela também fica solta (HTML: ftq_sairDoBloco).
+        internal void LeaveCluster(TablePiece piece)
+        {
+            if (piece.Cluster is not int g) return;
+            piece.Cluster = null;
+            var rest = _pieces.Where(q => q.Cluster == g).ToList();
+            if (rest.Count == 1) rest[0].Cluster = null;
+        }
+
         /// <summary>
         /// HTML: _layout. Na grade livre (<see cref="FreeGrid"/>), cada peça, da maior para a menor, tenta 400 pontos
         /// sorteados nas zonas e fica no de menor custo da máscara (célula livre 0, ocupada 1, fora das zonas 3, tabuleiro
@@ -984,7 +1022,7 @@ namespace Glasswright.Core.Bench.Table
 
             var included = new HashSet<TablePiece>(pieces);
             foreach (var y in _pieces)
-                if (!included.Contains(y) && !y.Placed && !y.Hidden)
+                if (!included.Contains(y) && !y.Placed && !y.OffTable)
                     Mark(MaskOf(y), JsRound((y.Position.x - GridOriginX) / l),
                         JsRound((y.Position.y - GridOriginY) / l));
 
