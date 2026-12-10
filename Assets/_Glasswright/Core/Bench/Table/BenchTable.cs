@@ -231,7 +231,8 @@ namespace Glasswright.Core.Bench.Table
         // D08 · HTML: _desenharPeca, b com o filtro; ar, a tolerância do canto (max(W, H)·,012); Oc, quina < 135°.
         private const double FilteredFade = .25, FilteredCornerFade = .2, CornerTolerance = .012, CornerAngle = 135;
         private const double GatherRadius = .28, GatherStretch = 1.3, GatherDuration = .38;
-        private const uint GatherSalt = 40503; // a semente do juntar (o HTML usa Date.now)
+        private const uint GatherSalt = 40503;
+        private const double SpreadHereGap = 16, SpreadHereDuration = .32, SpreadHereDelay = .012; // a semente do juntar (o HTML usa Date.now)
 
         /// <summary>D08 · o filtro "Ver só" (HTML: filtro); as peças soltas fora dele ficam esmaecidas e travadas.</summary>
         public TableFilter Filter { get; private set; }
@@ -312,6 +313,52 @@ namespace Glasswright.Core.Bench.Table
                 Move(p, center + new double2(rnd.Between(-radius, radius),
                     rnd.Between(-radius * GatherStretch, radius * GatherStretch)), GatherDuration, 0);
             foreach (var p in rnd.Shuffle(pieces.ToList())) p.Z = ++MaxZ;
+        }
+
+        /// <summary>
+        /// D08 · "Juntar aqui": as peças num monte em volta de <paramref name="center"/>, ±r em x e ±1,3·r em y, em
+        /// ordem sorteada (HTML: juntarEm). O sorteio usa a semente da mesa e a vez do juntar.
+        /// </summary>
+        public void GatherAt(IReadOnlyList<TablePiece> pieces, double2 center, double radius)
+        {
+            _gathers++;
+            var rnd = new CutRandom(_setup.Seed ^ unchecked((uint)_gathers * GatherSalt));
+            foreach (var p in pieces)
+                Move(p, center + new double2(rnd.Between(-radius, radius),
+                    rnd.Between(-radius * GatherStretch, radius * GatherStretch)), GatherDuration, 0);
+            foreach (var p in rnd.Shuffle(pieces.ToList())) p.Z = ++MaxZ;
+        }
+
+        /// <summary>
+        /// D08 · "Espalhar aqui": as peças em grade em volta de <paramref name="center"/>, round(√(n·1,2)) colunas e
+        /// células do maior lado + 16 px, cada uma centrada na sua; se a grade cai sobre o tabuleiro, sai pelo lado mais
+        /// perto com 12 px de folga; ,32 s com ,012 s de atraso por peça (HTML: espalharEm, tr = 16).
+        /// </summary>
+        public void SpreadAt(IReadOnlyList<TablePiece> pieces, double2 center)
+        {
+            if (pieces.Count == 0) return;
+            var boxes = pieces.Select(p => TableScatter.PieceBox(p, BoardScale, double2.zero)).ToList();
+            var r = boxes.Max(b => math.max(b.z, b.w)) + SpreadHereGap;
+            var cols = math.max(1, JsRound(math.sqrt(pieces.Count * 1.2)));
+            var rows = (pieces.Count + cols - 1) / cols;
+            var x0 = center.x - cols * r / 2;
+            var y0 = center.y - rows * r / 2;
+            double w = cols * r, h = rows * r;
+            var j = TableLayout.Board;
+            if (x0 < j.x + j.z && x0 + w > j.x && y0 < j.y + j.w && y0 + h > j.y)
+            {
+                double left = x0 + w - j.x + 12, right = j.x + j.z - x0 + 12;
+                if (left < right) x0 -= left;
+                else x0 += right;
+            }
+
+            for (var k = 0; k < pieces.Count; k++)
+            {
+                var b = boxes[k];
+                Move(pieces[k], new double2(x0 + k % cols * r + r / 2 - b.x - b.z / 2,
+                    y0 + k / cols * r + r / 2 - b.y - b.w / 2), SpreadHereDuration, k * SpreadHereDelay);
+                pieces[k].Z = ++MaxZ;
+            }
         }
 
         /// <summary>
@@ -733,17 +780,23 @@ namespace Glasswright.Core.Bench.Table
         /// Pega a peça solta: ela vai para cima das outras e acompanha o ponteiro a partir do ponto em que foi pega
         /// (HTML: Q7).
         /// </summary>
-        public void Grab(TablePiece piece, double2 world)
+        public void Grab(TablePiece piece, double2 world) => Grab(piece, Members(piece), world);
+
+        /// <summary>
+        /// D08 · pega um grupo: a peça <paramref name="piece"/> e as outras de <paramref name="pieces"/> (a seleção já
+        /// com os blocos), que seguem o ponteiro juntas, cada uma à sua distância dele (HTML: Q7 com várias).
+        /// </summary>
+        public void Grab(TablePiece piece, IEnumerable<TablePiece> pieces, double2 world)
         {
             if (piece == null || piece.Placed) return;
             if (Held != null) Drop();
             Held = piece;
-            // HTML: ftq_expandirBloco, a peça pega e depois o resto do bloco na ordem da mesa.
+            // HTML: ftq_expandirBloco, a peça pega e depois o resto do grupo.
             _held.Clear();
             _grabOffsets.Clear();
             _held.Add(piece);
-            foreach (var m in Members(piece))
-                if (m != piece)
+            foreach (var m in pieces)
+                if (m != piece && !m.Placed && !_held.Contains(m))
                     _held.Add(m);
             foreach (var m in _held)
             {
