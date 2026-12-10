@@ -670,6 +670,21 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.Greater(dust.Progress, 0, "o aperto tira pó");
             Assert.Greater(layer.StampsErased, 0, "a estampa apagou as camadas");
             Assert.Less(LayerAlpha(layer, center), before, "o pó do meio diminuiu");
+            Release(_mouse.leftButton);
+            yield return null;
+
+            // O pano tira o pó onde passa, não no lugar espelhado: um aperto perto do topo apaga o topo e deixa o pé.
+            var top = new double2(dust.Width / 2, dust.Height * .22);
+            var bottom = new double2(dust.Width / 2, dust.Height * .78);
+            var topBefore = LayerAlpha(layer, top);
+            var bottomBefore = LayerAlpha(layer, bottom);
+            Set(_mouse.position, Pixel(cam.WorldToScreen(origin + top)));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.Less(LayerAlpha(layer, top), topBefore, "o pó do topo diminuiu");
+            Assert.AreEqual(bottomBefore, LayerAlpha(layer, bottom), 1e-3, "o pó do pé ficou");
 
             for (double y = 20; y < dust.Height && !polish.Finished; y += 40)
                 for (double x = 0; x <= dust.Width && !polish.Finished; x += 15)
@@ -709,10 +724,19 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             var polish = preview.Polish;
             Assert.IsNotNull(polish, "o polimento começou");
             var overlay = Object.FindAnyObjectByType<PolishOverlayView>();
-            yield return null;
-            yield return null;
+            // Espera o botão ter lugar e tamanho estáveis no painel (o layout do UI Toolkit vem um quadro depois).
+            var bound = Rect.zero;
+            for (var k = 0; k < 60; k++)
+            {
+                yield return null;
+                var b = overlay.SkipButton.worldBound;
+                if (b.width > 0 && b == bound) break;
+                bound = b;
+            }
+            Assert.Greater(bound.width, 0, "o botão tem tamanho");
 
-            Set(_mouse.position, PanelToPixel(overlay.SkipButton, overlay.SkipButton.worldBound.center));
+            Set(_mouse.position, PanelToPixel(overlay.SkipButton, bound.center));
+            yield return null;
             yield return null;
             Press(_mouse.leftButton);
             yield return null;

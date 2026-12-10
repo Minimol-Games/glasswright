@@ -186,9 +186,11 @@ namespace Glasswright.Bench.Table
             _commands ??= new CommandBuffer { name = "PolishErase" };
             _commands.Clear();
             _commands.SetRenderTarget(_layers);
-            // y para baixo, como o tabuleiro: o y = 0 fica na linha de cima da textura.
+            // y para baixo, como o tabuleiro: o y = 0 fica na linha de cima da textura. A matriz vai sem o
+            // GL.GetGPUProjectionMatrix: o SetViewProjectionMatrices já faz a conversão da plataforma, e convertê-la duas
+            // vezes espelhava o pano no y.
             var projection = Matrix4x4.Ortho(0, (float)_dust.Width, (float)_dust.Height, 0, -1, 1);
-            _commands.SetViewProjectionMatrices(Matrix4x4.identity, GL.GetGPUProjectionMatrix(projection, true));
+            _commands.SetViewProjectionMatrices(Matrix4x4.identity, projection);
             _commands.DrawMesh(_stamps, Matrix4x4.identity, _eraseMaterial, 0, 0);
             Graphics.ExecuteCommandBuffer(_commands);
             _stampCount += _stampIndices.Count / 6;
