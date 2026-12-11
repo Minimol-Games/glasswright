@@ -100,6 +100,7 @@ namespace Glasswright.Bench.Table
         private TableCleaning _cleaning;
         private TableSolder _solder;
         private TablePolish _polish;
+        private bool _windowFramed;
         private StainedGlass _glass;
         private bool _dirty;
 
@@ -122,6 +123,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D06 · a solda da mesa aberta, depois que ela fica completa; null antes.</summary>
         public TableSolder Solder => _solder;
+
+        /// <summary>
+        /// D05 · o momento de janela está em curso (<see cref="TableWindowMoment.Active"/>): a interface da mesa fica
+        /// escondida.
+        /// </summary>
+        public bool WindowMoment => _table != null && TableWindowMoment.Active(_table.CompleteTime);
 
         /// <summary>D07 · o polimento da mesa, depois da solda; null antes e depois de sair.</summary>
         public TablePolish Polish => _polish;
@@ -176,6 +183,13 @@ namespace Glasswright.Bench.Table
                 _table.AdvanceCompletion(Time.deltaTime);
                 Sync();
             }
+            // D05 · HTML: ns → gw103_janela, na última peça: a câmera enquadra o tabuleiro grande (de uma vez no
+            // movimento reduzido).
+            if (_table != null && _table.CompleteTime >= 0 && !_windowFramed && _rig != null)
+            {
+                _windowFramed = true;
+                _rig.Model.FocusWindow(_table.Setup.ReducedMotion);
+            }
             // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
             _solder?.Update(Time.deltaTime);
@@ -196,6 +210,7 @@ namespace Glasswright.Bench.Table
             if (glass == null) return;
             _glass = glass;
             _solder = null;
+            _windowFramed = false;
             EndPolish();
             PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;

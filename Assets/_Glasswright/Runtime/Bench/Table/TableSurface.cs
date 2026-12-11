@@ -384,7 +384,8 @@ namespace Glasswright.Bench.Table
                 : _rig.ReducedMotion ? GlowReduced
                 : GlowBase + GlowSwing * math.sin(Time.unscaledTimeAsDouble * GlowSpeed);
             // O fator do vidro principal (FTQ_FATOR_VIDRO) fica em 1 até o catálogo trazer o vidro_principal.
-            var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, null) : 0;
+            // D05 · o pulso do momento de janela (HTML: v._ftqPulso no gw103_janela).
+            var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, TableWindowMoment.PulseAge(_completeTime)) : 0;
             _props.SetVector(LayersId, new Vector4(1, (float)glow, (float)bloom, _lit ? 1 : 0));
             SetSheen(cam);
         }
