@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: pt-BR
   m_SharedData: {fileID: 11400000, guid: 03bd086075ba3654994cd53275c33f1a, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 202720499833765977
   m_TableData:
   - m_Id: 1727954944
     m_Localized: clique para continuar
@@ -226,6 +227,161 @@ MonoBehaviour:
     m_Localized: "limpo at\xE9 os cantos"
     m_Metadata:
       m_Items: []
+  - m_Id: 2885379086516224
+    m_Localized: Mesa de corte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151040
+    m_Localized: "{0} \xB7 escolha a folha de cada cor e corte os moldes"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379208151041
+    m_Localized: "{0} \xB7 escolha a folha de cada cor e corte os moldes \xB7 {1} vidros vieram do cliente"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379208151042
+    m_Localized: A casa corta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151043
+    m_Localized: "as folhas ficam como est\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151044
+    m_Localized: Moldes por cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151045
+    m_Localized: Vermelhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151046
+    m_Localized: Amarelos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151047
+    m_Localized: Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151048
+    m_Localized: Azuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151049
+    m_Localized: Roxos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151050
+    m_Localized: Claros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151051
+    m_Localized: '{0} {0:plural:molde|moldes}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379208151052
+    m_Localized: " \xB7 a Ada cortou {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379224928256
+    m_Localized: "{0} {0:plural:pe\xE7a cortada|pe\xE7as cortadas} \xB7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379224928257
+    m_Localized: moldes de papel sobre a folha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928258
+    m_Localized: "A Ada deixou {0} {0:plural:pe\xE7a|pe\xE7as} desta cor j\xE1 {0:plural:cortada|cortadas} no monte."
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379224928259
+    m_Localized: Rende da folha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928260
+    m_Localized: "{0}% vai para o vitral \xB7 o resto volta para a estante"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2885379224928261
+    m_Localized: Tudo cortado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928262
+    m_Localized: "As pe\xE7as est\xE3o nos montes, separadas por cor. Agora \xE9 assentar no chumbo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928263
+    m_Localized: Na estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928264
+    m_Localized: Catedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928265
+    m_Localized: Opalescente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928266
+    m_Localized: Martelado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928267
+    m_Localized: 'Transparente: a luz passa limpa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928268
+    m_Localized: 'Leitoso: a cor fica macia.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928269
+    m_Localized: 'Batido a martelo: a cor fica funda.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928270
+    m_Localized: "A Ada: \u201CVidro se escolhe contra a luz.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928271
+    m_Localized: teclas 1, 2, 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928272
+    m_Localized: Riscar e destacar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928273
+    m_Localized: "Riscando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928274
+    m_Localized: "Destacando\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928275
+    m_Localized: Levar para a bancada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 202720499833765977
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2885379208151040
+        - id: 2885379208151041
+        - id: 2885379208151051
+        - id: 2885379208151052
+        - id: 2885379224928256
+        - id: 2885379224928258
+        - id: 2885379224928260

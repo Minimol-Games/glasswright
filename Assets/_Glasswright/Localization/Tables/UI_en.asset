@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 03bd086075ba3654994cd53275c33f1a, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 202720499833765976
   m_TableData:
   - m_Id: 1727954944
     m_Localized: click to continue
@@ -226,6 +227,161 @@ MonoBehaviour:
     m_Localized: clean to the corners
     m_Metadata:
       m_Items: []
+  - m_Id: 2885379086516224
+    m_Localized: Cutting table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151040
+    m_Localized: "{0} \xB7 choose the sheet for each colour and cut the patterns"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151041
+    m_Localized: "{0} \xB7 choose the sheet for each colour and cut the patterns \xB7 {1} panes came from the client"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151042
+    m_Localized: The house cuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151043
+    m_Localized: sheets as they are
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151044
+    m_Localized: Patterns by colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151045
+    m_Localized: Reds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151046
+    m_Localized: Yellows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151047
+    m_Localized: Greens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151048
+    m_Localized: Blues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151049
+    m_Localized: Purples
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151050
+    m_Localized: Clears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151051
+    m_Localized: '{0} {0:plural:pattern|patterns}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151052
+    m_Localized: " \xB7 Ada cut {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928256
+    m_Localized: "{0} pieces cut \xB7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928257
+    m_Localized: paper patterns on the sheet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928258
+    m_Localized: Ada left {0} {0:plural:piece|pieces} of this colour already cut in the pile.
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928259
+    m_Localized: Sheet used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928260
+    m_Localized: "{0}% goes into the window \xB7 the rest goes back on the rack"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928261
+    m_Localized: All cut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928262
+    m_Localized: The pieces are in piles, sorted by colour. Now set them in the lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928263
+    m_Localized: On the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928264
+    m_Localized: Cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928265
+    m_Localized: Opalescent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928266
+    m_Localized: Hammered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928267
+    m_Localized: 'Clear: the light goes straight through.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928268
+    m_Localized: 'Milky: the colour turns soft.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928269
+    m_Localized: 'Hammered: the colour runs deep.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928270
+    m_Localized: "Ada: \u201CGlass is chosen against the light.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928271
+    m_Localized: keys 1, 2, 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928272
+    m_Localized: Score and break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928273
+    m_Localized: "Scoring\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928274
+    m_Localized: "Breaking\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928275
+    m_Localized: Take to the bench
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 202720499833765976
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2885379208151040
+        - id: 2885379208151041
+        - id: 2885379208151051
+        - id: 2885379208151052
+        - id: 2885379224928256
+        - id: 2885379224928258
+        - id: 2885379224928260

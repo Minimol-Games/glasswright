@@ -45,6 +45,7 @@ node extract-bench-solder-gesture.mjs # solda por roteiros: segurar, soltar, not
 node extract-bench-solder-art.mjs # desenho da solda nos mesmos roteiros: pó, marcas, gotas, base, ferro, vapor, medidor, brilho do ferro, rede acesa, rótulos com texto, chips das notas (chamadas do canvas e o _canvasJuntas) e o selo do fim (.gw-selo) → Tests/Golden/bench-solder-art.json
 node extract-bench-polish.mjs     # polimento: o pó de giz real (gwPoPrepara) com os pontos da solda, as células, os cantos, as máscaras do raster em duas mesas e o pano por roteiros (escovar) → Tests/Golden/bench-polish.json
 node extract-bench-cursors.mjs    # cursores em SVG da bancada (o pano do polimento) → Art/Vector/Bench/Cursor_*.svg
+node extract-cutting.mjs         # mesa de corte: cor de cada folha (gw10_cor) e moldes arrumados na folha, rodando o código do HTML no Node → Tests/Golden/cutting.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
