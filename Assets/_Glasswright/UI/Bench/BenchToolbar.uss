@@ -388,3 +388,119 @@
     font-size: 26px;
     -unity-text-align: middle-center;
 }
+
+/* D08 · a referência no canto (HTML: v9.3 B H-07, .gw-refcanto e .t06 .t06-ref): a moldura tracejada do cartão
+   fechado com "desenho", a legenda com a tecla riscada no tampo (a madeira é clara: .gw-refcanto.clara) e o cartão
+   com o desenho, girado −1,1°, com a fita por cima. Sem sombras nem gradiente: o papel é a cor média. */
+.gw-refcanto {
+    position: absolute;
+    left: 1404px;
+    top: 752px;
+    width: 296px;
+    height: 226px;
+}
+
+.gw-refcanto__qd {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    height: 184px;
+    align-items: center;
+    justify-content: center;
+    rotate: -1.1deg;
+}
+
+.gw-refcanto__qd-texto {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    font-size: 34px;
+    color: #3A2413;
+    opacity: .6;
+    letter-spacing: 0.7px;
+    padding: 0;
+    margin: 0;
+}
+
+.gw-refcanto__leg {
+    position: absolute;
+    left: 148px;
+    top: 190px;
+    translate: -50% 0;
+    rotate: -1.1deg;
+    flex-direction: row;
+    align-items: center;
+    min-height: 36px;
+    padding: 2px 10px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: #3A2413;
+    opacity: .9;
+    white-space: nowrap;
+}
+
+.gw-refcanto__leg:hover,
+.gw-refcanto__leg:focus,
+.gw-refcanto__leg.t06-ferr__botao--gp {
+    opacity: 1;
+    background-color: rgba(58, 36, 19, .1);
+}
+
+.gw-refcanto__kbd {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 18px;
+    min-width: 30px;
+    height: 30px;
+    padding: 0 6px;
+    margin: 0 10px 0 0;
+    border-width: 2.5px;
+    border-bottom-width: 4.5px;
+    border-color: #3A2413;
+    border-radius: 7px;
+    color: #3A2413;
+    -unity-text-align: middle-center;
+}
+
+.gw-refcanto__texto {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    font-size: 31px;
+    color: #3A2413;
+    text-shadow: 0 1px 0 rgba(255, 246, 225, .55);
+    padding: 0;
+    margin: 0;
+}
+
+.t06-ref {
+    position: absolute;
+    left: 1404px;
+    top: 752px;
+    width: 296px;
+    padding: 9px 9px 7px 9px;
+    border-width: 1px;
+    border-color: rgba(120, 86, 50, .4);
+    border-radius: 3px;
+    background-color: #F1E4C9; /* HTML: linear-gradient(180deg, #F6EBD3, #EBDDBF) com a textura do papel */
+    rotate: -1.1deg;
+}
+
+.t06-ref__papel {
+    width: 276px;
+    height: 172px;
+    background-color: #F2E2C2;
+    overflow: hidden;
+}
+
+.t06-ref__arte {
+    position: absolute;
+}
+
+.t06-ref__fita {
+    position: absolute;
+    left: 102px;
+    top: -8px;
+    width: 92px;
+    height: 22px;
+    rotate: -2deg;
+    background-color: rgba(236, 222, 186, .78);
+}

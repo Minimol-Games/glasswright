@@ -678,6 +678,26 @@ MonoBehaviour:
     m_Localized: "Quitar la selecci\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 2935715348250624
+    m_Localized: dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051264
+    m_Localized: ver el dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051265
+    m_Localized: ocultar el dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051266
+    m_Localized: Ver el dibujo de referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051267
+    m_Localized: Ocultar el dibujo de referencia
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

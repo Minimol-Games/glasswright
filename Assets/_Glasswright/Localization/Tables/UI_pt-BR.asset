@@ -678,6 +678,26 @@ MonoBehaviour:
     m_Localized: "Soltar a sele\xE7\xE3o"
     m_Metadata:
       m_Items: []
+  - m_Id: 2935715348250624
+    m_Localized: desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051264
+    m_Localized: ver o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051265
+    m_Localized: esconder o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051266
+    m_Localized: "Ver o desenho de refer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051267
+    m_Localized: "Esconder o desenho de refer\xEAncia"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

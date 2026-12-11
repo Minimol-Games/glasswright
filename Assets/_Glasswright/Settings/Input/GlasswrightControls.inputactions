@@ -485,6 +485,15 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Reference",
+                    "type": "Button",
+                    "id": "8875f493-e52b-4df0-989d-a0afb3b0e5b5",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -936,6 +945,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "PadPaint",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "006f314a-fce1-431d-8b58-6a7ee9851058",
+                    "path": "<Keyboard>/q",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Reference",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

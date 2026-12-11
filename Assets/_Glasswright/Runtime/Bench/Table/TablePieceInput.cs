@@ -63,6 +63,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("J: juntar as peças soltas, só na montagem.")]
         [SerializeField] private InputActionReference _gather;
 
+        [Tooltip("Q: mostrar ou esconder o desenho de referência.")]
+        [SerializeField] private InputActionReference _reference;
+
         [Header("D08 · seleção (HTML: pointerdown com Shift/Ctrl/Alt, es)")]
         [Tooltip("Shift ou Ctrl: o clique alterna a peça na seleção; arrastar na mesa vazia faz o retângulo.")]
         [SerializeField] private InputActionReference _selectModifier;
@@ -268,6 +271,7 @@ namespace Glasswright.Bench.Table
             yield return _leadFilter;
             yield return _spread;
             yield return _gather;
+            yield return _reference;
             yield return _selectModifier;
             yield return _lassoModifier;
             yield return _cancel;
@@ -622,6 +626,7 @@ namespace Glasswright.Bench.Table
             if (Pressed(_borderFilter)) changed |= Use(BenchTool.Border, false, cam);
             if (Pressed(_leadFilter)) changed |= Use(BenchTool.Lead, false, cam);
             if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
+            if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
             return changed;
         }
 
@@ -675,6 +680,9 @@ namespace Glasswright.Bench.Table
                     return true;
                 case BenchTool.Cloth:
                     return _cleaning != null && _cleaning.ToggleCloth();
+                case BenchTool.Reference:
+                    // HTML: b2, em qualquer etapa; com a opção desligada não faz nada.
+                    return _table.ToggleReference();
                 default:
                     return false;
             }

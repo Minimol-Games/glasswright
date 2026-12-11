@@ -142,6 +142,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("HTML: mesa.lupa (\"comprada\" fora dos presets).")]
         [SerializeField] private ToolAccess _magnifierAccess = ToolAccess.Bought;
 
+        [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
+        [SerializeField] private ReferenceMode _reference = ReferenceMode.Window;
+
         [Tooltip("Preços da Glass Co. até o conteúdo do jogo entrar na bancada (HTML: FERR).")]
         [SerializeField] private ToolPrice[] _toolPrices =
         {
@@ -151,6 +154,7 @@ namespace Glasswright.Bench.Table
 
         private readonly List<BenchTool> _pressed = new List<BenchTool>();
         private readonly SelectionMarks _marks = new SelectionMarks();
+        private readonly ReferenceCard _referenceCard = new ReferenceCard();
 
         private BenchTable _table;
         private TableCleaning _cleaning;
@@ -287,6 +291,17 @@ namespace Glasswright.Bench.Table
             set => _ownedTools = value ?? new string[0];
         }
 
+        /// <summary>D08 · a opção da referência (HTML: mesa.referencia); trocar abre a mesa de novo.</summary>
+        public ReferenceMode Reference
+        {
+            get => _reference;
+            set
+            {
+                _reference = value;
+                Show();
+            }
+        }
+
         /// <summary>D08 · o nível de bancada que libera as ferramentas (HTML: de.ferrNiv).</summary>
         public int ToolLevel
         {
@@ -295,14 +310,19 @@ namespace Glasswright.Bench.Table
         }
 
         // D08 · HTML: R1 e N1, os botões da barra e os apertados; a barra some com a mesa de corte e no momento de
-        // janela. Referência e montes ficam fora até as suas fatias.
+        // janela. Os montes ficam fora até a sua fatia.
         private void UpdateToolbar()
         {
+            // D08 · a referência na mesa (HTML: refModo): o desenho no tabuleiro e a margem da mesa grande.
+            var reference = _table?.Reference;
+            if (_surface != null) _surface.ReferenceOnBoard = reference != null && reference.OnBoard;
+            if (_rig != null) _rig.Model.ReferenceWindowOpen = reference != null && reference.WindowOpen;
             if (!(_toolbar is IBenchToolbar bar)) return;
             if (_table == null || _cutting != null || WindowMoment || _input == null)
             {
                 bar.Show(null, null);
                 bar.SetSelection(null);
+                bar.SetReference(null);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -311,6 +331,7 @@ namespace Glasswright.Bench.Table
             var setup = new BenchToolbarSetup
             {
                 Level = _toolLevel,
+                ReferenceOn = reference.ButtonVisible,
                 Locator = _locatorAccess,
                 Magnifier = _magnifierAccess,
                 Cleaning = _input.HasDirt,
@@ -332,8 +353,31 @@ namespace Glasswright.Bench.Table
                 _pressed.Add(BenchTool.Border);
             if (_table.Filter == TableFilter.Lead) _pressed.Add(BenchTool.Lead);
             if (_input.ClothOn) _pressed.Add(BenchTool.Cloth);
+            if (reference.Pressed) _pressed.Add(BenchTool.Reference);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
             bar.SetSelection(SelectionMarks());
+            bar.SetReference(ReferenceCard(reference));
+        }
+
+        // D08 · HTML: gwRCr e C5, o canto e o cartão, só na montagem; o desenho com a luz da mesa em Z · min(2, pxr).
+        private ReferenceCard ReferenceCard(TableReference reference)
+        {
+            var assembling = _input.Assembling;
+            var c = _referenceCard;
+            c.Corner = reference.CornerVisible(assembling);
+            c.Frame = reference.CornerFrame(assembling);
+            c.Shown = reference.Pressed;
+            c.Card = reference.CardVisible(assembling);
+            c.Art = null;
+            var glass = _surface != null ? _surface.Glass : null;
+            if (c.Card && glass != null && _rig != null)
+            {
+                var scale = TableReference.ThumbScale(glass.Width, glass.Height) * math.min(2, _rig.PixelRatio);
+                c.Art = _surface.ReferenceThumbnail(scale);
+                var r = TableReference.ThumbRect(glass.Width, glass.Height);
+                c.ArtRect = new Rect((float)r.x, (float)r.y, (float)r.z, (float)r.w);
+            }
+            return c;
         }
 
         // D08 · HTML: o desenho do canvas com G, t2 e selecao: a caixa de cada selecionada na tela, o retângulo e o
@@ -363,10 +407,10 @@ namespace Glasswright.Bench.Table
             return _marks;
         }
 
-        // As ferramentas já portadas (D08, fatia 2): as outras entram com as suas fatias.
+        // As ferramentas já portadas (D08, fatias 2 e 4): as outras entram com as suas fatias.
         private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
                                                       tool == BenchTool.Gather || tool == BenchTool.Lead ||
-                                                      tool == BenchTool.Cloth;
+                                                      tool == BenchTool.Cloth || tool == BenchTool.Reference;
 
         private void OnValidate() => _dirty = true;
 
@@ -433,7 +477,7 @@ namespace Glasswright.Bench.Table
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
-                PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind,
+                PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
             });
             _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);

@@ -3,6 +3,21 @@
     <ui:VisualElement name="tools-root" class="gw-ferr-raiz" picking-mode="Ignore">
         <ui:VisualElement name="tools-stage" class="gw-ferr-palco" picking-mode="Ignore">
             <ui:VisualElement name="tools-marks" class="t06-marcas" picking-mode="Ignore" />
+            <ui:VisualElement name="tools-ref-corner" class="gw-refcanto gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement name="tools-ref-frame" class="gw-refcanto__qd" picking-mode="Ignore">
+                    <ui:Label name="tools-ref-frame-text" class="gw-refcanto__qd-texto" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Button name="tools-ref-label" class="gw-refcanto__leg">
+                    <ui:Label name="tools-ref-key" class="gw-refcanto__kbd" picking-mode="Ignore" />
+                    <ui:Label name="tools-ref-text" class="gw-refcanto__texto" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement name="tools-ref" class="t06-ref gw-escondido">
+                <ui:VisualElement name="tools-ref-paper" class="t06-ref__papel" picking-mode="Ignore">
+                    <ui:Image name="tools-ref-art" class="t06-ref__arte" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="t06-ref__fita" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:VisualElement name="tools-selbar" class="t06-selbar gw-escondido">
                 <ui:Label name="tools-sel-n" class="t06-selbar__n" picking-mode="Ignore" />
                 <ui:Button name="tools-sel-spread" class="t06-selbar__btn" />

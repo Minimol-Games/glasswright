@@ -667,6 +667,26 @@ MonoBehaviour:
     m_Key: bench.selection.clear
     m_Metadata:
       m_Items: []
+  - m_Id: 2935715348250624
+    m_Key: bench.reference.drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051264
+    m_Key: bench.reference.show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051265
+    m_Key: bench.reference.hide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051266
+    m_Key: bench.reference.show.aria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051267
+    m_Key: bench.reference.hide.aria
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
