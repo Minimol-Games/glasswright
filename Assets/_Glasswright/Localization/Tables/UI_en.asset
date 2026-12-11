@@ -1381,6 +1381,54 @@ MonoBehaviour:
     m_Localized: Wide
     m_Metadata:
       m_Items: []
+  - m_Id: 3255186831081472
+    m_Localized: Cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190336
+    m_Localized: Opalescent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190337
+    m_Localized: Hammered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190338
+    m_Localized: Painted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190339
+    m_Localized: Jewel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190340
+    m_Localized: Two-sided
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190341
+    m_Localized: ruby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190342
+    m_Localized: amber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190343
+    m_Localized: bottle green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190344
+    m_Localized: cobalt blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190345
+    m_Localized: violet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190346
+    m_Localized: opal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

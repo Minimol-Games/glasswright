@@ -1381,6 +1381,54 @@ MonoBehaviour:
     m_Localized: Anchas
     m_Metadata:
       m_Items: []
+  - m_Id: 3255186831081472
+    m_Localized: Catedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190336
+    m_Localized: Opalescente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190337
+    m_Localized: Martillado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190338
+    m_Localized: Pintado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190339
+    m_Localized: Joya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190340
+    m_Localized: Doble cara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190341
+    m_Localized: rubi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190342
+    m_Localized: "\xE2mbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190343
+    m_Localized: verde-garrafa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190344
+    m_Localized: azul-cobalto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190345
+    m_Localized: violeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190346
+    m_Localized: opala
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1359,6 +1359,54 @@ MonoBehaviour:
     m_Key: bench.piles.size.largas
     m_Metadata:
       m_Items: []
+  - m_Id: 3255186831081472
+    m_Key: bench.magnifier.glass.catedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190336
+    m_Key: bench.magnifier.glass.opalescente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190337
+    m_Key: bench.magnifier.glass.martelado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190338
+    m_Key: bench.magnifier.glass.pintado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190339
+    m_Key: bench.magnifier.glass.joia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190340
+    m_Key: bench.magnifier.glass.dupla_face
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190341
+    m_Key: bench.magnifier.color.vermelhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190342
+    m_Key: bench.magnifier.color.amarelos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190343
+    m_Key: bench.magnifier.color.verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190344
+    m_Key: bench.magnifier.color.azuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190345
+    m_Key: bench.magnifier.color.roxos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190346
+    m_Key: bench.magnifier.color.neutros
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
