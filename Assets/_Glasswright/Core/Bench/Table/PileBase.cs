@@ -7,27 +7,49 @@ namespace Glasswright.Core.Bench.Table
 {
     /// <summary>
     /// D08 · a base do nome de um monte (HTML: monte.base): o número do "Monte N", ou cantos, bordas, chumbo ou a cor
-    /// que as peças guardadas têm em comum. O texto sai da UI, na língua do jogo (HTML: lr).
+    /// que as peças guardadas têm em comum, ou um dos grupos das sugestões (anel, abas, tamanho, detalhe, figura, duas
+    /// cores, vidros, fundo, moldura e etiqueta). O texto sai da UI, na língua do jogo (HTML: lr). Duas bases são
+    /// iguais quando todos os campos são (HTML: J9, o JSON da base).
     /// </summary>
     public readonly struct PileBase : IEquatable<PileBase>
     {
         // HTML: er, a cor dá nome ao monte quando ao menos 75% das peças a têm.
         private const double ColorShare = .75;
 
-        public PileBase(PileBaseKind kind, int number = 0, string color = null)
+        public PileBase(PileBaseKind kind, int number = 0, string color = null, string tag = null,
+            string size = null, PileShade shade = PileShade.None, bool withColor = false)
         {
             Kind = kind;
             Number = number;
             Color = color;
+            Tag = tag;
+            Size = size;
+            Shade = shade;
+            WithColor = withColor;
         }
 
         public PileBaseKind Kind { get; }
 
-        /// <summary>O N do "Monte N" (HTML: base.n).</summary>
+        /// <summary>
+        /// O N do "Monte N", do "Anel N" e das abas; nos grupos de cor, o número que separa três ou mais com o mesmo
+        /// nome, 0 sem ele (HTML: base.n).
+        /// </summary>
         public int Number { get; }
 
         /// <summary>O nome da cor, em PT como no HTML: vermelho, laranja, amarelo… (HTML: base.cor, $t).</summary>
         public string Color { get; }
+
+        /// <summary>A etiqueta da região do desenho, em PT como no HTML: pena, folha… (HTML: base.tag).</summary>
+        public string Tag { get; }
+
+        /// <summary>O tamanho, em PT como no HTML: pequenas, alongadas ou largas (HTML: base.f).</summary>
+        public string Size { get; }
+
+        /// <summary>Claros ou escuros, quando dois grupos de cor têm o mesmo nome (HTML: base.mod).</summary>
+        public PileShade Shade { get; }
+
+        /// <summary>A etiqueta leva a cor junto, "Penas (verde)" (HTML: base.comCor).</summary>
+        public bool WithColor { get; }
 
         public static PileBase Numbered(int n) => new PileBase(PileBaseKind.Number, n);
 
@@ -47,8 +69,9 @@ namespace Glasswright.Core.Bench.Table
                 var counts = new Dictionary<string, int>();
                 foreach (var p in pieces)
                 {
-                    if (p.IsLead || p.Shape.Color == null) continue;
-                    var n = ColorName(p.Shape.Color);
+                    var hex = table.ColorOf(p).hex;
+                    if (p.IsLead || hex == null) continue;
+                    var n = ColorName(hex);
                     if (!counts.ContainsKey(n))
                     {
                         counts[n] = 0;
@@ -111,13 +134,25 @@ namespace Glasswright.Core.Bench.Table
             return true;
         }
 
-        public bool Equals(PileBase other) => Kind == other.Kind && Number == other.Number && Color == other.Color;
+        public bool Equals(PileBase other) => Kind == other.Kind && Number == other.Number && Color == other.Color &&
+                                              Tag == other.Tag && Size == other.Size && Shade == other.Shade &&
+                                              WithColor == other.WithColor;
 
         public override bool Equals(object obj) => obj is PileBase other && Equals(other);
 
-        public override string ToString() => Kind == PileBaseKind.Number ? $"Number {Number}" :
-            Kind == PileBaseKind.Color ? $"Color {Color}" : Kind.ToString();
+        public override string ToString() =>
+            $"{Kind} n={Number} cor={Color} tag={Tag} f={Size} mod={Shade}{(WithColor ? " comCor" : "")}";
 
-        public override int GetHashCode() => ((int)Kind * 397 ^ Number) * 397 ^ (Color?.GetHashCode() ?? 0);
+        public override int GetHashCode() => (((int)Kind * 397 ^ Number) * 397 ^ (Color?.GetHashCode() ?? 0)) * 397 ^
+                                             (Tag?.GetHashCode() ?? 0) ^ (Size?.GetHashCode() ?? 0) ^ (int)Shade;
+
+        /// <summary>A mesma base com outro tom (HTML: {...base, mod}).</summary>
+        internal PileBase WithShade(PileShade shade) => new PileBase(Kind, Number, Color, Tag, Size, shade, WithColor);
+
+        /// <summary>A mesma base com o número (HTML: {...base, n}).</summary>
+        internal PileBase WithNumber(int n) => new PileBase(Kind, n, Color, Tag, Size, Shade, WithColor);
+
+        /// <summary>A etiqueta com a cor junto (HTML: {...base, comCor: true}).</summary>
+        internal PileBase Colored() => new PileBase(Kind, Number, Color, Tag, Size, Shade, true);
     }
 }
