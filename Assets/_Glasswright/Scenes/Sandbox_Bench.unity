@@ -119,6 +119,89 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &105065928
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 2303174016003100751, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: _virtualCursor
+      value: 
+      objectReference: {fileID: 1309221734}
+    - target: {fileID: 3339733875471722394, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_Name
+      value: Hud_BenchPiles
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4835614109577912142, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+--- !u!114 &105065929 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2303174016003100751, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+  m_PrefabInstance: {fileID: 105065928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fd2e295488e9854389db84622b2cd50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Bench.BenchPilesView
+--- !u!114 &105065930 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9083656007696593199, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+  m_PrefabInstance: {fileID: 105065928}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!1001 &121343244
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -496,6 +579,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1309221732}
     - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _piles
+      value: 
+      objectReference: {fileID: 105065929}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
       propertyPath: _surface
       value: 
       objectReference: {fileID: 1309221731}
@@ -614,7 +701,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: _overlays.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: '_overlays.Array.data[0]'
@@ -624,6 +711,10 @@ PrefabInstance:
       propertyPath: '_overlays.Array.data[1]'
       value: 
       objectReference: {fileID: 374241433}
+    - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+      propertyPath: '_overlays.Array.data[2]'
+      value: 
+      objectReference: {fileID: 105065930}
     - target: {fileID: 7997230467990919042, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: m_Name
       value: Table
@@ -709,4 +800,5 @@ SceneRoots:
   - {fileID: 306492210}
   - {fileID: 351539463}
   - {fileID: 374241431}
+  - {fileID: 105065928}
   - {fileID: 121343244}

@@ -494,6 +494,24 @@
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "Piles",
+                    "type": "Button",
+                    "id": "b45d1eb4-aae8-42dc-af7c-330d7d298964",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "NewPile",
+                    "type": "Button",
+                    "id": "7e97a37a-3dd2-4a72-b679-95acdc4451e5",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -956,6 +974,39 @@
                     "processors": "",
                     "groups": "",
                     "action": "Reference",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "1c507da0-45c7-4aa4-a212-677d4c64d298",
+                    "path": "<Keyboard>/t",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Piles",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "895e8551-78cc-4365-b9d6-747155ccabe8",
+                    "path": "<Gamepad>/buttonNorth",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Piles",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2828d799-5f06-41dc-b545-a2cbafb31e82",
+                    "path": "<Keyboard>/n",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "NewPile",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

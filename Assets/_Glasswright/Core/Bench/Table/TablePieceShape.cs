@@ -14,8 +14,10 @@ namespace Glasswright.Core.Bench.Table
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
-            IReadOnlyList<int> neighbors = null, bool border = false, string id = null, bool heavyLead = false)
+            IReadOnlyList<int> neighbors = null, bool border = false, string id = null, bool heavyLead = false,
+            string color = null)
         {
+            Color = color;
             Id = id;
             Border = border;
             HeavyLead = heavyLead;
@@ -33,6 +35,12 @@ namespace Glasswright.Core.Bench.Table
             LeadWidth = leadWidth;
             Neighbors = neighbors ?? System.Array.Empty<int>();
         }
+
+        /// <summary>
+        /// D08 · a cor da peça de vidro em hex: a da região que mais ocupa a peça, ou a da família sem região; null no
+        /// chumbo (HTML: l6(v, peça).hex).
+        /// </summary>
+        public string Color { get; }
 
         /// <summary>Id da peça, "&lt;vitral&gt;-&lt;corte&gt;&lt;tamanho&gt;-&lt;índice&gt;" (HTML: peca.id).</summary>
         public string Id { get; }
@@ -118,10 +126,26 @@ namespace Glasswright.Core.Bench.Table
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
                     p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id,
-                    heavyLead: p.Traits.HeavyLead));
+                    heavyLead: p.Traits.HeavyLead, color: PieceColor(glass, p.Traits)));
             }
 
             return shapes;
+        }
+
+        // HTML: l6, a cor da primeira região de regs, ou x7[fam] (neutros sem família).
+        private static string PieceColor(StainedGlass glass, PieceTraits traits)
+        {
+            if (traits.RegionShares.Count > 0 && traits.RegionShares[0].Region < glass.Regions.Count)
+                return glass.Regions[traits.RegionShares[0].Region].Color;
+            return traits.Family switch
+            {
+                ColorFamily.Reds => "#C23A4A",
+                ColorFamily.Yellows => "#F2C94C",
+                ColorFamily.Greens => "#3E9A5E",
+                ColorFamily.Blues => "#3A6FC8",
+                ColorFamily.Purples => "#7D4BB0",
+                _ => "#DCD6CA",
+            };
         }
 
         /// <summary>

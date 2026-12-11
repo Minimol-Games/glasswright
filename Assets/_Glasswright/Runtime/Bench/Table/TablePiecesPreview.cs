@@ -127,6 +127,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("A barra de ferramentas e o Estojo (implementa IBenchToolbar).")]
         [SerializeField] private MonoBehaviour _toolbar;
 
+        [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
+        [SerializeField] private MonoBehaviour _piles;
+
         [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
         [SerializeField, Min(0)] private int _toolLevel = 2;
 
@@ -153,6 +156,10 @@ namespace Glasswright.Bench.Table
         };
 
         private readonly List<BenchTool> _pressed = new List<BenchTool>();
+        private readonly PilesPanel _pilesPanel = new PilesPanel();
+        private readonly List<PileRow> _pileRowPool = new List<PileRow>();
+        private readonly Dictionary<TablePile, PileRow> _pileRows = new Dictionary<TablePile, PileRow>();
+        private bool _wasAssembling;
         private readonly SelectionMarks _marks = new SelectionMarks();
         private readonly ReferenceCard _referenceCard = new ReferenceCard();
 
@@ -243,6 +250,12 @@ namespace Glasswright.Bench.Table
         private void OnEnable()
         {
             if (_input != null) _input.Changed += Sync;
+            if (_piles is IBenchPiles piles)
+            {
+                piles.Command += OnPileCommand;
+                piles.PieceTaken += OnPieceTaken;
+                if (_input != null) _input.Piles = piles;
+            }
             if (_toolbar is IBenchToolbar bar)
             {
                 bar.ToolClicked += OnToolClicked;
@@ -254,6 +267,11 @@ namespace Glasswright.Bench.Table
         private void OnDisable()
         {
             if (_input != null) _input.Changed -= Sync;
+            if (_piles is IBenchPiles piles)
+            {
+                piles.Command -= OnPileCommand;
+                piles.PieceTaken -= OnPieceTaken;
+            }
             if (_toolbar is IBenchToolbar bar)
             {
                 bar.ToolClicked -= OnToolClicked;
@@ -266,6 +284,10 @@ namespace Glasswright.Bench.Table
 
         private void OnShowAll() => _input?.ShowAllPieces();
 
+        private void OnPileCommand(PileCommand command) => _input?.PileCommand(command);
+
+        private void OnPieceTaken(int piece, Vector2 pixel, bool byPad) => _input?.TakeFromPile(piece, pixel, byPad);
+
         // D08 · HTML: t06-sel-espalhar, t06-sel-juntar e o ✕ da barra da seleção.
         private void OnSelectionCommand(SelectionCommand command)
         {
@@ -277,6 +299,9 @@ namespace Glasswright.Bench.Table
                     break;
                 case SelectionCommand.GatherHere:
                     _input.GatherSelectionHere();
+                    break;
+                case SelectionCommand.NewPile:
+                    _input.NewPileFromSelection();
                     break;
                 default:
                     _input.ClearSelection();
@@ -323,6 +348,7 @@ namespace Glasswright.Bench.Table
                 bar.Show(null, null);
                 bar.SetSelection(null);
                 bar.SetReference(null);
+                (_piles as IBenchPiles)?.Show(null);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -354,6 +380,8 @@ namespace Glasswright.Bench.Table
             if (_table.Filter == TableFilter.Lead) _pressed.Add(BenchTool.Lead);
             if (_input.ClothOn) _pressed.Add(BenchTool.Cloth);
             if (reference.Pressed) _pressed.Add(BenchTool.Reference);
+            UpdatePiles();
+            if (_input.PilesShown) _pressed.Add(BenchTool.Piles);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
             bar.SetSelection(SelectionMarks());
             bar.SetReference(ReferenceCard(reference));
@@ -407,10 +435,60 @@ namespace Glasswright.Bench.Table
             return _marks;
         }
 
-        // As ferramentas já portadas (D08, fatias 2 e 4): as outras entram com as suas fatias.
+        // D08 · HTML: entrar, ao chegar à montagem o trilho aparece se há peças guardadas; n1 e ca, fora da solda e do
+        // polimento. O painel é refeito a cada quadro sem alocar: as linhas são reaproveitadas.
+        private void UpdatePiles()
+        {
+            var assembling = _input.Assembling;
+            if (assembling && !_wasAssembling && _table.Piles.Stored > 0) _input.PilesShown = true;
+            _wasAssembling = assembling;
+            if (!(_piles is IBenchPiles view)) return;
+            if (!_input.PilesShown || _solder != null || _polish != null)
+            {
+                view.Show(null);
+                return;
+            }
+
+            var panel = _pilesPanel;
+            panel.Rows.Clear();
+            _pileRows.Clear();
+            var all = _table.Piles.All;
+            for (var i = 0; i < all.Count; i++)
+            {
+                if (_pileRowPool.Count <= i) _pileRowPool.Add(new PileRow());
+                var row = _pileRowPool[i];
+                var pile = all[i];
+                row.Id = pile.Id;
+                row.Name = pile.Name;
+                row.Base = pile.Base;
+                row.Swatch = pile.Swatch;
+                row.Pattern = pile.Pattern;
+                row.Pieces.Clear();
+                panel.Rows.Add(row);
+                _pileRows[pile] = row;
+            }
+            var stored = 0;
+            var pieces = _table.Pieces;
+            for (var i = 0; i < pieces.Count; i++)
+            {
+                var p = pieces[i];
+                if (p.Pile == null || p.Placed || !_pileRows.TryGetValue(p.Pile, out var row)) continue;
+                row.Pieces.Add(i);
+                stored++;
+            }
+            panel.Stored = stored;
+            panel.Lit = _surface != null && _surface.Lit;
+            panel.Thumb ??= i => _surface != null && _table != null && i < _table.Pieces.Count
+                ? _surface.PileThumb(_table.Pieces[i])
+                : default;
+            view.Show(panel);
+        }
+
+        // As ferramentas já portadas (D08, fatias 2, 4 e 5): as outras entram com as suas fatias.
         private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
                                                       tool == BenchTool.Gather || tool == BenchTool.Lead ||
-                                                      tool == BenchTool.Cloth || tool == BenchTool.Reference;
+                                                      tool == BenchTool.Cloth || tool == BenchTool.Reference ||
+                                                      tool == BenchTool.Piles;
 
         private void OnValidate() => _dirty = true;
 
@@ -624,7 +702,7 @@ namespace Glasswright.Bench.Table
             var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
                     p.CleanGlow, 1, true, p.DirtFade ?? 1));
-            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
+            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));
         }

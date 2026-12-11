@@ -698,6 +698,157 @@ MonoBehaviour:
     m_Localized: Hide the reference drawing
     m_Metadata:
       m_Items: []
+  - m_Id: 2952499367411712
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046528
+    m_Localized: '{0} stored'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046529
+    m_Localized: '{0:plural:1 piece|{} pieces}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046530
+    m_Localized: Drag pieces here, or select several and press N.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046531
+    m_Localized: Empty. Drag pieces here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046532
+    m_Localized: + New pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046533
+    m_Localized: Return all to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046534
+    m_Localized: "Shift or Ctrl + click adds pieces \xB7 Shift + drag draws a box \xB7 Alt + drag draws a lasso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046535
+    m_Localized: Back to the piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046536
+    m_Localized: Double-click to rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046537
+    m_Localized: Pile options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046538
+    m_Localized: Pieces above
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046539
+    m_Localized: Pieces below
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046540
+    m_Localized: Return all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046541
+    m_Localized: Spread here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046542
+    m_Localized: Rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046543
+    m_Localized: Pile color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046544
+    m_Localized: Move up the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046545
+    m_Localized: Move down the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046546
+    m_Localized: Break up the pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046547
+    m_Localized: Pile {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046548
+    m_Localized: Corners
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046549
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046550
+    m_Localized: Lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046551
+    m_Localized: Reds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046552
+    m_Localized: Oranges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046553
+    m_Localized: Yellows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046554
+    m_Localized: Browns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046555
+    m_Localized: Greens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046556
+    m_Localized: Turquoises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046557
+    m_Localized: Blues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046558
+    m_Localized: Purples
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046559
+    m_Localized: Pinks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046560
+    m_Localized: Whites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046561
+    m_Localized: Grays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046562
+    m_Localized: Blacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046563
+    m_Localized: New pile
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -713,3 +864,6 @@ MonoBehaviour:
         - id: 2885379224928256
         - id: 2885379224928258
         - id: 2885379224928260
+        - id: 2952499489046528
+        - id: 2952499489046529
+        - id: 2952499489046547

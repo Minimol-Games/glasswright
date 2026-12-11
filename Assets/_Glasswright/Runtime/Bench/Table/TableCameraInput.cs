@@ -105,7 +105,8 @@ namespace Glasswright.Bench.Table
             // Roda (HTML: wheel da mesa): de lado arrasta, senão zoom no ponteiro.
             var scroll = Read<Vector2>(_scroll);
             var holding = _pieces != null && _pieces.Holding;
-            if (onTable && scroll != Vector2.zero && !(holding && _pieces.RotatesWithWheel))
+            if (onTable && scroll != Vector2.zero && !(holding && _pieces.RotatesWithWheel) &&
+                !(_pieces != null && _pieces.OverInterface(_pointer)))
             {
                 var notch = BrowserPixelsPerNotch / ScrollUnitsPerNotch();
                 double dx = -scroll.x * notch, dy = -scroll.y * notch;
