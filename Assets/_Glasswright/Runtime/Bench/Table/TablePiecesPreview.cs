@@ -136,6 +136,12 @@ namespace Glasswright.Bench.Table
         [Tooltip("D08 · os tapetes de feltro dos montes (implementa IBenchMats), compostos por baixo das peças soltas.")]
         [SerializeField] private MonoBehaviour _mats;
 
+        [Tooltip("D08 · a lupa na tela (implementa IBenchMagnifier).")]
+        [SerializeField] private MonoBehaviour _magnifier;
+
+        [Tooltip("D08 · a câmera da lupa da mesa.")]
+        [SerializeField] private TableMagnifierCamera _magnifierCamera;
+
         [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
         [SerializeField, Min(0)] private int _toolLevel = 2;
 
@@ -376,6 +382,7 @@ namespace Glasswright.Bench.Table
                 (_piles as IBenchPiles)?.Show(null);
                 ShowMats(null);
                 ShowLocator(false);
+                ShowMagnifier(false);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -411,6 +418,9 @@ namespace Glasswright.Bench.Table
             if (_input.PilesShown) _pressed.Add(BenchTool.Piles);
             UpdateLocator();
             if (_table.Locator.Piece != null) _pressed.Add(BenchTool.Locator);
+            _input.CanMagnify = BenchToolbar.Available(_magnifierAccess, BenchToolbar.MagnifierId, _ownedTools);
+            if (_input.MagnifierOn) _pressed.Add(BenchTool.Magnifier);
+            ShowMagnifier(_input.MagnifierOn && _input.Assembling);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
             bar.SetSelection(SelectionMarks());
             bar.SetReference(ReferenceCard(reference));
@@ -556,6 +566,36 @@ namespace Glasswright.Bench.Table
             ShowLocator(on);
         }
 
+        // D08 · HTML: Cs, com w e f.disponivel("lupa") e S === "montar", e ftq_etiquetaLupa: a mesa aumentada em volta do
+        // ponteiro e a etiqueta do vidro da peça sob ele (encaixada ou solta).
+        private void ShowMagnifier(bool on)
+        {
+            if (!(_magnifier is IBenchMagnifier view)) return;
+            var pointer = on && _input != null ? _input.Pointer : null;
+            var lens = _magnifierCamera != null ? _magnifierCamera.Render(pointer) : null;
+            if (lens == null || pointer == null)
+            {
+                view.Show(null, Vector2.zero, null);
+                return;
+            }
+            var piece = TableMagnifier.PieceUnder(_table, _rig.Model.ScreenToWorld(pointer.Value));
+            var glass = TableMagnifier.GlassOf(piece);
+            var label = glass == null ? null : view.Label(glass, FamilyId(TableMagnifier.FamilyOf(piece)));
+            view.Show(lens, new Vector2((float)pointer.Value.x, (float)pointer.Value.y), label);
+        }
+
+        // HTML: fam, as chaves de FTQ_CORES.
+        private static string FamilyId(ColorFamily? family) => family switch
+        {
+            ColorFamily.Reds => "vermelhos",
+            ColorFamily.Yellows => "amarelos",
+            ColorFamily.Greens => "verdes",
+            ColorFamily.Blues => "azuis",
+            ColorFamily.Purples => "roxos",
+            ColorFamily.Neutrals => "neutros",
+            _ => null,
+        };
+
         // D08 · HTML: desenhar, o brilho de ultimaPeca e o _desenharLocalizador, logo antes dos tapetes e com a câmera.
         // O brilho vem só na montagem com o localizador, quando falta uma peça fora da mão; guardada num monte, o HTML
         // pisca o monte (fica para depois, Docs/desvios.md).
@@ -660,7 +700,8 @@ namespace Glasswright.Bench.Table
         private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
                                                       tool == BenchTool.Gather || tool == BenchTool.Lead ||
                                                       tool == BenchTool.Cloth || tool == BenchTool.Reference ||
-                                                      tool == BenchTool.Piles || tool == BenchTool.Locator;
+                                                      tool == BenchTool.Piles || tool == BenchTool.Locator ||
+                                                      tool == BenchTool.Magnifier;
 
         private void OnValidate() => _dirty = true;
 

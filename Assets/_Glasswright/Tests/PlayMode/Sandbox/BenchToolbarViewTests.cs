@@ -138,7 +138,9 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             preview.OwnedTools = new[] { "L04" };
             yield return null;
             yield return null;
-            Assert.IsNull(view.Element("tools-magnifier"), "a lupa ainda não tem botão (fatia 6)");
+            var magnifier = view.Element("tools-magnifier");
+            Assert.IsNotNull(magnifier, "a lupa comprada tem o seu botão (fatia 6b)");
+            Assert.IsFalse(magnifier.ClassListContains("gw103-tranc"), "e sai da tranca");
             Assert.IsNotNull(view.Element("tools-locator"));
         }
     }

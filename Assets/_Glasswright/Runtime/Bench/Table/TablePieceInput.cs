@@ -91,9 +91,14 @@ namespace Glasswright.Bench.Table
         [Tooltip("F: localiza a peça na mão, ou a última sob o ponteiro.")]
         [SerializeField] private InputActionReference _locator;
 
+        [Header("D08 · lupa (HTML: w, F11)")]
+        [Tooltip("L: liga e desliga a lupa.")]
+        [SerializeField] private InputActionReference _magnifier;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
+        private bool _canMagnify;
         private TableCleaning _cleaning;
         private bool _heldByPad;
         private bool _clothByPad;
@@ -187,6 +192,26 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D08 · o localizador está à mão (HTML: f.disponivel("localizador")).</summary>
         public bool CanLocate { get; set; }
+
+        /// <summary>D08 · a lupa está à mão (HTML: f.disponivel("lupa")); sem ela a lupa desliga.</summary>
+        public bool CanMagnify
+        {
+            get => _canMagnify;
+            set
+            {
+                _canMagnify = value;
+                if (!value) MagnifierOn = false;
+            }
+        }
+
+        /// <summary>D08 · a lupa ligada (HTML: w), pela tecla L e pelo botão; só aparece na montagem.</summary>
+        public bool MagnifierOn { get; set; }
+
+        /// <summary>
+        /// D08 · o ponteiro na tela lógica: o cursor do gamepad à vista, ou o mouse sobre a mesa; null fora dela (HTML:
+        /// R.mouse, com x ou y negativo fora do canvas).
+        /// </summary>
+        public double2? Pointer { get; private set; }
 
         /// <summary>D08 · uma aba de tapete está sendo arrastada (HTML: c2 com moveu).</summary>
         public bool DraggingMat => _matDrag != null && _matDrag.Moved;
@@ -353,6 +378,7 @@ namespace Glasswright.Bench.Table
             yield return _piles;
             yield return _newPile;
             yield return _locator;
+            yield return _magnifier;
         }
 
         private void Update()
@@ -366,6 +392,7 @@ namespace Glasswright.Bench.Table
             var mouseOnTable = _rig.Viewport.Contains(new double2(pixel.x, pixel.y));
             var mouse = _rig.ToLogical(pixel);
             var pad = _cursor != null && _cursor.isActiveAndEnabled;
+            Pointer = pad && _cursor.Visible ? _cursor.Position : mouseOnTable ? mouse : (double2?)null;
 
             // HTML: dc/lc, o cursor parado vai à peça solta mais perto, ou à junta aberta da solda (D06, soldaAlvos).
             if (pad && !_cursor.MovedThisFrame)
@@ -779,6 +806,7 @@ namespace Glasswright.Bench.Table
             if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
             if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
             if (Pressed(_locator)) changed |= Use(BenchTool.Locator, false, cam);
+            if (Pressed(_magnifier)) changed |= Use(BenchTool.Magnifier, false, cam);
             // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
             if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
                 changed |= NewPileFromKey(cam);
@@ -843,6 +871,10 @@ namespace Glasswright.Bench.Table
                     var piece = _table.Held ?? HoverPiece;
                     if (piece == null || piece.Placed) return false;
                     _table.Locator.Locate(piece);
+                    return true;
+                case BenchTool.Magnifier when CanMagnify:
+                    // HTML: lupa, f.disponivel("lupa") && (w = !w), em qualquer etapa; só desenha na montagem.
+                    MagnifierOn = !MagnifierOn;
                     return true;
                 case BenchTool.Piles:
                     // HTML: n1, fora da solda.
