@@ -40,6 +40,8 @@ namespace Glasswright.UI.Bench
         private readonly List<Mat> _mats = new List<Mat>();
         private readonly Dictionary<string, float> _labelWidths = new Dictionary<string, float>();
         private int _shown;
+        private VisualElement _locator;
+        private LocatorMarks _marks;
 
         private sealed class Mat
         {
@@ -49,7 +51,7 @@ namespace Glasswright.UI.Bench
         }
 
         /// <inheritdoc />
-        public Texture Layer => _shown > 0 ? _layer : null;
+        public Texture Layer => _shown > 0 || (_marks != null && _marks.Any) ? _layer : null;
 
         /// <summary>O nome que a aba de um tapete mostra, para os testes.</summary>
         public string NameOn(string pileId)
@@ -88,6 +90,76 @@ namespace Glasswright.UI.Bench
                 Destroy(_layer);
             }
             if (_settings != null) Destroy(_settings);
+        }
+
+        /// <inheritdoc />
+        public void ShowLocator(LocatorMarks marks, float pixelRatio)
+        {
+            if (_root == null) OnEnable();
+            if (_root == null || _settings == null) return;
+            var on = marks != null && marks.Any;
+            var was = _marks != null && _marks.Any;
+            _marks = marks;
+            if (!on && !was) return;
+            if (on) Target(pixelRatio);
+            if (_locator == null)
+            {
+                // Antes dos tapetes: o localizador fica por baixo deles (HTML: _desenharLocalizador, _desenharTapetes).
+                _locator = new VisualElement { pickingMode = PickingMode.Ignore };
+                _locator.style.position = Position.Absolute;
+                _locator.style.left = 0;
+                _locator.style.top = 0;
+                _locator.style.width = CanvasWidth;
+                _locator.style.height = CanvasHeight;
+                _locator.generateVisualContent += DrawLocator;
+                _root.Insert(0, _locator);
+            }
+            _locator.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            _locator.MarkDirtyRepaint();
+        }
+
+        // HTML: o brilho da última peça (arc, fill e stroke), depois a região (roundRect) ou o contorno do alvo (d6).
+        private void DrawLocator(MeshGenerationContext ctx)
+        {
+            var m = _marks;
+            if (m == null || !m.Any) return;
+            var p = ctx.painter2D;
+            p.lineJoin = LineJoin.Round;
+            p.lineCap = LineCap.Round;
+            if (m.HasLast)
+            {
+                p.BeginPath();
+                p.Arc(m.LastCenter, m.LastRadius, 0, 360);
+                p.fillColor = m.LastFill;
+                p.Fill();
+                p.strokeColor = m.LastStroke;
+                p.lineWidth = m.LastWidth;
+                p.Stroke();
+            }
+            if (m.HasRegion)
+            {
+                p.fillColor = m.RegionFill;
+                RoundRect(p, m.Region, m.RegionRadius);
+                p.Fill();
+                p.strokeColor = m.RegionStroke;
+                p.lineWidth = m.RegionWidth;
+                RoundRect(p, m.Region, m.RegionRadius);
+                p.Stroke();
+            }
+            foreach (var (width, color) in m.OutlineLayers)
+            {
+                p.strokeColor = color;
+                p.lineWidth = width;
+                foreach (var line in m.Outline)
+                {
+                    if (line.Length < 2) continue;
+                    p.BeginPath();
+                    p.MoveTo(line[0]);
+                    for (var k = 1; k < line.Length; k++) p.LineTo(line[k]);
+                    if (m.OutlineClosed) p.ClosePath();
+                    p.Stroke();
+                }
+            }
         }
 
         /// <inheritdoc />
