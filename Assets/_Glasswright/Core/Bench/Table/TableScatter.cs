@@ -80,19 +80,19 @@ namespace Glasswright.Core.Bench.Table
         /// interface ocupa (HTML: _zonasTela).
         /// </summary>
         public static List<ScatterZone> ScreenZones(double zoom, TableSetup setup, bool glassBoxClosed,
-            bool manualPile) =>
-            Zones(zoom, 960 * (1 - zoom), 540 * (1 - zoom), setup, glassBoxClosed, manualPile, MinZone);
+            bool manualPile, IReadOnlyList<double4> mats = null) =>
+            Zones(zoom, 960 * (1 - zoom), 540 * (1 - zoom), setup, glassBoxClosed, manualPile, MinZone, mats, false);
 
         /// <summary>
         /// D08 · as faixas livres em volta do tabuleiro com a câmera como vai ficar (zoom e posição alvo), sem o que a
         /// interface ocupa, levadas ao mundo da mesa; zonas menores que 60 px somem e, se nada sobra, fica uma faixa de
-        /// 300 px à esquerda (HTML: _zonasCam, sem os tapetes dos montes, que vêm com os montes).
+        /// 300 px à esquerda (HTML: _zonasCam). Os tapetes <paramref name="mats"/> (no mundo) também ocupam, com a aba.
         /// </summary>
         public static List<ScatterZone> CameraZones(TableCamera camera, TableSetup setup, bool glassBoxClosed,
-            bool manualPile)
+            bool manualPile, IReadOnlyList<double4> mats = null)
         {
             double z = camera.TargetZoom, ox = camera.TargetX, oy = camera.TargetY;
-            var zones = Zones(z, ox, oy, setup, glassBoxClosed, manualPile, CameraMinZone);
+            var zones = Zones(z, ox, oy, setup, glassBoxClosed, manualPile, CameraMinZone, mats, true);
             if (zones.Count == 0)
                 zones.Add(new ScatterZone(new double4(UsableX0, UsableY0, 300, UsableY1 - UsableY0), -1));
             for (var k = 0; k < zones.Count; k++)
@@ -109,7 +109,7 @@ namespace Glasswright.Core.Bench.Table
 
         // As faixas na tela com o mundo levado por x·zoom + ox, y·zoom + oy.
         private static List<ScatterZone> Zones(double zoom, double ox, double oy, TableSetup setup,
-            bool glassBoxClosed, bool manualPile, double minZone)
+            bool glassBoxClosed, bool manualPile, double minZone, IReadOnlyList<double4> mats, bool camera)
         {
             var j = TableLayout.Board;
             double left = j.x * zoom + ox - BoardMargin, right = (j.x + j.z) * zoom + ox + BoardMargin;
@@ -135,6 +135,15 @@ namespace Glasswright.Core.Bench.Table
                 blocked.Add(ToScreen(new double4(ManualPile.x - 14, ManualPile.y - 14, ManualPile.z + 28,
                     ManualPile.w + 70)));
 
+            // D08 · os tapetes e as abas: na câmera, 10 px em volta e 32 px de tela em cima (_zonasCam); na tela da
+            // casa, 10 px dos lados, 40 em cima e 10 embaixo (_zonasTela).
+            if (mats != null)
+                foreach (var g in mats)
+                    blocked.Add(camera
+                        ? new double4((g.x - 10) * zoom + ox, (g.y - 10) * zoom + oy - 32, (g.z + 20) * zoom,
+                            (g.w + 20) * zoom + 32)
+                        : ToScreen(new double4(g.x - 10, g.y - 40, g.z + 20, g.w + 50)));
+
             foreach (var b in blocked)
             {
                 var next = new List<ScatterZone>(zones.Count + 4);
@@ -147,9 +156,10 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>As <see cref="ScreenZones"/> levadas ao mundo da mesa com o mesmo zoom (HTML: _zonasMundo).</summary>
-        public static List<ScatterZone> WorldZones(double zoom, TableSetup setup, bool glassBoxClosed, bool manualPile)
+        public static List<ScatterZone> WorldZones(double zoom, TableSetup setup, bool glassBoxClosed, bool manualPile,
+            IReadOnlyList<double4> mats = null)
         {
-            var zones = ScreenZones(zoom, setup, glassBoxClosed, manualPile);
+            var zones = ScreenZones(zoom, setup, glassBoxClosed, manualPile, mats);
             double ox = 960 * (1 - zoom), oy = 540 * (1 - zoom);
             for (var k = 0; k < zones.Count; k++)
             {

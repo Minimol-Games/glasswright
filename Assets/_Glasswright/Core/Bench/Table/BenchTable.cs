@@ -318,10 +318,9 @@ namespace Glasswright.Core.Bench.Table
         public void Gather(TableCamera camera)
         {
             var pieces = _pieces.Where(p => !p.Placed && !p.OffTable && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
-                                            p.Cluster == null).ToList();
+                                            p.Cluster == null && Piles.MatOf(p) == null).ToList();
             if (pieces.Count == 0) return;
-            var zones = TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1,
-                ManualPile);
+            var zones = CameraZones(camera);
             double Area(ScatterZone z) => z.Rect.z * z.Rect.w;
             var left = zones.Where(z => z.Side < 0).OrderByDescending(Area).ToList();
             var zone = left.Count > 0 ? left[0] : zones.OrderByDescending(Area).First();
@@ -388,7 +387,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         public void Respread(TableCamera camera)
         {
-            var loose = Loose.ToList();
+            var loose = Loose.Where(p => Piles.MatOf(p) == null).ToList(); // HTML: espalhar, !tapeteDe(t)
             if (Kind == CutKind.Structure && GlassBoxOpen < 1) loose = loose.Where(p => p.IsLead).ToList();
             ManualPile = false;
             _respreads++;
@@ -512,7 +511,7 @@ namespace Glasswright.Core.Bench.Table
         public void LayoutFromTray(IList<TablePiece> pieces)
         {
             Layout(pieces, new CutRandom(_setup.PieceSeed ^ TraySalt), TableScatter.WorldZones(HomeZoom, _setup,
-                Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile), true);
+                Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile, Piles.MatRects), true);
         }
 
         private const uint TraySalt = 99; // HTML: C2(n ^ 99)
@@ -669,8 +668,8 @@ namespace Glasswright.Core.Bench.Table
             return true;
         }
 
-        // HTML: ftq_livreParaBloco, sem montes, tapetes nem filtros (D08).
-        private static bool FreeForCluster(TablePiece p) => !p.Placed && !p.Back && !p.Fixed;
+        // HTML: ftq_livreParaBloco; peça num tapete não gruda (D08). Montes e filtros ainda não entram aqui.
+        private bool FreeForCluster(TablePiece p) => !p.Placed && !p.Back && !p.Fixed && Piles.MatOf(p) == null;
 
         /// <summary>
         /// As peças soltas grudam nas vizinhas de vidro que estão, com o mesmo giro, a menos da distância de encaixe
@@ -979,7 +978,8 @@ namespace Glasswright.Core.Bench.Table
 
         // D08 · as faixas livres que a câmera vê, em coordenadas da mesa (HTML: _zonasCam).
         internal List<ScatterZone> CameraZones(TableCamera camera) =>
-            TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile);
+            TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile,
+                Piles.MatRects);
 
         // D08 · arruma as peças na grade livre do que a câmera vê, com animação (HTML: _layout(a, r, _zonasCam(), 1, o)).
         internal void LayoutInView(IList<TablePiece> pieces, TableCamera camera, CutRandom random) =>
@@ -1001,7 +1001,7 @@ namespace Glasswright.Core.Bench.Table
         /// </summary>
         private void Layout(IList<TablePiece> pieces, CutRandom o, IReadOnlyList<ScatterZone> zones, bool animate)
         {
-            var grid = FreeGrid(zones);
+            var grid = FreeGrid(zones, Piles.MatRects);
             const double l = GridCell;
             List<int2> MaskOf(TablePiece p) => _setup.GridMasks?[p.Shape.Index] ?? TablePieceMask.Cells(p, BoardScale, l);
 
@@ -1067,9 +1067,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>
         /// HTML: _gradeLivre, a grade de 10 px que cobre a mesa (Qc): 3 fora das zonas, 0 dentro, 4 no tabuleiro com 8
-        /// px de recuo. Os tapetes dos montes (que também valem 4) vêm com os montes (D08).
+        /// px de recuo, e 4 nos tapetes dos montes com a aba (D08: 10 px dos lados, 44 em cima, 10 embaixo).
         /// </summary>
-        private static byte[] FreeGrid(IReadOnlyList<ScatterZone> zones)
+        private static byte[] FreeGrid(IReadOnlyList<ScatterZone> zones, IReadOnlyList<double4> mats)
         {
             var g = new byte[GridWidth * GridHeight];
             for (var k = 0; k < g.Length; k++) g[k] = 3;
@@ -1089,6 +1089,7 @@ namespace Glasswright.Core.Bench.Table
             foreach (var z in zones) Fill(z.Rect, 0, true);
             var j = TableLayout.Board;
             Fill(new double4(j.x + 8, j.y + 8, j.z - 16, j.w - 16), 4, false);
+            foreach (var d in mats) Fill(new double4(d.x - 10, d.y - 44, d.z + 20, d.w + 54), 4, false);
             return g;
         }
 
@@ -1270,7 +1271,7 @@ namespace Glasswright.Core.Bench.Table
                 HomeZoom = GridHomeZoom;
                 BigTableZoom = null;
                 Layout(pieces, new CutRandom(GridSeed), TableScatter.WorldZones(GridHomeZoom, _setup,
-                    Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile), animate);
+                    Kind == CutKind.Structure && GlassBoxOpen < 1, ManualPile, Piles.MatRects), animate);
                 return;
             }
             HomeZoom = home.Zoom;

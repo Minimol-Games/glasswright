@@ -849,6 +849,47 @@ MonoBehaviour:
     m_Localized: "Mont\xF3n nuevo"
     m_Metadata:
       m_Items: []
+  - m_Id: 2962678079193088
+    m_Localized: Extender en un tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022208
+    m_Localized: "A\xF1adir al tapete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022209
+    m_Localized: '{0} en el tapete'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 2962678221799424
+    m_Localized: Ir al tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799425
+    m_Localized: Ordenar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799426
+    m_Localized: Recoger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799427
+    m_Localized: Guardar en el riel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799428
+    m_Localized: Quitar el tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799429
+    m_Localized: Abrir en el riel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799430
+    m_Localized: "Este mont\xF3n est\xE1 extendido en su tapete, sobre la mesa. Arrastra una pieza aqu\xED para guardarla otra vez."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -867,3 +908,4 @@ MonoBehaviour:
         - id: 2952499489046528
         - id: 2952499489046529
         - id: 2952499489046547
+        - id: 2962678205022209

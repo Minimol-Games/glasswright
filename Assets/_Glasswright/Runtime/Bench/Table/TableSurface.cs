@@ -32,6 +32,7 @@ namespace Glasswright.Bench.Table
         private static readonly int PlacedGlowId = Shader.PropertyToID("_PlacedGlow");
         private static readonly int BloomId = Shader.PropertyToID("_Bloom");
         private static readonly int LooseId = Shader.PropertyToID("_Loose");
+        private static readonly int MatsId = Shader.PropertyToID("_Mats");
         private static readonly int SilhouetteId = Shader.PropertyToID("_Silhouette");
         private static readonly int LayersId = Shader.PropertyToID("_Layers");
         private static readonly int SheenId = Shader.PropertyToID("_Sheen");
@@ -120,6 +121,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D06 · a camada que desenha a solda por cima da mesa (pode faltar).</summary>
         public TableSolderLayer SolderLayer => _solderLayer;
+
+        /// <summary>
+        /// D08 · a camada dos tapetes de feltro, do tamanho do canvas, composta antes das peças soltas (HTML:
+        /// _desenharTapetes); null sem tapetes.
+        /// </summary>
+        public Texture Mats { get; set; }
 
         /// <summary>D07 · a camada que desenha o pó de giz do polimento (pode faltar).</summary>
         public TablePolishLayer PolishLayer => _polishLayer;
@@ -437,7 +444,10 @@ namespace Glasswright.Bench.Table
             _props.SetTexture(SilHaloId, _halo);
             var hasLoose = (_loose.Count > 0 || _glassBoxOpen < 1) && _looseLayer != null;
             if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
-            _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, 0, 0));
+            var hasMats = Mats != null;
+            if (hasMats) _props.SetTexture(MatsId, Mats);
+            _props.SetVector(SilhouetteId,
+                new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, hasMats ? 1 : 0, 0));
             var shine = _networkShine >= 0 && _networkShine < 1 && _shineMask != null;
             if (shine) _props.SetTexture(ShineMaskId, _shineMask);
             _props.SetVector(ShineId, new Vector4(shine ? 1 : 0, (float)_networkShine, 0, 0));

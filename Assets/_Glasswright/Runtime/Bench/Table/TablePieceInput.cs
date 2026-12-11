@@ -107,6 +107,23 @@ namespace Glasswright.Bench.Table
         private double2? _boxFrom;
         private double2 _boxTo;
         private readonly List<double2> _lasso = new List<double2>();
+
+        // D08 · HTML: c2, a aba de um tapete apertada (o monte, o ponto da tela e do mundo, as peças que vão junto).
+        private sealed class MatDrag
+        {
+            public TablePile Pile;
+            public double2 From;
+            public double2 World;
+            public IReadOnlyList<TablePiece> Members;
+            public bool Moved;
+            public bool ByPad;
+        }
+
+        private MatDrag _matDrag;
+        private const double MatDragStart = 5; // HTML: ha, 5 px antes de mexer o tapete
+
+        // HTML: pa, o ponto do tapete na mão fica entre (120, 100) e (1700, 1060) da tela.
+        private const double MatClampX0 = 120, MatClampX1 = 1700, MatClampY0 = 100, MatClampY1 = 1060;
         private bool _lassoOn;
 
         // HTML: t2, um ponto novo no laço quando o ponteiro anda mais de 6 px.
@@ -137,6 +154,8 @@ namespace Glasswright.Bench.Table
             _polish = null;
             _fromPile = null;
             PilesShown = false;
+            _matDrag = null;
+            HoverHandle = null;
         }
 
         /// <summary>D08 · o trilho de montes na tela, para soltar peças nele e perguntar onde cairiam.</summary>
@@ -144,6 +163,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D08 · o trilho de montes está ligado (HTML: x2.visivel), mudado pela tecla, pelo botão e pelo N.</summary>
         public bool PilesShown { get; set; }
+
+        /// <summary>D08 · o monte cuja aba de tapete está sob o ponteiro, sem peça sob ele (HTML: alcaHover).</summary>
+        public string HoverHandle { get; private set; }
+
+        /// <summary>D08 · uma aba de tapete está sendo arrastada (HTML: c2 com moveu).</summary>
+        public bool DraggingMat => _matDrag != null && _matDrag.Moved;
 
         /// <summary>
         /// D06 · liga a solda: o aperto passa ao ferro (HTML: ca, S = "soldar"); null volta às peças. A peça na mão
@@ -243,13 +268,16 @@ namespace Glasswright.Bench.Table
             // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa; D07 · e no polir também.
             if (_solder != null || _polish != null) return true;
             // D08 · HTML: na montagem, Shift/Ctrl e Alt na mesa vazia fazem o retângulo e o laço, não arrastam a mesa.
-            if (_boxFrom != null || _lassoOn) return true;
+            if (_boxFrom != null || _lassoOn || _matDrag != null) return true;
             if (Assembling && (IsHeld(_selectModifier) || IsHeld(_lassoModifier))) return true;
             // D03 · HTML: no preparar e com o pano ligado, o aperto nunca arrasta a mesa.
             if (_cleaning != null && (_cleaning.Stage == BenchStage.Prepare || _cleaning.ClothOn ||
                 _cleaning.Stroking)) return true;
             var cam = _rig.Model;
-            return _table.PieceNear(cam.ScreenToWorld(screen), cam.Zoom) != null;
+            var world = cam.ScreenToWorld(screen);
+            // D08 · HTML: pointerdown, a aba do tapete pega antes de arrastar a mesa.
+            if (Assembling && _table.Piles.HandleAt(world, cam.Zoom) != null) return true;
+            return _table.PieceNear(world, cam.Zoom) != null;
         }
 
         /// <summary>
@@ -383,6 +411,10 @@ namespace Glasswright.Bench.Table
 
             // D08 · o retângulo e o laço seguem o mouse até soltar (HTML: ha e A6 com G e t2).
             changed |= Marks(mouse, cam);
+
+            // D08 · a aba do tapete na mão leva o tapete; o clique sem arrastar abre o menu dele (HTML: ha e A6 com c2).
+            changed |= DragMat(mouse, pixel, pad, cam);
+            HoverHandle = HandleUnder(pad && _cursor.Visible ? _cursor.Position : mouse, cam);
 
             // Gamepad: A passa o pano ou pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
             if (padDown && _table.Held == null)
@@ -594,6 +626,16 @@ namespace Glasswright.Bench.Table
                 return true;
             }
 
+            // HTML: pointerdown, na montagem sem Shift/Ctrl a aba de um tapete o pega (alcaEm).
+            if (!select && _table.Piles.HandleAt(world, cam.Zoom) is TablePile mat)
+            {
+                _matDrag = new MatDrag
+                {
+                    Pile = mat, From = screen, World = world, Members = _table.Piles.PiecesOnMat(mat), ByPad = byPad,
+                };
+                return false;
+            }
+
             if (!byPad && IsHeld(_lassoModifier))
             {
                 _lassoOn = true;
@@ -633,6 +675,45 @@ namespace Glasswright.Bench.Table
                 }
             }
             return false;
+        }
+
+        // D08 · HTML: ha e A6 com c2. O tapete só anda depois de 5 px; o ponto fica dentro da área de pa. Soltar depois
+        // de andar assenta o tapete (soltarTapete); sem andar, abre o menu do tapete no ponteiro.
+        private bool DragMat(double2 mouse, Vector2 pixel, bool pad, TableCamera cam)
+        {
+            var d = _matDrag;
+            if (d == null) return false;
+            var byPad = d.ByPad && pad;
+            var at = byPad ? _cursor.Position : mouse;
+            var changed = false;
+            if (d.Moved || math.distance(at, d.From) >= MatDragStart)
+            {
+                d.Moved = true;
+                var world = cam.ScreenToWorld(math.clamp(cam.WorldToScreen(cam.ScreenToWorld(at)),
+                    new double2(MatClampX0, MatClampY0), new double2(MatClampX1, MatClampY1)));
+                if (!world.Equals(d.World))
+                {
+                    _table.Piles.MoveMat(d.Pile, world - d.World, d.Members);
+                    d.World = world;
+                    changed = true;
+                }
+            }
+
+            var up = d.ByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press);
+            if (!up) return changed;
+            _matDrag = null;
+            if (d.Moved) _table.Piles.DropMat(d.Pile, d.Members, cam);
+            else Piles?.OpenMatMenu(d.Pile.Id, byPad ? ToVector(_rig.Viewport.ToPixel(at)) : pixel);
+            return true;
+        }
+
+        // HTML: ha, a aba sob o ponteiro quando nenhuma peça está sob ele (_ = !W && montar ? alcaEm : null).
+        private string HandleUnder(double2 screen, TableCamera cam)
+        {
+            if (!Assembling || _table.Held != null) return _matDrag?.Pile.Id;
+            var world = cam.ScreenToWorld(screen);
+            if (_table.PieceAt(world) != null) return null;
+            return _table.Piles.HandleAt(world, cam.Zoom)?.Id;
         }
 
         private bool Grab(double2 world, TableCamera cam, bool byPad)
@@ -820,6 +901,28 @@ namespace Glasswright.Bench.Table
                     break;
                 case PileCommandKind.Merge when pile != null:
                     if (piles.Find(command.Target) is TablePile into) piles.Merge(pile, into);
+                    break;
+                case PileCommandKind.ExtendMat when pile != null:
+                    // HTML: J1, o tapete fora da tela traz a câmera até ele.
+                    if (piles.ExtendMat(pile, cam) > 0 && !piles.MatVisible(pile, cam)) cam.FocusRect(pile.Mat.Value);
+                    break;
+                case PileCommandKind.FocusMat when pile?.Mat != null:
+                    cam.FocusRect(pile.Mat.Value);
+                    break;
+                case PileCommandKind.TidyMat when pile != null:
+                    piles.TidyMat(pile, cam);
+                    break;
+                case PileCommandKind.GatherMat when pile != null:
+                    piles.GatherMat(pile);
+                    break;
+                case PileCommandKind.StoreMat when pile != null:
+                    piles.StoreMat(pile);
+                    break;
+                case PileCommandKind.RemoveMat when pile != null:
+                    piles.RemoveMat(pile);
+                    break;
+                case PileCommandKind.ShowRail:
+                    PilesShown = true;
                     break;
                 case PileCommandKind.ReturnPiece:
                     // HTML: s1, a peça apertada pelo teclado volta à mesa.

@@ -10,7 +10,7 @@ namespace Glasswright.Core.Bench.Table
     /// devolverTodas, espalharMonte, apagarMonte, fundir, renomear, pintar e mover1). Uma peça guardada sai da mesa (não
     /// aparece, não se pega, não entra no espalhar) até voltar.
     /// </summary>
-    public sealed class TablePiles
+    public sealed partial class TablePiles
     {
         /// <summary>A paleta das amostras, na ordem em que os montes novos a usam (HTML: b5).</summary>
         public static readonly IReadOnlyList<string> Palette = new[]
@@ -153,23 +153,27 @@ namespace Glasswright.Core.Bench.Table
             return pieces.Count;
         }
 
-        /// <summary>Desfaz o monte: ele sai do trilho e as peças voltam à mesa (HTML: apagarMonte). Devolve quantas.</summary>
+        /// <summary>
+        /// Desfaz o monte: ele sai do trilho e as guardadas voltam à mesa; o tapete some e as peças dele ficam onde estão
+        /// (HTML: apagarMonte). Devolve quantas voltaram.
+        /// </summary>
         public int Delete(TablePile pile, TableCamera camera)
         {
             var pieces = PiecesIn(pile);
             _piles.Remove(pile);
+            pile.Mat = null;
             ReturnPieces(pieces, camera);
             return pieces.Count;
         }
 
         /// <summary>
-        /// Arrastar um monte sobre outro: as peças de <paramref name="from"/> passam para <paramref name="into"/> e
-        /// <paramref name="from"/> sai do trilho (HTML: fundir). False se são o mesmo.
+        /// Arrastar um monte sobre outro: as peças de <paramref name="from"/>, as guardadas e as do tapete, passam para
+        /// <paramref name="into"/> e <paramref name="from"/> sai do trilho (HTML: fundir). False se são o mesmo.
         /// </summary>
         public bool Merge(TablePile from, TablePile into)
         {
             if (from == into || !_piles.Contains(from) || !_piles.Contains(into)) return false;
-            foreach (var p in PiecesIn(from)) Store(p, into);
+            foreach (var p in PiecesIn(from).Concat(PiecesOnMat(from)).ToList()) Store(p, into);
             _piles.Remove(from);
             return true;
         }

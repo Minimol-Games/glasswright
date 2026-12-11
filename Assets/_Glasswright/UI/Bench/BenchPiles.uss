@@ -510,3 +510,64 @@
     border-color: rgba(230, 178, 76, 0.55);
     background-color: rgba(22, 18, 28, 0.92);
 }
+
+/* D08 · tapetes de feltro. HTML: .tap, 2px 7px, raio 6, fundo rgba(255,240,214,.10), borda 1px tracejada
+   rgba(255,240,214,.45) (desenhada pela view), 600 18px; ::before, a amostrinha de 12 × 8. */
+.t06-tap {
+    flex-shrink: 0;
+    flex-direction: row;
+    align-items: center;
+    margin: 0 0 0 8px;
+    padding: 2px 7px 2px 23px;
+    border-radius: 6px;
+    background-color: rgba(255, 240, 214, 0.10);
+    color: #E8DCC4;
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.t06-tap__amostra {
+    position: absolute;
+    left: 7px;
+    top: 50%;
+    width: 12px;
+    height: 8px;
+    margin-top: -4px;
+    border-radius: 2px;
+    background-color: rgba(255, 240, 214, 0.45);
+}
+
+/* HTML: .monte-linha.com-tapete, a borda tracejada (desenhada pela view; a sólida some). */
+.t06-trilho__linha--tapete {
+    border-color: transparent;
+}
+
+/* HTML: .acoes-tapete, a grade de 2 colunas com folga 4; .ver ocupa as duas. */
+.t06-trilho__acoes-tapete {
+    flex-shrink: 0;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-bottom: 2px;
+}
+
+.t06-trilho__acoes-tapete .t06-trilho__btn {
+    margin: 0 0 4px;
+    padding: 0 4px;
+}
+
+.t06-trilho__btn--ver {
+    width: 100%;
+}
+
+.t06-trilho__btn--meio {
+    width: 49%;
+}
+
+/* HTML: .t06-menu-tapete small, a contagem no tapete abaixo do nome. */
+.t06-menu-monte__sub {
+    margin: 0;
+    padding: 0 6px 6px;
+    font-size: 16px;
+    color: rgba(244, 236, 220, 0.74);
+}
