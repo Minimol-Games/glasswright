@@ -1,0 +1,321 @@
+{
+  "_source": "bancada · f2.opcoes + Ftq.ops, escopo medido com f.setOpcao/f.aplicarMesa",
+  "options": [
+    {
+      "id": "oficio.chegada",
+      "values": ["cena","carta","pular"],
+      "presets": {
+        "purista": "pular",
+        "aconchego": "cena",
+        "oficina": "cena"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.limpeza",
+      "values": ["completa","pular"],
+      "presets": {
+        "purista": "pular",
+        "aconchego": "completa",
+        "oficina": "completa"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.separacao",
+      "values": ["automatica","manual"],
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "automatica",
+        "oficina": "automatica"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.solda",
+      "values": ["gesto","automatica"],
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "gesto",
+        "oficina": "gesto"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.polimento",
+      "values": ["gesto","rapido","pular"],
+      "presets": {
+        "oficina": "gesto",
+        "aconchego": "gesto",
+        "purista": "pular",
+        "mestre": "gesto"
+      },
+      "mesas": null,
+      "scope": "late"
+    },
+    {
+      "id": "oficio.visita",
+      "values": ["completa","automatica"],
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "completa",
+        "oficina": "completa"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.medicao",
+      "values": ["completa","automatica"],
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "completa",
+        "oficina": "completa"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.caixote",
+      "values": ["automatica"],
+      "presets": {
+        "purista": "automatica",
+        "aconchego": "automatica",
+        "oficina": "automatica",
+        "mestre": "automatica"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.instalacao",
+      "values": ["completa","pular"],
+      "presets": {
+        "purista": "pular",
+        "aconchego": "completa",
+        "oficina": "completa"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.entrega",
+      "values": ["resumo","pular"],
+      "presets": {
+        "purista": "pular",
+        "aconchego": "resumo",
+        "oficina": "resumo"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.orientacao",
+      "values": ["completa","bilhetes","nenhuma"],
+      "presets": {
+        "purista": "nenhuma",
+        "aconchego": "completa",
+        "oficina": "completa"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.luz",
+      "values": ["ligada","desligada"],
+      "presets": {
+        "purista": "ligada",
+        "aconchego": "ligada",
+        "oficina": "ligada"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.referencia",
+      "values": ["mesa","janela","desligada"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "mesa",
+        "normal": "janela",
+        "desafio": "desligada"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "mesa.encaixe",
+      "values": ["tolerante","normal","exato"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "tolerante",
+        "normal": "normal",
+        "desafio": "exato"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "mesa.blocos",
+      "values": ["ligados","desligados"],
+      "presets": {
+        "purista": "ligados",
+        "aconchego": "desligados",
+        "oficina": "desligados",
+        "mestre": "ligados"
+      },
+      "mesas": {
+        "desafio": "ligados"
+      },
+      "scope": "late"
+    },
+    {
+      "id": "mesa.brilho",
+      "values": ["ligado","desligado"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "ligado",
+        "normal": "ligado",
+        "desafio": "desligado"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "mesa.rotacao",
+      "values": ["ligada","desligada"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "desligada",
+        "normal": "desligada",
+        "desafio": "ligada"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "mesa.viradas",
+      "values": ["ligada","desligada"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "desligada",
+        "normal": "desligada",
+        "desafio": "desligada"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "mesa.bandejas",
+      "values": ["ligadas","compradas","desligadas"],
+      "presets": {
+        "purista": "ligadas",
+        "aconchego": "ligadas",
+        "oficina": "compradas"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.localizador",
+      "values": ["ligado","comprado","desligado"],
+      "presets": {
+        "purista": "desligado",
+        "aconchego": "ligado",
+        "oficina": "comprado"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.lupa",
+      "values": ["ligada","comprada","desligada"],
+      "presets": {
+        "purista": "desligada",
+        "aconchego": "ligada",
+        "oficina": "comprada"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.mao_guia",
+      "values": ["ligada","desligada"],
+      "presets": {
+        "purista": "desligada",
+        "aconchego": "ligada",
+        "oficina": "ligada"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.contador",
+      "values": ["ligado","desligado"],
+      "presets": {
+        "purista": "ligado",
+        "aconchego": "ligado",
+        "oficina": "ligado"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "mesa.silhueta",
+      "values": ["visivel","escondido"],
+      "presets": null,
+      "mesas": {
+        "tranquila": "visivel",
+        "normal": "visivel",
+        "desafio": "escondido"
+      },
+      "scope": "table"
+    },
+    {
+      "id": "campanha.vitrais",
+      "values": ["campanha","todos"],
+      "presets": {
+        "purista": "todos",
+        "aconchego": "campanha",
+        "oficina": "campanha"
+      },
+      "mesas": null,
+      "scope": "preset"
+    },
+    {
+      "id": "oficio.corte",
+      "values": ["completa","automatica"],
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "mesas": null,
+      "scope": "newGame"
+    },
+    {
+      "id": "oficio.cavalete",
+      "values": ["completa","automatica"],
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "mesas": null,
+      "scope": "newGame"
+    },
+    {
+      "id": "oficio.massa",
+      "values": ["completa","automatica"],
+      "presets": {
+        "purista": "completa",
+        "aconchego": "completa",
+        "oficina": "completa",
+        "mestre": "completa"
+      },
+      "mesas": null,
+      "scope": "newGame"
+    }
+  ]
+}

@@ -42,6 +42,7 @@ node extract-bench-dirt-frames.mjs # sujeira desenhada: texturas Lc → Art/Text
 node extract-bench-clusters.mjs  # blocos: vizinhas certas grudam, giram, encaixam em cascata e se desfazem → Tests/Golden/bench-clusters.json
 node extract-bench-solder.mjs    # solda: juntas-chave, resto, raio, duração, faixa dourada e notas (_gwInit, _gwDur, _gwFaixa, _gwNota) → Tests/Golden/bench-solder.json
 node extract-cutting.mjs         # mesa de corte: cor de cada folha (gw10_cor) e moldes arrumados na folha, rodando o código do HTML no Node → Tests/Golden/cutting.json
+node extract-bench-presets.mjs   # jeito de jogar e nível da mesa: opções governadas e o escopo de cada uma, roteiros de aplicarPreset/aplicarMesa/setOpcao/restaurarPreset → Data/Html/common/options.json, Tests/Golden/bench-presets.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```
 
