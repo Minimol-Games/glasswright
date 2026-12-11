@@ -199,9 +199,6 @@ namespace Glasswright.Core.State
         /// <summary>Livro-caixa: cada entrada e saída da lata, até 60 linhas (de.caixa).</summary>
         public List<LedgerEntry> Ledger { get; } = new List<LedgerEntry>();
 
-        /// <summary>Etapas que a casa faz sozinha, pela aba Ofício das Opções (f.opcao("oficio.*") = "automatica").</summary>
-        public HashSet<CraftStage> AutoStages { get; } = new HashSet<CraftStage>();
-
         /// <summary>Quantas vezes cada etapa foi completada (de.reps).</summary>
         public Dictionary<string, int> StageRepeats { get; } = new Dictionary<string, int>();
 

@@ -1,4 +1,5 @@
 using Glasswright.Core.Flow;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
 using NUnit.Framework;
@@ -18,7 +19,7 @@ namespace Glasswright.Core.Tests.Flow
         public void Deliver_E02WithThreeDirtySheets_PaysDirtyOnlyWhenPlayed(bool houseCleans, int expectedDirty)
         {
             var s = NewGameFactory.Create(C);
-            if (houseCleans) s.AutoStages.Add(CraftStage.Cleaning);
+            if (houseCleans) OptionsFlow.SetOption(s, C, "oficio.limpeza", "pular");
             OrderFlow.Accept(s, C, "E02", () => .5);
 
             var payment = OrderFlow.Deliver(s, C, "E02");
