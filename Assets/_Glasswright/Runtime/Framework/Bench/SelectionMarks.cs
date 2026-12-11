@@ -12,6 +12,12 @@ namespace Glasswright.Framework.Bench
         /// <summary>A caixa de cada peça selecionada (HTML: caixaPeca).</summary>
         public readonly List<Rect> Boxes = new List<Rect>();
 
+        /// <summary>
+        /// D08 · a caixa das peças do grupo em prévia no diálogo "Sugerir montes", contornadas em dourado (HTML: b, o
+        /// strokeRect rgba(230,178,76,.95) de 3 px).
+        /// </summary>
+        public readonly List<Rect> Hints = new List<Rect>();
+
         /// <summary>Os pontos do laço em curso (HTML: t2).</summary>
         public readonly List<Vector2> Lasso = new List<Vector2>();
 
@@ -27,6 +33,7 @@ namespace Glasswright.Framework.Bench
         public void Clear()
         {
             Boxes.Clear();
+            Hints.Clear();
             Lasso.Clear();
             Marquee = null;
             Count = 0;

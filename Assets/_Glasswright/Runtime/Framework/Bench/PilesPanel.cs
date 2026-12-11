@@ -16,5 +16,14 @@ namespace Glasswright.Framework.Bench
 
         /// <summary>A mesa acesa: a grade usa o desenho aceso (HTML: mesa.luz).</summary>
         public bool Lit { get; set; }
+
+        /// <summary>"Sugerir montes…" aparece: há Montes pela cor ou pela forma (HTML: ajuda().cor || ajuda().forma).</summary>
+        public bool CanSuggest { get; set; }
+
+        /// <summary>
+        /// "Arrumar a mesa" aparece: há Montes pela cor e a mesa é do preset Aconchego (HTML: ajuda().cor e
+        /// presetBase === "aconchego").
+        /// </summary>
+        public bool CanTidy { get; set; }
     }
 }

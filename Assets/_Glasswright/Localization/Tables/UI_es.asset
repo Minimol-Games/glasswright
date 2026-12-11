@@ -890,6 +890,497 @@ MonoBehaviour:
     m_Localized: "Este mont\xF3n est\xE1 extendido en su tapete, sobre la mesa. Arrastra una pieza aqu\xED para guardarla otra vez."
     m_Metadata:
       m_Items: []
+  - m_Id: 3221337761808384
+    m_Localized: "Sugerir montones\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665984
+    m_Localized: Ordenar la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665985
+    m_Localized: Sugerir montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665986
+    m_Localized: "Marca lo que quieras clasificar. Una pieza que entra en dos grupos marcados va al de m\xE1s arriba. Los montones que hiciste quedan como est\xE1n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665987
+    m_Localized: Por la forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665988
+    m_Localized: Por los colores de esta ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665989
+    m_Localized: "{0:plural:Crear 1 mont\xF3n \xB7 {1} piezas|Crear {} montones \xB7 {1} piezas}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866665990
+    m_Localized: Marca un grupo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665991
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665992
+    m_Localized: "En Primero la estructura, el vidrio va a los montones despu\xE9s de cerrar la red de plomo. Por ahora, solo el plomo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665993
+    m_Localized: "Nada que clasificar ahora: las piezas sueltas ya est\xE1n en tus montones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665994
+    m_Localized: Dos colores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665995
+    m_Localized: Detalles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665996
+    m_Localized: Figuras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665997
+    m_Localized: Vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665998
+    m_Localized: "Una pesta\xF1a o ninguna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665999
+    m_Localized: "Dos pesta\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666000
+    m_Localized: "Tres pesta\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666001
+    m_Localized: "Cuatro pesta\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666002
+    m_Localized: Anillo {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666003
+    m_Localized: '{0} del fondo'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666004
+    m_Localized: '{0} del marco'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666005
+    m_Localized: claros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666006
+    m_Localized: (claros)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666007
+    m_Localized: '{0} claro'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666008
+    m_Localized: oscuros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666009
+    m_Localized: (oscuros)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666010
+    m_Localized: '{0} oscuro'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666011
+    m_Localized: '{0} ({1})'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765978
+  - m_Id: 3221337866666012
+    m_Localized: Rojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666013
+    m_Localized: Naranja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666014
+    m_Localized: Amarillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666015
+    m_Localized: "Marr\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666016
+    m_Localized: Verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666017
+    m_Localized: Turquesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666018
+    m_Localized: Azul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666019
+    m_Localized: Morado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666020
+    m_Localized: Rosa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666021
+    m_Localized: Blanco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666022
+    m_Localized: Gris
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666023
+    m_Localized: Negro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666024
+    m_Localized: Trigo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666025
+    m_Localized: Campo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666026
+    m_Localized: Rayos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666027
+    m_Localized: Tallos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666028
+    m_Localized: Sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666029
+    m_Localized: Flores
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666030
+    m_Localized: Cabezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666031
+    m_Localized: Alas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666032
+    m_Localized: Hojas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666033
+    m_Localized: Colas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666034
+    m_Localized: Cuerpos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666035
+    m_Localized: Rama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666036
+    m_Localized: Nubes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666037
+    m_Localized: Colinas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666038
+    m_Localized: Estrellas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666039
+    m_Localized: Patas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666040
+    m_Localized: Picos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666041
+    m_Localized: Pupilas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666042
+    m_Localized: Orejas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666043
+    m_Localized: Libros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666044
+    m_Localized: Ojos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666045
+    m_Localized: Discos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666046
+    m_Localized: Luna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666047
+    m_Localized: Pecho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666048
+    m_Localized: Ojos de pluma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666049
+    m_Localized: Cresta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666050
+    m_Localized: Plumas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666051
+    m_Localized: Cuello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666052
+    m_Localized: Pasamanos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666053
+    m_Localized: "Bala\xFAstres"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666054
+    m_Localized: Aureola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666055
+    m_Localized: Ramitos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666056
+    m_Localized: Suelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666057
+    m_Localized: Frisos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666058
+    m_Localized: Anillos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666059
+    m_Localized: Nervios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666060
+    m_Localized: Centro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666061
+    m_Localized: Abanico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666062
+    m_Localized: Barbas del lirio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666063
+    m_Localized: Agua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666064
+    m_Localized: Ojos de joya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666065
+    m_Localized: "P\xE9talos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666066
+    m_Localized: "Alas de lib\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666067
+    m_Localized: "Lib\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666068
+    m_Localized: Mostrador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666069
+    m_Localized: Asas de taza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666070
+    m_Localized: Cereza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666071
+    m_Localized: Vapor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666072
+    m_Localized: Platillos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666073
+    m_Localized: Toldo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666074
+    m_Localized: Pasteles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666075
+    m_Localized: Plato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666076
+    m_Localized: Tazas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666077
+    m_Localized: Puerta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666078
+    m_Localized: "Galer\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666079
+    m_Localized: Tejado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666080
+    m_Localized: Mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666081
+    m_Localized: Linterna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666082
+    m_Localized: Torre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666083
+    m_Localized: Rocas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666084
+    m_Localized: Haces de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666085
+    m_Localized: Joyas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666086
+    m_Localized: Joya central
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666087
+    m_Localized: "Tr\xE9boles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666088
+    m_Localized: Casco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666089
+    m_Localized: Velas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666090
+    m_Localized: Uvas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666091
+    m_Localized: Anillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666092
+    m_Localized: Lancetas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666093
+    m_Localized: Anillo de joyas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666094
+    m_Localized: Pinceles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666095
+    m_Localized: Pinturas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666096
+    m_Localized: Paleta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666097
+    m_Localized: Aro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666098
+    m_Localized: Reloj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666099
+    m_Localized: Marco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666100
+    m_Localized: Fondo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666101
+    m_Localized: "Peque\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666102
+    m_Localized: Alargadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666103
+    m_Localized: Anchas
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -909,3 +1400,10 @@ MonoBehaviour:
         - id: 2952499489046529
         - id: 2952499489046547
         - id: 2962678205022209
+        - id: 3221337866665989
+        - id: 3221337866666002
+        - id: 3221337866666003
+        - id: 3221337866666004
+        - id: 3221337866666007
+        - id: 3221337866666010
+        - id: 3221337866666011

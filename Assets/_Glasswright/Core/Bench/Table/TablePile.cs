@@ -30,6 +30,12 @@ namespace Glasswright.Core.Bench.Table
         public int Pattern { get; }
 
         /// <summary>
+        /// Monte criado pelas sugestões ("Sugerir montes", "Arrumar a mesa"): as sugestões seguintes o reaproveitam pela
+        /// base, e ele some quando fica sem peças; renomear o torna do jogador (HTML: auto).
+        /// </summary>
+        public bool Auto { get; internal set; }
+
+        /// <summary>
         /// O tapete de feltro na mesa, x, y, largura e altura no mundo da mesa, ou null (HTML: tapete). As peças em cima
         /// dele são as soltas com o centro dentro (<see cref="TablePiles.PiecesOnMat"/>).
         /// </summary>

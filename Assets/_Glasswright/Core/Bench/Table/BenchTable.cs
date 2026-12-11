@@ -215,6 +215,27 @@ namespace Glasswright.Core.Bench.Table
             }
         }
 
+        /// <summary>
+        /// D08 · a cor da peça para os montes: o hex, a etiqueta e se é de duas cores (HTML: l6). Vem da forma da peça;
+        /// os testes trocam pela do HTML (<see cref="ColorOverride"/>) para conferir as regras sem a aproximação do
+        /// raster das regiões no clássico e no radial.
+        /// </summary>
+        internal (string hex, string tag, bool mixed) ColorOf(TablePiece piece) =>
+            ColorOverride?.Invoke(piece) ?? (piece.Shape.Color, piece.Shape.Tag, piece.Shape.Mixed);
+
+        /// <summary>Para os testes: a cor de cada peça como o HTML a vê (l6).</summary>
+        internal System.Func<TablePiece, (string hex, string tag, bool mixed)?> ColorOverride { get; set; }
+
+        /// <summary>D08 · quantos anéis o radial tem; 0 fora do radial (HTML: nAneis, info.aneis.length).</summary>
+        public int RingCount => Kind != CutKind.Radial ? 0 : _pieces.Max(p => p.Shape.Ring ?? 0) + 1;
+
+        /// <summary>
+        /// D08 · vidro da Estrutura ainda na caixa: fora do lugar, antes de a rede de chumbo fechar e a caixa abrir
+        /// (HTML: esmaecida).
+        /// </summary>
+        public bool Boxed(TablePiece piece) => Kind == CutKind.Structure && !piece.IsLead && !piece.Placed &&
+                                               !(LeadNetworkComplete && GlassBoxOpen >= 1);
+
         /// <summary>Alfa das peças dos anéis fora do foco no radial (HTML: _desenharPeca, b = ,32).</summary>
         public const double UnfocusedRingFade = .32;
 

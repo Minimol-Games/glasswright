@@ -131,6 +131,10 @@ PrefabInstance:
       propertyPath: _virtualCursor
       value: 
       objectReference: {fileID: 1309221734}
+    - target: {fileID: 2303174016003100751, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
+      propertyPath: _suggestionsDocument
+      value: 
+      objectReference: {fileID: 1845218395}
     - target: {fileID: 3339733875471722394, guid: 7ef61f2d45873704abd46b241141df75, type: 3}
       propertyPath: m_Name
       value: Hud_BenchPiles
@@ -866,6 +870,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a103faeb7ef17cf49a032625330618d5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableCameraInput
+--- !u!1001 &1845218394
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6528790571677313920, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7606481715926961621, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+      propertyPath: m_Name
+      value: Hud_BenchSuggestions
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+--- !u!114 &1845218395 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 113573817264206090, guid: 4f59cdeae7df85c4681b09df0a234543, type: 3}
+  m_PrefabInstance: {fileID: 1845218394}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -877,5 +949,6 @@ SceneRoots:
   - {fileID: 351539463}
   - {fileID: 374241431}
   - {fileID: 105065928}
+  - {fileID: 1845218394}
   - {fileID: 535967312}
   - {fileID: 121343244}

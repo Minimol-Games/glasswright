@@ -148,6 +148,13 @@ namespace Glasswright.Bench.Table
         [Tooltip("HTML: mesa.lupa (\"comprada\" fora dos presets).")]
         [SerializeField] private ToolAccess _magnifierAccess = ToolAccess.Bought;
 
+        [Tooltip("HTML: mesa.bandejas: Montes pela cor (L01) e pela forma (L02) ligados sempre, comprados ou nunca.")]
+        [SerializeField] private ToolAccess _pileHelpAccess = ToolAccess.Bought;
+
+        [Tooltip("A mesa é do preset Aconchego (HTML: f.s.presetBase === \"aconchego\"): mostra \"Arrumar a mesa\". " +
+                 "Fica aqui até as opções da mesa (D09/E11).")]
+        [SerializeField] private bool _cozyPreset;
+
         [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
         [SerializeField] private ReferenceMode _reference = ReferenceMode.Window;
 
@@ -320,6 +327,13 @@ namespace Glasswright.Bench.Table
             set => _ownedTools = value ?? new string[0];
         }
 
+        /// <summary>D08 · a mesa do preset Aconchego, que mostra "Arrumar a mesa" (para a cena de teste e os testes).</summary>
+        public bool CozyPreset
+        {
+            get => _cozyPreset;
+            set => _cozyPreset = value;
+        }
+
         /// <summary>D08 · a opção da referência (HTML: mesa.referencia); trocar abre a mesa de novo.</summary>
         public ReferenceMode Reference
         {
@@ -418,9 +432,24 @@ namespace Glasswright.Bench.Table
         private SelectionMarks SelectionMarks()
         {
             _marks.Clear();
-            var selection = _input.Selection;
-            if (selection == null || _rig == null) return _marks;
+            if (_rig == null) return _marks;
             var cam = _rig.Model;
+            // D08 · HTML: a prévia das sugestões, até 400 peças do grupo que não estão num monte.
+            if ((_piles as IBenchPiles)?.SuggestionPreview is PileSuggestionGroup group && _input.Suggestions != null)
+            {
+                var shown = 0;
+                foreach (var p in _input.Suggestions.Preview(group))
+                {
+                    if (p.Pile != null) continue;
+                    if (++shown > 400) break;
+                    var b = TableScatter.PieceBox(p, _table.BoardScale, p.Position);
+                    var a = cam.WorldToScreen(b.xy);
+                    var c = cam.WorldToScreen(b.xy + b.zw);
+                    _marks.Hints.Add(Rect.MinMaxRect((float)a.x, (float)a.y, (float)c.x, (float)c.y));
+                }
+            }
+            var selection = _input.Selection;
+            if (selection == null) return _marks;
             foreach (var p in selection.Pieces)
             {
                 var b = TableScatter.PieceBox(p, _table.BoardScale, p.Position);
@@ -485,6 +514,11 @@ namespace Glasswright.Bench.Table
                     onMat.OnMat++;
             }
             panel.Stored = stored;
+            // D08 · HTML: ajuda(), Montes pela cor (L01) e pela forma (L02); "Arrumar a mesa" só no Aconchego.
+            _input.SuggestByColor = BenchToolbar.Available(_pileHelpAccess, "L01", _ownedTools);
+            _input.SuggestByShape = BenchToolbar.Available(_pileHelpAccess, "L02", _ownedTools);
+            panel.CanSuggest = _input.SuggestByColor || _input.SuggestByShape;
+            panel.CanTidy = _input.SuggestByColor && _cozyPreset;
             panel.Lit = _surface != null && _surface.Lit;
             panel.Thumb ??= i => _surface != null && _table != null && i < _table.Pieces.Count
                 ? _surface.PileThumb(_table.Pieces[i])
@@ -494,6 +528,7 @@ namespace Glasswright.Bench.Table
             if (view == null) return;
             if (!_input.PilesShown || _solder != null || _polish != null)
             {
+                _input.CloseSuggestions();
                 view.Show(null);
                 return;
             }

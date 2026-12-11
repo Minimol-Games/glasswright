@@ -61,16 +61,69 @@ namespace Glasswright.Core.Bench.Table
         {
             var n = _piles.Count(p => p.Base.Kind == PileBaseKind.Number) + 1;
             var @base = pieces.Count > 0 ? PileBase.For(_table, pieces, n) : PileBase.Numbered(n);
-            _created++;
-            var used = new int[Patterns];
-            foreach (var p in _piles)
-                if (p.Pattern >= 0 && p.Pattern < Patterns)
-                    used[p.Pattern]++;
-            var pattern = System.Array.IndexOf(used, used.Min());
-            var pile = new TablePile("m" + _created, @base, Palette[(_created - 1) % Palette.Count], pattern);
-            _piles.Add(pile);
+            var pile = NewPile(@base, null, false, null);
             foreach (var p in pieces) Store(p, pile);
             return pile;
+        }
+
+        // HTML: criarMonte, o id "m" + ++_nMonte; sem cor, a seguinte da paleta; sem desenho, o menos usado.
+        private TablePile NewPile(PileBase @base, string swatch, bool auto, int? pattern)
+        {
+            _created++;
+            if (pattern == null)
+            {
+                var used = new int[Patterns];
+                foreach (var p in _piles)
+                    if (p.Pattern >= 0 && p.Pattern < Patterns)
+                        used[p.Pattern]++;
+                pattern = System.Array.IndexOf(used, used.Min());
+            }
+            var pile = new TablePile("m" + _created, @base, swatch ?? Palette[(_created - 1) % Palette.Count],
+                pattern.Value) { Auto = auto };
+            _piles.Add(pile);
+            return pile;
+        }
+
+        /// <summary>
+        /// Guarda as peças marcadas das sugestões (HTML: aplicarSugestoes): as peças de blocos ficam de fora
+        /// (ftq_semBlocos); cada grupo com peças vai para o monte automático com a mesma base, ou para um monte
+        /// automático novo com a cor e o desenho do grupo; depois os automáticos vazios e sem tapete saem
+        /// (_limparAutoVazios). Devolve quantas peças foram guardadas.
+        /// </summary>
+        public int ApplySuggestions(PileSuggestions suggestions)
+        {
+            var groups = suggestions.Groups.Where(g => g.Marked).Select(g => (g, suggestions.Assigned(g)))
+                .Where(x => x.Item2.Count > 0)
+                .Select(x => (x.g, pieces: x.Item2.Where(p => p.Cluster == null).ToList())).ToList();
+            var count = groups.SelectMany(x => x.pieces).Distinct().Count();
+            if (count == 0) return 0;
+            foreach (var (g, pieces) in groups)
+            {
+                if (pieces.Count == 0) continue;
+                var pile = _piles.FirstOrDefault(p => p.Auto && p.Base.Equals(g.Base)) ??
+                           NewPile(g.Base, g.Swatch, true, g.Pattern);
+                foreach (var p in pieces) Store(p, pile);
+            }
+            RemoveEmptyAuto();
+            return count;
+        }
+
+        /// <summary>
+        /// "Arrumar a mesa": as sugestões só pela cor, com as marcas de sempre, aplicadas de uma vez (HTML: T2 → U2).
+        /// Devolve quantas peças foram guardadas e em quantos montes.
+        /// </summary>
+        public (int pieces, int piles) Tidy()
+        {
+            var s = PileSuggestions.For(_table, true, false);
+            var piles = s.Groups.Count(g => g.Marked && s.Assigned(g).Count > 0);
+            return (ApplySuggestions(s), piles);
+        }
+
+        // HTML: _limparAutoVazios, fica o monte do jogador, o que tem tapete e o automático com peça guardada.
+        private void RemoveEmptyAuto()
+        {
+            var used = new HashSet<TablePile>(_table.Pieces.Where(p => p.Pile != null && !p.Placed).Select(p => p.Pile));
+            _piles.RemoveAll(p => p.Auto && p.Mat == null && !used.Contains(p));
         }
 
         /// <summary>Guarda as peças no monte (HTML: guardarEm).</summary>
@@ -122,7 +175,9 @@ namespace Glasswright.Core.Bench.Table
         public int ReturnAll(TableCamera camera)
         {
             var pieces = _table.Pieces.Where(p => p.Pile != null && !p.Placed).ToList();
+            if (pieces.Count == 0) return 0;
             ReturnPieces(pieces, camera);
+            RemoveEmptyAuto();
             return pieces.Count;
         }
 
@@ -179,13 +234,15 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
-        /// Dá nome ao monte: sem espaços nas pontas, até 28 letras; vazio volta ao nome da base (HTML: renomear).
+        /// Dá nome ao monte: sem espaços nas pontas, até 28 letras; vazio volta ao nome da base. O monte deixa de ser
+        /// automático (HTML: renomear).
         /// </summary>
         public void Rename(TablePile pile, string name)
         {
             var n = (name ?? "").Trim();
             if (n.Length > NameLength) n = n.Substring(0, NameLength);
             pile.Name = n.Length > 0 ? n : null;
+            pile.Auto = false;
         }
 
         /// <summary>Troca a cor da amostra (HTML: pintar).</summary>

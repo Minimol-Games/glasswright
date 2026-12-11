@@ -18,7 +18,7 @@ namespace Glasswright.UI.Bench
     /// bench.piles.*). A bancada diz o que mostrar (<see cref="Show"/>) e recebe os pedidos (<see cref="Command"/>).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchPilesView : MonoBehaviour, IBenchPiles
+    public sealed partial class BenchPilesView : MonoBehaviour, IBenchPiles
     {
         private const string Hidden = "gw-escondido";
         private const string RowClass = "t06-trilho__linha";
@@ -105,13 +105,13 @@ namespace Glasswright.UI.Bench
         public bool Visible => _band != null && !_band.ClassListContains(Hidden);
 
         /// <inheritdoc />
-        public bool Busy => _menuId != null || _renaming != null;
+        public bool Busy => _menuId != null || _renaming != null || _suggestions != null;
 
         /// <summary>O monte aberto no trilho (HTML: aberto); null na lista.</summary>
         public string OpenPile => _openId;
 
         /// <summary>Um elemento do trilho pelo nome (para os testes).</summary>
-        public VisualElement Element(string name) => _root?.Q(name);
+        public VisualElement Element(string name) => _root?.Q(name) ?? _sugRoot?.Q(name);
 
         private void Awake()
         {
@@ -165,6 +165,7 @@ namespace Glasswright.UI.Bench
             _back.text = "";
             _back.generateVisualContent += DrawBack;
 
+            BindSuggestions();
             _new.clicked += OnNew;
             _returnAll.clicked += OnReturnAll;
             _back.clicked += CloseOpen;
@@ -190,6 +191,7 @@ namespace Glasswright.UI.Bench
         private void OnDisable()
         {
             if (_new == null) return;
+            UnbindSuggestions();
             _new.clicked -= OnNew;
             _returnAll.clicked -= OnReturnAll;
             _back.clicked -= CloseOpen;
@@ -226,6 +228,7 @@ namespace Glasswright.UI.Bench
                 CloseMenu();
                 CancelRename();
                 EndDrag();
+                ShowSuggestions(null);
                 _hover = null;
                 _band?.AddToClassList(Hidden);
                 _preview?.AddToClassList(Hidden);
@@ -252,7 +255,8 @@ namespace Glasswright.UI.Bench
         {
             unchecked
             {
-                var h = 17 + panel.Stored * 31 + (panel.Lit ? 7 : 0);
+                var h = 17 + panel.Stored * 31 + (panel.Lit ? 7 : 0) + (panel.CanSuggest ? 3 : 0) +
+                        (panel.CanTidy ? 11 : 0);
                 foreach (var r in panel.Rows)
                 {
                     h = h * 31 + r.Id.GetHashCode();
@@ -391,6 +395,7 @@ namespace Glasswright.UI.Bench
             _returnAll.text = Text("bench.piles.returnAll");
             _returnAll.EnableInClassList(Hidden, _panel.Stored == 0);
             _hint.text = Text("bench.piles.hint");
+            BuildSuggestButtons();
         }
 
         // HTML: B, o monte aberto.
@@ -940,7 +945,8 @@ namespace Glasswright.UI.Bench
             // HTML: X1, o Esc fecha o menu, ou volta do monte aberto quando o foco está no trilho.
             if (esc && _renaming == null)
             {
-                if (_menuId != null) CloseMenu();
+                if (_suggestions != null) CloseSuggestionsByPlayer();
+                else if (_menuId != null) CloseMenu();
                 else if (_openId != null && Visible && _band.Contains(_root.panel.focusController.focusedElement as VisualElement))
                     CloseOpen();
             }
@@ -1007,7 +1013,8 @@ namespace Glasswright.UI.Bench
         {
             var picked = _root.panel.Pick(ToPanel(pixel));
             for (var e = picked; e != null && e != _root; e = e.parent)
-                if (e is Button || e.ClassListContains(RowClass) || e.ClassListContains(CellClass))
+                if (e is Button || e.ClassListContains(RowClass) || e.ClassListContains(CellClass) ||
+                    e.ClassListContains(SugRowClass))
                     return e.enabledInHierarchy ? e : null;
             return null;
         }
@@ -1159,16 +1166,6 @@ namespace Glasswright.UI.Bench
             return "";
         }
 
-        // HTML: lr, o nome da base na língua do jogo.
-        private string BaseName(PileBase b) => b.Kind switch
-        {
-            PileBaseKind.Corner => Text("bench.piles.base.corner"),
-            PileBaseKind.Border => Text("bench.piles.base.border"),
-            PileBaseKind.Lead => Text("bench.piles.base.lead"),
-            PileBaseKind.Color => Text($"bench.piles.color.{b.Color}"),
-            _ => Text("bench.piles.base.number", b.Number),
-        };
-
         private static Color ColorOf(string hex) =>
             ColorUtility.TryParseHtmlString(hex, out var c) ? c : new Color(.66f, .63f, .59f);
 
@@ -1204,14 +1201,16 @@ namespace Glasswright.UI.Bench
             return stagePoint.x >= a.x && stagePoint.x <= c.x && stagePoint.y >= a.y && stagePoint.y <= c.y;
         }
 
-        private void Fit()
+        private void Fit() => FitStage(_root, _stage);
+
+        private static void FitStage(VisualElement root, VisualElement stage)
         {
-            var size = _root.layout.size;
+            var size = root.layout.size;
             if (size.x <= 0 || size.y <= 0) return;
             var s = Mathf.Min(size.x / 1920f, size.y / 1080f);
-            _stage.style.scale = new Scale(new Vector3(s, s, 1));
-            _stage.style.left = (size.x - 1920 * s) / 2;
-            _stage.style.top = (size.y - 1080 * s) / 2;
+            stage.style.scale = new Scale(new Vector3(s, s, 1));
+            stage.style.left = (size.x - 1920 * s) / 2;
+            stage.style.top = (size.y - 1080 * s) / 2;
         }
 
         private Vector2 ToPanel(Vector2 pixel) =>

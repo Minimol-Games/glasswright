@@ -15,9 +15,16 @@ namespace Glasswright.Core.Bench.Table
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
             IReadOnlyList<int> neighbors = null, bool border = false, string id = null, bool heavyLead = false,
-            string color = null)
+            string color = null, PieceTraitsForPiles piles = null)
         {
             Color = color;
+            var t = piles ?? PieceTraitsForPiles.None;
+            Tag = t.Tag;
+            Mixed = t.Mixed;
+            Detail = t.Detail;
+            Figure = t.Figure;
+            Tabs = t.Tabs;
+            Form = t.Form;
             Id = id;
             Border = border;
             HeavyLead = heavyLead;
@@ -41,6 +48,30 @@ namespace Glasswright.Core.Bench.Table
         /// chumbo (HTML: l6(v, peça).hex).
         /// </summary>
         public string Color { get; }
+
+        /// <summary>
+        /// D08 · a etiqueta da região que mais ocupa a peça: "fundo" para as do fundo, "anel_deco" para anel1…anel9, ou
+        /// null (HTML: l6(v, peça).tag, jc).
+        /// </summary>
+        public string Tag { get; }
+
+        /// <summary>
+        /// D08 · peça de duas cores: a segunda região ocupa ao menos ,34 e está a mais de 26 da primeira no Lab (HTML:
+        /// l6(v, peça).mista).
+        /// </summary>
+        public bool Mixed { get; }
+
+        /// <summary>D08 · a peça tem detalhe (olho, bico, vidro pintado…) (HTML: detalhe).</summary>
+        public bool Detail { get; }
+
+        /// <summary>D08 · peça figurativa do clássico (HTML: !!figura).</summary>
+        public bool Figure { get; }
+
+        /// <summary>D08 · as abas da peça do clássico, ou null (HTML: abas).</summary>
+        public int? Tabs { get; }
+
+        /// <summary>D08 · pequena, alongada ou larga (HTML: forma).</summary>
+        public PieceShape Form { get; }
 
         /// <summary>Id da peça, "&lt;vitral&gt;-&lt;corte&gt;&lt;tamanho&gt;-&lt;índice&gt;" (HTML: peca.id).</summary>
         public string Id { get; }
@@ -126,10 +157,30 @@ namespace Glasswright.Core.Bench.Table
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
                     p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id,
-                    heavyLead: p.Traits.HeavyLead, color: PieceColor(glass, p.Traits)));
+                    heavyLead: p.Traits.HeavyLead, color: PieceColor(glass, p.Traits),
+                    piles: PileTraits(glass, p)));
             }
 
             return shapes;
+        }
+
+        // D08 · HTML: l6 (tag com jc, mista) e os campos detalhe, figura, abas e forma da peça.
+        private static PieceTraitsForPiles PileTraits(StainedGlass glass, BenchPiece p)
+        {
+            string tag = null;
+            var mixed = false;
+            var shares = p.Traits.RegionShares;
+            if (shares.Count > 0 && shares[0].Region < glass.Regions.Count)
+            {
+                var first = glass.Regions[shares[0].Region];
+                tag = first.Tag == null ? null
+                    : first.Tag.StartsWith("fundo", System.StringComparison.Ordinal) ? "fundo"
+                    : System.Text.RegularExpressions.Regex.IsMatch(first.Tag, @"^anel\d$") ? "anel_deco" : first.Tag;
+                mixed = shares.Count > 1 && shares[1].Share >= .34 && shares[1].Region < glass.Regions.Count &&
+                        GlassLab.Distance(GlassLab.Of(first.Color), GlassLab.Of(glass.Regions[shares[1].Region].Color)) > 26;
+            }
+            return new PieceTraitsForPiles(tag, mixed, p.Traits.HasDetail, p.Piece.Figure != null, p.Piece.Tabs,
+                p.Traits.Shape);
         }
 
         // HTML: l6, a cor da primeira região de regs, ou x7[fam] (neutros sem família).
