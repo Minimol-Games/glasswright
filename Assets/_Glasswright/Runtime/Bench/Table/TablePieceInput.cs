@@ -95,6 +95,13 @@ namespace Glasswright.Bench.Table
         [Tooltip("L: liga e desliga a lupa.")]
         [SerializeField] private InputActionReference _magnifier;
 
+        [Header("D08 · peça contra a luz (HTML: contra_luz, F12)")]
+        [Tooltip("Espaço (R3 no gamepad), segurado: ergue a peça sob o ponteiro contra a luz.")]
+        [SerializeField] private InputActionReference _closeUp;
+
+        [Tooltip("HTML: acesso.alternar: um toque ergue a peça e outro desce. Fica aqui até as opções de acesso (H).")]
+        [SerializeField] private bool _toggleHold;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -167,6 +174,7 @@ namespace Glasswright.Bench.Table
             _matDrag = null;
             HoverHandle = null;
             HoverPiece = null;
+            CloseUp.Clear();
         }
 
         /// <summary>D08 · o trilho de montes na tela, para soltar peças nele e perguntar onde cairiam.</summary>
@@ -203,6 +211,9 @@ namespace Glasswright.Bench.Table
                 if (!value) MagnifierOn = false;
             }
         }
+
+        /// <summary>D08 · a peça contra a luz (HTML: P e I).</summary>
+        public TableCloseUp CloseUp { get; } = new TableCloseUp();
 
         /// <summary>D08 · a lupa ligada (HTML: w), pela tecla L e pelo botão; só aparece na montagem.</summary>
         public bool MagnifierOn { get; set; }
@@ -379,6 +390,7 @@ namespace Glasswright.Bench.Table
             yield return _newPile;
             yield return _locator;
             yield return _magnifier;
+            yield return _closeUp;
         }
 
         private void Update()
@@ -807,6 +819,11 @@ namespace Glasswright.Bench.Table
             if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
             if (Pressed(_locator)) changed |= Use(BenchTool.Locator, false, cam);
             if (Pressed(_magnifier)) changed |= Use(BenchTool.Magnifier, false, cam);
+            // D08 · HTML: contra_luz no keydown e ys no keyup; W, ou a encaixada sob o ponteiro.
+            if (Pressed(_closeUp))
+                CloseUp.Press(_table, HoverPiece, Pointer != null ? cam.ScreenToWorld(Pointer.Value) : (double2?)null,
+                    Assembling, _toggleHold);
+            if (Released(_closeUp)) CloseUp.Release(_toggleHold);
             // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
             if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
                 changed |= NewPileFromKey(cam);
