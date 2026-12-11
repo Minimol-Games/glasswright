@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using Glasswright.Bench.Table;
+using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
 using Glasswright.UI.Bench;
@@ -800,6 +801,73 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual(CutKind.Lead, table.Kind);
             Assert.IsTrue(table.Pieces.All(p => !p.IsLead));
             Assert.AreEqual(table.Pieces.Count(p => !p.Placed), surface.Loose.Count);
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_V10LeadCut_OpensTheCuttingTableThenPilesByColour()
+        {
+            // D02 · HTML: o gancho da bancada abre a mesa de corte na primeira vez (gw10_ativo, !E.cortado); a mesa
+            // cobre a bancada; concluir grava as folhas e o cortado, repinta o vitral e faz os montes por cor.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            var view = Object.FindAnyObjectByType<CuttingTableView>();
+            var input = Object.FindAnyObjectByType<TablePieceInput>();
+            preview.WindowId = "V01";
+            preview.Cut = CutKind.Lead;
+            yield return null;
+            yield return null;
+            var cutting = preview.Cutting;
+            Assert.IsNotNull(cutting, "a mesa de corte abriu");
+            Assert.AreSame(cutting, view.Table);
+            Assert.IsTrue(view.Shown);
+            Assert.IsFalse(input.enabled, "a bancada não recebe a entrada com a mesa aberta");
+            Assert.IsFalse(Object.FindAnyObjectByType<TableCameraInput>().enabled);
+
+            cutting.Choose(1);
+            cutting.HouseCut();
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (preview.Cutting != null && Time.realtimeSinceStartupAsDouble - start < 3) yield return null;
+            Assert.IsNull(preview.Cutting, "a mesa sumiu");
+            Assert.IsFalse(view.Shown);
+            Assert.IsTrue(input.enabled, "a bancada volta a receber a entrada");
+            Assert.IsTrue(preview.Record.CutDone);
+            Assert.AreEqual(1, preview.Record.Sheets[cutting.Families[0]]);
+            Assert.AreEqual(cutting.Families.Count, preview.Record.Sheets.Count);
+
+            // Cada peça solta fica no lado do monte da sua cor.
+            var cut = CutGenerator.Generate(preview.Glass, CutKind.Lead, 48);
+            var loose = preview.Table.Pieces.Where(p => !p.Placed && !p.Hidden).ToList();
+            var piles = CutPiles.Arrange(SheetOptions.FamilyOrder
+                .Select(f => (f, loose.Where(p => cut.Pieces[p.Shape.SourceIndex].Traits.Family == f)
+                    .Sum(p => p.Shape.Area)))
+                .Where(a => a.Item2 > 0).ToList());
+            foreach (var p in loose)
+            {
+                var side = piles.Single(z => z.Family == cut.Pieces[p.Shape.SourceIndex].Traits.Family).Side;
+                var x = _rig.Model.WorldToScreen(p.Position).x;
+                Assert.AreEqual(side == 0, x < 960, $"peça {p.Shape.Index} no lado do monte");
+            }
+
+            // Abrir a mesa de novo (a mesma encomenda) não abre o corte.
+            preview.Show();
+            yield return null;
+            Assert.IsNull(preview.Cutting);
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_TheHouseCuts_PilesWithoutTheCuttingTable()
+        {
+            // D02 · HTML: oficio.corte "automatica": E.cortado e os montes, sem a mesa.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            preview.HouseCuts = true;
+            preview.WindowId = "V01";
+            preview.Cut = CutKind.Lead;
+            yield return null;
+            Assert.IsNull(preview.Cutting);
+            Assert.IsFalse(Object.FindAnyObjectByType<CuttingTableView>().Shown);
+            Assert.IsTrue(preview.Record.CutDone);
+            Assert.IsTrue(Object.FindAnyObjectByType<TablePieceInput>().enabled);
         }
 
         [UnityTest]

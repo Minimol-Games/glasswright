@@ -1,8 +1,13 @@
+using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench;
+using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.State;
+using Glasswright.Framework.Bench;
 using Glasswright.Framework.Content;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Glasswright.Bench.Table
@@ -20,6 +25,11 @@ namespace Glasswright.Bench.Table
     /// D07 · no fim da solda (<see cref="TableSolder.Ended"/>, HTML: aoFim) vem o polimento, se a opção não pula:
     /// o pó de giz com os pontos da solda, o pano no input (<see cref="TablePieceInput.SetPolish"/>) e o desenho na
     /// camada do pó (<see cref="TablePolishLayer"/>); depois dele a mesa seguiria para o cs, que ainda não entrou.
+    /// D02 · nos desenhos da v10 no corte de chumbo, a mesa de corte abre por cima da bancada na primeira vez
+    /// (<see cref="BenchCutting.Start"/>), com a entrada da bancada desligada até ela sumir; no fim, as folhas
+    /// escolhidas pintam o vitral (<see cref="SheetOptions.Apply"/>) e as peças vão aos montes por cor nas laterais
+    /// (<see cref="BenchTable.LayoutCutPiles"/>). A encomenda da cena de teste é um <see cref="BenchOrderRecord"/> na
+    /// memória (<see cref="Record"/>).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -96,12 +106,30 @@ namespace Glasswright.Bench.Table
         [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
         [SerializeField, Min(0)] private int _orderSeed = 7;
 
+        [Header("D02 · mesa de corte")]
+        [Tooltip("A tela da mesa de corte (implementa ICuttingScreen).")]
+        [SerializeField] private MonoBehaviour _cuttingScreen;
+
+        [Tooltip("A entrada da câmera da mesa, desligada enquanto a mesa de corte está aberta.")]
+        [SerializeField] private TableCameraInput _cameraInput;
+
+        [Tooltip("O cursor do gamepad da mesa, desligado enquanto a mesa de corte está aberta.")]
+        [SerializeField] private TableGamepadCursor _gamepadCursor;
+
+        [Tooltip("HTML: oficio.corte \"automatica\": a casa corta e as peças vão direto aos montes.")]
+        [SerializeField] private bool _houseCuts;
+
+        [Tooltip("A10 · movimento reduzido na mesa de corte.")]
+        [SerializeField] private bool _cuttingReducedMotion;
+
         private BenchTable _table;
         private TableCleaning _cleaning;
         private TableSolder _solder;
         private TablePolish _polish;
         private bool _windowFramed;
         private StainedGlass _glass;
+        private BenchCut _benchCut;
+        private CuttingTable _cutting;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
@@ -109,6 +137,31 @@ namespace Glasswright.Bench.Table
 
         /// <summary>O vitral da mesa aberta, ou null.</summary>
         public StainedGlass Glass => _glass;
+
+        /// <summary>D02 · a encomenda da mesa: as folhas e o cortado (HTML: E.folhas, E.cortado).</summary>
+        public BenchOrderRecord Record { get; set; } = new BenchOrderRecord();
+
+        /// <summary>D02 · a mesa de corte aberta por cima da bancada, ou null.</summary>
+        public CuttingTable Cutting => _cutting;
+
+        /// <summary>Id do vitral; trocar abre a mesa de novo, com uma encomenda nova.</summary>
+        public string WindowId
+        {
+            get => _windowId;
+            set
+            {
+                _windowId = value;
+                Record = new BenchOrderRecord();
+                Show();
+            }
+        }
+
+        /// <summary>D02 · a casa corta sozinha (HTML: oficio.corte); vale ao abrir a mesa.</summary>
+        public bool HouseCuts
+        {
+            get => _houseCuts;
+            set => _houseCuts = value;
+        }
 
         /// <summary>D03 · quantas peças chegam sujas; trocar abre a mesa de novo.</summary>
         public int DirtyPieces
@@ -146,6 +199,7 @@ namespace Glasswright.Bench.Table
             set
             {
                 _cut = value;
+                Record = new BenchOrderRecord();
                 Show();
             }
         }
@@ -169,8 +223,10 @@ namespace Glasswright.Bench.Table
             if (_dirty)
             {
                 _dirty = false;
+                Record = new BenchOrderRecord();
                 Show();
             }
+            UpdateCutting();
             // D03 · HTML: Vs, a escala das peças, o pano (sujeira, brilho, gestos) e o montar sozinho.
             if (_cleaning != null && _rig != null && CleaningBusy())
             {
@@ -210,6 +266,7 @@ namespace Glasswright.Bench.Table
             if (glass == null) return;
             _glass = glass;
             _solder = null;
+            CloseCutting();
             _windowFramed = false;
             EndPolish();
             PolishDone = false;
@@ -218,6 +275,7 @@ namespace Glasswright.Bench.Table
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
+            _benchCut = cut;
             _table = new BenchTable(glass, cut, new TableSetup
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
@@ -226,10 +284,59 @@ namespace Glasswright.Bench.Table
             });
             _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
-            _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
+            // D02 · HTML: o gancho da bancada; gw10_aplicarFolhas(m.v, E.folhas) antes de tudo.
+            var cutting = BenchCutting.Applies(glass, _cut);
+            var start = cutting ? BenchCutting.Start(Record, _table, _houseCuts) : CuttingStart.None;
+            _surface.Show(cutting ? SheetOptions.Apply(glass, Record.Sheets) : glass, _cut, cut.Pieces, cut.Panels);
             if (_rig != null) _cleaning.Open(_rig.Model);
             if (_input != null) _input.Init(_table, _cleaning);
+            if (start == CuttingStart.Piles && _rig != null) _table.LayoutCutPiles(_rig.Model, cut.Pieces);
+            else if (start == CuttingStart.Open) OpenCutting();
             Sync();
+        }
+
+        // D02 · HTML: GW10.ui = gw10_mesaCorte(m, E, eid). O título da encomenda ainda não existe na cena de teste: vai o
+        // id do vitral.
+        private void OpenCutting()
+        {
+            if (!(_cuttingScreen is ICuttingScreen screen)) return;
+            _cutting = new CuttingTable(BenchCutting.Patterns(_table, _benchCut.Pieces), Record.Sheets,
+                _cuttingReducedMotion, BenchCutting.FromClient(_table));
+            var polygons = new Dictionary<int, IReadOnlyList<double2[]>>();
+            foreach (var p in _cutting.Families.SelectMany(f => _cutting.Layout(f).Spots))
+                polygons[p.Pattern.Piece] = _benchCut.Pieces[p.Pattern.Piece].Piece.Polygons;
+            screen.Open(_cutting, new CuttingArt(_glass, polygons), _glass.Id);
+            SetBenchInput(false);
+        }
+
+        // D02 · HTML: concluir (folhas e cortado na encomenda, o vitral repintado, os montes) e fechar (a tela some e a
+        // bancada volta a receber a entrada).
+        private void UpdateCutting()
+        {
+            if (_cutting == null) return;
+            if (_cutting.Finished && !Record.CutDone)
+            {
+                BenchCutting.Finish(Record, _cutting);
+                _surface.Show(SheetOptions.Apply(_glass, Record.Sheets), _cut, _benchCut.Pieces, _benchCut.Panels);
+                if (_rig != null) _table.LayoutCutPiles(_rig.Model, _benchCut.Pieces);
+                Sync();
+            }
+            if (_cutting.Closed) CloseCutting();
+        }
+
+        private void CloseCutting()
+        {
+            if (_cutting == null) return;
+            if (_cuttingScreen is ICuttingScreen screen && screen.Table == _cutting) screen.Close();
+            _cutting = null;
+            SetBenchInput(true);
+        }
+
+        private void SetBenchInput(bool on)
+        {
+            if (_input != null) _input.enabled = on;
+            if (_cameraInput != null) _cameraInput.enabled = on;
+            if (_gamepadCursor != null) _gamepadCursor.enabled = on;
         }
 
         // D06 · HTML: ca, a etapa de soldar com o plano das juntas pelas peças da mesa (V7).

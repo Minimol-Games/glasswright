@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Rendering;
 using Unity.Mathematics;
@@ -351,6 +352,31 @@ namespace Glasswright.Core.Bench.Table
         }
 
         private const uint TraySalt = 99; // HTML: C2(n ^ 99)
+
+        /// <summary>
+        /// D02 · depois da mesa de corte, arruma as peças de vidro soltas em montes por cor nas laterais da mesa, cada
+        /// cor na sua faixa da tela (<see cref="CutPiles"/>), com a grade livre (HTML: gw10_montes → _layout(peças da
+        /// cor, C2(semente), [faixa], 1, true)). A família vem da peça do corte.
+        /// </summary>
+        public void LayoutCutPiles(TableCamera camera, IReadOnlyList<BenchPiece> cutPieces)
+        {
+            // HTML: tipo "vidro", sem enc, fora da bandeja, não oculta e não suja.
+            var loose = _pieces.Where(p => !p.IsLead && !p.Placed && !p.InCleaningTray && !p.Hidden && !p.Dirty)
+                .ToList();
+            if (loose.Count == 0) return;
+            ColorFamily FamilyOf(TablePiece p) => cutPieces[p.Shape.SourceIndex].Traits.Family;
+            var areas = SheetOptions.FamilyOrder.Where(f => loose.Any(p => FamilyOf(p) == f))
+                .Select(f => (f, loose.Where(p => FamilyOf(p) == f).Sum(p => p.Shape.Area))).ToList();
+            foreach (var pile in CutPiles.Arrange(areas))
+            {
+                var r = pile.Rect;
+                var a = camera.ScreenToWorld(new double2(r.x, r.y));
+                var b = camera.ScreenToWorld(new double2(r.z, r.w));
+                var zone = new ScatterZone(new double4(a.x, a.y, b.x - a.x, b.y - a.y), 0);
+                Layout(loose.Where(p => FamilyOf(p) == pile.Family).ToList(), new CutRandom(pile.Seed), new[] { zone },
+                    true);
+            }
+        }
 
         /// <summary>Leva a peça solta a <paramref name="position"/> (arrastar).</summary>
         public void MoveTo(TablePiece piece, double2 position)
