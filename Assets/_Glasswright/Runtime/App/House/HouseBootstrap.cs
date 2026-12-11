@@ -108,7 +108,8 @@ namespace Glasswright.App.House
             {
                 var text = new LocalizedString(_visitedOnly.TableReference, _visitedOnly.TableEntryReference)
                 {
-                    Arguments = new object[] { "Q", "E" },
+                    // No HTML são dois glifos de tecla lado a lado; até os glifos por dispositivo (A08), texto "Q/E".
+                    Arguments = new object[] { "Q/", "E" },
                 };
                 Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = text },
                     Time.realtimeSinceStartupAsDouble);
