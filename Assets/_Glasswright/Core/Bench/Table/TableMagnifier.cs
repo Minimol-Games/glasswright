@@ -35,11 +35,18 @@ namespace Glasswright.Core.Bench.Table
         /// O centro da etiqueta para um texto de <paramref name="textWidth"/> px sob o ponteiro em
         /// <paramref name="pointer"/>: preso entre 12 px das bordas da tela e y entre 120 e 1040 (HTML: ftq_etiqueta).
         /// </summary>
-        public static double2 LabelCenter(double2 pointer, double textWidth)
+        public static double2 LabelCenter(double2 pointer, double textWidth) =>
+            ClampLabel(new double2(pointer.x, pointer.y + LabelOffset), textWidth);
+
+        /// <summary>
+        /// A etiqueta de papel com centro pedido em <paramref name="at"/>, presa a 12 px das bordas da tela pela
+        /// largura (<paramref name="textWidth"/> + 34) e com y entre 120 e 1040 (HTML: ftq_etiqueta).
+        /// </summary>
+        public static double2 ClampLabel(double2 at, double textWidth)
         {
             var w = textWidth + LabelPadding;
-            return new double2(math.clamp(pointer.x, w / 2 + 12, TableLayout.ScreenWidth - w / 2 - 12),
-                math.clamp(pointer.y + LabelOffset, 120, 1040));
+            return new double2(math.clamp(at.x, w / 2 + 12, TableLayout.ScreenWidth - w / 2 - 12),
+                math.clamp(at.y, 120, 1040));
         }
 
         /// <summary>
