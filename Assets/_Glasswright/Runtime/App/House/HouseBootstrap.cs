@@ -1,0 +1,140 @@
+using System.Collections.Generic;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Framework.Input;
+using Glasswright.Framework.Picking;
+using Glasswright.Framework.Reading;
+using Glasswright.House;
+using Glasswright.UI.Hud;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+
+namespace Glasswright.App.House
+{
+    /// <summary>
+    /// Composition root da cena da casa (Fase 4, primeira fatia): cria o estado, a navegação entre cômodos, o dono do
+    /// clique e o avanço de leitura; entra na loja; portas, Q/E (LB/RB) e Esc (B) trocam de cômodo por corte de câmera.
+    /// As telas das estações ainda não existem: ativar uma estação que não é porta não faz nada.
+    /// HTML: K0 (L25883), em (L25869), teclado da casa (L26310).
+    /// </summary>
+    public sealed class HouseBootstrap : MonoBehaviour
+    {
+        [SerializeField] private HouseView _house;
+        [SerializeField] private SceneInputDriver _input;
+        [SerializeField] private CaptionView _captions;
+
+        [Header("Input Actions")]
+        [SerializeField] private InputActionReference _prevRoom;
+        [SerializeField] private InputActionReference _nextRoom;
+        [SerializeField] private InputActionReference _back;
+
+        [Tooltip("Legenda quando Q/E não têm outro cômodo visitado (HTML: GWf 53f5c46b, com os glifos {0}{1}).")]
+        [SerializeField] private LocalizedString _visitedOnly;
+
+        [Tooltip("Cômodo em que o jogo começa (HTML: a casa abre na loja da frente).")]
+        [SerializeField] private string _startRoom = RoomIds.Shop;
+
+        internal GameState State { get; private set; }
+
+        internal RoomNavigation Navigation { get; private set; }
+
+        internal InputOwner Owner { get; private set; }
+
+        internal ReadingAdvance Reading { get; private set; }
+
+        internal HouseView House => _house;
+
+        internal SceneInputDriver Input => _input;
+
+        private void Awake()
+        {
+            State = new GameState();
+            Navigation = new RoomNavigation(State);
+            Owner = new InputOwner();
+            Reading = new ReadingAdvance();
+
+            _input.Init(Owner, Reading, new List<Hotspot>());
+            _captions.Init(Reading, _input);
+            foreach (var room in _house.Rooms)
+            foreach (var h in room.Hotspots)
+                h.Activated += OnActivated;
+
+            Navigation.RoomChanged += OnRoomChanged;
+            Navigation.Enter(_startRoom);
+        }
+
+        private void OnDestroy()
+        {
+            if (Navigation != null) Navigation.RoomChanged -= OnRoomChanged;
+            if (_house == null) return;
+            foreach (var room in _house.Rooms)
+            foreach (var h in room.Hotspots)
+                if (h != null) h.Activated -= OnActivated;
+        }
+
+        private void OnEnable()
+        {
+            foreach (var a in Actions()) a?.action?.Enable();
+        }
+
+        private void OnDisable()
+        {
+            foreach (var a in Actions()) a?.action?.Disable();
+        }
+
+        private IEnumerable<InputActionReference> Actions()
+        {
+            yield return _prevRoom;
+            yield return _nextRoom;
+            yield return _back;
+        }
+
+        private void Update()
+        {
+            // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
+            if (Owner == null || Owner.Top != null) return;
+            if (Pressed(_prevRoom)) CycleRoom(-1);
+            else if (Pressed(_nextRoom)) CycleRoom(1);
+            else if (Pressed(_back)) GoBack();
+        }
+
+        private static bool Pressed(InputActionReference a) => a != null && a.action.WasPressedThisFrame();
+
+        internal void CycleRoom(int direction)
+        {
+            var target = Navigation.Cycle(direction);
+            if (target == null)
+            {
+                var text = new LocalizedString(_visitedOnly.TableReference, _visitedOnly.TableEntryReference)
+                {
+                    // No HTML são dois glifos de tecla lado a lado; até os glifos por dispositivo (A08), texto "Q/E".
+                    Arguments = new object[] { "Q/", "E" },
+                };
+                Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = text },
+                    Time.realtimeSinceStartupAsDouble);
+                return;
+            }
+            Navigation.Enter(target);
+        }
+
+        // Na loja, Esc é a pausa (E11), que ainda não existe.
+        internal void GoBack()
+        {
+            var target = Navigation.BackTarget;
+            if (target != null) Navigation.Enter(target);
+        }
+
+        private void OnRoomChanged(string id)
+        {
+            var room = _house.Show(id);
+            _input.SetHotspots(room.Hotspots);
+        }
+
+        private void OnActivated(Hotspot h)
+        {
+            var door = h.GetComponent<RoomDoor>();
+            if (door != null) Navigation.Enter(door.Target);
+        }
+    }
+}

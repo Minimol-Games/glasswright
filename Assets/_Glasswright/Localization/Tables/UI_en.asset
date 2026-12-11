@@ -74,6 +74,118 @@ MonoBehaviour:
     m_Localized: "To review later: Ada\u2019s Tools, on the workshop shelf."
     m_Metadata:
       m_Items: []
+  - m_Id: 3246888799076352
+    m_Localized: "{0}{1} switch between rooms you\u2019ve visited \xB7 go through a <b>door</b> first."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128256
+    m_Localized: Workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128257
+    m_Localized: Gramophone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128258
+    m_Localized: "Front door \xB7 Map"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128259
+    m_Localized: Commission board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128260
+    m_Localized: Door sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128261
+    m_Localized: Calendar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128262
+    m_Localized: Wall of memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128263
+    m_Localized: Tool shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128264
+    m_Localized: Photo from 1889
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128265
+    m_Localized: Post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128266
+    m_Localized: Commission design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128267
+    m_Localized: Notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128268
+    m_Localized: Shilling tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128269
+    m_Localized: Shop window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128270
+    m_Localized: Cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128271
+    m_Localized: Board rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128272
+    m_Localized: Assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128273
+    m_Localized: Glass rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128274
+    m_Localized: Tool board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128275
+    m_Localized: Shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128276
+    m_Localized: Yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128277
+    m_Localized: Wood stove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128278
+    m_Localized: "Yard \xB7 street gate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128279
+    m_Localized: "Mr Tobin\u2019s cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128280
+    m_Localized: Crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128281
+    m_Localized: "Mr Tobin\u2019s mare"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128282
+    m_Localized: Dispatch wall
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

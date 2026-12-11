@@ -53,6 +53,14 @@ namespace Glasswright.Framework.Input
             foreach (var h in _hotspots) h.SetFocused(false);
         }
 
+        /// <summary>Troca os hotspots que o input enxerga (ex.: ao mudar de cômodo) e solta o foco atual.</summary>
+        public void SetHotspots(IReadOnlyList<Hotspot> hotspots)
+        {
+            SetFocus(null);
+            _hotspots = hotspots ?? Array.Empty<Hotspot>();
+            foreach (var h in _hotspots) h.SetFocused(false);
+        }
+
         private void OnEnable()
         {
             foreach (var a in Actions()) a?.action?.Enable();

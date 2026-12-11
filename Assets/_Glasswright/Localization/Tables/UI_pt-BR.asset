@@ -74,6 +74,118 @@ MonoBehaviour:
     m_Localized: 'Para rever depois: Ferramentas da Ada, na prateleira da oficina.'
     m_Metadata:
       m_Items: []
+  - m_Id: 3246888799076352
+    m_Localized: "{0}{1} alternam entre c\xF4modos j\xE1 visitados \xB7 atravesse uma <b>porta</b> primeiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128256
+    m_Localized: Oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128257
+    m_Localized: Gramofone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128258
+    m_Localized: "Porta da rua \xB7 Mapa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128259
+    m_Localized: Quadro de encomendas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128260
+    m_Localized: Placa da porta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128261
+    m_Localized: "Calend\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128262
+    m_Localized: "Parede de mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128263
+    m_Localized: Prateleira de ferramentas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128264
+    m_Localized: Foto de 1889
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128265
+    m_Localized: "Correspond\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128266
+    m_Localized: Desenho da encomenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128267
+    m_Localized: Caderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128268
+    m_Localized: Lata de xelins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128269
+    m_Localized: Vitrine da loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128270
+    m_Localized: Gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128271
+    m_Localized: Estante de pranchas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128272
+    m_Localized: Mesa de montagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128273
+    m_Localized: Estante de vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128274
+    m_Localized: Quadro de ferramentas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128275
+    m_Localized: Loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128276
+    m_Localized: "P\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128277
+    m_Localized: "Fog\xE3o a lenha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128278
+    m_Localized: "P\xE1tio \xB7 port\xE3o da rua"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128279
+    m_Localized: Charrete do Sr. Tobin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128280
+    m_Localized: Caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128281
+    m_Localized: "A \xE9gua do Sr. Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128282
+    m_Localized: Muro dos despachos
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

@@ -74,6 +74,118 @@ MonoBehaviour:
     m_Localized: "Para repasar despu\xE9s: Herramientas de Ada, en la repisa del taller."
     m_Metadata:
       m_Items: []
+  - m_Id: 3246888799076352
+    m_Localized: "{0}{1} alternan entre cuartos ya visitados \xB7 cruza una <b>puerta</b> primero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128256
+    m_Localized: Taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128257
+    m_Localized: "Gram\xF3fono"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128258
+    m_Localized: "Puerta de la calle \xB7 Mapa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128259
+    m_Localized: Tablero de encargos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128260
+    m_Localized: Cartel de la puerta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128261
+    m_Localized: Calendario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128262
+    m_Localized: Pared de recuerdos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128263
+    m_Localized: Repisa de herramientas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128264
+    m_Localized: Foto de 1889
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128265
+    m_Localized: Correspondencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128266
+    m_Localized: "Dise\xF1o del encargo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128267
+    m_Localized: Cuaderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128268
+    m_Localized: Lata de chelines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128269
+    m_Localized: Escaparate de la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128270
+    m_Localized: Gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128271
+    m_Localized: Estante de tableros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128272
+    m_Localized: Mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128273
+    m_Localized: Estante de vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128274
+    m_Localized: Tablero de herramientas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128275
+    m_Localized: Tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128276
+    m_Localized: Patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128277
+    m_Localized: "Estufa de le\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128278
+    m_Localized: "Patio \xB7 port\xF3n de la calle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128279
+    m_Localized: "Carro del se\xF1or Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128280
+    m_Localized: "Caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128281
+    m_Localized: "La yegua del se\xF1or Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3246888908128282
+    m_Localized: "Muro de los env\xEDos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
