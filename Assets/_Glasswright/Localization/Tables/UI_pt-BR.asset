@@ -849,6 +849,47 @@ MonoBehaviour:
     m_Localized: Novo monte
     m_Metadata:
       m_Items: []
+  - m_Id: 2962678079193088
+    m_Localized: Estender num tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022208
+    m_Localized: "P\xF4r no tapete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022209
+    m_Localized: '{0} no tapete'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765977
+  - m_Id: 2962678221799424
+    m_Localized: Ver o tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799425
+    m_Localized: Arrumar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799426
+    m_Localized: Recolher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799427
+    m_Localized: Guardar no trilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799428
+    m_Localized: Tirar o tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799429
+    m_Localized: Abrir no trilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799430
+    m_Localized: "As pe\xE7as deste monte est\xE3o no tapete, na mesa. Arraste uma para c\xE1 para guardar de novo."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -867,3 +908,4 @@ MonoBehaviour:
         - id: 2952499489046528
         - id: 2952499489046529
         - id: 2952499489046547
+        - id: 2962678205022209

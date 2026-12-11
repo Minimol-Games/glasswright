@@ -45,8 +45,17 @@ namespace Glasswright.UI.Bench
         private VisualElement _root, _stage, _band, _list, _open, _openHead, _openSwatch, _actions, _grid, _arrows;
         private VisualElement _ghost, _ghostSwatch, _menu, _preview;
         private ScrollView _rows;
-        private Label _title, _total, _hint, _openName, _openCount, _gridEmpty, _page, _ghostName;
+        private Label _title, _total, _hint, _openName, _openCount, _openMat, _gridEmpty, _page, _ghostName;
         private Button _new, _returnAll, _back, _menuButton, _return, _spread, _up, _down;
+        private Button _mat, _matFocus, _matTidy, _matGather, _matStore;
+        private VisualElement _matActions;
+        private PilesPanel _known;
+        private bool _keepOpen;
+
+        // HTML: .tap e .com-tapete, a borda 1 px tracejada rgba(255,240,214,.45); as linhas com a borda de 1,5 px.
+        private static readonly Color TapEdge = new Color(1, 240 / 255f, 214 / 255f, .45f);
+        private static readonly Color RowEdge = new Color(226 / 255f, 196 / 255f, 146 / 255f, .16f);
+        private static readonly Color RowEdgeHot = new Color(230 / 255f, 178 / 255f, 76 / 255f, .55f);
         private Image _previewArt;
 
         private PilesPanel _panel;
@@ -129,6 +138,14 @@ namespace Glasswright.UI.Bench
             _menuButton = _root.Q<Button>("piles-menu");
             _openSwatch = _root.Q("piles-open-swatch");
             _openCount = _root.Q<Label>("piles-open-count");
+            _openMat = _root.Q<Label>("piles-open-mat");
+            _mat = _root.Q<Button>("piles-mat");
+            _matActions = _root.Q("piles-mat-actions");
+            _matFocus = _root.Q<Button>("piles-mat-focus");
+            _matTidy = _root.Q<Button>("piles-mat-tidy");
+            _matGather = _root.Q<Button>("piles-mat-gather");
+            _matStore = _root.Q<Button>("piles-mat-store");
+            Tap(_openMat);
             _actions = _root.Q("piles-actions");
             _return = _root.Q<Button>("piles-return");
             _spread = _root.Q<Button>("piles-spread");
@@ -154,6 +171,11 @@ namespace Glasswright.UI.Bench
             _menuButton.clicked += OnMenuButton;
             _return.clicked += OnReturn;
             _spread.clicked += OnSpread;
+            _mat.clicked += OnMat;
+            _matFocus.clicked += OnMatFocus;
+            _matTidy.clicked += OnMatTidy;
+            _matGather.clicked += OnMatGather;
+            _matStore.clicked += OnMatStore;
             _up.clicked += OnUp;
             _down.clicked += OnDown;
             _openName.RegisterCallback<PointerDownEvent>(OnOpenNameDown);
@@ -175,6 +197,11 @@ namespace Glasswright.UI.Bench
             _menuButton.clicked -= OnMenuButton;
             _return.clicked -= OnReturn;
             _spread.clicked -= OnSpread;
+            _mat.clicked -= OnMat;
+            _matFocus.clicked -= OnMatFocus;
+            _matTidy.clicked -= OnMatTidy;
+            _matGather.clicked -= OnMatGather;
+            _matStore.clicked -= OnMatStore;
             _up.clicked -= OnUp;
             _down.clicked -= OnDown;
             _texts.TableChanged -= OnTable;
@@ -207,7 +234,8 @@ namespace Glasswright.UI.Bench
 
             _panel = panel;
             // HTML: p3 e U2, um monte novo volta o trilho à lista.
-            if (panel.Rows.Count > _rowsShown) _openId = null;
+            if (panel.Rows.Count > _rowsShown && !_keepOpen) _openId = null;
+            _keepOpen = false;
             _rowsShown = panel.Rows.Count;
             var hash = Hash(panel);
             if (hash == _shownHash && Visible) return;
@@ -216,7 +244,10 @@ namespace Glasswright.UI.Bench
             Rebuild();
         }
 
-        // O que muda o trilho: os montes, os nomes, as cores, as peças e a luz da mesa.
+        /// <inheritdoc />
+        public void Remember(PilesPanel panel) => _known = panel;
+
+        // O que muda o trilho: os montes, os nomes, as cores, as peças, os tapetes e a luz da mesa.
         private static int Hash(PilesPanel panel)
         {
             unchecked
@@ -230,6 +261,7 @@ namespace Glasswright.UI.Bench
                     h = h * 31 + r.Base.GetHashCode();
                     foreach (var p in r.Pieces) h = h * 31 + p;
                     h = h * 31 + r.Pieces.Count;
+                    h = h * 31 + (r.HasMat ? 1 + r.OnMat : 0);
                 }
                 return h == 0 ? 1 : h;
             }
@@ -312,13 +344,38 @@ namespace Glasswright.UI.Bench
             {
                 var row = new VisualElement { focusable = true, name = $"pile-{r.Id}" };
                 row.AddToClassList(RowClass);
-                if (r.Pieces.Count == 0) row.AddToClassList("t06-trilho__linha--vazio");
+                // HTML: vazio só sem peças e sem tapete; com tapete, a borda tracejada e a contagem no tapete.
+                if (r.Pieces.Count == 0 && !r.HasMat) row.AddToClassList("t06-trilho__linha--vazio");
                 row.Add(Swatch(r));
                 var name = LabelOf(NameOf(r.Id), "t06-trilho__nome");
                 row.Add(name);
-                var n = LabelOf(r.Pieces.Count.ToString(), "t06-trilho__n");
-                if (r.Pieces.Count == 0) n.AddToClassList("t06-trilho__n--zero");
-                row.Add(n);
+                if (r.HasMat)
+                {
+                    row.AddToClassList("t06-trilho__linha--tapete");
+                    var hot = new[] { false };
+                    row.RegisterCallback<PointerEnterEvent>(_ => { hot[0] = true; row.MarkDirtyRepaint(); });
+                    row.RegisterCallback<PointerLeaveEvent>(_ => { hot[0] = false; row.MarkDirtyRepaint(); });
+                    row.RegisterCallback<FocusInEvent>(_ => { hot[0] = true; row.MarkDirtyRepaint(); });
+                    row.RegisterCallback<FocusOutEvent>(_ => { hot[0] = false; row.MarkDirtyRepaint(); });
+                    row.generateVisualContent += ctx =>
+                    {
+                        var l = ctx.visualElement.layout;
+                        var p = ctx.painter2D;
+                        var on = hot[0] || row.ClassListContains("t06-trilho__linha--gp");
+                        p.strokeColor = on ? RowEdgeHot : RowEdge;
+                        p.lineWidth = 1.5f;
+                        Dashes.RoundRect(p, new Rect(.75f, .75f, l.width - 1.5f, l.height - 1.5f), 10, 6, 4);
+                    };
+                    var tap = LabelOf(r.OnMat.ToString(), "t06-tap");
+                    Tap(tap);
+                    row.Add(tap);
+                }
+                if (r.Pieces.Count > 0 || !r.HasMat)
+                {
+                    var n = LabelOf(r.Pieces.Count.ToString(), "t06-trilho__n");
+                    if (r.Pieces.Count == 0) n.AddToClassList("t06-trilho__n--zero");
+                    row.Add(n);
+                }
                 var id = r.Id;
                 row.RegisterCallback<PointerDownEvent>(e => OnRowDown(e, id, row));
                 row.RegisterCallback<PointerMoveEvent>(OnRowMove);
@@ -347,13 +404,27 @@ namespace Glasswright.UI.Bench
             _openSwatch.Clear();
             Paint(_openSwatch, r);
             _openCount.text = Text("bench.piles.pieces", r.Pieces.Count);
+            _openMat.text = r.HasMat ? Text("bench.piles.mat.on", r.OnMat) : "";
+            _openMat.EnableInClassList(Hidden, !r.HasMat);
             _return.text = Text("bench.piles.return");
             _spread.text = Text("bench.piles.spreadHere");
             _return.SetEnabled(r.Pieces.Count > 0);
             _spread.SetEnabled(r.Pieces.Count > 0);
+            // HTML: B, as ações com peças guardadas ou sem tapete; "Estender num tapete" ou "Pôr no tapete".
+            _actions.EnableInClassList(Hidden, r.Pieces.Count == 0 && r.HasMat);
+            _mat.text = Text(r.HasMat ? "bench.piles.mat.add" : "bench.piles.mat.extend");
+            _mat.SetEnabled(r.Pieces.Count > 0);
+            // HTML: acoes-tapete, Ver o tapete, Arrumar, Recolher e Guardar no trilho.
+            _matActions.EnableInClassList(Hidden, !r.HasMat);
+            _matFocus.text = Text("bench.piles.mat.focus");
+            _matTidy.text = Text("bench.piles.mat.tidy");
+            _matGather.text = Text("bench.piles.mat.gather");
+            _matStore.text = Text("bench.piles.mat.store");
+            _matTidy.SetEnabled(r.OnMat > 0);
+            _matGather.SetEnabled(r.OnMat > 0);
             _up.tooltip = Text("bench.piles.up");
             _down.tooltip = Text("bench.piles.down");
-            _gridEmpty.text = Text("bench.piles.pileEmpty");
+            _gridEmpty.text = Text(r.HasMat ? "bench.piles.mat.onlyOnMat" : "bench.piles.pileEmpty");
             _gridEmpty.EnableInClassList(Hidden, r.Pieces.Count > 0);
             BuildGrid();
         }
@@ -633,6 +704,21 @@ namespace Glasswright.UI.Bench
 
         // ---- Renomear (HTML: r2): o campo no lugar do nome; Enter ou sair grava, Esc desiste. ----
 
+        private void OnMat() => PileOrder(PileCommandKind.ExtendMat);
+
+        private void OnMatFocus() => PileOrder(PileCommandKind.FocusMat);
+
+        private void OnMatTidy() => PileOrder(PileCommandKind.TidyMat);
+
+        private void OnMatGather() => PileOrder(PileCommandKind.GatherMat);
+
+        private void OnMatStore() => PileOrder(PileCommandKind.StoreMat);
+
+        private void PileOrder(PileCommandKind kind)
+        {
+            if (_openId != null) Command?.Invoke(new PileCommand(kind, _openId));
+        }
+
         private void StartRename(string id)
         {
             var r = Row(id);
@@ -741,6 +827,16 @@ namespace Glasswright.UI.Bench
                 n == 0));
             _menu.Add(MenuItem(Text("bench.piles.spreadHere"),
                 () => Command?.Invoke(new PileCommand(PileCommandKind.Spread, id)), n == 0));
+            // HTML: m2, "Estender num tapete" (ou "Pôr no tapete"); com tapete, guardar e tirar.
+            _menu.Add(MenuItem(Text(r.HasMat ? "bench.piles.mat.add" : "bench.piles.mat.extend"),
+                () => Command?.Invoke(new PileCommand(PileCommandKind.ExtendMat, id)), n == 0));
+            if (r.HasMat)
+            {
+                _menu.Add(MenuItem(Text("bench.piles.mat.store"),
+                    () => Command?.Invoke(new PileCommand(PileCommandKind.StoreMat, id))));
+                _menu.Add(MenuItem(Text("bench.piles.mat.remove"),
+                    () => Command?.Invoke(new PileCommand(PileCommandKind.RemoveMat, id))));
+            }
             var index = _panel.Rows.IndexOf(r);
             _menu.Add(MenuItem(Text("bench.piles.moveUp"),
                 () => Command?.Invoke(new PileCommand(PileCommandKind.MoveUp, id)), index == 0));
@@ -761,6 +857,50 @@ namespace Glasswright.UI.Bench
             _menu.style.top = Mathf.Clamp(at.y, 110, 610);
             _menu.RemoveFromClassList(Hidden);
             _menu.schedule.Execute(() => _menu.Q<Button>()?.Focus());
+        }
+
+        /// <inheritdoc />
+        public void OpenMatMenu(string pileId, Vector2 screenPixel)
+        {
+            var panel = _panel ?? _known;
+            PileRow r = null;
+            if (panel != null)
+                foreach (var row in panel.Rows)
+                    if (row.Id == pileId)
+                        r = row;
+            if (r == null || !r.HasMat || _menu == null || _table == null) return;
+            CloseMenu();
+            CancelRename();
+            _menuId = pileId;
+            _menu.Clear();
+            // HTML: I2, o nome, "N no tapete", Arrumar, Recolher, Guardar no trilho, Abrir no trilho e Tirar o tapete.
+            _menu.Add(LabelOf(DisplayName(panel, pileId), "t06-menu-monte__nome"));
+            _menu.Add(LabelOf(Text("bench.piles.mat.on", r.OnMat), "t06-menu-monte__sub"));
+            _menu.Add(MenuItem(Text("bench.piles.mat.tidy"),
+                () => Command?.Invoke(new PileCommand(PileCommandKind.TidyMat, pileId)), r.OnMat == 0));
+            _menu.Add(MenuItem(Text("bench.piles.mat.gather"),
+                () => Command?.Invoke(new PileCommand(PileCommandKind.GatherMat, pileId)), r.OnMat == 0));
+            _menu.Add(MenuItem(Text("bench.piles.mat.store"),
+                () => Command?.Invoke(new PileCommand(PileCommandKind.StoreMat, pileId))));
+            _menu.Add(MenuItem(Text("bench.piles.mat.openInRail"), () =>
+            {
+                _openId = pileId;
+                _pageRow = 0;
+                _shownHash = 0;
+                _keepOpen = true; // HTML: R1(true) e Q2, o trilho abre já no monte
+                Command?.Invoke(new PileCommand(PileCommandKind.ShowRail, pileId));
+            }));
+            var remove = MenuItem(Text("bench.piles.mat.remove"),
+                () => Command?.Invoke(new PileCommand(PileCommandKind.RemoveMat, pileId)));
+            remove.AddToClassList("t06-menu-monte__perigo");
+            _menu.Add(remove);
+
+            // HTML: left = clamp(x − 20, 20, 1608), top = clamp(y + 18, 110, 780).
+            var at = ToStage(screenPixel);
+            _menu.style.left = Mathf.Clamp(at.x - 20, 20, 1608);
+            _menu.style.top = Mathf.Clamp(at.y + 18, 110, 780);
+            _menu.RemoveFromClassList(Hidden);
+            _menu.schedule.Execute(() => _menu.Q<Button>(className: "t06-menu-monte__item")?.Focus());
         }
 
         private Button MenuItem(string text, Action act, bool disabled = false)
@@ -998,10 +1138,17 @@ namespace Glasswright.UI.Bench
         }
 
         // HTML: V, o nome mostrado: o do jogador ou o da base; repetidos (sem caixa) ganham " 2", " 3".
-        private string NameOf(string id)
+        private string NameOf(string id) => DisplayName(_panel, id);
+
+        /// <summary>
+        /// D08 · o nome que o trilho mostra para o monte <paramref name="id"/> entre os de <paramref name="panel"/>: o do
+        /// jogador ou o da base na língua do jogo, com " 2", " 3" nos repetidos (HTML: V e nomeMonte).
+        /// </summary>
+        public string DisplayName(PilesPanel panel, string id)
         {
+            if (panel == null || id == null) return "";
             var seen = new Dictionary<string, int>();
-            foreach (var r in _panel.Rows)
+            foreach (var r in panel.Rows)
             {
                 var name = r.Name ?? BaseName(r.Base);
                 var key = name.ToLowerInvariant();
@@ -1024,6 +1171,15 @@ namespace Glasswright.UI.Bench
 
         private static Color ColorOf(string hex) =>
             ColorUtility.TryParseHtmlString(hex, out var c) ? c : new Color(.66f, .63f, .59f);
+
+        // HTML: .tap, a amostrinha (::before) e a borda tracejada.
+        private static void Tap(VisualElement tap)
+        {
+            var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
+            swatch.AddToClassList("t06-tap__amostra");
+            tap.Add(swatch);
+            Dashes.Border(tap, TapEdge, 1, 6, 4, 3);
+        }
 
         private static Label LabelOf(string text, string cls)
         {

@@ -38,5 +38,26 @@ namespace Glasswright.Framework.Bench
         /// clique sem ponteiro).
         /// </summary>
         ReturnPiece,
+
+        /// <summary>"Estender num tapete" ou "Pôr no tapete" (HTML: J1).</summary>
+        ExtendMat,
+
+        /// <summary>"Ver o tapete": a câmera vai até ele (HTML: f1).</summary>
+        FocusMat,
+
+        /// <summary>"Arrumar" as peças do tapete (HTML: H2).</summary>
+        TidyMat,
+
+        /// <summary>"Recolher" as peças do tapete (HTML: e2).</summary>
+        GatherMat,
+
+        /// <summary>"Guardar no trilho": as peças do tapete voltam ao monte (HTML: C1).</summary>
+        StoreMat,
+
+        /// <summary>"Tirar o tapete": as peças ficam na mesa (HTML: E1).</summary>
+        RemoveMat,
+
+        /// <summary>"Abrir no trilho" do menu do tapete: o trilho aparece com o monte aberto (HTML: R1(true) e Q2).</summary>
+        ShowRail,
     }
 }

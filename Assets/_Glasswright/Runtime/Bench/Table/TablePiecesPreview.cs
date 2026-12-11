@@ -130,6 +130,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
 
+        [Tooltip("D08 · os tapetes de feltro dos montes (implementa IBenchMats), compostos por baixo das peças soltas.")]
+        [SerializeField] private MonoBehaviour _mats;
+
         [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
         [SerializeField, Min(0)] private int _toolLevel = 2;
 
@@ -160,6 +163,7 @@ namespace Glasswright.Bench.Table
         private readonly List<PileRow> _pileRowPool = new List<PileRow>();
         private readonly Dictionary<TablePile, PileRow> _pileRows = new Dictionary<TablePile, PileRow>();
         private bool _wasAssembling;
+        private readonly List<MatView> _matViews = new List<MatView>();
         private readonly SelectionMarks _marks = new SelectionMarks();
         private readonly ReferenceCard _referenceCard = new ReferenceCard();
 
@@ -349,6 +353,7 @@ namespace Glasswright.Bench.Table
                 bar.SetSelection(null);
                 bar.SetReference(null);
                 (_piles as IBenchPiles)?.Show(null);
+                ShowMats(null);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -442,12 +447,8 @@ namespace Glasswright.Bench.Table
             var assembling = _input.Assembling;
             if (assembling && !_wasAssembling && _table.Piles.Stored > 0) _input.PilesShown = true;
             _wasAssembling = assembling;
-            if (!(_piles is IBenchPiles view)) return;
-            if (!_input.PilesShown || _solder != null || _polish != null)
-            {
-                view.Show(null);
-                return;
-            }
+            var view = _piles as IBenchPiles;
+            if (view == null && !(_mats is IBenchMats)) return;
 
             var panel = _pilesPanel;
             panel.Rows.Clear();
@@ -463,6 +464,8 @@ namespace Glasswright.Bench.Table
                 row.Base = pile.Base;
                 row.Swatch = pile.Swatch;
                 row.Pattern = pile.Pattern;
+                row.HasMat = pile.Mat != null;
+                row.OnMat = 0;
                 row.Pieces.Clear();
                 panel.Rows.Add(row);
                 _pileRows[pile] = row;
@@ -472,17 +475,60 @@ namespace Glasswright.Bench.Table
             for (var i = 0; i < pieces.Count; i++)
             {
                 var p = pieces[i];
-                if (p.Pile == null || p.Placed || !_pileRows.TryGetValue(p.Pile, out var row)) continue;
-                row.Pieces.Add(i);
-                stored++;
+                if (p.Pile != null && !p.Placed && _pileRows.TryGetValue(p.Pile, out var row))
+                {
+                    row.Pieces.Add(i);
+                    stored++;
+                }
+                else if (!p.Placed && !p.Held && !p.OffTable && _table.Piles.MatOf(p) is TablePile mat &&
+                         _pileRows.TryGetValue(mat, out var onMat))
+                    onMat.OnMat++;
             }
             panel.Stored = stored;
             panel.Lit = _surface != null && _surface.Lit;
             panel.Thumb ??= i => _surface != null && _table != null && i < _table.Pieces.Count
                 ? _surface.PileThumb(_table.Pieces[i])
                 : default;
+            view?.Remember(panel);
+            ShowMats(panel);
+            if (view == null) return;
+            if (!_input.PilesShown || _solder != null || _polish != null)
+            {
+                view.Show(null);
+                return;
+            }
             view.Show(panel);
         }
+
+        // D08 · HTML: _desenharTapetes, depois das camadas e antes das soltas, fora com o vitral completo. A aba usa a
+        // largura do nome que a view mediu (HTML: _largAlca).
+        private void ShowMats(PilesPanel panel)
+        {
+            if (!(_mats is IBenchMats mats)) return;
+            _matViews.Clear();
+            if (panel != null && _table != null && _rig != null && _table.CompleteTime < 0)
+            {
+                var cam = _rig.Model;
+                var z = cam.Zoom;
+                foreach (var pile in _table.Piles.WithMats)
+                {
+                    var w = mats.LabelWidth(pile.Id);
+                    if (w > 0) pile.HandleLabelWidth = w;
+                    var m = pile.Mat.Value;
+                    var h = _table.Piles.Handle(pile, z);
+                    _matViews.Add(new MatView(pile.Id, Canvas(m, cam), Canvas(h, cam), (float)z,
+                        pile.Swatch ?? "#8A7A66", pile.Pattern, _pileRows.TryGetValue(pile, out var row) ? row.OnMat : 0,
+                        _input != null && _input.HoverHandle == pile.Id));
+                }
+            }
+            mats.ShowMats(_matViews, panel, (float)(_rig != null ? _rig.PixelRatio : 1));
+            if (_surface != null) _surface.Mats = mats.Layer;
+        }
+
+        // Um retângulo do mundo no canvas sem a inclinação (a mesa inclina a camada inteira).
+        private static Rect Canvas(double4 r, TableCamera cam) =>
+            new Rect((float)(r.x * cam.Zoom + cam.X), (float)(r.y * cam.Zoom + cam.Y), (float)(r.z * cam.Zoom),
+                (float)(r.w * cam.Zoom));
 
         // As ferramentas já portadas (D08, fatias 2, 4 e 5): as outras entram com as suas fatias.
         private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||

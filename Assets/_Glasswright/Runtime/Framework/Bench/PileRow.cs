@@ -19,6 +19,12 @@ namespace Glasswright.Framework.Bench
         /// <summary>O desenho da amostra, 0 a 6 (HTML: padrao).</summary>
         public int Pattern { get; set; }
 
+        /// <summary>O monte tem tapete na mesa (HTML: tapete).</summary>
+        public bool HasMat { get; set; }
+
+        /// <summary>Quantas peças estão no tapete (HTML: pecasNoTapete).</summary>
+        public int OnMat { get; set; }
+
         /// <summary>As peças guardadas, pelo índice na mesa, na ordem da mesa (HTML: pecasDoMonte).</summary>
         public List<int> Pieces { get; } = new List<int>();
     }

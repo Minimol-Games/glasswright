@@ -849,6 +849,47 @@ MonoBehaviour:
     m_Localized: New pile
     m_Metadata:
       m_Items: []
+  - m_Id: 2962678079193088
+    m_Localized: Lay out on a mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022208
+    m_Localized: Add to the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022209
+    m_Localized: '{0} on the mat'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2962678221799424
+    m_Localized: Go to the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799425
+    m_Localized: Tidy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799426
+    m_Localized: Gather up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799427
+    m_Localized: Store in the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799428
+    m_Localized: Remove the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799429
+    m_Localized: Open in the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799430
+    m_Localized: This pile is laid out on its mat on the table. Drag a piece here to store it again.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -867,3 +908,4 @@ MonoBehaviour:
         - id: 2952499489046528
         - id: 2952499489046529
         - id: 2952499489046547
+        - id: 2962678205022209

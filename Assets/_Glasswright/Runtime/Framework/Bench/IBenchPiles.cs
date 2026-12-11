@@ -28,6 +28,12 @@ namespace Glasswright.Framework.Bench
         /// <summary>Mostra o trilho com estes montes; null esconde e fecha o menu (HTML: mostrar e montar).</summary>
         void Show(PilesPanel panel);
 
+        /// <summary>
+        /// Os montes como estão, a cada quadro, mesmo com o trilho escondido: o menu do tapete e os nomes nas abas usam
+        /// estes (HTML: a.montes, que o menu do tapete lê com o trilho fechado).
+        /// </summary>
+        void Remember(PilesPanel panel);
+
         /// <summary>O pixel da janela (y para cima) está sobre o trilho ou o menu.</summary>
         bool IsOver(Vector2 screenPixel);
 
@@ -36,5 +42,11 @@ namespace Glasswright.Framework.Bench
 
         /// <summary>Acende o alvo sob a peça na mão; None apaga (HTML: marcarAlvo).</summary>
         void MarkTarget(PileDropTarget target);
+
+        /// <summary>
+        /// Abre o menu do tapete do monte no pixel da janela (y para cima), depois de um clique na aba (HTML:
+        /// abrirMenuTapete).
+        /// </summary>
+        void OpenMatMenu(string pileId, Vector2 screenPixel);
     }
 }

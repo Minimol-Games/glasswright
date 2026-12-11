@@ -23,6 +23,7 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _PlacedGlow ("Fio de luz, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Bloom ("Bloom da camada do vidro (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Loose ("Peças soltas, na tela (pré-multiplicada)", 2D) = "clear" {}
+        [NoScaleOffset] _Mats ("Tapetes dos montes, no canvas (sRGB, pré-multiplicada)", 2D) = "clear" {}
         [NoScaleOffset] _PlacedLead ("Chumbo encaixado com o relevo, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         _Lead ("Chumbo encaixado: há (0/1)", Vector) = (0, 0, 0, 0)
         _Felts ("Feltros: quantos (0–3)", Vector) = (0, 0, 0, 0)
@@ -76,6 +77,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedGlow);
             TEXTURE2D(_Bloom); SAMPLER(sampler_Bloom);
             TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
+            TEXTURE2D(_Mats); SAMPLER(sampler_Mats);
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
             TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
             TEXTURE2D(_RingMask); SAMPLER(sampler_RingMask);
@@ -455,6 +457,17 @@ Shader "Glasswright/Bench/TableSurface"
                         ? lerp(float4(255, 214, 120, 0), float4(255, 220, 140, .9 * 255), u * 2)
                         : lerp(float4(255, 220, 140, .9 * 255), float4(255, 214, 120, 0), u * 2 - 1);
                     c = min(1, c + g.rgb / 255 * (g.a / 255) * m);
+                }
+
+                // D08 · os tapetes dos montes (HTML: _desenharTapetes, depois das camadas e antes das soltas). O UI
+                // Toolkit grava a camada em sRGB e a lê em linear: volta ao sRGB, onde a mesa compõe.
+                if (_Silhouette.z > .5)
+                {
+                    float4 mt = SAMPLE_TEXTURE2D_LOD(_Mats, sampler_Mats, ImageUv(d / size), 0);
+                    #if !defined(UNITY_COLORSPACE_GAMMA)
+                    if (mt.a > 0) mt.rgb = LinearToSRGB(saturate(mt.rgb / mt.a)) * mt.a;
+                    #endif
+                    c = c * (1 - mt.a) + mt.rgb;
                 }
 
                 // As peças soltas (HTML: desenhar, depois das camadas e dos tapetes): a camada na tela, pré-multiplicada.
