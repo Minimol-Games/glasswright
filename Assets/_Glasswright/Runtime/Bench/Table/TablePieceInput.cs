@@ -87,6 +87,10 @@ namespace Glasswright.Bench.Table
         [Tooltip("N: novo monte com a seleção, ou com a peça sob o ponteiro.")]
         [SerializeField] private InputActionReference _newPile;
 
+        [Header("D08 · localizador (HTML: k2, F10)")]
+        [Tooltip("F: localiza a peça na mão, ou a última sob o ponteiro.")]
+        [SerializeField] private InputActionReference _locator;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -157,6 +161,7 @@ namespace Glasswright.Bench.Table
             Suggestions = null;
             _matDrag = null;
             HoverHandle = null;
+            HoverPiece = null;
         }
 
         /// <summary>D08 · o trilho de montes na tela, para soltar peças nele e perguntar onde cairiam.</summary>
@@ -176,6 +181,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D08 · o monte cuja aba de tapete está sob o ponteiro, sem peça sob ele (HTML: alcaHover).</summary>
         public string HoverHandle { get; private set; }
+
+        /// <summary>D08 · a última peça solta sob o ponteiro na mesa, ou null (HTML: W).</summary>
+        public TablePiece HoverPiece { get; private set; }
+
+        /// <summary>D08 · o localizador está à mão (HTML: f.disponivel("localizador")).</summary>
+        public bool CanLocate { get; set; }
 
         /// <summary>D08 · uma aba de tapete está sendo arrastada (HTML: c2 com moveu).</summary>
         public bool DraggingMat => _matDrag != null && _matDrag.Moved;
@@ -341,6 +352,7 @@ namespace Glasswright.Bench.Table
             yield return _padPaint;
             yield return _piles;
             yield return _newPile;
+            yield return _locator;
         }
 
         private void Update()
@@ -425,6 +437,14 @@ namespace Glasswright.Bench.Table
             // D08 · a aba do tapete na mão leva o tapete; o clique sem arrastar abre o menu dele (HTML: ha e A6 com c2).
             changed |= DragMat(mouse, pixel, pad, cam);
             HoverHandle = HandleUnder(pad && _cursor.Visible ? _cursor.Position : mouse, cam);
+            // D08 · HTML: W = pecaEm no pointermove da mesa; fora dela (na barra, por exemplo) fica a última.
+            if (pad && _cursor.Visible)
+            {
+                if (!OverUi(_rig.Viewport.ToPixel(_cursor.Position)))
+                    HoverPiece = _table.PieceAt(cam.ScreenToWorld(_cursor.Position));
+            }
+            else if (mouseOnTable && !OverUi(pixel))
+                HoverPiece = _table.PieceAt(cam.ScreenToWorld(mouse));
 
             // Gamepad: A passa o pano ou pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
             if (padDown && _table.Held == null)
@@ -758,6 +778,7 @@ namespace Glasswright.Bench.Table
             if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
             if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
             if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
+            if (Pressed(_locator)) changed |= Use(BenchTool.Locator, false, cam);
             // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
             if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
                 changed |= NewPileFromKey(cam);
@@ -817,6 +838,12 @@ namespace Glasswright.Bench.Table
                 case BenchTool.Reference:
                     // HTML: b2, em qualquer etapa; com a opção desligada não faz nada.
                     return _table.ToggleReference();
+                case BenchTool.Locator when Assembling && CanLocate:
+                    // HTML: k2, a primeira peça na mão ou a última sob o ponteiro na mesa (W).
+                    var piece = _table.Held ?? HoverPiece;
+                    if (piece == null || piece.Placed) return false;
+                    _table.Locator.Locate(piece);
+                    return true;
                 case BenchTool.Piles:
                     // HTML: n1, fora da solda.
                     if (_solder != null || _polish != null) return false;

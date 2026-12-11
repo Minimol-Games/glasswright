@@ -102,6 +102,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D08 · os montes do trilho (HTML: montes).</summary>
         public TablePiles Piles { get; }
 
+        /// <summary>D08 · o localizador (HTML: loc, localizar).</summary>
+        public TableLocator Locator { get; } = new TableLocator();
+
         /// <summary>
         /// D08 · mostra ou esconde a referência (HTML: b2); com o cartão aberto as peças evitam o canto
         /// (<see cref="TableSetup.ReferenceWindow"/>, HTML: _areasEvitar). False com a opção desligada.
@@ -595,6 +598,8 @@ namespace Glasswright.Core.Bench.Table
             if (piece.Placed || piece.Rotation % 4 != 0 || piece.Back || !CanPlace(piece) || !IsNear(piece))
                 return false;
             Place(piece, new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion));
+            // D08 · HTML: tentarEncaixe, a peça localizada que encaixa apaga o localizador.
+            if (Locator.Piece == piece) Locator.Clear();
             Cascade(piece);
             return true;
         }

@@ -9,7 +9,7 @@ namespace Glasswright.Framework.Bench
     /// </summary>
     public interface IBenchMats
     {
-        /// <summary>A camada desenhada, ou null sem tapetes.</summary>
+        /// <summary>A camada desenhada, ou null sem tapetes nem localizador.</summary>
         Texture Layer { get; }
 
         /// <summary>
@@ -17,6 +17,12 @@ namespace Glasswright.Framework.Bench
         /// abas vêm dos montes de <paramref name="piles"/> (HTML: nomeMonte).
         /// </summary>
         void ShowMats(IReadOnlyList<MatView> mats, PilesPanel piles, float pixelRatio);
+
+        /// <summary>
+        /// D08 · o localizador e o brilho da última peça, desenhados na mesma camada, por baixo dos tapetes (HTML:
+        /// _desenharLocalizador e ultimaPeca, logo antes de _desenharTapetes); vazio apaga.
+        /// </summary>
+        void ShowLocator(LocatorMarks marks, float pixelRatio);
 
         /// <summary>A largura do nome na aba do monte, em px de tela, ou 0 se ainda não foi medida (HTML: _largAlca).</summary>
         float LabelWidth(string pileId);

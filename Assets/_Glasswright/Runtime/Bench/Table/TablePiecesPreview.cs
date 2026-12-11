@@ -123,6 +123,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("A10 · movimento reduzido na mesa de corte.")]
         [SerializeField] private bool _cuttingReducedMotion;
 
+        [Tooltip("A10 · movimento reduzido no pulso do localizador e do brilho da última peça (HTML: R.movReduzido).")]
+        [SerializeField] private bool _toolsReducedMotion;
+
         [Header("D08 · barra de ferramentas")]
         [Tooltip("A barra de ferramentas e o Estojo (implementa IBenchToolbar).")]
         [SerializeField] private MonoBehaviour _toolbar;
@@ -171,6 +174,10 @@ namespace Glasswright.Bench.Table
         private readonly Dictionary<TablePile, PileRow> _pileRows = new Dictionary<TablePile, PileRow>();
         private bool _wasAssembling;
         private readonly List<MatView> _matViews = new List<MatView>();
+        private readonly LocatorMarks _locatorMarks = new LocatorMarks();
+        private TablePiece _locatorPiece;
+        private double2[][] _locatorPath;
+        private Vector2[][] _locatorCanvas;
         private readonly SelectionMarks _marks = new SelectionMarks();
         private readonly ReferenceCard _referenceCard = new ReferenceCard();
 
@@ -368,6 +375,7 @@ namespace Glasswright.Bench.Table
                 bar.SetReference(null);
                 (_piles as IBenchPiles)?.Show(null);
                 ShowMats(null);
+                ShowLocator(false);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -401,6 +409,8 @@ namespace Glasswright.Bench.Table
             if (reference.Pressed) _pressed.Add(BenchTool.Reference);
             UpdatePiles();
             if (_input.PilesShown) _pressed.Add(BenchTool.Piles);
+            UpdateLocator();
+            if (_table.Locator.Piece != null) _pressed.Add(BenchTool.Locator);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
             bar.SetSelection(SelectionMarks());
             bar.SetReference(ReferenceCard(reference));
@@ -535,6 +545,87 @@ namespace Glasswright.Bench.Table
             view.Show(panel);
         }
 
+        // D08 · HTML: k2 e o passo da mesa. Sem o localizador à mão (a opção ou a compra), ele se apaga; o pulso anda
+        // com a mesa (atualizar, loc.t += dt).
+        private void UpdateLocator()
+        {
+            var on = BenchToolbar.Available(_locatorAccess, BenchToolbar.LocatorId, _ownedTools);
+            _input.CanLocate = on;
+            if (!on) _table.Locator.Clear();
+            _table.Locator.Advance(Time.deltaTime);
+            ShowLocator(on);
+        }
+
+        // D08 · HTML: desenhar, o brilho de ultimaPeca e o _desenharLocalizador, logo antes dos tapetes e com a câmera.
+        // O brilho vem só na montagem com o localizador, quando falta uma peça fora da mão; guardada num monte, o HTML
+        // pisca o monte (fica para depois, Docs/desvios.md).
+        private void ShowLocator(bool on)
+        {
+            if (!(_mats is IBenchMats mats)) return;
+            var m = _locatorMarks;
+            m.Clear();
+            if (on && _table != null && _rig != null && _input != null && _input.Assembling && _table.CompleteTime < 0)
+            {
+                var cam = _rig.Model;
+                var z = (float)cam.Zoom;
+                var last = TableLocator.LastPiece(_table);
+                if (last != null && !last.OffTable)
+                {
+                    var h = TableLocator.LastPulse(Time.time, _toolsReducedMotion);
+                    m.HasLast = true;
+                    m.LastCenter = CanvasPoint(last.Position, cam);
+                    m.LastRadius = (float)(TableLocator.Radius(_table, last) * TableLocator.LastRadiusFactor) * z;
+                    m.LastFill = Rgba(TableLocator.StrokeRgb, TableLocator.LastFillAlpha(h));
+                    m.LastStroke = Rgba(TableLocator.LastStrokeRgb, TableLocator.LastStrokeAlpha(h));
+                    m.LastWidth = (float)TableLocator.RegionWidth * z;
+                }
+                var loc = _table.Locator;
+                if (loc.Piece != null && loc.Step > 0)
+                {
+                    var r = loc.Pulse(_toolsReducedMotion);
+                    if (loc.Step < 3)
+                    {
+                        m.HasRegion = true;
+                        m.Region = Canvas(loc.Region(), cam);
+                        m.RegionRadius = (float)TableLocator.RegionRadius * z;
+                        m.RegionWidth = (float)TableLocator.RegionWidth * z;
+                        m.RegionFill = Rgba(TableLocator.FillRgb, TableLocator.FillAlpha(r));
+                        m.RegionStroke = Rgba(TableLocator.StrokeRgb, TableLocator.StrokeAlpha(r));
+                    }
+                    else
+                    {
+                        if (_locatorPiece != loc.Piece)
+                        {
+                            _locatorPiece = loc.Piece;
+                            _locatorPath = TableLocator.TargetPath(_table, loc.Piece);
+                            _locatorCanvas = _locatorPath.Select(line => new Vector2[line.Length]).ToArray();
+                        }
+                        for (var i = 0; i < _locatorPath.Length; i++)
+                        {
+                            var line = _locatorPath[i];
+                            var pts = _locatorCanvas[i];
+                            for (var k = 0; k < line.Length; k++) pts[k] = CanvasPoint(line[k], cam);
+                            m.Outline.Add(pts);
+                        }
+                        m.OutlineClosed = !loc.Piece.IsLead;
+                        var w = TableLocator.GlowWidth(r);
+                        var a = TableLocator.GlowAlpha(r);
+                        foreach (var layer in TableLocator.GlowLayers)
+                            m.OutlineLayers.Add(((float)(w * layer.x) * z,
+                                Rgba(TableLocator.StrokeRgb, a * layer.y)));
+                    }
+                }
+            }
+            mats.ShowLocator(m, (float)(_rig != null ? _rig.PixelRatio : 1));
+            if (_surface != null) _surface.Mats = mats.Layer;
+        }
+
+        private static Vector2 CanvasPoint(double2 world, TableCamera cam) =>
+            new Vector2((float)(world.x * cam.Zoom + cam.X), (float)(world.y * cam.Zoom + cam.Y));
+
+        private static Color Rgba(int3 rgb, double alpha) =>
+            new Color(rgb.x / 255f, rgb.y / 255f, rgb.z / 255f, (float)alpha);
+
         // D08 · HTML: _desenharTapetes, depois das camadas e antes das soltas, fora com o vitral completo. A aba usa a
         // largura do nome que a view mediu (HTML: _largAlca).
         private void ShowMats(PilesPanel panel)
@@ -565,11 +656,11 @@ namespace Glasswright.Bench.Table
             new Rect((float)(r.x * cam.Zoom + cam.X), (float)(r.y * cam.Zoom + cam.Y), (float)(r.z * cam.Zoom),
                 (float)(r.w * cam.Zoom));
 
-        // As ferramentas já portadas (D08, fatias 2, 4 e 5): as outras entram com as suas fatias.
+        // As ferramentas já portadas (D08, fatias 2, 4, 5 e 6): as outras entram com as suas fatias.
         private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
                                                       tool == BenchTool.Gather || tool == BenchTool.Lead ||
                                                       tool == BenchTool.Cloth || tool == BenchTool.Reference ||
-                                                      tool == BenchTool.Piles;
+                                                      tool == BenchTool.Piles || tool == BenchTool.Locator;
 
         private void OnValidate() => _dirty = true;
 
