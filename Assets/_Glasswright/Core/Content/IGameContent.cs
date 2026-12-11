@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Options;
 
 namespace Glasswright.Core.Content
 {
@@ -63,5 +64,11 @@ namespace Glasswright.Core.Content
 
         /// <summary>Preço do disco no catálogo (NV.DISCOS[].preco).</summary>
         int RecordPrice(string recordId);
+
+        /// <summary>
+        /// As opções de ofício e de mesa que o jeito de jogar e o nível da mesa governam, na ordem do HTML
+        /// (Data/Html/common/options.json; D09).
+        /// </summary>
+        IReadOnlyList<GameOptionDefinition> Options { get; }
     }
 }
