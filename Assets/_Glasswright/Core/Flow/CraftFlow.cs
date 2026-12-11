@@ -10,11 +10,31 @@ namespace Glasswright.Core.Flow
     public static class CraftFlow
     {
         /// <summary>
-        /// A casa faz a etapa: caixote (v10 C2) e pano (v10.1) sempre; as outras só com a opção "A casa faz".
-        /// HTML: NV.auto.
+        /// A casa faz a etapa: caixote (v10 C2) e pano (v10.1) sempre; as outras quando a opção da aba Ofício
+        /// (<see cref="GameState.Options"/>) é "automatica" ou "pular". Sem a opção no save, a etapa é jogada.
+        /// HTML: NV.auto, NV.oficio (OFKEY → f.opcao("oficio." + id); curta/rapida/manual contam como "completa").
         /// </summary>
-        public static bool IsAuto(GameState s, CraftStage stage) =>
-            stage == CraftStage.Crate || stage == CraftStage.Cloth || s.AutoStages.Contains(stage);
+        public static bool IsAuto(GameState s, CraftStage stage)
+        {
+            if (stage == CraftStage.Crate || stage == CraftStage.Cloth) return true;
+            s.Options.TryGetValue(OptionId(stage), out var value);
+            return value == "automatica" || value == "pular";
+        }
+
+        /// <summary>A opção da aba Ofício de cada etapa (HTML: NV.OFKEY, com o prefixo "oficio.").</summary>
+        public static string OptionId(CraftStage stage) => stage switch
+        {
+            CraftStage.Visit => "oficio.visita",
+            CraftStage.Measure => "oficio.medicao",
+            CraftStage.Install => "oficio.instalacao",
+            CraftStage.Easel => "oficio.cavalete",
+            CraftStage.Crate => "oficio.caixote",
+            CraftStage.Putty => "oficio.massa",
+            CraftStage.Cloth => "oficio.pano",
+            CraftStage.Cut => "oficio.corte",
+            CraftStage.Unload => "oficio.descarga",
+            _ => "oficio.limpeza",
+        };
 
         /// <summary>
         /// Conta mais uma vez que a etapa foi completada. Devolve true quando é a hora do bilhete da Ada (2ª visita,
