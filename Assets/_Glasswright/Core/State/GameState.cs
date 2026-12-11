@@ -39,6 +39,9 @@ namespace Glasswright.Core.State
         /// <summary>Recibos dos pagamentos lidos, por encomenda (de.recibos).</summary>
         public Dictionary<string, int> Receipts { get; } = new Dictionary<string, int>();
 
+        /// <summary>Cômodos da casa já visitados; Q/E só alternam entre eles (de.visited).</summary>
+        public HashSet<string> VisitedRooms { get; } = new HashSet<string>();
+
         /// <summary>O cartão do Sr. Hale foi lido (de.haleLido).</summary>
         public bool HaleCardRead { get; set; }
 

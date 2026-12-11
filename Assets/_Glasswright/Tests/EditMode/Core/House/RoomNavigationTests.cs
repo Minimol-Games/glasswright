@@ -1,0 +1,115 @@
+using System;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using NUnit.Framework;
+
+namespace Glasswright.Core.Tests.House
+{
+    /// <summary>
+    /// C01–C03 · navegação entre os cômodos da casa: entrar marca o cômodo como visitado, Q/E alternam só entre os
+    /// visitados (na ordem frente → oficina → pátio, dando a volta) e Esc volta pela porta.
+    /// HTML: K0 (L25883), Jo (L25672), j0 marca de.visited (L25997).
+    /// </summary>
+    public sealed class RoomNavigationTests
+    {
+        private static RoomNavigation Nav(GameState s, params string[] visited)
+        {
+            var nav = new RoomNavigation(s);
+            foreach (var r in visited) nav.Enter(r);
+            return nav;
+        }
+
+        [Test]
+        public void Enter_Room_MarksVisitedAndCurrent()
+        {
+            var s = new GameState();
+            var nav = new RoomNavigation(s);
+
+            nav.Enter(RoomIds.Workshop);
+
+            Assert.AreEqual(RoomIds.Workshop, nav.Current);
+            CollectionAssert.Contains(s.VisitedRooms, RoomIds.Workshop);
+        }
+
+        [Test]
+        public void Enter_Room_RaisesRoomChanged()
+        {
+            var nav = new RoomNavigation(new GameState());
+            string seen = null;
+            nav.RoomChanged += r => seen = r;
+
+            nav.Enter(RoomIds.Shop);
+
+            Assert.AreEqual(RoomIds.Shop, seen);
+        }
+
+        [Test]
+        public void Enter_UnknownRoom_Throws()
+        {
+            var nav = new RoomNavigation(new GameState());
+            Assert.Throws<ArgumentException>(() => nav.Enter("correio"));
+        }
+
+        [Test]
+        public void Cycle_NoOtherRoomVisited_ReturnsNull()
+        {
+            var nav = Nav(new GameState(), RoomIds.Shop);
+
+            Assert.IsNull(nav.Cycle(1));
+            Assert.IsNull(nav.Cycle(-1));
+        }
+
+        [Test]
+        public void Cycle_Forward_SkipsUnvisitedRoom()
+        {
+            var nav = Nav(new GameState(), RoomIds.Yard, RoomIds.Shop);
+
+            Assert.AreEqual(RoomIds.Yard, nav.Cycle(1));
+        }
+
+        [Test]
+        public void Cycle_AllVisited_WrapsBothWays()
+        {
+            var nav = Nav(new GameState(), RoomIds.Workshop, RoomIds.Yard, RoomIds.Shop);
+
+            Assert.AreEqual(RoomIds.Workshop, nav.Cycle(1));
+            Assert.AreEqual(RoomIds.Yard, nav.Cycle(-1));
+        }
+
+        [Test]
+        public void Cycle_DoesNotChangeCurrent()
+        {
+            var nav = Nav(new GameState(), RoomIds.Workshop, RoomIds.Shop);
+
+            nav.Cycle(1);
+
+            Assert.AreEqual(RoomIds.Shop, nav.Current);
+        }
+
+        [Test]
+        public void Cycle_VisitedFromSave_Counts()
+        {
+            var s = new GameState();
+            s.VisitedRooms.Add(RoomIds.Workshop);
+            var nav = Nav(s, RoomIds.Shop);
+
+            Assert.AreEqual(RoomIds.Workshop, nav.Cycle(1));
+        }
+
+        [TestCase(RoomIds.Workshop, RoomIds.Shop)]
+        [TestCase(RoomIds.Yard, RoomIds.Workshop)]
+        [TestCase(RoomIds.Shop, null)]
+        public void BackTarget_Room_IsTheRoomBehindTheDoor(string room, string expected)
+        {
+            var nav = Nav(new GameState(), room);
+
+            Assert.AreEqual(expected, nav.BackTarget);
+        }
+
+        [Test]
+        public void BackTarget_BeforeEntering_IsNull()
+        {
+            Assert.IsNull(new RoomNavigation(new GameState()).BackTarget);
+        }
+    }
+}
