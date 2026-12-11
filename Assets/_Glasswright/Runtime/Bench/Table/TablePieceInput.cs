@@ -56,6 +56,10 @@ namespace Glasswright.Bench.Table
         private double2? _solderAt;
         private double2? _solderPadAt;
         private Vector2 _solderArrowAt;
+        private TablePolish _polish;
+        private double2 _polishOrigin;
+        private bool _polishByPad;
+        private double2? _polishAt;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -69,6 +73,8 @@ namespace Glasswright.Bench.Table
             _cleaning = cleaning;
             _solder?.Release();
             _solder = null;
+            _polish?.Release();
+            _polish = null;
         }
 
         /// <summary>
@@ -87,6 +93,21 @@ namespace Glasswright.Bench.Table
             _solder = solder;
             _solderAt = null;
             _solderPadAt = null;
+        }
+
+        /// <summary>
+        /// D07 · liga o polimento: o aperto passa ao pano do pó de giz, em px do tabuleiro a partir de
+        /// <paramref name="boardOrigin"/> (HTML: o canvas .ftq-giz com pointerdown, pointermove e pointerup). A solda
+        /// sai do input; null volta às peças.
+        /// </summary>
+        public void SetPolish(TablePolish polish, double2 boardOrigin)
+        {
+            _solder?.Release();
+            _solder = null;
+            _polish?.Release();
+            _polish = polish;
+            _polishOrigin = boardOrigin;
+            _polishAt = null;
         }
 
         /// <summary>
@@ -109,8 +130,8 @@ namespace Glasswright.Bench.Table
         {
             if (_table == null || _rig == null) return false;
             if (_table.Held != null) return true;
-            // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa.
-            if (_solder != null) return true;
+            // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa; D07 · e no polir também.
+            if (_solder != null || _polish != null) return true;
             // D03 · HTML: no preparar e com o pano ligado, o aperto nunca arrasta a mesa.
             if (_cleaning != null && (_cleaning.Stage == BenchStage.Prepare || _cleaning.ClothOn ||
                 _cleaning.Stroking)) return true;
@@ -145,6 +166,7 @@ namespace Glasswright.Bench.Table
             }
             _cleaning?.Release();
             _solder?.Release();
+            _polish?.Release();
         }
 
         private IEnumerable<InputActionReference> Actions()
@@ -185,6 +207,11 @@ namespace Glasswright.Bench.Table
                 _cursor.Model.Attract(_targets, Time.unscaledDeltaTime, _cursor.Pressed);
             }
 
+            if (_polish != null)
+            {
+                Polish(mouse, mouseOnTable, pad, cam);
+                return;
+            }
             if (_solder != null)
             {
                 Solder(mouse, mouseOnTable, pad, cam);
@@ -324,6 +351,46 @@ namespace Glasswright.Bench.Table
             {
                 _solderAt = mouse;
                 _solder.Move(cam.ScreenToWorld(mouse));
+            }
+        }
+
+        // D07 · o pano do polimento: o aperto só pega dentro do vitral no tabuleiro (o canvas do pó tem o tamanho dele),
+        // e o ponteiro que apertou segue escovando até soltar, mesmo fora (setPointerCapture). No rápido, o pano já
+        // vem seguro e o mouse que anda escova até o primeiro soltar, como no HTML.
+        private void Polish(double2 mouse, bool mouseOnTable, bool pad, TableCamera cam)
+        {
+            double2 Local(double2 screen) => cam.ScreenToWorld(screen) - _polishOrigin;
+            bool OnDust(double2 local) => local.x >= 0 && local.y >= 0 && local.x <= _polish.Dust.Width &&
+                                          local.y <= _polish.Dust.Height;
+
+            if (_polish.Held)
+            {
+                var up = _polishByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press);
+                if (up)
+                {
+                    _polish.Release();
+                    return;
+                }
+                var at = _polishByPad ? _cursor.Position : mouse;
+                if (!at.Equals(_polishAt))
+                {
+                    _polishAt = at;
+                    _polish.Move(Local(at));
+                }
+                return;
+            }
+            if (Pressed(_press) && mouseOnTable && OnDust(Local(mouse)))
+            {
+                _polishByPad = false;
+                _polishAt = mouse;
+                _polish.Press(Local(mouse));
+                return;
+            }
+            if (pad && _cursor.PressedThisFrame && OnDust(Local(_cursor.Position)))
+            {
+                _polishByPad = true;
+                _polishAt = _cursor.Position;
+                _polish.Press(Local(_cursor.Position));
             }
         }
 

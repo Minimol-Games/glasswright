@@ -248,6 +248,23 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void BeginPolish_AfterSolder_KeepsTheCameraAndTheClothOff()
+        {
+            // D07 · HTML: aoFim da solda chama ftq_polir; a fase "polir" acende e a câmera fica no tabuleiro.
+            var table = Table(Case("e07-montar-ja"));
+            var cleaning = new TableCleaning(table, new TableCloth(table));
+            cleaning.Open(new TableCamera());
+            cleaning.Assemble(new TableCamera());
+            cleaning.BeginSolder(new TableCamera());
+            BenchStage? changed = null;
+            cleaning.StageChanged += s => changed = s;
+            cleaning.BeginPolish();
+            Assert.AreEqual(BenchStage.Polish, cleaning.Stage);
+            Assert.AreEqual(BenchStage.Polish, changed);
+            Assert.IsFalse(cleaning.ToggleCloth(), "o pano das peças não liga no polir");
+        }
+
+        [Test]
         public void AdvanceScales_WithoutReducedMotion_ApproachesTheTargetAtNinePerSecond()
         {
             // HTML: atualizar, escalaVis += (escalaAlvo − escalaVis) · min(1, dt · 9); a ,005 do alvo, chega.
