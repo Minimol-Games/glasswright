@@ -55,6 +55,10 @@ namespace Glasswright.Core.Bench.Table
         private readonly List<double4> _felts = new List<double4>();
         private readonly bool _leadless;
         private int _respreads;
+        private int _gathers;
+        private readonly double2[] _designCorners;
+        private readonly double _cornerTolerance;
+        private readonly Dictionary<TablePiece, bool> _corner = new Dictionary<TablePiece, bool>();
         private double? _opening; // HTML: _abrirCaixa
         private readonly List<TablePiece> _held = new List<TablePiece>();
         private readonly List<double2> _grabOffsets = new List<double2>();
@@ -79,6 +83,8 @@ namespace Glasswright.Core.Bench.Table
                     p.Fixed = p.Placed = true;
                 }
             Restore(glass);
+            _designCorners = DesignCorners(glass.Silhouette);
+            _cornerTolerance = math.max(glass.Width, glass.Height) * CornerTolerance;
 
             Open(_pieces.Any(p => p.Fixed));
         }
@@ -198,7 +204,7 @@ namespace Glasswright.Core.Bench.Table
         /// O alfa com que a peça é desenhada (HTML: _desenharPeca, b): 1 encaixada; ,32 no radial com foco
         /// (<see cref="TableSetup.RadialFocus"/>) se o anel vem depois do ativo; no máximo ,45 no vidro do corte de
         /// estrutura enquanto a rede não fecha e a caixa não abre (esmaecida). Os filtros da bancada (borda, cantos,
-        /// chumbo) entram com as ferramentas (D08).
+        /// chumbo) põem ,25 (,2 nos cantos) nas peças fora deles (D08).
         /// </summary>
         public double PieceFade(TablePiece piece) =>
             PieceFade(piece, Kind == CutKind.Radial && _setup.RadialFocus ? ActiveRing : -1);
@@ -213,9 +219,99 @@ namespace Glasswright.Core.Bench.Table
             var b = 1.0;
             if (Kind == CutKind.Radial && _setup.RadialFocus && (piece.Shape.Ring ?? 0) > activeRing)
                 b = UnfocusedRingFade;
+            // D08 · HTML: o filtro troca o alfa (não multiplica): ,25 na borda e no chumbo, ,2 nos cantos.
+            if (Filter == TableFilter.Border && !piece.Shape.Border) b = FilteredFade;
+            if (Filter == TableFilter.Corners && !IsCorner(piece)) b = FilteredCornerFade;
+            if (Filter == TableFilter.Lead && !piece.Shape.HeavyLead) b = FilteredFade;
             if (Kind == CutKind.Structure && !piece.IsLead && !(LeadNetworkComplete && GlassBoxOpen >= 1))
                 b = math.min(b, BoxedGlassFade);
             return b;
+        }
+
+        // D08 · HTML: _desenharPeca, b com o filtro; ar, a tolerância do canto (max(W, H)·,012); Oc, quina < 135°.
+        private const double FilteredFade = .25, FilteredCornerFade = .2, CornerTolerance = .012, CornerAngle = 135;
+        private const double GatherRadius = .28, GatherStretch = 1.3, GatherDuration = .38;
+        private const uint GatherSalt = 40503; // a semente do juntar (o HTML usa Date.now)
+
+        /// <summary>D08 · o filtro "Ver só" (HTML: filtro); as peças soltas fora dele ficam esmaecidas e travadas.</summary>
+        public TableFilter Filter { get; private set; }
+
+        /// <summary>
+        /// D08 · liga o filtro, ou desliga se já é ele (HTML: T, as teclas B e K e o "Mostrar todas").
+        /// </summary>
+        public void ToggleFilter(TableFilter filter) => Filter = Filter == filter ? TableFilter.None : filter;
+
+        /// <summary>
+        /// D08 · o botão da borda: sem filtro → borda → cantos → sem filtro (HTML: gw103_cicloBorda).
+        /// </summary>
+        public void CycleBorderFilter() => Filter = Filter == TableFilter.Border ? TableFilter.Corners
+            : Filter == TableFilter.Corners ? TableFilter.None : TableFilter.Border;
+
+        /// <summary>
+        /// D08 · a peça solta está fora do filtro: não se pega nem se junta (HTML: travada).
+        /// </summary>
+        public bool IsLocked(TablePiece piece) => !piece.Placed &&
+            (Filter == TableFilter.Border && !piece.Shape.Border || Filter == TableFilter.Corners && !IsCorner(piece) ||
+             Filter == TableFilter.Lead && !piece.Shape.HeavyLead);
+
+        /// <summary>
+        /// D08 · peça de vidro da borda com um vértice a menos de max(W, H)·,012 de um canto do desenho (HTML: ar).
+        /// </summary>
+        public bool IsCorner(TablePiece piece)
+        {
+            if (_corner.TryGetValue(piece, out var cached)) return cached;
+            var corner = false;
+            if (piece.Shape.Border && !piece.IsLead)
+                foreach (var c in _designCorners)
+                foreach (var path in piece.Shape.Paths)
+                foreach (var v in path)
+                    if (math.abs(v.x - c.x) < _cornerTolerance && math.abs(v.y - c.y) < _cornerTolerance)
+                        corner = true;
+            _corner[piece] = corner;
+            return corner;
+        }
+
+        // HTML: Oc, os vértices da silhueta com ângulo interno menor que 135°.
+        private static double2[] DesignCorners(double2[] silhouette)
+        {
+            var corners = new List<double2>();
+            var o = silhouette.Length;
+            for (var r = 0; r < o; r++)
+            {
+                double2 prev = silhouette[(r - 1 + o) % o], at = silhouette[r], next = silhouette[(r + 1) % o];
+                double2 c = prev - at, l = next - at;
+                double d = math.length(c), m = math.length(l);
+                if (d == 0 || m == 0) continue;
+                var angle = math.acos(math.clamp(math.dot(c, l) / (d * m), -1, 1)) * 180 / math.PI_DBL;
+                if (angle < CornerAngle) corners.Add(at);
+            }
+            return corners.ToArray();
+        }
+
+        /// <summary>
+        /// D08 · junta as peças soltas que não estão travadas nem num bloco num monte na maior faixa livre da esquerda
+        /// (ou na maior de todas) com a câmera como vai ficar: raio de ,28 do menor lado, ±r em x e ±1,3·r em y, em ,38 s,
+        /// empilhadas em ordem sorteada (HTML: juntar → juntarEm). O sorteio usa a semente da mesa e a vez do juntar.
+        /// </summary>
+        public void Gather(TableCamera camera)
+        {
+            var pieces = _pieces.Where(p => !p.Placed && !p.Hidden && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
+                                            p.Cluster == null).ToList();
+            if (pieces.Count == 0) return;
+            var zones = TableScatter.CameraZones(camera, _setup, Kind == CutKind.Structure && GlassBoxOpen < 1,
+                ManualPile);
+            double Area(ScatterZone z) => z.Rect.z * z.Rect.w;
+            var left = zones.Where(z => z.Side < 0).OrderByDescending(Area).ToList();
+            var zone = left.Count > 0 ? left[0] : zones.OrderByDescending(Area).First();
+            var r = zone.Rect;
+            var center = new double2(r.x + r.z / 2, r.y + r.w / 2);
+            var radius = math.min(r.z, r.w) * GatherRadius;
+            _gathers++;
+            var rnd = new CutRandom(_setup.Seed ^ unchecked((uint)_gathers * GatherSalt));
+            foreach (var p in pieces)
+                Move(p, center + new double2(rnd.Between(-radius, radius),
+                    rnd.Between(-radius * GatherStretch, radius * GatherStretch)), GatherDuration, 0);
+            foreach (var p in rnd.Shuffle(pieces.ToList())) p.Z = ++MaxZ;
         }
 
         /// <summary>
@@ -608,7 +704,7 @@ namespace Glasswright.Core.Bench.Table
         {
             TablePiece best = null;
             foreach (var p in _pieces)
-                if (!p.Placed && !p.Hidden && (best == null || p.Z > best.Z) && Contains(p, world))
+                if (!p.Placed && !p.Hidden && !IsLocked(p) && (best == null || p.Z > best.Z) && Contains(p, world))
                     best = p;
             return best;
         }

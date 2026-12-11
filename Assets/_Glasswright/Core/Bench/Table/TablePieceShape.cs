@@ -14,10 +14,11 @@ namespace Glasswright.Core.Bench.Table
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
-            IReadOnlyList<int> neighbors = null, bool border = false, string id = null)
+            IReadOnlyList<int> neighbors = null, bool border = false, string id = null, bool heavyLead = false)
         {
             Id = id;
             Border = border;
+            HeavyLead = heavyLead;
             // HTML: it, area: no vidro a soma de Fa dos polígonos; na tira de chumbo, a caixa bruta · ,2.
             Area = isLead ? rawBounds.z * rawBounds.w * .2 : paths.Sum(HtmlArea);
             Index = index;
@@ -82,6 +83,12 @@ namespace Glasswright.Core.Bench.Table
         public bool Border { get; }
 
         /// <summary>
+        /// D08 · peça de vidro entre as 40% com mais chumbo para o seu tamanho (HTML: chumbo, o filtro "Ver só:
+        /// chumbo"); falso nas tiras, que no HTML não têm o campo.
+        /// </summary>
+        public bool HeavyLead { get; }
+
+        /// <summary>
         /// As peças de vidro vizinhas no desenho, por índice da mesa (HTML: viz, deslocado pelas tiras de chumbo como
         /// em ftq_vizinhas); vazio nas tiras.
         /// </summary>
@@ -110,7 +117,8 @@ namespace Glasswright.Core.Bench.Table
                 var neighbors = new List<int>(p.Traits.Neighbors.Count);
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
-                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id));
+                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id,
+                    heavyLead: p.Traits.HeavyLead));
             }
 
             return shapes;

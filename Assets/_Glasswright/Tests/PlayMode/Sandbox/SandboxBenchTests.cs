@@ -871,6 +871,40 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         }
 
         [UnityTest]
+        public IEnumerator Keys_BorderLeadGatherSpread_UseTheTableTools()
+        {
+            // D08 · HTML: vs, B e K ligam e desligam o filtro "Ver só" na montagem; J junta as soltas fora do filtro
+            // à esquerda; E espalha de novo.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            preview.DirtyPieces = 0;
+            preview.Cut = CutKind.Classic;
+            yield return null;
+            var table = preview.Table;
+
+            yield return Tap(_keyboard.bKey);
+            Assert.AreEqual(TableFilter.Border, table.Filter);
+            var inner = table.Pieces.First(p => !p.Placed && !p.Shape.Border);
+            Assert.AreEqual(.25, table.PieceFade(inner));
+            yield return Tap(_keyboard.kKey);
+            Assert.AreEqual(TableFilter.Lead, table.Filter);
+            yield return Tap(_keyboard.kKey);
+            Assert.AreEqual(TableFilter.None, table.Filter);
+
+            var before = table.Pieces.Where(p => !p.Placed).ToDictionary(p => p, p => p.Position);
+            yield return Tap(_keyboard.jKey);
+            table.FinishMotion();
+            Assert.IsTrue(before.Any(kv => !kv.Key.Position.Equals(kv.Value)), "o juntar mexeu as soltas");
+            var gathered = table.Pieces.Where(p => !p.Placed).Select(p => p.Position.x).Max();
+            Assert.Less(gathered, TableLayout.Board.x, "todas à esquerda do tabuleiro");
+
+            yield return Tap(_keyboard.eKey);
+            table.FinishMotion();
+            Assert.Greater(table.Pieces.Where(p => !p.Placed).Select(p => p.Position.x).Max(), gathered,
+                "o espalhar abriu de novo");
+        }
+
+        [UnityTest]
         public IEnumerator Preview_StructureCut_LeadFirstThenTheGlassBoxOpens()
         {
             // HTML: no corte de estrutura as tiras de chumbo vêm primeiro, sobre os feltros (_feltroSob); o vidro fica
