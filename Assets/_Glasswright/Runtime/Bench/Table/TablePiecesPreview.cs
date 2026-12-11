@@ -142,6 +142,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D08 · a câmera da lupa da mesa.")]
         [SerializeField] private TableMagnifierCamera _magnifierCamera;
 
+        [Tooltip("D08 · a peça contra a luz na tela (implementa IBenchCloseUp).")]
+        [SerializeField] private MonoBehaviour _closeUp;
+
         [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
         [SerializeField, Min(0)] private int _toolLevel = 2;
 
@@ -383,6 +386,7 @@ namespace Glasswright.Bench.Table
                 ShowMats(null);
                 ShowLocator(false);
                 ShowMagnifier(false);
+                ShowCloseUp(false);
                 if (_input != null) _input.Blocked = false;
                 return;
             }
@@ -421,6 +425,7 @@ namespace Glasswright.Bench.Table
             _input.CanMagnify = BenchToolbar.Available(_magnifierAccess, BenchToolbar.MagnifierId, _ownedTools);
             if (_input.MagnifierOn) _pressed.Add(BenchTool.Magnifier);
             ShowMagnifier(_input.MagnifierOn && _input.Assembling);
+            ShowCloseUp(_input.Assembling);
             bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
             bar.SetSelection(SelectionMarks());
             bar.SetReference(ReferenceCard(reference));
@@ -582,6 +587,33 @@ namespace Glasswright.Bench.Table
             var glass = TableMagnifier.GlassOf(piece);
             var label = glass == null ? null : view.Label(glass, FamilyId(TableMagnifier.FamilyOf(piece)));
             view.Show(lens, new Vector2((float)pointer.Value.x, (float)pointer.Value.y), label);
+        }
+
+        // D08 · HTML: ws, a peça I erguida com o desenho aceso, Z = max(2 · cam.z, 220 / O), no ponteiro preso à
+        // tela, e ftq_etiquetaClose. Fora da montagem a peça desce.
+        private void ShowCloseUp(bool assembling)
+        {
+            if (!(_closeUp is IBenchCloseUp view)) return;
+            if (!assembling) _input?.CloseUp.Clear();
+            var piece = _input?.CloseUp.Piece;
+            var thumb = piece != null && _surface != null ? _surface.PileThumb(piece) : default;
+            var pointer = _input?.Pointer;
+            if (thumb.Texture == null || pointer == null || _rig == null)
+            {
+                view.Hide();
+                return;
+            }
+            var z = TableCloseUp.Scale(math.max(thumb.Size.x, thumb.Size.y), _rig.Model.Zoom);
+            var w = thumb.Size.x * z;
+            var h = thumb.Size.y * z;
+            var c = TableCloseUp.Center(pointer.Value, w, h);
+            var glass = TableMagnifier.GlassOf(piece);
+            var label = glass != null && _magnifier is IBenchMagnifier names
+                ? names.Label(glass, FamilyId(TableMagnifier.FamilyOf(piece)))
+                : null;
+            // HTML: rotate((enc ? 0 : rot) · π/2) e verso só solta.
+            view.Show(thumb, new Vector2((float)c.x, (float)c.y), new Vector2((float)w, (float)h),
+                piece.Placed ? 0 : piece.Rotation, !piece.Placed && piece.Back, label);
         }
 
         // HTML: fam, as chaves de FTQ_CORES.
