@@ -210,6 +210,22 @@ MonoBehaviour:
     m_Localized: "Clique em cada jun\xE7\xE3o marcada"
     m_Metadata:
       m_Items: []
+  - m_Id: 2863705578438656
+    m_Localized: Pular polimento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210816
+    m_Localized: "Segure o bot\xE3o e passe o pano sobre o vitral at\xE9 tirar todo o p\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210817
+    m_Localized: vidro limpo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210818
+    m_Localized: "limpo at\xE9 os cantos"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

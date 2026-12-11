@@ -241,6 +241,93 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e00cb5f29fd5094fb62cbcd906d1af4, type: 3}
+--- !u!1001 &351539463
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1752873201953942392, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_Name
+      value: Hud_PolishOverlay
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6589938271820321618, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8451132799551793657, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: _source
+      value: 
+      objectReference: {fileID: 680684098}
+    - target: {fileID: 8451132799551793657, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+      propertyPath: _virtualCursor
+      value: 
+      objectReference: {fileID: 1309221734}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+--- !u!114 &351539464 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8425536910755753760, guid: 9332dfb58df01d049bf61b9494d9b7d3, type: 3}
+  m_PrefabInstance: {fileID: 351539463}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+--- !u!114 &680684098 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7077377372933765430, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+  m_PrefabInstance: {fileID: 1309221730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b737efa98c42a9c40845b210d652f5d5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TablePolishLayer
 --- !u!1001 &690010861
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -358,6 +445,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+      propertyPath: _overlays.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+      propertyPath: '_overlays.Array.data[0]'
+      value: 
+      objectReference: {fileID: 351539464}
     - target: {fileID: 7997230467990919042, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: m_Name
       value: Table
@@ -430,3 +525,4 @@ SceneRoots:
   - {fileID: 690010861}
   - {fileID: 143748906}
   - {fileID: 306492210}
+  - {fileID: 351539463}

@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Geometry;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Framework.Bench;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Rendering;
@@ -18,12 +19,15 @@ namespace Glasswright.Bench.Table
     /// materiais e o renderer ficam no prefab; as texturas e a malha nascem com o polimento.
     /// </summary>
     [DefaultExecutionOrder(120)]
-    public sealed class TablePolishLayer : MonoBehaviour
+    public sealed class TablePolishLayer : MonoBehaviour, IPolishOverlay
     {
         [SerializeField] private MeshFilter _filter;
 
         [Tooltip("O renderer da silhueta, com o material do pó (shader PolishDust).")]
         [SerializeField] private MeshRenderer _renderer;
+
+        [Tooltip("A câmera da mesa, para a interface saber onde está o pó na janela.")]
+        [SerializeField] private TableCameraRig _rig;
 
         [Tooltip("O material que apaga as estampas do pano nas camadas (shader PolishErase).")]
         [SerializeField] private Material _eraseMaterial;
@@ -37,6 +41,7 @@ namespace Glasswright.Bench.Table
         private readonly List<Vector3> _stampCenters = new List<Vector3>();
         private readonly List<int> _stampIndices = new List<int>();
         private TablePolish _polish;
+        private double2 _origin;
         private PolishDust _dust;
         private Mesh _silhouette;
         private Mesh _stamps;
@@ -54,6 +59,27 @@ namespace Glasswright.Bench.Table
 
         /// <summary>O polimento desenhado, ou null.</summary>
         public TablePolish Polish => _polish;
+
+        /// <inheritdoc />
+        public TablePolish LastPolish { get; private set; }
+
+        /// <inheritdoc />
+        public bool IsOverDust(Vector2 screenPixel)
+        {
+            if (_polish == null || _rig == null) return false;
+            var p = new double2(screenPixel.x, screenPixel.y);
+            if (!_rig.Viewport.Contains(p)) return false;
+            var local = _rig.Model.ScreenToWorld(_rig.ToLogical(screenPixel)) - _origin;
+            return local.x >= 0 && local.y >= 0 && local.x <= _dust.Width && local.y <= _dust.Height;
+        }
+
+        /// <inheritdoc />
+        public Vector2 LogicalToScreenPixel(double2 logical)
+        {
+            if (_rig == null) return Vector2.zero;
+            var p = _rig.Viewport.ToPixel(logical);
+            return new Vector2((float)p.x, (float)p.y);
+        }
 
         /// <summary>As estampas do pano já apagadas nas camadas desde que o polimento começou.</summary>
         public int StampsErased => _stampCount;
@@ -73,6 +99,8 @@ namespace Glasswright.Bench.Table
             Hide();
             if (polish == null || _filter == null) return;
             _polish = polish;
+            LastPolish = polish;
+            _origin = boardOrigin;
             _dust = polish.Dust;
             _polish.Brushed += OnBrushed;
             BuildSilhouette(glass, boardOrigin);
@@ -158,9 +186,11 @@ namespace Glasswright.Bench.Table
             _commands ??= new CommandBuffer { name = "PolishErase" };
             _commands.Clear();
             _commands.SetRenderTarget(_layers);
-            // y para baixo, como o tabuleiro: o y = 0 fica na linha de cima da textura.
+            // y para baixo, como o tabuleiro: o y = 0 fica na linha de cima da textura. A matriz vai sem o
+            // GL.GetGPUProjectionMatrix: o SetViewProjectionMatrices já faz a conversão da plataforma, e convertê-la duas
+            // vezes espelhava o pano no y.
             var projection = Matrix4x4.Ortho(0, (float)_dust.Width, (float)_dust.Height, 0, -1, 1);
-            _commands.SetViewProjectionMatrices(Matrix4x4.identity, GL.GetGPUProjectionMatrix(projection, true));
+            _commands.SetViewProjectionMatrices(Matrix4x4.identity, projection);
             _commands.DrawMesh(_stamps, Matrix4x4.identity, _eraseMaterial, 0, 0);
             Graphics.ExecuteCommandBuffer(_commands);
             _stampCount += _stampIndices.Count / 6;

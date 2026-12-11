@@ -12,6 +12,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Glasswright.PlayMode.Tests.Sandbox
 {
@@ -639,6 +640,15 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(layer.GetComponent<MeshRenderer>().enabled, "o pó aparece");
             Assert.Greater(layer.GetComponent<MeshFilter>().sharedMesh.triangles.Length, 0, "a silhueta");
 
+            // A tela do polimento: o botão de pular e a dica, pela Localization (HTML: polir.pular, polir.dica).
+            var overlay = Object.FindAnyObjectByType<PolishOverlayView>();
+            Assert.IsNotNull(overlay, "a cena tem a tela do polimento");
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            yield return null;
+            Assert.AreEqual("Pular polimento", overlay.SkipText);
+            Assert.AreEqual("Segure o botão e passe o pano sobre o vitral até tirar todo o pó.", overlay.HintText);
+
             var cam = _rig.Model;
             cam.FocusBoard(true);
             yield return null;
@@ -660,6 +670,21 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.Greater(dust.Progress, 0, "o aperto tira pó");
             Assert.Greater(layer.StampsErased, 0, "a estampa apagou as camadas");
             Assert.Less(LayerAlpha(layer, center), before, "o pó do meio diminuiu");
+            Release(_mouse.leftButton);
+            yield return null;
+
+            // O pano tira o pó onde passa, não no lugar espelhado: um aperto perto do topo apaga o topo e deixa o pé.
+            var top = new double2(dust.Width / 2, dust.Height * .22);
+            var bottom = new double2(dust.Width / 2, dust.Height * .78);
+            var topBefore = LayerAlpha(layer, top);
+            var bottomBefore = LayerAlpha(layer, bottom);
+            Set(_mouse.position, Pixel(cam.WorldToScreen(origin + top)));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.Less(LayerAlpha(layer, top), topBefore, "o pó do topo diminuiu");
+            Assert.AreEqual(bottomBefore, LayerAlpha(layer, bottom), 1e-3, "o pó do pé ficou");
 
             for (double y = 20; y < dust.Height && !polish.Finished; y += 40)
                 for (double x = 0; x <= dust.Width && !polish.Finished; x += 15)
@@ -675,6 +700,65 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsNull(preview.Polish);
             Assert.IsNull(layer.Polish);
             Assert.IsFalse(layer.GetComponent<MeshRenderer>().enabled, "o pó saiu");
+            yield return null;
+            Assert.IsNull(overlay.SkipText, "o botão sai no fim");
+            Assert.IsNull(overlay.HintText, "a dica sai no fim");
+            Assert.AreEqual(polish.Seal == PolishSeal.Corners ? "limpo até os cantos" : "vidro limpo", overlay.SealText,
+                "o selo de latão do fim (HTML: gwSelo)");
+        }
+
+        [UnityTest]
+        public IEnumerator Preview_Polish_SkipButtonEndsWithoutSealAndKeepsTheDust()
+        {
+            // D07 · HTML: o botão "Pular polimento" chama fim(true): sem o polido e sem o selo; o aperto sobre ele não
+            // pega o pano.
+            yield return LoadScene();
+            var preview = Object.FindAnyObjectByType<TablePiecesPreview>();
+            typeof(TablePiecesPreview).GetField("_automaticSolder",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(preview, true);
+            var table = preview.Table;
+            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            table.FinishMotion();
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (preview.Polish == null && Time.realtimeSinceStartupAsDouble - start < 20) yield return null;
+            var polish = preview.Polish;
+            Assert.IsNotNull(polish, "o polimento começou");
+            var overlay = Object.FindAnyObjectByType<PolishOverlayView>();
+            // Espera o botão ter lugar e tamanho estáveis no painel (o layout do UI Toolkit vem um quadro depois).
+            var bound = Rect.zero;
+            for (var k = 0; k < 60; k++)
+            {
+                yield return null;
+                var b = overlay.SkipButton.worldBound;
+                if (b.width > 0 && b == bound) break;
+                bound = b;
+            }
+            Assert.Greater(bound.width, 0, "o botão tem tamanho");
+
+            Set(_mouse.position, PanelToPixel(overlay.SkipButton, bound.center));
+            yield return null;
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.IsTrue(polish.Finished, "pulou");
+            Assert.IsFalse(polish.Polished);
+            Assert.AreEqual(0, polish.Dust.Progress, 1e-12, "o aperto no botão não passou o pano");
+            Assert.IsTrue(preview.PolishDone);
+            Assert.IsNull(overlay.SkipText);
+            Assert.IsNull(overlay.SealText, "sem selo ao pular");
+        }
+
+        // Do ponto do painel do elemento ao pixel da janela (y para cima), pela escala do painel.
+        private static Vector2 PanelToPixel(VisualElement e, Vector2 panelPoint)
+        {
+            var p0 = RuntimePanelUtils.ScreenToPanel(e.panel, Vector2.zero);
+            var p1 = RuntimePanelUtils.ScreenToPanel(e.panel, new Vector2(100, 100));
+            var scale = (p1 - p0) / 100;
+            var screen = new Vector2((panelPoint.x - p0.x) / scale.x, (panelPoint.y - p0.y) / scale.y);
+            return new Vector2(screen.x, Screen.height - screen.y);
         }
 
         // O alfa da primeira camada do pó no ponto do tabuleiro, lido da textura das camadas.

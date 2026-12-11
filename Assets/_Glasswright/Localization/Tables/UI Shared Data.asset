@@ -207,6 +207,22 @@ MonoBehaviour:
     m_Key: bench.solder.hints.click
     m_Metadata:
       m_Items: []
+  - m_Id: 2863705578438656
+    m_Key: bench.polish.skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210816
+    m_Key: bench.polish.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210817
+    m_Key: bench.polish.seal.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210818
+    m_Key: bench.polish.seal.corners
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -399,6 +399,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TablePieceInput
   _rig: {fileID: 8956547097205977005}
   _cursor: {fileID: 5749191956410586202}
+  _overlays: []
   _point: {fileID: -7062343183234178504, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _press: {fileID: 6070785748809224981, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _rotate: {fileID: 5027236521220798006, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
@@ -527,6 +528,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TablePolishLayer
   _filter: {fileID: 7150583818377906249}
   _renderer: {fileID: 5927707524712120263}
+  _rig: {fileID: 8956547097205977005}
   _eraseMaterial: {fileID: 2100000, guid: 7155224f9fd245b4cb225922db75e8bd, type: 2}
   _fade:
     serializedVersion: 2
