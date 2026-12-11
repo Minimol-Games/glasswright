@@ -148,7 +148,9 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Release(_mouse.leftButton);
             yield return null;
-            expected.Pan(new double2(-40, -30));
+            // O mouse guarda a posição em float: o ponto lógico que o rig lê de volta pode sair a ~1e-5 do pedido
+            // quando a escala da tela não é inteira, então o esperado passa pela mesma ida e volta.
+            expected.Pan(_rig.ToLogical(Pixel(new double2(860, 470))) - _rig.ToLogical(Pixel(new double2(900, 500))));
             AssertTarget(expected, _rig.Model, "arrasto");
         }
 
