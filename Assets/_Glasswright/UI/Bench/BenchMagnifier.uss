@@ -1,0 +1,109 @@
+/* D08 · a lupa da mesa (HTML: Cs e ftq_etiqueta). Tudo em px da tela lógica de 1920 × 1080: o palco é escalado pelo
+   BenchMagnifierView como o da barra de ferramentas. */
+.gw-lupa-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-lupa-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+.gw-escondido {
+    display: none;
+}
+
+/* HTML: arc(x, y, 130), clip, drawImage(…, x − 130, y − 130, 260, 260). */
+.gw-lupa {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    margin-left: -130px;
+    margin-top: -130px;
+}
+
+.gw-lupa__lente {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 130px;
+    overflow: hidden;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* HTML: lineWidth 6, #3A2A20, no raio 130 (metade do traço para fora). */
+.gw-lupa__aro {
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    right: -3px;
+    bottom: -3px;
+    border-radius: 133px;
+    border-width: 6px;
+    border-color: #3A2A20;
+}
+
+/* HTML: lineWidth 2, rgba(255,236,200,.7), no raio 126. */
+.gw-lupa__aro-claro {
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-radius: 127px;
+    border-width: 2px;
+    border-color: rgba(255, 236, 200, 0.7);
+}
+
+/* HTML: ftq_etiqueta: altura 40, largura do texto + 34, giro −0,03 rad, papel #F4E7CB com borda #8A6A3A 1,5 e
+   raio 6, sombra rgba(0,0,0,.45) com desfoque 10 e 3 para baixo (o USS não tem sombra: fica de fora). */
+.gw-lupa-etiqueta {
+    position: absolute;
+    height: 40px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    padding-left: 17px;
+    padding-right: 17px;
+    background-color: #F4E7CB;
+    border-width: 1.5px;
+    border-color: #8A6A3A;
+    border-radius: 6px;
+    rotate: -1.72deg;
+    translate: -50% -50%;
+}
+
+/* HTML: arc(−w/2 + 12, 0, 3,5), #8A6A3A. */
+.gw-lupa-etiqueta__furo {
+    position: absolute;
+    left: 8.5px;
+    top: 15px;
+    width: 7px;
+    height: 7px;
+    border-radius: 3.5px;
+    background-color: #8A6A3A;
+}
+
+/* HTML: 600 21px DM Sans, #3A2410, centrado em (6, 1). O arquivo da fonte tem 500 e 700; o navegador desenha o 600
+   com o 700. */
+.gw-lupa-etiqueta__texto {
+    font-size: 21px;
+    color: #3A2410;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-text-align: middle-center;
+    padding: 0;
+    margin: 0;
+    translate: 6px 1px;
+    white-space: nowrap;
+}

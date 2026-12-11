@@ -4,6 +4,7 @@ using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Framework.Bench;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
@@ -31,6 +32,7 @@ namespace Glasswright.Bench.Table
         private static readonly int PlacedGlowId = Shader.PropertyToID("_PlacedGlow");
         private static readonly int BloomId = Shader.PropertyToID("_Bloom");
         private static readonly int LooseId = Shader.PropertyToID("_Loose");
+        private static readonly int MatsId = Shader.PropertyToID("_Mats");
         private static readonly int SilhouetteId = Shader.PropertyToID("_Silhouette");
         private static readonly int LayersId = Shader.PropertyToID("_Layers");
         private static readonly int SheenId = Shader.PropertyToID("_Sheen");
@@ -51,6 +53,8 @@ namespace Glasswright.Bench.Table
         private static readonly int CompleteRectId = Shader.PropertyToID("_CompleteRect");
         private static readonly int CompleteArtId = Shader.PropertyToID("_CompleteArt");
         private static readonly int CompleteBloomId = Shader.PropertyToID("_CompleteBloom");
+        private static readonly int ReferenceId = Shader.PropertyToID("_Reference");
+        private static readonly int TemplateMaskId = Shader.PropertyToID("_TemplateMask");
         private static readonly int[] FeltIds =
             { Shader.PropertyToID("_Felt0"), Shader.PropertyToID("_Felt1"), Shader.PropertyToID("_Felt2") };
 
@@ -61,6 +65,12 @@ namespace Glasswright.Bench.Table
         [SerializeField] private TableCameraRig _rig;
         [SerializeField] private Renderer _surface;
         [SerializeField] private WindowArtStyle _style;
+
+        [Tooltip("D06 · a camada da solda, por cima da mesa.")]
+        [SerializeField] private TableSolderLayer _solderLayer;
+
+        [Tooltip("D07 · a camada do pó de giz do polimento, por cima da solda.")]
+        [SerializeField] private TablePolishLayer _polishLayer;
 
         [Tooltip("Mesa de luz acesa (HTML: mesa.luz).")]
         [SerializeField] private bool _lit = true;
@@ -91,16 +101,35 @@ namespace Glasswright.Bench.Table
         private double _glassBoxOpen = 1;
         private double _networkShine = -1;
         private RenderTexture _shineMask;
+        private RenderTexture _solderNetwork;
         private int _activeRing = -1;
         private RenderTexture _ringMask;
         private RenderTexture _v10Lead, _v10Frame;
         private double _completeTime = -1;
         private RenderTexture _completeArt, _completeBloom;
+        private bool _referenceOnBoard;
+        private RenderTexture _templateMask, _referenceThumb;
+        private double _referenceThumbK;
+        private bool _referenceThumbLit;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
         private LoosePieceArt _looseArt;
+        private RenderTexture _pileSheet, _pileLeadSheet; // D08 · cópias sRGB das folhas para a grade do monte
+        private LoosePieceArt _pileSheetArt;
         private bool _artDirty, _layersDirty, _looseDirty;
         private bool _renderedLit;
         private double4 _looseView;
+
+        /// <summary>D06 · a camada que desenha a solda por cima da mesa (pode faltar).</summary>
+        public TableSolderLayer SolderLayer => _solderLayer;
+
+        /// <summary>
+        /// D08 · a camada dos tapetes de feltro, do tamanho do canvas, composta antes das peças soltas (HTML:
+        /// _desenharTapetes); null sem tapetes.
+        /// </summary>
+        public Texture Mats { get; set; }
+
+        /// <summary>D07 · a camada que desenha o pó de giz do polimento (pode faltar).</summary>
+        public TablePolishLayer PolishLayer => _polishLayer;
 
         public bool Lit
         {
@@ -188,6 +217,82 @@ namespace Glasswright.Bench.Table
         {
             get => _completeTime;
             set => _completeTime = value;
+        }
+
+        /// <summary>
+        /// D08 · a referência está no tabuleiro (HTML: refModo "mesa"): o vitral inteiro a ,25 por cima da silhueta e, no
+        /// chumbo e na estrutura, o contorno das peças de vidro (pathGabarito).
+        /// </summary>
+        public bool ReferenceOnBoard
+        {
+            get => _referenceOnBoard;
+            set => _referenceOnBoard = value;
+        }
+
+        /// <summary>
+        /// D08 · o desenho do vitral para o cartão da referência em escala <paramref name="k"/>, com a luz da mesa
+        /// (HTML: C5, j1(t, Z·A, mesa.luz)); refeito quando a escala, a luz ou o vitral mudam. Null sem vitral.
+        /// </summary>
+        public Texture ReferenceThumbnail(double k)
+        {
+            if (_glass == null || _style == null) return null;
+            if (_referenceThumb != null && _referenceThumbK == k && _referenceThumbLit == _lit) return _referenceThumb;
+            Free(ref _referenceThumb);
+            _renderer ??= new WindowArtRenderer(_style);
+            _referenceThumb = _renderer.RenderReferenceThumb(_glass, k, _lit);
+            _referenceThumbK = k;
+            _referenceThumbLit = _lit;
+            return _referenceThumb;
+        }
+
+        /// <summary>
+        /// D08 · o desenho da peça para a grade do monte aberto (HTML: z5, o cv da peça com a luz da mesa): o relevo
+        /// das peças soltas, ou a tira de chumbo, numa cópia sRGB da folha. Sem textura enquanto a arte não existe.
+        /// </summary>
+        public PieceThumb PileThumb(TablePiece piece)
+        {
+            if (_glass == null || _pieces == null || _renderer == null || piece == null) return default;
+            var s = PieceSpriteLayout.BoardScale(_glass);
+            RenderTexture sheet;
+            double4 r;
+            Vector2 size;
+            if (piece.IsLead)
+            {
+                if (_leadArt == null) return default;
+                var i = piece.Shape.SourceIndex;
+                r = _leadArt.Slot(i);
+                var l = _leadArt.Layouts[i];
+                size = new Vector2((float)(l.Width * s), (float)(l.Height * s));
+                sheet = _leadArt.Texture;
+                if (_pileLeadSheet == null) _pileLeadSheet = WindowArtRenderer.SrgbCopy(sheet, "PileLeadSheet");
+                return Thumb(_pileLeadSheet, r, size, piece);
+            }
+
+            if (_looseArt == null)
+            {
+                if (_frontLit == null || _frontUnlit == null) return default;
+                _looseArt = _renderer.RenderLooseArt(_frontLit, _frontUnlit, _glass, _pieces, _quality.Current, _lit);
+                _looseDirty = true;
+            }
+            var k = piece.Shape.SourceIndex;
+            r = WindowArtRenderer.ReliefRect(_looseArt, _glass, _pieces[k], k);
+            var sprite = PieceSpriteLayout.For(_glass, _pieces[k], _looseArt.Quality);
+            size = new Vector2((float)(sprite.Width * s), (float)(sprite.Height * s));
+            if (_pileSheet == null || _pileSheetArt != _looseArt)
+            {
+                Free(ref _pileSheet);
+                _pileSheet = WindowArtRenderer.SrgbCopy(_looseArt.Relief, "PileReliefSheet");
+                _pileSheetArt = _looseArt;
+            }
+            return Thumb(_pileSheet, r, size, piece);
+        }
+
+        private static PieceThumb Thumb(RenderTexture sheet, double4 r, Vector2 size, TablePiece piece)
+        {
+            float w = sheet.width, h = sheet.height;
+            // A folha tem y para baixo (canvas); a UV do UI Toolkit, y para cima.
+            var uv = new Rect((float)(r.x / w), (float)(1 - (r.y + r.w) / h), (float)(r.z / w), (float)(r.w / h));
+            return new PieceThumb(sheet, uv, size, piece.Rotation, piece.Back);
         }
 
         /// <summary>Os feltros sob as tiras de chumbo: x, y, largura, altura em px da mesa (HTML: feltros).</summary>
@@ -326,6 +431,7 @@ namespace Glasswright.Bench.Table
                 _props.SetVector(ShineId, Vector4.zero);
                 _props.SetVector(RingsId, Vector4.zero);
                 _props.SetVector(CompleteId, Vector4.zero);
+                _props.SetVector(ReferenceId, Vector4.zero);
                 return;
             }
             var cam = _rig.Model;
@@ -338,7 +444,10 @@ namespace Glasswright.Bench.Table
             _props.SetTexture(SilHaloId, _halo);
             var hasLoose = (_loose.Count > 0 || _glassBoxOpen < 1) && _looseLayer != null;
             if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
-            _props.SetVector(SilhouetteId, new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, 0, 0));
+            var hasMats = Mats != null;
+            if (hasMats) _props.SetTexture(MatsId, Mats);
+            _props.SetVector(SilhouetteId,
+                new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, hasMats ? 1 : 0, 0));
             var shine = _networkShine >= 0 && _networkShine < 1 && _shineMask != null;
             if (shine) _props.SetTexture(ShineMaskId, _shineMask);
             _props.SetVector(ShineId, new Vector4(shine ? 1 : 0, (float)_networkShine, 0, 0));
@@ -371,7 +480,8 @@ namespace Glasswright.Bench.Table
                 : _rig.ReducedMotion ? GlowReduced
                 : GlowBase + GlowSwing * math.sin(Time.unscaledTimeAsDouble * GlowSpeed);
             // O fator do vidro principal (FTQ_FATOR_VIDRO) fica em 1 até o catálogo trazer o vidro_principal.
-            var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, null) : 0;
+            // D05 · o pulso do momento de janela (HTML: v._ftqPulso no gw103_janela).
+            var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, TableWindowMoment.PulseAge(_completeTime)) : 0;
             _props.SetVector(LayersId, new Vector4(1, (float)glow, (float)bloom, _lit ? 1 : 0));
             SetSheen(cam);
         }
@@ -382,17 +492,26 @@ namespace Glasswright.Bench.Table
         {
             var art = TableCompletion.ArtAlpha(_completeTime, _rig.ReducedMotion);
             var bloom = _lit && _completeBloom != null ? TableCompletion.BloomAlpha(TableCompletion.Glow(_completeTime)) : 0;
+            var fit = TableBoardFit.For(_glass);
+            if (_completeArt != null)
+            {
+                _props.SetTexture(CompleteArtId, _completeArt);
+                _props.SetVector(CompleteRectId, new Vector4((float)fit.Origin.x, (float)fit.Origin.y,
+                    (float)(_glass.Width * fit.Scale), (float)(_glass.Height * fit.Scale)));
+            }
+            // D08 · HTML: _desenharFundo com refModo "mesa": o vitral inteiro a ,25 e o pathGabarito.
+            var reference = _referenceOnBoard && _completeArt != null;
+            var template = reference && _templateMask != null;
+            if (template) _props.SetTexture(TemplateMaskId, _templateMask);
+            _props.SetVector(ReferenceId, new Vector4(reference ? (float)TableReference.BoardAlpha : 0,
+                template ? (float)TableReference.TemplateColor.A : 0, 0, 0));
             if (_completeArt == null || art <= 0)
             {
                 _props.SetVector(CompleteId, Vector4.zero);
                 return;
             }
-            var fit = TableBoardFit.For(_glass);
-            _props.SetTexture(CompleteArtId, _completeArt);
             if (bloom > 0) _props.SetTexture(CompleteBloomId, _completeBloom);
             _props.SetVector(CompleteId, new Vector4((float)art, (float)bloom, (float)TableCompletion.BloomPad, 0));
-            _props.SetVector(CompleteRectId, new Vector4((float)fit.Origin.x, (float)fit.Origin.y,
-                (float)(_glass.Width * fit.Scale), (float)(_glass.Height * fit.Scale)));
         }
 
         // HTML: gwBrilhoMesa; cada faixa vai como o deslocamento do centro dela na diagonal do tabuleiro.
@@ -434,10 +553,15 @@ namespace Glasswright.Bench.Table
                 FreeLooseArt();
                 _leadArt?.Dispose();
                 _leadArt = null;
+                Free(ref _pileLeadSheet);
                 Free(ref _shineMask);
                 Free(ref _ringMask);
                 Free(ref _v10Frame);
+                Free(ref _solderNetwork);
+                Free(ref _templateMask);
             }
+            if (_referenceOnBoard && TableReference.HasTemplate(_cut) && _templateMask == null)
+                _templateMask = _renderer.RenderTemplateMask(_glass, _pieces, _quality.Current);
             var v10 = V10Lead.IsActive(_glass, _cut);
             if (v10 && _v10Frame == null)
             {
@@ -448,6 +572,12 @@ namespace Glasswright.Bench.Table
                 _ringMask = _renderer.RenderRingMask(_glass, _pieces, _activeRing, _quality.Current);
             if (_panels != null && _networkShine >= 0 && _networkShine < 1 && _shineMask == null)
                 _shineMask = _renderer.RenderNetworkShineMask(_glass, _panels, _quality.Current);
+            // D06 · o canvas da rede acesa, feito quando a solda chega à luz (HTML: _canvasJuntas, guardado por q).
+            var solder = _solderLayer != null ? _solderLayer.Solder : null;
+            var networkLit = solder != null && (solder.State == SolderState.Light || solder.State == SolderState.End);
+            if (networkLit && _solderNetwork == null)
+                _solderNetwork = _renderer.RenderSolderNetwork(_glass, _quality.Current);
+            if (_solderLayer != null) _solderLayer.SetNetwork(networkLit ? _solderNetwork : null, _quality.Current);
             if (_panels != null && _leadArt == null)
             {
                 _leadArt = _renderer.RenderLeadArt(_glass, _panels, _quality.Current);
@@ -481,14 +611,15 @@ namespace Glasswright.Bench.Table
                 FreeLooseArt();
                 FreeCompletion();
             }
-            if (_completeTime >= 0 && _completeArt == null)
+            if ((_completeTime >= 0 || _referenceOnBoard) && _completeArt == null)
             {
-                // HTML: j1(v, d5(v, s·q), luz) e _florescer.
+                // HTML: j1(v, d5(v, s·q), luz), o mesmo desenho da referência no tabuleiro (j1(v, s·q, luz)).
                 var fit = TableBoardFit.For(_glass);
                 _completeArt = _renderer.Render(_glass,
                     WindowArtRenderer.ClampScale(_glass, fit.Scale * _quality.Current), lit);
-                if (lit) _completeBloom = _renderer.RenderCompletionBloom(_glass, true);
             }
+            if (_completeTime >= 0 && lit && _completeBloom == null)
+                _completeBloom = _renderer.RenderCompletionBloom(_glass, true);
             _renderedLit = lit;
             RenderLoose();
         }
@@ -552,6 +683,8 @@ namespace Glasswright.Bench.Table
         {
             _looseArt?.Dispose();
             _looseArt = null;
+            Free(ref _pileSheet);
+            _pileSheetArt = null;
             _looseDirty = true;
         }
 
@@ -567,12 +700,17 @@ namespace Glasswright.Bench.Table
             Free(ref _looseLayer);
             Free(ref _leadLayer);
             Free(ref _shineMask);
+            Free(ref _solderNetwork);
+            if (_solderLayer != null) _solderLayer.SetNetwork(null, 1);
             Free(ref _ringMask);
             Free(ref _v10Lead);
             Free(ref _v10Frame);
+            Free(ref _templateMask);
+            Free(ref _referenceThumb);
             FreeCompletion();
             _leadArt?.Dispose();
             _leadArt = null;
+            Free(ref _pileLeadSheet);
             FreeLooseArt();
             _artDirty = true;
             _layersDirty = true;

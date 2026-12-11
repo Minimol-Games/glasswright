@@ -30,7 +30,7 @@ namespace Glasswright.Persistence.Tests.Support
                 case IDictionary d:
                 {
                     var obj = new JObject();
-                    foreach (DictionaryEntry kv in d) obj.Add((string)kv.Key, Of(kv.Value));
+                    foreach (DictionaryEntry kv in d) obj.Add(kv.Key.ToString(), Of(kv.Value));
                     return obj;
                 }
                 case IEnumerable items:

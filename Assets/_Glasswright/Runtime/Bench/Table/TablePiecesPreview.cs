@@ -1,8 +1,14 @@
+using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench;
+using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
+using Glasswright.Core.State;
+using Glasswright.Framework.Bench;
 using Glasswright.Framework.Content;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Glasswright.Bench.Table
@@ -14,6 +20,17 @@ namespace Glasswright.Bench.Table
     /// (clássico, com as peças figurativas do <see cref="FigureCatalog"/> quando a opção está ligada, radial ou
     /// chumbo ou estrutura: as tiras de chumbo primeiro, nos feltros, e o vidro na caixa, que abre depois que a rede
     /// fecha).
+    /// D06 · a mesa completa passa a soldar depois do momento de janela (<see cref="TableSolder.Due"/>), com o
+    /// ferro no input (<see cref="TablePieceInput.SetSolder"/>) e o desenho na camada da solda da superfície
+    /// (<see cref="TableSolderLayer"/>).
+    /// D07 · no fim da solda (<see cref="TableSolder.Ended"/>, HTML: aoFim) vem o polimento, se a opção não pula:
+    /// o pó de giz com os pontos da solda, o pano no input (<see cref="TablePieceInput.SetPolish"/>) e o desenho na
+    /// camada do pó (<see cref="TablePolishLayer"/>); depois dele a mesa seguiria para o cs, que ainda não entrou.
+    /// D02 · nos desenhos da v10 no corte de chumbo, a mesa de corte abre por cima da bancada na primeira vez
+    /// (<see cref="BenchCutting.Start"/>), com a entrada da bancada desligada até ela sumir; no fim, as folhas
+    /// escolhidas pintam o vitral (<see cref="SheetOptions.Apply"/>) e as peças vão aos montes por cor nas laterais
+    /// (<see cref="BenchTable.LayoutCutPiles"/>). A encomenda da cena de teste é um <see cref="BenchOrderRecord"/> na
+    /// memória (<see cref="Record"/>).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -72,15 +89,147 @@ namespace Glasswright.Bench.Table
         [Tooltip("Ferramenta Pano macio: pano maior (40 px) e a varrida rápida (HTML: f.panoMacio()).")]
         [SerializeField] private bool _softCloth;
 
+        [Tooltip("Solda curta: 5 juntas-chave (HTML: curto, flags.primeiraSolda).")]
+        [SerializeField] private bool _shortSolder = true;
+
+        [Tooltip("Solda automática: a mesa fecha uma junta a cada ,5 s (HTML: oficio.solda \"automatica\").")]
+        [SerializeField] private bool _automaticSolder;
+
+        [Tooltip("Tutorial da primeira solda: volta mais lenta e faixa larga até a primeira gota (HTML: !flags.gwSoldaTut).")]
+        [SerializeField] private bool _solderTutorial;
+
+        [Tooltip("Tempo dos gestos da solda (HTML: acesso.tempo_gestos).")]
+        [SerializeField] private GestureTime _gestureTime = GestureTime.Normal;
+
+        [Tooltip("Polimento depois da solda (HTML: oficio.polimento): à mão, a casa passa o pano em 1,7 s, ou pular.")]
+        [SerializeField] private PolishMode _polishMode = PolishMode.Gesture;
+
         [Tooltip("Semente da encomenda: sorteia o restauro parcial e as sujas (HTML: semente).")]
         [SerializeField, Min(0)] private int _orderSeed = 7;
 
+        [Header("D02 · mesa de corte")]
+        [Tooltip("A tela da mesa de corte (implementa ICuttingScreen).")]
+        [SerializeField] private MonoBehaviour _cuttingScreen;
+
+        [Tooltip("A entrada da câmera da mesa, desligada enquanto a mesa de corte está aberta.")]
+        [SerializeField] private TableCameraInput _cameraInput;
+
+        [Tooltip("O cursor do gamepad da mesa, desligado enquanto a mesa de corte está aberta.")]
+        [SerializeField] private TableGamepadCursor _gamepadCursor;
+
+        [Tooltip("HTML: oficio.corte \"automatica\": a casa corta e as peças vão direto aos montes.")]
+        [SerializeField] private bool _houseCuts;
+
+        [Tooltip("A10 · movimento reduzido na mesa de corte.")]
+        [SerializeField] private bool _cuttingReducedMotion;
+
+        [Tooltip("A10 · movimento reduzido no pulso do localizador e do brilho da última peça (HTML: R.movReduzido).")]
+        [SerializeField] private bool _toolsReducedMotion;
+
+        [Header("D08 · barra de ferramentas")]
+        [Tooltip("A barra de ferramentas e o Estojo (implementa IBenchToolbar).")]
+        [SerializeField] private MonoBehaviour _toolbar;
+
+        [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
+        [SerializeField] private MonoBehaviour _piles;
+
+        [Tooltip("D08 · os tapetes de feltro dos montes (implementa IBenchMats), compostos por baixo das peças soltas.")]
+        [SerializeField] private MonoBehaviour _mats;
+
+        [Tooltip("D08 · a lupa na tela (implementa IBenchMagnifier).")]
+        [SerializeField] private MonoBehaviour _magnifier;
+
+        [Tooltip("D08 · a câmera da lupa da mesa.")]
+        [SerializeField] private TableMagnifierCamera _magnifierCamera;
+
+        [Tooltip("D08 · a peça contra a luz na tela (implementa IBenchCloseUp).")]
+        [SerializeField] private MonoBehaviour _closeUp;
+
+        [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
+        [SerializeField, Min(0)] private int _toolLevel = 2;
+
+        [Tooltip("Ferramentas compradas na Glass Co. (L01–L05; HTML: f.tem).")]
+        [SerializeField] private string[] _ownedTools = new string[0];
+
+        [Tooltip("Compradas que chegam no pacote de amanhã (HTML: de.pacote).")]
+        [SerializeField] private string[] _packageTools = new string[0];
+
+        [Tooltip("HTML: mesa.localizador (\"comprado\" fora dos presets).")]
+        [SerializeField] private ToolAccess _locatorAccess = ToolAccess.Bought;
+
+        [Tooltip("HTML: mesa.lupa (\"comprada\" fora dos presets).")]
+        [SerializeField] private ToolAccess _magnifierAccess = ToolAccess.Bought;
+
+        [Tooltip("HTML: mesa.bandejas: Montes pela cor (L01) e pela forma (L02) ligados sempre, comprados ou nunca.")]
+        [SerializeField] private ToolAccess _pileHelpAccess = ToolAccess.Bought;
+
+        [Tooltip("A mesa é do preset Aconchego (HTML: f.s.presetBase === \"aconchego\"): mostra \"Arrumar a mesa\". " +
+                 "Fica aqui até as opções da mesa (D09/E11).")]
+        [SerializeField] private bool _cozyPreset;
+
+        [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
+        [SerializeField] private ReferenceMode _reference = ReferenceMode.Window;
+
+        [Tooltip("Preços da Glass Co. até o conteúdo do jogo entrar na bancada (HTML: FERR).")]
+        [SerializeField] private ToolPrice[] _toolPrices =
+        {
+            new ToolPrice("L01", 110), new ToolPrice("L02", 90), new ToolPrice("L03", 150), new ToolPrice("L04", 80),
+            new ToolPrice("L05", 60),
+        };
+
+        private readonly List<BenchTool> _pressed = new List<BenchTool>();
+        private readonly PilesPanel _pilesPanel = new PilesPanel();
+        private readonly List<PileRow> _pileRowPool = new List<PileRow>();
+        private readonly Dictionary<TablePile, PileRow> _pileRows = new Dictionary<TablePile, PileRow>();
+        private bool _wasAssembling;
+        private readonly List<MatView> _matViews = new List<MatView>();
+        private readonly LocatorMarks _locatorMarks = new LocatorMarks();
+        private TablePiece _locatorPiece;
+        private double2[][] _locatorPath;
+        private Vector2[][] _locatorCanvas;
+        private readonly SelectionMarks _marks = new SelectionMarks();
+        private readonly ReferenceCard _referenceCard = new ReferenceCard();
+
         private BenchTable _table;
         private TableCleaning _cleaning;
+        private TableSolder _solder;
+        private TablePolish _polish;
+        private bool _windowFramed;
+        private StainedGlass _glass;
+        private BenchCut _benchCut;
+        private CuttingTable _cutting;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
         public BenchTable Table => _table;
+
+        /// <summary>O vitral da mesa aberta, ou null.</summary>
+        public StainedGlass Glass => _glass;
+
+        /// <summary>D02 · a encomenda da mesa: as folhas e o cortado (HTML: E.folhas, E.cortado).</summary>
+        public BenchOrderRecord Record { get; set; } = new BenchOrderRecord();
+
+        /// <summary>D02 · a mesa de corte aberta por cima da bancada, ou null.</summary>
+        public CuttingTable Cutting => _cutting;
+
+        /// <summary>Id do vitral; trocar abre a mesa de novo, com uma encomenda nova.</summary>
+        public string WindowId
+        {
+            get => _windowId;
+            set
+            {
+                _windowId = value;
+                Record = new BenchOrderRecord();
+                Show();
+            }
+        }
+
+        /// <summary>D02 · a casa corta sozinha (HTML: oficio.corte); vale ao abrir a mesa.</summary>
+        public bool HouseCuts
+        {
+            get => _houseCuts;
+            set => _houseCuts = value;
+        }
 
         /// <summary>D03 · quantas peças chegam sujas; trocar abre a mesa de novo.</summary>
         public int DirtyPieces
@@ -93,6 +242,21 @@ namespace Glasswright.Bench.Table
             }
         }
 
+        /// <summary>D06 · a solda da mesa aberta, depois que ela fica completa; null antes.</summary>
+        public TableSolder Solder => _solder;
+
+        /// <summary>
+        /// D05 · o momento de janela está em curso (<see cref="TableWindowMoment.Active"/>): a interface da mesa fica
+        /// escondida.
+        /// </summary>
+        public bool WindowMoment => _table != null && TableWindowMoment.Active(_table.CompleteTime);
+
+        /// <summary>D07 · o polimento da mesa, depois da solda; null antes e depois de sair.</summary>
+        public TablePolish Polish => _polish;
+
+        /// <summary>D07 · o polimento acabou e o pó saiu: a mesa seguiria para o cs (HTML: seguir).</summary>
+        public bool PolishDone { get; private set; }
+
         /// <summary>D03 · a etapa de preparar e o pano da mesa aberta, ou null.</summary>
         public TableCleaning Cleaning => _cleaning;
 
@@ -103,6 +267,7 @@ namespace Glasswright.Bench.Table
             set
             {
                 _cut = value;
+                Record = new BenchOrderRecord();
                 Show();
             }
         }
@@ -112,12 +277,463 @@ namespace Glasswright.Bench.Table
         private void OnEnable()
         {
             if (_input != null) _input.Changed += Sync;
+            if (_piles is IBenchPiles piles)
+            {
+                piles.Command += OnPileCommand;
+                piles.PieceTaken += OnPieceTaken;
+                if (_input != null) _input.Piles = piles;
+            }
+            if (_toolbar is IBenchToolbar bar)
+            {
+                bar.ToolClicked += OnToolClicked;
+                bar.ShowAll += OnShowAll;
+                bar.SelectionCommand += OnSelectionCommand;
+            }
         }
 
         private void OnDisable()
         {
             if (_input != null) _input.Changed -= Sync;
+            if (_piles is IBenchPiles piles)
+            {
+                piles.Command -= OnPileCommand;
+                piles.PieceTaken -= OnPieceTaken;
+            }
+            if (_toolbar is IBenchToolbar bar)
+            {
+                bar.ToolClicked -= OnToolClicked;
+                bar.ShowAll -= OnShowAll;
+                bar.SelectionCommand -= OnSelectionCommand;
+            }
         }
+
+        private void OnToolClicked(BenchTool tool) => _input?.UseTool(tool);
+
+        private void OnShowAll() => _input?.ShowAllPieces();
+
+        private void OnPileCommand(PileCommand command) => _input?.PileCommand(command);
+
+        private void OnPieceTaken(int piece, Vector2 pixel, bool byPad) => _input?.TakeFromPile(piece, pixel, byPad);
+
+        // D08 · HTML: t06-sel-espalhar, t06-sel-juntar e o ✕ da barra da seleção.
+        private void OnSelectionCommand(SelectionCommand command)
+        {
+            if (_input == null) return;
+            switch (command)
+            {
+                case SelectionCommand.SpreadHere:
+                    _input.SpreadSelectionHere();
+                    break;
+                case SelectionCommand.GatherHere:
+                    _input.GatherSelectionHere();
+                    break;
+                case SelectionCommand.NewPile:
+                    _input.NewPileFromSelection();
+                    break;
+                default:
+                    _input.ClearSelection();
+                    break;
+            }
+        }
+
+        /// <summary>D08 · as ferramentas da Glass Co. compradas (L01–L05), para a cena de teste e os testes.</summary>
+        public string[] OwnedTools
+        {
+            get => _ownedTools;
+            set => _ownedTools = value ?? new string[0];
+        }
+
+        /// <summary>D08 · a mesa do preset Aconchego, que mostra "Arrumar a mesa" (para a cena de teste e os testes).</summary>
+        public bool CozyPreset
+        {
+            get => _cozyPreset;
+            set => _cozyPreset = value;
+        }
+
+        /// <summary>D08 · a opção da referência (HTML: mesa.referencia); trocar abre a mesa de novo.</summary>
+        public ReferenceMode Reference
+        {
+            get => _reference;
+            set
+            {
+                _reference = value;
+                Show();
+            }
+        }
+
+        /// <summary>D08 · o nível de bancada que libera as ferramentas (HTML: de.ferrNiv).</summary>
+        public int ToolLevel
+        {
+            get => _toolLevel;
+            set => _toolLevel = value;
+        }
+
+        // D08 · HTML: R1 e N1, os botões da barra e os apertados; a barra some com a mesa de corte e no momento de
+        // janela. Os montes ficam fora até a sua fatia.
+        private void UpdateToolbar()
+        {
+            // D08 · a referência na mesa (HTML: refModo): o desenho no tabuleiro e a margem da mesa grande.
+            var reference = _table?.Reference;
+            if (_surface != null) _surface.ReferenceOnBoard = reference != null && reference.OnBoard;
+            if (_rig != null) _rig.Model.ReferenceWindowOpen = reference != null && reference.WindowOpen;
+            if (!(_toolbar is IBenchToolbar bar)) return;
+            if (_table == null || _cutting != null || WindowMoment || _input == null)
+            {
+                bar.Show(null, null);
+                bar.SetSelection(null);
+                bar.SetReference(null);
+                (_piles as IBenchPiles)?.Show(null);
+                ShowMats(null);
+                ShowLocator(false);
+                ShowMagnifier(false);
+                ShowCloseUp(false);
+                if (_input != null) _input.Blocked = false;
+                return;
+            }
+            _input.Blocked = bar.KitOpen;
+
+            var setup = new BenchToolbarSetup
+            {
+                Level = _toolLevel,
+                ReferenceOn = reference.ButtonVisible,
+                Locator = _locatorAccess,
+                Magnifier = _magnifierAccess,
+                Cleaning = _input.HasDirt,
+                Owned = _ownedTools,
+                Package = _packageTools,
+                Price = id =>
+                {
+                    foreach (var p in _toolPrices)
+                        if (p.Id == id)
+                            return p.Price;
+                    return 0;
+                },
+            };
+            var buttons = BenchToolbar.Buttons(setup).Where(b => b.Locked || Ported(b.Tool)).ToList();
+            bar.Show(buttons, BenchToolbar.Kit(setup));
+
+            _pressed.Clear();
+            if (_table.Filter == TableFilter.Border || _table.Filter == TableFilter.Corners)
+                _pressed.Add(BenchTool.Border);
+            if (_table.Filter == TableFilter.Lead) _pressed.Add(BenchTool.Lead);
+            if (_input.ClothOn) _pressed.Add(BenchTool.Cloth);
+            if (reference.Pressed) _pressed.Add(BenchTool.Reference);
+            UpdatePiles();
+            if (_input.PilesShown) _pressed.Add(BenchTool.Piles);
+            UpdateLocator();
+            if (_table.Locator.Piece != null) _pressed.Add(BenchTool.Locator);
+            _input.CanMagnify = BenchToolbar.Available(_magnifierAccess, BenchToolbar.MagnifierId, _ownedTools);
+            if (_input.MagnifierOn) _pressed.Add(BenchTool.Magnifier);
+            ShowMagnifier(_input.MagnifierOn && _input.Assembling);
+            ShowCloseUp(_input.Assembling);
+            bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
+            bar.SetSelection(SelectionMarks());
+            bar.SetReference(ReferenceCard(reference));
+        }
+
+        // D08 · HTML: gwRCr e C5, o canto e o cartão, só na montagem; o desenho com a luz da mesa em Z · min(2, pxr).
+        private ReferenceCard ReferenceCard(TableReference reference)
+        {
+            var assembling = _input.Assembling;
+            var c = _referenceCard;
+            c.Corner = reference.CornerVisible(assembling);
+            c.Frame = reference.CornerFrame(assembling);
+            c.Shown = reference.Pressed;
+            c.Card = reference.CardVisible(assembling);
+            c.Art = null;
+            var glass = _surface != null ? _surface.Glass : null;
+            if (c.Card && glass != null && _rig != null)
+            {
+                var scale = TableReference.ThumbScale(glass.Width, glass.Height) * math.min(2, _rig.PixelRatio);
+                c.Art = _surface.ReferenceThumbnail(scale);
+                var r = TableReference.ThumbRect(glass.Width, glass.Height);
+                c.ArtRect = new Rect((float)r.x, (float)r.y, (float)r.z, (float)r.w);
+            }
+            return c;
+        }
+
+        // D08 · HTML: o desenho do canvas com G, t2 e selecao: a caixa de cada selecionada na tela, o retângulo e o
+        // laço em curso; e as, a barra com 2 ou mais.
+        private SelectionMarks SelectionMarks()
+        {
+            _marks.Clear();
+            if (_rig == null) return _marks;
+            var cam = _rig.Model;
+            // D08 · HTML: a prévia das sugestões, até 400 peças do grupo que não estão num monte.
+            if ((_piles as IBenchPiles)?.SuggestionPreview is PileSuggestionGroup group && _input.Suggestions != null)
+            {
+                var shown = 0;
+                foreach (var p in _input.Suggestions.Preview(group))
+                {
+                    if (p.Pile != null) continue;
+                    if (++shown > 400) break;
+                    var b = TableScatter.PieceBox(p, _table.BoardScale, p.Position);
+                    var a = cam.WorldToScreen(b.xy);
+                    var c = cam.WorldToScreen(b.xy + b.zw);
+                    _marks.Hints.Add(Rect.MinMaxRect((float)a.x, (float)a.y, (float)c.x, (float)c.y));
+                }
+            }
+            var selection = _input.Selection;
+            if (selection == null) return _marks;
+            foreach (var p in selection.Pieces)
+            {
+                var b = TableScatter.PieceBox(p, _table.BoardScale, p.Position);
+                var a = cam.WorldToScreen(b.xy);
+                var c = cam.WorldToScreen(b.xy + b.zw);
+                _marks.Boxes.Add(Rect.MinMaxRect((float)a.x, (float)a.y, (float)c.x, (float)c.y));
+            }
+            if (_input.Marquee is var (from, to))
+            {
+                var lo = math.min(from, to);
+                var hi = math.max(from, to);
+                _marks.Marquee = Rect.MinMaxRect((float)lo.x, (float)lo.y, (float)hi.x, (float)hi.y);
+            }
+            foreach (var q in _input.Lasso) _marks.Lasso.Add(new Vector2((float)q.x, (float)q.y));
+            _marks.Count = selection.Count;
+            _marks.ShowBar = _input.SelectionBarVisible;
+            return _marks;
+        }
+
+        // D08 · HTML: entrar, ao chegar à montagem o trilho aparece se há peças guardadas; n1 e ca, fora da solda e do
+        // polimento. O painel é refeito a cada quadro sem alocar: as linhas são reaproveitadas.
+        private void UpdatePiles()
+        {
+            var assembling = _input.Assembling;
+            if (assembling && !_wasAssembling && _table.Piles.Stored > 0) _input.PilesShown = true;
+            _wasAssembling = assembling;
+            var view = _piles as IBenchPiles;
+            if (view == null && !(_mats is IBenchMats)) return;
+
+            var panel = _pilesPanel;
+            panel.Rows.Clear();
+            _pileRows.Clear();
+            var all = _table.Piles.All;
+            for (var i = 0; i < all.Count; i++)
+            {
+                if (_pileRowPool.Count <= i) _pileRowPool.Add(new PileRow());
+                var row = _pileRowPool[i];
+                var pile = all[i];
+                row.Id = pile.Id;
+                row.Name = pile.Name;
+                row.Base = pile.Base;
+                row.Swatch = pile.Swatch;
+                row.Pattern = pile.Pattern;
+                row.HasMat = pile.Mat != null;
+                row.OnMat = 0;
+                row.Pieces.Clear();
+                panel.Rows.Add(row);
+                _pileRows[pile] = row;
+            }
+            var stored = 0;
+            var pieces = _table.Pieces;
+            for (var i = 0; i < pieces.Count; i++)
+            {
+                var p = pieces[i];
+                if (p.Pile != null && !p.Placed && _pileRows.TryGetValue(p.Pile, out var row))
+                {
+                    row.Pieces.Add(i);
+                    stored++;
+                }
+                else if (!p.Placed && !p.Held && !p.OffTable && _table.Piles.MatOf(p) is TablePile mat &&
+                         _pileRows.TryGetValue(mat, out var onMat))
+                    onMat.OnMat++;
+            }
+            panel.Stored = stored;
+            // D08 · HTML: ajuda(), Montes pela cor (L01) e pela forma (L02); "Arrumar a mesa" só no Aconchego.
+            _input.SuggestByColor = BenchToolbar.Available(_pileHelpAccess, "L01", _ownedTools);
+            _input.SuggestByShape = BenchToolbar.Available(_pileHelpAccess, "L02", _ownedTools);
+            panel.CanSuggest = _input.SuggestByColor || _input.SuggestByShape;
+            panel.CanTidy = _input.SuggestByColor && _cozyPreset;
+            panel.Lit = _surface != null && _surface.Lit;
+            panel.Thumb ??= i => _surface != null && _table != null && i < _table.Pieces.Count
+                ? _surface.PileThumb(_table.Pieces[i])
+                : default;
+            view?.Remember(panel);
+            ShowMats(panel);
+            if (view == null) return;
+            if (!_input.PilesShown || _solder != null || _polish != null)
+            {
+                _input.CloseSuggestions();
+                view.Show(null);
+                return;
+            }
+            view.Show(panel);
+        }
+
+        // D08 · HTML: k2 e o passo da mesa. Sem o localizador à mão (a opção ou a compra), ele se apaga; o pulso anda
+        // com a mesa (atualizar, loc.t += dt).
+        private void UpdateLocator()
+        {
+            var on = BenchToolbar.Available(_locatorAccess, BenchToolbar.LocatorId, _ownedTools);
+            _input.CanLocate = on;
+            if (!on) _table.Locator.Clear();
+            _table.Locator.Advance(Time.deltaTime);
+            ShowLocator(on);
+        }
+
+        // D08 · HTML: Cs, com w e f.disponivel("lupa") e S === "montar", e ftq_etiquetaLupa: a mesa aumentada em volta do
+        // ponteiro e a etiqueta do vidro da peça sob ele (encaixada ou solta).
+        private void ShowMagnifier(bool on)
+        {
+            if (!(_magnifier is IBenchMagnifier view)) return;
+            var pointer = on && _input != null ? _input.Pointer : null;
+            var lens = _magnifierCamera != null ? _magnifierCamera.Render(pointer) : null;
+            if (lens == null || pointer == null)
+            {
+                view.Show(null, Vector2.zero, null);
+                return;
+            }
+            var piece = TableMagnifier.PieceUnder(_table, _rig.Model.ScreenToWorld(pointer.Value));
+            var glass = TableMagnifier.GlassOf(piece);
+            var label = glass == null ? null : view.Label(glass, FamilyId(TableMagnifier.FamilyOf(piece)));
+            view.Show(lens, new Vector2((float)pointer.Value.x, (float)pointer.Value.y), label);
+        }
+
+        // D08 · HTML: ws, a peça I erguida com o desenho aceso, Z = max(2 · cam.z, 220 / O), no ponteiro preso à
+        // tela, e ftq_etiquetaClose. Fora da montagem a peça desce.
+        private void ShowCloseUp(bool assembling)
+        {
+            if (!(_closeUp is IBenchCloseUp view)) return;
+            if (!assembling) _input?.CloseUp.Clear();
+            var piece = _input?.CloseUp.Piece;
+            var thumb = piece != null && _surface != null ? _surface.PileThumb(piece) : default;
+            var pointer = _input?.Pointer;
+            if (thumb.Texture == null || pointer == null || _rig == null)
+            {
+                view.Hide();
+                return;
+            }
+            var z = TableCloseUp.Scale(math.max(thumb.Size.x, thumb.Size.y), _rig.Model.Zoom);
+            var w = thumb.Size.x * z;
+            var h = thumb.Size.y * z;
+            var c = TableCloseUp.Center(pointer.Value, w, h);
+            var glass = TableMagnifier.GlassOf(piece);
+            var label = glass != null && _magnifier is IBenchMagnifier names
+                ? names.Label(glass, FamilyId(TableMagnifier.FamilyOf(piece)))
+                : null;
+            // HTML: rotate((enc ? 0 : rot) · π/2) e verso só solta.
+            view.Show(thumb, new Vector2((float)c.x, (float)c.y), new Vector2((float)w, (float)h),
+                piece.Placed ? 0 : piece.Rotation, !piece.Placed && piece.Back, label);
+        }
+
+        // HTML: fam, as chaves de FTQ_CORES.
+        private static string FamilyId(ColorFamily? family) => family switch
+        {
+            ColorFamily.Reds => "vermelhos",
+            ColorFamily.Yellows => "amarelos",
+            ColorFamily.Greens => "verdes",
+            ColorFamily.Blues => "azuis",
+            ColorFamily.Purples => "roxos",
+            ColorFamily.Neutrals => "neutros",
+            _ => null,
+        };
+
+        // D08 · HTML: desenhar, o brilho de ultimaPeca e o _desenharLocalizador, logo antes dos tapetes e com a câmera.
+        // O brilho vem só na montagem com o localizador, quando falta uma peça fora da mão; guardada num monte, o HTML
+        // pisca o monte (fica para depois, Docs/desvios.md).
+        private void ShowLocator(bool on)
+        {
+            if (!(_mats is IBenchMats mats)) return;
+            var m = _locatorMarks;
+            m.Clear();
+            if (on && _table != null && _rig != null && _input != null && _input.Assembling && _table.CompleteTime < 0)
+            {
+                var cam = _rig.Model;
+                var z = (float)cam.Zoom;
+                var last = TableLocator.LastPiece(_table);
+                if (last != null && !last.OffTable)
+                {
+                    var h = TableLocator.LastPulse(Time.time, _toolsReducedMotion);
+                    m.HasLast = true;
+                    m.LastCenter = CanvasPoint(last.Position, cam);
+                    m.LastRadius = (float)(TableLocator.Radius(_table, last) * TableLocator.LastRadiusFactor) * z;
+                    m.LastFill = Rgba(TableLocator.StrokeRgb, TableLocator.LastFillAlpha(h));
+                    m.LastStroke = Rgba(TableLocator.LastStrokeRgb, TableLocator.LastStrokeAlpha(h));
+                    m.LastWidth = (float)TableLocator.RegionWidth * z;
+                }
+                var loc = _table.Locator;
+                if (loc.Piece != null && loc.Step > 0)
+                {
+                    var r = loc.Pulse(_toolsReducedMotion);
+                    if (loc.Step < 3)
+                    {
+                        m.HasRegion = true;
+                        m.Region = Canvas(loc.Region(), cam);
+                        m.RegionRadius = (float)TableLocator.RegionRadius * z;
+                        m.RegionWidth = (float)TableLocator.RegionWidth * z;
+                        m.RegionFill = Rgba(TableLocator.FillRgb, TableLocator.FillAlpha(r));
+                        m.RegionStroke = Rgba(TableLocator.StrokeRgb, TableLocator.StrokeAlpha(r));
+                    }
+                    else
+                    {
+                        if (_locatorPiece != loc.Piece)
+                        {
+                            _locatorPiece = loc.Piece;
+                            _locatorPath = TableLocator.TargetPath(_table, loc.Piece);
+                            _locatorCanvas = _locatorPath.Select(line => new Vector2[line.Length]).ToArray();
+                        }
+                        for (var i = 0; i < _locatorPath.Length; i++)
+                        {
+                            var line = _locatorPath[i];
+                            var pts = _locatorCanvas[i];
+                            for (var k = 0; k < line.Length; k++) pts[k] = CanvasPoint(line[k], cam);
+                            m.Outline.Add(pts);
+                        }
+                        m.OutlineClosed = !loc.Piece.IsLead;
+                        var w = TableLocator.GlowWidth(r);
+                        var a = TableLocator.GlowAlpha(r);
+                        foreach (var layer in TableLocator.GlowLayers)
+                            m.OutlineLayers.Add(((float)(w * layer.x) * z,
+                                Rgba(TableLocator.StrokeRgb, a * layer.y)));
+                    }
+                }
+            }
+            mats.ShowLocator(m, (float)(_rig != null ? _rig.PixelRatio : 1));
+            if (_surface != null) _surface.Mats = mats.Layer;
+        }
+
+        private static Vector2 CanvasPoint(double2 world, TableCamera cam) =>
+            new Vector2((float)(world.x * cam.Zoom + cam.X), (float)(world.y * cam.Zoom + cam.Y));
+
+        private static Color Rgba(int3 rgb, double alpha) =>
+            new Color(rgb.x / 255f, rgb.y / 255f, rgb.z / 255f, (float)alpha);
+
+        // D08 · HTML: _desenharTapetes, depois das camadas e antes das soltas, fora com o vitral completo. A aba usa a
+        // largura do nome que a view mediu (HTML: _largAlca).
+        private void ShowMats(PilesPanel panel)
+        {
+            if (!(_mats is IBenchMats mats)) return;
+            _matViews.Clear();
+            if (panel != null && _table != null && _rig != null && _table.CompleteTime < 0)
+            {
+                var cam = _rig.Model;
+                var z = cam.Zoom;
+                foreach (var pile in _table.Piles.WithMats)
+                {
+                    var w = mats.LabelWidth(pile.Id);
+                    if (w > 0) pile.HandleLabelWidth = w;
+                    var m = pile.Mat.Value;
+                    var h = _table.Piles.Handle(pile, z);
+                    _matViews.Add(new MatView(pile.Id, Canvas(m, cam), Canvas(h, cam), (float)z,
+                        pile.Swatch ?? "#8A7A66", pile.Pattern, _pileRows.TryGetValue(pile, out var row) ? row.OnMat : 0,
+                        _input != null && _input.HoverHandle == pile.Id));
+                }
+            }
+            mats.ShowMats(_matViews, panel, (float)(_rig != null ? _rig.PixelRatio : 1));
+            if (_surface != null) _surface.Mats = mats.Layer;
+        }
+
+        // Um retângulo do mundo no canvas sem a inclinação (a mesa inclina a camada inteira).
+        private static Rect Canvas(double4 r, TableCamera cam) =>
+            new Rect((float)(r.x * cam.Zoom + cam.X), (float)(r.y * cam.Zoom + cam.Y), (float)(r.z * cam.Zoom),
+                (float)(r.w * cam.Zoom));
+
+        // As ferramentas já portadas (D08, fatias 2, 4, 5 e 6): as outras entram com as suas fatias.
+        private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
+                                                      tool == BenchTool.Gather || tool == BenchTool.Lead ||
+                                                      tool == BenchTool.Cloth || tool == BenchTool.Reference ||
+                                                      tool == BenchTool.Piles || tool == BenchTool.Locator ||
+                                                      tool == BenchTool.Magnifier;
 
         private void OnValidate() => _dirty = true;
 
@@ -126,20 +742,34 @@ namespace Glasswright.Bench.Table
             if (_dirty)
             {
                 _dirty = false;
+                Record = new BenchOrderRecord();
                 Show();
             }
+            UpdateCutting();
+            UpdateToolbar();
             // D03 · HTML: Vs, a escala das peças, o pano (sujeira, brilho, gestos) e o montar sozinho.
             if (_cleaning != null && _rig != null && CleaningBusy())
             {
                 _cleaning.Update(Time.deltaTime, _rig.Model);
                 Sync();
             }
-            // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira.
-            if (_table != null && _table.CompleteTime >= 0 && _table.CompletionGlow < 1)
+            // HTML: o passo da mesa com completo: tCompleto += dt até a mesa acender inteira, e até a solda.
+            if (_table != null && _table.CompleteTime >= 0 && (_table.CompletionGlow < 1 || _solder == null))
             {
                 _table.AdvanceCompletion(Time.deltaTime);
                 Sync();
             }
+            // D05 · HTML: ns → gw103_janela, na última peça: a câmera enquadra o tabuleiro grande (de uma vez no
+            // movimento reduzido).
+            if (_table != null && _table.CompleteTime >= 0 && !_windowFramed && _rig != null)
+            {
+                _windowFramed = true;
+                _rig.Model.FocusWindow(_table.Setup.ReducedMotion);
+            }
+            // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
+            if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
+            _solder?.Update(Time.deltaTime);
+            _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
             if (_table == null || _rig == null || _table.Kind != CutKind.Structure || _table.GlassBoxOpen >= 1 ||
                 _table.NetworkShine < 0)
@@ -154,22 +784,128 @@ namespace Glasswright.Bench.Table
             if (_surface == null || _catalog == null) return;
             var glass = _catalog.Get(_windowId);
             if (glass == null) return;
+            _glass = glass;
+            _solder = null;
+            CloseCutting();
+            _windowFramed = false;
+            EndPolish();
+            PolishDone = false;
+            if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
+            _benchCut = cut;
             _table = new BenchTable(glass, cut, new TableSetup
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
-                PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind,
+                PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
             });
             _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
-            _surface.Show(glass, _cut, cut.Pieces, cut.Panels);
+            // D02 · HTML: o gancho da bancada; gw10_aplicarFolhas(m.v, E.folhas) antes de tudo.
+            var cutting = BenchCutting.Applies(glass, _cut);
+            var start = cutting ? BenchCutting.Start(Record, _table, _houseCuts) : CuttingStart.None;
+            _surface.Show(cutting ? SheetOptions.Apply(glass, Record.Sheets) : glass, _cut, cut.Pieces, cut.Panels);
             if (_rig != null) _cleaning.Open(_rig.Model);
             if (_input != null) _input.Init(_table, _cleaning);
+            if (start == CuttingStart.Piles && _rig != null) _table.LayoutCutPiles(_rig.Model, cut.Pieces);
+            else if (start == CuttingStart.Open) OpenCutting();
             Sync();
+        }
+
+        // D02 · HTML: GW10.ui = gw10_mesaCorte(m, E, eid). O título da encomenda ainda não existe na cena de teste: vai o
+        // id do vitral.
+        private void OpenCutting()
+        {
+            if (!(_cuttingScreen is ICuttingScreen screen)) return;
+            _cutting = new CuttingTable(BenchCutting.Patterns(_table, _benchCut.Pieces), Record.Sheets,
+                _cuttingReducedMotion, BenchCutting.FromClient(_table));
+            var polygons = new Dictionary<int, IReadOnlyList<double2[]>>();
+            foreach (var p in _cutting.Families.SelectMany(f => _cutting.Layout(f).Spots))
+                polygons[p.Pattern.Piece] = _benchCut.Pieces[p.Pattern.Piece].Piece.Polygons;
+            screen.Open(_cutting, new CuttingArt(_glass, polygons), _glass.Id);
+            SetBenchInput(false);
+        }
+
+        // D02 · HTML: concluir (folhas e cortado na encomenda, o vitral repintado, os montes) e fechar (a tela some e a
+        // bancada volta a receber a entrada).
+        private void UpdateCutting()
+        {
+            if (_cutting == null) return;
+            if (_cutting.Finished && !Record.CutDone)
+            {
+                BenchCutting.Finish(Record, _cutting);
+                _surface.Show(SheetOptions.Apply(_glass, Record.Sheets), _cut, _benchCut.Pieces, _benchCut.Panels);
+                if (_rig != null) _table.LayoutCutPiles(_rig.Model, _benchCut.Pieces);
+                Sync();
+            }
+            if (_cutting.Closed) CloseCutting();
+        }
+
+        private void CloseCutting()
+        {
+            if (_cutting == null) return;
+            if (_cuttingScreen is ICuttingScreen screen && screen.Table == _cutting) screen.Close();
+            _cutting = null;
+            SetBenchInput(true);
+        }
+
+        private void SetBenchInput(bool on)
+        {
+            if (_input != null) _input.enabled = on;
+            if (_cameraInput != null) _cameraInput.enabled = on;
+            if (_gamepadCursor != null) _gamepadCursor.enabled = on;
+        }
+
+        // D06 · HTML: ca, a etapa de soldar com o plano das juntas pelas peças da mesa (V7).
+        private void BeginSolder()
+        {
+            _cleaning?.BeginSolder(_rig != null ? _rig.Model : null);
+            var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
+            _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
+            _solder.Ended += BeginPolish;
+            if (_input != null) _input.SetSolder(_solder);
+            if (_surface != null && _surface.SolderLayer != null)
+            {
+                _surface.SolderLayer.ReducedMotion = _table.Setup.ReducedMotion;
+                _surface.SolderLayer.Solder = _solder;
+            }
+        }
+
+        // D07 · HTML: aoFim → ftq_polir(v, cs). Sem polimento, segue direto (seguir()).
+        private void BeginPolish()
+        {
+            var solder = _solder;
+            if (solder == null || _table == null) return;
+            if (!TablePolish.Applies(_polishMode, false))
+            {
+                PolishDone = true;
+                return;
+            }
+            var origin = TableBoardFit.For(_glass).Origin;
+            var dust = new PolishDust(_glass, _cut, PolishPoint.From(solder.Plan, origin));
+            _polish = new TablePolish(dust, _polishMode, _table.Setup.ReducedMotion, false);
+            _polish.Closed += OnPolishClosed;
+            _cleaning?.BeginPolish();
+            if (_input != null) _input.SetPolish(_polish, origin);
+            if (_surface != null && _surface.PolishLayer != null) _surface.PolishLayer.Show(_polish, _glass, origin);
+        }
+
+        private void OnPolishClosed()
+        {
+            EndPolish();
+            PolishDone = true;
+        }
+
+        private void EndPolish()
+        {
+            if (_polish == null) return;
+            _polish.Closed -= OnPolishClosed;
+            _polish = null;
+            if (_input != null) _input.SetPolish(null, default);
+            if (_surface != null && _surface.PolishLayer != null) _surface.PolishLayer.Hide();
         }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
@@ -211,7 +947,7 @@ namespace Glasswright.Bench.Table
             var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
                     p.CleanGlow, 1, true, p.DirtFade ?? 1));
-            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.Hidden).OrderBy(p => p.Z)
+            _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));
         }

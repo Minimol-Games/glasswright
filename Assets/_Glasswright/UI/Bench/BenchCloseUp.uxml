@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchMagnifier.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchCloseUp.uss" />
+    <ui:VisualElement name="luz-root" class="gw-lupa-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="luz-stage" class="gw-lupa-palco gw-escondido" picking-mode="Ignore">
+            <ui:VisualElement name="luz-veil" class="gw-luz-veu" picking-mode="Ignore" />
+            <ui:VisualElement name="luz-piece" class="gw-luz-peca" picking-mode="Ignore">
+                <ui:VisualElement name="luz-glow" class="gw-luz-brilho" picking-mode="Ignore">
+                    <ui:VisualElement name="luz-glow-fill" class="gw-luz-brilho__fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Image name="luz-art" class="gw-luz-arte" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="luz-tag" class="gw-lupa-etiqueta gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement class="gw-lupa-etiqueta__furo" picking-mode="Ignore" />
+                <ui:Label name="luz-tag-text" class="gw-lupa-etiqueta__texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

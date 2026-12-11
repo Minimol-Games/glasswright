@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/SolderOverlay.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/PolishOverlay.uss" />
+    <ui:VisualElement name="polish-overlay" class="ftq-polir" picking-mode="Ignore">
+        <ui:VisualElement name="polish-hint-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:Label name="polish-hint" class="ftq-polir-dica" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="polish-skip-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:Button name="polish-skip" class="btn btn--pequeno ftq-polir-pular" />
+        </ui:VisualElement>
+        <ui:VisualElement name="polish-seal-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:VisualElement name="polish-seal" class="gw-selo" picking-mode="Ignore">
+                <ui:VisualElement class="gw-selo__friso" picking-mode="Ignore" />
+                <ui:Label name="polish-seal-text" class="gw-selo__texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="polish-cursor" class="ftq-giz-cursor" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

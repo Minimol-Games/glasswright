@@ -103,6 +103,20 @@ namespace Glasswright.Core.Bench.Table
             if (immediate) Snap();
         }
 
+        /// <summary>
+        /// D05 · o momento de janela: o tabuleiro grande e centrado, com z = min(2,5, 1080·,86 / altura), direto no alvo e
+        /// sem os limites (HTML: gw103_janela); <paramref name="immediate"/> no movimento reduzido.
+        /// </summary>
+        public void FocusWindow(bool immediate)
+        {
+            var board = TableLayout.Board;
+            var z = math.min(MaxZoom, TableLayout.ScreenHeight * .86 / board.w);
+            TargetZoom = z;
+            TargetX = HalfW - (board.x + board.z / 2) * z;
+            TargetY = HalfH - (board.y + board.w / 2) * z;
+            if (immediate) Snap();
+        }
+
         /// <summary>Zoom de casa, centrado na tela (HTML: centralizar).</summary>
         public void Center(bool immediate)
         {

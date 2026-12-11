@@ -51,6 +51,16 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void ToPixel_LogicalPoint_IsTheWindowPixelWithYUp()
+        {
+            // O inverso do ToLogical: os rótulos da solda vão da mesa à janela.
+            var v = TableViewport.Fit(1280, 800);
+            Assert.AreEqual(new double2(0, 760), v.ToPixel(new double2(0, 0)));
+            Assert.AreEqual(new double2(1280, 40), v.ToPixel(new double2(1920, 1080)));
+            Assert.AreEqual(new double2(640, 400), v.ToPixel(new double2(960, 540)));
+        }
+
+        [Test]
         public void Contains_PointerOnTheBars_IsOutside()
         {
             var v = TableViewport.Fit(1280, 800);
