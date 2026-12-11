@@ -890,6 +890,497 @@ MonoBehaviour:
     m_Localized: This pile is laid out on its mat on the table. Drag a piece here to store it again.
     m_Metadata:
       m_Items: []
+  - m_Id: 3221337761808384
+    m_Localized: "Suggest piles\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665984
+    m_Localized: Tidy the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665985
+    m_Localized: Suggest piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665986
+    m_Localized: Tick what you want to sort. A piece that fits two ticked groups goes to the higher one. The piles you made stay as they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665987
+    m_Localized: By shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665988
+    m_Localized: By this window's colors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665989
+    m_Localized: "{0:plural:Create 1 pile \xB7 {1} pieces|Create {} piles \xB7 {1} pieces}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866665990
+    m_Localized: Tick a group
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665991
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665992
+    m_Localized: In Structure first, the glass goes into piles after the lead network is closed. For now, only the lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665993
+    m_Localized: 'Nothing to sort now: the loose pieces are already in your piles.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665994
+    m_Localized: Two colors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665995
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665996
+    m_Localized: Figures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665997
+    m_Localized: Glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665998
+    m_Localized: One tab or none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665999
+    m_Localized: Two tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666000
+    m_Localized: Three tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666001
+    m_Localized: Four tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666002
+    m_Localized: Ring {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666003
+    m_Localized: '{0} background'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666004
+    m_Localized: '{0} frame'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666005
+    m_Localized: light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666006
+    m_Localized: (light)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666007
+    m_Localized: Light {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666008
+    m_Localized: dark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666009
+    m_Localized: (dark)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666010
+    m_Localized: Dark {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666011
+    m_Localized: '{0} ({1})'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666012
+    m_Localized: Red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666013
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666014
+    m_Localized: Yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666015
+    m_Localized: Brown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666016
+    m_Localized: Green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666017
+    m_Localized: Turquoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666018
+    m_Localized: Blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666019
+    m_Localized: Purple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666020
+    m_Localized: Pink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666021
+    m_Localized: White
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666022
+    m_Localized: Gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666023
+    m_Localized: Black
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666024
+    m_Localized: Wheat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666025
+    m_Localized: Field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666026
+    m_Localized: Rays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666027
+    m_Localized: Stems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666028
+    m_Localized: Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666029
+    m_Localized: Flowers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666030
+    m_Localized: Heads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666031
+    m_Localized: Wings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666032
+    m_Localized: Leaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666033
+    m_Localized: Tails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666034
+    m_Localized: Bodies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666035
+    m_Localized: Branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666036
+    m_Localized: Clouds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666037
+    m_Localized: Hills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666038
+    m_Localized: Stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666039
+    m_Localized: Feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666040
+    m_Localized: Beaks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666041
+    m_Localized: Pupils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666042
+    m_Localized: Ears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666043
+    m_Localized: Books
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666044
+    m_Localized: Eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666045
+    m_Localized: Discs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666046
+    m_Localized: Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666047
+    m_Localized: Breast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666048
+    m_Localized: Feather eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666049
+    m_Localized: Crest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666050
+    m_Localized: Feathers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666051
+    m_Localized: Neck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666052
+    m_Localized: Handrail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666053
+    m_Localized: Balusters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666054
+    m_Localized: Halo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666055
+    m_Localized: Sprigs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666056
+    m_Localized: Ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666057
+    m_Localized: Friezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666058
+    m_Localized: Rings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666059
+    m_Localized: Ribs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666060
+    m_Localized: Center
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666061
+    m_Localized: Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666062
+    m_Localized: Iris beards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666063
+    m_Localized: Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666064
+    m_Localized: Jewel eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666065
+    m_Localized: Petals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666066
+    m_Localized: Dragonfly wings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666067
+    m_Localized: Dragonfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666068
+    m_Localized: Counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666069
+    m_Localized: Cup handles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666070
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666071
+    m_Localized: Steam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666072
+    m_Localized: Saucers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666073
+    m_Localized: Awning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666074
+    m_Localized: Cakes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666075
+    m_Localized: Plate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666076
+    m_Localized: Cups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666077
+    m_Localized: Door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666078
+    m_Localized: Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666079
+    m_Localized: Roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666080
+    m_Localized: Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666081
+    m_Localized: Lantern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666082
+    m_Localized: Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666083
+    m_Localized: Rocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666084
+    m_Localized: Light beams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666085
+    m_Localized: Jewels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666086
+    m_Localized: Center jewel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666087
+    m_Localized: Trefoils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666088
+    m_Localized: Boat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666089
+    m_Localized: Sails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666090
+    m_Localized: Grapes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666091
+    m_Localized: Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666092
+    m_Localized: Lancets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666093
+    m_Localized: Ring of jewels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666094
+    m_Localized: Brushes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666095
+    m_Localized: Paints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666096
+    m_Localized: Palette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666097
+    m_Localized: Rim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666098
+    m_Localized: Clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666099
+    m_Localized: Frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666100
+    m_Localized: Background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666101
+    m_Localized: Small
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666102
+    m_Localized: Long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666103
+    m_Localized: Wide
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
@@ -909,3 +1400,10 @@ MonoBehaviour:
         - id: 2952499489046529
         - id: 2952499489046547
         - id: 2962678205022209
+        - id: 3221337866665989
+        - id: 3221337866666002
+        - id: 3221337866666003
+        - id: 3221337866666004
+        - id: 3221337866666007
+        - id: 3221337866666010
+        - id: 3221337866666011

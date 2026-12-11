@@ -74,6 +74,7 @@ namespace Glasswright.UI.Bench
         private const float RefFrameWidth = 2.5f, RefFrameRadius = 5, RefDash = 7.5f;
 
         // HTML: rgba(111,143,224,,9) nas caixas, ,95 no traço tracejado [8, 6] e rgba(47,79,168,,15) no preenchimento.
+        private static readonly Color HintColor = new Color(230 / 255f, 178 / 255f, 76 / 255f, .95f);
         private static readonly Color BoxColor = new Color(111 / 255f, 143 / 255f, 224 / 255f, .9f);
         private static readonly Color MarqueeStroke = new Color(111 / 255f, 143 / 255f, 224 / 255f, .95f);
         private static readonly Color MarqueeFill = new Color(47 / 255f, 79 / 255f, 168 / 255f, .15f);
@@ -286,16 +287,18 @@ namespace Glasswright.UI.Bench
         public void SetSelection(SelectionMarks marks)
         {
             var same = marks == null
-                ? _drawn.Count == 0 && _drawn.Boxes.Count == 0 && _drawn.Lasso.Count == 0 && _drawn.Marquee == null &&
+                ? _drawn.Count == 0 && _drawn.Boxes.Count == 0 && _drawn.Hints.Count == 0 && _drawn.Lasso.Count == 0 && _drawn.Marquee == null &&
                   !_drawn.ShowBar
                 : marks.Count == _drawn.Count && marks.ShowBar == _drawn.ShowBar &&
                   Nullable.Equals(marks.Marquee, _drawn.Marquee) && marks.Boxes.SequenceEqual(_drawn.Boxes) &&
+                  marks.Hints.SequenceEqual(_drawn.Hints) &&
                   marks.Lasso.SequenceEqual(_drawn.Lasso);
             if (same) return;
             _drawn.Clear();
             if (marks != null)
             {
                 _drawn.Boxes.AddRange(marks.Boxes);
+                _drawn.Hints.AddRange(marks.Hints);
                 _drawn.Lasso.AddRange(marks.Lasso);
                 _drawn.Marquee = marks.Marquee;
                 _drawn.Count = marks.Count;
@@ -329,6 +332,22 @@ namespace Glasswright.UI.Bench
         private void DrawMarks(MeshGenerationContext ctx)
         {
             var p = ctx.painter2D;
+            // D08 · HTML: a prévia das sugestões, a caixa das peças do grupo em dourado, 3 px na tela.
+            if (_drawn.Hints.Count > 0)
+            {
+                p.strokeColor = HintColor;
+                p.lineWidth = 3;
+                foreach (var r in _drawn.Hints)
+                {
+                    p.BeginPath();
+                    p.MoveTo(new Vector2(r.xMin, r.yMin));
+                    p.LineTo(new Vector2(r.xMax, r.yMin));
+                    p.LineTo(new Vector2(r.xMax, r.yMax));
+                    p.LineTo(new Vector2(r.xMin, r.yMax));
+                    p.ClosePath();
+                    p.Stroke();
+                }
+            }
             if (_drawn.Boxes.Count > 0)
             {
                 p.strokeColor = BoxColor;

@@ -14,6 +14,8 @@
                     <ui:ScrollView name="piles-rows" class="t06-trilho__linhas" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
                     <ui:VisualElement class="t06-trilho__pe">
                         <ui:Button name="piles-new" class="t06-trilho__btn" />
+                        <ui:Button name="piles-tidy" class="t06-trilho__btn t06-trilho__btn--primario gw-escondido" />
+                        <ui:Button name="piles-suggest" class="t06-trilho__btn gw-escondido" />
                         <ui:Button name="piles-return-all" class="t06-trilho__btn t06-trilho__link" />
                         <ui:Label name="piles-hint" class="t06-trilho__dica" picking-mode="Ignore" />
                     </ui:VisualElement>

@@ -154,6 +154,7 @@ namespace Glasswright.Bench.Table
             _polish = null;
             _fromPile = null;
             PilesShown = false;
+            Suggestions = null;
             _matDrag = null;
             HoverHandle = null;
         }
@@ -163,6 +164,15 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D08 · o trilho de montes está ligado (HTML: x2.visivel), mudado pela tecla, pelo botão e pelo N.</summary>
         public bool PilesShown { get; set; }
+
+        /// <summary>D08 · há Montes pela cor (L01; HTML: f.disponivel("bandejasCor")).</summary>
+        public bool SuggestByColor { get; set; }
+
+        /// <summary>D08 · há Montes pela forma (L02; HTML: f.disponivel("bandejasForma")).</summary>
+        public bool SuggestByShape { get; set; }
+
+        /// <summary>D08 · as sugestões do diálogo aberto (HTML: a1), ou null.</summary>
+        public PileSuggestions Suggestions { get; private set; }
 
         /// <summary>D08 · o monte cuja aba de tapete está sob o ponteiro, sem peça sob ele (HTML: alcaHover).</summary>
         public string HoverHandle { get; private set; }
@@ -924,6 +934,25 @@ namespace Glasswright.Bench.Table
                 case PileCommandKind.ShowRail:
                     PilesShown = true;
                     break;
+                case PileCommandKind.Suggest:
+                    // HTML: a1, o diálogo com o que as ferramentas compradas sabem separar.
+                    if (!Assembling || !SuggestByColor && !SuggestByShape || _table.Held != null) return;
+                    Suggestions = PileSuggestions.For(_table, SuggestByColor, SuggestByShape);
+                    Piles?.ShowSuggestions(Suggestions);
+                    break;
+                case PileCommandKind.CreateSuggested:
+                    // HTML: U2 com as marcas do diálogo; o trilho aparece na lista.
+                    if (Suggestions == null) return;
+                    if (_table.Held == null) piles.ApplySuggestions(Suggestions);
+                    CloseSuggestions();
+                    PilesShown = true;
+                    break;
+                case PileCommandKind.Tidy:
+                    // HTML: T2, só pela cor, de uma vez.
+                    if (!Assembling || !SuggestByColor || _table.Held != null) return;
+                    piles.Tidy();
+                    PilesShown = true;
+                    break;
                 case PileCommandKind.ReturnPiece:
                     // HTML: s1, a peça apertada pelo teclado volta à mesa.
                     if (int.TryParse(command.Text, out var i) && i >= 0 && i < _table.Pieces.Count &&
@@ -935,6 +964,14 @@ namespace Glasswright.Bench.Table
             }
             _selection?.Prune();
             Changed?.Invoke();
+        }
+
+        /// <summary>D08 · fecha o diálogo das sugestões sem guardar (HTML: fechar).</summary>
+        public void CloseSuggestions()
+        {
+            if (Suggestions == null) return;
+            Suggestions = null;
+            Piles?.ShowSuggestions(null);
         }
 
         /// <summary>D08 · "Novo monte" da barra da seleção (HTML: t06-sel-novo, x2.novoMonte(f6())).</summary>

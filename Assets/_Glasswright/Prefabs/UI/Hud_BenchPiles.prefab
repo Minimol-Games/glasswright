@@ -68,6 +68,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4fd2e295488e9854389db84622b2cd50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Bench.BenchPilesView
+  _suggestionsDocument: {fileID: 0}
   _document: {fileID: 9083656007696593199}
   _texts:
     m_TableReference:

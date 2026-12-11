@@ -1,4 +1,5 @@
 using System;
+using Glasswright.Core.Bench.Table;
 using UnityEngine;
 
 namespace Glasswright.Framework.Bench
@@ -22,7 +23,9 @@ namespace Glasswright.Framework.Bench
         /// <summary>O trilho está à vista (HTML: visivel).</summary>
         bool Visible { get; }
 
-        /// <summary>O menu ou o renomear está aberto: a mesa não deve ler o teclado (HTML: ocupado).</summary>
+        /// <summary>
+        /// O menu, o renomear ou o diálogo das sugestões está aberto: a mesa não deve ler o teclado (HTML: ocupado).
+        /// </summary>
         bool Busy { get; }
 
         /// <summary>Mostra o trilho com estes montes; null esconde e fecha o menu (HTML: mostrar e montar).</summary>
@@ -48,5 +51,20 @@ namespace Glasswright.Framework.Bench
         /// abrirMenuTapete).
         /// </summary>
         void OpenMatMenu(string pileId, Vector2 screenPixel);
+
+        /// <summary>
+        /// Abre o diálogo "Sugerir montes" com estes grupos; a view marca e desmarca neles e pede
+        /// <see cref="PileCommandKind.CreateSuggested"/>. Null fecha (HTML: a1 e fechar).
+        /// </summary>
+        void ShowSuggestions(PileSuggestions suggestions);
+
+        /// <summary>O diálogo das sugestões está aberto.</summary>
+        bool SuggestionsOpen { get; }
+
+        /// <summary>
+        /// O grupo sob o ponteiro ou com o foco no diálogo, cujas peças a mesa contorna em dourado (HTML: b, a prévia);
+        /// null sem prévia.
+        /// </summary>
+        PileSuggestionGroup SuggestionPreview { get; }
     }
 }

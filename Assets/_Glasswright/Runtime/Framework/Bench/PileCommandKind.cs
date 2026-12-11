@@ -59,5 +59,14 @@ namespace Glasswright.Framework.Bench
 
         /// <summary>"Abrir no trilho" do menu do tapete: o trilho aparece com o monte aberto (HTML: R1(true) e Q2).</summary>
         ShowRail,
+
+        /// <summary>"Sugerir montes…": abre o diálogo com os grupos da forma e da cor (HTML: a1, o0).</summary>
+        Suggest,
+
+        /// <summary>"Arrumar a mesa": guarda pela cor de uma vez (HTML: T2 → U2).</summary>
+        Tidy,
+
+        /// <summary>"Criar" no diálogo das sugestões: guarda os grupos marcados (HTML: U2 com as marcas do diálogo).</summary>
+        CreateSuggested,
     }
 }
