@@ -8,7 +8,7 @@ namespace Glasswright.Framework.Bench
     /// <summary>
     /// D08 · a barra de ferramentas da mesa, o "? Estojo" e a faixa "Ver só… / Ver todas" (HTML: R1, .t06-ferr,
     /// gw103_estojo, .t06-verso). Implementada pela view da UI; a bancada a recebe no Inspector, diz o que mostrar e
-    /// faz a ferramenta que o jogador apertou.
+    /// faz a ferramenta que o jogador apertou. Também desenha a seleção de peças e a barra dela (.t06-selbar).
     /// </summary>
     public interface IBenchToolbar
     {
@@ -29,6 +29,15 @@ namespace Glasswright.Framework.Bench
         /// (HTML: u2, só na montagem).
         /// </summary>
         void SetState(IReadOnlyCollection<BenchTool> pressed, TableFilter filter);
+
+        /// <summary>Um botão da barra da seleção foi apertado (HTML: .t06-selbar).</summary>
+        event Action<SelectionCommand> SelectionCommand;
+
+        /// <summary>
+        /// D08 · desenha a seleção e mostra ou esconde a barra dela (HTML: o desenho de G, t2 e selecao, e as); null
+        /// apaga tudo.
+        /// </summary>
+        void SetSelection(SelectionMarks marks);
 
         /// <summary>O pixel da janela (y para cima) está sobre a barra, a dica, a faixa ou o Estojo.</summary>
         bool IsOver(UnityEngine.Vector2 screenPixel);

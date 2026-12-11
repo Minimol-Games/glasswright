@@ -658,6 +658,26 @@ MonoBehaviour:
     m_Localized: Loupe
     m_Metadata:
       m_Items: []
+  - m_Id: 2927746682355712
+    m_Localized: Selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213312
+    m_Localized: '{0} pieces'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213313
+    m_Localized: Spread here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213314
+    m_Localized: Gather here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213315
+    m_Localized: Clear the selection
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

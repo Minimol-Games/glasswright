@@ -658,6 +658,26 @@ MonoBehaviour:
     m_Localized: Lupa
     m_Metadata:
       m_Items: []
+  - m_Id: 2927746682355712
+    m_Localized: "Sele\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213312
+    m_Localized: "{0} pe\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213313
+    m_Localized: Espalhar aqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213314
+    m_Localized: Juntar aqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213315
+    m_Localized: "Soltar a sele\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -63,6 +63,19 @@ namespace Glasswright.Bench.Table
         [Tooltip("J: juntar as peças soltas, só na montagem.")]
         [SerializeField] private InputActionReference _gather;
 
+        [Header("D08 · seleção (HTML: pointerdown com Shift/Ctrl/Alt, es)")]
+        [Tooltip("Shift ou Ctrl: o clique alterna a peça na seleção; arrastar na mesa vazia faz o retângulo.")]
+        [SerializeField] private InputActionReference _selectModifier;
+
+        [Tooltip("Alt: arrastar na mesa vazia faz o laço.")]
+        [SerializeField] private InputActionReference _lassoModifier;
+
+        [Tooltip("Esc ou B: solta a seleção (HTML: esc, selecao.clear()).")]
+        [SerializeField] private InputActionReference _cancel;
+
+        [Tooltip("Gatilho esquerdo: o cursor do gamepad pinta a seleção (HTML: pintarSelecao).")]
+        [SerializeField] private InputActionReference _padPaint;
+
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();
         private BenchTable _table;
@@ -79,6 +92,14 @@ namespace Glasswright.Bench.Table
         private double2 _polishOrigin;
         private bool _polishByPad;
         private double2? _polishAt;
+        private TableSelection _selection;
+        private double2? _boxFrom;
+        private double2 _boxTo;
+        private readonly List<double2> _lasso = new List<double2>();
+        private bool _lassoOn;
+
+        // HTML: t2, um ponto novo no laço quando o ponteiro anda mais de 6 px.
+        private const double LassoStep = 6;
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
@@ -90,6 +111,10 @@ namespace Glasswright.Bench.Table
             _cleaning?.Release();
             _table = table;
             _cleaning = cleaning;
+            _selection = table != null ? new TableSelection(table) : null;
+            _boxFrom = null;
+            _lassoOn = false;
+            _lasso.Clear();
             _solder?.Release();
             _solder = null;
             _polish?.Release();
@@ -135,6 +160,44 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public bool ToggleCloth() => _cleaning != null && _cleaning.ToggleCloth();
 
+        /// <summary>D08 · a seleção de peças da mesa (HTML: mesa.selecao); null sem mesa.</summary>
+        public TableSelection Selection => _selection;
+
+        /// <summary>D08 · o retângulo em curso, de um canto ao outro em px lógicos da tela (HTML: G), ou null.</summary>
+        public (double2 From, double2 To)? Marquee => _boxFrom is double2 f ? (f, _boxTo) : null;
+
+        /// <summary>D08 · os pontos do laço em curso, em px lógicos da tela (HTML: t2); vazio sem laço.</summary>
+        public IReadOnlyList<double2> Lasso => _lasso;
+
+        /// <summary>
+        /// D08 · a barra da seleção pode aparecer: 2 ou mais peças, nada na mão, sem retângulo nem laço, na montagem
+        /// (HTML: as).
+        /// </summary>
+        public bool SelectionBarVisible => _selection != null && _selection.Count >= 2 && _table.Held == null &&
+                                           _boxFrom == null && !_lassoOn && Assembling;
+
+        /// <summary>D08 · uma tela por cima (o Estojo) segura o input da mesa.</summary>
+        public bool Blocked { get; set; }
+
+        /// <summary>D08 · um botão da barra da seleção (HTML: .t06-selbar).</summary>
+        public void SpreadSelectionHere()
+        {
+            if (_selection == null || !Assembling) return;
+            _selection.SpreadHere();
+            Changed?.Invoke();
+        }
+
+        /// <summary>D08 · "Juntar aqui" da barra da seleção (HTML: juntarEm(D, L7(D), 40)).</summary>
+        public void GatherSelectionHere()
+        {
+            if (_selection == null || !Assembling) return;
+            _selection.GatherHere();
+            Changed?.Invoke();
+        }
+
+        /// <summary>D08 · o ✕ da barra da seleção (HTML: selecao.clear()).</summary>
+        public void ClearSelection() => _selection?.Clear();
+
         /// <summary>Há peça na mão (HTML: q).</summary>
         public bool Holding => _table?.Held != null;
 
@@ -151,6 +214,9 @@ namespace Glasswright.Bench.Table
             if (_table.Held != null) return true;
             // D06 · HTML: pointerdown com S = "soldar" volta antes de arrastar a mesa; D07 · e no polir também.
             if (_solder != null || _polish != null) return true;
+            // D08 · HTML: na montagem, Shift/Ctrl e Alt na mesa vazia fazem o retângulo e o laço, não arrastam a mesa.
+            if (_boxFrom != null || _lassoOn) return true;
+            if (Assembling && (IsHeld(_selectModifier) || IsHeld(_lassoModifier))) return true;
             // D03 · HTML: no preparar e com o pano ligado, o aperto nunca arrasta a mesa.
             if (_cleaning != null && (_cleaning.Stage == BenchStage.Prepare || _cleaning.ClothOn ||
                 _cleaning.Stroking)) return true;
@@ -202,11 +268,15 @@ namespace Glasswright.Bench.Table
             yield return _leadFilter;
             yield return _spread;
             yield return _gather;
+            yield return _selectModifier;
+            yield return _lassoModifier;
+            yield return _cancel;
+            yield return _padPaint;
         }
 
         private void Update()
         {
-            if (_table == null || _rig == null) return;
+            if (_table == null || _rig == null || Blocked) return;
             var cam = _rig.Model;
             var time = Time.unscaledTimeAsDouble;
             var changed = false;
@@ -243,6 +313,10 @@ namespace Glasswright.Bench.Table
 
             changed |= Tools(cam);
 
+            // D08 · HTML: as, a seleção perde as encaixadas, as escondidas e as travadas; Esc ou B a soltam (esc).
+            _selection.Prune();
+            if (Pressed(_cancel) && _table.Held == null && _selection.Count > 0) _selection.Clear();
+
             // D03 · o pano: o traço segue o ponteiro que apertou, só quando ele anda (HTML: ha com K), e termina ao
             // soltar (HTML: A6).
             if (_cleaning != null && _cleaning.Stroking)
@@ -273,12 +347,19 @@ namespace Glasswright.Bench.Table
                     else if (_table.Setup.Flips) changed |= Flip(_table.Held ?? _table.PieceAt(world));
                 }
 
-                if (_table.Held == null) changed |= Grab(world, cam, false);
+                if (_table.Held == null) changed |= Press(world, mouse, cam, false);
             }
+
+            // D08 · o retângulo e o laço seguem o mouse até soltar (HTML: ha e A6 com G e t2).
+            changed |= Marks(mouse, cam);
 
             // Gamepad: A passa o pano ou pega no cursor; X vira a peça sob ele (HTML: dblclick no cursor).
             if (padDown && _table.Held == null)
-                changed |= Cloth(_cursor.Position, cam, true) || Grab(cam.ScreenToWorld(_cursor.Position), cam, true);
+                changed |= Cloth(_cursor.Position, cam, true) ||
+                           Press(cam.ScreenToWorld(_cursor.Position), _cursor.Position, cam, true);
+            // D08 · HTML: es, com o gatilho esquerdo e o cursor à vista, a peça sob ele entra na seleção.
+            if (pad && _cursor.Visible && Read<float>(_padPaint) > .5f && Assembling && _table.Held == null)
+                _selection.Paint(_table.PieceAt(cam.ScreenToWorld(_cursor.Position)));
             if (pad && Pressed(_padFlip) && _table.Setup.Flips)
             {
                 _cursor.Model.Show();
@@ -449,6 +530,68 @@ namespace Glasswright.Bench.Table
             _clothByPad = byPad;
             _clothAt = screen;
             return true;
+        }
+
+        // D08 · HTML: pointerdown na montagem. Na peça: Shift/Ctrl alterna (só o mouse), senão pega (o grupo, se ela
+        // está selecionada com outras). Na mesa vazia: Alt começa o laço, Shift/Ctrl o retângulo, senão a seleção se
+        // esvazia (e a câmera arrasta a mesa).
+        private bool Press(double2 world, double2 screen, TableCamera cam, bool byPad)
+        {
+            if (!Assembling) return Grab(world, cam, byPad);
+            var piece = _table.PieceNear(world, cam.Zoom);
+            var select = !byPad && IsHeld(_selectModifier);
+            if (piece != null)
+            {
+                if (select)
+                {
+                    _selection.Toggle(piece);
+                    return false;
+                }
+                _table.Grab(piece, _selection.ToGrab(piece), world);
+                _heldByPad = byPad;
+                _timing.NewGrab();
+                return true;
+            }
+
+            if (!byPad && IsHeld(_lassoModifier))
+            {
+                _lassoOn = true;
+                _lasso.Clear();
+                _lasso.Add(screen);
+            }
+            else if (select)
+            {
+                _boxFrom = screen;
+                _boxTo = screen;
+            }
+            else
+                _selection.Clear();
+            return false;
+        }
+
+        private bool Marks(double2 mouse, TableCamera cam)
+        {
+            if (_boxFrom is double2 from)
+            {
+                _boxTo = mouse;
+                if (Released(_press))
+                {
+                    _selection.SelectBox(from, mouse, cam);
+                    _boxFrom = null;
+                }
+            }
+
+            if (_lassoOn)
+            {
+                if (math.distance(_lasso[_lasso.Count - 1], mouse) > LassoStep) _lasso.Add(mouse);
+                if (Released(_press))
+                {
+                    _selection.SelectLasso(_lasso, cam);
+                    _lassoOn = false;
+                    _lasso.Clear();
+                }
+            }
+            return false;
         }
 
         private bool Grab(double2 world, TableCamera cam, bool byPad)

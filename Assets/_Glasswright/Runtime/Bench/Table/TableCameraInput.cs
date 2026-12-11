@@ -120,7 +120,10 @@ namespace Glasswright.Bench.Table
 
             // Gamepad (HTML: laço do controle): gatilho apertado é valor > 0,5, analógico direito conta além de 0,4.
             var stickY = Read<float>(_padZoomStick);
-            var direction = (Read<float>(_padZoomIn) > .5f ? 1 : 0) - (Read<float>(_padZoomOut) > .5f ? 1 : 0) +
+            // D08 · HTML: na mesa (pintarSelecao), o gatilho esquerdo pinta a seleção e não afasta; afastar é o
+            // analógico direito.
+            var zoomOut = _pieces == null && Read<float>(_padZoomOut) > .5f;
+            var direction = (Read<float>(_padZoomIn) > .5f ? 1 : 0) - (zoomOut ? 1 : 0) +
                             (math.abs(stickY) > .4f ? (int)math.sign(stickY) : 0);
             var dt = Time.unscaledDeltaTime;
             var factor = _pad.ZoomTick(dt, direction, _invertWheel);

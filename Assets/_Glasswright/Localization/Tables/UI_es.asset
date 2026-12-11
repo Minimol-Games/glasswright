@@ -658,6 +658,26 @@ MonoBehaviour:
     m_Localized: Lupa
     m_Metadata:
       m_Items: []
+  - m_Id: 2927746682355712
+    m_Localized: "Selecci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213312
+    m_Localized: '{0} piezas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213313
+    m_Localized: "Esparcir aqu\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213314
+    m_Localized: "Juntar aqu\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213315
+    m_Localized: "Quitar la selecci\xF3n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
