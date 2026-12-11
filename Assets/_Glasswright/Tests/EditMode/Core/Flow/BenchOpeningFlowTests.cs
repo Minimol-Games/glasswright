@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Flow;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
 using Newtonsoft.Json.Linq;
@@ -41,7 +42,7 @@ namespace Glasswright.Core.Tests.Flow
         private static GameState State(JObject c)
         {
             var s = NewGameFactory.Create(C);
-            if ((bool)c["skipCleaning"]!) s.AutoStages.Add(CraftStage.Cleaning);
+            if ((bool)c["skipCleaning"]!) OptionsFlow.SetOption(s, C, "oficio.limpeza", "pular");
             return s;
         }
 
@@ -145,5 +146,63 @@ namespace Glasswright.Core.Tests.Flow
             Assert.AreEqual(2147483647u, BenchOpeningFlow.Seed(() => .5));
             Assert.AreEqual(4294967294u, BenchOpeningFlow.Seed(() => .9999999999999999));
         }
-    }
+    
+        [Test]
+        public void Open_WorkshopNormal_TableWithoutTurnsFlipsOrClusters()
+        {
+            // HTML: new C7 lê mesa.rotacao, mesa.viradas, mesa.encaixe (Rc), mesa.blocos (ftq_blocosLigados) e
+            // oficio.separacao; a Oficina na mesa Normal deixa tudo desligado e o encaixe normal.
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var setup = BenchOpeningFlow.Open(s, C, "E01").Setup;
+
+            Assert.IsFalse(setup.Rotation, "giros");
+            Assert.IsFalse(setup.Flips, "viradas");
+            Assert.IsFalse(setup.Clusters, "blocos");
+            Assert.AreEqual(SnapTolerance.Normal, setup.Snap, "encaixe");
+            Assert.IsFalse(setup.ManualSeparation, "separação");
+        }
+
+        [Test]
+        public void Open_ChallengeTable_TurnsExactSnapAndClusters()
+        {
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyTable(s, C, TableLevel.Challenge);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var setup = BenchOpeningFlow.Open(s, C, "E01").Setup;
+
+            Assert.IsTrue(setup.Rotation, "giros");
+            Assert.IsFalse(setup.Flips, "viradas (desligadas em toda mesa)");
+            Assert.IsTrue(setup.Clusters, "blocos");
+            Assert.AreEqual(SnapTolerance.Exact, setup.Snap, "encaixe");
+        }
+
+        [TestCase("tolerante", SnapTolerance.Tolerant)]
+        [TestCase("normal", SnapTolerance.Normal)]
+        [TestCase("exato", SnapTolerance.Exact)]
+        public void Open_SnapOption_SetsTheTolerance(string value, SnapTolerance expected)
+        {
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.SetOption(s, C, "mesa.encaixe", value);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            Assert.AreEqual(expected, BenchOpeningFlow.Open(s, C, "E01").Setup.Snap);
+        }
+
+        [Test]
+        public void Open_ManualSeparationAndFlips_FromTheOptions()
+        {
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.SetOption(s, C, "oficio.separacao", "manual");
+            OptionsFlow.SetOption(s, C, "mesa.viradas", "ligada");
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var setup = BenchOpeningFlow.Open(s, C, "E01").Setup;
+
+            Assert.IsTrue(setup.ManualSeparation);
+            Assert.IsTrue(setup.Flips);
+        }
+}
 }
