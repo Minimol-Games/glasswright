@@ -370,6 +370,294 @@ MonoBehaviour:
     m_Localized: Llevar al banco de trabajo
     m_Metadata:
       m_Items: []
+  - m_Id: 2903308389744640
+    m_Localized: Bordes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573760
+    m_Localized: 'Ver solo: bordes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573761
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573762
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573763
+    m_Localized: Esparcir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573764
+    m_Localized: Esparcir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573765
+    m_Localized: Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573766
+    m_Localized: Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573767
+    m_Localized: Plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573768
+    m_Localized: 'Ver solo: plomo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573769
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573770
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573771
+    m_Localized: Localizar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573772
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573773
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573774
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573775
+    m_Localized: "Pa\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573776
+    m_Localized: "Pa\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573777
+    m_Localized: "{0} \xB7 Merrowby Glass Co. \xB7 {1} chelines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573778
+    m_Localized: "{0} \xB7 llega ma\xF1ana temprano, en el paquete del se\xF1or Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573779
+    m_Localized: Estuche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573780
+    m_Localized: "El estuche: qu\xE9 hace cada herramienta y de d\xF3nde viene"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573781
+    m_Localized: El estuche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350976
+    m_Localized: "Lo de Ada ya est\xE1 en la mesa. Lo de la Glass Co. aparece en la barra cuando llega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350977
+    m_Localized: "Cerrar \xB7 Esc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350978
+    m_Localized: 'Segundo clic: solo las cuatro esquinas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350979
+    m_Localized: Estuche de Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350980
+    m_Localized: "Glass Co. \xB7 ya es tuya"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350981
+    m_Localized: "Glass Co. \xB7 llega ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350982
+    m_Localized: "Glass Co. \xB7 {0} chelines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350983
+    m_Localized: "Viendo solo los bordes \xB7 las dem\xE1s piezas quedan bloqueadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350984
+    m_Localized: "Viendo solo las piezas con plomo \xB7 las dem\xE1s quedan bloqueadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350985
+    m_Localized: Solo las cuatro esquinas. Otro clic lo apaga.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350986
+    m_Localized: Ver todas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350987
+    m_Localized: Bordes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350988
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350989
+    m_Localized: "Muestra solo las piezas del borde; las dem\xE1s quedan al 25%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350990
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350991
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350992
+    m_Localized: El dibujo en la mesa (al 25%) o en una ventana que se puede arrastrar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350993
+    m_Localized: "Zoom y selecci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350994
+    m_Localized: "Rueda \xB7 May\xFAs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350995
+    m_Localized: "La rueda acerca de 0,6\xD7 a 2,5\xD7; May\xFAs + arrastrar selecciona un grupo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350996
+    m_Localized: Esparcir y juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350997
+    m_Localized: "E \xB7 J"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350998
+    m_Localized: "Esparce las piezas sueltas en cuadr\xEDcula o junta todo en un mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350999
+    m_Localized: Encaje ajustable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351000
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351001
+    m_Localized: 'Distancia de encaje: 36, 22 o 10 px.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351002
+    m_Localized: Mesa de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351003
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351004
+    m_Localized: "Ilumina el vidrio desde atr\xE1s: el color real se ve antes de tomarlo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351005
+    m_Localized: Montones por color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351006
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351007
+    m_Localized: Sugiere montones a partir de la paleta de la propia ventana, con las piezas de dos colores aparte.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351008
+    m_Localized: Montones por forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351009
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351010
+    m_Localized: "Sugiere esquinas, bordes, pesta\xF1as, anillos, plomo y detalles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351011
+    m_Localized: Filtro de plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351012
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351013
+    m_Localized: "Resalta las piezas con m\xE1s l\xEDnea de plomo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351014
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351015
+    m_Localized: F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351016
+    m_Localized: "La zona del destino de la pieza: cuadrante, despu\xE9s noveno, despu\xE9s el lugar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351017
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351018
+    m_Localized: L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351019
+    m_Localized: "Un c\xEDrculo de 260 px que agranda 2,5\xD7 sin cambiar el zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351020
+    m_Localized: Pieza a contraluz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351021
+    m_Localized: Espacio (mantener)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351022
+    m_Localized: "Levanta la pieza bajo el cursor: 2\xD7 m\xE1s grande, con luz y textura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351023
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351024
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

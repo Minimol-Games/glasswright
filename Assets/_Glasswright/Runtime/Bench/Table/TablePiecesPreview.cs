@@ -4,6 +4,7 @@ using Glasswright.Core.Bench;
 using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 using Glasswright.Core.State;
 using Glasswright.Framework.Bench;
 using Glasswright.Framework.Content;
@@ -122,6 +123,34 @@ namespace Glasswright.Bench.Table
         [Tooltip("A10 · movimento reduzido na mesa de corte.")]
         [SerializeField] private bool _cuttingReducedMotion;
 
+        [Header("D08 · barra de ferramentas")]
+        [Tooltip("A barra de ferramentas e o Estojo (implementa IBenchToolbar).")]
+        [SerializeField] private MonoBehaviour _toolbar;
+
+        [Tooltip("Vitrais que já passaram pela bancada (HTML: de.ferrNiv): 1 libera espalhar e juntar, 2 o chumbo.")]
+        [SerializeField, Min(0)] private int _toolLevel = 2;
+
+        [Tooltip("Ferramentas compradas na Glass Co. (L01–L05; HTML: f.tem).")]
+        [SerializeField] private string[] _ownedTools = new string[0];
+
+        [Tooltip("Compradas que chegam no pacote de amanhã (HTML: de.pacote).")]
+        [SerializeField] private string[] _packageTools = new string[0];
+
+        [Tooltip("HTML: mesa.localizador (\"comprado\" fora dos presets).")]
+        [SerializeField] private ToolAccess _locatorAccess = ToolAccess.Bought;
+
+        [Tooltip("HTML: mesa.lupa (\"comprada\" fora dos presets).")]
+        [SerializeField] private ToolAccess _magnifierAccess = ToolAccess.Bought;
+
+        [Tooltip("Preços da Glass Co. até o conteúdo do jogo entrar na bancada (HTML: FERR).")]
+        [SerializeField] private ToolPrice[] _toolPrices =
+        {
+            new ToolPrice("L01", 110), new ToolPrice("L02", 90), new ToolPrice("L03", 150), new ToolPrice("L04", 80),
+            new ToolPrice("L05", 60),
+        };
+
+        private readonly List<BenchTool> _pressed = new List<BenchTool>();
+
         private BenchTable _table;
         private TableCleaning _cleaning;
         private TableSolder _solder;
@@ -209,12 +238,83 @@ namespace Glasswright.Bench.Table
         private void OnEnable()
         {
             if (_input != null) _input.Changed += Sync;
+            if (_toolbar is IBenchToolbar bar)
+            {
+                bar.ToolClicked += OnToolClicked;
+                bar.ShowAll += OnShowAll;
+            }
         }
 
         private void OnDisable()
         {
             if (_input != null) _input.Changed -= Sync;
+            if (_toolbar is IBenchToolbar bar)
+            {
+                bar.ToolClicked -= OnToolClicked;
+                bar.ShowAll -= OnShowAll;
+            }
         }
+
+        private void OnToolClicked(BenchTool tool) => _input?.UseTool(tool);
+
+        private void OnShowAll() => _input?.ShowAllPieces();
+
+        /// <summary>D08 · as ferramentas da Glass Co. compradas (L01–L05), para a cena de teste e os testes.</summary>
+        public string[] OwnedTools
+        {
+            get => _ownedTools;
+            set => _ownedTools = value ?? new string[0];
+        }
+
+        /// <summary>D08 · o nível de bancada que libera as ferramentas (HTML: de.ferrNiv).</summary>
+        public int ToolLevel
+        {
+            get => _toolLevel;
+            set => _toolLevel = value;
+        }
+
+        // D08 · HTML: R1 e N1, os botões da barra e os apertados; a barra some com a mesa de corte e no momento de
+        // janela. Referência e montes ficam fora até as suas fatias.
+        private void UpdateToolbar()
+        {
+            if (!(_toolbar is IBenchToolbar bar)) return;
+            if (_table == null || _cutting != null || WindowMoment || _input == null)
+            {
+                bar.Show(null, null);
+                return;
+            }
+
+            var setup = new BenchToolbarSetup
+            {
+                Level = _toolLevel,
+                Locator = _locatorAccess,
+                Magnifier = _magnifierAccess,
+                Cleaning = _input.HasDirt,
+                Owned = _ownedTools,
+                Package = _packageTools,
+                Price = id =>
+                {
+                    foreach (var p in _toolPrices)
+                        if (p.Id == id)
+                            return p.Price;
+                    return 0;
+                },
+            };
+            var buttons = BenchToolbar.Buttons(setup).Where(b => b.Locked || Ported(b.Tool)).ToList();
+            bar.Show(buttons, BenchToolbar.Kit(setup));
+
+            _pressed.Clear();
+            if (_table.Filter == TableFilter.Border || _table.Filter == TableFilter.Corners)
+                _pressed.Add(BenchTool.Border);
+            if (_table.Filter == TableFilter.Lead) _pressed.Add(BenchTool.Lead);
+            if (_input.ClothOn) _pressed.Add(BenchTool.Cloth);
+            bar.SetState(_pressed, _input.Assembling ? _table.Filter : TableFilter.None);
+        }
+
+        // As ferramentas já portadas (D08, fatia 2): as outras entram com as suas fatias.
+        private static bool Ported(BenchTool tool) => tool == BenchTool.Border || tool == BenchTool.Spread ||
+                                                      tool == BenchTool.Gather || tool == BenchTool.Lead ||
+                                                      tool == BenchTool.Cloth;
 
         private void OnValidate() => _dirty = true;
 
@@ -227,6 +327,7 @@ namespace Glasswright.Bench.Table
                 Show();
             }
             UpdateCutting();
+            UpdateToolbar();
             // D03 · HTML: Vs, a escala das peças, o pano (sujeira, brilho, gestos) e o montar sozinho.
             if (_cleaning != null && _rig != null && CleaningBusy())
             {

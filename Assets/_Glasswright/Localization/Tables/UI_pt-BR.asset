@@ -370,6 +370,294 @@ MonoBehaviour:
     m_Localized: Levar para a bancada
     m_Metadata:
       m_Items: []
+  - m_Id: 2903308389744640
+    m_Localized: Borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573760
+    m_Localized: "Ver s\xF3: borda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573761
+    m_Localized: "Refer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573762
+    m_Localized: "Refer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573763
+    m_Localized: Espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573764
+    m_Localized: Espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573765
+    m_Localized: Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573766
+    m_Localized: Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573767
+    m_Localized: Chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573768
+    m_Localized: "Ver s\xF3: chumbo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573769
+    m_Localized: Montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573770
+    m_Localized: Montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573771
+    m_Localized: Localizar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573772
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573773
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573774
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573775
+    m_Localized: Pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573776
+    m_Localized: Pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573777
+    m_Localized: "{0} \xB7 Merrowby Glass Co. \xB7 {1} xelins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573778
+    m_Localized: "{0} \xB7 chega amanh\xE3 cedo, no pacote do Sr. Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573779
+    m_Localized: Estojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573780
+    m_Localized: 'O estojo: o que cada ferramenta faz e de onde vem'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573781
+    m_Localized: O estojo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350976
+    m_Localized: "O que \xE9 da Ada j\xE1 est\xE1 na mesa. O que vem da Glass Co. aparece na barra quando chega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350977
+    m_Localized: "Fechar \xB7 Esc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350978
+    m_Localized: "Segundo clique: s\xF3 os quatro cantos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350979
+    m_Localized: Estojo da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350980
+    m_Localized: "Glass Co. \xB7 j\xE1 \xE9 sua"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350981
+    m_Localized: "Glass Co. \xB7 chega amanh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350982
+    m_Localized: "Glass Co. \xB7 {0} xelins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350983
+    m_Localized: "Vendo s\xF3 as bordas \xB7 as outras pe\xE7as ficam travadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350984
+    m_Localized: "Vendo s\xF3 as pe\xE7as com chumbo \xB7 as outras ficam travadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350985
+    m_Localized: "S\xF3 os quatro cantos. Mais um clique desliga."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350986
+    m_Localized: Ver todas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350987
+    m_Localized: Borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350988
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350989
+    m_Localized: "Mostra s\xF3 as pe\xE7as de borda; as outras ficam a 25%."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350990
+    m_Localized: "Refer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350991
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350992
+    m_Localized: O desenho na mesa (a 25%) ou numa janela que se arrasta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350993
+    m_Localized: "Zoom e sele\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350994
+    m_Localized: "Roda \xB7 Shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350995
+    m_Localized: "Roda aproxima de 0,6\xD7 a 2,5\xD7; Shift + arrastar seleciona um grupo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350996
+    m_Localized: Espalhar e juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350997
+    m_Localized: "E \xB7 J"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350998
+    m_Localized: "Espalha as pe\xE7as soltas em grade ou junta tudo num monte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350999
+    m_Localized: "Encaixe ajust\xE1vel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351000
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351001
+    m_Localized: "Dist\xE2ncia do encaixe: 36, 22 ou 10 px."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351002
+    m_Localized: Mesa de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351003
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351004
+    m_Localized: "Acende o vidro por tr\xE1s: a cor verdadeira aparece antes de pegar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351005
+    m_Localized: Montes pela cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351006
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351007
+    m_Localized: "Sugere montes pela paleta do pr\xF3prio vitral, com as pe\xE7as de duas cores \xE0 parte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351008
+    m_Localized: Montes pela forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351009
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351010
+    m_Localized: "Sugere cantos, bordas, abas, an\xE9is, chumbo e detalhes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351011
+    m_Localized: Filtro de chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351012
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351013
+    m_Localized: "Destaca as pe\xE7as com mais linha de chumbo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351014
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351015
+    m_Localized: F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351016
+    m_Localized: "Regi\xE3o do alvo da pe\xE7a: quadrante, depois nono, depois o ponto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351017
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351018
+    m_Localized: L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351019
+    m_Localized: "C\xEDrculo de 260 px que aumenta 2,5\xD7 sem mudar o zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351020
+    m_Localized: "Pe\xE7a contra a luz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351021
+    m_Localized: "Espa\xE7o (segurar)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351022
+    m_Localized: "Ergue a pe\xE7a sob o cursor: 2\xD7 maior, com luz e textura."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351023
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351024
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

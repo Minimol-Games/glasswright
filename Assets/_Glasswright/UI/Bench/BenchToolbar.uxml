@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchToolbar.uss" />
+    <ui:VisualElement name="tools-root" class="gw-ferr-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="tools-stage" class="gw-ferr-palco" picking-mode="Ignore">
+            <ui:VisualElement name="tools-bar" class="t06-ferr hud-caixa gw-escondido" />
+            <ui:VisualElement name="tools-filter" class="t06-verso hud-caixa gw-escondido">
+                <ui:Label name="tools-filter-text" class="t06-verso__texto" picking-mode="Ignore" />
+                <ui:Button name="tools-filter-all" class="t06-verso__todas" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tools-tip" class="t06-dica gw-escondido" picking-mode="Ignore">
+                <ui:Label name="tools-tip-text" class="t06-dica__texto" picking-mode="Ignore" />
+                <ui:Label name="tools-tip-key" class="t06-dica__tecla" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="tools-kit" class="gw103-estojo gw-escondido">
+                <ui:VisualElement name="tools-kit-box" class="gw103-estojo__cx">
+                    <ui:Label name="tools-kit-title" class="gw103-estojo__titulo" />
+                    <ui:Label name="tools-kit-sub" class="gw103-estojo__sub" />
+                    <ui:ScrollView name="tools-kit-rows" class="gw103-estojo__tabela" />
+                    <ui:Button name="tools-kit-close" class="gw103-estojo__fechar" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
