@@ -16,7 +16,8 @@ MonoBehaviour:
     m_Code: en
   m_SharedData: {fileID: 11400000, guid: 03bd086075ba3654994cd53275c33f1a, type: 2}
   m_Metadata:
-    m_Items: []
+    m_Items:
+    - rid: 202720499833765976
   m_TableData:
   - m_Id: 1727954944
     m_Localized: click to continue
@@ -72,6 +73,1360 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 1845395467
     m_Localized: "To review later: Ada\u2019s Tools, on the workshop shelf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880087310336
+    m_Localized: Joints {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167936
+    m_Localized: hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167937
+    m_Localized: "holding\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880192167938
+    m_Localized: release now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362240
+    m_Localized: too late
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362241
+    m_Localized: "master solder \xB7 {0} of {0} clean drops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362242
+    m_Localized: "clean solder \xB7 {0} of {1} clean drops"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2526880196362243
+    m_Localized: "firm solder \xB7 {0} joints"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393860628480
+    m_Localized: the iron goes on the marked joints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393973874688
+    m_Localized: hold it, don't click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068992
+    m_Localized: "too little solder \xB7 hold longer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068993
+    m_Localized: "it ran \xB7 release sooner"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068994
+    m_Localized: "\u2713 clean"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2532393978068995
+    m_Localized: good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734445174784
+    m_Localized: Bring the iron to the blinking joint.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734554226688
+    m_Localized: Now hold it. The tin melts and the needle moves.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420992
+    m_Localized: Release when the needle enters the golden band.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420993
+    m_Localized: A single tap won't melt the tin. Hold the iron on the joint.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420994
+    m_Localized: 'You let go early, so there''s too little solder. Again, calmly: only release in the golden band.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420995
+    m_Localized: 'It went too far and ran. No harm done, we''ll redo it: release in the golden band.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420996
+    m_Localized: That's it, a clean drop. The others work the same way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420997
+    m_Localized: That holds. A bit nearer the middle of the band and it comes out clean. The others work the same way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420998
+    m_Localized: Arrows pick the joint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558420999
+    m_Localized: Hold Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421000
+    m_Localized: Hold the click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421001
+    m_Localized: Release Space in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421002
+    m_Localized: Release in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421003
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421004
+    m_Localized: Hold the iron on the joint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421005
+    m_Localized: Release in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421006
+    m_Localized: Arrows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421007
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421008
+    m_Localized: on the keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2536734558421009
+    m_Localized: Click each marked joint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705578438656
+    m_Localized: Skip polishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210816
+    m_Localized: Hold the button and wipe the cloth over the window until all the dust is gone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210817
+    m_Localized: clean glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2863705746210818
+    m_Localized: clean to the corners
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379086516224
+    m_Localized: Cutting table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151040
+    m_Localized: "{0} \xB7 choose the sheet for each colour and cut the patterns"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151041
+    m_Localized: "{0} \xB7 choose the sheet for each colour and cut the patterns \xB7 {1} panes came from the client"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151042
+    m_Localized: The house cuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151043
+    m_Localized: sheets as they are
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151044
+    m_Localized: Patterns by colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151045
+    m_Localized: Reds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151046
+    m_Localized: Yellows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151047
+    m_Localized: Greens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151048
+    m_Localized: Blues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151049
+    m_Localized: Purples
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151050
+    m_Localized: Clears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379208151051
+    m_Localized: '{0} {0:plural:pattern|patterns}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379208151052
+    m_Localized: " \xB7 Ada cut {0}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928256
+    m_Localized: "{0} pieces cut \xB7 {1}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928257
+    m_Localized: paper patterns on the sheet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928258
+    m_Localized: Ada left {0} {0:plural:piece|pieces} of this colour already cut in the pile.
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928259
+    m_Localized: Sheet used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928260
+    m_Localized: "{0}% goes into the window \xB7 the rest goes back on the rack"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2885379224928261
+    m_Localized: All cut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928262
+    m_Localized: The pieces are in piles, sorted by colour. Now set them in the lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928263
+    m_Localized: On the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928264
+    m_Localized: Cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928265
+    m_Localized: Opalescent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928266
+    m_Localized: Hammered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928267
+    m_Localized: 'Clear: the light goes straight through.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928268
+    m_Localized: 'Milky: the colour turns soft.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928269
+    m_Localized: 'Hammered: the colour runs deep.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928270
+    m_Localized: "Ada: \u201CGlass is chosen against the light.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928271
+    m_Localized: keys 1, 2, 3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928272
+    m_Localized: Score and break
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928273
+    m_Localized: "Scoring\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928274
+    m_Localized: "Breaking\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2885379224928275
+    m_Localized: Take to the bench
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308389744640
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573760
+    m_Localized: 'Show only: edges'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573761
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573762
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573763
+    m_Localized: Spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573764
+    m_Localized: Spread
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573765
+    m_Localized: Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573766
+    m_Localized: Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573767
+    m_Localized: Lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573768
+    m_Localized: 'Show only: lead'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573769
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573770
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573771
+    m_Localized: Locate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573772
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573773
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573774
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573775
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573776
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573777
+    m_Localized: "{0} \xB7 Merrowby Glass Co. \xB7 {1} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573778
+    m_Localized: "{0} \xB7 arrives early tomorrow, in Mr Hale\u2019s parcel"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573779
+    m_Localized: Kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573780
+    m_Localized: 'The kit: what each tool does and where it comes from'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308515573781
+    m_Localized: The kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350976
+    m_Localized: "Ada\u2019s tools are already on the table. Glass Co. tools join the bar when they arrive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350977
+    m_Localized: "Close \xB7 Esc"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350978
+    m_Localized: 'Second click: just the four corners.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350979
+    m_Localized: "Ada\u2019s kit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350980
+    m_Localized: "Glass Co. \xB7 yours"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350981
+    m_Localized: "Glass Co. \xB7 arrives tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350982
+    m_Localized: "Glass Co. \xB7 {0} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350983
+    m_Localized: "Showing only edge pieces \xB7 the others are locked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350984
+    m_Localized: "Showing only pieces with lead \xB7 the others are locked"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350985
+    m_Localized: Only the four corners. One more click turns it off.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350986
+    m_Localized: Show all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350987
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350988
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350989
+    m_Localized: Shows only the edge pieces; the rest fade to 25%.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350990
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350991
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350992
+    m_Localized: The drawing on the table (at 25%) or in a window you can drag.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350993
+    m_Localized: Zoom and selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350994
+    m_Localized: "Wheel \xB7 Shift"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350995
+    m_Localized: "The wheel zooms from 0.6\xD7 to 2.5\xD7; Shift + drag selects a group."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350996
+    m_Localized: Spread and gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350997
+    m_Localized: "E \xB7 J"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350998
+    m_Localized: Spreads the loose pieces in a grid or gathers everything in a pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532350999
+    m_Localized: Adjustable snap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351000
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351001
+    m_Localized: 'Snap distance: 36, 22 or 10 px.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351002
+    m_Localized: Light table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351003
+    m_Localized: "\u2014"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351004
+    m_Localized: 'Lights the glass from behind: the true color shows before you pick it up.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351005
+    m_Localized: Piles by color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351006
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351007
+    m_Localized: Suggests piles from the window's own palette, with two-color pieces aside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351008
+    m_Localized: Piles by shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351009
+    m_Localized: T
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351010
+    m_Localized: Suggests corners, edges, tabs, rings, lead and details.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351011
+    m_Localized: Lead filter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351012
+    m_Localized: K
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351013
+    m_Localized: Highlights the pieces with the most lead line.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351014
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351015
+    m_Localized: F
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351016
+    m_Localized: 'The area of the piece''s target: quadrant, then ninth, then the spot.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351017
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351018
+    m_Localized: L
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351019
+    m_Localized: "A 260 px circle that magnifies 2.5\xD7 without changing the zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351020
+    m_Localized: Piece against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351021
+    m_Localized: Space (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351022
+    m_Localized: "Lifts the piece under the cursor: 2\xD7 bigger, with light and texture."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351023
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2903308532351024
+    m_Localized: Loupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746682355712
+    m_Localized: Selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213312
+    m_Localized: '{0} pieces'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213313
+    m_Localized: Spread here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213314
+    m_Localized: Gather here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2927746787213315
+    m_Localized: Clear the selection
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715348250624
+    m_Localized: drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051264
+    m_Localized: see the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051265
+    m_Localized: hide the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051266
+    m_Localized: See the reference drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2935715495051267
+    m_Localized: Hide the reference drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499367411712
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046528
+    m_Localized: '{0} stored'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046529
+    m_Localized: '{0:plural:1 piece|{} pieces}'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046530
+    m_Localized: Drag pieces here, or select several and press N.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046531
+    m_Localized: Empty. Drag pieces here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046532
+    m_Localized: + New pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046533
+    m_Localized: Return all to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046534
+    m_Localized: "Shift or Ctrl + click adds pieces \xB7 Shift + drag draws a box \xB7 Alt + drag draws a lasso"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046535
+    m_Localized: Back to the piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046536
+    m_Localized: Double-click to rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046537
+    m_Localized: Pile options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046538
+    m_Localized: Pieces above
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046539
+    m_Localized: Pieces below
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046540
+    m_Localized: Return all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046541
+    m_Localized: Spread here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046542
+    m_Localized: Rename
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046543
+    m_Localized: Pile color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046544
+    m_Localized: Move up the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046545
+    m_Localized: Move down the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046546
+    m_Localized: Break up the pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046547
+    m_Localized: Pile {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2952499489046548
+    m_Localized: Corners
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046549
+    m_Localized: Edges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046550
+    m_Localized: Lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046551
+    m_Localized: Reds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046552
+    m_Localized: Oranges
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046553
+    m_Localized: Yellows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046554
+    m_Localized: Browns
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046555
+    m_Localized: Greens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046556
+    m_Localized: Turquoises
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046557
+    m_Localized: Blues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046558
+    m_Localized: Purples
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046559
+    m_Localized: Pinks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046560
+    m_Localized: Whites
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046561
+    m_Localized: Grays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046562
+    m_Localized: Blacks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2952499489046563
+    m_Localized: New pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678079193088
+    m_Localized: Lay out on a mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022208
+    m_Localized: Add to the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678205022209
+    m_Localized: '{0} on the mat'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 2962678221799424
+    m_Localized: Go to the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799425
+    m_Localized: Tidy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799426
+    m_Localized: Gather up
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799427
+    m_Localized: Store in the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799428
+    m_Localized: Remove the mat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799429
+    m_Localized: Open in the rail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2962678221799430
+    m_Localized: This pile is laid out on its mat on the table. Drag a piece here to store it again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337761808384
+    m_Localized: "Suggest piles\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665984
+    m_Localized: Tidy the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665985
+    m_Localized: Suggest piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665986
+    m_Localized: Tick what you want to sort. A piece that fits two ticked groups goes to the higher one. The piles you made stay as they are.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665987
+    m_Localized: By shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665988
+    m_Localized: By this window's colors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665989
+    m_Localized: "{0:plural:Create 1 pile \xB7 {1} pieces|Create {} piles \xB7 {1} pieces}"
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866665990
+    m_Localized: Tick a group
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665991
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665992
+    m_Localized: In Structure first, the glass goes into piles after the lead network is closed. For now, only the lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665993
+    m_Localized: 'Nothing to sort now: the loose pieces are already in your piles.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665994
+    m_Localized: Two colors
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665995
+    m_Localized: Details
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665996
+    m_Localized: Figures
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665997
+    m_Localized: Glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665998
+    m_Localized: One tab or none
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866665999
+    m_Localized: Two tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666000
+    m_Localized: Three tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666001
+    m_Localized: Four tabs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666002
+    m_Localized: Ring {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666003
+    m_Localized: '{0} background'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666004
+    m_Localized: '{0} frame'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666005
+    m_Localized: light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666006
+    m_Localized: (light)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666007
+    m_Localized: Light {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666008
+    m_Localized: dark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666009
+    m_Localized: (dark)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666010
+    m_Localized: Dark {0}
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666011
+    m_Localized: '{0} ({1})'
+    m_Metadata:
+      m_Items:
+      - rid: 202720499833765976
+  - m_Id: 3221337866666012
+    m_Localized: Red
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666013
+    m_Localized: Orange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666014
+    m_Localized: Yellow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666015
+    m_Localized: Brown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666016
+    m_Localized: Green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666017
+    m_Localized: Turquoise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666018
+    m_Localized: Blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666019
+    m_Localized: Purple
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666020
+    m_Localized: Pink
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666021
+    m_Localized: White
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666022
+    m_Localized: Gray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666023
+    m_Localized: Black
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666024
+    m_Localized: Wheat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666025
+    m_Localized: Field
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666026
+    m_Localized: Rays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666027
+    m_Localized: Stems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666028
+    m_Localized: Sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666029
+    m_Localized: Flowers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666030
+    m_Localized: Heads
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666031
+    m_Localized: Wings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666032
+    m_Localized: Leaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666033
+    m_Localized: Tails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666034
+    m_Localized: Bodies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666035
+    m_Localized: Branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666036
+    m_Localized: Clouds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666037
+    m_Localized: Hills
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666038
+    m_Localized: Stars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666039
+    m_Localized: Feet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666040
+    m_Localized: Beaks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666041
+    m_Localized: Pupils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666042
+    m_Localized: Ears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666043
+    m_Localized: Books
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666044
+    m_Localized: Eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666045
+    m_Localized: Discs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666046
+    m_Localized: Moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666047
+    m_Localized: Breast
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666048
+    m_Localized: Feather eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666049
+    m_Localized: Crest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666050
+    m_Localized: Feathers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666051
+    m_Localized: Neck
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666052
+    m_Localized: Handrail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666053
+    m_Localized: Balusters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666054
+    m_Localized: Halo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666055
+    m_Localized: Sprigs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666056
+    m_Localized: Ground
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666057
+    m_Localized: Friezes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666058
+    m_Localized: Rings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666059
+    m_Localized: Ribs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666060
+    m_Localized: Center
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666061
+    m_Localized: Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666062
+    m_Localized: Iris beards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666063
+    m_Localized: Water
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666064
+    m_Localized: Jewel eyes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666065
+    m_Localized: Petals
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666066
+    m_Localized: Dragonfly wings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666067
+    m_Localized: Dragonfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666068
+    m_Localized: Counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666069
+    m_Localized: Cup handles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666070
+    m_Localized: Cherry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666071
+    m_Localized: Steam
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666072
+    m_Localized: Saucers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666073
+    m_Localized: Awning
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666074
+    m_Localized: Cakes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666075
+    m_Localized: Plate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666076
+    m_Localized: Cups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666077
+    m_Localized: Door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666078
+    m_Localized: Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666079
+    m_Localized: Roof
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666080
+    m_Localized: Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666081
+    m_Localized: Lantern
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666082
+    m_Localized: Tower
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666083
+    m_Localized: Rocks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666084
+    m_Localized: Light beams
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666085
+    m_Localized: Jewels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666086
+    m_Localized: Center jewel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666087
+    m_Localized: Trefoils
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666088
+    m_Localized: Boat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666089
+    m_Localized: Sails
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666090
+    m_Localized: Grapes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666091
+    m_Localized: Ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666092
+    m_Localized: Lancets
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666093
+    m_Localized: Ring of jewels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666094
+    m_Localized: Brushes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666095
+    m_Localized: Paints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666096
+    m_Localized: Palette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666097
+    m_Localized: Rim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666098
+    m_Localized: Clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666099
+    m_Localized: Frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666100
+    m_Localized: Background
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666101
+    m_Localized: Small
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666102
+    m_Localized: Long
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3221337866666103
+    m_Localized: Wide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186831081472
+    m_Localized: Cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190336
+    m_Localized: Opalescent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190337
+    m_Localized: Hammered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190338
+    m_Localized: Painted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190339
+    m_Localized: Jewel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190340
+    m_Localized: Two-sided
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190341
+    m_Localized: ruby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190342
+    m_Localized: amber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190343
+    m_Localized: bottle green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190344
+    m_Localized: cobalt blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190345
+    m_Localized: violet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 3255186898190346
+    m_Localized: opal
     m_Metadata:
       m_Items: []
   - m_Id: 3246888799076352
@@ -188,4 +1543,27 @@ MonoBehaviour:
       m_Items: []
   references:
     version: 2
-    RefIds: []
+    RefIds:
+    - rid: 202720499833765976
+      type: {class: SmartFormatTag, ns: UnityEngine.Localization.Metadata, asm: Unity.Localization}
+      data:
+        m_Entries: 
+        m_SharedEntries:
+        - id: 2885379208151040
+        - id: 2885379208151041
+        - id: 2885379208151051
+        - id: 2885379208151052
+        - id: 2885379224928256
+        - id: 2885379224928258
+        - id: 2885379224928260
+        - id: 2952499489046528
+        - id: 2952499489046529
+        - id: 2952499489046547
+        - id: 2962678205022209
+        - id: 3221337866665989
+        - id: 3221337866666002
+        - id: 3221337866666003
+        - id: 3221337866666004
+        - id: 3221337866666007
+        - id: 3221337866666010
+        - id: 3221337866666011

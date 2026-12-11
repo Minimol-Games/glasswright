@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using System.Globalization;
 using Glasswright.Core.Bench.Cuts;
 using Unity.Mathematics;
@@ -48,6 +49,23 @@ namespace Glasswright.Core.Bench.Cutting
         {
             var g = All[option].Glass;
             return g != null && glass != "pintado" && glass != "joia" ? g : glass;
+        }
+
+        /// <summary>
+        /// O vitral com as folhas escolhidas: cada região pega a cor e o vidro da folha da sua família (a família pela
+        /// cor original). Sem folhas, o mesmo vitral. HTML: gw10_aplicarFolhas.
+        /// </summary>
+        public static StainedGlass Apply(StainedGlass glass, IReadOnlyDictionary<ColorFamily, int> sheets)
+        {
+            if (sheets == null || sheets.Values.All(o => o == 0)) return glass;
+            var regions = glass.Regions.Select(r =>
+            {
+                var family = ColorFamilies.Of(r.Color);
+                var option = sheets.TryGetValue(family, out var o) ? o : 0;
+                return new StainedGlassRegion(r.Points, Color(r.Color, option, family), Glass(r.Glass, option), r.Tag);
+            }).ToList();
+            return new StainedGlass(glass.Id, glass.Shape, glass.Width, glass.Height, glass.Silhouette, regions,
+                glass.OnePiecePerRegion, glass.Paint, glass.LeadWidth);
         }
 
         // HTML: gw10_hsl.

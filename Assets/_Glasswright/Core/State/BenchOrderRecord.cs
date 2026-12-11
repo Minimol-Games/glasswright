@@ -1,3 +1,6 @@
+using System.Collections.Generic;
+using Glasswright.Core.Bench.Cuts;
+
 namespace Glasswright.Core.State
 {
     /// <summary>Registro de uma encomenda na bancada (HTML: f.s.encomendas[eid]); só o que as regras da casa usam.</summary>
@@ -23,5 +26,14 @@ namespace Glasswright.Core.State
         /// reiniciar a mesa (HTML: sementeMesa).
         /// </summary>
         public uint? TableSeed { get; set; }
+
+        /// <summary>
+        /// D02 · a folha escolhida para cada cor na mesa de corte (0 catedral, 1 opalescente, 2 martelado); vazio antes
+        /// (HTML: f.s.encomendas[eid].folhas).
+        /// </summary>
+        public Dictionary<ColorFamily, int> Sheets { get; } = new Dictionary<ColorFamily, int>();
+
+        /// <summary>D02 · os moldes já foram cortados: a mesa de corte não abre de novo (HTML: cortado).</summary>
+        public bool CutDone { get; set; }
     }
 }

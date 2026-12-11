@@ -1,0 +1,2775 @@
+{
+  "source": "bancada · new C7 (_inicial), ftq_nomeVidro (FTQ_CORES, f2.vidros), ftq_etiquetaLupa (pecaEm com filtro)",
+  "cases": [
+    {
+      "name": "v04-classico-48",
+      "window": "V04",
+      "cut": "classico",
+      "size": 48,
+      "seed": 11,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": ["Catedral · opala","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar"],
+        "en": ["Cathedral · opal","Cathedral · amber","Cathedral · cobalt blue","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · bottle green","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · amber","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber"],
+        "es": ["Catedral · opala","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar"]
+      },
+      "picks": [
+        {
+          "x": 879.0307692307692,
+          "y": 210.08205128205128,
+          "piece": 0
+        },
+        {
+          "x": 883.4153846153846,
+          "y": 273.8051282051282,
+          "piece": 4
+        },
+        {
+          "x": 481.5912087912087,
+          "y": 737.493772893773,
+          "piece": 8
+        },
+        {
+          "x": 1445.1318681318683,
+          "y": 401.9443223443224,
+          "piece": 12
+        },
+        {
+          "x": 1452.6831501831505,
+          "y": 285.2930402930404,
+          "piece": 16
+        },
+        {
+          "x": 473.5040293040293,
+          "y": 1086.3758241758242,
+          "piece": 20
+        },
+        {
+          "x": 219.39890109890104,
+          "y": 624.2527472527474,
+          "piece": 24
+        },
+        {
+          "x": 467.41428571428565,
+          "y": 545.1142857142859,
+          "piece": 28
+        },
+        {
+          "x": 1618.149816849817,
+          "y": 130.92380952380947,
+          "piece": 32
+        },
+        {
+          "x": 212.0424908424908,
+          "y": 132.58608058608064,
+          "piece": 36
+        },
+        {
+          "x": 211.84761904761896,
+          "y": 1038.1450549450549,
+          "piece": 40
+        },
+        {
+          "x": 464.97838827838825,
+          "y": 445.31941391941405,
+          "piece": 44
+        },
+        {
+          "x": 879.0307692307692,
+          "y": 210.08205128205128,
+          "piece": 0
+        },
+        {
+          "x": 960.0974358974358,
+          "y": 201.3128205128205,
+          "piece": 1
+        },
+        {
+          "x": 1042.1384615384616,
+          "y": 207.25641025641025,
+          "piece": 2
+        },
+        {
+          "x": 810.825641025641,
+          "y": 276.14358974358976,
+          "piece": 3
+        },
+        {
+          "x": 883.4153846153846,
+          "y": 273.8051282051282,
+          "piece": 4
+        },
+        {
+          "x": 965.0666666666666,
+          "y": 277.8,
+          "piece": 5
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": 4
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": 5
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    },
+    {
+      "name": "v01-radial-96",
+      "window": "V01",
+      "cut": "radial",
+      "size": 96,
+      "seed": 23,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": ["Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · opala","Catedral · opala","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar"],
+        "en": ["Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Hammered · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · opal","Cathedral · opal","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Hammered · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber"],
+        "es": ["Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · opala","Catedral · opala","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar"]
+      },
+      "picks": [
+        {
+          "x": 960,
+          "y": 540,
+          "piece": 0
+        },
+        {
+          "x": 924.4066666666666,
+          "y": 599.1533333333333,
+          "piece": 4
+        },
+        {
+          "x": 473.3299999999999,
+          "y": 650.1288888888889,
+          "piece": 8
+        },
+        {
+          "x": 720.6000000000001,
+          "y": 1042.7644444444445,
+          "piece": 12
+        },
+        {
+          "x": 84.7233333333333,
+          "y": 722.1188888888888,
+          "piece": 16
+        },
+        {
+          "x": 467.65555555555534,
+          "y": 1193.8411111111113,
+          "piece": 20
+        },
+        {
+          "x": 1818.5800000000004,
+          "y": 400.69444444444446,
+          "piece": 24
+        },
+        {
+          "x": 225.36333333333332,
+          "y": 39.145555555555546,
+          "piece": 28
+        },
+        {
+          "x": 478.58666666666653,
+          "y": 749.8555555555555,
+          "piece": 32
+        },
+        {
+          "x": 84.02666666666664,
+          "y": 384.81222222222215,
+          "piece": 36
+        },
+        {
+          "x": -49.646666666666704,
+          "y": 842.6155555555555,
+          "piece": 40
+        },
+        {
+          "x": 1819.1500000000003,
+          "y": 880.6211111111113,
+          "piece": 44
+        },
+        {
+          "x": 1820.3533333333335,
+          "y": 992.2544444444446,
+          "piece": 48
+        },
+        {
+          "x": 220.99333333333334,
+          "y": 1043.1255555555556,
+          "piece": 52
+        },
+        {
+          "x": 1647.6033333333337,
+          "y": 543.1677777777777,
+          "piece": 56
+        },
+        {
+          "x": 1475.93,
+          "y": 907.0111111111112,
+          "piece": 60
+        },
+        {
+          "x": 347.19333333333327,
+          "y": 884.9422222222222,
+          "piece": 64
+        },
+        {
+          "x": 604.0266666666668,
+          "y": 1007.4044444444445,
+          "piece": 68
+        },
+        {
+          "x": 81.30333333333331,
+          "y": 926.3855555555556,
+          "piece": 72
+        },
+        {
+          "x": 1805.4700000000003,
+          "y": 54.52111111111108,
+          "piece": 76
+        },
+        {
+          "x": 349.02999999999986,
+          "y": 189.85555555555558,
+          "piece": 80
+        },
+        {
+          "x": 94.16000000000003,
+          "y": 493.6588888888888,
+          "piece": 84
+        },
+        {
+          "x": 349.9166666666666,
+          "y": 726.0222222222221,
+          "piece": 88
+        },
+        {
+          "x": 76.23666666666662,
+          "y": 620.4922222222222,
+          "piece": 92
+        },
+        {
+          "x": 1644.8166666666668,
+          "y": 738.8211111111111,
+          "piece": 96
+        },
+        {
+          "x": 1823.9000000000003,
+          "y": 184.39444444444445,
+          "piece": 100
+        },
+        {
+          "x": 217.57333333333332,
+          "y": 379.7455555555556,
+          "piece": 104
+        },
+        {
+          "x": 960,
+          "y": 540,
+          "piece": 0
+        },
+        {
+          "x": 1024.22,
+          "y": 499.08666666666664,
+          "piece": 1
+        },
+        {
+          "x": 1040.0533333333333,
+          "y": 554.6933333333334,
+          "piece": 2
+        },
+        {
+          "x": 995.5933333333334,
+          "y": 599.1533333333333,
+          "piece": 3
+        },
+        {
+          "x": 924.4066666666666,
+          "y": 599.1533333333333,
+          "piece": 4
+        },
+        {
+          "x": 879.9466666666667,
+          "y": 554.6933333333334,
+          "piece": 5
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": 3
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    },
+    {
+      "name": "v02-chumbo-48",
+      "window": "V02",
+      "cut": "chumbo",
+      "size": 48,
+      "seed": 11,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": ["Catedral · verde-garrafa","Martelado · opala","Catedral · verde-garrafa","Martelado · opala","Martelado · opala","Martelado · opala","Martelado · opala","Catedral · verde-garrafa","Martelado · opala","Martelado · opala","Catedral · verde-garrafa","Martelado · opala","Martelado · opala","Martelado · opala","Catedral · verde-garrafa","Martelado · opala","Catedral · âmbar","Catedral · azul-cobalto","Martelado · opala","Catedral · verde-garrafa","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Martelado · opala","Catedral · azul-cobalto","Catedral · rubi","Catedral · rubi","Catedral · âmbar","Martelado · opala","Catedral · verde-garrafa","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Martelado · opala","Catedral · verde-garrafa","Martelado · opala","Catedral · verde-garrafa","Catedral · verde-garrafa","Martelado · opala","Catedral · opala","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Martelado · opala","Martelado · opala","Martelado · opala","Catedral · rubi","Catedral · âmbar","Catedral · rubi","Catedral · verde-garrafa","Martelado · opala","Martelado · opala","Martelado · opala","Martelado · opala","Martelado · opala","Martelado · opala","Martelado · opala","Catedral · verde-garrafa","Catedral · verde-garrafa"],
+        "en": ["Cathedral · bottle green","Hammered · opal","Cathedral · bottle green","Hammered · opal","Hammered · opal","Hammered · opal","Hammered · opal","Cathedral · bottle green","Hammered · opal","Hammered · opal","Cathedral · bottle green","Hammered · opal","Hammered · opal","Hammered · opal","Cathedral · bottle green","Hammered · opal","Cathedral · amber","Cathedral · cobalt blue","Hammered · opal","Cathedral · bottle green","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Hammered · opal","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · ruby","Cathedral · amber","Hammered · opal","Cathedral · bottle green","Cathedral · opal","Cathedral · amber","Cathedral · amber","Hammered · opal","Cathedral · bottle green","Hammered · opal","Cathedral · bottle green","Cathedral · bottle green","Hammered · opal","Cathedral · opal","Cathedral · amber","Cathedral · bottle green","Cathedral · bottle green","Hammered · opal","Hammered · opal","Hammered · opal","Cathedral · ruby","Cathedral · amber","Cathedral · ruby","Cathedral · bottle green","Hammered · opal","Hammered · opal","Hammered · opal","Hammered · opal","Hammered · opal","Hammered · opal","Hammered · opal","Cathedral · bottle green","Cathedral · bottle green"],
+        "es": ["Catedral · verde-garrafa","Martillado · opala","Catedral · verde-garrafa","Martillado · opala","Martillado · opala","Martillado · opala","Martillado · opala","Catedral · verde-garrafa","Martillado · opala","Martillado · opala","Catedral · verde-garrafa","Martillado · opala","Martillado · opala","Martillado · opala","Catedral · verde-garrafa","Martillado · opala","Catedral · âmbar","Catedral · azul-cobalto","Martillado · opala","Catedral · verde-garrafa","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Martillado · opala","Catedral · azul-cobalto","Catedral · rubi","Catedral · rubi","Catedral · âmbar","Martillado · opala","Catedral · verde-garrafa","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Martillado · opala","Catedral · verde-garrafa","Martillado · opala","Catedral · verde-garrafa","Catedral · verde-garrafa","Martillado · opala","Catedral · opala","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Martillado · opala","Martillado · opala","Martillado · opala","Catedral · rubi","Catedral · âmbar","Catedral · rubi","Catedral · verde-garrafa","Martillado · opala","Martillado · opala","Martillado · opala","Martillado · opala","Martillado · opala","Martillado · opala","Martillado · opala","Catedral · verde-garrafa","Catedral · verde-garrafa"]
+      },
+      "picks": [
+        {
+          "x": 860.9696969696969,
+          "y": 199.38181818181812,
+          "piece": 0
+        },
+        {
+          "x": 1065.2484848484846,
+          "y": 255.80606060606056,
+          "piece": 4
+        },
+        {
+          "x": 626.6484848484847,
+          "y": -37.027272727273,
+          "piece": 8
+        },
+        {
+          "x": 396.5818181818181,
+          "y": 946.0030303030305,
+          "piece": 12
+        },
+        {
+          "x": 393.99090909090904,
+          "y": 454.21515151515166,
+          "piece": 16
+        },
+        {
+          "x": -202.19393939393947,
+          "y": 701.2060606060606,
+          "piece": 20
+        },
+        {
+          "x": 90.11212121212121,
+          "y": 1025.2818181818184,
+          "piece": 24
+        },
+        {
+          "x": 1764.0787878787876,
+          "y": 1119.7272727272727,
+          "piece": 28
+        },
+        {
+          "x": 1763.963636363636,
+          "y": 1191.460606060606,
+          "piece": 32
+        },
+        {
+          "x": 91.49393939393937,
+          "y": 1146.639393939394,
+          "piece": 36
+        },
+        {
+          "x": 803.4,
+          "y": -71.57272727272755,
+          "piece": 40
+        },
+        {
+          "x": 90.91818181818181,
+          "y": 970.4757575757577,
+          "piece": 44
+        },
+        {
+          "x": -176.51515151515162,
+          "y": 411.73333333333335,
+          "piece": 48
+        },
+        {
+          "x": 383.28181818181815,
+          "y": 652.378787878788,
+          "piece": 52
+        },
+        {
+          "x": 78.65454545454537,
+          "y": 622.9727272727273,
+          "piece": 56
+        },
+        {
+          "x": -249.4060606060606,
+          "y": 266.18787878787884,
+          "piece": 60
+        },
+        {
+          "x": 860.9696969696969,
+          "y": 199.38181818181812,
+          "piece": 0
+        },
+        {
+          "x": 920.5030303030302,
+          "y": 209.9757575757575,
+          "piece": 1
+        },
+        {
+          "x": 1059.030303030303,
+          "y": 199.38181818181812,
+          "piece": 2
+        },
+        {
+          "x": 843.4666666666666,
+          "y": 261.2181818181818,
+          "piece": 3
+        },
+        {
+          "x": 1065.2484848484846,
+          "y": 255.80606060606056,
+          "piece": 4
+        },
+        {
+          "x": 869.8363636363636,
+          "y": 329.8484848484848,
+          "piece": 5
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": 3
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": 5
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": 4
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    },
+    {
+      "name": "v05-estrutura-48",
+      "window": "V05",
+      "cut": "estrutura",
+      "size": 48,
+      "seed": 11,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": [null,null,null,null,null,null,null,null,null,null,null,null,"Catedral · rubi","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Opalescente · opala","Catedral · âmbar","Catedral · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · azul-cobalto","Opalescente · opala","Opalescente · verde-garrafa","Catedral · verde-garrafa","Opalescente · opala","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Opalescente · opala","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Opalescente · opala","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · violeta","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · violeta","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · verde-garrafa","Catedral · violeta","Catedral · âmbar","Catedral · violeta","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · âmbar","Catedral · rubi"],
+        "en": [null,null,null,null,null,null,null,null,null,null,null,null,"Cathedral · ruby","Cathedral · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · amber","Cathedral · cobalt blue","Cathedral · amber","Cathedral · amber","Opalescent · opal","Cathedral · amber","Cathedral · amber","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · cobalt blue","Opalescent · opal","Opalescent · bottle green","Cathedral · bottle green","Opalescent · opal","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · amber","Cathedral · amber","Opalescent · opal","Cathedral · bottle green","Cathedral · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · amber","Cathedral · cobalt blue","Opalescent · opal","Cathedral · cobalt blue","Cathedral · amber","Cathedral · cobalt blue","Cathedral · amber","Cathedral · amber","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · ruby","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · ruby","Cathedral · amber","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · amber","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · violet","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · violet","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · amber","Cathedral · cobalt blue","Cathedral · amber","Cathedral · bottle green","Cathedral · violet","Cathedral · amber","Cathedral · violet","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · amber","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · amber","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · amber","Cathedral · ruby"],
+        "es": [null,null,null,null,null,null,null,null,null,null,null,null,"Catedral · rubi","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Opalescente · opala","Catedral · âmbar","Catedral · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · azul-cobalto","Opalescente · opala","Opalescente · verde-garrafa","Catedral · verde-garrafa","Opalescente · opala","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Opalescente · opala","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Opalescente · opala","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · rubi","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · violeta","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · violeta","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · âmbar","Catedral · verde-garrafa","Catedral · violeta","Catedral · âmbar","Catedral · violeta","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · âmbar","Catedral · rubi"]
+      },
+      "picks": [
+        {
+          "x": 896.4195121951219,
+          "y": 223.39512195121952,
+          "piece": null
+        },
+        {
+          "x": 871.951219512195,
+          "y": 476.69756097560975,
+          "piece": null
+        },
+        {
+          "x": 259.8536585365853,
+          "y": 680.0024390243902,
+          "piece": null
+        },
+        {
+          "x": 1570.7997257858515,
+          "y": 517.4429458258674,
+          "piece": 70
+        },
+        {
+          "x": 1553.6373369526118,
+          "y": 580.3202848201618,
+          "piece": 86
+        },
+        {
+          "x": 1516.3343969769776,
+          "y": 582.1393483290449,
+          "piece": 86
+        },
+        {
+          "x": 1541.5139827914536,
+          "y": 523.0537912473083,
+          "piece": 24
+        },
+        {
+          "x": 1554.5451674461365,
+          "y": 501.0074178939685,
+          "piece": 32
+        },
+        {
+          "x": 1531.781627446413,
+          "y": 491.1347405547276,
+          "piece": 33
+        },
+        {
+          "x": 1527.7787594534457,
+          "y": 537.4675390068442,
+          "piece": 86
+        },
+        {
+          "x": 1534.8315286207944,
+          "y": 489.7618089551106,
+          "piece": 33
+        },
+        {
+          "x": 1511.5623591970652,
+          "y": 522.6509167728946,
+          "piece": 14
+        },
+        {
+          "x": 1596.6647653970867,
+          "y": 511.5330189950764,
+          "piece": 82
+        },
+        {
+          "x": 1596.429099360481,
+          "y": 574.4833491696045,
+          "piece": 96
+        },
+        {
+          "x": 1601.9123805444688,
+          "y": 523.9120820807293,
+          "piece": 70
+        },
+        {
+          "x": 1500.6872493438423,
+          "y": 522.2233987236395,
+          "piece": 90
+        },
+        {
+          "x": 1506.242568012327,
+          "y": 477.79434638284147,
+          "piece": 41
+        },
+        {
+          "x": 1576.6012904364616,
+          "y": 541.9094781754538,
+          "piece": 86
+        },
+        {
+          "x": 1593.9979463946074,
+          "y": 486.76672456692904,
+          "piece": 96
+        },
+        {
+          "x": 1519.5836136061698,
+          "y": 508.40259667672217,
+          "piece": 33
+        },
+        {
+          "x": 1510.035246009007,
+          "y": 482.9006507117301,
+          "piece": 41
+        },
+        {
+          "x": 1527.5773411747068,
+          "y": 541.7791954884306,
+          "piece": 86
+        },
+        {
+          "x": 1600.6460937149823,
+          "y": 543.581662049517,
+          "piece": 86
+        },
+        {
+          "x": 1501.6918729655445,
+          "y": 483.10553694702685,
+          "piece": 90
+        },
+        {
+          "x": 1582.3837902247906,
+          "y": 526.9745728373528,
+          "piece": 69
+        },
+        {
+          "x": 896.4195121951219,
+          "y": 223.39512195121952,
+          "piece": null
+        },
+        {
+          "x": 1023.7658536585366,
+          "y": 223.39512195121952,
+          "piece": null
+        },
+        {
+          "x": 873.990243902439,
+          "y": 350,
+          "piece": null
+        },
+        {
+          "x": 1046.009756097561,
+          "y": 350,
+          "piece": null
+        },
+        {
+          "x": 871.951219512195,
+          "y": 476.69756097560975,
+          "piece": null
+        },
+        {
+          "x": 1048.0487804878048,
+          "y": 476.69756097560975,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    },
+    {
+      "name": "v06-classico-96",
+      "window": "V06",
+      "cut": "classico",
+      "size": 96,
+      "seed": 11,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": ["Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · rubi","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · rubi","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Martelado · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martelado · âmbar","Martelado · âmbar","Martelado · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto"],
+        "en": ["Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · amber","Cathedral · bottle green","Cathedral · bottle green","Cathedral · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · cobalt blue","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · bottle green","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · bottle green","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · amber","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · amber","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · bottle green","Hammered · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · bottle green","Hammered · amber","Cathedral · ruby","Cathedral · cobalt blue","Cathedral · bottle green","Cathedral · bottle green","Cathedral · ruby","Cathedral · cobalt blue","Hammered · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Cathedral · cobalt blue","Cathedral · ruby","Cathedral · bottle green","Cathedral · bottle green","Cathedral · cobalt blue","Cathedral · bottle green","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Hammered · amber","Hammered · amber","Hammered · amber","Cathedral · cobalt blue","Cathedral · cobalt blue","Cathedral · cobalt blue"],
+        "es": ["Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · âmbar","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · rubi","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · rubi","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · azul-cobalto","Catedral · âmbar","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · verde-garrafa","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · verde-garrafa","Martillado · âmbar","Catedral · rubi","Catedral · azul-cobalto","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · rubi","Catedral · azul-cobalto","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · azul-cobalto","Catedral · rubi","Catedral · verde-garrafa","Catedral · verde-garrafa","Catedral · azul-cobalto","Catedral · verde-garrafa","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Martillado · âmbar","Martillado · âmbar","Martillado · âmbar","Catedral · azul-cobalto","Catedral · azul-cobalto","Catedral · azul-cobalto"]
+      },
+      "picks": [
+        {
+          "x": 801.4,
+          "y": 394.2,
+          "piece": 0
+        },
+        {
+          "x": 983.7,
+          "y": 373.2,
+          "piece": 4
+        },
+        {
+          "x": 1698.0363636363638,
+          "y": 269.22272727272735,
+          "piece": 8
+        },
+        {
+          "x": 333.7136363636362,
+          "y": 742.2499999999999,
+          "piece": 12
+        },
+        {
+          "x": 511.0136363636362,
+          "y": 694.6499999999999,
+          "piece": 16
+        },
+        {
+          "x": 328.7136363636362,
+          "y": 301.3499999999999,
+          "piece": 20
+        },
+        {
+          "x": 1420.2863636363636,
+          "y": 545.6227272727274,
+          "piece": 24
+        },
+        {
+          "x": 1606.0863636363638,
+          "y": 296.8227272727273,
+          "piece": 28
+        },
+        {
+          "x": 224.86363636363623,
+          "y": 486.29999999999995,
+          "piece": 32
+        },
+        {
+          "x": 1601.2363636363639,
+          "y": 1066.1227272727274,
+          "piece": 36
+        },
+        {
+          "x": 1601.5363636363638,
+          "y": 757.1227272727274,
+          "piece": 40
+        },
+        {
+          "x": 500.5636363636363,
+          "y": 564.7499999999999,
+          "piece": 44
+        },
+        {
+          "x": 333.9136363636363,
+          "y": 133.84999999999997,
+          "piece": 48
+        },
+        {
+          "x": 502.86363636363626,
+          "y": 127.04999999999994,
+          "piece": 52
+        },
+        {
+          "x": 502.4636363636363,
+          "y": 957.2499999999999,
+          "piece": 56
+        },
+        {
+          "x": 504.86363636363626,
+          "y": 264.8499999999999,
+          "piece": 60
+        },
+        {
+          "x": 429.1636363636362,
+          "y": 424.05,
+          "piece": 64
+        },
+        {
+          "x": 1609.586363636364,
+          "y": 531.4227272727273,
+          "piece": 68
+        },
+        {
+          "x": 218.96363636363617,
+          "y": 183.29999999999995,
+          "piece": 72
+        },
+        {
+          "x": 511.36363636363626,
+          "y": 195.74999999999994,
+          "piece": 76
+        },
+        {
+          "x": 1509.3863636363635,
+          "y": 995.7727272727273,
+          "piece": 80
+        },
+        {
+          "x": 1517.4863636363634,
+          "y": 743.0727272727272,
+          "piece": 84
+        },
+        {
+          "x": 332.9636363636362,
+          "y": 220.24999999999994,
+          "piece": 88
+        },
+        {
+          "x": 1698.7863636363638,
+          "y": 982.8227272727272,
+          "piece": 92
+        },
+        {
+          "x": 1698.4363636363637,
+          "y": 831.7227272727273,
+          "piece": 96
+        },
+        {
+          "x": 224.76363636363624,
+          "y": 113.39999999999993,
+          "piece": 100
+        },
+        {
+          "x": 1513.3363636363638,
+          "y": 669.5727272727273,
+          "piece": 104
+        },
+        {
+          "x": 801.4,
+          "y": 394.2,
+          "piece": 0
+        },
+        {
+          "x": 841.4,
+          "y": 383.2,
+          "piece": 1
+        },
+        {
+          "x": 889.5,
+          "y": 378.5,
+          "piece": 2
+        },
+        {
+          "x": 939.7,
+          "y": 375.6,
+          "piece": 3
+        },
+        {
+          "x": 983.7,
+          "y": 373.2,
+          "piece": 4
+        },
+        {
+          "x": 1028.6,
+          "y": 378.7,
+          "piece": 5
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": 2
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": 4
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    },
+    {
+      "name": "b02-radial-48",
+      "window": "B02",
+      "cut": "radial",
+      "size": 48,
+      "seed": 11,
+      "placed": [0,1,2,3,4,5],
+      "labels": {
+        "pt-BR": ["Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · rubi","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · rubi","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · rubi","Catedral · rubi","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · rubi","Catedral · rubi","Catedral · opala","Catedral · rubi","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · rubi","Catedral · rubi"],
+        "en": ["Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · amber","Cathedral · ruby","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · ruby","Cathedral · opal","Cathedral · amber","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · opal","Cathedral · ruby","Cathedral · ruby","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · ruby","Cathedral · ruby","Cathedral · opal","Cathedral · ruby","Cathedral · opal","Cathedral · amber","Cathedral · opal","Cathedral · amber","Cathedral · ruby","Cathedral · ruby"],
+        "es": ["Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · rubi","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · rubi","Catedral · opala","Catedral · âmbar","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · opala","Catedral · rubi","Catedral · rubi","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · rubi","Catedral · rubi","Catedral · opala","Catedral · rubi","Catedral · opala","Catedral · âmbar","Catedral · opala","Catedral · âmbar","Catedral · rubi","Catedral · rubi"]
+      },
+      "picks": [
+        {
+          "x": 960,
+          "y": 789.1714285714286,
+          "piece": 0
+        },
+        {
+          "x": 828.3028571428571,
+          "y": 769.8457142857142,
+          "piece": 4
+        },
+        {
+          "x": 1455.446616541354,
+          "y": 663.4839097744361,
+          "piece": 8
+        },
+        {
+          "x": 807.1076691729322,
+          "y": 53.023458646616504,
+          "piece": 12
+        },
+        {
+          "x": 1453.709473684211,
+          "y": 116.01533834586473,
+          "piece": 16
+        },
+        {
+          "x": 1605.912330827068,
+          "y": 653.2439097744361,
+          "piece": 20
+        },
+        {
+          "x": 312.9476691729324,
+          "y": 185.95007518796996,
+          "piece": 24
+        },
+        {
+          "x": 1600.8094736842108,
+          "y": 249.52390977443613,
+          "piece": 28
+        },
+        {
+          "x": 473.02195488721804,
+          "y": 111.37578947368428,
+          "piece": 32
+        },
+        {
+          "x": 11.690526315789576,
+          "y": 402.03293233082707,
+          "piece": 36
+        },
+        {
+          "x": 1760.5037593984964,
+          "y": 1042.8639097744363,
+          "piece": 40
+        },
+        {
+          "x": 471.93624060150375,
+          "y": 316.65578947368414,
+          "piece": 44
+        },
+        {
+          "x": 144.89338345864672,
+          "y": 229.7786466165413,
+          "piece": 48
+        },
+        {
+          "x": 689.3762406015037,
+          "y": 53.62060150375933,
+          "piece": 52
+        },
+        {
+          "x": 311.9705263157895,
+          "y": 593.5386466165414,
+          "piece": 56
+        },
+        {
+          "x": 960,
+          "y": 789.1714285714286,
+          "piece": 0
+        },
+        {
+          "x": 892.4685714285714,
+          "y": 764.3085714285714,
+          "piece": 1
+        },
+        {
+          "x": 960,
+          "y": 706.3314285714285,
+          "piece": 2
+        },
+        {
+          "x": 1027.5314285714285,
+          "y": 764.3085714285714,
+          "piece": 3
+        },
+        {
+          "x": 828.3028571428571,
+          "y": 769.8457142857142,
+          "piece": 4
+        },
+        {
+          "x": 863.5885714285714,
+          "y": 679.0799999999999,
+          "piece": 5
+        },
+        {
+          "x": 580,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 580,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 677,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 774,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 871,
+          "y": 725,
+          "piece": 5
+        },
+        {
+          "x": 871,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 968,
+          "y": 725,
+          "piece": 2
+        },
+        {
+          "x": 968,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1065,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1162,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1259,
+          "y": 838,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 160,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 273,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 386,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 499,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 612,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 725,
+          "piece": null
+        },
+        {
+          "x": 1356,
+          "y": 838,
+          "piece": null
+        }
+      ]
+    }
+  ]
+}

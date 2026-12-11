@@ -98,7 +98,7 @@ namespace Glasswright.Core.Bench.Table
         /// multiplica a raiz pelo maior. Juntas espelhadas ficam à mesma distância do centro, e o desempate do sort
         /// estável (a ordem do resto) depende desta última casa, que o √(dx² + dy²) não reproduz.
         /// </summary>
-        private static double JsHypot(double x, double y)
+        internal static double JsHypot(double x, double y)
         {
             x = math.abs(x);
             y = math.abs(y);
@@ -107,6 +107,29 @@ namespace Glasswright.Core.Bench.Table
             double sum = 0, compensation = 0;
             Add(x / max);
             Add(y / max);
+            return math.sqrt(sum) * max;
+
+            void Add(double n)
+            {
+                var summand = n * n - compensation;
+                var preliminary = sum + summand;
+                compensation = preliminary - sum - summand;
+                sum = preliminary;
+            }
+        }
+
+        /// <summary>O Math.hypot do V8 com três valores (D08 · HTML: U9, a distância Lab).</summary>
+        internal static double JsHypot(double x, double y, double z)
+        {
+            x = math.abs(x);
+            y = math.abs(y);
+            z = math.abs(z);
+            var max = math.max(x, math.max(y, z));
+            if (max == 0) return 0;
+            double sum = 0, compensation = 0;
+            Add(x / max);
+            Add(y / max);
+            Add(z / max);
             return math.sqrt(sum) * max;
 
             void Add(double n)

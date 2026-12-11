@@ -196,6 +196,33 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
+        /// D06 · passa a soldar, com a mesa completa (HTML: ca, S = "soldar"): o pano desliga e a câmera volta ao
+        /// tabuleiro (HTML: v.focarTabuleiro()).
+        /// </summary>
+        public void BeginSolder(TableCamera camera)
+        {
+            if (Stage == BenchStage.Solder) return;
+            Stage = BenchStage.Solder;
+            AutoAssembleIn = null;
+            ClothOn = false;
+            camera?.FocusBoard(false);
+            StageChanged?.Invoke(Stage);
+        }
+
+        /// <summary>
+        /// D07 · passa a polir, depois da solda (HTML: aoFim → ftq_polir, Ftq.polindo): a câmera fica onde a solda a
+        /// deixou.
+        /// </summary>
+        public void BeginPolish()
+        {
+            if (Stage == BenchStage.Polish) return;
+            Stage = BenchStage.Polish;
+            AutoAssembleIn = null;
+            ClothOn = false;
+            StageChanged?.Invoke(Stage);
+        }
+
+        /// <summary>
         /// Liga ou desliga o pano no montar; sem peça suja, fica desligado. Devolve false fora do montar (HTML: L2, só
         /// com S = "montar").
         /// </summary>
