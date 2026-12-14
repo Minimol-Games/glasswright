@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchPiles.uss" />
+    <ui:VisualElement name="suggest-root" class="gw-montes-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="suggest-stage" class="gw-montes-palco" picking-mode="Ignore">
+            <ui:VisualElement name="piles-suggest-panel" class="t06-sugestoes gw-escondido">
+                <ui:Label name="piles-suggest-title" class="t06-sugestoes__titulo" picking-mode="Ignore" />
+                <ui:Label name="piles-suggest-sub" class="t06-sugestoes__sub" picking-mode="Ignore" />
+                <ui:Label name="piles-suggest-warn" class="t06-sugestoes__aviso gw-escondido" picking-mode="Ignore" />
+                <ui:ScrollView name="piles-suggest-body" class="t06-sugestoes__corpo" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+                <ui:VisualElement class="t06-sugestoes__botoes">
+                    <ui:Button name="piles-suggest-cancel" class="t06-trilho__btn t06-sugestoes__btn" />
+                    <ui:Button name="piles-suggest-create" class="t06-trilho__btn t06-trilho__btn--primario t06-sugestoes__btn" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

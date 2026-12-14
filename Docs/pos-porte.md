@@ -37,6 +37,7 @@ As notas da entrega v10.3 (`../Ref/26-nova-demo-v10.3-notas.md`, "Ficou para a p
 | D04 | Peça errada volta (P2 #25) | Notas v10.3 | Ver a proposta v10.3 | Aberta |
 | — | P2 #30, #32 e #33 | Notas v10.3 | Ver a proposta v10.3 | Aberta |
 | C02 | Caixote de retalhos e varas de chumbo novas na oficina | Notas v10.3 | Objetos novos na oficina | Aberta |
+| D02, A08 | "A casa corta" na mesa de corte não tem tecla nem botão do gamepad: só o clique | `gw10_mesaCorte`: `tec` lê 1, 2, 3, setas e Enter; "A casa corta" só em `bts` (mouse) | Um botão do gamepad (Y ou X) para "A casa corta" | Aberta |
 | C03 | A charrete sai pelo portão nas encomendas por carta, mas não nas entregas locais | Notas v10.3 | Mesma saída nas entregas locais | Aberta |
 
 ## Histórico

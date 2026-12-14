@@ -57,5 +57,36 @@ namespace Glasswright.Core.Tests.Bench.Cutting
             CollectionAssert.AreEqual(new[] { "amarelos", "vermelhos", "roxos", "azuis", "verdes", "neutros" },
                 SheetOptions.FamilyOrder.Select(f => f.HtmlId()));
         }
+
+        [Test]
+        public void Apply_NoSheets_KeepsTheGlass()
+        {
+            var glass = HtmlWindows.Get("V01");
+            Assert.AreSame(glass, SheetOptions.Apply(glass, new Dictionary<ColorFamily, int>()));
+            Assert.AreSame(glass, SheetOptions.Apply(glass, null));
+        }
+
+        [Test]
+        public void Apply_SheetsByFamily_RecolorRegionsLikeGw10AplicarFolhas()
+        {
+            var glass = HtmlWindows.Get("V01");
+            var family = ColorFamilies.Of(glass.Regions[0].Color);
+            var sheets = new Dictionary<ColorFamily, int> { [family] = 1 };
+            var applied = SheetOptions.Apply(glass, sheets);
+            Assert.AreEqual(glass.Id, applied.Id);
+            Assert.AreEqual(glass.Regions.Count, applied.Regions.Count);
+            Assert.AreEqual(glass.OnePiecePerRegion, applied.OnePiecePerRegion);
+            Assert.AreSame(glass.Silhouette, applied.Silhouette);
+            for (var i = 0; i < glass.Regions.Count; i++)
+            {
+                var r = glass.Regions[i];
+                var f = ColorFamilies.Of(r.Color);
+                var o = f == family ? 1 : 0;
+                Assert.AreEqual(SheetOptions.Color(r.Color, o, f), applied.Regions[i].Color, $"cor da região {i}");
+                Assert.AreEqual(SheetOptions.Glass(r.Glass, o), applied.Regions[i].Glass, $"vidro da região {i}");
+                Assert.AreSame(r.Points, applied.Regions[i].Points);
+                Assert.AreEqual(r.Tag, applied.Regions[i].Tag);
+            }
+        }
     }
 }

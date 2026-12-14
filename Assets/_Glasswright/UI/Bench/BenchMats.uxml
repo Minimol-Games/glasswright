@@ -1,0 +1,4 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchMats.uss" />
+    <ui:VisualElement name="mats-root" class="gw-tapetes" picking-mode="Ignore" />
+</ui:UXML>

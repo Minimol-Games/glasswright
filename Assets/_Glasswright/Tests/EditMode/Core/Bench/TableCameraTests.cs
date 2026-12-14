@@ -155,6 +155,21 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(-610.25, camera.TargetY);
         }
 
+        [TestCase(false)]
+        [TestCase(true)]
+        public void FocusWindow_FramesTheBoardBigAndCentered(bool immediate)
+        {
+            // D05 · HTML: gw103_janela, z = min(2,5, 1080·,86 / J.h), tx = 960 − (J.x + J.w/2)·z, ty = 540 − (J.y + J.h/2)·z,
+            // direto no alvo (sem os limites); no movimento reduzido, na câmera também.
+            var camera = new TableCamera();
+            camera.FocusWindow(immediate);
+            var z = math.min(2.5, 1080 * .86 / 800);
+            Assert.AreEqual(z, camera.TargetZoom, 1e-12);
+            Assert.AreEqual(960 - (560 + 400) * z, camera.TargetX, 1e-9);
+            Assert.AreEqual(540 - (140 + 400) * z, camera.TargetY, 1e-9);
+            Assert.AreEqual(immediate ? z : 1, camera.Zoom, 1e-12);
+        }
+
         [Test]
         public void MinZoom_BigTable_GoesBelowPointSix()
         {

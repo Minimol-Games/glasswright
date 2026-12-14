@@ -1,0 +1,62 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchPiles.uss" />
+    <ui:VisualElement name="piles-root" class="gw-montes-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="piles-stage" class="gw-montes-palco" picking-mode="Ignore">
+            <ui:VisualElement name="piles-preview" class="t06-trilho__previa gw-escondido" picking-mode="Ignore">
+                <ui:Image name="piles-preview-art" class="t06-trilho__peca" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="piles-band" class="t06-band gw-escondido">
+                <ui:VisualElement name="piles-list" class="t06-trilho__modo">
+                    <ui:VisualElement class="t06-trilho__cab" picking-mode="Ignore">
+                        <ui:Label name="piles-title" class="t06-trilho__titulo" picking-mode="Ignore" />
+                        <ui:Label name="piles-total" class="t06-trilho__total" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:ScrollView name="piles-rows" class="t06-trilho__linhas" horizontal-scroller-visibility="Hidden" vertical-scroller-visibility="Auto" />
+                    <ui:VisualElement class="t06-trilho__pe">
+                        <ui:Button name="piles-new" class="t06-trilho__btn" />
+                        <ui:Button name="piles-tidy" class="t06-trilho__btn t06-trilho__btn--primario gw-escondido" />
+                        <ui:Button name="piles-suggest" class="t06-trilho__btn gw-escondido" />
+                        <ui:Button name="piles-return-all" class="t06-trilho__btn t06-trilho__link" />
+                        <ui:Label name="piles-hint" class="t06-trilho__dica" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="piles-open" class="t06-trilho__modo gw-escondido">
+                    <ui:VisualElement name="piles-open-head" class="t06-trilho__cab-monte">
+                        <ui:Button name="piles-back" class="t06-trilho__mini" text="‹" />
+                        <ui:Label name="piles-open-name" class="t06-trilho__cab-nome" />
+                        <ui:Button name="piles-menu" class="t06-trilho__mini" text="⋯" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="t06-trilho__info" picking-mode="Ignore">
+                        <ui:VisualElement name="piles-open-swatch" class="t06-amostra" picking-mode="Ignore" />
+                        <ui:Label name="piles-open-count" class="t06-trilho__info-texto" picking-mode="Ignore" />
+                        <ui:Label name="piles-open-mat" class="t06-tap gw-escondido" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="piles-actions" class="t06-trilho__acoes">
+                        <ui:Button name="piles-return" class="t06-trilho__btn" />
+                        <ui:Button name="piles-spread" class="t06-trilho__btn" />
+                        <ui:Button name="piles-mat" class="t06-trilho__btn" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="piles-mat-actions" class="t06-trilho__acoes-tapete gw-escondido">
+                        <ui:Button name="piles-mat-focus" class="t06-trilho__btn t06-trilho__btn--ver" />
+                        <ui:Button name="piles-mat-tidy" class="t06-trilho__btn t06-trilho__link t06-trilho__btn--meio" />
+                        <ui:Button name="piles-mat-gather" class="t06-trilho__btn t06-trilho__link t06-trilho__btn--meio" />
+                        <ui:Button name="piles-mat-store" class="t06-trilho__btn t06-trilho__link t06-trilho__btn--ver" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="piles-grid" class="t06-trilho__janela">
+                        <ui:Label name="piles-grid-empty" class="t06-trilho__vazio gw-escondido" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="piles-arrows" class="t06-trilho__setas gw-escondido">
+                        <ui:Button name="piles-up" class="t06-trilho__seta" text="▲" />
+                        <ui:Label name="piles-page" class="t06-trilho__pag" picking-mode="Ignore" />
+                        <ui:Button name="piles-down" class="t06-trilho__seta" text="▼" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="piles-ghost" class="t06-fantasma-monte gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement name="piles-ghost-swatch" class="t06-amostra" picking-mode="Ignore" />
+                <ui:Label name="piles-ghost-name" class="t06-fantasma-monte__nome" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="piles-menu-panel" class="t06-menu-monte gw-escondido" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

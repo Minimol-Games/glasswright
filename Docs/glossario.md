@@ -95,6 +95,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Medidor e faixa dourada (da solda) | `SolderMeter`, `Band` | `_gwDur`, `_gwFaixa` | o ponteiro dá uma volta enquanto o ferro está seguro; soltar na faixa dá gota limpa |
 | Nota da gota: pouca, boa, limpa, escorreu | `SolderGrade`: `Little`, `Good`, `Clean`, `Runny` | `_gwNota` | |
 | Tempo dos gestos: normal, folgado, sem pressa | `GestureTime`: `Normal`, `Relaxed`, `NoRush` | `acesso.tempo_gestos` | opção de acessibilidade (H) |
+| Ferro (de solda) / estado da solda | `TableSolder`, `Iron`, `SolderState`: `Waiting`, `Auto`, `Light`, `End` | `V7`, `fx_`/`fy_`, `estado`: "esperando", "auto", "luz", "fim" | |
+| Selo da solda: firme, limpa, de mestre | `SolderSeal`: `Firm`, `Clean`, `Master` | `gwSelo` no `_terminar` | |
 | Massa | `Putty` | `massa` | |
 | Polir | `Polish` | `polir` | |
 | Medição / cota | `Measurement` / `Dimension` | `medicao`, `cotas` | |

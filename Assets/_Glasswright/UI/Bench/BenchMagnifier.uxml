@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchMagnifier.uss" />
+    <ui:VisualElement name="lupa-root" class="gw-lupa-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="lupa-stage" class="gw-lupa-palco" picking-mode="Ignore">
+            <ui:VisualElement name="lupa" class="gw-lupa gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement name="lupa-lens" class="gw-lupa__lente" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-lupa__aro" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-lupa__aro-claro" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="lupa-tag" class="gw-lupa-etiqueta gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement class="gw-lupa-etiqueta__furo" picking-mode="Ignore" />
+                <ui:Label name="lupa-tag-text" class="gw-lupa-etiqueta__texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
