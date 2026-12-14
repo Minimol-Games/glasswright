@@ -31,6 +31,10 @@ namespace Glasswright.Bench.Table
     /// escolhidas pintam o vitral (<see cref="SheetOptions.Apply"/>) e as peças vão aos montes por cor nas laterais
     /// (<see cref="BenchTable.LayoutCutPiles"/>). A encomenda da cena de teste é um <see cref="BenchOrderRecord"/> na
     /// memória (<see cref="Record"/>).
+    /// D10 · ao entrar no montar, com a opção ligada e o corte ainda sem a mão-guia vista, nasce a mão-guia
+    /// (<see cref="TableGuideHand"/>, HTML: j7): conta o tempo parado, zera com o ponteiro, some ao pegar uma peça (e o
+    /// corte fica visto nesta cena) e com a mesa completa; o desenho vai na camada da mão-guia
+    /// (<see cref="TableGuideHandLayer"/>).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
     public sealed class TablePiecesPreview : MonoBehaviour
@@ -170,6 +174,13 @@ namespace Glasswright.Bench.Table
         [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
         [SerializeField] private ReferenceMode _reference = ReferenceMode.Window;
 
+        [Tooltip("D10 · HTML: mesa.mao_guia \"ligada\": a mão-guia mostra a primeira peça depois de 5 s parado. " +
+                 "Até as opções do jogo entrarem na bancada.")]
+        [SerializeField] private bool _guideHandOption = true;
+
+        [Tooltip("D10 · a camada que desenha a mão-guia (pode faltar).")]
+        [SerializeField] private TableGuideHandLayer _guideLayer;
+
         [Tooltip("Preços da Glass Co. até o conteúdo do jogo entrar na bancada (HTML: FERR).")]
         [SerializeField] private ToolPrice[] _toolPrices =
         {
@@ -191,6 +202,11 @@ namespace Glasswright.Bench.Table
         private readonly ReferenceCard _referenceCard = new ReferenceCard();
 
         private BenchTable _table;
+        private TableGuideHand _guideHand;
+        private bool _guideAssembling;
+        // D10 · HTML: f.s.flags.maoGuia, os cortes em que a mão-guia já saiu; na cena de teste, só enquanto ela roda.
+        private readonly HashSet<CutKind> _guideSeen = new HashSet<CutKind>();
+        private TablePiece _guideHeld;
         private TableCleaning _cleaning;
         private TableSolder _solder;
         private TablePolish _polish;
@@ -242,6 +258,26 @@ namespace Glasswright.Bench.Table
             }
         }
 
+        /// <summary>D10 · a mão-guia do montar, ou null (sem a opção, já vista neste corte, pega ou com a mesa completa).</summary>
+        public TableGuideHand GuideHand => _guideHand;
+
+        /// <summary>D10 · a opção da mão-guia (HTML: mesa.mao_guia); ligar faz nascer a mão, desligar a apaga.</summary>
+        public bool GuideHandOption
+        {
+            get => _guideHandOption;
+            set
+            {
+                if (_guideHandOption == value) return;
+                _guideHandOption = value;
+                // HTML: a opção ligada chama j7; desligada, s2 = null.
+                if (value && _input != null && _input.Assembling) StartGuideHand();
+                else SetGuideHand(null);
+            }
+        }
+
+        /// <summary>D10 · os cortes em que a mão-guia já saiu nesta cena (HTML: f.s.flags.maoGuia).</summary>
+        public IReadOnlyCollection<CutKind> GuideHandSeen => _guideSeen;
+
         /// <summary>D06 · a solda da mesa aberta, depois que ela fica completa; null antes.</summary>
         public TableSolder Solder => _solder;
 
@@ -276,7 +312,11 @@ namespace Glasswright.Bench.Table
 
         private void OnEnable()
         {
-            if (_input != null) _input.Changed += Sync;
+            if (_input != null)
+            {
+                _input.Changed += Sync;
+                _input.PointerActive += OnPointerActive;
+            }
             if (_piles is IBenchPiles piles)
             {
                 piles.Command += OnPileCommand;
@@ -293,7 +333,11 @@ namespace Glasswright.Bench.Table
 
         private void OnDisable()
         {
-            if (_input != null) _input.Changed -= Sync;
+            if (_input != null)
+            {
+                _input.Changed -= Sync;
+                _input.PointerActive -= OnPointerActive;
+            }
             if (_piles is IBenchPiles piles)
             {
                 piles.Command -= OnPileCommand;
@@ -781,6 +825,7 @@ namespace Glasswright.Bench.Table
             }
             // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
+            UpdateGuideHand();
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
@@ -799,6 +844,9 @@ namespace Glasswright.Bench.Table
             if (glass == null) return;
             _glass = glass;
             _solder = null;
+            SetGuideHand(null);
+            _guideAssembling = false;
+            _guideHeld = null;
             CloseCutting();
             _windowFramed = false;
             EndPolish();
@@ -920,6 +968,50 @@ namespace Glasswright.Bench.Table
             if (_input != null) _input.SetPolish(null, default);
             if (_surface != null && _surface.PolishLayer != null) _surface.PolishLayer.Hide();
         }
+
+        // D10 · HTML: j7, a mão-guia nasce fora do modo livre, com a opção ligada e o corte sem ela vista.
+        private void StartGuideHand()
+        {
+            SetGuideHand(null);
+            if (_table == null || !TableGuideHand.Starts(false, _guideHandOption ? "ligada" : "desligada",
+                    _guideSeen.Contains(_table.Kind)))
+                return;
+            SetGuideHand(new TableGuideHand(_table));
+        }
+
+        private void SetGuideHand(TableGuideHand hand)
+        {
+            _guideHand = hand;
+            if (_guideLayer == null) return;
+            _guideLayer.Hand = hand;
+            if (_table != null) _guideLayer.ReducedMotion = _table.Setup.ReducedMotion;
+        }
+
+        // D10 · HTML: o passo do montar (s2.atualizar(dt)), o j7 ao entrar no montar (também depois do preparar, y6),
+        // o pegar (s2.pegou e flags.maoGuia[corte]) e o ns da mesa completa (s2 = null).
+        private void UpdateGuideHand()
+        {
+            if (_table == null || _input == null) return;
+            var assembling = _input.Assembling && _table.CompleteTime < 0;
+            if (assembling && !_guideAssembling) StartGuideHand();
+            _guideAssembling = assembling;
+            if (_table.CompleteTime >= 0 && _guideHand != null) SetGuideHand(null);
+            if (_guideHand == null) return;
+            var held = _table.Held;
+            if (held != null && held != _guideHeld)
+            {
+                _guideHand.Grabbed();
+                _guideSeen.Add(_table.Kind);
+                SetGuideHand(null);
+                _guideHeld = held;
+                return;
+            }
+            _guideHeld = held;
+            _guideHand.Advance(Time.deltaTime);
+        }
+
+        // HTML: pointermove e pointerdown do canvas, s2 && (s2.parado = 0).
+        private void OnPointerActive() => _guideHand?.Moved();
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
         private bool CleaningBusy()

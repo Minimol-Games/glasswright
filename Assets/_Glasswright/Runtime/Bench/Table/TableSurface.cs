@@ -104,6 +104,7 @@ namespace Glasswright.Bench.Table
         private RenderTexture _solderNetwork;
         private int _activeRing = -1;
         private RenderTexture _ringMask;
+        private RenderTexture _guideRingMask; // D10 · o anel 1 aceso pela mão-guia (pathAneis[1])
         private RenderTexture _v10Lead, _v10Frame;
         private double _completeTime = -1;
         private RenderTexture _completeArt, _completeBloom;
@@ -285,6 +286,39 @@ namespace Glasswright.Bench.Table
                 _pileSheetArt = _looseArt;
             }
             return Thumb(_pileSheet, r, size, piece);
+        }
+
+        /// <summary>
+        /// D10 · o desenho do fantasma da mão-guia (HTML: M7.desenhar, o cv.lit da peça): a arte acesa com os triângulos
+        /// da peça de vidro, ou a tira de chumbo na folha. Sem textura enquanto a arte não existe.
+        /// </summary>
+        public GuideGhostArt GuideGhost(TablePiece piece)
+        {
+            if (_glass == null || _pieces == null || piece == null) return default;
+            var i = piece.Shape.SourceIndex;
+            if (piece.IsLead)
+                return _leadArt == null
+                    ? default
+                    : new GuideGhostArt(_leadArt.Texture, true, null, _leadArt.Centers[i], 1, _leadArt.Slot(i),
+                        _leadArt.Layouts[i]);
+            return _looseArt == null
+                ? default
+                : new GuideGhostArt(_looseArt.FrontLit, false, _looseArt.Meshes[i], _centers[i], _looseArt.K, default,
+                    null);
+        }
+
+        /// <summary>
+        /// D10 · a máscara do anel 1 do radial que a mão-guia acende (HTML: pathAneis[1]): a de
+        /// <see cref="WindowArtRenderer.RenderRingMask"/> com o anel 1 ativo, cujo G é o preenchimento, na área das
+        /// camadas (o tabuleiro com <see cref="WindowArtRenderer.LayerPad"/> de cada lado). Null fora do radial ou sem
+        /// vitral.
+        /// </summary>
+        public Texture GuideRingMask()
+        {
+            if (_cut != CutKind.Radial || _glass == null || _pieces == null || _renderer == null) return null;
+            if (_guideRingMask == null)
+                _guideRingMask = _renderer.RenderRingMask(_glass, _pieces, 1, _quality.Current);
+            return _guideRingMask;
         }
 
         private static PieceThumb Thumb(RenderTexture sheet, double4 r, Vector2 size, TablePiece piece)
@@ -556,6 +590,7 @@ namespace Glasswright.Bench.Table
                 Free(ref _pileLeadSheet);
                 Free(ref _shineMask);
                 Free(ref _ringMask);
+                Free(ref _guideRingMask);
                 Free(ref _v10Frame);
                 Free(ref _solderNetwork);
                 Free(ref _templateMask);
@@ -703,6 +738,7 @@ namespace Glasswright.Bench.Table
             Free(ref _solderNetwork);
             if (_solderLayer != null) _solderLayer.SetNetwork(null, 1);
             Free(ref _ringMask);
+            Free(ref _guideRingMask);
             Free(ref _v10Lead);
             Free(ref _v10Frame);
             Free(ref _templateMask);

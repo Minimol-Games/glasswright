@@ -555,6 +555,17 @@ MonoBehaviour:
   m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+--- !u!114 &441660564 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4522833766811738054, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+  m_PrefabInstance: {fileID: 1309221730}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e964eb4f16b139841a836f38e33f6fde, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableGuideHandLayer
 --- !u!1001 &535967312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -678,6 +689,10 @@ PrefabInstance:
       propertyPath: _magnifier
       value: 
       objectReference: {fileID: 1135020158}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _guideLayer
+      value: 
+      objectReference: {fileID: 441660564}
     - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
       propertyPath: _cameraInput
       value: 
