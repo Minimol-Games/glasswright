@@ -181,6 +181,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D10 · a camada que desenha a mão-guia (pode faltar).")]
         [SerializeField] private TableGuideHandLayer _guideLayer;
 
+        [Tooltip("D10 · a camada que desenha as mãos dos gestos (pode faltar).")]
+        [SerializeField] private TableGestureHandLayer _gestureLayer;
+
         [Tooltip("Preços da Glass Co. até o conteúdo do jogo entrar na bancada (HTML: FERR).")]
         [SerializeField] private ToolPrice[] _toolPrices =
         {
@@ -207,6 +210,14 @@ namespace Glasswright.Bench.Table
         // D10 · HTML: f.s.flags.maoGuia, os cortes em que a mão-guia já saiu; na cena de teste, só enquanto ela roda.
         private readonly HashSet<CutKind> _guideSeen = new HashSet<CutKind>();
         private TablePiece _guideHeld;
+        private TableGestureHand _gestureHand;
+        // D10 · HTML: f.s.flags.maoGesto, os gestos já feitos; na cena de teste, só enquanto ela roda.
+        private readonly HashSet<string> _gestureDone = new HashSet<string>();
+        private bool _gesturePreparing;
+        private bool _gestureStroking;
+        private TableSolder _gestureSolder;
+        private IReadOnlyList<double2> _gesturePath;
+        private TablePiece _gestureHeld;
         private TableCleaning _cleaning;
         private TableSolder _solder;
         private TablePolish _polish;
@@ -274,6 +285,12 @@ namespace Glasswright.Bench.Table
                 else SetGuideHand(null);
             }
         }
+
+        /// <summary>D10 · a mão do gesto na mesa, ou null (HTML: H).</summary>
+        public TableGestureHand GestureHand => _gestureHand;
+
+        /// <summary>D10 · os gestos já feitos nesta cena (HTML: f.s.flags.maoGesto).</summary>
+        public IReadOnlyCollection<string> GestureHandsDone => _gestureDone;
 
         /// <summary>D10 · os cortes em que a mão-guia já saiu nesta cena (HTML: f.s.flags.maoGuia).</summary>
         public IReadOnlyCollection<CutKind> GuideHandSeen => _guideSeen;
@@ -826,6 +843,7 @@ namespace Glasswright.Bench.Table
             // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
             UpdateGuideHand();
+            UpdateGestureHand();
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
@@ -847,6 +865,13 @@ namespace Glasswright.Bench.Table
             SetGuideHand(null);
             _guideAssembling = false;
             _guideHeld = null;
+            SetGestureHand(null);
+            _gesturePreparing = false;
+            _gestureStroking = false;
+            _gestureSolder = null;
+            _gesturePath = null;
+            _gestureHeld = null;
+            if (_table != null) _table.Rotated -= OnRotated;
             CloseCutting();
             _windowFramed = false;
             EndPolish();
@@ -864,6 +889,7 @@ namespace Glasswright.Bench.Table
                 PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
             });
             _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
+            _table.Rotated += OnRotated;
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             // D02 · HTML: o gancho da bancada; gw10_aplicarFolhas(m.v, E.folhas) antes de tudo.
             var cutting = BenchCutting.Applies(glass, _cut);
@@ -1009,6 +1035,96 @@ namespace Glasswright.Bench.Table
             _guideHeld = held;
             _guideHand.Advance(Time.deltaTime);
         }
+
+        // D10 · HTML: k7, a mão do gesto nasce se o gesto ainda não foi feito e não há outra na mesa; a cena de teste
+        // conta como mesa de encomenda (não modo livre).
+        private void StartGesture(GestureKind kind)
+        {
+            if (_gestureHand != null || !TableGestureHand.Starts(kind, false, _gestureDone)) return;
+            SetGestureHand(new TableGestureHand(kind, _softCloth ? TableCloth.SoftClothRadius : TableCloth.DefaultRadius));
+        }
+
+        private void SetGestureHand(TableGestureHand hand)
+        {
+            _gestureHand = hand;
+            if (_gestureLayer == null) return;
+            _gestureLayer.Hand = hand;
+            _gestureLayer.Target = CurrentGestureTarget;
+            if (_table != null) _gestureLayer.ReducedMotion = _table.Setup.ReducedMotion;
+        }
+
+        // HTML: n0, o gesto feito (a mão some se é a dele; o varrer conta como limpar).
+        private void GestureDone(GestureKind kind)
+        {
+            TableGestureHand.MarkDone(_gestureDone, kind);
+            if (_gestureHand != null && TableGestureHand.FlagOf(_gestureHand.Kind) == TableGestureHand.FlagOf(kind))
+                SetGestureHand(null);
+        }
+
+        // HTML: o alvo de cada tipo (o.peca, o.pts): a primeira suja na bandeja, o caminho do ferro, a peça na mão.
+        private GestureTarget CurrentGestureTarget()
+        {
+            if (_gestureHand == null || _table == null) return default;
+            switch (_gestureHand.Kind)
+            {
+                case GestureKind.Clean:
+                    var dirty = TableGestureHand.CleanPiece(_table);
+                    return dirty != null ? TableGestureHand.PieceTarget(dirty, _table.BoardScale) : default;
+                case GestureKind.Solder:
+                    return _gesturePath != null ? GestureTarget.Path(_gesturePath) : default;
+                case GestureKind.Rotate:
+                    return _table.Held != null ? TableGestureHand.PieceTarget(_table.Held, _table.BoardScale) : default;
+                default:
+                    return default;
+            }
+        }
+
+        // D10 · HTML: k7("limpar") ao entrar no preparar com peças sujas (varrer na limpeza rápida ou com o Pano macio),
+        // n0("limpar") no começo de um traço do pano, e o y6 encerra a mão ao sair do preparar; k7("soldar") quando a
+        // solda começa sem ser automática (encerrando a mão que estiver) e n0("soldar") quando o ferro desce numa junta;
+        // k7("girar") ao pegar uma peça sozinha e girada com a rotação ligada, e a mão do girar some sem peça na mão.
+        private void UpdateGestureHand()
+        {
+            if (_table == null || _cleaning == null) return;
+            var preparing = _cleaning.Stage == BenchStage.Prepare;
+            if (preparing && !_gesturePreparing && _cleaning.AnyDirty)
+                StartGesture(TableGestureHand.CleanKind(_cleaning.Quick, _softCloth));
+            if (!preparing && _gesturePreparing && IsCleanHand()) SetGestureHand(null);
+            _gesturePreparing = preparing;
+
+            var stroking = _cleaning.Stroking;
+            if (stroking && !_gestureStroking && IsCleanHand()) GestureDone(GestureKind.Clean);
+            _gestureStroking = stroking;
+
+            if (_solder != _gestureSolder)
+            {
+                _gestureSolder = _solder;
+                _gesturePath = _solder != null ? TableGestureHand.SolderPath(_solder.Plan) : null;
+                if (_solder != null)
+                {
+                    SetGestureHand(null);
+                    if (!_solder.Automatic) StartGesture(GestureKind.Solder);
+                }
+            }
+            // O ferro desce pelo ponteiro; a tecla (KeyPress) não marca, como no HTML.
+            if (_gestureHand?.Kind == GestureKind.Solder && _solder?.Held != null && !_solder.KeyboardUsed)
+                GestureDone(GestureKind.Solder);
+
+            var held = _table.Held;
+            if (held != null && held != _gestureHeld && held.Cluster == null && held.Rotation != 0 &&
+                _table.Setup.Rotation)
+                StartGesture(GestureKind.Rotate);
+            _gestureHeld = held;
+            if (_gestureHand?.Kind == GestureKind.Rotate && held == null) SetGestureHand(null);
+
+            _gestureHand?.Advance(Time.deltaTime);
+        }
+
+        private bool IsCleanHand() =>
+            _gestureHand != null && (_gestureHand.Kind == GestureKind.Clean || _gestureHand.Kind == GestureKind.Sweep);
+
+        // HTML: o v.girar embrulhado, sa("girar") && n0("girar").
+        private void OnRotated(TablePiece piece) => GestureDone(GestureKind.Rotate);
 
         // HTML: pointermove e pointerdown do canvas, s2 && (s2.parado = 0).
         private void OnPointerActive() => _guideHand?.Moved();
