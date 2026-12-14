@@ -224,6 +224,14 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public double2? Pointer { get; private set; }
 
+        /// <summary>
+        /// D10 · o ponteiro andou ou apertou sobre a mesa neste quadro (HTML: pointermove e pointerdown do canvas, que
+        /// zeram o parado da mão-guia).
+        /// </summary>
+        public event Action PointerActive;
+
+        private double2? _lastPointer;
+
         /// <summary>D08 · uma aba de tapete está sendo arrastada (HTML: c2 com moveu).</summary>
         public bool DraggingMat => _matDrag != null && _matDrag.Moved;
 
@@ -456,6 +464,8 @@ namespace Glasswright.Bench.Table
             // D08 · o aperto sobre a barra de ferramentas, a faixa ou o Estojo fica com a UI.
             var mouseDown = Pressed(_press) && mouseOnTable && !OverUi(pixel);
             var padDown = pad && _cursor.PressedThisFrame && !OverUi(_rig.Viewport.ToPixel(_cursor.Position));
+            if (mouseDown || padDown || Pointer.HasValue && !Nullable.Equals(Pointer, _lastPointer)) PointerActive?.Invoke();
+            _lastPointer = Pointer;
             if (mouseDown && Cloth(mouse, cam, false))
                 changed = true;
             else if (mouseDown)
