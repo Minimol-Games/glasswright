@@ -1,0 +1,42 @@
+/* D08 · a peça contra a luz (HTML: ws). Em px da tela lógica de 1920 × 1080; o palco, a etiqueta e as classes
+   gw-lupa-* vêm do BenchMagnifier.uss. O tamanho, o lugar, o giro e o brilho são postos pelo BenchCloseUpView. */
+
+/* HTML: fillRect(0, 0, 1920, 1080) com rgba(12,9,14,.58). */
+.gw-luz-veu {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    background-color: rgba(12, 9, 14, 0.58);
+}
+
+/* A caixa da peça, centrada no ponto pedido (translate −50%). */
+.gw-luz-peca {
+    position: absolute;
+    translate: -50% -50%;
+}
+
+/* HTML: o gradiente radial num quadrado de 2,4 vezes a peça (fillRect(−w · 1,2, −h · 1,2, w · 2,4, h · 2,4)); a
+   caixa é posta pelo código e recorta o desenho do gradiente. */
+.gw-luz-brilho {
+    position: absolute;
+    overflow: hidden;
+}
+
+.gw-luz-brilho__fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-luz-arte {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    -unity-background-scale-mode: stretch-to-fill;
+}

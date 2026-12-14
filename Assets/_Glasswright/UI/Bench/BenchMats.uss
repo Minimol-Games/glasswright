@@ -1,0 +1,40 @@
+/* D08 · os tapetes de feltro dos montes (HTML: _desenharTapetes), desenhados numa camada do tamanho do canvas
+   (1920 × 1080 px lógicos) que a mesa compõe por baixo das peças soltas. */
+
+.gw-tapetes {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+}
+
+.gw-tapete {
+    position: absolute;
+}
+
+/* HTML: 600 16px "DM Sans", #FFF4E2, cortado em alca.w − 30. */
+.gw-tapete__nome {
+    position: absolute;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 16px;
+    color: rgb(255, 244, 226);
+    -unity-text-align: middle-left;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 0;
+    margin: 0;
+}
+
+/* HTML: 500 15px "DM Sans", rgba(255,244,226,.8), alinhado à direita em alca.w − 10. */
+.gw-tapete__n {
+    position: absolute;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    font-size: 15px;
+    color: rgba(255, 244, 226, 0.8);
+    -unity-text-align: middle-right;
+    white-space: nowrap;
+    padding: 0;
+    margin: 0;
+}

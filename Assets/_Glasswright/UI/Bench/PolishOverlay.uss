@@ -1,0 +1,98 @@
+/* D07 · a interface do polimento por cima da mesa (HTML: ftq_polir e o CSS "50 · B-19"). Os elementos ficam na tela da
+   mesa (1920 × 1080): a view põe cada âncora no lugar e na escala da mesa na janela (PlaceOnScreen). O selo usa o
+   .gw-selo do SolderOverlay.uss, o mesmo gwSelo do HTML. */
+.ftq-polir {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* HTML: .ftq-polir-dica, left 50%, top 150px, translateX(-50%) rotate(-1deg): fundo #F4E7CB, tinta #3A2410, borda 1px
+   #8A6A3A, raio 6, padding 10px 18px, 600 21px DM Sans (o 600 vira o 700, que o projeto tem); some (.some) em ,4 s. */
+.ftq-polir-dica {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    margin: 0;
+    padding: 10px 18px 10px 18px;
+    border-width: 1px;
+    border-color: #8A6A3A;
+    border-radius: 6px;
+    background-color: #F4E7CB;
+    color: #3A2410;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 21px;
+    white-space: nowrap;
+    translate: -50% 0;
+    rotate: -1deg;
+    transition-property: opacity;
+    transition-duration: 0.4s;
+    transition-timing-function: ease;
+}
+
+.ftq-polir-dica--visivel {
+    display: flex;
+}
+
+.ftq-polir-dica--some {
+    opacity: 0;
+}
+
+/* HTML: .btn.pequeno (min-height 52, padding 0 20, 19px, raio 10) com o .btn escuro da bancada (gradiente #3A2B20 →
+   #2A1F17, aqui a cor do meio; borda 1,5px rgba(214,170,98,.36); 500 DM Sans, cor --perg). .ftq-polir-pular: left
+   50%, a 120 px do pé, translateX(-50%). */
+.btn {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: none;
+    margin: 0;
+    border-width: 1.5px;
+    border-color: rgba(214, 170, 98, 0.36);
+    background-color: #32251B;
+    color: #F3EEE4;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    letter-spacing: 0.2px;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+.btn:hover,
+.btn:focus {
+    background-color: #3D2E23;
+    border-color: rgba(230, 178, 76, 0.72);
+}
+
+.btn--pequeno {
+    min-height: 52px;
+    padding: 0 20px 0 20px;
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.ftq-polir-pular {
+    translate: -50% -100%;
+}
+
+.ftq-polir-pular--visivel {
+    display: flex;
+}
+
+/* HTML: o cursor do .ftq-giz, o pano em SVG de 40 × 40 com o ponto quente no meio (20 20). */
+.ftq-giz-cursor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    display: none;
+    translate: -20px -20px;
+    background-image: url("project://database/Assets/_Glasswright/Art/Vector/Bench/Cursor_PolishCloth.svg");
+}
+
+.ftq-giz-cursor--visivel {
+    display: flex;
+}

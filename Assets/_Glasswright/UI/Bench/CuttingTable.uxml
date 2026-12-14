@@ -1,0 +1,72 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:gw="Glasswright.UI.Bench" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/CuttingTable.uss" />
+    <ui:VisualElement name="cut-root" class="gw10-corte" picking-mode="Position">
+        <ui:VisualElement name="cut-stage" class="gw10-palco">
+            <gw:CuttingTableCanvas name="cut-canvas" class="gw10-tela" picking-mode="Ignore" />
+            <ui:Label name="cut-title" class="gw10-titulo" picking-mode="Ignore" />
+            <ui:Label name="cut-subtitle" class="gw10-sub" picking-mode="Ignore" />
+            <ui:Button name="cut-house" class="gw10-botao gw10-botao--casa" />
+            <ui:Label name="cut-house-note" class="gw10-casa-nota" picking-mode="Ignore" />
+            <ui:Label name="cut-families-title" class="gw10-rotulo gw10-rotulo--cores" picking-mode="Ignore" />
+            <ui:VisualElement name="cut-family-0" class="gw10-cor" style="top: 186px;">
+                <ui:VisualElement name="cut-family-0-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-0-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-0-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-0-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cut-family-1" class="gw10-cor" style="top: 282px;">
+                <ui:VisualElement name="cut-family-1-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-1-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-1-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-1-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cut-family-2" class="gw10-cor" style="top: 378px;">
+                <ui:VisualElement name="cut-family-2-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-2-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-2-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-2-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cut-family-3" class="gw10-cor" style="top: 474px;">
+                <ui:VisualElement name="cut-family-3-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-3-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-3-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-3-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cut-family-4" class="gw10-cor" style="top: 570px;">
+                <ui:VisualElement name="cut-family-4-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-4-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-4-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-4-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:VisualElement name="cut-family-5" class="gw10-cor" style="top: 666px;">
+                <ui:VisualElement name="cut-family-5-swatch" class="gw10-cor__amostra" />
+                <ui:Label name="cut-family-5-name" class="gw10-cor__nome" />
+                <ui:Label name="cut-family-5-line" class="gw10-cor__linha" />
+                <ui:VisualElement name="cut-family-5-check" class="gw10-cor__feito" />
+            </ui:VisualElement>
+            <ui:Label name="cut-sheet-note" class="gw10-folha-nota" picking-mode="Ignore" />
+            <ui:Label name="cut-precut" class="gw10-pre" picking-mode="Ignore" />
+            <ui:Label name="cut-usage-label" class="gw10-rende" picking-mode="Ignore" />
+            <ui:Label name="cut-usage-text" class="gw10-rende-texto" picking-mode="Ignore" />
+            <ui:Label name="cut-done-title" class="gw10-pronto" picking-mode="Ignore" />
+            <ui:Label name="cut-done-text" class="gw10-pronto-texto" picking-mode="Ignore" />
+            <ui:Label name="cut-rack-title" class="gw10-rotulo gw10-rotulo--estante" picking-mode="Ignore" />
+            <ui:VisualElement name="cut-sheet-0" class="gw10-folha" style="left: 1488px;" />
+            <ui:Label name="cut-sheet-0-name" class="gw10-folha__nome" style="left: 1448px;" />
+            <ui:VisualElement name="cut-sheet-1" class="gw10-folha" style="left: 1616px;" />
+            <ui:Label name="cut-sheet-1-name" class="gw10-folha__nome" style="left: 1576px;" />
+            <ui:VisualElement name="cut-sheet-2" class="gw10-folha" style="left: 1744px;" />
+            <ui:Label name="cut-sheet-2-name" class="gw10-folha__nome" style="left: 1704px;" />
+            <ui:Label name="cut-sheet-phrase" class="gw10-frase" picking-mode="Ignore" />
+            <ui:Label name="cut-ada" class="gw10-ada" picking-mode="Ignore" />
+            <ui:Label name="cut-keys" class="gw10-teclas" picking-mode="Ignore" />
+            <ui:Label name="cut-pile-0" class="gw10-monte__nome" />
+            <ui:Label name="cut-pile-1" class="gw10-monte__nome" />
+            <ui:Label name="cut-pile-2" class="gw10-monte__nome" />
+            <ui:Label name="cut-pile-3" class="gw10-monte__nome" />
+            <ui:Label name="cut-pile-4" class="gw10-monte__nome" />
+            <ui:Label name="cut-pile-5" class="gw10-monte__nome" />
+            <ui:Button name="cut-main" class="gw10-botao gw10-botao--principal" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

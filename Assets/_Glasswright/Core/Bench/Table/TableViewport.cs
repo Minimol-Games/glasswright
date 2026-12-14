@@ -37,6 +37,13 @@ namespace Glasswright.Core.Bench.Table
             return new TableViewport(width, height, rect, scale);
         }
 
+        /// <summary>Da tela lógica (y para baixo) ao pixel da janela (y para cima).</summary>
+        public double2 ToPixel(double2 logical)
+        {
+            double x0 = Rect.x * Width, y0 = Rect.y * Height;
+            return new double2(x0 + logical.x * Scale, y0 + (TableLayout.ScreenHeight - logical.y) * Scale);
+        }
+
         /// <summary>Do pixel da janela (y para cima) à tela lógica (y para baixo).</summary>
         public double2 ToLogical(double2 pixel)
         {

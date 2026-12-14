@@ -1,0 +1,314 @@
+/* D02 · a mesa de corte (HTML: gw10_mesaCorte). O HTML desenha tudo num canvas de 1920 × 1080; aqui o fundo, a folha,
+   os moldes, as canetas, as peças caindo e os montes vêm do CuttingTableCanvas, e os textos e botões são elementos
+   nas mesmas coordenadas (o y do texto do canvas é a linha de base: o topo do Label sobe ~ o tamanho da letra). */
+
+.gw10-corte {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #1E140E;
+    overflow: hidden;
+}
+
+.gw10-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: 0 0;
+}
+
+.gw10-tela {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+}
+
+Label {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    color: #F3EAD8;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+.gw10-titulo {
+    left: 60px;
+    top: 34px;
+    font-size: 46px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw10-sub {
+    left: 62px;
+    top: 95px;
+    font-size: 19px;
+    color: rgba(243, 234, 216, 0.72);
+}
+
+.gw10-casa-nota {
+    left: 1610px;
+    top: 111px;
+    width: 300px;
+    font-size: 15px;
+    color: rgba(243, 234, 216, 0.5);
+    -unity-text-align: upper-center;
+}
+
+.gw10-rotulo {
+    top: 157px;
+    font-size: 15px;
+    color: rgba(243, 234, 216, 0.6);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw10-rotulo--cores {
+    left: 60px;
+}
+
+.gw10-rotulo--estante {
+    left: 1490px;
+    top: 163px;
+}
+
+/* as cores à esquerda (HTML: rr(60, 186 + j·96, 360, 82, 12)) */
+.gw10-cor {
+    position: absolute;
+    left: 60px;
+    width: 360px;
+    height: 82px;
+    border-radius: 12px;
+    background-color: rgba(243, 234, 216, 0.12);
+}
+
+.gw10-cor--hover {
+    background-color: rgba(243, 234, 216, 0.22);
+}
+
+.gw10-cor--vez {
+    background-color: #F3EAD8;
+}
+
+.gw10-cor__amostra {
+    position: absolute;
+    left: 16px;
+    top: 14px;
+    width: 54px;
+    height: 54px;
+    border-radius: 8px;
+}
+
+.gw10-cor .gw10-cor__nome {
+    left: 86px;
+    top: 16px;
+    font-size: 23px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw10-cor .gw10-cor__linha {
+    left: 86px;
+    top: 47px;
+    font-size: 16px;
+    color: rgba(243, 234, 216, 0.6);
+}
+
+.gw10-cor--vez .gw10-cor__nome {
+    color: #2B1E16;
+}
+
+.gw10-cor--vez .gw10-cor__linha {
+    color: rgba(43, 30, 22, 0.7);
+}
+
+/* o visto da cor cortada (HTML: arc(392, y + 41, 13) #6E9A5A e o traço #F3EAD8 de 3 px) */
+.gw10-cor__feito {
+    position: absolute;
+    left: 319px;
+    top: 28px;
+    width: 26px;
+    height: 26px;
+    border-radius: 13px;
+    background-color: #6E9A5A;
+    display: none;
+}
+
+.gw10-cor--feita .gw10-cor__feito {
+    display: flex;
+}
+
+.gw10-folha-nota {
+    left: 788px;
+    top: 709px;
+    width: 600px;
+    font-size: 17px;
+    color: rgba(30, 22, 18, 0.55);
+    -unity-text-align: upper-right;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
+
+.gw10-pre {
+    left: 512px;
+    top: 707px;
+    font-size: 19px;
+    color: rgba(30, 22, 18, 0.7);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
+
+.gw10-rende {
+    left: 500px;
+    top: 762px;
+    font-size: 16px;
+    color: rgba(243, 234, 216, 0.7);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw10-rende-texto {
+    left: 1216px;
+    top: 762px;
+    font-size: 16px;
+    color: rgba(243, 234, 216, 0.7);
+}
+
+.gw10-pronto {
+    left: 350px;
+    top: 370px;
+    width: 1200px;
+    font-size: 54px;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw10-pronto-texto {
+    left: 350px;
+    top: 451px;
+    width: 1200px;
+    font-size: 21px;
+    color: rgba(243, 234, 216, 0.75);
+    -unity-text-align: upper-center;
+}
+
+/* as folhas da estante: só a área do clique (o desenho é do canvas, HTML: bt(x − 6, y − 20, w + 12, h + 64)) */
+.gw10-folha {
+    position: absolute;
+    top: 180px;
+    width: 120px;
+    height: 364px;
+}
+
+.gw10-folha__nome {
+    top: 522px;
+    width: 200px;
+    font-size: 21px;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw10-folha__nome--escolhida {
+    color: #F2D08A;
+}
+
+.gw10-frase {
+    left: 1475px;
+    top: 580px;
+    width: 400px;
+    font-size: 21px;
+    color: rgba(243, 234, 216, 0.85);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw10-ada {
+    left: 1475px;
+    top: 624px;
+    width: 400px;
+    font-size: 19px;
+    color: rgba(243, 234, 216, 0.55);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
+
+.gw10-teclas {
+    left: 1475px;
+    top: 659px;
+    width: 400px;
+    font-size: 14px;
+    color: rgba(243, 234, 216, 0.4);
+    -unity-text-align: upper-center;
+}
+
+.gw10-monte__nome {
+    top: 990px;
+    width: 200px;
+    font-size: 16px;
+    color: rgba(243, 234, 216, 0.45);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw10-monte__nome--cheio {
+    color: #F3EAD8;
+}
+
+/* os botões (HTML: botao, raio 10, 600 21px DM Sans, sombra de 10 px) */
+.gw10-botao {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(90, 70, 50, 0.35);
+    background-color: #F3EAD8;
+    color: #2B1E16;
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-text-align: middle-center;
+}
+
+.gw10-botao:hover {
+    background-color: #FBF4E4;
+}
+
+.gw10-botao--casa {
+    left: 1660px;
+    top: 52px;
+    width: 200px;
+    height: 50px;
+}
+
+.gw10-botao--principal {
+    border-color: rgba(90, 60, 20, 0.55);
+    background-color: #D9A847;
+}
+
+.gw10-botao--principal:hover {
+    background-color: #E7B958;
+}
+
+.gw10-botao:disabled {
+    background-color: rgba(220, 206, 180, 0.5);
+    color: rgba(43, 30, 22, 0.4);
+}
+
+.gw10-botao--riscar {
+    left: 1490px;
+    top: 712px;
+    width: 370px;
+    height: 58px;
+}
+
+.gw10-botao--levar {
+    left: 800px;
+    top: 560px;
+    width: 320px;
+    height: 62px;
+}
+
+.gw10-escondido {
+    display: none;
+}

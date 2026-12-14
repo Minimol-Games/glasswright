@@ -74,6 +74,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D03 · foi para a bandeja de limpeza ao preparar a mesa, e fica nela até montar (HTML: naBandejaLimpeza).</summary>
         public bool InCleaningTray { get; internal set; }
 
+        /// <summary>D08 · o monte do trilho onde a peça está guardada, ou null (HTML: bandeja "monte:id").</summary>
+        public TablePile Pile { get; internal set; }
+
+        /// <summary>Fora da mesa: na bandeja de limpeza escondida ou guardada num monte (HTML: oculta ou bandeja).</summary>
+        public bool OffTable => Hidden || Pile != null;
+
         /// <summary>
         /// D03 · a escala da peça solta, que segue <see cref="ScaleTarget"/> (HTML: escalaVis): as sujas aparecem maiores
         /// na bandeja de limpeza. Vale no desenho, no clique e no pano; a encaixada é sempre 1.

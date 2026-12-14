@@ -87,9 +87,17 @@ namespace Glasswright.Persistence.Tests.Support
                     return;
                 case IDictionary d:
                 {
-                    var valueType = d.GetType().GetGenericArguments()[1];
-                    d["k2"] = Sample(valueType, null);
-                    d["k1"] = Sample(valueType, null);
+                    var args = d.GetType().GetGenericArguments();
+                    // Chaves enum (ex.: as folhas por cor da mesa de corte) saem fora da ordem dos valores.
+                    if (args[0].IsEnum)
+                    {
+                        var values = Enum.GetValues(args[0]);
+                        d[values.GetValue(values.Length - 1)] = Sample(args[1], null);
+                        d[values.GetValue(0)] = Sample(args[1], null);
+                        return;
+                    }
+                    d["k2"] = Sample(args[1], null);
+                    d["k1"] = Sample(args[1], null);
                     return;
                 }
                 case IList l:

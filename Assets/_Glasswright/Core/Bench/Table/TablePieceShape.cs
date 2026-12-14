@@ -14,10 +14,23 @@ namespace Glasswright.Core.Bench.Table
     {
         public TablePieceShape(int index, bool isLead, int sourceIndex, double2 center, double4 rawBounds, int? ring,
             IReadOnlyList<double2[]> paths, double2[] hull = null, double hitRadius = 0, double leadWidth = 0,
-            IReadOnlyList<int> neighbors = null, bool border = false, string id = null)
+            IReadOnlyList<int> neighbors = null, bool border = false, string id = null, bool heavyLead = false,
+            string color = null, PieceTraitsForPiles piles = null, string glassKind = null,
+            ColorFamily? family = null)
         {
+            Color = color;
+            GlassKind = glassKind;
+            Family = family;
+            var t = piles ?? PieceTraitsForPiles.None;
+            Tag = t.Tag;
+            Mixed = t.Mixed;
+            Detail = t.Detail;
+            Figure = t.Figure;
+            Tabs = t.Tabs;
+            Form = t.Form;
             Id = id;
             Border = border;
+            HeavyLead = heavyLead;
             // HTML: it, area: no vidro a soma de Fa dos polígonos; na tira de chumbo, a caixa bruta · ,2.
             Area = isLead ? rawBounds.z * rawBounds.w * .2 : paths.Sum(HtmlArea);
             Index = index;
@@ -32,6 +45,45 @@ namespace Glasswright.Core.Bench.Table
             LeadWidth = leadWidth;
             Neighbors = neighbors ?? System.Array.Empty<int>();
         }
+
+        /// <summary>
+        /// D08 · o tipo de vidro da peça (catedral, opalescente, martelado…): o da primeira região do desenho que contém o
+        /// centro da peça, ou catedral; null no chumbo (HTML: ftq_nomeVidro, _som.vidro).
+        /// </summary>
+        public string GlassKind { get; }
+
+        /// <summary>D08 · a família de cor da peça de vidro; null no chumbo (HTML: fam).</summary>
+        public ColorFamily? Family { get; }
+
+        /// <summary>
+        /// D08 · a cor da peça de vidro em hex: a da região que mais ocupa a peça, ou a da família sem região; null no
+        /// chumbo (HTML: l6(v, peça).hex).
+        /// </summary>
+        public string Color { get; }
+
+        /// <summary>
+        /// D08 · a etiqueta da região que mais ocupa a peça: "fundo" para as do fundo, "anel_deco" para anel1…anel9, ou
+        /// null (HTML: l6(v, peça).tag, jc).
+        /// </summary>
+        public string Tag { get; }
+
+        /// <summary>
+        /// D08 · peça de duas cores: a segunda região ocupa ao menos ,34 e está a mais de 26 da primeira no Lab (HTML:
+        /// l6(v, peça).mista).
+        /// </summary>
+        public bool Mixed { get; }
+
+        /// <summary>D08 · a peça tem detalhe (olho, bico, vidro pintado…) (HTML: detalhe).</summary>
+        public bool Detail { get; }
+
+        /// <summary>D08 · peça figurativa do clássico (HTML: !!figura).</summary>
+        public bool Figure { get; }
+
+        /// <summary>D08 · as abas da peça do clássico, ou null (HTML: abas).</summary>
+        public int? Tabs { get; }
+
+        /// <summary>D08 · pequena, alongada ou larga (HTML: forma).</summary>
+        public PieceShape Form { get; }
 
         /// <summary>Id da peça, "&lt;vitral&gt;-&lt;corte&gt;&lt;tamanho&gt;-&lt;índice&gt;" (HTML: peca.id).</summary>
         public string Id { get; }
@@ -82,6 +134,12 @@ namespace Glasswright.Core.Bench.Table
         public bool Border { get; }
 
         /// <summary>
+        /// D08 · peça de vidro entre as 40% com mais chumbo para o seu tamanho (HTML: chumbo, o filtro "Ver só:
+        /// chumbo"); falso nas tiras, que no HTML não têm o campo.
+        /// </summary>
+        public bool HeavyLead { get; }
+
+        /// <summary>
         /// As peças de vidro vizinhas no desenho, por índice da mesa (HTML: viz, deslocado pelas tiras de chumbo como
         /// em ftq_vizinhas); vazio nas tiras.
         /// </summary>
@@ -110,10 +168,59 @@ namespace Glasswright.Core.Bench.Table
                 var neighbors = new List<int>(p.Traits.Neighbors.Count);
                 foreach (var n in p.Traits.Neighbors) neighbors.Add(n + cut.Panels.Count);
                 shapes.Add(new TablePieceShape(shapes.Count, false, k, p.Traits.Center, bounds, p.Piece.Ring,
-                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id));
+                    p.Piece.Polygons, neighbors: neighbors, border: p.Traits.TouchesBorder, id: p.Id,
+                    heavyLead: p.Traits.HeavyLead, color: PieceColor(glass, p.Traits),
+                    piles: PileTraits(glass, p), glassKind: GlassKindOf(glass, p.Traits), family: p.Traits.Family));
             }
 
             return shapes;
+        }
+
+        // D08 · HTML: l6 (tag com jc, mista) e os campos detalhe, figura, abas e forma da peça.
+        private static PieceTraitsForPiles PileTraits(StainedGlass glass, BenchPiece p)
+        {
+            string tag = null;
+            var mixed = false;
+            var shares = p.Traits.RegionShares;
+            if (shares.Count > 0 && shares[0].Region < glass.Regions.Count)
+            {
+                var first = glass.Regions[shares[0].Region];
+                tag = first.Tag == null ? null
+                    : first.Tag.StartsWith("fundo", System.StringComparison.Ordinal) ? "fundo"
+                    : System.Text.RegularExpressions.Regex.IsMatch(first.Tag, @"^anel\d$") ? "anel_deco" : first.Tag;
+                mixed = shares.Count > 1 && shares[1].Share >= .34 && shares[1].Region < glass.Regions.Count &&
+                        GlassLab.Distance(GlassLab.Of(first.Color), GlassLab.Of(glass.Regions[shares[1].Region].Color)) > 26;
+            }
+            return new PieceTraitsForPiles(tag, mixed, p.Traits.HasDetail, p.Piece.Figure != null, p.Piece.Tabs,
+                p.Traits.Shape);
+        }
+
+        // D08 · HTML: ftq_nomeVidro (e hs, _som.vidro): o vidro da primeira região do desenho que contém o centro da
+        // peça; senão catedral. O ramo de p.regioes do HTML nunca vale na mesa: a peça da mesa não guarda regioes.
+        private static string GlassKindOf(StainedGlass glass, PieceTraits traits)
+        {
+            const string fallback = "catedral";
+            var c = traits.Center;
+            foreach (var region in glass.Regions)
+                if (Polygons.Contains(region.Points, c.x, c.y))
+                    return string.IsNullOrEmpty(region.Glass) ? fallback : region.Glass;
+            return fallback;
+        }
+
+        // HTML: l6, a cor da primeira região de regs, ou x7[fam] (neutros sem família).
+        private static string PieceColor(StainedGlass glass, PieceTraits traits)
+        {
+            if (traits.RegionShares.Count > 0 && traits.RegionShares[0].Region < glass.Regions.Count)
+                return glass.Regions[traits.RegionShares[0].Region].Color;
+            return traits.Family switch
+            {
+                ColorFamily.Reds => "#C23A4A",
+                ColorFamily.Yellows => "#F2C94C",
+                ColorFamily.Greens => "#3E9A5E",
+                ColorFamily.Blues => "#3A6FC8",
+                ColorFamily.Purples => "#7D4BB0",
+                _ => "#DCD6CA",
+            };
         }
 
         /// <summary>
