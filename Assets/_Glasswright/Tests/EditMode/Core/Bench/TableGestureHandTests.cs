@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.Linq;
+using Glasswright.Core.Bench;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.State;
@@ -239,17 +240,28 @@ namespace Glasswright.Core.Tests.Bench
             bool expected)
         {
             var s = new GameState();
-            if (done) TableGestureHand.MarkDone(s, kind);
-            Assert.AreEqual(expected, TableGestureHand.Starts(kind, free, s));
+            if (done) TableGestureHand.MarkDone(s.GestureHandsDone, kind);
+            Assert.AreEqual(expected, TableGestureHand.Starts(kind, free, s.GestureHandsDone));
         }
 
         [Test]
         public void MarkDone_SweepingCountsAsCleaning()
         {
             var s = new GameState();
-            TableGestureHand.MarkDone(s, GestureKind.Sweep);
+            TableGestureHand.MarkDone(s.GestureHandsDone, GestureKind.Sweep);
             CollectionAssert.AreEquivalent(new[] { "limpar" }, s.GestureHandsDone);
-            Assert.IsFalse(TableGestureHand.Starts(GestureKind.Clean, false, s));
+            Assert.IsFalse(TableGestureHand.Starts(GestureKind.Clean, false, s.GestureHandsDone));
+        }
+
+        [Test]
+        public void SolderPath_GoesFromTheIronToTheFirstKey()
+        {
+            var plan = SolderJoints.Plan(HtmlWindows.Get("V01"), 48, true);
+            var pts = TableGestureHand.SolderPath(plan);
+            Assert.AreEqual(21, pts.Count);
+            Assert.AreEqual(TableSolder.IronHome, pts[0]);
+            Assert.AreEqual(0, math.distance(plan.Keys[0].Position, pts[20]), 1e-9);
+            Assert.AreEqual(0, math.distance((pts[0] + pts[20]) / 2, pts[10]), 1e-9);
         }
 
         [TestCase(false, false, GestureKind.Clean)]

@@ -83,15 +83,53 @@ namespace Glasswright.Core.Bench.Table
         /// A mão do gesto nasce (HTML: sa e k7): o girar também no modo livre, os outros só fora dele; nunca depois que o
         /// jogador já fez o gesto.
         /// </summary>
-        public static bool Starts(GestureKind kind, bool freeTable, GameState state) =>
-            (kind == GestureKind.Rotate || !freeTable) && !state.GestureHandsDone.Contains(FlagOf(kind));
+        /// <param name="done">Os gestos já feitos (no jogo, <see cref="GameState.GestureHandsDone"/>).</param>
+        public static bool Starts(GestureKind kind, bool freeTable, ISet<string> done) =>
+            (kind == GestureKind.Rotate || !freeTable) && !done.Contains(FlagOf(kind));
 
         /// <summary>O pedido de limpar na limpeza rápida ou com o Pano macio vira varrer (HTML: k7 com I7()).</summary>
         public static GestureKind CleanKind(bool quickCleaning, bool softCloth) =>
             quickCleaning || softCloth ? GestureKind.Sweep : GestureKind.Clean;
 
         /// <summary>O jogador fez o gesto: não ensina mais (HTML: n0, flags.maoGesto[tipo] = true).</summary>
-        public static void MarkDone(GameState state, GestureKind kind) => state.GestureHandsDone.Add(FlagOf(kind));
+        public static void MarkDone(ISet<string> done, GestureKind kind) => done.Add(FlagOf(kind));
+
+        /// <summary>
+        /// A peça que a mão do limpar esfrega: a primeira suja ainda na bandeja da limpeza (HTML: k7, peca: pecas.find(suja
+        /// &amp;&amp; !limpa &amp;&amp; naBandejaLimpeza)); null sem nenhuma.
+        /// </summary>
+        public static TablePiece CleanPiece(BenchTable table)
+        {
+            foreach (var p in table.Pieces)
+                if (p.Dirt != null && !p.Dirt.Clean && p.InCleaningTray)
+                    return p;
+            return null;
+        }
+
+        /// <summary>
+        /// A peça como alvo da mão: onde está, a caixa do desenho com a folga de 4 px da tela (HTML: bb = bbBruto ± 4 / s),
+        /// a escala vista e a da mesa.
+        /// </summary>
+        public static GestureTarget PieceTarget(TablePiece piece, double boardScale)
+        {
+            var b = piece.Shape.RawBounds;
+            var pad = 4 / boardScale;
+            return GestureTarget.Piece(piece.Placed ? piece.Target : piece.Position,
+                new double4(b.x - pad, b.y - pad, b.z + pad * 2, b.w + pad * 2), piece.ShownScale, boardScale);
+        }
+
+        /// <summary>
+        /// O caminho da mão do soldar: 21 pontos em linha da base do ferro até a primeira junta-chave, ou até o meio do
+        /// tabuleiro sem chaves (HTML: GWSoldaInstall, this.pts de posBase a esc[0]).
+        /// </summary>
+        public static IReadOnlyList<double2> SolderPath(SolderPlan plan)
+        {
+            var b = TableSolder.IronHome;
+            var k = plan.Keys.Count > 0 ? plan.Keys[0].Position : TableLayout.Board.xy + TableLayout.Board.zw / 2;
+            var pts = new double2[21];
+            for (var i = 0; i <= 20; i++) pts[i] = b + (k - b) * (i / 20.0);
+            return pts;
+        }
 
         /// <summary>Some sem marcar o gesto: a etapa mudou (HTML: encerrar).</summary>
         public void End() => Ended = true;
