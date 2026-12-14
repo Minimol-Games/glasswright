@@ -42,6 +42,13 @@ namespace Glasswright.Core.Bench.Table
         public const double HandShadowOffsetY = 4;
 
         /// <summary>
+        /// A área da textura da mão (Art/Textures/Html/Bench/GuideHand.png, tirada do canvas por
+        /// Tools/extract/extract-bench-guide-hand-art.mjs): x, y, largura e altura em px da mesa a partir da origem da mão
+        /// (<see cref="GuideHandFrame.HandOrigin"/>), já com a escala 1,15, o contorno e a sombra.
+        /// </summary>
+        public static readonly double4 HandArt = new double4(-16, -16, 100, 112);
+
+        /// <summary>
         /// O caminho da mão em px antes da escala (HTML: E7, Path2D com curvas cúbicas; a ponta do indicador em (21,5; 3,5)).
         /// </summary>
         public const string HandPath =
