@@ -163,8 +163,8 @@ namespace Glasswright.Bench.Table
         [Tooltip("HTML: mesa.bandejas: Montes pela cor (L01) e pela forma (L02) ligados sempre, comprados ou nunca.")]
         [SerializeField] private ToolAccess _pileHelpAccess = ToolAccess.Bought;
 
-        [Tooltip("A mesa é do preset Aconchego (HTML: f.s.presetBase === \"aconchego\"): mostra \"Arrumar a mesa\". " +
-                 "Fica aqui até as opções da mesa (D09/E11).")]
+        [Tooltip("A mesa é do jeito Aconchego (HTML: f.s.presetBase === \"aconchego\"): mostra \"Arrumar a mesa\". " +
+                 "Na mesa de uma encomenda vem das opções do jogo (ApplyToolOptions, D09).")]
         [SerializeField] private bool _cozyPreset;
 
         [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
@@ -348,6 +348,19 @@ namespace Glasswright.Bench.Table
         {
             get => _cozyPreset;
             set => _cozyPreset = value;
+        }
+
+        /// <summary>
+        /// D09 · as ferramentas da loja e o "Arrumar a mesa" pelas opções do jogo (<see cref="Glasswright.Core.Flow.OrderTableOpening.Tools"/>),
+        /// no lugar dos campos do Inspector.
+        /// </summary>
+        public void ApplyToolOptions(BenchToolOptions tools)
+        {
+            if (tools == null) return;
+            _locatorAccess = tools.Locator;
+            _magnifierAccess = tools.Magnifier;
+            _pileHelpAccess = tools.PileHelp;
+            _cozyPreset = tools.Cozy;
         }
 
         /// <summary>D08 · a opção da referência (HTML: mesa.referencia); trocar abre a mesa de novo.</summary>

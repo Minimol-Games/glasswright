@@ -1,4 +1,5 @@
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 
 namespace Glasswright.Core.Flow
 {
@@ -8,13 +9,15 @@ namespace Glasswright.Core.Flow
     /// </summary>
     public sealed class OrderTableOpening
     {
-        public OrderTableOpening(string stainedGlass, string cut, int? size, bool shortScale, TableSetup setup)
+        public OrderTableOpening(string stainedGlass, string cut, int? size, bool shortScale, TableSetup setup,
+            BenchToolOptions tools = null)
         {
             StainedGlass = stainedGlass;
             Cut = cut;
             Size = size;
             ShortScale = shortScale;
             Setup = setup;
+            Tools = tools ?? new BenchToolOptions(ToolAccess.Bought, ToolAccess.Bought, ToolAccess.Bought, false);
         }
 
         /// <summary>Vitral da encomenda, em maiúsculas (HTML: r3(eid).id).</summary>
@@ -29,7 +32,10 @@ namespace Glasswright.Core.Flow
         /// <summary>Escala curta (peças grandes) ou real.</summary>
         public bool ShortScale { get; }
 
-        /// <summary>Sementes, restauro parcial e sujas; as outras opções com os padrões.</summary>
+        /// <summary>Sementes, restauro parcial, sujas e as opções da mesa do jogo (D09).</summary>
         public TableSetup Setup { get; }
+
+        /// <summary>D09 · as ferramentas da loja na mesa e o "Arrumar a mesa", pelas opções do jogo.</summary>
+        public BenchToolOptions Tools { get; }
     }
 }

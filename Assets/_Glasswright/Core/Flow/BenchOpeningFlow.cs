@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 using Glasswright.Core.Content;
 using Glasswright.Core.Options;
 using Glasswright.Core.State;
@@ -30,7 +31,7 @@ namespace Glasswright.Core.Flow
         /// <summary>
         /// O que a mesa da encomenda abre: vitral, corte, tamanho, escala e o <see cref="TableSetup"/> com as sementes,
         /// o restauro parcial e as sujas do M2, zeradas quando a casa faz a limpeza, e as opções do jogo que o new C7 lê
-        /// (giros, viradas, blocos, encaixe e separação à mão; D09). HTML: gr({enc}).
+        /// (giros, viradas, blocos, encaixe, separação à mão e referência; D09), com as ferramentas da loja. HTML: gr({enc}).
         /// </summary>
         /// <param name="random">Só se a encomenda ainda não tiver semente (o aceitar já sorteia).</param>
         /// <param name="keptDirt">
@@ -59,9 +60,15 @@ namespace Glasswright.Core.Flow
                 Clusters = OptionsFlow.Value(s, c, "mesa.blocos") == "ligados",
                 Snap = Snap(OptionsFlow.Value(s, c, "mesa.encaixe")),
                 ManualSeparation = OptionsFlow.Value(s, c, "oficio.separacao") == "manual",
+                Reference = Reference(OptionsFlow.Value(s, c, "mesa.referencia")),
             };
+            var tools = new BenchToolOptions(
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.localizador")),
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.lupa")),
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.bandejas")),
+                s.PlayStyle == PlayStyle.Cozy);
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
-                setup);
+                setup, tools);
         }
 
         /// <summary>
@@ -80,6 +87,14 @@ namespace Glasswright.Core.Flow
             "tolerante" => SnapTolerance.Tolerant,
             "exato" => SnapTolerance.Exact,
             _ => SnapTolerance.Normal,
+        };
+
+        // HTML: mesa.referencia → refModo ("desligada" → null).
+        private static ReferenceMode Reference(string value) => value switch
+        {
+            "mesa" => ReferenceMode.Table,
+            "desligada" => ReferenceMode.Off,
+            _ => ReferenceMode.Window,
         };
 
         private static Func<double> DefaultRandom() => new Random().NextDouble;

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Options;
 using Glasswright.Core.State;
@@ -203,6 +204,65 @@ namespace Glasswright.Core.Tests.Flow
 
             Assert.IsTrue(setup.ManualSeparation);
             Assert.IsTrue(setup.Flips);
+        }
+
+        [TestCase(TableLevel.Calm, ReferenceMode.Table)]
+        [TestCase(TableLevel.Normal, ReferenceMode.Window)]
+        [TestCase(TableLevel.Challenge, ReferenceMode.Off)]
+        public void Open_TableLevel_SetsTheReference(TableLevel level, ReferenceMode expected)
+        {
+            // HTML: mesa.referencia (tranquila "mesa", normal "janela", desafio "desligada") → refModo.
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyTable(s, C, level);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            Assert.AreEqual(expected, BenchOpeningFlow.Open(s, C, "E01").Setup.Reference);
+        }
+
+        [Test]
+        public void Open_Workshop_ShopToolsOnlyWhenBought()
+        {
+            // HTML: mesa.localizador "comprado", mesa.lupa "comprada", mesa.bandejas "compradas" na Oficina.
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var tools = BenchOpeningFlow.Open(s, C, "E01").Tools;
+
+            Assert.AreEqual(ToolAccess.Bought, tools.Locator);
+            Assert.AreEqual(ToolAccess.Bought, tools.Magnifier);
+            Assert.AreEqual(ToolAccess.Bought, tools.PileHelp);
+            Assert.IsFalse(tools.Cozy);
+        }
+
+        [Test]
+        public void Open_Cozy_ShopToolsAlwaysAndTidyTable()
+        {
+            // HTML: o Aconchego liga localizador, lupa e bandejas; "Arrumar a mesa" só com presetBase "aconchego".
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyPreset(s, C, PlayStyle.Cozy);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var tools = BenchOpeningFlow.Open(s, C, "E01").Tools;
+
+            Assert.AreEqual(ToolAccess.Always, tools.Locator);
+            Assert.AreEqual(ToolAccess.Always, tools.Magnifier);
+            Assert.AreEqual(ToolAccess.Always, tools.PileHelp);
+            Assert.IsTrue(tools.Cozy);
+        }
+
+        [Test]
+        public void Open_Purist_NoLocatorNorMagnifierButPiles()
+        {
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyPreset(s, C, PlayStyle.Purist);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var tools = BenchOpeningFlow.Open(s, C, "E01").Tools;
+
+            Assert.AreEqual(ToolAccess.Never, tools.Locator);
+            Assert.AreEqual(ToolAccess.Never, tools.Magnifier);
+            Assert.AreEqual(ToolAccess.Always, tools.PileHelp);
+            Assert.IsFalse(tools.Cozy);
         }
 }
 }
