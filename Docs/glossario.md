@@ -72,6 +72,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Mesa grande | `TableCamera.BigTableZoom` | `_ftqGrande`, `ftq_limitarCam`, `ftq_zMin` | mesa com muitas peças e mesas legíveis ligadas: o mundo é a tela vista com zoom menor, e o zoom mínimo desce junto |
 | Mesa 3D (inclinação) | `TableTilt` | `GWTILT` | a bancada inclinada 13° para trás em perspectiva; o mouse passa pela conta inversa |
 | Vista da mesa | `Bench/Table` (prefab), `TableCameraRig`, `TableSurface`, `TableCameraInput`, `TableProjection` | `C7.desenhar`, canvas da bancada | a câmera da Unity guiada pela câmera da mesa, o fundo desenhado e os controles de zoom e arrasto |
+| Mão-guia (do montar) | `TableGuideHand`, `GuideHandFrame` | `M7`, `s2`, `flags.maoGuia`, `mesa.mao_guia` | D10: a mão que leva o fantasma de uma peça ao lugar depois de 5 s parado; some ao pegar uma peça e não volta naquele corte |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
 | Encaixe no tabuleiro | `TableBoardFit` | `s`, `ox`, `oy`, `tx`, `ty` | o desenho cabe em 760 × 760 no meio do tabuleiro; cada peça encaixada fica com o centro no ponto correspondente |
