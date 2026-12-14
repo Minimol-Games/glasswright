@@ -31,6 +31,12 @@ namespace Glasswright.Core.State
         /// <summary>Bilhetes da Ada já guardados no caderno, por id (de.bil).</summary>
         public List<string> Notes { get; } = new List<string>();
 
+        /// <summary>
+        /// Cortes em que o jogador já pegou uma peça com a mão-guia do montar: ela não aparece mais neles, ids do HTML
+        /// (f.s.flags.maoGuia).
+        /// </summary>
+        public HashSet<string> GuideHandCuts { get; } = new HashSet<string>();
+
         /// <summary>Dia em que a janela da encomenda atual foi medida (de.measuredDia).</summary>
         public int? MeasuredDay { get; set; }
 
