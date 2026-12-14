@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Bench.Tools;
 using Glasswright.Core.Content;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 
 namespace Glasswright.Core.Flow
@@ -28,8 +30,8 @@ namespace Glasswright.Core.Flow
 
         /// <summary>
         /// O que a mesa da encomenda abre: vitral, corte, tamanho, escala e o <see cref="TableSetup"/> com as sementes,
-        /// o restauro parcial e as sujas do M2, zeradas quando a casa faz a limpeza. As outras opções da mesa ficam
-        /// com os padrões, para quem abre a mesa preencher. HTML: gr({enc}).
+        /// o restauro parcial e as sujas do M2, zeradas quando a casa faz a limpeza, e as opções do jogo que o new C7 lê
+        /// (giros, viradas, blocos, encaixe, separação à mão e referência; D09), com as ferramentas da loja. HTML: gr({enc}).
         /// </summary>
         /// <param name="random">Só se a encomenda ainda não tiver semente (o aceitar já sorteia).</param>
         /// <param name="keptDirt">
@@ -52,9 +54,21 @@ namespace Glasswright.Core.Flow
                 // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
                 DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId)),
                 KeptDirt = keptDirt,
+                // D09 · HTML: new C7 lê as opções da mesa e do ofício.
+                Rotation = OptionsFlow.Value(s, c, "mesa.rotacao") == "ligada",
+                Flips = OptionsFlow.Value(s, c, "mesa.viradas") == "ligada",
+                Clusters = OptionsFlow.Value(s, c, "mesa.blocos") == "ligados",
+                Snap = Snap(OptionsFlow.Value(s, c, "mesa.encaixe")),
+                ManualSeparation = OptionsFlow.Value(s, c, "oficio.separacao") == "manual",
+                Reference = Reference(OptionsFlow.Value(s, c, "mesa.referencia")),
             };
+            var tools = new BenchToolOptions(
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.localizador")),
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.lupa")),
+                BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.bandejas")),
+                s.PlayStyle == PlayStyle.Cozy);
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
-                setup);
+                setup, tools);
         }
 
         /// <summary>
@@ -66,6 +80,22 @@ namespace Glasswright.Core.Flow
             var record = s.BenchOrders[orderId];
             record.TableSeed = Seed(random ?? DefaultRandom());
         }
+
+        // HTML: distEncaixe, Rc[mesa.encaixe] || 22 (tolerante 36, normal 22, exato 10).
+        private static SnapTolerance Snap(string value) => value switch
+        {
+            "tolerante" => SnapTolerance.Tolerant,
+            "exato" => SnapTolerance.Exact,
+            _ => SnapTolerance.Normal,
+        };
+
+        // HTML: mesa.referencia → refModo ("desligada" → null).
+        private static ReferenceMode Reference(string value) => value switch
+        {
+            "mesa" => ReferenceMode.Table,
+            "desligada" => ReferenceMode.Off,
+            _ => ReferenceMode.Window,
+        };
 
         private static Func<double> DefaultRandom() => new Random().NextDouble;
     }

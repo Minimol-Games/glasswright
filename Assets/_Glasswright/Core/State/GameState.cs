@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Options;
 
 namespace Glasswright.Core.State
 {
@@ -126,6 +127,29 @@ namespace Glasswright.Core.State
         /// <summary>A economia paga em xelins (f.economia === "moedas"); o preset Purista joga por recordes.</summary>
         public bool EconomyEnabled { get; set; } = true;
 
+        // ---------- jeito de jogar e nível da mesa (D09) ----------
+
+        /// <summary>O jeito de jogar do jogo salvo (HTML: f.s.presetBase).</summary>
+        public PlayStyle PlayStyle { get; set; } = PlayStyle.Workshop;
+
+        /// <summary>O nível da mesa (HTML: f.s.mesa).</summary>
+        public TableLevel TableLevel { get; set; } = TableLevel.Normal;
+
+        /// <summary>Alguma opção está fora do jeito e da mesa (HTML: f.s.preset === "personalizado").</summary>
+        public bool CustomPreset { get; set; }
+
+        /// <summary>
+        /// O jeito e a mesa com que as opções tardias foram refeitas pela última vez (HTML: flags.f4.baseAplicada);
+        /// null até o primeiro jeito ou mesa aplicados.
+        /// </summary>
+        public PlayStyle? AppliedPlayStyle { get; set; }
+
+        /// <summary>A mesa de <see cref="AppliedPlayStyle"/>.</summary>
+        public TableLevel? AppliedTableLevel { get; set; }
+
+        /// <summary>Opções de ofício e de mesa do jogo salvo: id → valor, ids e valores do HTML (f.s.opcoes).</summary>
+        public Dictionary<string, string> Options { get; } = new Dictionary<string, string>();
+
         // ---------- vidro ----------
 
         /// <summary>Vidro na estante, pedido, na charrete e cartas guardadas (de.vid).</summary>
@@ -174,9 +198,6 @@ namespace Glasswright.Core.State
 
         /// <summary>Livro-caixa: cada entrada e saída da lata, até 60 linhas (de.caixa).</summary>
         public List<LedgerEntry> Ledger { get; } = new List<LedgerEntry>();
-
-        /// <summary>Etapas que a casa faz sozinha, pela aba Ofício das Opções (f.opcao("oficio.*") = "automatica").</summary>
-        public HashSet<CraftStage> AutoStages { get; } = new HashSet<CraftStage>();
 
         /// <summary>Quantas vezes cada etapa foi completada (de.reps).</summary>
         public Dictionary<string, int> StageRepeats { get; } = new Dictionary<string, int>();

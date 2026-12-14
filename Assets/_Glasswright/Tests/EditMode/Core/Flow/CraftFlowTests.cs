@@ -1,5 +1,7 @@
 using Glasswright.Core.Flow;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
 using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.Flow
@@ -30,11 +32,30 @@ namespace Glasswright.Core.Tests.Flow
         [Test]
         public void IsAuto_StageChosenInTheCraftTab_IsTheHouses()
         {
+            // HTML: NV.auto lê a opção oficio.* da bancada: "automatica" ou "pular" é a casa que faz.
             var s = new GameState();
-            s.AutoStages.Add(CraftStage.Measure);
+            s.Options["oficio.medicao"] = "automatica";
+            s.Options["oficio.instalacao"] = "pular";
+            s.Options["oficio.visita"] = "completa";
 
             Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Measure));
+            Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Install));
             Assert.IsFalse(CraftFlow.IsAuto(s, CraftStage.Visit));
+            Assert.IsFalse(CraftFlow.IsAuto(s, CraftStage.Cut), "sem a opção no save, a etapa é jogada");
+        }
+
+        [Test]
+        public void IsAuto_PuristStyle_HouseVisitsMeasuresCleansAndInstalls()
+        {
+            var c = HtmlContent.Instance;
+            var s = NewGameFactory.Create(c);
+            OptionsFlow.ApplyPreset(s, c, PlayStyle.Purist);
+
+            Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Visit));
+            Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Measure));
+            Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Install));
+            Assert.IsTrue(CraftFlow.IsAuto(s, CraftStage.Cleaning));
+            Assert.IsFalse(CraftFlow.IsAuto(s, CraftStage.Cut));
         }
 
         [Test]

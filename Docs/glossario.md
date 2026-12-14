@@ -28,6 +28,10 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Livro de pedidos / linha | `GlassCoLine` | `lista8` | vidro (m²) ou ferramenta |
 | Pacote (de ferramentas) | `Package` | `pacote`, `pres` | chega no correio da manhã |
 | Bancada | `Bench` | iframe `T06` | |
+| Jeito de jogar (preset) | `PlayStyle` (`Cozy`, `Workshop`, `Purist`) | `presetBase`, `E0`: aconchego, oficina, purista | Aconchego é o "Relaxar", Oficina "A oficina completa", Purista "Só montar"; o Mestre antigo é a Oficina na mesa de Desafio |
+| Nível da mesa | `TableLevel` (`Calm`, `Normal`, `Challenge`) | `f.s.mesa`, `H3`: tranquila, normal, desafio | |
+| Personalizado | `GameState.CustomPreset` | `preset === "personalizado"` | alguma opção fora do jeito e da mesa |
+| Opção (de ofício ou de mesa) | `GameOptionDefinition`, `GameState.Options` | `f2.opcoes`, `f.s.opcoes`, `Ftq.ops` | ids e valores ficam os do HTML (`mesa.encaixe` = `exato`) |
 | Mesa (de montagem) | `Table` | `mesa` | |
 | Peça | `Piece` | `peca`, `pecas` | |
 | Corte | `Cut`, `CutKind` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |

@@ -3,6 +3,7 @@ using System.Linq;
 using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Options;
 using Newtonsoft.Json.Linq;
 
 namespace Glasswright.Core.Tests.Support
@@ -31,6 +32,30 @@ namespace Glasswright.Core.Tests.Support
         public IReadOnlyList<string> OrderSequence { get; }
         public IReadOnlyList<int> TitleThresholds { get; }
         public IReadOnlyList<AgendaBeat> Agenda { get; }
+
+        /// <summary>D09 · Data/Html/common/options.json (Tools/extract/extract-bench-presets.mjs).</summary>
+        public IReadOnlyList<GameOptionDefinition> Options { get; } = HtmlData.Load("common/options.json")["options"]!
+            .Select(o => new GameOptionDefinition(
+                o["id"]!.Value<string>(),
+                o["values"]!.Select(v => v.Value<string>()).ToList(),
+                o["scope"]!.Value<string>() switch
+                {
+                    "table" => OptionScope.Table,
+                    "late" => OptionScope.Late,
+                    "newGame" => OptionScope.NewGame,
+                    _ => OptionScope.Preset,
+                },
+                o["presets"] is JObject presets
+                    ? presets.Properties()
+                        .Where(p => PresetIds.TryParsePreset(p.Name, out _, out var forced) && forced == null)
+                        .ToDictionary(p => { PresetIds.TryParsePreset(p.Name, out var st, out _); return st; }, p => p.Value.Value<string>())
+                    : null,
+                o["mesas"] is JObject mesas
+                    ? mesas.Properties()
+                        .Where(p => PresetIds.TryParseTable(p.Name, out _))
+                        .ToDictionary(p => { PresetIds.TryParseTable(p.Name, out var lv); return lv; }, p => p.Value.Value<string>())
+                    : null))
+            .ToList();
 
         public bool IsCityOrder(string orderId) => CityOrders.Contains(orderId);
 

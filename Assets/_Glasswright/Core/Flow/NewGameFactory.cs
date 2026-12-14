@@ -1,4 +1,5 @@
 using Glasswright.Core.Content;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 
 namespace Glasswright.Core.Flow
@@ -23,6 +24,7 @@ namespace Glasswright.Core.Flow
 
             GlassFlow.Init(s, c);
             RecordsFlow.Init(s);
+            OptionsFlow.Init(s, c);
             return s;
         }
     }
