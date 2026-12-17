@@ -38,6 +38,18 @@ namespace Glasswright.Core.State
         public HashSet<string> GuideHandCuts { get; } = new HashSet<string>();
 
         /// <summary>
+        /// D10 · as ferramentas que a Ada já apresentou na mesa, por id do HTML, com o uso ou o pulo
+        /// (f.s.flags.ftue.ferr).
+        /// </summary>
+        public Dictionary<string, ToolIntroRecord> ToolIntros { get; } = new Dictionary<string, ToolIntroRecord>();
+
+        /// <summary>D10 · o tutorial de 3 peças do "só montar" já acabou (f.s.flags.ftue.ferr._tut).</summary>
+        public bool ToolTutorialDone { get; set; }
+
+        /// <summary>D10 · o objetivo do tutorial de 3 peças já sumiu na primeira peça (f.s.flags.objetivoVisto).</summary>
+        public bool ObjectiveSeen { get; set; }
+
+        /// <summary>
         /// D10 · gestos que o jogador já fez com a mão do gesto acesa ou depois dela: a mão não ensina mais, nomes do HTML
         /// ("limpar", "soldar", "girar"; f.s.flags.maoGesto).
         /// </summary>
