@@ -134,6 +134,10 @@ namespace Glasswright.Bench.Table
         [Tooltip("A barra de ferramentas e o Estojo (implementa IBenchToolbar).")]
         [SerializeField] private MonoBehaviour _toolbar;
 
+        [Tooltip("E08 · o cartão de ferramenta nova (implementa IToolCardScreen); sem ele, o cartão conta como visto " +
+                 "na hora.")]
+        [SerializeField] private MonoBehaviour _toolCard;
+
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
 
@@ -228,6 +232,10 @@ namespace Glasswright.Bench.Table
         private TablePiece _gestureHeld;
         // D10 · HTML: f.s.flags.ftue.ferr e objetivoVisto; na cena de teste, só enquanto ela roda.
         private readonly GameState _introState = new GameState();
+        private ToolCardQueue _cards;
+        private string _cardAsked;
+        private bool _cardOpen;
+        private double _heldSince = -1;
         private ToolIntro _intro = new ToolIntro(new GameState(), new ToolIntroSetup());
         private double _introClock;
         private double _introDue = -1;
@@ -384,6 +392,7 @@ namespace Glasswright.Bench.Table
                 _input.PointerActive += OnPointerActive;
                 _input.ToolUsed += OnToolUsed;
             }
+            if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
             if (_piles is IBenchPiles piles)
             {
                 piles.Command += OnPileCommand;
@@ -406,6 +415,7 @@ namespace Glasswright.Bench.Table
                 _input.PointerActive -= OnPointerActive;
                 _input.ToolUsed -= OnToolUsed;
             }
+            if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
             if (_piles is IBenchPiles piles)
             {
                 piles.Command -= OnPileCommand;
@@ -1005,7 +1015,7 @@ namespace Glasswright.Bench.Table
             if (_cutting == null) return;
             if (_cuttingScreen is ICuttingScreen screen && screen.Table == _cutting) screen.Close();
             _cutting = null;
-            SetBenchInput(true);
+            SetBenchInput(!_cardOpen);
         }
 
         private void SetBenchInput(bool on)
@@ -1022,6 +1032,11 @@ namespace Glasswright.Bench.Table
             var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
             _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
             _solder.Ended += BeginPolish;
+            // E08 · HTML: prim && gwFerrCard("ferro", …, vale): o cartão do ferro na primeira solda, se ainda é a vez dele.
+            var solder = _solder;
+            if (_solderTutorial && _toolCard is IToolCardScreen)
+                _cards?.Request("ferro", null, () => _polish == null && !_automaticSolder && _solder == solder &&
+                                                      solder.State == SolderState.Waiting);
             if (_input != null) _input.SetSolder(_solder);
             if (_surface != null && _surface.SolderLayer != null)
             {
@@ -1067,6 +1082,10 @@ namespace Glasswright.Bench.Table
         // D10 · HTML: a fila nasce com a mesa (ftxQ, ftxTut, ftxA_disp com f.disponivel) e anda 400 ms depois.
         private void StartIntro()
         {
+            // E08 · HTML: aborta, a mesa nova tira o cartão aberto sem contar como visto.
+            _cards ??= new ToolCardQueue(_introState);
+            _cards.Abort();
+            _cardAsked = null;
             _intro = new ToolIntro(_introState, new ToolIntroSetup
             {
                 Queue = _toolIntro,
@@ -1129,8 +1148,17 @@ namespace Glasswright.Bench.Table
                 else _intro.Next(m, _introClock);
             }
             _intro.Tick(m, _introClock);
-            // O cartão de ferramenta nova (E08) ainda não existe: como fora da casa, o gwFerrCard chama o cb na hora.
-            if (_intro.PendingCard != null) _intro.ConfirmCard(_introClock);
+            // E08 · HTML: gwFerrCard, a fila pede o cartão e só segue no "Entendi" (sem a tela, segue na hora).
+            if (_intro.PendingCard != null && _cardAsked != _intro.PendingCard)
+            {
+                if (_toolCard is IToolCardScreen)
+                {
+                    _cardAsked = _intro.PendingCard;
+                    _cards.Request(_cardAsked, OnCardDone);
+                }
+                else _intro.ConfirmCard(_introClock);
+            }
+            UpdateCard();
 
             if (m.Done == _introDone) return;
             var up = m.Done > _introDone;
@@ -1145,6 +1173,34 @@ namespace Glasswright.Bench.Table
                 bar.Float("bench.ada.isso", new Vector2((float)at.x, (float)at.y - 40), 1.6f);
             }
         }
+
+        private void OnCardDone()
+        {
+            _cardAsked = null;
+            _intro.ConfirmCard(_introClock);
+        }
+
+        // E08 · HTML: cartProx e SCR.cartao: um cartão por vez, depois que a mão solta o botão da mesa; aberto, o papel
+        // cobre a mesa e segura o teclado.
+        private void UpdateCard()
+        {
+            var mouse = UnityEngine.InputSystem.Mouse.current;
+            var pad = UnityEngine.InputSystem.Gamepad.current;
+            var held = mouse != null && mouse.leftButton.isPressed || pad != null && pad.buttonSouth.isPressed;
+            if (!held) _heldSince = -1;
+            else if (_heldSince < 0) _heldSince = _introClock;
+            _cards.Update(_introClock, _heldSince < 0 ? -1 : _introClock - _heldSince);
+            var screen = _toolCard as IToolCardScreen;
+            screen?.Show(_cards.Current);
+            screen?.SetReady(_cards.ButtonReady(_introClock));
+            var open = _cards.Current != null;
+            if (open == _cardOpen) return;
+            _cardOpen = open;
+            SetBenchInput(!open && _cutting == null);
+        }
+
+        // E08 · HTML: SCR.cartao.act e key, o "Entendi" depois de ,6 s.
+        private void OnCardConfirmed() => _cards?.Confirm(_introClock);
 
         // HTML: v.cb.encaixe, ftxA.ultima, ftxTut && ftxA_usou("referencia") e ftxA_prox 250 ms depois.
         private void OnSnapped(TablePiece piece)

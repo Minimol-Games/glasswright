@@ -1,0 +1,39 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/ToolCard.uss" />
+    <ui:VisualElement name="card-root" class="gw-cartao-raiz">
+        <ui:VisualElement name="card-stage" class="gw-cartao-palco" picking-mode="Ignore">
+            <ui:VisualElement name="card" class="cartao paper">
+                <ui:Label name="card-stamp" class="stamp stamp--green" picking-mode="Ignore" />
+                <ui:VisualElement class="cartao__topo" picking-mode="Ignore">
+                    <ui:VisualElement name="card-demo" class="demo" picking-mode="Ignore">
+                        <ui:Label name="card-demo-label" class="demo__lbl" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="cartao__lado" picking-mode="Ignore">
+                        <ui:Label name="card-from" class="cap cartao__de" picking-mode="Ignore" />
+                        <ui:Label name="card-name" class="cartao__nome" picking-mode="Ignore" />
+                        <ui:Label name="card-for" class="cap cartao__para" picking-mode="Ignore" />
+                        <ui:Label name="card-does" class="cartao__faz" picking-mode="Ignore" />
+                        <ui:VisualElement class="como" picking-mode="Ignore">
+                            <ui:Label name="card-use" class="cap" picking-mode="Ignore" />
+                            <ui:VisualElement class="como__linha" picking-mode="Ignore">
+                                <ui:Label name="card-key-word" class="como__texto" picking-mode="Ignore" />
+                                <ui:Label name="card-key" class="key" picking-mode="Ignore" />
+                                <ui:Label name="card-and" class="como__texto" picking-mode="Ignore" />
+                                <ui:Label name="card-key2" class="key" picking-mode="Ignore" />
+                                <ui:Label name="card-how" class="como__texto como__how" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="card-ada" class="cartao__ada mao" picking-mode="Ignore" />
+                <ui:VisualElement class="cartao__pe" picking-mode="Ignore">
+                    <ui:Label name="card-later" class="cartao__depois" picking-mode="Ignore" />
+                    <ui:Button name="card-ok" class="cartao__ok cartao__ok--espera">
+                        <ui:Label name="card-ok-key" class="key key--ok" picking-mode="Ignore" />
+                        <ui:Label name="card-ok-text" class="cartao__ok-texto" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

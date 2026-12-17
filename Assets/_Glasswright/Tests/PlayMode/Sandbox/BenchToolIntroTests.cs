@@ -25,11 +25,12 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         private TablePiecesPreview _preview;
         private TablePieceInput _input;
         private BenchToolbarView _view;
+        private Keyboard _keyboard;
 
         public override void Setup()
         {
             base.Setup();
-            InputSystem.AddDevice<Keyboard>();
+            _keyboard = InputSystem.AddDevice<Keyboard>();
             InputSystem.AddDevice<Mouse>();
         }
 
@@ -91,6 +92,16 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return PlaceOne();
             yield return PlaceOne();
             yield return new WaitForSeconds(.4f);
+            // E08 · a borda pede o cartão de ferramenta nova; o bilhete só vem no "Entendi".
+            var card = Object.FindAnyObjectByType<ToolCardView>();
+            Assert.IsTrue(card.Shown, "o cartão da borda");
+            Assert.IsNull(intro.Current);
+            yield return new WaitForSeconds(.7f);
+            Press(_keyboard.enterKey);
+            yield return null;
+            Release(_keyboard.enterKey);
+            yield return null;
+            yield return null;
             CollectionAssert.AreEqual(new[] { ToolIntro.Border }, intro.Current);
             Assert.IsNotNull(_view.Element("tools-border"), "apresentada, a borda entra na barra");
             Assert.AreEqual("Comece pela borda. Quem cerca o desenho já sabe onde ele mora.", _view.AdaNoteText);
