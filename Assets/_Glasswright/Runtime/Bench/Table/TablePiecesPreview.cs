@@ -138,6 +138,9 @@ namespace Glasswright.Bench.Table
                  "na hora.")]
         [SerializeField] private MonoBehaviour _toolCard;
 
+        [Tooltip("D11 · a seta da rolagem pela borda e o mapa da mesa grande (implementa IBenchMap).")]
+        [SerializeField] private MonoBehaviour _map;
+
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
 
@@ -233,6 +236,9 @@ namespace Glasswright.Bench.Table
         // D10 · HTML: f.s.flags.ftue.ferr e objetivoVisto; na cena de teste, só enquanto ela roda.
         private readonly GameState _introState = new GameState();
         private ToolCardQueue _cards;
+        private readonly TableEdgeScroll _edgeScroll = new TableEdgeScroll();
+        private readonly MinimapPicture _mapPicture = new MinimapPicture();
+        private double _mapDrawnAt = double.NegativeInfinity;
         private string _cardAsked;
         private bool _cardOpen;
         private double _heldSince = -1;
@@ -370,6 +376,18 @@ namespace Glasswright.Bench.Table
         /// <summary>D03 · a etapa de preparar e o pano da mesa aberta, ou null.</summary>
         public TableCleaning Cleaning => _cleaning;
 
+        /// <summary>Número de peças pedido (o corte usa o tamanho mais perto); trocar abre a mesa de novo.</summary>
+        public int Size
+        {
+            get => _size;
+            set
+            {
+                _size = value;
+                Record = new BenchOrderRecord();
+                Show();
+            }
+        }
+
         /// <summary>O corte da mesa; trocar abre a mesa de novo.</summary>
         public CutKind Cut
         {
@@ -393,6 +411,7 @@ namespace Glasswright.Bench.Table
                 _input.ToolUsed += OnToolUsed;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
+            if (_map is IBenchMap map) map.MapPressed += OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
                 piles.Command += OnPileCommand;
@@ -416,6 +435,7 @@ namespace Glasswright.Bench.Table
                 _input.ToolUsed -= OnToolUsed;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
+            if (_map is IBenchMap map) map.MapPressed -= OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
                 piles.Command -= OnPileCommand;
@@ -914,6 +934,7 @@ namespace Glasswright.Bench.Table
             UpdateGuideHand();
             UpdateGestureHand();
             UpdateIntro();
+            UpdateMap();
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
@@ -948,6 +969,8 @@ namespace Glasswright.Bench.Table
             }
             CloseCutting();
             _windowFramed = false;
+            _edgeScroll.Reset();
+            _mapDrawnAt = double.NegativeInfinity;
             EndPolish();
             PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
@@ -1198,6 +1221,71 @@ namespace Glasswright.Bench.Table
             _cardOpen = open;
             SetBenchInput(!open && _cutting == null);
         }
+
+        // D11 · HTML: Ftq.porQuadro, ftq_rolarBorda e ftq_mapa a cada quadro da mesa.
+        private void UpdateMap()
+        {
+            var view = _map as IBenchMap;
+            if (_table == null || _rig == null || _input == null)
+            {
+                view?.ShowArrow(default);
+                view?.ShowMap(null);
+                return;
+            }
+            var cam = _rig.Model;
+            var legible = _table.Setup.LegibleTables;
+            var assembling = _input.Assembling && _cutting == null;
+            var active = TableEdgeScroll.Active(assembling, legible, _table.BigTableZoom, cam.TargetZoom, cam.HomeZoom);
+            var move = _edgeScroll.Step(Time.deltaTime, active, _table.Held != null, _input.Pointer);
+            // A peça arrastada anda o contrário no mundo e fica sob o ponteiro (HTML: p2.x −= dx/z).
+            if (!move.Equals(double2.zero))
+            {
+                var moved = cam.Scroll(move);
+                if (!moved.Equals(double2.zero))
+                {
+                    _table.CarryHeld(moved, cam.Zoom);
+                    Sync();
+                }
+            }
+            view?.ShowArrow(_edgeScroll.Arrow);
+            if (view == null) return;
+            if (!TableMinimap.Visible(legible, _table.BigTableZoom, assembling, _table.CompleteTime >= 0))
+            {
+                view.ShowMap(null);
+                return;
+            }
+            var now = Time.unscaledTimeAsDouble;
+            if (now - _mapDrawnAt < TableMinimap.RedrawEvery) return;
+            _mapDrawnAt = now;
+            var t = TableMinimap.Fit(_table.BigTableZoom.Value);
+            _mapPicture.Board = ToRect(t.MapRect(TableLayout.Board));
+            var placed = 0;
+            _mapPicture.Pieces.Clear();
+            foreach (var p in _table.Pieces)
+            {
+                if (p.Placed) placed++;
+                else if (!p.OffTable && !p.InCleaningTray)
+                {
+                    var at = t.ToMap(p.Position);
+                    _mapPicture.Pieces.Add(new Vector2((float)at.x, (float)at.y));
+                }
+            }
+            _mapPicture.Glow = (float)TableMinimap.Glow(_table.Pieces.Count == 0 ? 0 : (double)placed / _table.Pieces.Count);
+            var a = t.ToMap(cam.ScreenToWorld(double2.zero));
+            var b = t.ToMap(cam.ScreenToWorld(new double2(TableLayout.ScreenWidth, TableLayout.ScreenHeight)));
+            _mapPicture.View = new Rect((float)a.x, (float)a.y, (float)(b.x - a.x), (float)(b.y - a.y));
+            view.ShowMap(_mapPicture);
+        }
+
+        // D11 · HTML: ir2, o clique no mapa centra a câmera no ponto, com os limites.
+        private void OnMapPressed(Vector2 at)
+        {
+            if (_table?.BigTableZoom is not { } zl || _rig == null) return;
+            _rig.Model.LookAt(TableMinimap.Fit(zl).ToWorld(new double2(at.x, at.y)));
+            _mapDrawnAt = double.NegativeInfinity;
+        }
+
+        private static Rect ToRect(double4 r) => new Rect((float)r.x, (float)r.y, (float)r.z, (float)r.w);
 
         // E08 · HTML: SCR.cartao.act e key, o "Entendi" depois de ,6 s.
         private void OnCardConfirmed() => _cards?.Confirm(_introClock);

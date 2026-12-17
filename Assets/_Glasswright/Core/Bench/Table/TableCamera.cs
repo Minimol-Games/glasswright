@@ -94,6 +94,30 @@ namespace Glasswright.Core.Bench.Table
             Y += TargetY - y0;
         }
 
+        /// <summary>
+        /// D11 · arrasta a mesa como o <see cref="Pan"/> e põe a câmera atual direto no alvo; devolve quanto ela andou
+        /// (HTML: ftq_rolarBorda, deslocar e c.tx = c.txA).
+        /// </summary>
+        public double2 Scroll(double2 delta)
+        {
+            double x0 = X, y0 = Y;
+            Pan(delta);
+            X = TargetX;
+            Y = TargetY;
+            return new double2(X - x0, Y - y0);
+        }
+
+        /// <summary>
+        /// D11 · o alvo centrado no ponto <paramref name="world"/> da mesa, no zoom alvo e com os limites; a câmera atual
+        /// chega suavemente (HTML: ftq_mapa, ir2).
+        /// </summary>
+        public void LookAt(double2 world)
+        {
+            TargetX = HalfW - world.x * TargetZoom;
+            TargetY = HalfH - world.y * TargetZoom;
+            Limit();
+        }
+
         /// <summary>Volta ao tabuleiro sem zoom (HTML: focarTabuleiro).</summary>
         public void FocusBoard(bool immediate)
         {
