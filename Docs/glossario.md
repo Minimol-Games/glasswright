@@ -78,6 +78,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Cartão de ferramenta nova | `ToolCard`, `ToolCards`, `ToolCardQueue`, `ToolCardView` | `GWL8.cartao`, `CARTOES`, `CART_ORD`, `de.ferrCard` | E08: o papel que apresenta a ferramenta antes do primeiro bilhete; um por vez, uma vez por ferramenta |
 | Rolagem pela borda (mesa grande) | `TableEdgeScroll`, `EdgeArrow` | `ftq_rolarBorda`, `Ftq.rol`, `ftq_setaBorda`, `.ftq-seta` | D11: a peça arrastada até a borda leva a mesa |
 | Mapa da mesa (mesa grande) | `TableMinimap`, `MinimapTransform`, `MinimapPicture`, `BenchMapView` | `ftq_mapa`, `Ftq.mapaT`, `.ftq-mapa` | D11: o mapa no canto que leva a câmera |
+| Desfazer (mesa) | `TableHistory` | `lembrar`, `esquecer`, `desfazer`, `pilha` | D11: Ctrl+Z e o link "Desfazer" do trilho, até 10 passos |
+| Aviso (canto da tela) | `TableNotices`, `TableNotice`, `IBenchNotices`, `BenchNoticesView` | `d2`, `pe`, `.aviso`, `#camada-avisos` | D11: o bilhete de papel no canto de baixo à direita |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
