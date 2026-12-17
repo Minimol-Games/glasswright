@@ -153,6 +153,13 @@ namespace Glasswright.Bench.Table
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
 
+        /// <summary>
+        /// D10 · o jogador usou uma ferramenta, com o id do HTML (<see cref="ToolIntro"/>): o botão da barra, a tecla, o
+        /// "Novo monte" pela tecla e as sugestões dos montes (HTML: ftxA_usou nos cliques, nas teclas, no novo_monte e
+        /// no uso "sugerir").
+        /// </summary>
+        public event Action<string> ToolUsed;
+
         /// <summary>A mesa que o jogador mexe e a limpeza dela (D03, opcional); null desliga.</summary>
         public void Init(BenchTable table, TableCleaning cleaning = null)
         {
@@ -821,14 +828,14 @@ namespace Glasswright.Bench.Table
             // D08 · o renomear e o menu do monte ficam com o teclado (HTML: ocupado).
             if (Piles != null && Piles.Busy) return false;
             var changed = false;
-            if (Pressed(_spread)) changed |= Use(BenchTool.Spread, false, cam);
-            if (Pressed(_borderFilter)) changed |= Use(BenchTool.Border, false, cam);
-            if (Pressed(_leadFilter)) changed |= Use(BenchTool.Lead, false, cam);
-            if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
-            if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
-            if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
-            if (Pressed(_locator)) changed |= Use(BenchTool.Locator, false, cam);
-            if (Pressed(_magnifier)) changed |= Use(BenchTool.Magnifier, false, cam);
+            if (Pressed(_spread)) changed |= Key(BenchTool.Spread, cam);
+            if (Pressed(_borderFilter)) changed |= Key(BenchTool.Border, cam);
+            if (Pressed(_leadFilter)) changed |= Key(BenchTool.Lead, cam);
+            if (Pressed(_gather)) changed |= Key(BenchTool.Gather, cam);
+            if (Pressed(_reference)) changed |= Key(BenchTool.Reference, cam);
+            if (Pressed(_piles)) changed |= Key(BenchTool.Piles, cam);
+            if (Pressed(_locator)) changed |= Key(BenchTool.Locator, cam);
+            if (Pressed(_magnifier)) changed |= Key(BenchTool.Magnifier, cam);
             // D08 · HTML: contra_luz no keydown e ys no keyup; W, ou a encaixada sob o ponteiro.
             if (Pressed(_closeUp))
                 CloseUp.Press(_table, HoverPiece, Pointer != null ? cam.ScreenToWorld(Pointer.Value) : (double2?)null,
@@ -836,8 +843,19 @@ namespace Glasswright.Bench.Table
             if (Released(_closeUp)) CloseUp.Release(_toggleHold);
             // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
             if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
+            {
+                // D10 · HTML: novo_monte, ftxA_usou("bandejas") só no montar.
+                if (Assembling) ToolUsed?.Invoke(ToolIntro.Piles);
                 changed |= NewPileFromKey(cam);
+            }
             return changed;
+        }
+
+        // D10 · HTML: vs, ftxA_usou na tecla da ferramenta, antes de fazê-la.
+        private bool Key(BenchTool tool, TableCamera cam)
+        {
+            ToolUsed?.Invoke(ToolIntro.IdOf(tool));
+            return Use(tool, false, cam);
         }
 
         /// <summary>
@@ -858,6 +876,7 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public void UseTool(BenchTool tool)
         {
+            if (_table != null) ToolUsed?.Invoke(ToolIntro.IdOf(tool));
             if (_table != null && _rig != null && Use(tool, true, _rig.Model)) Changed?.Invoke();
         }
 
@@ -1024,6 +1043,9 @@ namespace Glasswright.Bench.Table
                     // HTML: a1, o diálogo com o que as ferramentas compradas sabem separar.
                     if (!Assembling || !SuggestByColor && !SuggestByShape || _table.Held != null) return;
                     Suggestions = PileSuggestions.For(_table, SuggestByColor, SuggestByShape);
+                    // D10 · HTML: o uso "sugerir" dos montes, ftxA_usou("sugerir") e ftxA_usou("montesCor").
+                    ToolUsed?.Invoke(ToolIntro.Suggest);
+                    ToolUsed?.Invoke(ToolIntro.PilesByColor);
                     Piles?.ShowSuggestions(Suggestions);
                     break;
                 case PileCommandKind.CreateSuggested:

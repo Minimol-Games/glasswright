@@ -1541,6 +1541,66 @@ MonoBehaviour:
     m_Localized: Muro dos despachos
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Localized: "Deixe o desenho sempre \xE0 vista. Olhar o cart\xE3o n\xE3o \xE9 cola, \xE9 of\xEDcio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Localized: "Comece pela borda. Quem cerca o desenho j\xE1 sabe onde ele mora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Localized: Vidro sujo esconde a cor. Passe um pano seco, em passadas curtas, que ela volta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Localized: Mesa cheia cansa os olhos. Espalhe para ver, junte para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Localized: "Olhe s\xF3 o chumbo: cada v\xE3o \xE9 uma pe\xE7a, e a forma diz onde ela mora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Localized: 'Separe antes de cansar os olhos: as compridas, as redondas, as pontudas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Localized: Deixe a mesa sugerir os montes. Aceitar ajuda nunca estragou vitral nenhum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Localized: Quando as cores se embaralharem, separe tom por tom. A mesa agradece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Localized: "Olho cansado junta o que \xE9 separado. A lupa desfaz o engano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Localized: "Perdeu uma pe\xE7a? Pergunte \xE0 mesa: a luz aponta onde ela mora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Localized: Tecla {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Localized: Isso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Localized: "Arraste as pe\xE7as para a moldura. A pe\xE7a certa encaixa sozinha quando chega perto do lugar."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

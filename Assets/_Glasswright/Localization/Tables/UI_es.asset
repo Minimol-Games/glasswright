@@ -1541,6 +1541,66 @@ MonoBehaviour:
     m_Localized: "Muro de los env\xEDos"
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Localized: "Deja el dibujo siempre a la vista. Mirar el cart\xF3n no es copiar, es oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Localized: "Empieza por el borde. Quien cerca el dibujo ya sabe d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Localized: "El vidrio sucio esconde el color. Pasa un pa\xF1o seco, a pasadas cortas, y vuelve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Localized: Una mesa llena cansa la vista. Esparce para ver, junta para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Localized: "Mira solo el plomo: cada hueco es una pieza, y la forma dice d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Localized: 'Separa antes de cansar la vista: las alargadas, las redondas, las puntiagudas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Localized: "Deja que la mesa sugiera los montones. Aceptar ayuda nunca estrope\xF3 ning\xFAn vitral."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Localized: Cuando los colores se mezclen, separa tono por tono. La mesa lo agradece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Localized: "El ojo cansado junta lo que est\xE1 separado. La lupa deshace el enga\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Localized: "\xBFPerdiste una pieza? Preg\xFAntale a la mesa: la luz se\xF1ala d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Localized: Tecla {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Localized: Eso es.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Localized: Arrastra las piezas al marco. La pieza correcta encaja sola cuando se acerca a su lugar.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
