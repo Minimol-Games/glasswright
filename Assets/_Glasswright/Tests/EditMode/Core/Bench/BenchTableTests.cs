@@ -222,6 +222,19 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Rotate_RaisesRotatedOnlyWhenItTurns()
+        {
+            var (table, p) = Upright();
+            var turned = new List<TablePiece>();
+            table.Rotated += turned.Add;
+            for (var i = 0; i < 4; i++) table.Rotate(p);
+            table.MoveTo(p, p.Target);
+            Assert.IsTrue(table.TrySnap(p));
+            table.Rotate(p);
+            CollectionAssert.AreEqual(new[] { p, p, p, p }, turned, "a encaixada não gira");
+        }
+
+        [Test]
         public void Rotate_PlacedPiece_DoesNothing()
         {
             var (table, p) = Upright();

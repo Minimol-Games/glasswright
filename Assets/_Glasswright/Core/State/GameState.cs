@@ -37,6 +37,12 @@ namespace Glasswright.Core.State
         /// </summary>
         public HashSet<string> GuideHandCuts { get; } = new HashSet<string>();
 
+        /// <summary>
+        /// D10 · gestos que o jogador já fez com a mão do gesto acesa ou depois dela: a mão não ensina mais, nomes do HTML
+        /// ("limpar", "soldar", "girar"; f.s.flags.maoGesto).
+        /// </summary>
+        public HashSet<string> GestureHandsDone { get; } = new HashSet<string>();
+
         /// <summary>Dia em que a janela da encomenda atual foi medida (de.measuredDia).</summary>
         public int? MeasuredDay { get; set; }
 
