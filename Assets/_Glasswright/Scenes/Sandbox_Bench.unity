@@ -970,15 +970,15 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
-      propertyPath: '_overlays.Array.data[0]'
+      propertyPath: _overlays.Array.data[0]
       value: 
       objectReference: {fileID: 351539464}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
-      propertyPath: '_overlays.Array.data[1]'
+      propertyPath: _overlays.Array.data[1]
       value: 
       objectReference: {fileID: 374241433}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
-      propertyPath: '_overlays.Array.data[2]'
+      propertyPath: _overlays.Array.data[2]
       value: 
       objectReference: {fileID: 105065930}
     - target: {fileID: 7997230467990919042, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
