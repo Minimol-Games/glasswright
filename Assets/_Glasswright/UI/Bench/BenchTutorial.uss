@@ -1,0 +1,145 @@
+/* D10 · os textos do tutorial por cima da mesa no montar. As âncoras ficam no ponto da tela da mesa (1920 × 1080) que o
+   BenchTutorialView converte para o painel, com a escala da mesa na janela; os textos que flutuam e a pílula do girar
+   ficam no centro do ponto. */
+.gw-tut {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-ancora {
+    position: absolute;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+}
+
+/* HTML: .t06-objetivo com o .ftxA-preso e a regra tardia do tema: centrado, a 100 px do topo, até 760 px de largura,
+   padding 14px 24px, papel (#F6EFDC → #EDE0C2, a cor do meio), borda 1px #C9B386, raio 4, tinta #2B1C11, 600 20px/1.35
+   Georgia (vira a Cormorant Garamond 600, a serifa do projeto), girado −0,5°. A sombra e a entrada (sobe ,4 s) ficam de
+   fora: o USS não tem sombra de caixa e a entrada é Juice (A03). */
+.t06-objetivo {
+    position: absolute;
+    display: none;
+    max-width: 760px;
+    padding: 14px 24px 14px 24px;
+    margin: 0;
+    border-width: 1px;
+    border-color: #C9B386;
+    border-radius: 4px;
+    background-color: #F2E7CF;
+    color: #2B1C11;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+    font-size: 20px;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    translate: -50% 0;
+    rotate: -0.5deg;
+}
+
+.t06-objetivo--visivel {
+    display: flex;
+}
+
+/* HTML: .gw-dicas, a barra de dicas centrada a 98 px do pé da tela da mesa: padding 10px 24px, raio 12, borda 1px
+   #b99a62, 600 19px DM Sans (o 600 vira o 700, que o projeto tem), cor #2c2116; o gradiente (#f4ecd9 → #e7d9bb) vira a
+   cor do meio, e a sombra fica de fora. */
+.gw-dicas {
+    position: absolute;
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 24px 10px 24px;
+    border-width: 1px;
+    border-color: #b99a62;
+    border-radius: 12px;
+    background-color: #EDE2CA;
+    translate: -50% -100%;
+}
+
+.gw-dicas--visivel {
+    display: flex;
+}
+
+.gw-dicas Label {
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 19px;
+    color: #2c2116;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+}
+
+/* HTML: gap 26px entre os itens, 9px dentro deles. */
+.gw-dicas__it {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 26px;
+}
+
+.gw-dicas__it--primeiro {
+    margin-left: 0;
+}
+
+.gw-dicas__it > Label {
+    margin-left: 9px;
+}
+
+.gw-dicas__it > Label.gw-dicas__primeiro {
+    margin-left: 0;
+}
+
+/* HTML: .gw-kbd, a tecla (e o glifo do gamepad, G8, até os glifos por dispositivo do A08). */
+.gw-dicas .gw-kbd {
+    padding: 3px 9px 3px 9px;
+    border-width: 1.5px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.55);
+    font-size: 17px;
+}
+
+/* HTML: .ftx-flutua, 600 40px Caveat (o 600 vira o 700), cor --luz #FFF3D6, a primeira sombra do texto; centrado no
+   ponto. A opacidade vem do TableMark. */
+.gw-flutua {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    font-size: 40px;
+    color: #FFF3D6;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    translate: -50% -50%;
+}
+
+/* HTML: .ftx-flutua.marco, 600 30px DM Sans (o 700), letter-spacing ,04em, cor --ouro-claro #F4D58D. */
+.gw-flutua--marco {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 30px;
+    letter-spacing: 1.2px;
+    color: #F4D58D;
+}
+
+/* HTML: A5 girar, a pílula do rótulo em (x, y − raio − 26): rgba(19,17,27,,88), 34 px de altura, raio 17, o texto mais
+   22 px de largura, 800 20px DM Sans (o 700), cor #F6D88F; centrada no ponto, na escala da mesa. */
+.gw-girar {
+    position: absolute;
+    display: none;
+    height: 34px;
+    margin: 0;
+    padding: 0 11px 0 11px;
+    border-radius: 17px;
+    background-color: rgba(19, 17, 27, 0.88);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 20px;
+    color: #F6D88F;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    translate: -50% -50%;
+    transform-origin: 50% 50%;
+}

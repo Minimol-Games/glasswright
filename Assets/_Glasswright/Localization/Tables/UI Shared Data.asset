@@ -1519,6 +1519,50 @@ MonoBehaviour:
     m_Key: b7861413
     m_Metadata:
       m_Items: []
+  - m_Id: 4259960590336000
+    m_Key: bench.tutorial.objective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302464
+    m_Key: bench.hints.drag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302465
+    m_Key: bench.hints.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302466
+    m_Key: bench.hints.reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302467
+    m_Key: bench.hints.pickDrop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302468
+    m_Key: bench.hints.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302469
+    m_Key: bench.hints.piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302470
+    m_Key: bench.marks.nice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302471
+    m_Key: bench.marks.border
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302472
+    m_Key: bench.marks.half
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302473
+    m_Key: bench.tutorial.rotate
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

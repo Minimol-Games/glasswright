@@ -43,6 +43,12 @@ namespace Glasswright.Core.State
         /// </summary>
         public HashSet<string> GestureHandsDone { get; } = new HashSet<string>();
 
+        /// <summary>
+        /// D10 · o objetivo do tutorial da montagem já foi fechado por um encaixe: não aparece mais (HTML:
+        /// f.s.flags.objetivoVisto).
+        /// </summary>
+        public bool ObjectiveSeen { get; set; }
+
         /// <summary>Dia em que a janela da encomenda atual foi medida (de.measuredDia).</summary>
         public int? MeasuredDay { get; set; }
 

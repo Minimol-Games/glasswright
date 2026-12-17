@@ -1541,6 +1541,50 @@ MonoBehaviour:
     m_Localized: Muro dos despachos
     m_Metadata:
       m_Items: []
+  - m_Id: 4259960590336000
+    m_Localized: "Arraste as pe\xE7as para a moldura. A pe\xE7a certa encaixa sozinha quando chega perto do lugar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302464
+    m_Localized: "Arraste as pe\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302465
+    m_Localized: Pausa e levantar da mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302466
+    m_Localized: Mostrar ou esconder o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302467
+    m_Localized: Pegar e soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302468
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302469
+    m_Localized: Montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302470
+    m_Localized: Isso.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302471
+    m_Localized: Borda completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302472
+    m_Localized: Metade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302473
+    m_Localized: "{0} \xB7 bot\xE3o direito"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

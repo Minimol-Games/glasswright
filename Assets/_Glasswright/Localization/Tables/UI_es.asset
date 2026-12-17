@@ -1541,6 +1541,50 @@ MonoBehaviour:
     m_Localized: "Muro de los env\xEDos"
     m_Metadata:
       m_Items: []
+  - m_Id: 4259960590336000
+    m_Localized: Arrastra las piezas al marco. La pieza correcta encaja sola cuando se acerca a su lugar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302464
+    m_Localized: Arrastra las piezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302465
+    m_Localized: Pausa y levantarse de la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302466
+    m_Localized: Mostrar u ocultar el dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302467
+    m_Localized: Tomar y soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302468
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302469
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302470
+    m_Localized: Eso es.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302471
+    m_Localized: Borde completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302472
+    m_Localized: Mitad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302473
+    m_Localized: "{0} \xB7 bot\xF3n derecho"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
