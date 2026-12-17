@@ -566,6 +566,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e964eb4f16b139841a836f38e33f6fde, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Bench::Glasswright.Bench.Table.TableGuideHandLayer
+--- !u!1001 &487016376
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 6913925031177266395, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_Name
+      value: Screen_ToolCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7983612961167603870, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+--- !u!114 &487016377 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4009005777432480353, guid: 002fc20c88f1f184f98189dbeb282ccd, type: 3}
+  m_PrefabInstance: {fileID: 487016376}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be1642429a2378e4a9afa03c710a8e98, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Bench.ToolCardView
 --- !u!1001 &535967312
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -685,6 +753,10 @@ PrefabInstance:
       propertyPath: _toolbar
       value: 
       objectReference: {fileID: 374241432}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _toolCard
+      value: 
+      objectReference: {fileID: 487016377}
     - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
       propertyPath: _magnifier
       value: 
@@ -1143,3 +1215,4 @@ SceneRoots:
   - {fileID: 1499890883}
   - {fileID: 1135020157}
   - {fileID: 121343244}
+  - {fileID: 487016376}

@@ -1601,6 +1601,254 @@ MonoBehaviour:
     m_Localized: "Arraste as pe\xE7as para a moldura. A pe\xE7a certa encaixa sozinha quando chega perto do lugar."
     m_Metadata:
       m_Items: []
+  - m_Id: 5483224746590208
+    m_Localized: "Refer\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281984
+    m_Localized: "O desenho do vitral pronto, num cart\xE3o no canto da mesa. Esconda quando quiser montar de mem\xF3ria e traga de volta quando precisar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281985
+    m_Localized: "Deixe o desenho sempre \xE0 vista. Olhar o cart\xE3o n\xE3o \xE9 cola, \xE9 of\xEDcio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281986
+    m_Localized: mostra e esconde o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281987
+    m_Localized: Borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281988
+    m_Localized: "Deixa acesas s\xF3 as pe\xE7as da borda do vitral. As outras ficam apagadas at\xE9 voc\xEA desligar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281989
+    m_Localized: "Comece pela borda. Quem cerca o desenho j\xE1 sabe onde ele mora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281990
+    m_Localized: "ou o bot\xE3o Borda, \xE0 esquerda da mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281991
+    m_Localized: Pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281992
+    m_Localized: "O vidro chega da estante com p\xF3. Limpe cada pe\xE7a antes de montar, e a cor aparece."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281993
+    m_Localized: Vidro sujo esconde a cor. Passe um pano seco, em passadas curtas, que ela volta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281994
+    m_Localized: "Segure o bot\xE3o do mouse e esfregue o vidro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281995
+    m_Localized: Pano macio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281996
+    m_Localized: Uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281997
+    m_Localized: "Se eu fosse voc\xEA, comprava este primeiro. Limpar nunca foi a parte bonita do of\xEDcio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281998
+    m_Localized: "J\xE1 est\xE1 na m\xE3o: na limpeza, segure e passe uma vez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281999
+    m_Localized: Espalhar e Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282000
+    m_Localized: "Espalhar abre as pe\xE7as soltas pela mesa, sem uma cobrir a outra. Juntar recolhe todas num monte s\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282001
+    m_Localized: Mesa cheia cansa os olhos. Espalhe para ver, junte para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282002
+    m_Localized: "ou os bot\xF5es Espalhar e Juntar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282003
+    m_Localized: Chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282004
+    m_Localized: "Destaca s\xF3 as pe\xE7as de muito chumbo, que d\xE3o a estrutura do desenho. Aperte de novo para ver todas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282005
+    m_Localized: "As pe\xE7as de muito chumbo d\xE3o a estrutura. Comece por elas quando o desenho confundir a vista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282006
+    m_Localized: "ou o bot\xE3o Chumbo, \xE0 esquerda da mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282007
+    m_Localized: Montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282008
+    m_Localized: "Abre os montes ao lado da mesa, para separar as pe\xE7as do seu jeito: por cor, por feitio, como preferir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282009
+    m_Localized: 'Separe antes de cansar os olhos: as compridas, as redondas, as pontudas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282010
+    m_Localized: "Depois arraste as pe\xE7as para um monte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282011
+    m_Localized: Sugerir montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282012
+    m_Localized: "Com os tabuleiros do Sr. Hale, a mesa separa as pe\xE7as para voc\xEA: rubis \xB7 \xE2mbares \xB7 verdes \xB7 azuis \xB7 claros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282013
+    m_Localized: Deixe a mesa sugerir os montes. Aceitar ajuda nunca estragou vitral nenhum.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282014
+    m_Localized: "Abra os Montes e escolha \u201CSugerir montes\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282015
+    m_Localized: Sugerir montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282016
+    m_Localized: "Com os tabuleiros do Sr. Hale, a mesa separa as pe\xE7as para voc\xEA: cantos, bordas e miolo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282017
+    m_Localized: "Comece pelos cantos e depois v\xE1 para as bordas. O miolo acaba se resolvendo sozinho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282018
+    m_Localized: "Abra os Montes e escolha \u201CSugerir montes\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282019
+    m_Localized: Montes pela cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282020
+    m_Localized: Sugere montes pelas cores do vitral, cada tom com seu nome.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282021
+    m_Localized: Quando as cores se embaralharem, separe tom por tom. A mesa agradece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282022
+    m_Localized: "Abra os Montes e escolha \u201CSugerir montes\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282023
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282024
+    m_Localized: "Aumenta o que est\xE1 debaixo dela, sem mexer na mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282025
+    m_Localized: "Ela serve para as pe\xE7as mi\xFAdas. E para voc\xEA achar o que eu escondo nos vitrais."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282026
+    m_Localized: "e leve o mouse at\xE9 a pe\xE7a. Aperte de novo para guardar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282027
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282028
+    m_Localized: "Pegue uma pe\xE7a e pergunte \xE0 mesa: ela mostra o quarto, depois o nono, depois o ponto exato."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282029
+    m_Localized: "Isso n\xE3o \xE9 trapa\xE7a, n\xE3o. Meu mestre chamava de \u201Cperguntar \xE0 mesa\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282030
+    m_Localized: "com a pe\xE7a na m\xE3o. Cada toque aperta o cerco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282031
+    m_Localized: Ferro de solda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282032
+    m_Localized: "Solda as jun\xE7\xF5es do chumbo e prende o vitral. Cada jun\xE7\xE3o leva um ponto de estanho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282033
+    m_Localized: "Ferro quente, m\xE3o calma. Segure na jun\xE7\xE3o e s\xF3 solte quando o ponteiro entrar na faixa dourada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282034
+    m_Localized: "Segure o bot\xE3o do mouse na jun\xE7\xE3o e solte na faixa dourada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282035
+    m_Localized: Ferramenta nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282036
+    m_Localized: Como funciona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282037
+    m_Localized: Da Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282038
+    m_Localized: Do estojo da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282039
+    m_Localized: Para que serve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282040
+    m_Localized: Como se usa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282041
+    m_Localized: 'Tecla '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282042
+    m_Localized: 'Para rever depois: Ferramentas da Ada, na prateleira da oficina.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282043
+    m_Localized: Entendi
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282044
+    m_Localized: ' e '
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

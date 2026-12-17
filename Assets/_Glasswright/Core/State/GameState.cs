@@ -43,6 +43,9 @@ namespace Glasswright.Core.State
         /// </summary>
         public Dictionary<string, ToolIntroRecord> ToolIntros { get; } = new Dictionary<string, ToolIntroRecord>();
 
+        /// <summary>E08 · os cartões de ferramenta nova já vistos, por id do HTML (de.ferrCard).</summary>
+        public HashSet<string> ToolCardsSeen { get; } = new HashSet<string>();
+
         /// <summary>D10 · o tutorial de 3 peças do "só montar" já acabou (f.s.flags.ftue.ferr._tut).</summary>
         public bool ToolTutorialDone { get; set; }
 
