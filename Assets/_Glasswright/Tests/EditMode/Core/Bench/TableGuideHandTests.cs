@@ -223,5 +223,18 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsFalse(TableGuideHand.Seen(s, CutKind.Classic));
             CollectionAssert.AreEquivalent(new[] { "radial" }, s.GuideHandCuts);
         }
+
+        // Tests/Golden/bench-guide-hand-art.json, de Tools/extract/extract-bench-guide-hand-art.mjs: a área da textura
+        // da mão (Art/Textures/Html/Bench/GuideHand.png) em px da mesa a partir da origem da mão.
+        [Test]
+        public void HandArt_MatchesTheExtractedTexture()
+        {
+            var g = Golden.File("bench-guide-hand-art");
+            var box = (JArray)g["box"]!;
+            Assert.AreEqual((double)box[0], TableGuideHand.HandArt.x);
+            Assert.AreEqual((double)box[1], TableGuideHand.HandArt.y);
+            Assert.AreEqual((double)box[2], TableGuideHand.HandArt.z);
+            Assert.AreEqual((double)box[3], TableGuideHand.HandArt.w);
+        }
     }
 }

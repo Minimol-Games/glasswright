@@ -457,6 +457,9 @@ namespace Glasswright.Core.Bench.Table
             Respread(camera);
         }
 
+        /// <summary>D10 · uma peça vai girar pelo <see cref="Rotate"/> (HTML: o v.girar embrulhado pelo n0("girar")).</summary>
+        public event System.Action<TablePiece> Rotated;
+
         /// <summary>
         /// Gira a peça um quarto de volta no sentido horário (HTML: girar); num bloco, o bloco inteiro gira em volta
         /// dela e, na mão, continua preso ao ponteiro do mesmo jeito (HTML: ftq_girarBloco).
@@ -464,6 +467,7 @@ namespace Glasswright.Core.Bench.Table
         public void Rotate(TablePiece piece)
         {
             if (piece == null || piece.Placed) return;
+            Rotated?.Invoke(piece);
             if (piece.Cluster == null)
             {
                 Turn(piece);
