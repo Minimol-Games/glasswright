@@ -1849,6 +1849,94 @@ MonoBehaviour:
     m_Localized: ' e '
     m_Metadata:
       m_Items: []
+  - m_Id: 5499314721685504
+    m_Localized: Esparcir deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Localized: Juntar deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Localized: Movimiento deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Localized: 'Sugerencias deshechas: las piezas volvieron.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Localized: "La pieza sali\xF3 otra vez del mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Localized: "La pieza volvi\xF3 a su mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Localized: "Mont\xF3n nuevo deshecho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Localized: "Las piezas volvieron al mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Localized: Las piezas volvieron a sus montones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Localized: Las piezas volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Localized: Las piezas volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Localized: "El mont\xF3n volvi\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Localized: "Los dos montones est\xE1n separados otra vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Localized: 'Tapete deshecho: las piezas volvieron.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Localized: "El tapete volvi\xF3 a donde estaba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Localized: Las piezas del tapete volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Localized: Las piezas del tapete volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Localized: "El tapete volvi\xF3 a la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Localized: "El tapete volvi\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Localized: Deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Localized: No hay nada que deshacer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Localized: Deshacer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

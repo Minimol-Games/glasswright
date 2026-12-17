@@ -97,6 +97,7 @@ namespace Glasswright.Core.Bench.Table
             var onMat = PiecesOnMat(pile);
             if (stored.Count == 0 && onMat.Count == 0) return 0;
             var all = onMat.Concat(stored).ToList();
+            _table.History.Remember(all, TableHistory.Mat);
             if (pile.Mat is double4 mat)
             {
                 var n = MeasureMat(all);
@@ -163,6 +164,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (pile.Mat is not double4 m) return 0;
             var t = PiecesOnMat(pile);
+            _table.History.Remember(t, TableHistory.TidyMat); // HTML: arrumarTapete lembra antes de ver se há peças
             if (t.Count == 0) return 0;
             var size = MeasureMat(t, FitColumns(m.z, MeasureMat(t))).Size;
             pile.Mat = NoCollision(new double4(m.x, m.y, size.x, size.y), pile);
@@ -180,6 +182,7 @@ namespace Glasswright.Core.Bench.Table
             if (pile.Mat is not double4 i) return 0;
             var t = PiecesOnMat(pile);
             if (t.Count == 0) return 0;
+            _table.History.Remember(t, TableHistory.GatherMat);
             var cell = MeasureMat(t).Cell;
             var side = math.max(MatGatherMin, cell * MatGatherCells);
             var m = NoCollision(new double4(i.x, i.y, math.min(i.z, side), math.min(i.w, side)), pile);
@@ -201,6 +204,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (pile.Mat == null) return 0;
             var t = PiecesOnMat(pile);
+            _table.History.Remember(t, TableHistory.StoreMat);
             foreach (var p in t) Store(p, pile);
             pile.Mat = null;
             return t.Count;
@@ -214,6 +218,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (pile.Mat == null) return 0;
             var t = PiecesOnMat(pile);
+            _table.History.Remember(t, TableHistory.RemoveMat);
             pile.Mat = null;
             if (PiecesIn(pile).Count == 0) _piles.Remove(pile);
             return t.Count;

@@ -1849,6 +1849,94 @@ MonoBehaviour:
     m_Localized: ' e '
     m_Metadata:
       m_Items: []
+  - m_Id: 5499314721685504
+    m_Localized: Spread undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Localized: Gather undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Localized: Move undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Localized: 'Suggestions undone: the pieces are back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Localized: The piece left the pile again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Localized: The piece went back to its pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Localized: New pile undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Localized: The pieces went back to the pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Localized: The pieces went back to their piles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Localized: The pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Localized: The pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Localized: The pile is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Localized: The two piles are apart again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Localized: 'Mat undone: the pieces went back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Localized: The mat went back to where it was.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Localized: The mat pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Localized: The mat pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Localized: The mat is back on the table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Localized: The mat is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Localized: Undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Localized: Nothing to undo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Localized: Undo
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -68,5 +68,8 @@ namespace Glasswright.Framework.Bench
 
         /// <summary>"Criar" no diálogo das sugestões: guarda os grupos marcados (HTML: U2 com as marcas do diálogo).</summary>
         CreateSuggested,
+
+        /// <summary>D11 · o link "Desfazer" da lista (HTML: e.desfazer → d1).</summary>
+        Undo,
     }
 }

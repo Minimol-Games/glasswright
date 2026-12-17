@@ -141,6 +141,11 @@ namespace Glasswright.Bench.Table
         [Tooltip("D11 · a seta da rolagem pela borda e o mapa da mesa grande (implementa IBenchMap).")]
         [SerializeField] private MonoBehaviour _map;
 
+        [Tooltip("D11 · os avisos do canto (implementa IBenchNotices); sem ele, os avisos não aparecem.")]
+        [SerializeField] private MonoBehaviour _notices;
+
+        private readonly TableNotices _noticeQueue = new TableNotices();
+
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
 
@@ -409,6 +414,7 @@ namespace Glasswright.Bench.Table
                 _input.Changed += Sync;
                 _input.PointerActive += OnPointerActive;
                 _input.ToolUsed += OnToolUsed;
+                _input.Undone += OnUndone;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
             if (_map is IBenchMap map) map.MapPressed += OnMapPressed;
@@ -433,6 +439,7 @@ namespace Glasswright.Bench.Table
                 _input.Changed -= Sync;
                 _input.PointerActive -= OnPointerActive;
                 _input.ToolUsed -= OnToolUsed;
+                _input.Undone -= OnUndone;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
             if (_map is IBenchMap map) map.MapPressed -= OnMapPressed;
@@ -707,6 +714,7 @@ namespace Glasswright.Bench.Table
             _input.SuggestByShape = BenchToolbar.Available(_pileHelpAccess, "L02", _ownedTools);
             panel.CanSuggest = _input.SuggestByColor || _input.SuggestByShape;
             panel.CanTidy = _input.SuggestByColor && _cozyPreset;
+            panel.CanUndo = _table.History.CanUndo;
             panel.Lit = _surface != null && _surface.Lit;
             panel.Thumb ??= i => _surface != null && _table != null && i < _table.Pieces.Count
                 ? _surface.PileThumb(_table.Pieces[i])
@@ -935,6 +943,7 @@ namespace Glasswright.Bench.Table
             UpdateGestureHand();
             UpdateIntro();
             UpdateMap();
+            if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
@@ -971,6 +980,8 @@ namespace Glasswright.Bench.Table
             _windowFramed = false;
             _edgeScroll.Reset();
             _mapDrawnAt = double.NegativeInfinity;
+            _noticeQueue.Clear();
+            (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             EndPolish();
             PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
@@ -1220,6 +1231,18 @@ namespace Glasswright.Bench.Table
             if (open == _cardOpen) return;
             _cardOpen = open;
             SetBenchInput(!open && _cutting == null);
+        }
+
+        // D11 · HTML: d1, o aviso do passo desfeito com o ícone "girar" (p.t06.desfeito[nome] || outro); sem passo, o
+        // "Nada para desfazer." com o "info".
+        private void OnUndone(string name)
+        {
+            if (!(_notices is IBenchNotices view)) return;
+            var text = name == null
+                ? view.Text("bench.undo.nada")
+                : view.Text("bench.undo." + name) ?? view.Text("bench.undo.outro");
+            if (text == null) return;
+            if (_noticeQueue.Push(text, name == null ? "info" : "girar")) view.Show(_noticeQueue.Shown);
         }
 
         // D11 · HTML: Ftq.porQuadro, ftq_rolarBorda e ftq_mapa a cada quadro da mesa.
