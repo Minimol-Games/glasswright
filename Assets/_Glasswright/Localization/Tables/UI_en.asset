@@ -1541,6 +1541,50 @@ MonoBehaviour:
     m_Localized: Dispatch wall
     m_Metadata:
       m_Items: []
+  - m_Id: 4259960590336000
+    m_Localized: Drag the pieces into the frame. The right piece snaps in by itself when it gets close to its spot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302464
+    m_Localized: Drag the pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302465
+    m_Localized: Pause and leave the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302466
+    m_Localized: Show or hide the design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302467
+    m_Localized: Pick up and drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302468
+    m_Localized: Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302469
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302470
+    m_Localized: "That\u2019s it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302471
+    m_Localized: Edge complete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302472
+    m_Localized: Halfway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 4259960762302473
+    m_Localized: "{0} \xB7 right button"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

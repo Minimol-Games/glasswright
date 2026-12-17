@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchTutorial.uss" />
+    <ui:VisualElement name="tutorial-overlay" class="gw-tut" picking-mode="Ignore">
+        <ui:VisualElement name="tutorial-marks" class="gw-tut" picking-mode="Ignore" />
+        <ui:Label name="tutorial-rotate" class="gw-girar" picking-mode="Ignore" />
+        <ui:VisualElement name="tutorial-objective-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:Label name="tutorial-objective" class="t06-objetivo" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="tutorial-hints-anchor" class="gw-ancora" picking-mode="Ignore">
+            <ui:VisualElement name="tutorial-hints" class="gw-dicas" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
