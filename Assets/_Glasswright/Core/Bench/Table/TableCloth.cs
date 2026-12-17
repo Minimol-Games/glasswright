@@ -67,6 +67,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Uma peça ficou limpa de vez (HTML: E5).</summary>
         public event Action<TablePiece> PieceCleaned;
 
+        /// <summary>D10 · uma passada tirou sujeira de alguma peça: o pano foi usado (HTML: l2.size &amp;&amp; ftxA_usou("pano")).</summary>
+        public event Action Rubbed;
+
         /// <summary>
         /// Onde o ponto <paramref name="world"/> (px da mesa) cai na caixa da peça, em frações da caixa (u, v), com a
         /// peça girada, virada e na escala em que está; a encaixada fica no alvo, sem giro nem verso. HTML: C7.localUV.
@@ -125,6 +128,7 @@ namespace Glasswright.Core.Bench.Table
                     if (dirt.Rub(uv.x, uv.y, radius / bb.z, radius / bb.w, dx, dy) && seen.Add(p)) touched.Add(p);
                 }
             }
+            if (touched.Count > 0) Rubbed?.Invoke();
             return touched;
         }
 

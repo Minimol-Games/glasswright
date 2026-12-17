@@ -34,6 +34,16 @@
                 <ui:Label name="tools-tip-text" class="t06-dica__texto" picking-mode="Ignore" />
                 <ui:Label name="tools-tip-key" class="t06-dica__tecla" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:VisualElement name="tools-objective-row" class="t06-objetivo-linha gw-escondido" picking-mode="Ignore">
+                <ui:Label name="tools-objective" class="t06-objetivo" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="tools-float" class="ftx-flutua gw-escondido" picking-mode="Ignore" />
+            <ui:VisualElement name="tools-ada" class="ada-tag ftxA-lado gw-escondido" picking-mode="Ignore">
+                <ui:VisualElement class="ada-tag__fio" picking-mode="Ignore" />
+                <ui:Label name="tools-ada-text" class="ada-tag__texto" picking-mode="Ignore" />
+                <ui:Label name="tools-ada-key" class="ada-tag__tecla" picking-mode="Ignore" />
+                <ui:Label name="tools-ada-sign" class="ada-tag__ass" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:VisualElement name="tools-kit" class="gw103-estojo gw-escondido">
                 <ui:VisualElement name="tools-kit-box" class="gw103-estojo__cx">
                     <ui:Label name="tools-kit-title" class="gw103-estojo__titulo" />

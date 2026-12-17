@@ -1541,6 +1541,66 @@ MonoBehaviour:
     m_Localized: Dispatch wall
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Localized: "The drawing stays in view. Looking at the cartoon isn\u2019t cheating; it\u2019s method."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Localized: This button shows only the edge pieces. Fence the drawing in and you know where it lives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Localized: Dirty glass hides its colour. A dry cloth, short strokes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Localized: A crowded table tires the eyes. Spread to see, gather to tidy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Localized: Along the lead, each glass is one piece; its shape tells you where it lives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Localized: 'Sort before your eyes tire: the long ones, the round ones, the pointed ones.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Localized: 'Suggested piles: the table sorts for you. No shame in it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Localized: It sorts the glass by colour, shade by shade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Localized: "The loupe brings close what a tired eye can\u2019t separate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Localized: "Lost a piece? The table\u2019s light points to where it is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Localized: Key {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Localized: "That\u2019s it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Localized: Drag the pieces into the frame. The right piece snaps in by itself when it gets close to its spot.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

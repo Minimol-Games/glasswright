@@ -1519,6 +1519,66 @@ MonoBehaviour:
     m_Key: b7861413
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Key: bench.ada.referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Key: bench.ada.borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Key: bench.ada.pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Key: bench.ada.panoMacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Key: bench.ada.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Key: bench.ada.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Key: bench.ada.montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Key: bench.ada.bandejas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Key: bench.ada.montesCor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Key: bench.ada.lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Key: bench.ada.localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Key: bench.ada.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Key: bench.ada.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Key: bench.ada.isso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Key: bench.objective
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
