@@ -35,9 +35,12 @@ namespace Glasswright.Bench.Table
     /// (<see cref="TableGuideHand"/>, HTML: j7): conta o tempo parado, zera com o ponteiro, some ao pegar uma peça (e o
     /// corte fica visto nesta cena) e com a mesa completa; o desenho vai na camada da mão-guia
     /// (<see cref="TableGuideHandLayer"/>).
+    /// D10 · os textos do tutorial do montar (<see cref="IBenchTutorial"/>, para o BenchTutorialView): o objetivo na
+    /// mesa do tutorial (<see cref="TableObjective"/>), a barra de dicas (<see cref="TableHintBar"/>), os marcos
+    /// (<see cref="TableMilestones"/>) e os textos que flutuam (<see cref="TableMarks"/>).
     /// Refaz quando um campo muda no Inspector durante o Play.
     /// </summary>
-    public sealed class TablePiecesPreview : MonoBehaviour
+    public sealed class TablePiecesPreview : MonoBehaviour, IBenchTutorial
     {
         [SerializeField] private TableSurface _surface;
         [SerializeField] private TableCameraRig _rig;
@@ -101,6 +104,10 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("Tutorial da primeira solda: volta mais lenta e faixa larga até a primeira gota (HTML: !flags.gwSoldaTut).")]
         [SerializeField] private bool _solderTutorial;
+
+        [Tooltip("D10 · a mesa do tutorial da montagem: o objetivo no topo e o espaço dele livre de peças (HTML: ftxTut, a " +
+                 "primeira encomenda ou só montar sem o tutorial feito).")]
+        [SerializeField] private bool _assemblyTutorial;
 
         [Tooltip("Tempo dos gestos da solda (HTML: acesso.tempo_gestos).")]
         [SerializeField] private GestureTime _gestureTime = GestureTime.Normal;
@@ -218,6 +225,17 @@ namespace Glasswright.Bench.Table
         private TableSolder _gestureSolder;
         private IReadOnlyList<double2> _gesturePath;
         private TablePiece _gestureHeld;
+        // D10 · os textos do tutorial do montar; o objetivo visto é o f.s.flags.objetivoVisto (na cena de teste, só
+        // enquanto ela roda).
+        private TableObjective _objective;
+        private TableHintBar _hintBar;
+        private TableMilestones _milestones;
+        private readonly TableMarks _tableMarks = new TableMarks();
+        private bool _objectiveSeen;
+        private bool _tutorialAssembling;
+        private bool _tutorialHeld;
+        private TableFilter _tutorialFilter;
+        private TablePiece _lastSnapped;
         private TableCleaning _cleaning;
         private TableSolder _solder;
         private TablePolish _polish;
@@ -844,6 +862,7 @@ namespace Glasswright.Bench.Table
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
             UpdateGuideHand();
             UpdateGestureHand();
+            UpdateTutorialTexts();
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
             // HTML: o passo da mesa leva o brilho da rede e a abertura da caixa de vidros.
@@ -871,6 +890,11 @@ namespace Glasswright.Bench.Table
             _gestureSolder = null;
             _gesturePath = null;
             _gestureHeld = null;
+            _tutorialAssembling = false;
+            _tutorialHeld = false;
+            _tutorialFilter = TableFilter.None;
+            _lastSnapped = null;
+            _tableMarks.Clear();
             if (_table != null) _table.Rotated -= OnRotated;
             CloseCutting();
             _windowFramed = false;
@@ -887,7 +911,14 @@ namespace Glasswright.Bench.Table
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
                 PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
+                // HTML: objetivo: !objetivoVisto && (primeira encomenda || só montar sem o tutorial), o espaço do
+                // objetivo livre de peças.
+                Objective = _assemblyTutorial && !_objectiveSeen,
             });
+            _objective = new TableObjective();
+            _hintBar = new TableHintBar();
+            _milestones = new TableMilestones(_table);
+            _table.Snapped += OnSnapped;
             _cleaning = new TableCleaning(_table, new TableCloth(_table), _quickCleaning, _clickGestures, _softCloth);
             _table.Rotated += OnRotated;
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
@@ -1122,6 +1153,87 @@ namespace Glasswright.Bench.Table
 
         private bool IsCleanHand() =>
             _gestureHand != null && (_gestureHand.Kind == GestureKind.Clean || _gestureHand.Kind == GestureKind.Sweep);
+
+        // HTML: v.cb.encaixe, ftxA.ultima = A.
+        private void OnSnapped(TablePiece piece) => _lastSnapped = piece;
+
+        // D10 · HTML: na no fim do preparar, Q7 ao pegar, T no filtro, is e gwDicasTick no passo do montar.
+        private void UpdateTutorialTexts()
+        {
+            if (_table == null || _input == null || _objective == null) return;
+            var assembling = _input.Assembling;
+            var done = TableMilestones.Done(_table);
+            if (assembling && !_tutorialAssembling) _objective.Show(_assemblyTutorial, _objectiveSeen, done);
+            _tutorialAssembling = assembling;
+            var held = _table.HeldPieces.Count > 0;
+            if (held && !_tutorialHeld) _objective.Grab();
+            _tutorialHeld = held;
+            if (_table.Filter != _tutorialFilter)
+            {
+                _tutorialFilter = _table.Filter;
+                if (_table.Filter != TableFilter.None) _objective.Hide();
+            }
+            if (assembling)
+            {
+                var milestone = _milestones.Check();
+                if (_milestones.Advanced && _objective.Placed())
+                {
+                    // HTML: f.s.flags.objetivoVisto = true, ftxA_isso().
+                    _objectiveSeen = true;
+                    if (_lastSnapped != null) _tableMarks.Nice(_lastSnapped.Target);
+                }
+                _tableMarks.Milestone(milestone);
+            }
+            // HTML: a2 é o painel do fim, que só abre depois da mesa completa; a pausa ainda não existe na cena de teste.
+            _hintBar.Update(assembling, false, false, done);
+            _tableMarks.Advance(Time.deltaTime);
+        }
+
+        /// <inheritdoc />
+        public TableObjective Objective => _objective;
+
+        /// <inheritdoc />
+        public TableHintBar Hints => _hintBar;
+
+        /// <inheritdoc />
+        public TableMarks Marks => _table != null ? _tableMarks : null;
+
+        /// <inheritdoc />
+        public GestureHandPose GesturePose => _gestureLayer != null && _gestureHand != null ? _gestureLayer.LabelPose : default;
+
+        /// <inheritdoc />
+        public bool Rotation => _rotation;
+
+        /// <inheritdoc />
+        public bool ReducedMotion => _table != null && _table.Setup.ReducedMotion;
+
+        /// <summary>D10 · a mesa do tutorial da montagem (HTML: ftxTut); refaz a mesa.</summary>
+        public bool AssemblyTutorial
+        {
+            get => _assemblyTutorial;
+            set
+            {
+                _assemblyTutorial = value;
+                Show();
+            }
+        }
+
+        /// <summary>D10 · o objetivo do tutorial já foi fechado por um encaixe nesta cena (HTML: flags.objetivoVisto).</summary>
+        public bool ObjectiveSeen => _objectiveSeen;
+
+        /// <inheritdoc />
+        public Vector2 TableToScreenPixel(double2 table) => LogicalToScreenPixel(TableToLogical(table));
+
+        /// <inheritdoc />
+        public Vector2 LogicalToScreenPixel(double2 logical)
+        {
+            if (_rig == null) return Vector2.zero;
+            var p = _rig.Viewport.ToPixel(logical);
+            return new Vector2((float)p.x, (float)p.y);
+        }
+
+        /// <inheritdoc />
+        public double2 TableToLogical(double2 table) => _rig != null ? _rig.Model.WorldToScreen(table) : table;
 
         // HTML: o v.girar embrulhado, sa("girar") && n0("girar").
         private void OnRotated(TablePiece piece) => GestureDone(GestureKind.Rotate);
