@@ -25,12 +25,32 @@ namespace Glasswright.PlayMode.Tests.Sandbox
         private Gamepad _gamepad;
         private Mouse _mouse;
 
+#if UNITY_EDITOR
+        private uint _savedWidth;
+        private uint _savedHeight;
+#endif
+
         public override void Setup()
         {
             base.Setup();
             _keyboard = InputSystem.AddDevice<Keyboard>();
             _gamepad = InputSystem.AddDevice<Gamepad>();
             _mouse = InputSystem.AddDevice<Mouse>();
+#if UNITY_EDITOR
+            // O foco pelas setas usa coordenadas normalizadas da tela (HTML: Z2), então o caminho entre as estações
+            // depende da proporção. Fixa a Game view na resolução de referência (1920 × 1080, CONVENCOES §3): sem
+            // isso, num Editor com a Game view numa faixa de 4:1, a seta para a direita pula a foto.
+            UnityEditor.PlayModeWindow.GetRenderingResolution(out _savedWidth, out _savedHeight);
+            UnityEditor.PlayModeWindow.SetCustomRenderingResolution(1920, 1080, "SandboxInputTests");
+#endif
+        }
+
+        public override void TearDown()
+        {
+#if UNITY_EDITOR
+            UnityEditor.PlayModeWindow.SetCustomRenderingResolution(_savedWidth, _savedHeight, "SandboxInputTests");
+#endif
+            base.TearDown();
         }
 
         private IEnumerator LoadScene(string locale = "pt-BR")
