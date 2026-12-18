@@ -84,7 +84,8 @@ namespace Glasswright.Core.Bench.Table
 
             if (piece.IsLead)
             {
-                into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
+                if (piece.Held) AddHeldLead(into, piece, sprite, box, quality);
+                else into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
                 return;
             }
 
@@ -254,6 +255,24 @@ namespace Glasswright.Core.Bench.Table
                         true, band, scale, stretch));
             }
             AddDirt(into, piece, box, b, pos, angle, scale, stretch, c > ColourMin ? b * HeldGlowAlpha * c : 0);
+        }
+
+        // D04 · HTML: _desenharPeca com arrastando e tipo "chumbo": a sombra erguida da tira e a tira subindo, sem a
+        // luz colorida nem o brilho (só vidro).
+        private static void AddHeldLead(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double4 box,
+            double quality)
+        {
+            var k = piece.Lift;
+            var scale = 1 + LiftGrow * k;
+            var at = piece.Position + piece.Offset;
+            var angle = piece.Angle + piece.Tilt;
+            var b = piece.Fade;
+            var shadow = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight,
+                quality, 0);
+            into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit, at + LiftShadowBase + LiftShadowRise * k,
+                angle, false, Grow(box, shadow.Margin / quality), LiftShadowAlpha * b, false, default, scale));
+            into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, at - new double2(0, LiftRise * k), angle, false,
+                box, b, false, default, scale, new double2(1 + piece.Squash, 1 - piece.Squash)));
         }
 
         /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
