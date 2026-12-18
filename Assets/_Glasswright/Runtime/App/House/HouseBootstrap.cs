@@ -136,6 +136,7 @@ namespace Glasswright.App.House
             RefreshMarker();
             SyncTin();
             SyncCat();
+            SyncRack();
         }
 
         /// <summary>Põe o marcador na estação do próximo passo do cômodo atual (HTML: ev, chamado a cada troca de estado).</summary>
@@ -173,6 +174,14 @@ namespace Glasswright.App.House
 
         private const string TinStation = "lata";
         private const string CatStation = "gato";
+        private const string RackStation = "vidros";
+
+        /// <summary>As folhas da estante de vidro seguem o estoque (HTML: T14 #10, lido a cada quadro no HTML).</summary>
+        internal void SyncRack()
+        {
+            var rack = _house.Find(RoomIds.Workshop)?.Station(RackStation)?.GetComponent<GlassRackView>();
+            if (rack != null) rack.Sync(State.Glass);
+        }
 
         /// <summary>O gato vai ao lugar da hora (HTML: catSync, chamado ao mudar a hora e ao montar a loja).</summary>
         internal void SyncCat()
