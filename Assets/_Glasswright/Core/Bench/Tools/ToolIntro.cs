@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench.Table;
@@ -94,6 +95,47 @@ namespace Glasswright.Core.Bench.Tools
 
         /// <summary>O id do bilhete de uma ferramenta, que é também a chave do texto ada.&lt;id&gt; (HTML: ftxA_TAG).</summary>
         public static string TagId(string tool) => Tags.TryGetValue(tool, out var tag) ? tag : tool;
+
+        /// <summary>O id do HTML de um botão da barra (HTML: data-acao).</summary>
+        public static string IdOf(BenchTool tool) => tool switch
+        {
+            BenchTool.Border => Border,
+            BenchTool.Reference => Reference,
+            BenchTool.Spread => Spread,
+            BenchTool.Gather => Gather,
+            BenchTool.Lead => Lead,
+            BenchTool.Piles => Piles,
+            BenchTool.Locator => Locator,
+            BenchTool.Magnifier => Magnifier,
+            _ => Cloth,
+        };
+
+        /// <summary>
+        /// O botão da barra que leva o bilhete de uma ferramenta: os sugeridos e os montes pela cor no dos montes, o
+        /// pano macio no do pano (HTML: ftxA_btn).
+        /// </summary>
+        public static BenchTool ButtonOf(string tool) => tool switch
+        {
+            Border => BenchTool.Border,
+            Reference => BenchTool.Reference,
+            Spread => BenchTool.Spread,
+            Gather => BenchTool.Gather,
+            Lead => BenchTool.Lead,
+            Piles or Suggest or PilesByColor => BenchTool.Piles,
+            Locator => BenchTool.Locator,
+            Magnifier => BenchTool.Magnifier,
+            _ => BenchTool.Cloth,
+        };
+
+        /// <summary>
+        /// Os botões destacados como novos: os do grupo do bilhete aberto ainda não usados; o pano não (HTML: R1, nova
+        /// com ftxA.atual e sem u; ftxA_mostrarTag, sem o pano).
+        /// </summary>
+        public IReadOnlyCollection<BenchTool> NewButtons()
+        {
+            if (Current == null || Current[0] == Cloth) return Array.Empty<BenchTool>();
+            return Current.Where(t => !Used(t)).Select(ButtonOf).Distinct().ToArray();
+        }
 
         /// <summary>O grupo da fila que tem a ferramenta, ou null (HTML: ftxA_grupo).</summary>
         public static IReadOnlyList<string> GroupOf(string tool) => Queue.FirstOrDefault(g => g.Contains(tool));

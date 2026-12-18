@@ -19,6 +19,9 @@ O gamepad da bancada no HTML (`pointerdown` sintético no cursor) cobre: A pega 
 | D04, A08 | Não dá para separar um bloco de peças pelo gamepad: desfazer o bloco é só Shift + clique duplo | `dblclick` com `shiftKey` → `ftq_desfazerBloco`; o X do gamepad manda `dblclick` sem modificador | Um botão (ou X segurado) que desfaz o bloco sob o cursor, com a dica na barra de botões | Aberta |
 | D11, A08 | Desfazer não tem botão no gamepad: é só a tecla Z (remapeável) | atalho `desfazer: ["KeyZ"]`; nenhum botão do mapa do gamepad chega a ele | Um botão livre do gamepad para desfazer na bancada, com a dica na barra | Aberta |
 | D08, A08 | No gamepad, pôr e tirar uma peça da seleção é só pintar com LT; o Shift/Ctrl + clique (alternar), o retângulo e o laço não têm equivalente | `pointerdown` com `shiftKey`/`ctrlKey` → `ftq_alternarSelecao`; LT → `pintarSelecao` | Alternar a peça sob o cursor com um botão + A, e um modo de retângulo pelo analógico | Aberta |
+| D10, A01 | O bilhete do Pano macio (`ada.panoMacio`) só tem texto em PT; em EN e ES o jogo mostra o português | `Object.assign(Ftue.S.pt, {"ada.panoMacio": …})`, sem o EN e o ES; o `ftx_t` cai no PT | Traduzir o bilhete para EN e ES | Aberta |
+| E08, A01 | No "Como se usa" do cartão do espalhar e juntar, o " e " entre as teclas não é traduzido ("Key E e J" em EN) | `GWt("211941e9","Tecla ") + KEY(c.tecla) + (c.tecla2 ? " e " + KEY(c.tecla2) : "")` | Traduzir o " e " ("and", "y") | Aberta |
+| E08, A01 | O cartão "Sugerir montes" em EN e ES termina com as cores em português ("rubis · âmbares · verdes · azuis · claros") | `I.L01.demo` sem tradução no `textos.json` de EN e ES | Traduzir a lista de cores | Aberta |
 | D08, A08 | "Mover a mesa" com Espaço + mouse na peça contra a luz não tem versão no gamepad | `keydown` Espaço durante o contra a luz | Analógico direito arrasta a mesa enquanto R3 está ativo | Aberta |
 
 ## Pendências do próprio HTML

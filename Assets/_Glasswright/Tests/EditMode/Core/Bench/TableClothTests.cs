@@ -144,6 +144,20 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Rub_TakingDirt_RaisesRubbedOnce()
+        {
+            // D10 · HTML: l2.size && ftxA_usou("pano"), uma vez por passada que tirou sujeira.
+            var (_, cloth, piece) = Simple();
+            var rubbed = 0;
+            cloth.Rubbed += () => rubbed++;
+            cloth.Rub(piece.Position, null);
+            Assert.AreEqual(1, rubbed);
+            cloth.Clean(piece);
+            cloth.Rub(piece.Position, null);
+            Assert.AreEqual(1, rubbed, "sem sujeira tirada, nada");
+        }
+
+        [Test]
         public void Rub_CleanPiece_IsIgnored()
         {
             var (_, cloth, piece) = Simple();

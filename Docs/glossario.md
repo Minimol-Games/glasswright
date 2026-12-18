@@ -74,7 +74,24 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Vista da mesa | `Bench/Table` (prefab), `TableCameraRig`, `TableSurface`, `TableCameraInput`, `TableProjection` | `C7.desenhar`, canvas da bancada | a câmera da Unity guiada pela câmera da mesa, o fundo desenhado e os controles de zoom e arrasto |
 | Mão-guia (do montar) | `TableGuideHand`, `GuideHandFrame` | `M7`, `s2`, `flags.maoGuia`, `mesa.mao_guia` | D10: a mão que leva o fantasma de uma peça ao lugar depois de 5 s parado; some ao pegar uma peça e não volta naquele corte |
 | Mão do gesto | `TableGestureHand`, `GestureKind`, `GestureTarget`, `GestureHandPose` | `A5`, `H`, `k7`, `n0`, `flags.maoGesto` | D10: a mão que ensina um gesto (limpar ou varrer com o pano, soldar, girar) depois de um tempo parado; some quando o jogador faz o gesto, e o gesto não a traz de novo |
+| Rótulo do girar | `GestureLabel`, `IBenchGestureLabel`, `BenchGestureLabelView` | `A5` (`rotulo`), `girarDica` | D10: a pílula "R · botão direito" ou "LB · RB" acima do arco do girar |
 | Bilhete de ferramenta (da Ada, na mesa) | `ToolIntro`, `ToolIntroSetup`, `ToolIntroRecord` | `ftxA`, `ftxA_FILA`, `ftxA_TAG`, `ftx_st().ferr` | D10: a Ada apresenta as ferramentas da mesa uma a uma, com o cartão e um bilhete ao lado do botão até o primeiro uso ou um minuto |
+| Cartão de ferramenta nova | `ToolCard`, `ToolCards`, `ToolCardQueue`, `ToolCardView` | `GWL8.cartao`, `CARTOES`, `CART_ORD`, `de.ferrCard` | E08: o papel que apresenta a ferramenta antes do primeiro bilhete; um por vez, uma vez por ferramenta |
+| Rolagem pela borda (mesa grande) | `TableEdgeScroll`, `EdgeArrow` | `ftq_rolarBorda`, `Ftq.rol`, `ftq_setaBorda`, `.ftq-seta` | D11: a peça arrastada até a borda leva a mesa |
+| Mapa da mesa (mesa grande) | `TableMinimap`, `MinimapTransform`, `MinimapPicture`, `BenchMapView` | `ftq_mapa`, `Ftq.mapaT`, `.ftq-mapa` | D11: o mapa no canto que leva a câmera |
+| Desfazer (mesa) | `TableHistory` | `lembrar`, `esquecer`, `desfazer`, `pilha` | D11: Ctrl+Z e o link "Desfazer" do trilho, até 10 passos |
+| Aviso (canto da tela) | `TableNotices`, `TableNotice`, `IBenchNotices`, `BenchNoticesView` | `d2`, `pe`, `.aviso`, `#camada-avisos` | D11: o bilhete de papel no canto de baixo à direita |
+| Segredo (do vitral) | `TableSecret`, `SecretRecord`, `GameState.Secrets`, `IBenchSecret`, `BenchSecretView` | `segredos`, `E3`, `us`, `ps`, `fs`, `ms` | D11: o motivo escondido achado contra a luz ou com a lupa; fica no álbum |
+| Papelzinho | `TablePaperNotes`, `TablePaperNote` | `ftx_papelzinho`, `.ftx-papel` | D11: o papel solto na mesa, preso num ponto da tela, que some sozinho |
+| Recorde (de tempo) | `TimeRecord`, `BenchRecords`, `GameState.Records` | `recordes`, `registrarTempo` | D11: o melhor tempo de um vitral num corte e tamanho, com ou sem ajuda |
+| Relógio da mesa | `TableTimer` | `h1`, `F1`, `#t06-relogio` | D11: o tempo de montagem e as ajudas usadas |
+| Painel do fim (da mesa) | `TableEndSummary`, `IBenchEndPanel`, `BenchEndPanelView` | `ua`, `ds`, `.t06-fim` | D11: "Vitral montado" com o tempo, o recorde e o selo |
+| Barra do topo (da mesa) | `TableTopBar`, `TableCounter`, `IBenchTopBar`, `BenchTopBarView` | `.t06-topo`, `T2` (relógio), `Y2` (contador) | D11: o vitral, o corte, o relógio e o contador |
+| Barra de fases (da mesa) | `TablePhases`, `PhaseStep`, `AssembleSub`, `IBenchPhases`, `BenchPhasesView` | `.t06-fases`, `o4`, `ra`, `subfase` | D04: Limpar · Montar · Soldar · Polir, com o passo aceso |
+| Tela do preparar (da mesa) | `IBenchPrepare`, `BenchPrepareView`, `TableCleaning.CleanAll` | `.t06-prep`, `ts`, `q7`, `y6` | D03: os rótulos da bandeja e das limpas, "Limpar tudo" e "Montar já" |
+| Barra de dicas (da mesa) | `TableHints`, `TableHintItem`, `IBenchHints`, `BenchHintsView` | `.gw-dicas`, `gwD`, `gwDicasRender` | D04: os controles da montagem nas primeiras peças |
+| Dica de limpar | `TableCleanHint` | `gw103_dicaLimpar` | D03: o papel "Primeiro o pano…" ao apertar uma peça da bandeja |
+| Selo de latão | `SealRecord`, `GameState.Seals`, `BenchRecords.Seal` | `selos`, `selar`, `selo` | D11: o vitral montado na mesa Desafio |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |

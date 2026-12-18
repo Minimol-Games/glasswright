@@ -1,0 +1,136 @@
+/* D11 · a barra do topo da mesa (HTML: .t06-topo.hud-caixa no papel da bancada). Px da tela lógica de 1920 × 1080:
+   o palco é escalado pelo BenchTopBarView. */
+.gw-topo-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-topo-escondido {
+    display: none;
+}
+
+.gw-topo-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* HTML: .t06-topo (left 24, top 24, 1872 × 72, fileira com 18 de vão) e .t06 .t06-topo.hud-caixa: papel
+   #F4ECD9 → #E7D9BB (aqui a média), borda #B99A62, canto 18. */
+.t06-topo {
+    position: absolute;
+    left: 24px;
+    top: 24px;
+    width: 1872px;
+    height: 72px;
+    flex-direction: row;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: rgb(238, 227, 202);
+    border-width: 1px;
+    border-color: rgb(185, 154, 98);
+    border-radius: 18px;
+}
+
+/* HTML: .t06-topo .titulo (coluna, vão 3, cresce) com o b (Cormorant 600 31, --perg #2B1C11) e o span (DM Sans 400
+   18, --perg-3 #5A4630). */
+.t06-topo__titulo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin-right: 18px;
+}
+
+.t06-topo__nome {
+    font-size: 31px;
+    color: rgb(43, 28, 17);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.t06-topo__linha {
+    font-size: 18px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+    margin: 3px 0 0 0;
+    padding: 0;
+    white-space: nowrap;
+}
+
+/* HTML: .t06-relogio (110 de largura mínima, 52 de altura, folga 0 14, canto 12, borda 1,5 --linha, fundo preto a
+   20%, DM Sans 700 24 em --perg); .oculto: --perg-3, 500, 18. */
+.t06-relogio {
+    min-width: 110px;
+    height: 52px;
+    padding: 0 14px;
+    margin: 0 18px 0 0;
+    border-radius: 12px;
+    border-width: 1.5px;
+    border-color: rgba(90, 66, 34, 0.32);
+    background-color: rgba(0, 0, 0, 0.2);
+    color: rgb(43, 28, 17);
+    font-size: 24px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-text-align: middle-center;
+}
+
+.t06-relogio:hover {
+    background-color: rgba(0, 0, 0, 0.26);
+}
+
+.t06-relogio--oculto {
+    color: rgb(90, 70, 48);
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-relogio--fora {
+    display: none;
+}
+
+/* HTML: .t06-contador (DM Sans 600 26, folga 0 22, altura 44, vão 10) no latão da bancada: #ECD18E → #C99D4F (aqui
+   a média), tinta #2A1C0B, borda #8C6A2F, canto 10. Sem o DM Sans 600 no projeto: vai o 700. */
+.t06-contador {
+    flex-direction: row;
+    align-items: center;
+    height: 44px;
+    padding: 0 22px;
+    background-color: rgb(219, 183, 111);
+    border-width: 1px;
+    border-color: rgb(140, 106, 47);
+    border-radius: 10px;
+}
+
+.t06-contador--fora {
+    display: none;
+}
+
+.t06-contador__n {
+    font-size: 26px;
+    color: rgb(42, 28, 11);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    margin: 0;
+    padding: 0;
+}
+
+/* HTML: .t06-contador small (.62em, 500, espaço .06em, caixa alta, #5A4222). */
+.t06-contador__small {
+    font-size: 16px;
+    color: rgb(90, 66, 34);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    letter-spacing: 1px;
+    margin: 0 0 0 10px;
+    padding: 0;
+}

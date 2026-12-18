@@ -5,14 +5,15 @@ namespace Glasswright.Core.Bench.Table
 {
     /// <summary>
     /// D13 · um passo do desenho de uma peça solta, como o canvas faz: translate(<see cref="Position"/>),
-    /// rotate(<see cref="Angle"/>), scale(−1, 1) se <see cref="Mirrored"/>, e o sprite na caixa <see cref="Rect"/>
+    /// rotate(<see cref="Angle"/>), scale(<see cref="Scale"/>), scale(−1, 1) se <see cref="Mirrored"/>, e o sprite na caixa <see cref="Rect"/>
     /// (x, y, largura, altura em px da mesa) com alfa <see cref="Alpha"/>, em source-over ou somado (lighter).
     /// </summary>
     public readonly struct LooseDraw
     {
         public LooseDraw(LooseSprite sprite, LooseArt art, double2 position, double angle, bool mirrored, double4 rect,
-            double alpha, bool additive, SpecularBand band = default)
+            double alpha, bool additive, SpecularBand band = default, double scale = 1)
         {
+            Scale = scale;
             Sprite = sprite;
             Art = art;
             Position = position;
@@ -25,6 +26,12 @@ namespace Glasswright.Core.Bench.Table
         }
 
         public LooseSprite Sprite { get; }
+
+        /// <summary>
+        /// D04 · a escala depois do giro, em volta de <see cref="Position"/>: a caixa e a peça crescem juntas (HTML: a
+        /// peça erguida, scale(1 + ,06K)).
+        /// </summary>
+        public double Scale { get; }
 
         /// <summary>A arte do relevo ou do verso; nos outros passos, a acesa.</summary>
         public LooseArt Art { get; }

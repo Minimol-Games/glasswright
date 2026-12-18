@@ -46,7 +46,7 @@ namespace Glasswright.UI.Bench
         private VisualElement _ghost, _ghostSwatch, _menu, _preview;
         private ScrollView _rows;
         private Label _title, _total, _hint, _openName, _openCount, _openMat, _gridEmpty, _page, _ghostName;
-        private Button _new, _returnAll, _back, _menuButton, _return, _spread, _up, _down;
+        private Button _new, _returnAll, _undo, _back, _menuButton, _return, _spread, _up, _down;
         private Button _mat, _matFocus, _matTidy, _matGather, _matStore;
         private VisualElement _matActions;
         private PilesPanel _known;
@@ -131,6 +131,7 @@ namespace Glasswright.UI.Bench
             _rows = _root.Q<ScrollView>("piles-rows");
             _new = _root.Q<Button>("piles-new");
             _returnAll = _root.Q<Button>("piles-return-all");
+            _undo = _root.Q<Button>("piles-undo");
             _hint = _root.Q<Label>("piles-hint");
             _openHead = _root.Q("piles-open-head");
             _back = _root.Q<Button>("piles-back");
@@ -168,6 +169,7 @@ namespace Glasswright.UI.Bench
             BindSuggestions();
             _new.clicked += OnNew;
             _returnAll.clicked += OnReturnAll;
+            _undo.clicked += OnUndo;
             _back.clicked += CloseOpen;
             _menuButton.clicked += OnMenuButton;
             _return.clicked += OnReturn;
@@ -194,6 +196,7 @@ namespace Glasswright.UI.Bench
             UnbindSuggestions();
             _new.clicked -= OnNew;
             _returnAll.clicked -= OnReturnAll;
+            _undo.clicked -= OnUndo;
             _back.clicked -= CloseOpen;
             _back.generateVisualContent -= DrawBack;
             _menuButton.clicked -= OnMenuButton;
@@ -256,7 +259,7 @@ namespace Glasswright.UI.Bench
             unchecked
             {
                 var h = 17 + panel.Stored * 31 + (panel.Lit ? 7 : 0) + (panel.CanSuggest ? 3 : 0) +
-                        (panel.CanTidy ? 11 : 0);
+                        (panel.CanTidy ? 11 : 0) + (panel.CanUndo ? 13 : 0);
                 foreach (var r in panel.Rows)
                 {
                     h = h * 31 + r.Id.GetHashCode();
@@ -394,6 +397,9 @@ namespace Glasswright.UI.Bench
             _new.text = Text("bench.piles.new");
             _returnAll.text = Text("bench.piles.returnAll");
             _returnAll.EnableInClassList(Hidden, _panel.Stored == 0);
+            // D11 · HTML: a.podeDesfazer && Y(T.desfazer, {variante: "link", icone: "girar"}), depois do devolver.
+            _undo.text = Text("bench.piles.undo");
+            _undo.EnableInClassList(Hidden, !_panel.CanUndo);
             _hint.text = Text("bench.piles.hint");
             BuildSuggestButtons();
         }
@@ -696,6 +702,8 @@ namespace Glasswright.UI.Bench
             _openId = null;
             Command?.Invoke(new PileCommand(PileCommandKind.ReturnAll));
         }
+
+        private void OnUndo() => Command?.Invoke(new PileCommand(PileCommandKind.Undo));
 
         private void OnReturn()
         {

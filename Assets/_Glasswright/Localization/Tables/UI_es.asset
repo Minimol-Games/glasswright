@@ -1541,6 +1541,690 @@ MonoBehaviour:
     m_Localized: "Muro de los env\xEDos"
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Localized: "Deja el dibujo siempre a la vista. Mirar el cart\xF3n no es copiar, es oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Localized: "Empieza por el borde. Quien cerca el dibujo ya sabe d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Localized: "El vidrio sucio esconde el color. Pasa un pa\xF1o seco, a pasadas cortas, y vuelve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Localized: Una mesa llena cansa la vista. Esparce para ver, junta para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Localized: "Mira solo el plomo: cada hueco es una pieza, y la forma dice d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Localized: 'Separa antes de cansar la vista: las alargadas, las redondas, las puntiagudas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Localized: "Deja que la mesa sugiera los montones. Aceptar ayuda nunca estrope\xF3 ning\xFAn vitral."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Localized: Cuando los colores se mezclen, separa tono por tono. La mesa lo agradece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Localized: "El ojo cansado junta lo que est\xE1 separado. La lupa deshace el enga\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Localized: "\xBFPerdiste una pieza? Preg\xFAntale a la mesa: la luz se\xF1ala d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Localized: Tecla {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Localized: Eso es.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Localized: Arrastra las piezas al marco. La pieza correcta encaja sola cuando se acerca a su lugar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224746590208
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281984
+    m_Localized: "El dise\xF1o del vitral terminado, en una tarjeta en la esquina de la mesa. Esc\xF3ndelo cuando quieras montar de memoria y tr\xE1elo de vuelta cuando lo necesites."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281985
+    m_Localized: "Deja el dise\xF1o siempre a la vista. Mirar la tarjeta no es trampa, es oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281986
+    m_Localized: "muestra y esconde el dise\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281987
+    m_Localized: Borde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281988
+    m_Localized: "Deja encendidas solo las piezas del borde del vitral. Las dem\xE1s quedan apagadas hasta que lo desactives."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281989
+    m_Localized: "Empieza por el borde. Quien rodea el dise\xF1o ya sabe d\xF3nde vive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281990
+    m_Localized: "o el bot\xF3n Borde, a la izquierda de la mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281991
+    m_Localized: "Pa\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281992
+    m_Localized: El vidrio llega del estante con polvo. Limpia cada pieza antes de montar, y el color aparece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281993
+    m_Localized: "El vidrio sucio esconde el color. Pasa un pa\xF1o seco, en pasadas cortas, y vuelve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281994
+    m_Localized: "Mant\xE9n pulsado el bot\xF3n del rat\xF3n y frota el vidrio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281995
+    m_Localized: "Pa\xF1o suave"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281996
+    m_Localized: Una pasada limpia la bandeja entera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281997
+    m_Localized: "Yo que t\xFA comprar\xEDa este primero. Limpiar nunca fue la parte bonita del oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281998
+    m_Localized: "Ya est\xE1 en la mano: en la limpieza, mant\xE9n pulsado y pasa una vez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281999
+    m_Localized: Esparcir y Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282000
+    m_Localized: "Esparcir abre las piezas sueltas por la mesa, sin que una tape a otra. Juntar las recoge todas en un solo mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282001
+    m_Localized: Una mesa llena cansa la vista. Esparce para ver, junta para guardar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282002
+    m_Localized: o los botones Esparcir y Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282003
+    m_Localized: Plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282004
+    m_Localized: "Destaca solo las piezas con mucho plomo, que dan la estructura del dise\xF1o. Pulsa otra vez para verlas todas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282005
+    m_Localized: "Las piezas con mucho plomo dan la estructura. Empieza por ellas cuando el dise\xF1o confunda la vista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282006
+    m_Localized: "o el bot\xF3n Plomo, a la izquierda de la mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282007
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282008
+    m_Localized: 'Abre los montones junto a la mesa, para separar las piezas a tu manera: por color, por forma, como prefieras.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282009
+    m_Localized: 'Separa antes de que se canse la vista: las largas, las redondas, las puntiagudas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282010
+    m_Localized: "Despu\xE9s arrastra las piezas a un mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282011
+    m_Localized: Sugerir montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282012
+    m_Localized: "Con las bandejas del se\xF1or Hale, la mesa separa las piezas por ti: rubis \xB7 \xE2mbares \xB7 verdes \xB7 azuis \xB7 claros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282013
+    m_Localized: "Deja que la mesa sugiera los montones. Aceptar ayuda nunca estrope\xF3 ning\xFAn vitral."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282014
+    m_Localized: "Abre los Montones y elige \u201CSugerir montones\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282015
+    m_Localized: Sugerir montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282016
+    m_Localized: "Con las bandejas del se\xF1or Hale, la mesa separa las piezas por ti: esquinas, bordes y centro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282017
+    m_Localized: "Empieza por las esquinas y despu\xE9s ve a los bordes. El centro acaba resolvi\xE9ndose solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282018
+    m_Localized: "Abre los Montones y elige \u201CSugerir montones\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282019
+    m_Localized: Montones por color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282020
+    m_Localized: Sugiere montones por los colores del vitral, cada tono con su nombre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282021
+    m_Localized: Cuando los colores se mezclen, separa tono por tono. La mesa lo agradece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282022
+    m_Localized: "Abre los Montones y elige \u201CSugerir montones\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282023
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282024
+    m_Localized: Agranda lo que tiene debajo, sin mover la mesa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282025
+    m_Localized: Sirve para las piezas menudas. Y para que encuentres lo que escondo en los vitrales.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282026
+    m_Localized: "y lleva el rat\xF3n hasta la pieza. Pulsa otra vez para guardarla"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282027
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282028
+    m_Localized: "Toma una pieza y preg\xFAntale a la mesa: muestra el cuarto, despu\xE9s el noveno, despu\xE9s el punto exacto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282029
+    m_Localized: "Eso no es trampa, no. Mi maestro lo llamaba \u201Cpreguntarle a la mesa\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282030
+    m_Localized: con la pieza en la mano. Cada toque cierra el cerco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282031
+    m_Localized: Soldador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282032
+    m_Localized: "Suelda las juntas del plomo y une el vitral. Cada junta lleva un punto de esta\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282033
+    m_Localized: "Soldador caliente, mano tranquila. Mant\xE9n en la junta y suelta solo cuando la aguja entre en la franja dorada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282034
+    m_Localized: "Mant\xE9n pulsado el bot\xF3n del rat\xF3n en la junta y suelta en la franja dorada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282035
+    m_Localized: Herramienta nueva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282036
+    m_Localized: "C\xF3mo funciona"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282037
+    m_Localized: De la Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282038
+    m_Localized: Del estuche de Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282039
+    m_Localized: "Para qu\xE9 sirve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282040
+    m_Localized: "C\xF3mo se usa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282041
+    m_Localized: 'Tecla '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282042
+    m_Localized: "Para repasar despu\xE9s: Herramientas de Ada, en la repisa del taller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282043
+    m_Localized: Entendido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282044
+    m_Localized: ' e '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314721685504
+    m_Localized: Esparcir deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Localized: Juntar deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Localized: Movimiento deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Localized: 'Sugerencias deshechas: las piezas volvieron.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Localized: "La pieza sali\xF3 otra vez del mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Localized: "La pieza volvi\xF3 a su mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Localized: "Mont\xF3n nuevo deshecho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Localized: "Las piezas volvieron al mont\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Localized: Las piezas volvieron a sus montones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Localized: Las piezas volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Localized: Las piezas volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Localized: "El mont\xF3n volvi\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Localized: "Los dos montones est\xE1n separados otra vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Localized: 'Tapete deshecho: las piezas volvieron.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Localized: "El tapete volvi\xF3 a donde estaba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Localized: Las piezas del tapete volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Localized: Las piezas del tapete volvieron a donde estaban.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Localized: "El tapete volvi\xF3 a la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Localized: "El tapete volvi\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Localized: Deshecho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Localized: No hay nada que deshacer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Localized: Deshacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391580315648
+    m_Localized: el gato de Lucy, dormido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Localized: la pelota de Davy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Localized: los anteojos del profesor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Localized: "la llave de la mansi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Localized: la campana de la capilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Localized: "una m\xE1scara de teatro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Localized: una mariquita entre las hojas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Localized: "las huellas del gato de la panader\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Localized: un pez junto al faro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Localized: "la marca de quien hizo el roset\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Localized: el pincel de Cecily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Localized: el primer tren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Localized: "Un secreto en el vidrio: {0}. Ya est\xE1 en el \xE1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Localized: "Ese vidrio brill\xF3 distinto. M\xEDralo de cerca: mant\xE9n {0} sobre \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Localized: "Ese vidrio brill\xF3 distinto. M\xEDralo de cerca: mant\xE9n {0} sobre \xE9l, o usa la Lupa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Localized: A contraluz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689435824128
+    m_Localized: Trigo y sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Localized: "P\xE1jaros en la rama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Localized: "B\xFAho y luna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Localized: Pavo real
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Localized: Paloma y ramas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Localized: "Abanico art d\xE9co"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Localized: "Lirio y lib\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Localized: Pasteles y tazas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Localized: Faro y mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Localized: "Roset\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Localized: Estudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Localized: "Estaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Localized: "Sello de lat\xF3n: {0} montado en Desaf\xEDo. Aparece en la galer\xEDa y en el \xE1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261202018304
+    m_Localized: Vitral montado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Localized: '{0} pieza'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Localized: '{0} piezas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Localized: 'Tu tiempo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Localized: sin ayuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Localized: con ayuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Localized: "\xA1R\xE9cord nuevo! El anterior era {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Localized: "Primera vez con esta ventana, corte y tama\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Localized: "R\xE9cord: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Localized: "R\xE9cord: {0} (sin ayuda)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Localized: "Esta ventana tiene el sello de lat\xF3n del Desaf\xEDo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Localized: Volver a la mesa libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Localized: "Cl\xE1sico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Localized: Por el plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Localized: Primero la estructura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620314570752
+    m_Localized: Modo libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873920
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873921
+    m_Localized: '{0} ya en su lugar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873922
+    m_Localized: Tiempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873923
+    m_Localized: Mostrar el reloj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873924
+    m_Localized: Ocultar el reloj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701347196928
+    m_Localized: Limpiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Localized: Abrir la caja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Localized: Montar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Localized: Soldar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Localized: Pulir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Localized: plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Localized: vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Localized: anillo {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711649973370880
+    m_Localized: Bandeja de limpieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256960
+    m_Localized: Piezas limpias
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256961
+    m_Localized: Limpiar todo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256962
+    m_Localized: Montar ya
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149207465984
+    m_Localized: Arrastra las piezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Localized: Pausa y levantarse de la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Localized: Mostrar u ocultar el dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Localized: Tomar y soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5721875564888064
+    m_Localized: "Primero el pa\xF1o: mant\xE9n y p\xE1salo por encima de las piezas sucias."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5725507903455232
+    m_Localized: "{0} \xB7 bot\xF3n derecho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5739528446705664
+    m_Localized: VIDRIOS
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

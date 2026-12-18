@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchPhases.uss" />
+    <ui:VisualElement name="fases-root" class="gw-fases-raiz gw-fases-escondido" picking-mode="Ignore">
+        <ui:VisualElement name="fases-stage" class="gw-fases-palco" picking-mode="Ignore">
+            <ui:VisualElement name="fases-bar" class="t06-fases" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

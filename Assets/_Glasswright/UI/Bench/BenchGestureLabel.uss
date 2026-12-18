@@ -1,0 +1,40 @@
+/* D10 · o rótulo do girar (HTML: a pílula do A5 no canvas da mesa). Px da tela lógica de 1920 × 1080: o palco é escalado
+   pelo BenchGestureLabelView, e a pílula ganha a escala do zoom da mesa. */
+.gw-girar-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-girar-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* HTML: roundRect(h − m/2, g − 17, m, 34, 17) em rgba(19, 17, 27, .88), o texto em #F6D88F, 800 20px DM Sans (aqui o
+   700), centrado; a largura é o texto + 22. O ponto (left, top) é o centro. */
+.gw-girar-pilula {
+    position: absolute;
+    height: 34px;
+    margin: 0;
+    padding: 0 11px;
+    border-radius: 17px;
+    background-color: rgba(19, 17, 27, 0.88);
+    color: #F6D88F;
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-text-align: middle-center;
+    translate: -50% -50%;
+    transform-origin: center;
+}
+
+.gw-girar-escondido {
+    display: none;
+}

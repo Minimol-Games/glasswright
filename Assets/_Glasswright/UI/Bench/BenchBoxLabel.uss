@@ -1,0 +1,38 @@
+/* D13 · o rótulo "VIDROS" da tampa da caixa de vidros (HTML: o fillText do _desenharCaixaVidros). Px da tela lógica
+   de 1920 × 1080: o palco é escalado pelo BenchBoxLabelView, e o rótulo ganha a escala do zoom da mesa. */
+.gw-caixa-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-caixa-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* HTML: 600 22px DM Sans (aqui o 700, o mais perto que o projeto tem) em rgba(255, 236, 200, .75), centrado, com a linha de base no ponto. Aqui o (left, top) é o
+   centro de baixo da caixa do texto, e o rótulo sobe 100% da altura menos a descida da letra (a view acerta). */
+.gw-caixa-rotulo {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    height: 30px;
+    font-size: 22px;
+    color: rgb(255, 236, 200);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-text-align: lower-center;
+    translate: -50% -100%;
+    transform-origin: center bottom;
+}
+
+.gw-caixa-escondido {
+    display: none;
+}

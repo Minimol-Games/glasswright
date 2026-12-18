@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Bench.Tools;
+using UnityEngine;
 
 namespace Glasswright.Framework.Bench
 {
@@ -45,7 +46,22 @@ namespace Glasswright.Framework.Bench
         /// </summary>
         void SetReference(ReferenceCard card);
 
+        /// <summary>D10 · mostra o bilhete da Ada que apresenta uma ferramenta (HTML: ftxA_mostrarTag); null tira.</summary>
+        void SetAdaNote(AdaNote note);
+
+        /// <summary>D10 · os botões destacados como novos (HTML: a classe nova de R1).</summary>
+        void SetNewTools(IReadOnlyCollection<BenchTool> tools);
+
+        /// <summary>D10 · o objetivo do tutorial de 3 peças no alto da mesa (HTML: X4, na, is).</summary>
+        void SetObjective(bool shown);
+
+        /// <summary>
+        /// D10 · um texto que aparece por <paramref name="seconds"/> s sobre a mesa, centrado no ponto em px da tela de
+        /// 1920 × 1080 (HTML: ftx_flutua; o "Isso." da primeira peça).
+        /// </summary>
+        void Float(string key, Vector2 point, float seconds);
+
         /// <summary>O pixel da janela (y para cima) está sobre a barra, a dica, a faixa, o Estojo ou o cartão da referência.</summary>
-        bool IsOver(UnityEngine.Vector2 screenPixel);
+        bool IsOver(Vector2 screenPixel);
     }
 }

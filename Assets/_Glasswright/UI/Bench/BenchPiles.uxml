@@ -17,6 +17,7 @@
                         <ui:Button name="piles-tidy" class="t06-trilho__btn t06-trilho__btn--primario gw-escondido" />
                         <ui:Button name="piles-suggest" class="t06-trilho__btn gw-escondido" />
                         <ui:Button name="piles-return-all" class="t06-trilho__btn t06-trilho__link" />
+                        <ui:Button name="piles-undo" class="t06-trilho__btn t06-trilho__link gw-escondido" />
                         <ui:Label name="piles-hint" class="t06-trilho__dica" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>

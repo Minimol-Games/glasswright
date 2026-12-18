@@ -28,5 +28,27 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Quanto a tampa subiu, em px da mesa (HTML: K2(r)·40).</summary>
         public static double LidLift(double open) => Ease(open) * LidRise;
+
+        /// <summary>A margem da linha de base do rótulo "VIDROS" até o pé da caixa (HTML: t.y + t.h − 12).</summary>
+        public const double LabelBottom = 12;
+
+        /// <summary>O corpo do rótulo (HTML: 600 22px DM Sans).</summary>
+        public const double LabelFontSize = 22;
+
+        /// <summary>A opacidade da tinta do rótulo (HTML: rgba(255, 236, 200, ,75)).</summary>
+        public const double LabelInk = .75;
+
+        /// <summary>
+        /// A linha de base do rótulo da tampa, no meio da caixa, em px da mesa, já com a tampa subindo (HTML:
+        /// fillText("VIDROS", t.x + t.w/2, t.y + t.h − 12) depois do translate).
+        /// </summary>
+        public static double2 LabelBaseline(double open)
+        {
+            var r = Rect;
+            return new double2(r.x + r.z / 2, r.y + r.w - LabelBottom - LidLift(open));
+        }
+
+        /// <summary>A opacidade final do rótulo: a da tinta vezes a da tampa.</summary>
+        public static double LabelAlpha(double open) => LabelInk * LidAlpha(open);
     }
 }
