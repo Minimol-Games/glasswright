@@ -621,6 +621,15 @@
                     "initialStateCheck": false
                 },
                 {
+                    "name": "Undo",
+                    "type": "Button",
+                    "id": "8658cf87-1520-4c70-9503-3606db223774",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
                     "name": "Locator",
                     "type": "Button",
                     "id": "0e1f253e-8c0a-4b39-8bfe-14975ca95aa1",
@@ -1143,6 +1152,39 @@
                     "action": "NewPile",
                     "isComposite": false,
                     "isPartOfComposite": false
+                },
+                {
+                    "name": "Ctrl+Z",
+                    "id": "4e5008c9-b5b3-49f1-b1d9-cbe00ce0ff98",
+                    "path": "OneModifier",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Undo",
+                    "isComposite": true,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "modifier",
+                    "id": "0a7cc29f-409c-4c8f-b470-06afbe0b70be",
+                    "path": "<Keyboard>/ctrl",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Undo",
+                    "isComposite": false,
+                    "isPartOfComposite": true
+                },
+                {
+                    "name": "binding",
+                    "id": "d35a4fdf-450e-48ba-a836-f6b971a2ee4d",
+                    "path": "<Keyboard>/z",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Undo",
+                    "isComposite": false,
+                    "isPartOfComposite": true
                 },
                 {
                     "name": "",

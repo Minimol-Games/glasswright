@@ -1827,6 +1827,94 @@ MonoBehaviour:
     m_Key: bench.card.and
     m_Metadata:
       m_Items: []
+  - m_Id: 5499314721685504
+    m_Key: bench.undo.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Key: bench.undo.juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Key: bench.undo.selecao
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Key: bench.undo.sugerir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Key: bench.undo.guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Key: bench.undo.tirar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Key: bench.undo.novoMonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Key: bench.undo.devolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Key: bench.undo.devolverTodas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Key: bench.undo.espalharAqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Key: bench.undo.juntarAqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Key: bench.undo.apagarMonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Key: bench.undo.fundir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Key: bench.undo.tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Key: bench.undo.moverTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Key: bench.undo.arrumarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Key: bench.undo.recolherTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Key: bench.undo.guardarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Key: bench.undo.tirarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Key: bench.undo.outro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Key: bench.undo.nada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Key: bench.piles.undo
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

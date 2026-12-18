@@ -86,6 +86,7 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("N: novo monte com a seleção, ou com a peça sob o ponteiro.")]
         [SerializeField] private InputActionReference _newPile;
+        [SerializeField] private InputActionReference _undo;
 
         [Header("D08 · localizador (HTML: k2, F10)")]
         [Tooltip("F: localiza a peça na mão, ou a última sob o ponteiro.")]
@@ -152,6 +153,12 @@ namespace Glasswright.Bench.Table
 
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
+
+        /// <summary>
+        /// D11 · um desfazer pedido: o nome do passo desfeito (HTML: o nome do lembrar), ou null quando o Ctrl+Z não
+        /// tinha o que desfazer (HTML: d2(desfeito.nada)).
+        /// </summary>
+        public event Action<string> Undone;
 
         /// <summary>
         /// D10 · o jogador usou uma ferramenta, com o id do HTML (<see cref="ToolIntro"/>): o botão da barra, a tecla, o
@@ -403,6 +410,7 @@ namespace Glasswright.Bench.Table
             yield return _padPaint;
             yield return _piles;
             yield return _newPile;
+            yield return _undo;
             yield return _locator;
             yield return _magnifier;
             yield return _closeUp;
@@ -719,6 +727,7 @@ namespace Glasswright.Bench.Table
                 {
                     Pile = mat, From = screen, World = world, Members = _table.Piles.PiecesOnMat(mat), ByPad = byPad,
                 };
+                _table.History.Remember(_matDrag.Members, TableHistory.MoveMat); // D11 · HTML: lembrar(B2, "moverTapete")
                 return false;
             }
 
@@ -789,7 +798,11 @@ namespace Glasswright.Bench.Table
             if (!up) return changed;
             _matDrag = null;
             if (d.Moved) _table.Piles.DropMat(d.Pile, d.Members, cam);
-            else Piles?.OpenMatMenu(d.Pile.Id, byPad ? ToVector(_rig.Viewport.ToPixel(at)) : pixel);
+            else
+            {
+                _table.History.Forget(TableHistory.MoveMat); // D11 · HTML: esquecer("moverTapete")
+                Piles?.OpenMatMenu(d.Pile.Id, byPad ? ToVector(_rig.Viewport.ToPixel(at)) : pixel);
+            }
             return true;
         }
 
@@ -848,6 +861,9 @@ namespace Glasswright.Bench.Table
                 if (Assembling) ToolUsed?.Invoke(ToolIntro.Piles);
                 changed |= NewPileFromKey(cam);
             }
+            // D11 · HTML: desfazer, Z só com Ctrl (a ação é o composto Ctrl+Z) e na montagem; sem passo, o aviso
+            // "Nada para desfazer".
+            if (Pressed(_undo) && Assembling) changed |= Undo(true);
             return changed;
         }
 
@@ -945,7 +961,12 @@ namespace Glasswright.Bench.Table
             if (from != null && math.distance(screen, _fromPileAt) <= ReturnDistance || target.Kind == PileDropKind.Rail)
                 piles.ReturnPieces(_table.ReleaseHeld(), cam);
             else if (target.Kind == PileDropKind.Pile && piles.Find(target.PileId) is TablePile pile)
-                piles.StoreIn(_table.ReleaseHeld(), pile);
+            {
+                // D11 · HTML: A6, a peça tirada que volta ao mesmo monte é guardada sem passo, e o "tirar" se esquece.
+                var same = from != null && from == pile.Id;
+                piles.StoreIn(_table.ReleaseHeld(), pile, !same);
+                if (same) _table.History.Forget(TableHistory.Take);
+            }
             else if (target.Kind == PileDropKind.New)
             {
                 piles.Create(_table.ReleaseHeld());
@@ -971,12 +992,36 @@ namespace Glasswright.Bench.Table
             var world = cam.ScreenToWorld(screen);
             _fromPile = piece.Pile.Id;
             _fromPileAt = screen;
+            _table.History.Remember(new[] { piece }, TableHistory.Take); // D11 · HTML: R2, lembrar([A], "tirar")
             _table.Piles.Take(piece, world);
             _table.Grab(piece, new List<TablePiece> { piece }, world);
             _heldByPad = byPad;
             _timing.NewGrab();
             Changed?.Invoke();
         }
+
+        /// <summary>
+        /// D11 · desfaz o último passo da mesa (HTML: d1, só na montagem): as peças que voltaram saem da seleção e
+        /// <see cref="Undone"/> avisa o nome. Sem passo, só o Ctrl+Z (<paramref name="fromKey"/>) avisa, com null.
+        /// Devolve se desfez.
+        /// </summary>
+        public bool Undo(bool fromKey)
+        {
+            if (_table == null || _rig == null || !Assembling || _table.Held != null) return false;
+            _undone.Clear();
+            var name = _table.History.Undo(_rig.Model, _undone);
+            _selection?.Remove(_undone);
+            if (name == null)
+            {
+                if (fromKey) Undone?.Invoke(null);
+                return false;
+            }
+            Undone?.Invoke(name);
+            Changed?.Invoke();
+            return true;
+        }
+
+        private readonly List<TablePiece> _undone = new List<TablePiece>();
 
         /// <summary>D08 · um pedido do trilho de montes (HTML: os handlers de dr).</summary>
         public void PileCommand(PileCommand command)
@@ -992,6 +1037,9 @@ namespace Glasswright.Bench.Table
                     break;
                 case PileCommandKind.ReturnAll:
                     piles.ReturnAll(cam);
+                    break;
+                case PileCommandKind.Undo:
+                    Undo(false);
                     break;
                 case PileCommandKind.Return when pile != null:
                     piles.Return(pile, cam);
@@ -1065,7 +1113,10 @@ namespace Glasswright.Bench.Table
                     // HTML: s1, a peça apertada pelo teclado volta à mesa.
                     if (int.TryParse(command.Text, out var i) && i >= 0 && i < _table.Pieces.Count &&
                         _table.Pieces[i].Pile != null && _table.Held == null)
+                    {
+                        _table.History.Remember(new[] { _table.Pieces[i] }, TableHistory.Take); // D11 · HTML: s1
                         piles.ReturnPieces(new[] { _table.Pieces[i] }, cam);
+                    }
                     break;
                 default:
                     return;

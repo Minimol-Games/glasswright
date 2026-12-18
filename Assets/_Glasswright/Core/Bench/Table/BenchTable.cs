@@ -73,6 +73,7 @@ namespace Glasswright.Core.Bench.Table
             // D08 · HTML: refModo = mesa.referencia; com o cartão aberto as peças já abrem fora do canto.
             Reference = new TableReference(setup.Reference);
             Piles = new TablePiles(this);
+            History = new TableHistory(this);
             if (Reference.WindowOpen) setup.ReferenceWindow = true;
             Kind = cut.Kind;
             var fit = TableBoardFit.For(glass);
@@ -101,6 +102,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D08 · os montes do trilho (HTML: montes).</summary>
         public TablePiles Piles { get; }
+
+        /// <summary>D11 · o desfazer da mesa (HTML: pilha, lembrar, desfazer).</summary>
+        public TableHistory History { get; }
 
         /// <summary>D08 · o localizador (HTML: loc, localizar).</summary>
         public TableLocator Locator { get; } = new TableLocator();
@@ -137,7 +141,7 @@ namespace Glasswright.Core.Bench.Table
         public IReadOnlyList<TablePiece> Pieces => _pieces;
 
         /// <summary>Zoom de casa, em que as peças espalhadas cabem na tela (HTML: zCasa).</summary>
-        public double HomeZoom { get; private set; } = 1;
+        public double HomeZoom { get; internal set; } = 1;
 
         /// <summary>Zoom em que a mesa grande inteira cabe na tela, ou null (HTML: _ftqGrande.zl).</summary>
         public double? BigTableZoom { get; private set; }
@@ -344,6 +348,7 @@ namespace Glasswright.Core.Bench.Table
             var pieces = _pieces.Where(p => !p.Placed && !p.OffTable && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
                                             p.Cluster == null && Piles.MatOf(p) == null).ToList();
             if (pieces.Count == 0) return;
+            History.Remember(pieces, TableHistory.Gather);
             var zones = CameraZones(camera);
             double Area(ScatterZone z) => z.Rect.z * z.Rect.w;
             var left = zones.Where(z => z.Side < 0).OrderByDescending(Area).ToList();
@@ -412,6 +417,8 @@ namespace Glasswright.Core.Bench.Table
         public void Respread(TableCamera camera)
         {
             var loose = Loose.Where(p => Piles.MatOf(p) == null).ToList(); // HTML: espalhar, !tapeteDe(t)
+            // HTML: espalhar, lembrar(pecas sem enc, sem bandeja e fora dos tapetes).
+            History.Remember(_pieces.Where(p => !p.Placed && p.Pile == null && Piles.MatOf(p) == null), TableHistory.Spread);
             if (Kind == CutKind.Structure && GlassBoxOpen < 1) loose = loose.Where(p => p.IsLead).ToList();
             ManualPile = false;
             _respreads++;
@@ -684,6 +691,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (piece?.Cluster == null) return false;
             var members = Members(piece);
+            History.Remember(members, TableHistory.BreakCluster); // HTML: ftq_desfazerBloco
             foreach (var m in members) m.Cluster = null;
             if (_setup.ReducedMotion) return true;
             foreach (var m in members)
@@ -712,6 +720,8 @@ namespace Glasswright.Core.Bench.Table
             var tol = SnapDistance;
             var pairs = Pairs(dropped, tol);
             if (pairs.Count == 0) return;
+            // HTML: ftq_encaixarBloco, lembrar(as soltas e os blocos das vizinhas, "bloco") antes de puxar.
+            History.Remember(dropped.Concat(pairs.SelectMany(pr => Members(pr.q))).Distinct().ToList(), TableHistory.Cluster);
             var first = pairs[0];
             foreach (var r in dropped) r.Position += first.shift;
             var cluster = ++_lastCluster;
@@ -862,6 +872,7 @@ namespace Glasswright.Core.Bench.Table
             foreach (var m in pieces)
                 if (m != piece && !m.Placed && !_held.Contains(m))
                     _held.Add(m);
+            if (_held.Count > 1) History.Remember(_held, TableHistory.Group); // HTML: Q7, A.length > 1 && lembrar
             foreach (var m in _held)
             {
                 m.Held = true;

@@ -1849,6 +1849,94 @@ MonoBehaviour:
     m_Localized: ' e '
     m_Metadata:
       m_Items: []
+  - m_Id: 5499314721685504
+    m_Localized: Espalhar desfeito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Localized: Juntar desfeito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Localized: Arraste desfeito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Localized: "Sugest\xF5es desfeitas: as pe\xE7as voltaram."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Localized: "A pe\xE7a saiu do monte de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Localized: "A pe\xE7a voltou para o monte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Localized: Monte novo desfeito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Localized: "As pe\xE7as voltaram para o monte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Localized: "As pe\xE7as voltaram para os montes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Localized: "As pe\xE7as voltaram para onde estavam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Localized: "As pe\xE7as voltaram para onde estavam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Localized: O monte voltou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Localized: Os dois montes se separaram de novo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Localized: "O tapete foi desfeito: as pe\xE7as voltaram."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Localized: O tapete voltou para onde estava.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Localized: "As pe\xE7as do tapete voltaram para onde estavam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Localized: "As pe\xE7as do tapete voltaram para onde estavam."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Localized: O tapete voltou para a mesa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Localized: O tapete voltou.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Localized: Desfeito.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Localized: Nada para desfazer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Localized: Desfazer
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
