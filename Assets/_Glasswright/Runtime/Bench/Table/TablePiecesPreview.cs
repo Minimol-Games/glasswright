@@ -1022,6 +1022,7 @@ namespace Glasswright.Bench.Table
             {
                 _windowFramed = true;
                 _rig.Model.FocusWindow(_table.Setup.ReducedMotion);
+                EndAssembly();
             }
             // D06 · HTML: o passo do montar com completo chama ca depois do momento de janela; depois, r2.atualizar.
             if (_table != null && _solder == null && TableSolder.Due(_table.CompleteTime)) BeginSolder();
@@ -1764,6 +1765,19 @@ namespace Glasswright.Bench.Table
             var shown = _table != null && _cutting == null && !WindowMoment &&
                         TableHints.Shown(stage, EndSummary != null, TableTopBar.Counter(_table));
             bar.Show(shown ? TableHints.Items(_hintsGamepad, _table.Setup.Rotation) : null, _hintsGamepad);
+        }
+
+        // D05 · HTML: ns, na última peça: a lupa desliga (w = false), a seleção limpa (v.selecao.clear()) e o trilho fecha
+        // o menu e as sugestões (x2.fechar()). O pano e o filtro desligam no Core (Completed).
+        private void EndAssembly()
+        {
+            if (_input != null)
+            {
+                _input.MagnifierOn = false;
+                _input.ClearSelection();
+                _input.CloseSuggestions();
+            }
+            (_piles as IBenchPiles)?.Show(null);
         }
 
         // D13 · HTML: _desenharCaixaVidros escreve "VIDROS" na tampa enquanto a caixa do corte de estrutura não abriu,

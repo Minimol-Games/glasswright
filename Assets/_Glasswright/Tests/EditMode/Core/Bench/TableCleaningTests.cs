@@ -223,6 +223,22 @@ namespace Glasswright.Core.Tests.Bench
             cleaning.ToggleCloth();
             Assert.IsFalse(cleaning.ClothOn, "sem suja, o pano fica desligado (HTML: L2)");
         }
+
+        [Test]
+        public void Complete_TurnsTheClothOff()
+        {
+            // D05 · HTML: ns, na última peça: B = false, com peças ainda sujas.
+            var c = Case("e07-montar-ja");
+            var table = Table(c);
+            var cleaning = new TableCleaning(table, new TableCloth(table));
+            cleaning.Open(new TableCamera());
+            cleaning.Assemble(new TableCamera());
+            Assert.IsTrue(cleaning.ToggleCloth());
+            Assert.IsTrue(cleaning.ClothOn);
+            foreach (var p in table.Pieces.Where(p => !p.Placed).ToList()) table.PlaceDirect(p);
+            Assert.IsTrue(table.Complete);
+            Assert.IsFalse(cleaning.ClothOn);
+        }
     
         [Test]
         public void Prepare_WithDirt_ShowsTheTrayAndCleanAllOnlyWhenQuick()
