@@ -177,6 +177,7 @@ namespace Glasswright.Bench.Table
         private double _endIn = -1;
         private (BenchStage, int, bool, PolishMode, BenchTable) _phasesKey;
         private readonly TablePaperNotes _papers = new TablePaperNotes();
+        private readonly TableCleanHint _cleanHint = new TableCleanHint();
 
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
@@ -1079,7 +1080,9 @@ namespace Glasswright.Bench.Table
             if (_cloth != null) _cloth.Rubbed -= OnClothRubbed;
             _cloth = new TableCloth(_table);
             _cloth.Rubbed += OnClothRubbed;
+            if (_cleaning != null) _cleaning.CleanHint -= OnCleanHint;
             _cleaning = new TableCleaning(_table, _cloth, _quickCleaning, _clickGestures, _softCloth);
+            _cleaning.CleanHint += OnCleanHint;
             _table.Rotated += OnRotated;
             _table.Snapped += OnSnapped;
             // D11 · HTML: h1 = m?.tempo || 0 e F1 = new Set(m?.ajudas || []); a cena de teste não guarda a mesa.
@@ -1469,6 +1472,15 @@ namespace Glasswright.Bench.Table
         }
 
         private void OnClothRubbed() => OnToolUsed(ToolIntro.Cloth);
+
+        // D03 · HTML: gw103_dicaLimpar, ao apertar uma peça suja na bandeja: o papel sobre o ponteiro.
+        private void OnCleanHint(TablePiece piece)
+        {
+            if (!(_secretView is IBenchSecret view)) return;
+            var text = view.Text("bench.prep.clothFirst");
+            if (text == null || !_cleanHint.TryShow(Time.realtimeSinceStartupAsDouble)) return;
+            _papers.Push(text, TableCleanHint.At(_input != null ? _input.Pointer : null), TableCleanHint.Seconds);
+        }
 
         // HTML: ftxA_mostrarTag e ftxA_posTag: ao lado do botão, ou o do pano ao lado da bandeja (I1.x + I1.w + 64,
         // I1.y + 40 na mesa; + 56 e − 20 na tela).

@@ -2213,6 +2213,10 @@ MonoBehaviour:
     m_Localized: Montones
     m_Metadata:
       m_Items: []
+  - m_Id: 5721875564888064
+    m_Localized: "Primero el pa\xF1o: mant\xE9n y p\xE1salo por encima de las piezas sucias."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

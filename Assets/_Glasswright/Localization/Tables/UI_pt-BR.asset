@@ -2213,6 +2213,10 @@ MonoBehaviour:
     m_Localized: Montes
     m_Metadata:
       m_Items: []
+  - m_Id: 5721875564888064
+    m_Localized: "Primeiro o pano: segure e passe por cima das pe\xE7as sujas."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
