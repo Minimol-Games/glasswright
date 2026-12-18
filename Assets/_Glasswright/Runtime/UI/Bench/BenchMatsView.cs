@@ -126,6 +126,10 @@ namespace Glasswright.UI.Bench
             var p = ctx.painter2D;
             p.lineJoin = LineJoin.Round;
             p.lineCap = LineCap.Round;
+            // D04 · HTML: o clarão do contato (pisca) vem antes das encaixadas que assentam e do localizador.
+            foreach (var g in m.Glows)
+                if (!g.Late)
+                    DrawGlow(p, g);
             if (m.HasLast)
             {
                 p.BeginPath();
@@ -157,6 +161,41 @@ namespace Glasswright.UI.Bench
                     p.MoveTo(line[0]);
                     for (var k = 1; k < line.Length; k++) p.LineTo(line[k]);
                     if (m.OutlineClosed) p.ClosePath();
+                    p.Stroke();
+                }
+            }
+            foreach (var g in m.Glows)
+                if (g.Late)
+                    DrawGlow(p, g);
+        }
+
+        // D04 · HTML: d6 sobre o pathAlvo, com o preenchimento do clarão antes.
+        private static void DrawGlow(Painter2D p, GlowOutline g)
+        {
+            if (g.Fill.a > 0 && g.Closed)
+            {
+                p.fillColor = g.Fill;
+                p.BeginPath();
+                foreach (var line in g.Lines)
+                {
+                    if (line.Length < 3) continue;
+                    p.MoveTo(line[0]);
+                    for (var k = 1; k < line.Length; k++) p.LineTo(line[k]);
+                    p.ClosePath();
+                }
+                p.Fill(FillRule.NonZero);
+            }
+            foreach (var (width, color) in g.Layers)
+            {
+                p.strokeColor = color;
+                p.lineWidth = width;
+                foreach (var line in g.Lines)
+                {
+                    if (line.Length < 2) continue;
+                    p.BeginPath();
+                    p.MoveTo(line[0]);
+                    for (var k = 1; k < line.Length; k++) p.LineTo(line[k]);
+                    if (g.Closed) p.ClosePath();
                     p.Stroke();
                 }
             }

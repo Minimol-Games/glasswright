@@ -945,8 +945,55 @@ namespace Glasswright.Bench.Table
                     }
                 }
             }
+            AddSnapGlows(m);
             mats.ShowLocator(m, (float)(_rig != null ? _rig.PixelRatio : 1));
             if (_surface != null) _surface.Mats = mats.Layer;
+        }
+
+        // O alvo de cada peça com efeito, no mundo e no canvas (reaproveitados; a mesa nova limpa).
+        private readonly Dictionary<TablePiece, (double2[][] World, Vector2[][] Canvas)> _targetPaths =
+            new Dictionary<TablePiece, (double2[][], Vector2[][])>();
+
+        private BenchTable _targetPathsTable;
+
+        // D04 · HTML: _desenharPisca (o clarão do contato, com o preenchimento) e _desenharFx do encaixe (o contorno que
+        // some), ambos d6 sobre o pathAlvo. Compostos com alfa comum na camada dos tapetes, como o localizador.
+        private void AddSnapGlows(LocatorMarks m)
+        {
+            if (_table == null || _rig == null) return;
+            var cam = _rig.Model;
+            var z = (float)cam.Zoom;
+            if (_targetPathsTable != _table)
+            {
+                _targetPaths.Clear();
+                _targetPathsTable = _table;
+            }
+            foreach (var e in _table.Effects)
+            {
+                if (e.Kind == SnapEffectKind.Light || !e.Started) continue;
+                var flash = e.Kind == SnapEffectKind.Flash;
+                if (flash && e.FlashStrength <= 0) continue;
+                if (!_targetPaths.TryGetValue(e.Piece, out var path))
+                {
+                    var world = TableLocator.TargetPath(_table, e.Piece);
+                    _targetPaths[e.Piece] = path = (world, world.Select(l => new Vector2[l.Length]).ToArray());
+                }
+                var g = m.AddGlow();
+                g.Closed = !e.Piece.IsLead;
+                g.Late = !flash;
+                for (var i = 0; i < path.World.Length; i++)
+                {
+                    var line = path.World[i];
+                    var pts = path.Canvas[i];
+                    for (var k = 0; k < line.Length; k++) pts[k] = CanvasPoint(line[k], cam);
+                    g.Lines.Add(pts);
+                }
+                var rgb = flash ? (_surface == null || _surface.Lit ? SnapEffect.FlashLitRgb : SnapEffect.FlashUnlitRgb)
+                    : SnapEffect.SnapRgb;
+                if (flash) g.Fill = Rgba(SnapEffect.FlashFillRgb, e.FlashFillAlpha);
+                foreach (var layer in TableLocator.GlowLayers)
+                    g.Layers.Add(((float)(e.OutlineWidth * layer.x) * z, Rgba(rgb, e.OutlineAlpha * layer.y)));
+            }
         }
 
         private static Vector2 CanvasPoint(double2 world, TableCamera cam) =>
@@ -1052,6 +1099,8 @@ namespace Glasswright.Bench.Table
                 // D04 · a luz de cada peça segue o tabuleiro em ,06 s e pulsa ao acender (HTML: ftq_imgPeca).
                 var lit = _table.AdvancePieceLight(Time.deltaTime);
                 var settling = _table.AdvanceSettle(Time.deltaTime);
+                // D04 · HTML: atualizar, fx.t += dt (o contorno, o clarão e o acender do encaixe).
+                _table.AdvanceSnapEffects(Time.deltaTime);
                 if (lifted || hovered || lit || settling) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);

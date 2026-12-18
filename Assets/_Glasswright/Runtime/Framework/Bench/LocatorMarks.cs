@@ -32,11 +32,27 @@ namespace Glasswright.Framework.Bench
         public float LastRadius, LastWidth;
         public Color LastFill, LastStroke;
 
+        private readonly List<GlowOutline> _pool = new List<GlowOutline>();
+
+        /// <summary>D04 · os contornos dos efeitos do encaixe (HTML: fx pisca e encaixe).</summary>
+        public readonly List<GlowOutline> Glows = new List<GlowOutline>();
+
         /// <summary>Há algo a desenhar.</summary>
-        public bool Any => HasRegion || Outline.Count > 0 || HasLast;
+        public bool Any => HasRegion || Outline.Count > 0 || HasLast || Glows.Count > 0;
+
+        /// <summary>D04 · um contorno novo (do conjunto reaproveitado), já na lista.</summary>
+        public GlowOutline AddGlow()
+        {
+            if (_pool.Count <= Glows.Count) _pool.Add(new GlowOutline());
+            var g = _pool[Glows.Count];
+            g.Clear();
+            Glows.Add(g);
+            return g;
+        }
 
         public void Clear()
         {
+            Glows.Clear();
             HasRegion = false;
             Outline.Clear();
             OutlineLayers.Clear();
