@@ -32,6 +32,9 @@ namespace Glasswright.Bench.Table
         private static readonly int PlacedGlowId = Shader.PropertyToID("_PlacedGlow");
         private static readonly int BloomId = Shader.PropertyToID("_Bloom");
         private static readonly int LooseId = Shader.PropertyToID("_Loose");
+        private static readonly int LooseHeldId = Shader.PropertyToID("_LooseHeld");
+        private static readonly int LooseMultiplyId = Shader.PropertyToID("_LooseMultiply");
+        private static readonly int LooseScreenId = Shader.PropertyToID("_LooseScreen");
         private static readonly int MatsId = Shader.PropertyToID("_Mats");
         private static readonly int SilhouetteId = Shader.PropertyToID("_Silhouette");
         private static readonly int LayersId = Shader.PropertyToID("_Layers");
@@ -114,6 +117,10 @@ namespace Glasswright.Bench.Table
         private double _referenceThumbK;
         private bool _referenceThumbLit;
         private RenderTexture _mask, _halo, _frontLit, _frontUnlit, _layerGlass, _layerGlow, _bloom, _looseLayer;
+
+        // D04 · as peças na mão e a luz colorida delas (multiply e screen), compostas por cima das paradas.
+        private RenderTexture _looseHeld, _looseMultiply, _looseScreen;
+        private bool _heldLayers;
         private LoosePieceArt _looseArt;
         private RenderTexture _pileSheet, _pileLeadSheet; // D08 · cópias sRGB das folhas para a grade do monte
         private LoosePieceArt _pileSheetArt;
@@ -479,10 +486,17 @@ namespace Glasswright.Bench.Table
             _props.SetTexture(SilHaloId, _halo);
             var hasLoose = (_loose.Count > 0 || _glassBoxOpen < 1) && _looseLayer != null;
             if (hasLoose) _props.SetTexture(LooseId, _looseLayer);
+            var held = hasLoose && _heldLayers;
+            if (held)
+            {
+                _props.SetTexture(LooseHeldId, _looseHeld);
+                _props.SetTexture(LooseMultiplyId, _looseMultiply);
+                _props.SetTexture(LooseScreenId, _looseScreen);
+            }
             var hasMats = Mats != null;
             if (hasMats) _props.SetTexture(MatsId, Mats);
             _props.SetVector(SilhouetteId,
-                new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, hasMats ? 1 : 0, 0));
+                new Vector4(_silhouetteVisible ? 1 : 0, hasLoose ? 1 : 0, hasMats ? 1 : 0, held ? 1 : 0));
             var shine = _networkShine >= 0 && _networkShine < 1 && _shineMask != null;
             if (shine) _props.SetTexture(ShineMaskId, _shineMask);
             _props.SetVector(ShineId, new Vector4(shine ? 1 : 0, (float)_networkShine, 0, 0));
@@ -673,18 +687,28 @@ namespace Glasswright.Bench.Table
             var cam = _rig.Model;
             var pxr = _rig.PixelRatio;
             int w = (int)math.round(TableLayout.ScreenWidth * pxr), h = (int)math.round(TableLayout.ScreenHeight * pxr);
-            if (_looseLayer != null && (_looseLayer.width != w || _looseLayer.height != h)) Free(ref _looseLayer);
+            if (_looseLayer != null && (_looseLayer.width != w || _looseLayer.height != h))
+            {
+                Free(ref _looseLayer);
+                FreeHeldLayers();
+            }
             if (_looseLayer == null)
             {
-                _looseLayer = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
-                {
-                    name = "LoosePieces",
-                    wrapMode = TextureWrapMode.Clamp,
-                    filterMode = FilterMode.Bilinear,
-                };
-                _looseLayer.Create();
+                _looseLayer = NewLayer(w, h, "LoosePieces");
                 _looseDirty = true;
             }
+            // D04 · as camadas da mão só existem enquanto há peça na mão.
+            var holding = false;
+            foreach (var p in _loose) holding |= p.Held;
+            if (holding && _looseHeld == null)
+            {
+                _looseHeld = NewLayer(w, h, "LooseHeld");
+                _looseMultiply = NewLayer(w, h, "LooseMultiply");
+                _looseScreen = NewLayer(w, h, "LooseScreen");
+            }
+            else if (!holding && _looseHeld != null) FreeHeldLayers();
+            if (holding != _heldLayers) _looseDirty = true;
+            _heldLayers = holding;
             var view = new double4(cam.Zoom, cam.X, cam.Y, pxr);
             // D03 · a sujeira muda a cada esfregada e a cada quadro em que seca: a camada é refeita quando alguma
             // máscara mudou de versão.
@@ -692,10 +716,29 @@ namespace Glasswright.Bench.Table
             if (dirt != _looseDirtVersion) _looseDirty = true;
             if (!_looseDirty && view.Equals(_looseView)) return;
             _renderer.RenderLooseLayer(_looseLayer, _looseArt, _glass, _pieces, _centers, _loose, cam.Zoom, cam.X,
-                cam.Y, pxr, _leadArt, _glassBoxOpen);
+                cam.Y, pxr, _leadArt, _glassBoxOpen, _looseHeld, _looseMultiply, _looseScreen);
             _looseView = view;
             _looseDirty = false;
             _looseDirtVersion = dirt;
+        }
+
+        private static RenderTexture NewLayer(int w, int h, string name)
+        {
+            var t = new RenderTexture(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+            {
+                name = name,
+                wrapMode = TextureWrapMode.Clamp,
+                filterMode = FilterMode.Bilinear,
+            };
+            t.Create();
+            return t;
+        }
+
+        private void FreeHeldLayers()
+        {
+            Free(ref _looseHeld);
+            Free(ref _looseMultiply);
+            Free(ref _looseScreen);
         }
 
         private long DirtVersion()
@@ -734,6 +777,7 @@ namespace Glasswright.Bench.Table
             Free(ref _layerGlow);
             Free(ref _bloom);
             Free(ref _looseLayer);
+            FreeHeldLayers();
             Free(ref _leadLayer);
             Free(ref _shineMask);
             Free(ref _solderNetwork);

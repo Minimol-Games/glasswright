@@ -23,6 +23,9 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _PlacedGlow ("Fio de luz, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Bloom ("Bloom da camada do vidro (J ± 40)", 2D) = "clear" {}
         [NoScaleOffset] _Loose ("Peças soltas, na tela (pré-multiplicada)", 2D) = "clear" {}
+        [NoScaleOffset] _LooseHeld ("Peças na mão, na tela (pré-multiplicada)", 2D) = "clear" {}
+        [NoScaleOffset] _LooseMultiply ("Luz colorida da mão: fator do multiply", 2D) = "white" {}
+        [NoScaleOffset] _LooseScreen ("Luz colorida da mão: screen", 2D) = "black" {}
         [NoScaleOffset] _Mats ("Tapetes dos montes, no canvas (sRGB, pré-multiplicada)", 2D) = "clear" {}
         [NoScaleOffset] _PlacedLead ("Chumbo encaixado com o relevo, pré-multiplicado (J ± 40)", 2D) = "clear" {}
         _Lead ("Chumbo encaixado: há (0/1)", Vector) = (0, 0, 0, 0)
@@ -45,7 +48,7 @@ Shader "Glasswright/Bench/TableSurface"
         _Reference ("Referência no tabuleiro: x alfa do vitral (,25), y alfa do contorno (,5)", Vector) = (0, 0, 0, 0)
         _CompleteRect ("Mesa completa: retângulo do vitral x, y, largura, altura (px da mesa)", Vector) = (0, 0, 1, 1)
         _BoxRect ("Caixa de vidros: x, y, largura, altura (px da mesa)", Vector) = (1396, 380, 300, 300)
-        _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1)", Vector) = (0, 0, 0, 0)
+        _Silhouette ("Silhueta: visível (0/1); peças soltas: há (0/1); tapetes (0/1); peças na mão em camada própria (0/1)", Vector) = (0, 0, 0, 0)
         _Layers ("Camadas: há (0/1), alfa do fio, alfa do bloom, alfa do brilho", Vector) = (0, 0, 0, 0)
         _Sheen ("Brilho: faixas k = −2…1, px da mesa (acima de 1e8 = sem faixa)", Vector) = (1000000000, 1000000000, 1000000000, 1000000000)
         _Sheen2 ("Brilho: faixa k = 2, meia largura (px da mesa)", Vector) = (1000000000, 70, 0, 0)
@@ -77,6 +80,7 @@ Shader "Glasswright/Bench/TableSurface"
             TEXTURE2D(_PlacedGlow);
             TEXTURE2D(_Bloom); SAMPLER(sampler_Bloom);
             TEXTURE2D(_Loose); SAMPLER(sampler_Loose);
+            TEXTURE2D(_LooseHeld); TEXTURE2D(_LooseMultiply); TEXTURE2D(_LooseScreen);
             TEXTURE2D(_Mats); SAMPLER(sampler_Mats);
             TEXTURE2D(_PlacedLead); SAMPLER(sampler_PlacedLead);
             TEXTURE2D(_ShineMask); SAMPLER(sampler_ShineMask);
@@ -475,6 +479,17 @@ Shader "Glasswright/Bench/TableSurface"
                 {
                     float4 lo = SAMPLE_TEXTURE2D_LOD(_Loose, sampler_Loose, ImageUv(d / size), 0);
                     c = c * (1 - lo.a) + lo.rgb;
+                    // D04 · a luz colorida das peças na mão (HTML: lt, multiply dentro do tabuleiro e screen fora) e,
+                    // por cima, as peças na mão.
+                    if (_Silhouette.w > .5)
+                    {
+                        float2 uv = ImageUv(d / size);
+                        c *= SAMPLE_TEXTURE2D_LOD(_LooseMultiply, sampler_Loose, uv, 0).rgb;
+                        float3 sc = SAMPLE_TEXTURE2D_LOD(_LooseScreen, sampler_Loose, uv, 0).rgb;
+                        c = c + sc * (1 - c);
+                        float4 h = SAMPLE_TEXTURE2D_LOD(_LooseHeld, sampler_Loose, uv, 0);
+                        c = c * (1 - h.a) + h.rgb;
+                    }
                 }
 
                 #if !defined(UNITY_COLORSPACE_GAMMA)

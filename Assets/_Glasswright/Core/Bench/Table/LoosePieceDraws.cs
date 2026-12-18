@@ -168,6 +168,25 @@ namespace Glasswright.Core.Bench.Table
         }
 
         private const double LiftShadowAlpha = .55; // HTML: b · ,55 · (1 − ,6C)
+        private const double ShadowDim = .6;
+        private const double ColourReach = 150; // HTML: o2(1 − hypot(w, B) / 150)
+        private const double ColourMin = .01;
+        private const double MultiplyAlpha = .7; // HTML: I ? ,7 : ,5
+        private const double ScreenAlpha = .5;
+        private const double ColourScale = 1.22; // HTML: scale(1,22, 1,22)
+        private static readonly double2 ColourOffset = new double2(9, 16); // HTML: translate(d + 9, m + 16)
+
+        /// <summary>
+        /// D04 · a força da luz colorida da peça na mão em <paramref name="position"/>: 1 dentro do tabuleiro, caindo
+        /// até 0 a 150 px dele, vezes ,55 + ,45 · <paramref name="tableLight"/> (HTML: _desenharPeca, C).
+        /// </summary>
+        public static double ColourLight(double2 position, double tableLight)
+        {
+            var j = TableLayout.Board;
+            var dx = math.max(math.max(j.x - position.x, 0), position.x - (j.x + j.z));
+            var dy = math.max(math.max(j.y - position.y, 0), position.y - (j.y + j.w));
+            return math.saturate(1 - math.sqrt(dx * dx + dy * dy) / ColourReach) * (.55 + .45 * tableLight);
+        }
         private const double LiftGrow = .06; // HTML: scale(1 + ,06K)
         private const double LiftRise = 6; // HTML: m −= 6K
         private static readonly double2 LiftShadowBase = new double2(2, 4); // HTML: translate(d + 2 + 4K, m + 4 + 10K)
@@ -186,11 +205,22 @@ namespace Glasswright.Core.Bench.Table
             var stretch = new double2(1 + piece.Squash, 1 - piece.Squash); // HTML: scale(1 + _ftqSq, 1 − _ftqSq)
             var angle = piece.Angle + piece.Tilt;
             var b = piece.Fade;
+            var c = lit && !piece.Back ? ColourLight(at, piece.TableLight) : 0;
             var shadow = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight,
                 quality, 0);
             into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit,
                 at + LiftShadowBase + LiftShadowRise * k, angle, piece.Back,
-                Grow(box, shadow.Margin / quality), LiftShadowAlpha * b, false, default, scale));
+                Grow(box, shadow.Margin / quality), LiftShadowAlpha * b * (1 - ShadowDim * c), false, default, scale));
+            if (c > ColourMin)
+            {
+                // HTML: lt na posição antes de subir, sem a inclinação, multiply dentro de J e screen fora.
+                var glow = PieceEffectLayout.For(PieceEffect.Glow, sprite.PixelWidth, sprite.PixelHeight, quality, 0);
+                var j = TableLayout.Board;
+                var inside = at.x > j.x && at.x < j.x + j.z && at.y > j.y && at.y < j.y + j.w;
+                into.Add(new LooseDraw(LooseSprite.Glow, LooseArt.Lit, at + ColourOffset, piece.Angle, false,
+                    Grow(box, glow.Margin / quality), b * (inside ? MultiplyAlpha : ScreenAlpha) * c, false, default,
+                    ColourScale, null, inside ? LooseBlend.Multiply : LooseBlend.Screen));
+            }
 
             var pos = at - new double2(0, LiftRise * k);
             if (piece.Back)

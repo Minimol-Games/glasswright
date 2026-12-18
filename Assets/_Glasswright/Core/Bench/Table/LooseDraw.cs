@@ -11,8 +11,10 @@ namespace Glasswright.Core.Bench.Table
     public readonly struct LooseDraw
     {
         public LooseDraw(LooseSprite sprite, LooseArt art, double2 position, double angle, bool mirrored, double4 rect,
-            double alpha, bool additive, SpecularBand band = default, double scale = 1, double2? stretch = null)
+            double alpha, bool additive, SpecularBand band = default, double scale = 1, double2? stretch = null,
+            LooseBlend blend = LooseBlend.Normal)
         {
+            Blend = blend;
             Stretch = stretch ?? new double2(1, 1);
             Scale = scale;
             Sprite = sprite;
@@ -39,6 +41,9 @@ namespace Glasswright.Core.Bench.Table
         /// scale(1 + _ftqSq, 1 − _ftqSq)).
         /// </summary>
         public double2 Stretch { get; }
+
+        /// <summary>D04 · multiply ou screen, na luz colorida da peça erguida (<see cref="LooseSprite.Glow"/>).</summary>
+        public LooseBlend Blend { get; }
 
         /// <summary>A arte do relevo ou do verso; nos outros passos, a acesa.</summary>
         public LooseArt Art { get; }

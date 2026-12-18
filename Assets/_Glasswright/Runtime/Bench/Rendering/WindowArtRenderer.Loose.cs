@@ -16,19 +16,19 @@ namespace Glasswright.Bench.Rendering
     // peça (LoosePieceArt) e a camada das soltas na tela, que o shader TableSurface compõe por cima de tudo.
     public sealed partial class WindowArtRenderer
     {
-        private const int SpritesPass = 0, MixPass = 1, BoxLidPass = 4;
+        private const int SpritesPass = 0, MixPass = 1, BoxLidPass = 4, MultiplyPass = 5, ScreenPass = 6;
         private static readonly int LidId = Shader.PropertyToID("_Lid");
         private static readonly int LidCamId = Shader.PropertyToID("_LidCam");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
-            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7, SourceLiftShadow = 8;
+            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7, SourceLiftShadow = 8, SourceGlow = 9;
 
         // Modo de cada passo da camada (TableSprites, draw.z).
         private const int ModeOver = 0, ModeSpecular = 1, ModeAdd = 2, ModeDirt = 3;
 
-        private static readonly int[] SrcIds = Enumerable.Range(0, 9).Select(i => Shader.PropertyToID("_Src" + i))
+        private static readonly int[] SrcIds = Enumerable.Range(0, 10).Select(i => Shader.PropertyToID("_Src" + i))
             .ToArray();
-        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 9)
+        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 10)
             .Select(i => Shader.PropertyToID("_SrcSize" + i)).ToArray();
         private static readonly int MixLitId = Shader.PropertyToID("_MixLit");
         private static readonly int MixUnlitId = Shader.PropertyToID("_MixUnlit");
@@ -56,10 +56,12 @@ namespace Glasswright.Bench.Rendering
             // D04 · HTML: ct(i.lit), a sombra da peça erguida na mão.
             var liftShadow = RenderPieceEffects(frontLit, glass, pieces, quality, PieceEffect.LiftShadow,
                 out var liftShadowSheet);
-            RenderTexture relief, reliefMixed = null, back;
-            PieceSpriteSheet reliefSheet;
+            RenderTexture relief, reliefMixed = null, back, glow = null;
+            PieceSpriteSheet reliefSheet, glowSheet = null;
             if (lit)
             {
+                // D04 · HTML: lt(i.lit), a luz colorida da peça erguida (só com a mesa acesa).
+                glow = RenderPieceEffects(frontLit, glass, pieces, quality, PieceEffect.Glow, out glowSheet);
                 relief = RenderPieceEffects(frontLit, glass, pieces, quality, PieceEffect.Relief, out reliefSheet);
                 var mixed = RenderMix(frontLit, frontUnlit);
                 try
@@ -81,7 +83,7 @@ namespace Glasswright.Bench.Rendering
             var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
             var meshes = pieces.Select(p => Triangulator.Triangulate(p.Polygons)).ToList();
             return new LoosePieceArt(lit, quality, k, frontLit, frontUnlit, shadow, shadowSheet, thickness, thicknessSheet, relief,
-                reliefMixed, reliefSheet, back, meshes, liftShadow, liftShadowSheet);
+                reliefMixed, reliefSheet, back, meshes, liftShadow, liftShadowSheet, glow, glowSheet);
         }
 
         /// <summary>
@@ -90,10 +92,15 @@ namespace Glasswright.Bench.Rendering
         /// (de baixo para cima), vistas pela câmera (<paramref name="zoom"/>, <paramref name="camX"/>,
         /// <paramref name="camY"/>). <paramref name="centers"/> é o centro de cada peça no desenho. As tiras de chumbo
         /// soltas (<see cref="LoosePiece.IsLead"/>) saem da folha de <paramref name="lead"/>.
+        /// D04 · com <paramref name="heldTarget"/>, as peças na mão vão para ela (a sombra erguida fica em
+        /// <paramref name="target"/>), e a luz colorida delas vai para <paramref name="multiplyTarget"/> (o fator do
+        /// multiply, 1 onde não há luz) e <paramref name="screenTarget"/> (o screen, 0 onde não há): quem compõe põe a
+        /// luz entre as duas camadas (HTML: a sombra, a luz e a peça, nessa ordem). Sem elas, a luz não é desenhada.
         /// </summary>
         public void RenderLooseLayer(RenderTexture target, LoosePieceArt art, StainedGlass glass,
             IReadOnlyList<CutPiece> pieces, IReadOnlyList<double2> centers, IReadOnlyList<LoosePiece> loose,
-            double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null, double lidOpen = 1)
+            double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null, double lidOpen = 1,
+            RenderTexture heldTarget = null, RenderTexture multiplyTarget = null, RenderTexture screenTarget = null)
         {
             if (_sprites == null) throw new InvalidOperationException("WindowArtStyle sem o shader das peças soltas.");
             var s = PieceSpriteLayout.BoardScale(glass);
@@ -101,7 +108,11 @@ namespace Glasswright.Bench.Rendering
             var camera = new SpecularBand.Camera(zoom, camX, camY);
             // HTML: desenhar, as soltas paradas, a tampa da caixa de vidros e por fim as que estão na mão (arrastando).
             var resting = new LooseMesh(zoom, camX, camY, pixelRatio);
+            var heldUnder = new LooseMesh(zoom, camX, camY, pixelRatio); // D04 · as sombras erguidas
             var held = new LooseMesh(zoom, camX, camY, pixelRatio);
+            var multiply = new LooseMesh(zoom, camX, camY, pixelRatio);
+            var screen = new LooseMesh(zoom, camX, camY, pixelRatio);
+            var lights = heldTarget != null && multiplyTarget != null && screenTarget != null && art.Glow != null;
             var draws = new List<LooseDraw>(8);
             var masks = new List<DirtMask>();
             foreach (var piece in loose)
@@ -129,8 +140,13 @@ namespace Glasswright.Bench.Rendering
                             mesh.Quad(d, SlotOf(art.ShadowSheet, i, PieceEffect.LooseShadow, sprite, q, s), SourceShadow);
                             break;
                         case LooseSprite.LiftShadow:
-                            mesh.Quad(d, SlotOf(art.LiftShadowSheet, i, PieceEffect.LiftShadow, sprite, q, s),
+                            heldUnder.Quad(d, SlotOf(art.LiftShadowSheet, i, PieceEffect.LiftShadow, sprite, q, s),
                                 SourceLiftShadow);
+                            break;
+                        case LooseSprite.Glow:
+                            if (!lights) break;
+                            (d.Blend == LooseBlend.Multiply ? multiply : screen).Quad(d,
+                                SlotOf(art.GlowSheet, i, PieceEffect.Glow, sprite, q, s), SourceGlow);
                             break;
                         case LooseSprite.Thickness:
                             mesh.Quad(d, SlotOf(art.ThicknessSheet, i, PieceEffect.Thickness, sprite, q, s),
@@ -158,7 +174,10 @@ namespace Glasswright.Bench.Rendering
             }
 
             var built = resting.Build();
+            var builtUnder = heldUnder.Build();
             var builtHeld = held.Build();
+            var builtMultiply = multiply.Build();
+            var builtScreen = screen.Build();
             var lid = lidOpen < 1;
             Mesh lidQuad = null;
             if (lid)
@@ -192,6 +211,9 @@ namespace Glasswright.Bench.Rendering
                 cmd.SetGlobalTexture(SrcIds[SourceLiftShadow], art.LiftShadow);
                 cmd.SetGlobalVector(SrcSizeIds[SourceLiftShadow],
                     new Vector4(art.LiftShadow.width, art.LiftShadow.height));
+                var glow = art.Glow != null ? art.Glow : art.LiftShadow;
+                cmd.SetGlobalTexture(SrcIds[SourceGlow], glow);
+                cmd.SetGlobalVector(SrcSizeIds[SourceGlow], new Vector4(glow.width, glow.height));
                 BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
                 var unlit = art.FrontUnlit != null ? art.FrontUnlit : art.FrontLit;
                 cmd.SetGlobalTexture(SrcIds[SourceFrontUnlit], unlit);
@@ -199,8 +221,37 @@ namespace Glasswright.Bench.Rendering
                 if (dirtMask != null) cmd.SetGlobalTexture(DirtMaskId, dirtMask);
                 if (built.vertexCount > 0) cmd.DrawMesh(built, Matrix4x4.identity, _sprites, 0, SpritesPass);
                 if (lid) cmd.DrawMesh(lidQuad, Matrix4x4.identity, _sprites, 0, BoxLidPass, _props);
-                if (builtHeld.vertexCount > 0) cmd.DrawMesh(builtHeld, Matrix4x4.identity, _sprites, 0, SpritesPass);
-                Resolve(cmd, msaa, target);
+                if (builtUnder.vertexCount > 0) cmd.DrawMesh(builtUnder, Matrix4x4.identity, _sprites, 0, SpritesPass);
+                if (heldTarget == null)
+                {
+                    if (builtHeld.vertexCount > 0)
+                        cmd.DrawMesh(builtHeld, Matrix4x4.identity, _sprites, 0, SpritesPass);
+                    Resolve(cmd, msaa, target);
+                }
+                else
+                {
+                    Resolve(cmd, msaa, target);
+                    // D04 · as peças na mão na camada de cima, e a luz colorida delas nas duas do meio.
+                    cmd.SetRenderTarget(msaa);
+                    cmd.ClearRenderTarget(false, true, Color.clear);
+                    if (builtHeld.vertexCount > 0)
+                        cmd.DrawMesh(builtHeld, Matrix4x4.identity, _sprites, 0, SpritesPass);
+                    Resolve(cmd, msaa, heldTarget);
+                    if (multiplyTarget != null)
+                    {
+                        cmd.SetRenderTarget(multiplyTarget);
+                        cmd.ClearRenderTarget(false, true, Color.white);
+                        if (builtMultiply.vertexCount > 0)
+                            cmd.DrawMesh(builtMultiply, Matrix4x4.identity, _sprites, 0, MultiplyPass);
+                    }
+                    if (screenTarget != null)
+                    {
+                        cmd.SetRenderTarget(screenTarget);
+                        cmd.ClearRenderTarget(false, true, Color.clear);
+                        if (builtScreen.vertexCount > 0)
+                            cmd.DrawMesh(builtScreen, Matrix4x4.identity, _sprites, 0, ScreenPass);
+                    }
+                }
                 Graphics.ExecuteCommandBuffer(cmd);
             }
             finally
@@ -208,6 +259,9 @@ namespace Glasswright.Bench.Rendering
                 cmd.Release();
                 DestroyObject(built);
                 DestroyObject(builtHeld);
+                DestroyObject(builtUnder);
+                DestroyObject(builtMultiply);
+                DestroyObject(builtScreen);
                 if (lidQuad != null) DestroyObject(lidQuad);
                 if (dirtMask != null) DestroyObject(dirtMask);
                 RenderTexture.ReleaseTemporary(msaa);
