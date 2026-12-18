@@ -14,8 +14,9 @@ namespace Glasswright.Core.Bench.Table
             double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1, bool placed = false,
             double dirtFade = 1, double lift = 0, double tilt = 0, double hover = 0, double2 offset = default,
             double squash = 0, double? light = null, double pulse = 0,
-            double tableLight = 0, double bounce = 1)
+            double tableLight = 0, double bounce = 1, double lightUp = 0)
         {
+            LightUp = lightUp;
             Bounce = bounce;
             TableLight = tableLight;
             Light = light;
@@ -99,6 +100,12 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D04 · a escala do quique da encaixada que assenta (HTML: g, 1 − ,02 · sen(π · t)).</summary>
         public double Bounce { get; }
+
+        /// <summary>
+        /// D04 · o acender do encaixe (HTML: fx acende, a · (1 − r)²): com alfa acima de 0, a peça é só a arte acesa
+        /// somada no alvo, por cima.
+        /// </summary>
+        public double LightUp { get; }
 
         /// <summary>D04 · o aperto da peça recém-pega (HTML: _ftqSq).</summary>
         public double Squash { get; }

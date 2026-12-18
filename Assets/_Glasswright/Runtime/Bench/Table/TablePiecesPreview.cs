@@ -1100,8 +1100,8 @@ namespace Glasswright.Bench.Table
                 var lit = _table.AdvancePieceLight(Time.deltaTime);
                 var settling = _table.AdvanceSettle(Time.deltaTime);
                 // D04 · HTML: atualizar, fx.t += dt (o contorno, o clarão e o acender do encaixe).
-                _table.AdvanceSnapEffects(Time.deltaTime);
-                if (lifted || hovered || lit || settling) Sync();
+                var effects = _table.AdvanceSnapEffects(Time.deltaTime);
+                if (lifted || hovered || lit || settling || effects) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1985,7 +1985,17 @@ namespace Glasswright.Bench.Table
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
                     _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash,
-                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p), _table.Light))));
+                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p), _table.Light)))
+                .Concat(LightUps()));
+        }
+
+        // D04 · HTML: _desenharFx acende, depois de todas as peças: a arte acesa somada no alvo das que acendem.
+        private IEnumerable<LoosePiece> LightUps()
+        {
+            foreach (var e in _table.Effects)
+                if (e.Kind == SnapEffectKind.Light && e.Started && !e.Piece.OffTable)
+                    yield return new LoosePiece(e.Piece.Shape.SourceIndex, e.Piece.Target, 0, false, e.Piece.IsLead,
+                        placed: true, lightUp: e.LightAlpha);
         }
 
         // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.

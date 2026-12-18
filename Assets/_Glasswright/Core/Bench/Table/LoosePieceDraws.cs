@@ -72,6 +72,13 @@ namespace Glasswright.Core.Bench.Table
             var pos = piece.Position + piece.Offset;
             var angle = piece.Angle;
             var b = piece.Fade; // HTML: _desenharPeca, globalAlpha = b em todos os passos
+            // D04 · HTML: _desenharFx acende: lighter, globalAlpha = a · (1 − r)², drawImage(cv.lit) no alvo, sem giro.
+            if (piece.LightUp > 0)
+            {
+                into.Add(new LooseDraw(piece.IsLead ? LooseSprite.Lead : LooseSprite.Front, LooseArt.Lit,
+                    piece.Position, 0, false, box, piece.LightUp, true));
+                return;
+            }
             // D03 · HTML: _desenharPeca da enc: no alvo, sem giro, verso nem gwRelPeca/cvSolta/gwBrilho; a arte acesa
             // (ftq_imgPeca dá a acesa à enc) ou a apagada, a sujeira e o brilho da recém-limpa.
             // D04 · HTML: a encaixada que assenta vai do ponto do encaixe ao alvo, girando à volta inteira, e quica
