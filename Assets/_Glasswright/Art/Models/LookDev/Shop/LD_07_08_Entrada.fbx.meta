@@ -1,0 +1,436 @@
+fileFormatVersion: 2
+guid: 8ad2f22cb3764cc4ea4e07f536d3ae37
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW Nogueira \u2022 Madeira"
+    second: {fileID: 2100000, guid: e39c7e74961bd7f4e9e0725197cb0c27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 A\xE7afr\xE3o \u2022 Vitral"
+    second: {fileID: 2100000, guid: e26a258a6cee32145a197ffa5b097c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Champanhe \u2022 Vitral"
+    second: {fileID: 2100000, guid: ededbe81d9e4e7c49aada0c2e8c7319a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Cobre rubi \u2022 Vitral"
+    second: {fileID: 2100000, guid: aecce765ffd22bc41b009d0bde9adf54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Folha \u2022 Vitral"
+    second: {fileID: 2100000, guid: cdd8b3d4b35976d4198415f64a9d6710, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Mel de urze \u2022 Vitral"
+    second: {fileID: 2100000, guid: b33953573516bf043adcc3c9bfa85b56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Opala \u2022 Vitral"
+    second: {fileID: 2100000, guid: aaf1b527c9b54b045a4313f1db61c708, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Rubi \u2022 Vitral"
+    second: {fileID: 2100000, guid: ad47e783753cf344db2d01f0274dda6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 S\xE1lvia clara \u2022 Vitral"
+    second: {fileID: 2100000, guid: 8c3d312ad2792f14c8951eb0837164e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW V \u2022 Vinho tinto \u2022 Vitral"
+    second: {fileID: 2100000, guid: 27f4435ef8b3fa64c8ab0d29d3921360, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 GW \u2022 Vidra\xE7a artesanal \u2022 Vidro"
+    second: {fileID: 2100000, guid: c4abb532c8eade44b96e469661662606, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Castanha dourada \u2022 Madeira"
+    second: {fileID: 2100000, guid: 3bd4aa431cdd174478ded22cf04638de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Madeira de p\xE9 \u2022 Vertical"
+    second: {fileID: 2100000, guid: b8ff13b62f728f841a45207f9ce0a8db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Marfim antigo \u2022 Madeira"
+    second: {fileID: 2100000, guid: 0809145aff8f8684d9c0aba3c2720545, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Marfim antigo \u2022 Vertical"
+    second: {fileID: 2100000, guid: b813748fc120e8f47b17cfe2c6930768, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Areia
+    second: {fileID: 2100000, guid: ad2b6e81fc6857d4397c4adeaa5b1f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Bronze
+    second: {fileID: 2100000, guid: b8d7f2c443c7a074ab574580d9b0681c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Esmalte
+    second: {fileID: 2100000, guid: f0ccd744a8c2ef44194930d71a26b5de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Ferro escurecido
+    second: {fileID: 2100000, guid: 46bf7c8204559db48ad14759fbf53397, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Lat\xE3o"
+    second: {fileID: 2100000, guid: 680c979e5037cce418d985683f6024b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Liga de chumbo
+    second: {fileID: 2100000, guid: a17682cc4aa185643b5b6e8c85f42754, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Marfim
+    second: {fileID: 2100000, guid: fbe5f255e2ab1f849b74c6780078d887, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Marfim claro
+    second: {fileID: 2100000, guid: 7a4d98aec80a05d4ca5478f326e9a879, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Mel
+    second: {fileID: 2100000, guid: 5e42aa4aa37d93c40aed47ffd6ab70bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Nogueira
+    second: {fileID: 2100000, guid: 4c6b1fa6548f67244b91460bfef50b68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Ouro velho
+    second: {fileID: 2100000, guid: 3bb1b89cb1e4eb44da94a5d4134130b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Sino
+    second: {fileID: 2100000, guid: c1e01c404bfefe3489359ca6c26dc40c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Tinta
+    second: {fileID: 2100000, guid: 16e2ebd51d23d894b9821e7342573960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW \xCDndigo"
+    second: {fileID: 2100000, guid: f992ab8bea214f94fa4e2a50d6021e4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_Nogueira_Madeira
+    second: {fileID: 2100000, guid: e39c7e74961bd7f4e9e0725197cb0c27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Acafrao_Vitral
+    second: {fileID: 2100000, guid: e26a258a6cee32145a197ffa5b097c77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Champanhe_Vitral
+    second: {fileID: 2100000, guid: ededbe81d9e4e7c49aada0c2e8c7319a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Cobre_rubi_Vitral
+    second: {fileID: 2100000, guid: aecce765ffd22bc41b009d0bde9adf54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Folha_Vitral
+    second: {fileID: 2100000, guid: cdd8b3d4b35976d4198415f64a9d6710, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Mel_de_urze_Vitral
+    second: {fileID: 2100000, guid: b33953573516bf043adcc3c9bfa85b56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Opala_Vitral
+    second: {fileID: 2100000, guid: aaf1b527c9b54b045a4313f1db61c708, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Rubi_Vitral
+    second: {fileID: 2100000, guid: ad47e783753cf344db2d01f0274dda6e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Salvia_clara_Vitral
+    second: {fileID: 2100000, guid: 8c3d312ad2792f14c8951eb0837164e0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_V_Vinho_tinto_Vitral
+    second: {fileID: 2100000, guid: 27f4435ef8b3fa64c8ab0d29d3921360, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_GW_Vidraca_artesanal_Vidro
+    second: {fileID: 2100000, guid: c4abb532c8eade44b96e469661662606, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Castanha_dourada_Madeira
+    second: {fileID: 2100000, guid: 3bd4aa431cdd174478ded22cf04638de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Madeira_de_pe_Vertical
+    second: {fileID: 2100000, guid: b8ff13b62f728f841a45207f9ce0a8db, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Marfim_antigo_Madeira
+    second: {fileID: 2100000, guid: 0809145aff8f8684d9c0aba3c2720545, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Marfim_antigo_Vertical
+    second: {fileID: 2100000, guid: b813748fc120e8f47b17cfe2c6930768, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Areia
+    second: {fileID: 2100000, guid: ad2b6e81fc6857d4397c4adeaa5b1f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Bronze
+    second: {fileID: 2100000, guid: b8d7f2c443c7a074ab574580d9b0681c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Esmalte
+    second: {fileID: 2100000, guid: f0ccd744a8c2ef44194930d71a26b5de, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Ferro_escurecido
+    second: {fileID: 2100000, guid: 46bf7c8204559db48ad14759fbf53397, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Indigo
+    second: {fileID: 2100000, guid: f992ab8bea214f94fa4e2a50d6021e4a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Latao
+    second: {fileID: 2100000, guid: 680c979e5037cce418d985683f6024b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Liga_de_chumbo
+    second: {fileID: 2100000, guid: a17682cc4aa185643b5b6e8c85f42754, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Marfim
+    second: {fileID: 2100000, guid: fbe5f255e2ab1f849b74c6780078d887, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Marfim_claro
+    second: {fileID: 2100000, guid: 7a4d98aec80a05d4ca5478f326e9a879, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Mel
+    second: {fileID: 2100000, guid: 5e42aa4aa37d93c40aed47ffd6ab70bb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Nogueira
+    second: {fileID: 2100000, guid: 4c6b1fa6548f67244b91460bfef50b68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Ouro_velho
+    second: {fileID: 2100000, guid: 3bb1b89cb1e4eb44da94a5d4134130b0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Sino
+    second: {fileID: 2100000, guid: c1e01c404bfefe3489359ca6c26dc40c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Tinta
+    second: {fileID: 2100000, guid: 16e2ebd51d23d894b9821e7342573960, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Madeira_exposta
+    second: {fileID: 2100000, guid: 981fcc7fc25b63746bf545c8589a57ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Marfim_antigo
+    second: {fileID: 2100000, guid: f2d0af65c15ca3649a1e4092c32a0e27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Reflexo_de_palha
+    second: {fileID: 2100000, guid: b1d0d908e67789e4583f65bd2f91df9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Madeira exposta"
+    second: {fileID: 2100000, guid: 981fcc7fc25b63746bf545c8589a57ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Marfim antigo"
+    second: {fileID: 2100000, guid: f2d0af65c15ca3649a1e4092c32a0e27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Reflexo de palha"
+    second: {fileID: 2100000, guid: b1d0d908e67789e4583f65bd2f91df9c, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

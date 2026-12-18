@@ -1,0 +1,88 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GW_GW_Jardim4
+  m_Shader: {fileID: 4800000, guid: 844b5a56c45993a4a9d58fb961dd11a4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushDry:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushNormal:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushWet:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HeightRamp:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RampTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseMode: 0
+    - _Cull: 0
+    - _Emis: 2.67
+    - _EmisMode: 1
+    - _GOn: 0
+    - _Garden: 1
+    - _HPOn: 1
+    - _HPPatina: 0.41
+    - _HPRealce: 0.26
+    - _HeightFac: 0
+    - _HeightOn: 0
+    - _ImgRamp: 0
+    - _MelOn: 0
+    - _Metal: 0
+    - _NoiseCoord: 0
+    - _OcreVertex: 0
+    - _Rough: 0.9
+    - _Spec: 0.24
+    m_Colors:
+    - _BaseColor: {r: 0.9776915, g: 0.8860039, b: 0.68721706, a: 1}
+    - _BaseTint: {r: 1, g: 1, b: 1, a: 1}
+    - _EmisColor: {r: 0.9776915, g: 0.8860039, b: 0.68721706, a: 1}
+    - _FlatColor: {r: 0.9776915, g: 0.8860039, b: 0.68721706, a: 1}
+    - _G1: {r: 0.8, g: 0.93, b: 1, a: 0.18}
+    - _G2: {r: 0, g: 1, b: 0.6, a: 0.5}
+    - _G3: {r: 14, g: 0, b: 0.2, a: 0.6}
+    - _G4: {r: 0.5, g: 0.8, b: 0.5, a: 0.58}
+    - _G5: {r: 0.34, g: 0.37, b: 0, a: 0}
+    - _HPTinta: {r: 0.41002083, g: 1, b: 0.12835401, a: 1}
+    - _HPVeio: {r: 3.5, g: 4, b: 2.7, a: 0}
+    - _MelColor: {r: 0, g: 0, b: 0, a: 1}
+    - _MelT: {r: 0.475, g: 0.965, b: 0, a: 0}
+    - _NoiseParams: {r: 2, g: 0.5, b: 2, a: 0}
+    - _NoiseScale: {r: 1, g: 1, b: 1, a: 0}
+    - _RoughMR: {r: 0.5, g: 0.5, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

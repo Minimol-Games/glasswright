@@ -1,0 +1,326 @@
+fileFormatVersion: 2
+guid: ab04acb058c569f4f87ff30d12a864f8
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Areia
+    second: {fileID: 2100000, guid: ad2b6e81fc6857d4397c4adeaa5b1f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Argila
+    second: {fileID: 2100000, guid: cca32843c49429847bd2d86df605dd08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Bronze
+    second: {fileID: 2100000, guid: b8d7f2c443c7a074ab574580d9b0681c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Lat\xE3o"
+    second: {fileID: 2100000, guid: 680c979e5037cce418d985683f6024b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Nogueira
+    second: {fileID: 2100000, guid: 4c6b1fa6548f67244b91460bfef50b68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Papel
+    second: {fileID: 2100000, guid: 39742bf4bca8f0342bd2f14d707887da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Pinho \u2022 vertical"
+    second: {fileID: 2100000, guid: 1416a9c24cd74624c8ae319ef303076d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW \xD3xido"
+    second: {fileID: 2100000, guid: 53ff1e6ca80cdb3428ae5e6e97bd6629, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Areia
+    second: {fileID: 2100000, guid: ad2b6e81fc6857d4397c4adeaa5b1f79, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Argila
+    second: {fileID: 2100000, guid: cca32843c49429847bd2d86df605dd08, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Bronze
+    second: {fileID: 2100000, guid: b8d7f2c443c7a074ab574580d9b0681c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Latao
+    second: {fileID: 2100000, guid: 680c979e5037cce418d985683f6024b1, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Nogueira
+    second: {fileID: 2100000, guid: 4c6b1fa6548f67244b91460bfef50b68, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Oxido
+    second: {fileID: 2100000, guid: 53ff1e6ca80cdb3428ae5e6e97bd6629, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Papel
+    second: {fileID: 2100000, guid: 39742bf4bca8f0342bd2f14d707887da, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Pinho_vertical
+    second: {fileID: 2100000, guid: 1416a9c24cd74624c8ae319ef303076d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Engobe_areia
+    second: {fileID: 2100000, guid: bf9acdb19b7baa5408335b795009db84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Esmalte_petroleo
+    second: {fileID: 2100000, guid: 791f68ee021b0d44e98d7272e6bdec27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_0
+    second: {fileID: 2100000, guid: 2dbb480890ab46b4795f2dbb7cbf0370, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_1
+    second: {fileID: 2100000, guid: eab26a6f91b063143945914bf03ae34d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_2
+    second: {fileID: 2100000, guid: 42c20eae105dbe74face65c9352812e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_3
+    second: {fileID: 2100000, guid: 4c9f044afdae17c4e896dcd8f7da4dcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_4
+    second: {fileID: 2100000, guid: dd2a049a616b3bf40b8696841c8a14bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_5
+    second: {fileID: 2100000, guid: 23c74ba689a30eb489c79d6a44bde72a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Folha_6
+    second: {fileID: 2100000, guid: 36f101a6bdea9444e96cadd9227034b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_La_Rosacea
+    second: {fileID: 2100000, guid: 466c6300b52938446baae43210c08cb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_La_Soleira
+    second: {fileID: 2100000, guid: d5243120425d1844d8092808207b7018, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Telha_barro
+    second: {fileID: 2100000, guid: c484d89275e037245be197359d1228e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Terra_sombra
+    second: {fileID: 2100000, guid: e7b3f3607f1ca374ba0d1387e91e0328, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Engobe \u2022 areia"
+    second: {fileID: 2100000, guid: bf9acdb19b7baa5408335b795009db84, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Esmalte \u2022 petr\xF3leo"
+    second: {fileID: 2100000, guid: 791f68ee021b0d44e98d7272e6bdec27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 0"
+    second: {fileID: 2100000, guid: 2dbb480890ab46b4795f2dbb7cbf0370, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 1"
+    second: {fileID: 2100000, guid: eab26a6f91b063143945914bf03ae34d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 2"
+    second: {fileID: 2100000, guid: 42c20eae105dbe74face65c9352812e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 3"
+    second: {fileID: 2100000, guid: 4c9f044afdae17c4e896dcd8f7da4dcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 4"
+    second: {fileID: 2100000, guid: dd2a049a616b3bf40b8696841c8a14bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 5"
+    second: {fileID: 2100000, guid: 23c74ba689a30eb489c79d6a44bde72a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Folha \u2022 6"
+    second: {fileID: 2100000, guid: 36f101a6bdea9444e96cadd9227034b3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 L\xE3 \u2022 Ros\xE1cea"
+    second: {fileID: 2100000, guid: 466c6300b52938446baae43210c08cb5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 L\xE3 \u2022 Soleira"
+    second: {fileID: 2100000, guid: d5243120425d1844d8092808207b7018, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Telha \u2022 barro"
+    second: {fileID: 2100000, guid: c484d89275e037245be197359d1228e2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Terra \u2022 sombra"
+    second: {fileID: 2100000, guid: e7b3f3607f1ca374ba0d1387e91e0328, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

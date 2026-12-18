@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="PellBalloon.uss" />
+    <ui:VisualElement name="raiz" class="gw-balao-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="balao" class="gw-balao">
+            <ui:Label name="texto" class="gw-balao-texto" text="Toc, toc!" />
+            <ui:VisualElement name="ponta" class="gw-balao-ponta" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

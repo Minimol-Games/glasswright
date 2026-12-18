@@ -1,0 +1,16 @@
+/* M06.5 · balão de papel do Sr. Pell (estudo): papel marfim, contorno sépia, ponta para o personagem. */
+.gw-balao-raiz { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.gw-balao {
+    position: absolute; display: none;
+    max-width: 420px; padding: 14px 22px 16px 22px;
+    background-color: rgb(244, 234, 212);
+    border-width: 2px; border-color: rgb(110, 78, 46);
+    border-radius: 14px;
+}
+.gw-balao-texto { font-size: 30px; color: rgb(58, 40, 24); white-space: normal; -unity-text-align: middle-center; }
+.gw-balao-ponta {
+    position: absolute; left: 50%; bottom: -11px; width: 18px; height: 18px; margin-left: -9px;
+    background-color: rgb(244, 234, 212);
+    border-right-width: 2px; border-bottom-width: 2px; border-color: rgb(110, 78, 46);
+    rotate: 45deg;
+}

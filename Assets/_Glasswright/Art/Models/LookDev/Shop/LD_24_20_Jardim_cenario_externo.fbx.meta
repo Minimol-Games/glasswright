@@ -1,0 +1,296 @@
+fileFormatVersion: 2
+guid: 4748178944000be43b010997eb7f7c59
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Ard\xF3sia"
+    second: {fileID: 2100000, guid: a49baa682ee870642bb3d7dd59c75d9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Azul n\xE9voa"
+    second: {fileID: 2100000, guid: fe3028804c0265048becdeba585334c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Cal
+    second: {fileID: 2100000, guid: 79c5f6aedc7fcff458c85de4f605fd98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "GW Cal\xE7ada"
+    second: {fileID: 2100000, guid: dab681825ba1b39468ea643949b9fef3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Casca
+    second: {fileID: 2100000, guid: bc8c7f1ad40326c4a923a9dc76c70176, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Fachada distante
+    second: {fileID: 2100000, guid: 01429ac1a03551947ac6178fa5d3b08b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim0
+    second: {fileID: 2100000, guid: a40cee74c1d6a4a44aee3d8769de3df7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim1
+    second: {fileID: 2100000, guid: 33c39cc5d82c5a14c94c097caf03677d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim2
+    second: {fileID: 2100000, guid: 66e76500895ac9844892ea2ee67a60d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim3
+    second: {fileID: 2100000, guid: 965704173113567458934d993fb1fc0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim4
+    second: {fileID: 2100000, guid: cbb2da9e2dec99346ad8cdd7d0b285f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim5
+    second: {fileID: 2100000, guid: e4a75e61de09def4ebe361afb5ede84e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Jardim6
+    second: {fileID: 2100000, guid: 8394458a85f784247889b35f3ec79ac3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Madeira clara
+    second: {fileID: 2100000, guid: 0010234a4d6b57e4695450f60126c55e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Musgo fora
+    second: {fileID: 2100000, guid: 041b00bfc8b62de4791b978d87c51e57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Sombra azul
+    second: {fileID: 2100000, guid: ba424b4240ea9b44a966b7b31b13ba24, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Vidro0
+    second: {fileID: 2100000, guid: 39ecc8b18aeb1964fb73cd453bde4011, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Vidro4
+    second: {fileID: 2100000, guid: 7461e394ace5ed245bdc916d3aab500e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Ardosia
+    second: {fileID: 2100000, guid: a49baa682ee870642bb3d7dd59c75d9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Azul_nevoa
+    second: {fileID: 2100000, guid: fe3028804c0265048becdeba585334c8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Cal
+    second: {fileID: 2100000, guid: 79c5f6aedc7fcff458c85de4f605fd98, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Calcada
+    second: {fileID: 2100000, guid: dab681825ba1b39468ea643949b9fef3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Casca
+    second: {fileID: 2100000, guid: bc8c7f1ad40326c4a923a9dc76c70176, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Fachada_distante
+    second: {fileID: 2100000, guid: 01429ac1a03551947ac6178fa5d3b08b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim0
+    second: {fileID: 2100000, guid: a40cee74c1d6a4a44aee3d8769de3df7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim1
+    second: {fileID: 2100000, guid: 33c39cc5d82c5a14c94c097caf03677d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim2
+    second: {fileID: 2100000, guid: 66e76500895ac9844892ea2ee67a60d6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim3
+    second: {fileID: 2100000, guid: 965704173113567458934d993fb1fc0b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim4
+    second: {fileID: 2100000, guid: cbb2da9e2dec99346ad8cdd7d0b285f7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim5
+    second: {fileID: 2100000, guid: e4a75e61de09def4ebe361afb5ede84e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Jardim6
+    second: {fileID: 2100000, guid: 8394458a85f784247889b35f3ec79ac3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Madeira_clara
+    second: {fileID: 2100000, guid: 0010234a4d6b57e4695450f60126c55e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Musgo_fora
+    second: {fileID: 2100000, guid: 041b00bfc8b62de4791b978d87c51e57, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Sombra_azul
+    second: {fileID: 2100000, guid: ba424b4240ea9b44a966b7b31b13ba24, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Vidro0
+    second: {fileID: 2100000, guid: 39ecc8b18aeb1964fb73cd453bde4011, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Vidro4
+    second: {fileID: 2100000, guid: 7461e394ace5ed245bdc916d3aab500e, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

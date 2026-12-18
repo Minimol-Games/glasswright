@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: GW_G11_OF_Nogueira_acetinada_Madeira_001
+  m_Shader: {fileID: 4800000, guid: 844b5a56c45993a4a9d58fb961dd11a4, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 1
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushDry:
+        m_Texture: {fileID: 2800000, guid: 944ebefc710f6b441925e10c96c0421a, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushNormal:
+        m_Texture: {fileID: 2800000, guid: 521f2d72c4545324ca0372503741266f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BrushWet:
+        m_Texture: {fileID: 2800000, guid: b24fcde58b9b3ab4caeacb3b3f4b8469, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HeightRamp:
+        m_Texture: {fileID: 2800000, guid: 77c9d49d0c3cd214caf2e7b60628dabd, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RampTex:
+        m_Texture: {fileID: 2800000, guid: 26a1f1540cf32e14b9466303307ab701, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _BaseMode: 1
+    - _Cull: 0
+    - _Emis: 0.045
+    - _EmisMode: 0
+    - _GOn: 1
+    - _HPOn: 1
+    - _HPPatina: 0.25
+    - _HPRealce: 0.47
+    - _HeightFac: 0.68
+    - _HeightOn: 1
+    - _ImgRamp: 0
+    - _MelOn: 0
+    - _Metal: 0
+    - _NoiseCoord: 1
+    - _Rough: 0.67
+    - _Spec: 0.21
+    m_Colors:
+    - _BaseColor: {r: 0.5, g: 0.5, b: 0.5, a: 1}
+    - _BaseTint: {r: 1, g: 1, b: 1, a: 1}
+    - _EmisColor: {r: 1, g: 1, b: 1, a: 1}
+    - _FlatColor: {r: 0.4860996, g: 0.29295692, b: 0.19641906, a: 1}
+    - _G1: {r: 0.8, g: 0.93, b: 2.36, a: 0.31}
+    - _G2: {r: 88, g: 0.86, b: 0.61, a: 0.48}
+    - _G3: {r: 14, g: 0, b: 0.23, a: 0.66}
+    - _G4: {r: 0.48, g: 0.85, b: 0.57, a: 0.58}
+    - _G5: {r: 0.34, g: 1, b: 0, a: 0}
+    - _HPTinta: {r: 0.67263293, g: 1, b: 0.27840924, a: 1}
+    - _HPVeio: {r: 1.35, g: 6, b: 7, a: 0}
+    - _MelColor: {r: 0, g: 0, b: 0, a: 1}
+    - _MelT: {r: 0.475, g: 0.965, b: 0, a: 0}
+    - _NoiseParams: {r: 0.62, g: 0.5, b: 2, a: 0.32}
+    - _NoiseScale: {r: 1.35, g: 6, b: 7, a: 0}
+    - _RoughMR: {r: 0.5, g: 0.5, b: 0, a: 0}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

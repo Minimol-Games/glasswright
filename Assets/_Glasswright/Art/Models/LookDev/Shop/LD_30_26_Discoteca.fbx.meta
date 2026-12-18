@@ -1,0 +1,456 @@
+fileFormatVersion: 2
+guid: b808d84bee71412429aa056acf92282c
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Marfim antigo \u2022 Madeira.001"
+    second: {fileID: 2100000, guid: a4213f35a1e2d2a49961c373fd6f7973, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Marfim antigo \u2022 Vertical.001"
+    second: {fileID: 2100000, guid: 90d944f2eba2158458c4729595f23377, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "G11 \u2022 OF \u2022 Nogueira acetinada \u2022 Madeira.001"
+    second: {fileID: 2100000, guid: 089e030e46a45f048a7fa87585cb9fe0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: GW Kraft
+    second: {fileID: 2100000, guid: 305d6abaaec8ac54599bf594eecf5f90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Argila _ wood 62"
+    second: {fileID: 2100000, guid: 697d0b0fce482d84a936158a284016a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Bronze _ metal 51"
+    second: {fileID: 2100000, guid: 4309e4affe3cbd241829f6062d2a2ec0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Capa \u2022 a\xE7afr\xE3o _ card 43"
+    second: {fileID: 2100000, guid: bd9290e52605ae74fb5ba4f6a7e860ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Capa \u2022 a\xE7afr\xE3o _ card 88"
+    second: {fileID: 2100000, guid: 3d9457fe6d0506d44aec291e58c244d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Capa \u2022 jade _ card 43"
+    second: {fileID: 2100000, guid: 7e645dc85f697c9438fa38f9a0bcad30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Capa \u2022 jade _ card 88"
+    second: {fileID: 2100000, guid: 8d0bb78d358991c479bd41896fe0ebc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Ferro escurecido _ metal 51"
+    second: {fileID: 2100000, guid: 7295997d1d18cf2408b6b8429e0291c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Goma-laca _ ink 88"
+    second: {fileID: 2100000, guid: e467622b68d068a4abde6cd4fae758eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Lat\xE3o _ metal 51"
+    second: {fileID: 2100000, guid: 7f6ef385695d55e4ba16df6a107ede13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim _ back 8"
+    second: {fileID: 2100000, guid: 8ec2b269eb91a184dad1f72c2a6ad0b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim _ ivory 35"
+    second: {fileID: 2100000, guid: 95449cd1c9df2c841bfdb39e99119bca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim _ sombra dos nichos"
+    second: {fileID: 2100000, guid: 7ef8e2097e1c6394abe2dcae0a2d9081, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim claro _ ink 10"
+    second: {fileID: 2100000, guid: 6a082a6efc850e9408bb89778eb72f06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim claro _ ink 15"
+    second: {fileID: 2100000, guid: f155e43fb7ecb8d4ea3425ade9498420, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Marfim claro _ ivory 35"
+    second: {fileID: 2100000, guid: 951f5c0ddd7b6aa4f8c30916a9a9ef77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Mel _ metal 51"
+    second: {fileID: 2100000, guid: b87a57725e814724bb427460ac54c848, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Mel _ metal 88"
+    second: {fileID: 2100000, guid: b7c43c5e46b7b8443a8e120a8e8d4d56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Ouro velho _ metal 51"
+    second: {fileID: 2100000, guid: 4ff4abb5d78192241bb6663bcb78b4e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Pergaminho _ card 10"
+    second: {fileID: 2100000, guid: d36c337fe420961488a9accca4f1c264, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Pergaminho _ card 43"
+    second: {fileID: 2100000, guid: e83129a47a5290b45801e3e5415692aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Pergaminho _ card 88"
+    second: {fileID: 2100000, guid: 5eaf03dc4d75f5946a76c2d1c6bc6f77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Tinta _ ink 10"
+    second: {fileID: 2100000, guid: 151ca207262f07c40908042ddb11ebad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Tinta _ ink 15"
+    second: {fileID: 2100000, guid: ba4e1c41623c9a74b90fd1edf432a5ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "HP \u2022 Vermelho ingl\xEAs _ card 43"
+    second: {fileID: 2100000, guid: b9bf1492351033042abc1baffe0f62ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Marfim_antigo_Madeira_001
+    second: {fileID: 2100000, guid: a4213f35a1e2d2a49961c373fd6f7973, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Marfim_antigo_Vertical_001
+    second: {fileID: 2100000, guid: 90d944f2eba2158458c4729595f23377, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_G11_OF_Nogueira_acetinada_Madeira_001
+    second: {fileID: 2100000, guid: 089e030e46a45f048a7fa87585cb9fe0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_GW_Kraft
+    second: {fileID: 2100000, guid: 305d6abaaec8ac54599bf594eecf5f90, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Argila_wood_62
+    second: {fileID: 2100000, guid: 697d0b0fce482d84a936158a284016a4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Bronze_metal_51
+    second: {fileID: 2100000, guid: 4309e4affe3cbd241829f6062d2a2ec0, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Capa_acafrao_card_43
+    second: {fileID: 2100000, guid: bd9290e52605ae74fb5ba4f6a7e860ce, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Capa_acafrao_card_88
+    second: {fileID: 2100000, guid: 3d9457fe6d0506d44aec291e58c244d2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Capa_jade_card_43
+    second: {fileID: 2100000, guid: 7e645dc85f697c9438fa38f9a0bcad30, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Capa_jade_card_88
+    second: {fileID: 2100000, guid: 8d0bb78d358991c479bd41896fe0ebc6, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Ferro_escurecido_metal_51
+    second: {fileID: 2100000, guid: 7295997d1d18cf2408b6b8429e0291c7, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Goma_laca_ink_88
+    second: {fileID: 2100000, guid: e467622b68d068a4abde6cd4fae758eb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Latao_metal_51
+    second: {fileID: 2100000, guid: 7f6ef385695d55e4ba16df6a107ede13, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_back_8
+    second: {fileID: 2100000, guid: 8ec2b269eb91a184dad1f72c2a6ad0b4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_claro_ink_10
+    second: {fileID: 2100000, guid: 6a082a6efc850e9408bb89778eb72f06, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_claro_ink_15
+    second: {fileID: 2100000, guid: f155e43fb7ecb8d4ea3425ade9498420, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_claro_ivory_35
+    second: {fileID: 2100000, guid: 951f5c0ddd7b6aa4f8c30916a9a9ef77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_ivory_35
+    second: {fileID: 2100000, guid: 95449cd1c9df2c841bfdb39e99119bca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Marfim_sombra_dos_nichos
+    second: {fileID: 2100000, guid: 7ef8e2097e1c6394abe2dcae0a2d9081, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Mel_metal_51
+    second: {fileID: 2100000, guid: b87a57725e814724bb427460ac54c848, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Mel_metal_88
+    second: {fileID: 2100000, guid: b7c43c5e46b7b8443a8e120a8e8d4d56, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Ouro_velho_metal_51
+    second: {fileID: 2100000, guid: 4ff4abb5d78192241bb6663bcb78b4e4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Pergaminho_card_10
+    second: {fileID: 2100000, guid: d36c337fe420961488a9accca4f1c264, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Pergaminho_card_43
+    second: {fileID: 2100000, guid: e83129a47a5290b45801e3e5415692aa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Pergaminho_card_88
+    second: {fileID: 2100000, guid: 5eaf03dc4d75f5946a76c2d1c6bc6f77, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Tinta_ink_10
+    second: {fileID: 2100000, guid: 151ca207262f07c40908042ddb11ebad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Tinta_ink_15
+    second: {fileID: 2100000, guid: ba4e1c41623c9a74b90fd1edf432a5ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_HP_Vermelho_ingles_card_43
+    second: {fileID: 2100000, guid: b9bf1492351033042abc1baffe0f62ff, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Castanha_dourada
+    second: {fileID: 2100000, guid: 7d90f3f801cab0b4e87b83347d994be9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Madeira_de_pe
+    second: {fileID: 2100000, guid: ba52f364449e0f640b48e14ea75d67cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Madeira_exposta
+    second: {fileID: 2100000, guid: 981fcc7fc25b63746bf545c8589a57ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Marfim_antigo
+    second: {fileID: 2100000, guid: f2d0af65c15ca3649a1e4092c32a0e27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Nogueira_acetinada
+    second: {fileID: 2100000, guid: 387c27854a9332b45abe89592c5983cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: LD_OF_Reflexo_de_palha
+    second: {fileID: 2100000, guid: b1d0d908e67789e4583f65bd2f91df9c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Castanha dourada"
+    second: {fileID: 2100000, guid: 7d90f3f801cab0b4e87b83347d994be9, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Madeira de p\xE9"
+    second: {fileID: 2100000, guid: ba52f364449e0f640b48e14ea75d67cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Madeira exposta"
+    second: {fileID: 2100000, guid: 981fcc7fc25b63746bf545c8589a57ec, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Marfim antigo"
+    second: {fileID: 2100000, guid: f2d0af65c15ca3649a1e4092c32a0e27, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Nogueira acetinada"
+    second: {fileID: 2100000, guid: 387c27854a9332b45abe89592c5983cb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: "OF \u2022 Reflexo de palha"
+    second: {fileID: 2100000, guid: b1d0d908e67789e4583f65bd2f91df9c, type: 2}
+  materials:
+    materialImportMode: 2
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 0
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 0
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
