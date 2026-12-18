@@ -2141,6 +2141,38 @@ MonoBehaviour:
     m_Localized: Hide the clock
     m_Metadata:
       m_Items: []
+  - m_Id: 5705701347196928
+    m_Localized: Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Localized: Open the box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Localized: Assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Localized: Solder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Localized: Polish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Localized: lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Localized: glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Localized: ring {0} of {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

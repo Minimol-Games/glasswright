@@ -2119,6 +2119,38 @@ MonoBehaviour:
     m_Key: bench.top.clockHide
     m_Metadata:
       m_Items: []
+  - m_Id: 5705701347196928
+    m_Key: bench.phase.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Key: bench.phase.openBox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Key: bench.phase.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Key: bench.phase.solder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Key: bench.phase.polish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Key: bench.phase.sub.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Key: bench.phase.sub.glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Key: bench.phase.sub.ring
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

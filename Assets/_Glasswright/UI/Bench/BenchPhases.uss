@@ -1,0 +1,86 @@
+/* D04 · a barra de fases da mesa (HTML: .t06-fases.hud-caixa com o A-15: uma faixa no rodapé, à esquerda). Px da
+   tela lógica de 1920 × 1080: o palco é escalado pelo BenchPhasesView. */
+.gw-fases-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-fases-escondido {
+    display: none;
+}
+
+.gw-fases-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* HTML: .t06 .t06-fases (left 150, bottom 34, altura 60, folga 0 14, vão 4, canto 6) no papel da bancada: #F4ECD9 →
+   #E7D9BB (aqui a média), borda #B99A62. */
+.t06-fases {
+    position: absolute;
+    left: 150px;
+    bottom: 34px;
+    height: 60px;
+    flex-direction: row;
+    align-items: center;
+    padding: 0 14px;
+    background-color: rgb(238, 227, 202);
+    border-width: 1px;
+    border-color: rgb(185, 154, 98);
+    border-radius: 6px;
+}
+
+/* HTML: span.f (DM Sans 600 21, folga 9 18, canto 4, --perg-3 #5A4630). Sem o DM Sans 600 no projeto: vai o 700. */
+.t06-fases__f {
+    flex-direction: row;
+    align-items: center;
+    padding: 9px 18px;
+    margin: 0 2px;
+    border-radius: 4px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    font-size: 21px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: span.f.ativa: latão #E9C877 → #B88A3A (aqui a média), tinta #2B1C11, anel 1 px #8A6420. */
+.t06-fases__f--ativa {
+    background-color: rgb(209, 169, 88);
+    color: rgb(43, 28, 17);
+    border-width: 1px;
+    border-color: rgb(138, 100, 32);
+}
+
+/* HTML: span.f[aria-disabled]:not(.ativa): tinta #7A6243 e o cadeado de 15 px antes. */
+.t06-fases__f--trancada {
+    color: rgb(122, 98, 67);
+}
+
+.t06-fases__cadeado {
+    width: 15px;
+    height: 15px;
+    margin-right: 7px;
+}
+
+/* HTML: span.sep ("·", #7A6243). */
+.t06-fases__sep {
+    font-size: 21px;
+    color: rgb(122, 98, 67);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    margin: 0 2px;
+}
+
+/* O texto sem a folga padrão do Label (HTML: line-height 1). */
+.t06-fases__texto {
+    margin: 0;
+    padding: 0;
+}

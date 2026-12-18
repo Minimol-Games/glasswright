@@ -2141,6 +2141,38 @@ MonoBehaviour:
     m_Localized: Ocultar el reloj
     m_Metadata:
       m_Items: []
+  - m_Id: 5705701347196928
+    m_Localized: Limpiar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Localized: Abrir la caja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Localized: Montar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Localized: Soldar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Localized: Pulir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Localized: plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Localized: vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Localized: anillo {0} de {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
