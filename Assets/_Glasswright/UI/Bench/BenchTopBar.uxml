@@ -1,0 +1,18 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchTopBar.uss" />
+    <ui:VisualElement name="topo-root" class="gw-topo-raiz gw-topo-escondido" picking-mode="Ignore">
+        <ui:VisualElement name="topo-stage" class="gw-topo-palco" picking-mode="Ignore">
+            <ui:VisualElement name="topo-bar" class="t06-topo">
+                <ui:VisualElement class="t06-topo__titulo" picking-mode="Ignore">
+                    <ui:Label name="topo-title" class="t06-topo__nome" />
+                    <ui:Label name="topo-line" class="t06-topo__linha" />
+                </ui:VisualElement>
+                <ui:Button name="topo-clock" class="t06-relogio" focusable="false" />
+                <ui:VisualElement name="topo-counter" class="t06-contador" picking-mode="Ignore">
+                    <ui:Label name="topo-count" class="t06-contador__n" />
+                    <ui:Label name="topo-in-place" class="t06-contador__small" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
