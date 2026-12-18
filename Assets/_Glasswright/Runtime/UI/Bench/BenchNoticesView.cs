@@ -47,7 +47,7 @@ namespace Glasswright.UI.Bench
         private void OnTable(StringTable table) => _table = table;
 
         /// <inheritdoc />
-        public string Text(string key) => _table?.GetEntry(key)?.GetLocalizedString();
+        public string Text(string key, params object[] args) => _table?.GetEntry(key)?.GetLocalizedString(args);
 
         /// <inheritdoc />
         public void Show(IReadOnlyList<TableNotice> notices)
@@ -75,7 +75,18 @@ namespace Glasswright.UI.Bench
             }
         }
 
-        // HTML: g2, viewBox 32 × 32 em 30 px, traço 2 com pontas redondas; "girar" e "info" (le.girar, le.info).
+        // D11 · HTML: le.selo, a roseta de 16 pontas do selo de latão (M16 3l3 3.5 4.5-.8 … z), em coordenadas absolutas.
+        private static readonly Vector2[] Seal =
+        {
+            new Vector2(16, 3), new Vector2(19, 6.5f), new Vector2(23.5f, 5.7f), new Vector2(24.3f, 10.2f),
+            new Vector2(28, 13), new Vector2(25.8f, 16.4f), new Vector2(28, 20), new Vector2(24.3f, 22.8f),
+            new Vector2(23.5f, 27.3f), new Vector2(19, 26.5f), new Vector2(16, 30), new Vector2(13, 26.5f),
+            new Vector2(8.5f, 27.3f), new Vector2(7.7f, 22.8f), new Vector2(4, 20), new Vector2(6.2f, 16.4f),
+            new Vector2(4, 13), new Vector2(7.7f, 10.2f), new Vector2(8.5f, 5.7f), new Vector2(13, 6.5f),
+        };
+
+        // HTML: g2, viewBox 32 × 32 em 30 px, traço 2 com pontas redondas; "girar", "selo" e "info" (le.girar, le.selo,
+        // le.info).
         private static void DrawIcon(MeshGenerationContext ctx, string kind)
         {
             var p = ctx.painter2D;
@@ -95,6 +106,15 @@ namespace Glasswright.UI.Bench
                 p.MoveTo(P(25, 5));
                 p.LineTo(P(25, 12));
                 p.LineTo(P(18, 12));
+                p.Stroke();
+                return;
+            }
+            if (kind == "selo")
+            {
+                p.BeginPath();
+                p.MoveTo(P(Seal[0].x, Seal[0].y));
+                for (var i = 1; i < Seal.Length; i++) p.LineTo(P(Seal[i].x, Seal[i].y));
+                p.ClosePath();
                 p.Stroke();
                 return;
             }

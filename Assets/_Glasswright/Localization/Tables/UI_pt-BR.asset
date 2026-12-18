@@ -2001,6 +2001,58 @@ MonoBehaviour:
     m_Localized: Contra a luz
     m_Metadata:
       m_Items: []
+  - m_Id: 5691689435824128
+    m_Localized: Trigo e sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Localized: "P\xE1ssaros no galho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Localized: Coruja e lua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Localized: "Pav\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Localized: Pomba e ramos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Localized: Leque Art Nouveau
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Localized: "\xCDris e lib\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Localized: "Bolos e x\xEDcaras"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Localized: Farol e mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Localized: "Ros\xE1cea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Localized: "Ateli\xEA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Localized: "Esta\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Localized: "Selo de lat\xE3o: {0} montado no Desafio. Fica na galeria e no \xE1lbum."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

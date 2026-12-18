@@ -150,6 +150,9 @@ namespace Glasswright.Bench.Table
         [SerializeField] private MonoBehaviour _secretView;
 
         private TableSecret _secret;
+        private TableTimer _timer;
+        private bool _completeSeen;
+        private double _sealIn = -1;
         private readonly TablePaperNotes _papers = new TablePaperNotes();
 
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
@@ -188,6 +191,10 @@ namespace Glasswright.Bench.Table
         [Tooltip("A mesa é do jeito Aconchego (HTML: f.s.presetBase === \"aconchego\"): mostra \"Arrumar a mesa\". " +
                  "Na mesa de uma encomenda vem das opções do jogo (ApplyToolOptions, D09).")]
         [SerializeField] private bool _cozyPreset;
+
+        [Tooltip("D11 · a mesa é o Desafio de verdade (HTML: f.mesaDesafio, BenchRecords.IsChallengeTable): completar " +
+                 "põe o selo de latão no vitral. Na mesa do jogo vem das opções.")]
+        [SerializeField] private bool _challengeTable;
 
         [Tooltip("HTML: mesa.referencia: o desenho a 25% no tabuleiro, no cartão do canto (o padrão da mesa normal) ou nenhum.")]
         [SerializeField] private ReferenceMode _reference = ReferenceMode.Window;
@@ -278,6 +285,19 @@ namespace Glasswright.Bench.Table
 
         /// <summary>D11 · o segredo da mesa aberta (HTML: E3, V5).</summary>
         public TableSecret Secret => _secret;
+
+        /// <summary>D11 · o relógio da mesa aberta e as ajudas usadas (HTML: h1 e F1).</summary>
+        public TableTimer Timer => _timer;
+
+        /// <summary>D11 · o tempo registrado no fim da mesa, ou null antes dele (HTML: ds → registrarTempo).</summary>
+        public TimeRecordResult LastTime { get; private set; }
+
+        /// <summary>D11 · a mesa é o Desafio de verdade (HTML: f.mesaDesafio); vale para a próxima mesa completa.</summary>
+        public bool ChallengeTable
+        {
+            get => _challengeTable;
+            set => _challengeTable = value;
+        }
 
         /// <summary>O vitral da mesa aberta, ou null.</summary>
         public StainedGlass Glass => _glass;
@@ -422,6 +442,8 @@ namespace Glasswright.Bench.Table
             {
                 _input.Changed += Sync;
                 _input.PointerActive += OnPointerActive;
+                _input.Changed += OnBenchInput;
+                _input.AidUsed += OnAidUsed;
                 _input.ToolUsed += OnToolUsed;
                 _input.Undone += OnUndone;
             }
@@ -447,6 +469,8 @@ namespace Glasswright.Bench.Table
             {
                 _input.Changed -= Sync;
                 _input.PointerActive -= OnPointerActive;
+                _input.Changed -= OnBenchInput;
+                _input.AidUsed -= OnAidUsed;
                 _input.ToolUsed -= OnToolUsed;
                 _input.Undone -= OnUndone;
             }
@@ -953,6 +977,7 @@ namespace Glasswright.Bench.Table
             UpdateIntro();
             UpdateMap();
             UpdateSecret();
+            UpdateTimer();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1014,6 +1039,11 @@ namespace Glasswright.Bench.Table
             _cleaning = new TableCleaning(_table, _cloth, _quickCleaning, _clickGestures, _softCloth);
             _table.Rotated += OnRotated;
             _table.Snapped += OnSnapped;
+            // D11 · HTML: h1 = m?.tempo || 0 e F1 = new Set(m?.ajudas || []); a cena de teste não guarda a mesa.
+            _timer = new TableTimer();
+            _completeSeen = false;
+            _sealIn = -1;
+            LastTime = null;
             // D11 · HTML: E3 = L0(t), d0 com f.s.segredos[t.id] e ga = 2 + random · 3.
             _secret = new TableSecret(_table, glass, IntroState.Secrets.ContainsKey(glass.Id),
                 TableSecret.TwinkleStartMin + UnityEngine.Random.value * TableSecret.TwinkleStartRange);
@@ -1554,7 +1584,46 @@ namespace Glasswright.Bench.Table
         private void OnRotated(TablePiece piece) => GestureDone(GestureKind.Rotate);
 
         // HTML: pointermove e pointerdown do canvas, s2 && (s2.parado = 0).
-        private void OnPointerActive() => _guideHand?.Moved();
+        private void OnPointerActive()
+        {
+            _guideHand?.Moved();
+            _timer?.NoteInput();
+        }
+
+        // D11 · HTML: notarEntrada, qualquer tecla ou clique que mexe na mesa tira o jogador do ócio.
+        private void OnBenchInput() => _timer?.NoteInput();
+
+        // D11 · HTML: o1, a ajuda entra em F1 e o fim deixa de ser "sem ajuda".
+        private void OnAidUsed(string aid) => _timer?.Use(aid);
+
+        // D11 · HTML: Vs conta h1 fora da solda, antes de completar, sem tela por cima (L.sobre: a mesa de corte ou o
+        // cartão de ferramenta) e sem ócio; ns, na mesa completa: f.mesaDesafio && f.selar(t.id, r) e o aviso com o
+        // ícone "selo" 900 ms depois (I2, sair da mesa, cancela: Show zera); no fim (PolishDone), ds registra o tempo
+        // com semAjuda = !F1.size. O HTML só registra na mesa livre e no "só montar" (ua); a cena de teste não tem
+        // encomenda, então registra sempre.
+        private void UpdateTimer()
+        {
+            if (_timer == null || _table == null) return;
+            _timer.Advance(Time.deltaTime, _solder != null, _table.Complete, _cutting != null || _cardOpen);
+            if (_table.Complete && !_completeSeen)
+            {
+                _completeSeen = true;
+                if (_challengeTable && BenchRecords.Seal(IntroState, _glass.Id, _cut.HtmlId()))
+                    _sealIn = BenchRecords.SealNoticeDelay;
+            }
+            if (_sealIn >= 0)
+            {
+                _sealIn -= Time.unscaledDeltaTime;
+                if (_sealIn < 0 && _notices is IBenchNotices view)
+                {
+                    var text = view.Text("bench.seal", view.Text("glass.name." + _glass.Id) ?? _glass.Id);
+                    if (text != null && _noticeQueue.Push(text, "selo")) view.Show(_noticeQueue.Shown);
+                }
+            }
+            if (PolishDone && LastTime == null)
+                LastTime = BenchRecords.RegisterTime(IntroState,
+                    BenchRecords.Key(_glass.Id, _cut.HtmlId(), _table.Pieces.Count), _timer.Seconds, _timer.NoHelp);
+        }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
         private bool CleaningBusy()
