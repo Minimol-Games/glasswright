@@ -885,6 +885,16 @@ namespace Glasswright.Core.Bench.Table
         }
 
         /// <summary>
+        /// D11 · a câmera andou <paramref name="screenMove"/> px de tela com zoom <paramref name="zoom"/>: as peças na
+        /// mão andam o contrário no mundo e ficam sob o ponteiro (HTML: ftq_rolarBorda, p2.x −= dx/c.z).
+        /// </summary>
+        public void CarryHeld(double2 screenMove, double zoom)
+        {
+            if (Held == null) return;
+            foreach (var p in _held) p.Position -= screenMove / zoom;
+        }
+
+        /// <summary>
         /// Solta o que está na mão e tenta encaixar: a peça sozinha, ou a do bloco mais perto do alvo, que leva o
         /// bloco junto. Se nada encaixa, gruda nas vizinhas certas (com a opção dos blocos), e a peça sem bloco que
         /// caiu em cima de outra sai para o lado (HTML: A6, tentarEncaixe, ftq_encaixarBloco, ftq_unirAoSoltar e

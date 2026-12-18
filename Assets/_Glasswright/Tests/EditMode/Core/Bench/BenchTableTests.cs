@@ -428,6 +428,21 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsFalse(p.Placed);
         }
 
+        [Test]
+        public void CarryHeld_TableScrolled_KeepsTheHeldPieceUnderThePointer()
+        {
+            // D11 · HTML: ftq_rolarBorda, p2.x −= dx/c.z nas peças arrastadas depois que a câmera andou.
+            var (table, p) = Upright();
+            table.MoveTo(p, new double2(300, 400));
+            table.Grab(p, new double2(300, 400));
+            table.CarryHeld(new double2(30, -12), 1.5);
+            AssertClose(new double2(300 - 20, 400 + 8), p.Position);
+            table.Drop();
+            var at = p.Position;
+            table.CarryHeld(new double2(30, -12), 1.5);
+            AssertClose(at, p.Position);
+        }
+
         private static void AssertClose(double2 expected, double2 actual)
         {
             Assert.AreEqual(expected.x, actual.x, 1e-9);
