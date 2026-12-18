@@ -11,8 +11,9 @@ namespace Glasswright.Core.Bench.Table
     public readonly struct LooseDraw
     {
         public LooseDraw(LooseSprite sprite, LooseArt art, double2 position, double angle, bool mirrored, double4 rect,
-            double alpha, bool additive, SpecularBand band = default, double scale = 1)
+            double alpha, bool additive, SpecularBand band = default, double scale = 1, double2? stretch = null)
         {
+            Stretch = stretch ?? new double2(1, 1);
             Scale = scale;
             Sprite = sprite;
             Art = art;
@@ -32,6 +33,12 @@ namespace Glasswright.Core.Bench.Table
         /// peça erguida, scale(1 + ,06K)).
         /// </summary>
         public double Scale { get; }
+
+        /// <summary>
+        /// D04 · a escala em x e y depois de <see cref="Scale"/>, antes do espelho: o aperto da peça recém-pega (HTML:
+        /// scale(1 + _ftqSq, 1 − _ftqSq)).
+        /// </summary>
+        public double2 Stretch { get; }
 
         /// <summary>A arte do relevo ou do verso; nos outros passos, a acesa.</summary>
         public LooseArt Art { get; }

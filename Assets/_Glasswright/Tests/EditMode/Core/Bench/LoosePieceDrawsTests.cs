@@ -100,6 +100,33 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_OffsetHoverAndSquash_DrawnShiftedGlowingAndSqueezed()
+        {
+            // D04 · HTML: ftq_desloc desloca o desenho (o x real decide a arte); ftq_sobrePeca soma a acesa com
+            // ,07 · pairaT na peça parada; a peça na mão aperta com scale(1 + sq, 1 − sq), mas a sombra não.
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(560, 500); // fora do tabuleiro: mistura
+            var resting = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, hover: .5,
+                offset: new double2(0, -2)), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(LooseArt.Mixed, resting.First(d => d.Sprite == LooseSprite.Relief).Art);
+            Assert.AreEqual(498, resting.First(d => d.Sprite == LooseSprite.Relief).Position.y, Tolerance);
+            var glow = resting.Single(d => d.Sprite == LooseSprite.Front);
+            Assert.IsTrue(glow.Additive);
+            Assert.AreEqual(LooseArt.Lit, glow.Art);
+            Assert.AreEqual(.07 * .5, glow.Alpha, Tolerance);
+            var after = resting.ToList().IndexOf(glow);
+            Assert.AreEqual(LooseSprite.Relief, resting[after - 1].Sprite, "logo depois do relevo");
+
+            var held = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, held: true, lift: 1,
+                hover: 1, squash: .02), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(new double2(1, 1), held[0].Stretch, "a sombra não aperta");
+            var front = held.First(d => d.Sprite == LooseSprite.Front);
+            Assert.AreEqual(1.02, front.Stretch.x, Tolerance);
+            Assert.AreEqual(.98, front.Stretch.y, Tolerance);
+            Assert.IsFalse(held.Any(d => d.Sprite == LooseSprite.Front && d.Additive), "na mão não paira");
+        }
+
+        [Test]
         public void For_FrontOfAPiece_ShadowThicknessAndRelief()
         {
             var (_, piece, sprite, center, s) = Piece();

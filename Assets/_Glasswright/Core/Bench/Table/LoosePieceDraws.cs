@@ -60,7 +60,8 @@ namespace Glasswright.Core.Bench.Table
             // HTML: V, v, S, z: a caixa do sprite em volta do centro da peça, em px da mesa.
             var box = new double4((sprite.X - center.x) * s, (sprite.Y - center.y) * s, sprite.Width * s,
                 sprite.Height * s);
-            var pos = piece.Position;
+            // D04 · HTML: ftq_desloc desloca o desenho (o pairar, o puxão); a arte segue o centro real da peça.
+            var pos = piece.Position + piece.Offset;
             var angle = piece.Angle;
             var b = piece.Fade; // HTML: _desenharPeca, globalAlpha = b em todos os passos
             // D03 · HTML: _desenharPeca da enc: no alvo, sem giro, verso nem gwRelPeca/cvSolta/gwBrilho; a arte acesa
@@ -89,7 +90,7 @@ namespace Glasswright.Core.Bench.Table
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
                     false));
-                AddDirt(into, piece, box, b);
+                AddDirt(into, piece, box, b, pos, angle, 1);
                 return;
             }
 
@@ -98,8 +99,9 @@ namespace Glasswright.Core.Bench.Table
             {
                 into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, false, box,
                     b, false));
-                AddSpecular(into, piece, sprite, box, b, lit, camera);
-                AddDirt(into, piece, box, b);
+                AddHover(into, piece, pos, box, b, lit);
+                AddSpecular(into, piece, sprite, box, b, lit, camera, pos);
+                AddDirt(into, piece, box, b, pos, angle, 1);
                 return;
             }
 
@@ -115,11 +117,24 @@ namespace Glasswright.Core.Bench.Table
             // HTML: o relevo com a margem E.margem · (S / l.width).
             var relief = PieceEffectLayout.For(PieceEffect.Relief, sprite.PixelWidth, sprite.PixelHeight, quality,
                 PieceEffectLayout.ReliefScale(sprite, s));
-            into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, pos), pos, angle, false,
+            into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, piece.Position), pos, angle, false,
                 Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
 
-            AddSpecular(into, piece, sprite, box, b, lit, camera);
-            AddDirt(into, piece, box, b);
+            AddHover(into, piece, pos, box, b, lit);
+            AddSpecular(into, piece, sprite, box, b, lit, camera, pos);
+            AddDirt(into, piece, box, b, pos, angle, 1);
+        }
+
+        private const double HoverGlow = .07; // HTML: ftq_sobrePeca, lighter com b · ,07 · pairaT
+        private const double HoverGlowMin = .01;
+
+        // D04 · HTML: ftq_sobrePeca, logo depois da arte, com a mesa acesa e de frente: a acesa somada com o pairar.
+        private static void AddHover(List<LooseDraw> into, LoosePiece piece, double2 pos, double4 box, double b,
+            bool lit)
+        {
+            if (lit && piece.Hover > HoverGlowMin)
+                into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, piece.Angle, false, box,
+                    b * HoverGlow * piece.Hover, true));
         }
 
         private const double LiftShadowAlpha = .55; // HTML: b · ,55 · (1 − ,6C)
@@ -137,20 +152,22 @@ namespace Glasswright.Core.Bench.Table
         {
             var k = piece.Lift;
             var scale = 1 + LiftGrow * k;
+            var at = piece.Position + piece.Offset; // HTML: ftq_desloc, o puxão para o alvo
+            var stretch = new double2(1 + piece.Squash, 1 - piece.Squash); // HTML: scale(1 + _ftqSq, 1 − _ftqSq)
             var angle = piece.Angle + piece.Tilt;
             var b = piece.Fade;
             var shadow = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight,
                 quality, 0);
             into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit,
-                piece.Position + LiftShadowBase + LiftShadowRise * k, angle, piece.Back,
+                at + LiftShadowBase + LiftShadowRise * k, angle, piece.Back,
                 Grow(box, shadow.Margin / quality), LiftShadowAlpha * b, false, default, scale));
 
-            var pos = piece.Position - new double2(0, LiftRise * k);
+            var pos = at - new double2(0, LiftRise * k);
             if (piece.Back)
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
-                    false, default, scale));
-                AddDirt(into, piece, box, b, pos, angle, scale);
+                    false, default, scale, stretch));
+                AddDirt(into, piece, box, b, pos, angle, scale, stretch);
                 return;
             }
 
@@ -159,12 +176,12 @@ namespace Glasswright.Core.Bench.Table
             {
                 // HTML: ftq_mix, a apagada e por cima a acesa com alfa ,4 (FTQ_PISO_LUZ).
                 into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Unlit, pos, angle, false, box, b, false, default,
-                    scale));
+                    scale, stretch));
                 into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, angle, false, box, b * LitFloor, false,
-                    default, scale));
+                    default, scale, stretch));
             }
             else
-                into.Add(new LooseDraw(LooseSprite.Front, art, pos, angle, false, box, b, false, default, scale));
+                into.Add(new LooseDraw(LooseSprite.Front, art, pos, angle, false, box, b, false, default, scale, stretch));
 
             if (lit)
             {
@@ -172,22 +189,22 @@ namespace Glasswright.Core.Bench.Table
                     false, 0);
                 if (band.Drawn)
                     into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha,
-                        true, band, scale));
+                        true, band, scale, stretch));
             }
-            AddDirt(into, piece, box, b, pos, angle, scale);
+            AddDirt(into, piece, box, b, pos, angle, scale, stretch);
         }
 
         /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
         public const double EnlargedScale = 1.01;
 
         private static void AddSpecular(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double4 box,
-            double b, bool lit, SpecularBand.Camera camera)
+            double b, bool lit, SpecularBand.Camera camera, double2 pos)
         {
             if (!lit) return;
-            var band = SpecularBand.ForPiece(camera, piece.Position, piece.Angle, box, sprite.PixelWidth,
+            var band = SpecularBand.ForPiece(camera, pos, piece.Angle, box, sprite.PixelWidth,
                 sprite.PixelHeight, b, false, 0);
             if (band.Drawn)
-                into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, piece.Position, piece.Angle, false, box,
+                into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, piece.Angle, false, box,
                     band.Alpha, true, band));
         }
 
@@ -197,15 +214,15 @@ namespace Glasswright.Core.Bench.Table
             AddDirt(into, piece, box, b, piece.Position, piece.Angle, 1);
 
         private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b, double2 pos,
-            double angle, double scale)
+            double angle, double scale, double2? stretch = null)
         {
             var dirt = piece.Dirt;
             if (dirt != null && (!dirt.Clean || dirt.Active))
                 into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, pos, angle, piece.Back, box,
-                    b * piece.DirtFade, false, default, scale));
+                    b * piece.DirtFade, false, default, scale, stretch));
             if (piece.CleanGlow > 0)
                 into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, pos, angle, piece.Back,
-                    box, piece.CleanGlow * CleanGlowAlpha, true, default, scale));
+                    box, piece.CleanGlow * CleanGlowAlpha, true, default, scale, stretch));
         }
 
         private static double4 Grow(double4 r, double m) => new double4(r.x - m, r.y - m, r.z + m * 2, r.w + m * 2);

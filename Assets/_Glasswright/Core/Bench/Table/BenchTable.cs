@@ -572,17 +572,105 @@ namespace Glasswright.Core.Bench.Table
                     var target = _setup.ReducedMotion ? 0 : math.clamp(v / TiltSpeed, -1, 1) * MaxTilt;
                     p.Tilt += (target - p.Tilt) * math.min(1, dt * TiltRate);
                     p.LastX = p.Position.x;
+                    // HTML: ftq_desloc com s: o aperto ,04 · (1 − t / ,06) e o puxão para o alvo, se a peça pode encaixar
+                    // ali (de frente, sem giro, perto); o 1.º quadro segue com ,2.
+                    p.HeldTime += dt;
+                    var k = p.HeldTime / SquashDuration;
+                    p.Squash = _setup.ReducedMotion || k >= 1 ? 0 : MaxSquash * (1 - k);
+                    var near = p.Rotation % 4 == 0 && !p.Back && CanPlace(p) && IsNear(p);
+                    var rate = p.PullStarted ? math.min(1, dt / PullTime + PullFloor) : PullFloor;
+                    p.Pull += ((near ? 1 : 0) - p.Pull) * rate;
+                    p.PullStarted = true;
                     changed = true;
                 }
-                else if (p.LiftTime != 0)
+                else if (p.LiftTime != 0 || p.Pull != 0 || p.Squash != 0)
                 {
                     p.LiftTime = 0;
                     p.Tilt = 0;
                     p.LastX = null;
+                    p.Squash = 0;
+                    p.Pull = 0;
                     changed = true;
                 }
             }
             return changed;
+        }
+
+        /// <summary>D04 · o aperto da peça recém-pega (HTML: _ftqSq = ,04 · (1 − k)).</summary>
+        public const double MaxSquash = .04;
+
+        /// <summary>D04 · quanto dura o aperto (HTML: k = (t − _ftqPega) / ,06).</summary>
+        public const double SquashDuration = .06;
+
+        /// <summary>D04 · quanto do caminho até o alvo o puxão leva (HTML: (tx − d) · ,18 · _ftqPux).</summary>
+        public const double PullShare = .18;
+
+        private const double PullTime = .08; // HTML: min(1, dt / ,08 + ,2)
+        private const double PullFloor = .2;
+
+        /// <summary>D04 · quanto a peça sob o ponteiro sobe, em px de tela (HTML: 2 · pairaT / max(,4, z)).</summary>
+        public const double HoverRise = 2;
+
+        /// <summary>D04 · o tempo do pairar subir ou descer (HTML: k = min(1, dt / ,09)).</summary>
+        public const double HoverTime = .09;
+
+        private const double HoverQuiet = .12; // HTML: tt2 − _ftqArrT > ,12
+        private const double HoverSample = .05; // HTML: tt2 − _hT > ,05
+        private const double HoverZero = .005;
+        private double _hoverClock;
+        private double _sinceHeld = 9;
+        private double _hoverSampledAt = -9;
+        private double2? _hoverPointer;
+        private TablePiece _hoverPiece;
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s o pairar: no montar, sem peça na mão há mais de ,12 s, a peça solta sob
+        /// <paramref name="pointer"/> (px de tela; lido de novo só a cada ,05 s e se mexeu) sobe e as outras descem,
+        /// em ,09 s; peça em bloco ou esmaecida não paira (HTML: o Ftq.porQuadro do pairaT). Devolve se algo mudou.
+        /// </summary>
+        public bool AdvanceHover(double dt, double2? pointer, TableCamera camera, bool assembling)
+        {
+            _hoverClock += dt;
+            _sinceHeld = Held != null ? 0 : _sinceHeld + dt;
+            TablePiece target = null;
+            if (pointer is double2 at && assembling && _sinceHeld > HoverQuiet)
+            {
+                var moved = !_hoverPointer.HasValue || math.any(_hoverPointer.Value != at);
+                if (moved && _hoverClock - _hoverSampledAt > HoverSample)
+                {
+                    _hoverPointer = at;
+                    _hoverSampledAt = _hoverClock;
+                    _hoverPiece = PieceAt(camera.ScreenToWorld(at));
+                }
+                target = _hoverPiece;
+            }
+            else
+                _hoverPiece = null;
+            if (target != null && (target.Cluster != null || PieceFade(target) < 1)) target = null;
+
+            var k = math.min(1, dt / HoverTime);
+            var changed = false;
+            foreach (var p in _pieces)
+            {
+                if (p != target && p.Hover == 0) continue;
+                var h = p.Hover + ((p == target ? 1 : 0) - p.Hover) * k;
+                if (h < HoverZero && p != target) h = 0;
+                changed |= h != p.Hover;
+                p.Hover = h;
+            }
+            return changed;
+        }
+
+        /// <summary>
+        /// D04 · o deslocamento do desenho de <paramref name="piece"/> com zoom <paramref name="zoom"/>: na mão, o
+        /// puxão para o alvo; solta, o pairar sobe 2 px de tela; nada com movimento reduzido (HTML: ftq_desloc).
+        /// </summary>
+        public double2 DrawOffset(TablePiece piece, double zoom)
+        {
+            if (_setup.ReducedMotion) return double2.zero;
+            if (piece.Held) return piece.Pull > .01 ? (piece.Target - piece.Position) * PullShare * piece.Pull : double2.zero;
+            if (piece.Hover > .001 && !piece.Placed) return new double2(0, -HoverRise * piece.Hover / math.max(.4, zoom));
+            return double2.zero;
         }
 
         /// <summary>D13 · a fração das peças no lugar, com as fixas (HTML: progresso).</summary>
@@ -981,6 +1069,11 @@ namespace Glasswright.Core.Bench.Table
                 m.LiftTime = 0;
                 m.Tilt = 0;
                 m.LastX = null;
+                m.HeldTime = 0;
+                m.Squash = 0;
+                m.Pull = 0;
+                m.PullStarted = false;
+                m.Hover = 0;
                 _grabOffsets.Add(m.Position - world);
             }
         }
