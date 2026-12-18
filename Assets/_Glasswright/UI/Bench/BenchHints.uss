@@ -1,0 +1,100 @@
+/* D04 · a barra de dicas da montagem (HTML: .gw-dicas, v6 C-01). Px da tela lógica de 1920 × 1080: o palco é escalado
+   pelo BenchHintsView. */
+.gw-dicas-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-dicas-escondido {
+    display: none;
+}
+
+.gw-dicas-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* A faixa que centraliza a barra a 98 px do pé (HTML: left 50%, translateX(−50%)). */
+.gw-dicas-faixa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 98px;
+    flex-direction: row;
+    justify-content: center;
+}
+
+/* HTML: .gw-dicas (vão 26, folga 10 24, canto 12, papel #F4ECD9 → #E7D9BB, aqui a média; borda #B99A62; tinta
+   #2C2116; DM Sans 600 19 px, aqui o 700). */
+.gw-dicas {
+    flex-direction: row;
+    align-items: center;
+    padding: 10px 24px;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: #B99A62;
+    background-color: rgb(238, 227, 202);
+    color: #2C2116;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: .it (inline-flex, vão 9). O vão de 26 entre os itens vem da margem. */
+.gw-dicas__it {
+    flex-direction: row;
+    align-items: center;
+    margin-left: 26px;
+}
+
+.gw-dicas__it--primeiro {
+    margin-left: 0;
+}
+
+.gw-dicas__texto {
+    margin: 0 0 0 9px;
+    padding: 0;
+}
+
+.gw-dicas__it--sem-tecla .gw-dicas__texto {
+    margin-left: 0;
+}
+
+/* HTML: .gw-kbd (folga 3 9, borda 1,5 rgba(74, 53, 36, .55), canto 6, fundo branco a ,55, DM Sans 700 17 px). */
+.gw-dicas__kbd {
+    margin: 0;
+    padding: 3px 9px;
+    border-width: 1.5px;
+    border-color: rgba(74, 53, 36, 0.55);
+    border-radius: 6px;
+    background-color: rgba(255, 255, 255, 0.55);
+    font-size: 17px;
+    color: #2C2116;
+}
+
+/* HTML: .gp-glifo (28 de altura, mínimo 28 de largura, folga 0 6, canto 14, DM Sans 800 15 px, aqui o 700) com
+   :is(.gp-a, .gp-b, .gp-x, .gp-y) em #3A3842 e #F3EEE4; + .gp-glifo a 4 px. */
+.gw-dicas__glifo {
+    min-width: 28px;
+    height: 28px;
+    margin: 0 0 0 4px;
+    padding: 0 6px;
+    border-radius: 14px;
+    border-bottom-width: 2px;
+    border-color: rgba(0, 0, 0, 0.25);
+    background-color: #3A3842;
+    color: #F3EEE4;
+    font-size: 15px;
+    -unity-text-align: middle-center;
+}
+
+.gw-dicas__glifo--primeiro {
+    margin-left: 0;
+}

@@ -2167,6 +2167,30 @@ MonoBehaviour:
     m_Key: bench.prep.assembleNow
     m_Metadata:
       m_Items: []
+  - m_Id: 5716149207465984
+    m_Key: bench.hints.drag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Key: bench.hints.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Key: bench.hints.reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Key: bench.hints.grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Key: bench.hints.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Key: bench.hints.piles
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

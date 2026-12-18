@@ -10,6 +10,7 @@ using Glasswright.Framework.Bench;
 using Glasswright.Framework.Content;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace Glasswright.Bench.Table
 {
@@ -163,6 +164,11 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("D03 · a tela do preparar (IBenchPrepare; HTML: .t06-prep): os rótulos, o \"Limpar tudo\" e o \"Montar já\".")]
         [SerializeField] private MonoBehaviour _prepare;
+
+        [Tooltip("D04 · a barra de dicas da montagem (IBenchHints; HTML: .gw-dicas).")]
+        [SerializeField] private MonoBehaviour _hints;
+
+        private bool _hintsGamepad;
 
         private TableSecret _secret;
         private TableTimer _timer;
@@ -1014,6 +1020,7 @@ namespace Glasswright.Bench.Table
             UpdateTopBar();
             UpdatePhases();
             UpdatePrepare();
+            UpdateHints();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1714,6 +1721,35 @@ namespace Glasswright.Bench.Table
             var shown = _table != null && _cutting == null && _cleaning != null &&
                         _cleaning.Stage == BenchStage.Prepare;
             prep.Show(shown, shown && _cleaning.HasTray, shown && _cleaning.ShowsCleanAll);
+        }
+
+        // D04 · a barra de dicas da montagem (HTML: gwDicasTick): no montar, até três peças do jogador, com os botões do
+        // gamepad depois que ele foi usado e as teclas depois do mouse ou do teclado (HTML: P3, W6). Some com a mesa de
+        // corte e no momento de janela, como o resto da interface da mesa.
+        private void UpdateHints()
+        {
+            if (!(_hints is IBenchHints bar)) return;
+            UpdateHintsDevice();
+            var stage = _polish != null ? BenchStage.Polish
+                : _solder != null ? BenchStage.Solder
+                : _cleaning?.Stage ?? BenchStage.Assemble;
+            var shown = _table != null && _cutting == null && !WindowMoment &&
+                        TableHints.Shown(stage, EndSummary != null, TableTopBar.Counter(_table));
+            bar.Show(shown ? TableHints.Items(_hintsGamepad, _table.Setup.Rotation) : null, _hintsGamepad);
+        }
+
+        // HTML: W6("mouse") no ponteiro que anda mais de 2 px ou na tecla; W6("pad") no gamepad.
+        private void UpdateHintsDevice()
+        {
+            var pad = Gamepad.current;
+            if (_gamepadCursor != null && (_gamepadCursor.MovedThisFrame || _gamepadCursor.PressedThisFrame) ||
+                pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame ||
+                                pad.buttonNorth.wasPressedThisFrame || pad.buttonWest.wasPressedThisFrame ||
+                                pad.leftShoulder.wasPressedThisFrame || pad.rightShoulder.wasPressedThisFrame))
+                _hintsGamepad = true;
+            else if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame ||
+                     Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4)
+                _hintsGamepad = false;
         }
 
         // D03 · HTML: q7, o "Limpar tudo".

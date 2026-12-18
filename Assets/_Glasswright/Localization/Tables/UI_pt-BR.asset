@@ -2189,6 +2189,30 @@ MonoBehaviour:
     m_Localized: "Montar j\xE1"
     m_Metadata:
       m_Items: []
+  - m_Id: 5716149207465984
+    m_Localized: "Arraste as pe\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Localized: Pausa e levantar da mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Localized: Mostrar ou esconder o desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Localized: Pegar e soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Localized: Montes
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -88,6 +88,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Barra do topo (da mesa) | `TableTopBar`, `TableCounter`, `IBenchTopBar`, `BenchTopBarView` | `.t06-topo`, `T2` (relógio), `Y2` (contador) | D11: o vitral, o corte, o relógio e o contador |
 | Barra de fases (da mesa) | `TablePhases`, `PhaseStep`, `AssembleSub`, `IBenchPhases`, `BenchPhasesView` | `.t06-fases`, `o4`, `ra`, `subfase` | D04: Limpar · Montar · Soldar · Polir, com o passo aceso |
 | Tela do preparar (da mesa) | `IBenchPrepare`, `BenchPrepareView`, `TableCleaning.CleanAll` | `.t06-prep`, `ts`, `q7`, `y6` | D03: os rótulos da bandeja e das limpas, "Limpar tudo" e "Montar já" |
+| Barra de dicas (da mesa) | `TableHints`, `TableHintItem`, `IBenchHints`, `BenchHintsView` | `.gw-dicas`, `gwD`, `gwDicasRender` | D04: os controles da montagem nas primeiras peças |
 | Selo de latão | `SealRecord`, `GameState.Seals`, `BenchRecords.Seal` | `selos`, `selar`, `selo` | D11: o vitral montado na mesa Desafio |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
