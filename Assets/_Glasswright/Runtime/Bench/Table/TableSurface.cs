@@ -90,6 +90,8 @@ namespace Glasswright.Bench.Table
         private WindowArtRenderer _renderer;
         private readonly TableQuality _quality = new TableQuality();
         private readonly List<int> _placed = new List<int>();
+        private readonly List<int> _v10Placed = new List<int>();
+        private bool _v10Dirty;
         private readonly List<LoosePiece> _loose = new List<LoosePiece>();
         private readonly List<int> _placedLead = new List<int>();
         private readonly List<double4> _felts = new List<double4>();
@@ -361,6 +363,7 @@ namespace Glasswright.Bench.Table
             _centers = pieces.Select(p => p.Traits.Center).ToList();
             _panels = panels != null && panels.Count > 0 ? panels : null;
             _placed.Clear();
+            _v10Placed.Clear();
             _placedLead.Clear();
             _loose.Clear();
             _felts.Clear();
@@ -384,6 +387,22 @@ namespace Glasswright.Bench.Table
         {
             _felts.Clear();
             _felts.AddRange(felts.Take(FeltIds.Length));
+        }
+
+        /// <summary>Se a mesa fecha o chumbo em volta das encaixadas (desenho da v10 no corte de chumbo).</summary>
+        public bool V10Active => _glass != null && V10Lead.IsActive(_glass, _cut);
+
+        /// <summary>
+        /// D13 · as peças com o chumbo da v10 já fechado, no chumbo fixo (HTML: gw10_chumbo, fe); as que ainda fecham
+        /// são desenhadas por fora.
+        /// </summary>
+        public void SetV10Lead(IEnumerable<int> placed)
+        {
+            var list = placed.Where(i => _pieces != null && i >= 0 && i < _pieces.Count).ToList();
+            if (list.SequenceEqual(_v10Placed)) return;
+            _v10Placed.Clear();
+            _v10Placed.AddRange(list);
+            _v10Dirty = true;
         }
 
         /// <summary>Encaixa a peça <paramref name="index"/> (HTML: enc = true; entra na camada do vidro e sai das soltas).</summary>
@@ -424,6 +443,7 @@ namespace Glasswright.Bench.Table
             _centers = null;
             _panels = null;
             _placed.Clear();
+            _v10Placed.Clear();
             _placedLead.Clear();
             _loose.Clear();
             _felts.Clear();
@@ -640,14 +660,18 @@ namespace Glasswright.Bench.Table
                 _leadDirty = false;
             }
             var lit = _lit;
+            if (_v10Dirty || _layersDirty)
+            {
+                Free(ref _v10Lead);
+                if (v10 && _v10Placed.Count > 0)
+                    _v10Lead = _renderer.RenderV10LeadMask(_glass, _pieces, _v10Placed, _quality.Current);
+                _v10Dirty = false;
+            }
             if (_layersDirty)
             {
                 Free(ref _layerGlass);
                 Free(ref _layerGlow);
                 Free(ref _bloom);
-                Free(ref _v10Lead);
-                if (v10 && _placed.Count > 0)
-                    _v10Lead = _renderer.RenderV10LeadMask(_glass, _pieces, _placed, _quality.Current);
                 if (_placed.Count > 0)
                 {
                     _layerGlass = _renderer.RenderPlacedLayers(lit ? _frontLit : _frontUnlit, _glass, _pieces, _placed,
