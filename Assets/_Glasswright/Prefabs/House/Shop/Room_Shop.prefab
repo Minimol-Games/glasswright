@@ -457,6 +457,23 @@ MonoBehaviour:
   - {fileID: 7879125821744001244}
   - {fileID: 9033759046713602820}
   - {fileID: 8318215449433232330}
+  _stationIds:
+  - ofi
+  - vit
+  - porta
+  - quadro
+  - placa
+  - cal
+  - mem
+  - prat
+  - foto
+  - cor
+  - vidi
+  - cad
+  - lata
+  - vitr
+  - gato
+  _markHeights: []
   _lighting: {fileID: 5302404059789311253}
 --- !u!114 &5302404059789311253
 MonoBehaviour:

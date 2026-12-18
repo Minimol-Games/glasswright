@@ -739,6 +739,16 @@ MonoBehaviour:
   - {fileID: 464813386166392530}
   - {fileID: 7955532129330403143}
   - {fileID: 3058109432969447299}
+  _stationIds:
+  - oficina
+  - portao
+  - carroca
+  - caixote
+  - egua
+  - muro
+  _markHeights:
+  - Id: portao
+    Height: 2.65
   _lighting: {fileID: 4745463274683113897}
 --- !u!114 &4745463274683113897
 MonoBehaviour:

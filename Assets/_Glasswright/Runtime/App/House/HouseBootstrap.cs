@@ -130,7 +130,11 @@ namespace Glasswright.App.House
         {
             var room = _house.Show(id);
             _input.SetHotspots(room.Hotspots);
+            RefreshMarker();
         }
+
+        /// <summary>Põe o marcador na estação do próximo passo do cômodo atual (HTML: ev, chamado a cada troca de estado).</summary>
+        internal void RefreshMarker() => _house.ShowMarker(NextStation.InRoom(State, Navigation.Current));
 
         private void OnActivated(Hotspot h)
         {
