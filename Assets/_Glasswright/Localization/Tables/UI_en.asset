@@ -2189,6 +2189,30 @@ MonoBehaviour:
     m_Localized: Assemble now
     m_Metadata:
       m_Items: []
+  - m_Id: 5716149207465984
+    m_Localized: Drag the pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Localized: Pause and leave the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Localized: Show or hide the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Localized: Pick up and drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Localized: Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

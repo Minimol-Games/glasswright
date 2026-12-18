@@ -2189,6 +2189,30 @@ MonoBehaviour:
     m_Localized: Montar ya
     m_Metadata:
       m_Items: []
+  - m_Id: 5716149207465984
+    m_Localized: Arrastra las piezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Localized: Pausa y levantarse de la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Localized: Mostrar u ocultar el dibujo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Localized: Tomar y soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Localized: Girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
