@@ -22,6 +22,12 @@ namespace Glasswright.House
         [Tooltip("Estações do cômodo, na ordem do HTML (stations).")]
         [SerializeField] private Hotspot[] _hotspots = new Hotspot[0];
 
+        [Tooltip("Id do HTML de cada estação, na ordem de Hotspots (ex.: cor, porta, mesa).")]
+        [SerializeField] private string[] _stationIds = new string[0];
+
+        [Tooltip("Altura fixa do marcador do próximo passo nas estações que a têm no HTML (markY); as outras usam o topo da caixa + 0,32 m.")]
+        [SerializeField] private StationMarkHeight[] _markHeights = new StationMarkHeight[0];
+
         [Tooltip("A luz do cômodo por hora do dia (C04).")]
         [SerializeField] private RoomHourLighting _lighting;
 
@@ -34,5 +40,23 @@ namespace Glasswright.House
         public float FieldOfView => _fieldOfView;
 
         public IReadOnlyList<Hotspot> Hotspots => _hotspots;
+
+        public IReadOnlyList<string> StationIds => _stationIds;
+
+        /// <summary>A estação do cômodo com o id do HTML, ou null.</summary>
+        public Hotspot Station(string id)
+        {
+            for (var i = 0; i < _stationIds.Length && i < _hotspots.Length; i++)
+                if (_stationIds[i] == id) return _hotspots[i];
+            return null;
+        }
+
+        /// <summary>A altura fixa do marcador sobre a estação (HTML: markY), se ela tiver uma.</summary>
+        public float? MarkHeight(string id)
+        {
+            foreach (var m in _markHeights)
+                if (m.Id == id) return m.Height;
+            return null;
+        }
     }
 }

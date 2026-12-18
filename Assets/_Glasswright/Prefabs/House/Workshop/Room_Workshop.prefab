@@ -248,6 +248,15 @@ MonoBehaviour:
   - {fileID: 8530541678440933565}
   - {fileID: 75364179405096141}
   - {fileID: 5591946811935413212}
+  _stationIds:
+  - cav
+  - mesa
+  - vidros
+  - quadro
+  - loja
+  - patio
+  - forno
+  _markHeights: []
   _lighting: {fileID: 8521601431739576867}
 --- !u!114 &8521601431739576867
 MonoBehaviour:

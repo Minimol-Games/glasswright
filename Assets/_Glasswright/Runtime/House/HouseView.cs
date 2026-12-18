@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Glasswright.Framework.Picking;
 using UnityEngine;
 
 namespace Glasswright.House
@@ -11,6 +12,12 @@ namespace Glasswright.House
     public sealed class HouseView : MonoBehaviour
     {
         [SerializeField] private Camera _camera;
+
+        [Tooltip("O marcador do próximo passo (HTML: marker, esfera laranja sobre a estação).")]
+        [SerializeField] private Transform _marker;
+
+        [Tooltip("Quanto o marcador fica acima do topo da caixa da estação, em metros (HTML: box.max.y + 0,32).")]
+        [SerializeField] private float _markAbove = 0.32f;
 
         [Tooltip("Os cômodos da casa (instâncias dos prefabs Room_*), ligados na cena.")]
         [SerializeField] private Room[] _rooms = new Room[0];
@@ -32,6 +39,28 @@ namespace Glasswright.House
             foreach (var r in _rooms)
                 if (r != null && r.Lighting != null) r.Lighting.Apply(Hour);
             if (Current != null && Current.Lighting != null) Current.Lighting.ApplyAmbient();
+        }
+
+        public Transform Marker => _marker;
+
+        /// <summary>A estação sob o marcador, ou null com ele escondido.</summary>
+        public Hotspot MarkedStation { get; private set; }
+
+        /// <summary>
+        /// Põe o marcador sobre a estação do cômodo à vista, no centro da caixa e acima dela, ou o esconde (id nulo ou
+        /// estação que o cômodo não tem). HTML: ev.
+        /// </summary>
+        public void ShowMarker(string stationId)
+        {
+            var station = Current != null && stationId != null ? Current.Station(stationId) : null;
+            MarkedStation = station;
+            if (_marker == null) return;
+            _marker.gameObject.SetActive(station != null);
+            if (station == null) return;
+            var col = station.GetComponent<Collider>();
+            var box = col != null ? col.bounds : new Bounds(station.transform.position, Vector3.zero);
+            var y = Current.MarkHeight(stationId) ?? box.max.y + _markAbove;
+            _marker.position = new Vector3(box.center.x, y, box.center.z);
         }
 
         public Room Find(string id)
