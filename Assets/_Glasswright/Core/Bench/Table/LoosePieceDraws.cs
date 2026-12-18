@@ -83,7 +83,9 @@ namespace Glasswright.Core.Bench.Table
             // (ftq_imgPeca dá a acesa à enc) ou a apagada, a sujeira e o brilho da recém-limpa.
             // D04 · HTML: a encaixada que assenta vai do ponto do encaixe ao alvo, girando à volta inteira, e quica
             // (scale(g, g)); parada, fica no alvo e sem giro.
-            var bounce = piece.Placed ? piece.Bounce : 1;
+            // D04 · HTML: g também tem o afundar da solta (solto) e o respirar da limpa (respira), na arte e no que vem
+            // com ela, não na sombra nem na espessura.
+            var bounce = piece.Bounce;
             if (piece.Placed && !piece.IsLead)
             {
                 into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, false, box, b,
@@ -102,7 +104,7 @@ namespace Glasswright.Core.Bench.Table
                     // D04 · HTML: ftq_sobrePeca, na tira só o pairar (a tira somada com b · ,07 · pairaT).
                     if (lit && piece.Hover > HoverGlowMin)
                         into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box,
-                            b * HoverGlow * piece.Hover, true));
+                            b * HoverGlow * piece.Hover, true, default, bounce));
                 }
                 return;
             }
@@ -116,8 +118,8 @@ namespace Glasswright.Core.Bench.Table
             if (piece.Back)
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
-                    false));
-                AddDirt(into, piece, box, b, pos, angle, 1);
+                    false, default, bounce));
+                AddDirt(into, piece, box, b, pos, angle, bounce);
                 return;
             }
 
@@ -125,10 +127,10 @@ namespace Glasswright.Core.Bench.Table
             if (piece.Scale > EnlargedScale)
             {
                 into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, false, box,
-                    b, false));
-                AddHover(into, piece, pos, box, b, lit);
-                AddSpecular(into, piece, sprite, box, b, lit, camera, pos);
-                AddDirt(into, piece, box, b, pos, angle, 1);
+                    b, false, default, bounce));
+                AddHover(into, piece, pos, box, b, lit, bounce);
+                AddSpecular(into, piece, sprite, box, b, lit, camera, pos, bounce);
+                AddDirt(into, piece, box, b, pos, angle, bounce);
                 return;
             }
 
@@ -145,12 +147,12 @@ namespace Glasswright.Core.Bench.Table
             var relief = PieceEffectLayout.For(PieceEffect.Relief, sprite.PixelWidth, sprite.PixelHeight, quality,
                 PieceEffectLayout.ReliefScale(sprite, s));
             into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, piece), pos, angle, false,
-                Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
+                Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false, default, bounce));
 
-            AddOver(into, piece, pos, angle, box, b, lit, 1, null);
-            AddHover(into, piece, pos, box, b, lit);
-            AddSpecular(into, piece, sprite, box, b, lit, camera, pos);
-            AddDirt(into, piece, box, b, pos, angle, 1);
+            AddOver(into, piece, pos, angle, box, b, lit, bounce, null);
+            AddHover(into, piece, pos, box, b, lit, bounce);
+            AddSpecular(into, piece, sprite, box, b, lit, camera, pos, bounce);
+            AddDirt(into, piece, box, b, pos, angle, bounce);
         }
 
         private const double PulseGlow = .28; // HTML: ftq_sobrePeca, lighter com b · ,28 · sin(π · ac2)
@@ -179,11 +181,11 @@ namespace Glasswright.Core.Bench.Table
 
         // D04 · HTML: ftq_sobrePeca, logo depois da arte, com a mesa acesa e de frente: a acesa somada com o pairar.
         private static void AddHover(List<LooseDraw> into, LoosePiece piece, double2 pos, double4 box, double b,
-            bool lit)
+            bool lit, double scale)
         {
             if (lit && piece.Hover > HoverGlowMin)
                 into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, piece.Angle, false, box,
-                    b * HoverGlow * piece.Hover, true));
+                    b * HoverGlow * piece.Hover, true, default, scale));
         }
 
         private const double LiftShadowAlpha = .55; // HTML: b · ,55 · (1 − ,6C)
@@ -220,7 +222,8 @@ namespace Glasswright.Core.Bench.Table
             double quality, bool lit, SpecularBand.Camera camera)
         {
             var k = piece.Lift;
-            var scale = 1 + LiftGrow * k;
+            var lifted = 1 + LiftGrow * k;
+            var scale = lifted * piece.Bounce; // HTML: scale(1 + ,06K) e depois scale(g, g), só na arte
             var at = piece.Position + piece.Offset; // HTML: ftq_desloc, o puxão para o alvo
             var stretch = new double2(1 + piece.Squash, 1 - piece.Squash); // HTML: scale(1 + _ftqSq, 1 − _ftqSq)
             var angle = piece.Angle + piece.Tilt;
@@ -230,7 +233,7 @@ namespace Glasswright.Core.Bench.Table
                 quality, 0);
             into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit,
                 at + LiftShadowBase + LiftShadowRise * k, angle, piece.Back,
-                Grow(box, shadow.Margin / quality), LiftShadowAlpha * b * (1 - ShadowDim * c), false, default, scale));
+                Grow(box, shadow.Margin / quality), LiftShadowAlpha * b * (1 - ShadowDim * c), false, default, lifted));
             if (c > ColourMin)
             {
                 // HTML: lt na posição antes de subir, sem a inclinação, multiply dentro de J e screen fora.
@@ -285,26 +288,27 @@ namespace Glasswright.Core.Bench.Table
             var at = piece.Position + piece.Offset;
             var angle = piece.Angle + piece.Tilt;
             var b = piece.Fade;
+            var g = piece.Bounce;
             var shadow = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight,
                 quality, 0);
             into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit, at + LiftShadowBase + LiftShadowRise * k,
                 angle, false, Grow(box, shadow.Margin / quality), LiftShadowAlpha * b, false, default, scale));
             into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, at - new double2(0, LiftRise * k), angle, false,
-                box, b, false, default, scale, new double2(1 + piece.Squash, 1 - piece.Squash)));
+                box, b, false, default, scale * g, new double2(1 + piece.Squash, 1 - piece.Squash)));
         }
 
         /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
         public const double EnlargedScale = 1.01;
 
         private static void AddSpecular(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double4 box,
-            double b, bool lit, SpecularBand.Camera camera, double2 pos)
+            double b, bool lit, SpecularBand.Camera camera, double2 pos, double scale)
         {
             if (!lit) return;
             var band = SpecularBand.ForPiece(camera, pos, piece.Angle, box, sprite.PixelWidth,
                 sprite.PixelHeight, b, false, 0);
             if (band.Drawn)
                 into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, piece.Angle, false, box,
-                    band.Alpha, true, band));
+                    band.Alpha, true, band, scale));
         }
 
         // D03 · HTML: _desenharPeca, depois do relevo e do brilho, ainda com o scale(M, 1) do verso: a sujeira (com

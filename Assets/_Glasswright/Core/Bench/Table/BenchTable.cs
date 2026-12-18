@@ -1168,8 +1168,11 @@ namespace Glasswright.Core.Bench.Table
             if (dropped.Count == 1 && TrySnap(dropped[0]) || SnapCluster(dropped)) return true;
             Join(dropped);
             foreach (var p in dropped)
+            {
+                p.DropTime = 0; // D04 · HTML: A6, B2.solto = {t: 0}
                 if (p.Cluster == null)
                     Unstack(p);
+            }
             return false;
         }
 
@@ -1418,6 +1421,45 @@ namespace Glasswright.Core.Bench.Table
                 if (p.SettleTime >= s.Duration) p.Settle = null;
             }
             return any;
+        }
+
+        private const double DropTime = .12, DropDepth = .02; // HTML: solto, 1 − ,02 · sen(π · min(1, t / ,12))
+        private const double BreathTime = .2, BreathDepth = .05; // HTML: respira, 1 + ,05 · sen(π · min(1, t / ,2))
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s o afundar da peça solta sem encaixar (,12 s) e o respirar da peça limpa
+        /// de vez (,2 s) (HTML: atualizar, solto.t e respira.t). Devolve se alguma peça os tinha.
+        /// </summary>
+        public bool AdvancePop(double dt)
+        {
+            var any = false;
+            foreach (var p in _pieces)
+            {
+                if (p.DropTime is double d)
+                {
+                    any = true;
+                    p.DropTime = d + dt >= DropTime ? (double?)null : d + dt;
+                }
+                if (p.BreathTime is double r)
+                {
+                    any = true;
+                    p.BreathTime = r + dt >= BreathTime ? (double?)null : r + dt;
+                }
+            }
+            return any;
+        }
+
+        /// <summary>
+        /// D04 · a escala da arte da peça pelo afundar e pelo respirar (HTML: _desenharPeca, g); 1 com movimento
+        /// reduzido.
+        /// </summary>
+        public double PopOf(TablePiece piece)
+        {
+            if (_setup.ReducedMotion) return 1;
+            var g = 1.0;
+            if (piece.DropTime is double d) g *= 1 - DropDepth * math.sin(math.PI_DBL * math.min(1, d / DropTime));
+            if (piece.BreathTime is double r) g *= 1 + BreathDepth * math.sin(math.PI_DBL * math.min(1, r / BreathTime));
+            return g;
         }
 
         private const double FlashDuration = .32; // HTML: pisca, dur ,32
