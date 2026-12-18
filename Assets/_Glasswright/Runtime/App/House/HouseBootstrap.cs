@@ -32,6 +32,9 @@ namespace Glasswright.App.House
         [Tooltip("Legenda quando Q/E não têm outro cômodo visitado (HTML: GWf 53f5c46b, com os glifos {0}{1}).")]
         [SerializeField] private LocalizedString _visitedOnly;
 
+        [Tooltip("Legenda ao chacoalhar a lata (HTML: lata.saldo, GWt 7a40a6e8, com o saldo em {0}).")]
+        [SerializeField] private LocalizedString _tinBalance;
+
         [Tooltip("Cômodo em que o jogo começa (HTML: a casa abre na loja da frente).")]
         [SerializeField] private string _startRoom = RoomIds.Shop;
 
@@ -131,6 +134,7 @@ namespace Glasswright.App.House
             var room = _house.Show(id);
             _input.SetHotspots(room.Hotspots);
             RefreshMarker();
+            SyncTin();
         }
 
         /// <summary>Põe o marcador na estação do próximo passo do cômodo atual (HTML: ev, chamado a cada troca de estado).</summary>
@@ -140,6 +144,31 @@ namespace Glasswright.App.House
         {
             var door = h.GetComponent<RoomDoor>();
             if (door != null) Navigation.Enter(door.Target);
+            else if (h.GetComponent<CoinTinView>() != null) ShakeTin();
         }
+
+        /// <summary>A pilha da lata segue o saldo (HTML: lataSync, chamado pelo sync da loja).</summary>
+        internal void SyncTin()
+        {
+            var tin = _house.Find(RoomIds.Shop)?.Station(TinStation)?.GetComponent<CoinTinView>();
+            if (tin != null) tin.Sync(State.Coins);
+        }
+
+        /// <summary>
+        /// Chacoalhar a lata mostra o saldo numa legenda (HTML: stl.act). A linha do desejo (wishLata) é da lista de
+        /// desejos, fora do porte (decisão 3); o tremor e o som ficam para o Juice e o áudio.
+        /// </summary>
+        internal void ShakeTin()
+        {
+            SyncTin();
+            var text = new LocalizedString(_tinBalance.TableReference, _tinBalance.TableEntryReference)
+            {
+                Arguments = new object[] { State.Coins },
+            };
+            Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = text },
+                Time.realtimeSinceStartupAsDouble);
+        }
+
+        private const string TinStation = "lata";
     }
 }
