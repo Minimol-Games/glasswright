@@ -1045,7 +1045,11 @@ namespace Glasswright.Bench.Table
                 _table.AdvanceLight(Time.deltaTime);
                 if (_surface != null) _surface.TableLight = (float)_table.Light;
                 // D04 · HTML: atualizar, a peça na mão sobe e inclina; a que saiu da mão volta ao chão.
-                if (_table.AdvanceLift(Time.deltaTime)) Sync();
+                // D04 · o aperto e o puxão da peça na mão, e o pairar da solta sob o ponteiro.
+                var lifted = _table.AdvanceLift(Time.deltaTime);
+                var hovered = _rig != null && _input != null && _table.AdvanceHover(Time.deltaTime, _input.Pointer,
+                    _rig.Model, _input.Assembling);
+                if (lifted || hovered) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1912,6 +1916,7 @@ namespace Glasswright.Bench.Table
             _surface.SetFelts(_table.Felts);
             // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
             var ring = _table.ActiveRing;
+            var zoom = _rig != null ? _rig.Model.Zoom : 1; // D04 · HTML: ftq_desloc, max(,4, cam.z)
             _surface.ActiveRing = ring;
             // D03 · HTML: desenhar, as encaixadas ainda sujas (ou úmidas) ficam fora da camada do vidro e vão antes das
             // soltas, sozinhas no alvo; as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista.
@@ -1921,7 +1926,7 @@ namespace Glasswright.Bench.Table
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
-                    _table.TiltOf(p)))));
+                    _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash))));
         }
 
         // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.

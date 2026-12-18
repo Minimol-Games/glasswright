@@ -306,6 +306,7 @@ namespace Glasswright.Bench.Rendering
             private Vector3 ToScreen(LooseDraw d, double2 local)
             {
                 if (d.Mirrored) local.x = -local.x;
+                local *= d.Stretch; // D04 · o aperto da peça recém-pega (HTML: scale(1 + _ftqSq, 1 − _ftqSq))
                 local *= d.Scale; // D04 · a peça erguida cresce em volta da posição (HTML: scale(1 + ,06K))
                 double c = math.cos(d.Angle), sn = math.sin(d.Angle);
                 var world = d.Position + new double2(local.x * c - local.y * sn, local.x * sn + local.y * c);

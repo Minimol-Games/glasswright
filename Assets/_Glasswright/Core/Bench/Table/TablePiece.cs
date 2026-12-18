@@ -110,6 +110,19 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D04 · o x da peça no passo anterior, para a velocidade (HTML: _px).</summary>
         internal double? LastX { get; set; }
 
+        /// <summary>D04 · o pairar da peça solta sob o ponteiro, de 0 a 1 (HTML: pairaT).</summary>
+        public double Hover { get; internal set; }
+
+        /// <summary>D04 · o aperto da peça recém-pega, de ,04 a 0 em ,06 s (HTML: _ftqSq).</summary>
+        public double Squash { get; internal set; }
+
+        /// <summary>D04 · o puxão da peça na mão para o alvo, de 0 a 1 (HTML: _ftqPux).</summary>
+        public double Pull { get; internal set; }
+
+        internal double HeldTime { get; set; }
+
+        internal bool PullStarted { get; set; }
+
         /// <summary>Movimento em curso, ou null (HTML: anim).</summary>
         public PieceMove? Move { get; internal set; }
 
