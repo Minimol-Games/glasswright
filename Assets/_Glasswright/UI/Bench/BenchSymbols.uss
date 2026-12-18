@@ -1,0 +1,19 @@
+/* H · os símbolos de cor sobre as peças (HTML: _desenharPeca com r.simbolos). Px da tela lógica de 1920 × 1080: o palco
+   é escalado pelo BenchSymbolsView, que desenha os símbolos por cima da mesa. */
+.gw-simbolos-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-simbolos-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}

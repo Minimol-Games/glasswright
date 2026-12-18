@@ -179,6 +179,15 @@ namespace Glasswright.Bench.Table
         [Tooltip("D13 · o rótulo \"VIDROS\" da tampa da caixa de vidros (IBenchBoxLabel; HTML: _desenharCaixaVidros).")]
         [SerializeField] private MonoBehaviour _boxLabel;
 
+        [Tooltip("H · os símbolos de cor sobre as peças (IBenchSymbols; HTML: _desenharPeca com r.simbolos).")]
+        [SerializeField] private MonoBehaviour _symbols;
+
+        [Tooltip("H · a opção Símbolos de cor (HTML: acesso.simbolos, padrão desligados): segurar Alt mostra o símbolo " +
+                 "da família sobre cada vidro solto. Campo do Inspector até as opções (E11, H).")]
+        [SerializeField] private bool _colorSymbols;
+
+        private readonly List<(double2 At, ColorSymbol Symbol)> _symbolsShown = new List<(double2, ColorSymbol)>();
+
         private bool _momentHiding;
 
         private bool _hintsGamepad;
@@ -1125,6 +1134,7 @@ namespace Glasswright.Bench.Table
             UpdateGestureLabel();
             UpdateMomentHidden();
             UpdateBoxLabel();
+            UpdateSymbols();
             // D13 · HTML: atualizar, a luz da mesa segue o progresso.
             if (_table != null)
             {
@@ -1886,6 +1896,36 @@ namespace Glasswright.Bench.Table
                 _input.CloseSuggestions();
             }
             (_piles as IBenchPiles)?.Show(null);
+        }
+
+        /// <summary>H · a opção Símbolos de cor (HTML: acesso.simbolos).</summary>
+        public bool ColorSymbolsOn
+        {
+            get => _colorSymbols;
+            set => _colorSymbols = value;
+        }
+
+        // H · HTML: simbolos = k (Alt segurado) && opcao("acesso.simbolos") === "ligados"; o _desenharPeca põe o símbolo
+        // no ponto de cada vidro solto, na mão um pouco acima.
+        private void UpdateSymbols()
+        {
+            if (!(_symbols is IBenchSymbols view)) return;
+            _symbolsShown.Clear();
+            var alt = Keyboard.current != null && Keyboard.current.altKey.isPressed;
+            if (_colorSymbols && alt && _table != null && _rig != null && _cutting == null)
+            {
+                var cam = _rig.Model;
+                var zoom = cam.Zoom;
+                foreach (var p in _table.Pieces.Where(ColorSymbols.Shows).OrderBy(q => q.Z))
+                {
+                    var at = ColorSymbols.Anchor(p.Position, p.Held, _table.DrawOffset(p, zoom), _table.LiftOf(p));
+                    _symbolsShown.Add((cam.WorldToScreen(at), ColorSymbols.For(p.Shape.Family.Value)));
+                }
+            }
+            var scale = _rig != null
+                ? GestureLabel.Scale(_rig.Model.WorldToScreen(double2.zero), _rig.Model.WorldToScreen(new double2(100, 0)))
+                : 1;
+            view.Show(_symbolsShown, (float)scale);
         }
 
         // D13 · HTML: _desenharCaixaVidros escreve "VIDROS" na tampa enquanto a caixa do corte de estrutura não abriu,

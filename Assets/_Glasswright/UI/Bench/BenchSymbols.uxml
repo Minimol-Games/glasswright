@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchSymbols.uss" />
+    <ui:VisualElement name="simbolos-root" class="gw-simbolos-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="simbolos-stage" class="gw-simbolos-palco" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
