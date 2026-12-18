@@ -11,6 +11,7 @@ using Glasswright.Framework.Content;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 
 namespace Glasswright.Bench.Table
 {
@@ -170,6 +171,12 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("D10 · o rótulo do girar (IBenchGestureLabel; HTML: a pílula do A5 acima do arco).")]
         [SerializeField] private MonoBehaviour _gestureLabel;
+
+        [Tooltip("D05 · as telas que somem no momento de janela (HTML: #palco.gw103-jan: os filhos da .t06 menos o " +
+                 "tampo e a frente, a #camada-sobre, os avisos e os papeizinhos).")]
+        [SerializeField] private UIDocument[] _momentHidden;
+
+        private bool _momentHiding;
 
         private bool _hintsGamepad;
 
@@ -1026,6 +1033,7 @@ namespace Glasswright.Bench.Table
             UpdatePrepare();
             UpdateHints();
             UpdateGestureLabel();
+            UpdateMomentHidden();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1752,6 +1760,21 @@ namespace Glasswright.Bench.Table
             var shown = _table != null && _cutting == null && !WindowMoment &&
                         TableHints.Shown(stage, EndSummary != null, TableTopBar.Counter(_table));
             bar.Show(shown ? TableHints.Items(_hintsGamepad, _table.Setup.Rotation) : null, _hintsGamepad);
+        }
+
+        // D05 · HTML: gw103_janela põe a classe gw103-jan no palco por 3,3 s: a interface da mesa fica com opacidade 0 e
+        // sem pointer-events. Aqui as telas saem do layout (display: none), o que também tira o ponteiro; a transição de
+        // ,6 s fica para o Juice.
+        private void UpdateMomentHidden()
+        {
+            var hide = WindowMoment;
+            if (hide == _momentHiding || _momentHidden == null) return;
+            _momentHiding = hide;
+            foreach (var doc in _momentHidden)
+            {
+                var root = doc != null ? doc.rootVisualElement : null;
+                if (root != null) root.style.display = hide ? DisplayStyle.None : StyleKeyword.Null;
+            }
         }
 
         // D10 · HTML: A5.desenhar, no girar a pílula em (x, y − raio − 26) com o rótulo this.o.rotulo(): "LB · RB" no
