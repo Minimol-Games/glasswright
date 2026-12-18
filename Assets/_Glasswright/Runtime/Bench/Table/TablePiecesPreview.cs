@@ -1049,7 +1049,9 @@ namespace Glasswright.Bench.Table
                 var lifted = _table.AdvanceLift(Time.deltaTime);
                 var hovered = _rig != null && _input != null && _table.AdvanceHover(Time.deltaTime, _input.Pointer,
                     _rig.Model, _input.Assembling);
-                if (lifted || hovered) Sync();
+                // D04 · a luz de cada peça segue o tabuleiro em ,06 s e pulsa ao acender (HTML: ftq_imgPeca).
+                var lit = _table.AdvancePieceLight(Time.deltaTime);
+                if (lifted || hovered || lit) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1926,7 +1928,8 @@ namespace Glasswright.Bench.Table
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
-                    _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash))));
+                    _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash,
+                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p)))));
         }
 
         // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.

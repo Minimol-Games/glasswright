@@ -123,6 +123,14 @@ namespace Glasswright.Core.Bench.Table
 
         internal bool PullStarted { get; set; }
 
+        /// <summary>
+        /// D04 · a luz da peça de vidro, de ,4 (fora do tabuleiro) a 1 (no tabuleiro ou no lugar); NaN antes do 1.º
+        /// quadro (HTML: luzT).
+        /// </summary>
+        public double Light { get; internal set; } = double.NaN;
+
+        internal double? PulseAge { get; set; }
+
         /// <summary>Movimento em curso, ou null (HTML: anim).</summary>
         public PieceMove? Move { get; internal set; }
 

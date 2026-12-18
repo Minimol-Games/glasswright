@@ -100,6 +100,42 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_PieceLightAndPulse_MixThenTheLitOverItThenThePulse()
+        {
+            // D04 · HTML: ftq_imgPeca com luzT < ,99 dá a mistura, e ftq_sobrePeca põe a acesa por cima com
+            // (luzT − ,4) / ,6, e o pulso somado com ,28 · sin; com luzT ≥ ,99, só a acesa.
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(560, 500);
+            var resting = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, light: .7, pulse: .5), sprite, center,
+                s, 1, true, Camera);
+            var relief = resting.ToList().FindIndex(d => d.Sprite == LooseSprite.Relief);
+            Assert.AreEqual(LooseArt.Mixed, resting[relief].Art);
+            var over = resting[relief + 1];
+            Assert.AreEqual(LooseSprite.Front, over.Sprite);
+            Assert.AreEqual(LooseArt.Lit, over.Art);
+            Assert.IsFalse(over.Additive);
+            Assert.AreEqual(.5, over.Alpha, Tolerance);
+            var pulse = resting[relief + 2];
+            Assert.IsTrue(pulse.Additive);
+            Assert.AreEqual(.28 * .5, pulse.Alpha, Tolerance);
+
+            var full = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, light: .995), sprite, center, s, 1, true,
+                Camera);
+            Assert.AreEqual(LooseArt.Lit, full.First(d => d.Sprite == LooseSprite.Relief).Art, "fora do tabuleiro, mas já acesa");
+            Assert.IsFalse(full.Any(d => d.Sprite == LooseSprite.Front));
+
+            var held = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, held: true, lift: 1,
+                light: .7), sprite, center, s, 1, true, Camera).Where(d => d.Sprite == LooseSprite.Front).ToList();
+            Assert.AreEqual(3, held.Count, "na mão: a apagada, a acesa com ,4 e a acesa com a luz");
+            Assert.AreEqual(LooseArt.Unlit, held[0].Art);
+            Assert.AreEqual(.5, held[2].Alpha, Tolerance);
+
+            var dark = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, light: .7, pulse: .5), sprite, center, s,
+                1, false, Camera);
+            Assert.IsFalse(dark.Any(d => d.Sprite == LooseSprite.Front), "com a mesa apagada, nada disso");
+        }
+
+        [Test]
         public void For_OffsetHoverAndSquash_DrawnShiftedGlowingAndSqueezed()
         {
             // D04 · HTML: ftq_desloc desloca o desenho (o x real decide a arte); ftq_sobrePeca soma a acesa com
