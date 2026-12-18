@@ -585,6 +585,31 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_LightUp_OnlyTheLitArtAddedAtTheTargetUnturned()
+        {
+            // D04 · HTML: _desenharFx acende, lighter com a · (1 − r)², drawImage(cv.lit) no alvo.
+            var (_, piece, sprite, center, s) = Piece();
+            var at = new double2(900, 500);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, at, 0, false, placed: true, lightUp: .2), sprite, center,
+                s, 1, false, Camera);
+            Assert.AreEqual(1, draws.Count);
+            Assert.AreEqual(LooseSprite.Front, draws[0].Sprite);
+            Assert.AreEqual(LooseArt.Lit, draws[0].Art, "a acesa mesmo com a mesa de luz apagada");
+            Assert.IsTrue(draws[0].Additive);
+            Assert.AreEqual(.2, draws[0].Alpha, Tolerance);
+            AssertClose(at, draws[0].Position);
+            Assert.AreEqual(0, draws[0].Angle, Tolerance);
+
+            var glass = HtmlWindows.Get("V05");
+            var lines = CutGenerator.Generate(glass, CutKind.Structure, 48).Panels[3].Lines;
+            var lead = LoosePieceDraws.For(new LoosePiece(3, at, 0, false, true, placed: true, lightUp: .1),
+                PieceSpriteLayout.ForLines(glass, lines, 1), TablePieceShape.LeadCenter(lines),
+                PieceSpriteLayout.BoardScale(glass), 1, true, Camera).Single();
+            Assert.AreEqual(LooseSprite.Lead, lead.Sprite);
+            Assert.IsTrue(lead.Additive);
+        }
+
+        [Test]
         public void For_DirtFade_ScalesOnlyTheDirtAlpha()
         {
             // D03 · HTML: _desenharPeca, a sujeira com globalAlpha = b · (sujaFade ?? 1).

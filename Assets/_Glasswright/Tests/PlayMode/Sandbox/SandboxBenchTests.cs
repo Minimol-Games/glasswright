@@ -405,7 +405,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             yield return null;
             CollectionAssert.DoesNotContain(surface.Placed, piece.Shape.SourceIndex, "fora da camada enquanto suja");
-            var drawn = surface.Loose.Single(l => l.Index == piece.Shape.SourceIndex);
+            // D04 · o acender do encaixe (LightUp) vem à parte, por cima.
+            var drawn = surface.Loose.Single(l => l.Index == piece.Shape.SourceIndex && l.LightUp == 0);
             Assert.IsTrue(drawn.Placed, "desenhada como encaixada");
             Assert.AreSame(piece.Dirt, drawn.Dirt);
             Assert.AreEqual(piece.Target.x, drawn.Position.x, 1e-9);
