@@ -158,11 +158,15 @@ namespace Glasswright.Bench.Table
         [Tooltip("D11 · HTML: mesa.contador \"ligado\": o contador de peças na barra do topo.")]
         [SerializeField] private bool _counterOption = true;
 
+        [Tooltip("D04 · a barra de fases da mesa (IBenchPhases; HTML: .t06-fases).")]
+        [SerializeField] private MonoBehaviour _phases;
+
         private TableSecret _secret;
         private TableTimer _timer;
         private bool _completeSeen;
         private double _sealIn = -1;
         private double _endIn = -1;
+        private (BenchStage, int, bool, PolishMode, BenchTable) _phasesKey;
         private readonly TablePaperNotes _papers = new TablePaperNotes();
 
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
@@ -995,6 +999,7 @@ namespace Glasswright.Bench.Table
             UpdateSecret();
             UpdateTimer();
             UpdateTopBar();
+            UpdatePhases();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1665,6 +1670,26 @@ namespace Glasswright.Bench.Table
             bar.SetTitle(_glass.Id, _cut.HtmlId(), _table.Pieces.Count);
             bar.SetCounter(TableTopBar.Counter(_table), _counterOption);
             bar.SetClock(_timer != null ? TableTopBar.ClockSeconds(_timer) : 0, true, IntroState.ClockHidden);
+        }
+
+        // D04 · a barra de fases (HTML: o4, chamada a cada troca de etapa, de anel e da rede de chumbo). Só recalcula
+        // quando a etapa ou as peças no lugar mudam, porque o anel ativo e a rede percorrem as peças.
+        private void UpdatePhases()
+        {
+            if (!(_phases is IBenchPhases bar)) return;
+            if (_table == null || _cutting != null || WindowMoment)
+            {
+                bar.Show(null);
+                _phasesKey = default;
+                return;
+            }
+            var stage = _polish != null ? BenchStage.Polish
+                : _solder != null ? BenchStage.Solder
+                : _cleaning?.Stage ?? BenchStage.Assemble;
+            var key = (stage, TableTopBar.Counter(_table).Placed, _automaticSolder, _polishMode, _table);
+            if (key.Equals(_phasesKey)) return;
+            _phasesKey = key;
+            bar.Show(TablePhases.Of(_table, stage, !_automaticSolder, TablePolish.Applies(_polishMode, false)));
         }
 
         // D11 · HTML: o clique no relógio o esconde ou mostra e salva.

@@ -2141,6 +2141,38 @@ MonoBehaviour:
     m_Localized: "Esconder o rel\xF3gio"
     m_Metadata:
       m_Items: []
+  - m_Id: 5705701347196928
+    m_Localized: Limpar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Localized: Abrir a caixa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Localized: Montar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Localized: Soldar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Localized: Polir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Localized: chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Localized: vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Localized: anel {0} de {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
