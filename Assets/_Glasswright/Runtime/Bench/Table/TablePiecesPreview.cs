@@ -1044,6 +1044,8 @@ namespace Glasswright.Bench.Table
             {
                 _table.AdvanceLight(Time.deltaTime);
                 if (_surface != null) _surface.TableLight = (float)_table.Light;
+                // D04 · HTML: atualizar, a peça na mão sobe e inclina; a que saiu da mão volta ao chão.
+                if (_table.AdvanceLift(Time.deltaTime)) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1918,7 +1920,8 @@ namespace Glasswright.Bench.Table
                     p.CleanGlow, 1, true, p.DirtFade ?? 1));
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
-                    _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale))));
+                    _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
+                    _table.TiltOf(p)))));
         }
 
         // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.
