@@ -1929,7 +1929,7 @@ namespace Glasswright.Bench.Table
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
                     _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash,
-                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p)))));
+                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p), _table.Light))));
         }
 
         // D03 · HTML: suja && (!suja.limpa || suja.ativo), a peça que o desenhar tira das camadas.

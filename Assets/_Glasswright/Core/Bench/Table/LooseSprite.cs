@@ -29,6 +29,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D04 · a sombra da peça erguida na mão (HTML: ct, cvSombra).</summary>
         LiftShadow,
 
+        /// <summary>
+        /// D04 · a luz colorida que a peça erguida joga na mesa, desfocada e saturada (HTML: lt, cvCor), com
+        /// <see cref="LooseDraw.Blend"/>.
+        /// </summary>
+        Glow,
+
         /// <summary>D03 · a sujeira da peça por cima dela (HTML: e0.desenharOverlay).</summary>
         Dirt,
 

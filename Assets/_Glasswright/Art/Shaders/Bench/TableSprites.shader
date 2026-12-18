@@ -23,9 +23,9 @@ Shader "Glasswright/Bench/TableSprites"
     // tiras de chumbo, 7 arte apagada no lugar (debaixo da sujeira). No relevo do chumbo: 0 a camada das tiras, 1 a
     // sombra em meia resolução (pré-multiplicadas).
     TEXTURE2D(_Src0); TEXTURE2D(_Src1); TEXTURE2D(_Src2); TEXTURE2D(_Src3); TEXTURE2D(_Src4); TEXTURE2D(_Src5);
-    TEXTURE2D(_Src6); TEXTURE2D(_Src7); TEXTURE2D(_Src8);
+    TEXTURE2D(_Src6); TEXTURE2D(_Src7); TEXTURE2D(_Src8); TEXTURE2D(_Src9);
     float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5, _SrcSize6, _SrcSize7,
-        _SrcSize8; // largura e altura
+        _SrcSize8, _SrcSize9; // largura e altura
     // As máscaras da sujeira (32 × 32 por peça, empilhadas; r sujeira, g úmido, b brilho) e as texturas dos cinco
     // tipos (HTML: Lc; poeira, fuligem, musgo, sal, cera; 192 × 192, repetidas).
     TEXTURE2D(_DirtMask);
@@ -100,6 +100,7 @@ Shader "Glasswright/Bench/TableSprites"
         if (index == 5) return BilinearP(_Src5, _SrcSize5.xy, p);
         if (index == 7) return BilinearP(_Src7, _SrcSize7.xy, p);
         if (index == 8) return BilinearP(_Src8, _SrcSize8.xy, p); // D04 · a sombra da peça erguida (ct)
+        if (index == 9) return BilinearP(_Src9, _SrcSize9.xy, p); // D04 · a luz colorida da peça erguida (lt)
         return BilinearP(_Src6, _SrcSize6.xy, p);
     }
 
@@ -195,6 +196,21 @@ Shader "Glasswright/Bench/TableSprites"
         float t = saturate(dot(i.uv.zw - i.gradient.xy, d) / max(dot(d, d), 1e-6));
         float g = 1 - abs(2 * t - 1);
         return float4(float3(255, 248, 228) / 255 * g * c.a * alpha, 0);
+    }
+
+    // D04 · a luz colorida da peça erguida (HTML: lt com multiply ou screen). Multiply: o fator 1 − a + a·cor, que a
+    // camada (limpa em branco) multiplica, passo a passo como o canvas; screen: a·cor, que a camada (limpa em preto)
+    // junta com 1 − (1 − d)(1 − s). Quem compõe a mesa aplica as duas entre as peças paradas e as da mão.
+    float4 MultiplyFrag(Varyings i) : SV_Target
+    {
+        float4 c = Source((int)round(i.draw.x), i.uv.xy) * i.draw.y;
+        return float4(1 - c.a + c.rgb, 1);
+    }
+
+    float4 ScreenFrag(Varyings i) : SV_Target
+    {
+        float4 c = Source((int)round(i.draw.x), i.uv.xy) * i.draw.y;
+        return float4(c.rgb, 0);
     }
 
     // O pixel p (y para baixo) de uma textura já pré-multiplicada; fora dela é transparente.
@@ -324,6 +340,26 @@ Shader "Glasswright/Bench/TableSprites"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment BoxLidFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Multiply"
+            Blend Zero SrcColor, Zero One
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment MultiplyFrag
+            ENDHLSL
+        }
+
+        Pass
+        {
+            Name "Screen"
+            Blend OneMinusDstColor One, Zero One
+            HLSLPROGRAM
+            #pragma vertex Vert
+            #pragma fragment ScreenFrag
             ENDHLSL
         }
     }

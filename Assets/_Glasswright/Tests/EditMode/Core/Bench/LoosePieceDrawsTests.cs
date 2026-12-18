@@ -100,6 +100,53 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_HeldNearTheBoard_ColourLightBetweenTheShadowAndThePiece()
+        {
+            // D04 · HTML: _desenharPeca com arrastando: C = o2(1 − dist(peça, J) / 150) · (,55 + ,45 · luzMesa); a
+            // sombra cai para ,55 · (1 − ,6C) e, com C > ,01, a luz colorida (lt) em (d + 9, m + 16), girada sem a
+            // inclinação, scale(1,22), multiply com ,7C dentro de J e screen com ,5C fora.
+            var (_, piece, sprite, center, s) = Piece();
+            var j = TableLayout.Board;
+            var glow = PieceEffectLayout.For(PieceEffect.Glow, sprite.PixelWidth, sprite.PixelHeight, 1, 0);
+            var on = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), .5, false, held: true, lift: 1,
+                tilt: .02, tableLight: 1), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(LooseSprite.LiftShadow, on[0].Sprite);
+            Assert.AreEqual(.55 * (1 - .6), on[0].Alpha, Tolerance);
+            var light = on[1];
+            Assert.AreEqual(LooseSprite.Glow, light.Sprite);
+            Assert.AreEqual(LooseBlend.Multiply, light.Blend);
+            Assert.AreEqual(.7, light.Alpha, Tolerance);
+            Assert.AreEqual(new double2(909, 516), light.Position, "HTML: translate(d + 9, m + 16), antes de subir 6K");
+            Assert.AreEqual(.5, light.Angle, Tolerance, "sem a inclinação");
+            Assert.AreEqual(1.22, light.Scale, Tolerance);
+            Assert.IsFalse(light.Mirrored);
+            var box = on[2].Rect;
+            Assert.AreEqual(box.x - glow.Margin, light.Rect.x, Tolerance);
+            Assert.AreEqual(box.z + glow.Margin * 2, light.Rect.z, Tolerance);
+            Assert.AreEqual(LooseSprite.Front, on[2].Sprite);
+
+            var outside = new double2(j.x - 75, j.y + j.w / 2);
+            var c = .5 * (.55 + .45 * .5);
+            var off = LoosePieceDraws.For(new LoosePiece(5, outside, 0, false, held: true, lift: 1, tableLight: .5),
+                sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(.55 * (1 - .6 * c), off[0].Alpha, Tolerance);
+            Assert.AreEqual(LooseBlend.Screen, off[1].Blend);
+            Assert.AreEqual(.5 * c, off[1].Alpha, Tolerance);
+
+            var far = LoosePieceDraws.For(new LoosePiece(5, new double2(j.x - 150, outside.y), 0, false, held: true,
+                lift: 1, tableLight: 1), sprite, center, s, 1, true, Camera);
+            Assert.IsFalse(far.Any(d => d.Sprite == LooseSprite.Glow), "a 150 px, C = 0");
+            Assert.AreEqual(.55, far[0].Alpha, Tolerance);
+
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, true, held: true, lift: 1,
+                tableLight: 1), sprite, center, s, 1, true, Camera).Any(d => d.Sprite == LooseSprite.Glow), "virada");
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, held: true, lift: 1,
+                tableLight: 1), sprite, center, s, 1, false, Camera).Any(d => d.Sprite == LooseSprite.Glow), "apagada");
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, tableLight: 1),
+                sprite, center, s, 1, true, Camera).Any(d => d.Sprite == LooseSprite.Glow), "parada");
+        }
+
+        [Test]
         public void For_PieceLightAndPulse_MixThenTheLitOverItThenThePulse()
         {
             // D04 · HTML: ftq_imgPeca com luzT < ,99 dá a mistura, e ftq_sobrePeca põe a acesa por cima com
