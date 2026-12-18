@@ -124,6 +124,18 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(box.x - glow.Margin, light.Rect.x, Tolerance);
             Assert.AreEqual(box.z + glow.Margin * 2, light.Rect.z, Tolerance);
             Assert.AreEqual(LooseSprite.Front, on[2].Sprite);
+            // HTML: sem limpaBrilho, C > ,01 soma a arte acesa com ,2C por último, no mesmo lugar da peça.
+            var lit = on[on.Count - 1];
+            Assert.AreEqual(LooseSprite.CleanGlow, lit.Sprite);
+            Assert.IsTrue(lit.Additive);
+            Assert.AreEqual(.2, lit.Alpha, Tolerance);
+            Assert.AreEqual(on[2].Position, lit.Position);
+            Assert.AreEqual(on[2].Angle, lit.Angle, Tolerance);
+            Assert.AreEqual(on[2].Scale, lit.Scale, Tolerance);
+            var cleaned = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), .5, false, held: true, lift: 1,
+                cleanGlow: .5, tableLight: 1), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(1, cleaned.Count(d => d.Sprite == LooseSprite.CleanGlow), "o limpaBrilho vence");
+            Assert.AreEqual(.3, cleaned[cleaned.Count - 1].Alpha, Tolerance);
 
             var outside = new double2(j.x - 75, j.y + j.w / 2);
             var c = .5 * (.55 + .45 * .5);
@@ -132,10 +144,12 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(.55 * (1 - .6 * c), off[0].Alpha, Tolerance);
             Assert.AreEqual(LooseBlend.Screen, off[1].Blend);
             Assert.AreEqual(.5 * c, off[1].Alpha, Tolerance);
+            Assert.AreEqual(.2 * c, off[off.Count - 1].Alpha, Tolerance);
 
             var far = LoosePieceDraws.For(new LoosePiece(5, new double2(j.x - 150, outside.y), 0, false, held: true,
                 lift: 1, tableLight: 1), sprite, center, s, 1, true, Camera);
-            Assert.IsFalse(far.Any(d => d.Sprite == LooseSprite.Glow), "a 150 px, C = 0");
+            Assert.IsFalse(far.Any(d => d.Sprite == LooseSprite.Glow || d.Sprite == LooseSprite.CleanGlow),
+                "a 150 px, C = 0");
             Assert.AreEqual(.55, far[0].Alpha, Tolerance);
 
             Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, true, held: true, lift: 1,

@@ -169,6 +169,7 @@ namespace Glasswright.Core.Bench.Table
 
         private const double LiftShadowAlpha = .55; // HTML: b · ,55 · (1 − ,6C)
         private const double ShadowDim = .6;
+        private const double HeldGlowAlpha = .2; // HTML: b · ,2 · C, "lighter"
         private const double ColourReach = 150; // HTML: o2(1 − hypot(w, B) / 150)
         private const double ColourMin = .01;
         private const double MultiplyAlpha = .7; // HTML: I ? ,7 : ,5
@@ -252,7 +253,7 @@ namespace Glasswright.Core.Bench.Table
                     into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha,
                         true, band, scale, stretch));
             }
-            AddDirt(into, piece, box, b, pos, angle, scale, stretch);
+            AddDirt(into, piece, box, b, pos, angle, scale, stretch, c > ColourMin ? b * HeldGlowAlpha * c : 0);
         }
 
         /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
@@ -270,12 +271,13 @@ namespace Glasswright.Core.Bench.Table
         }
 
         // D03 · HTML: _desenharPeca, depois do relevo e do brilho, ainda com o scale(M, 1) do verso: a sujeira (com
-        // alfa b, enquanto suja ou úmida) e o brilho da peça recém-limpa (somado, com alfa limpaBrilho · ,6).
+        // alfa b, enquanto suja ou úmida) e o brilho da peça recém-limpa (somado, com alfa limpaBrilho · ,6); sem ele,
+        // o da peça na mão perto do tabuleiro (heldGlow, D04).
         private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b) =>
             AddDirt(into, piece, box, b, piece.Position, piece.Angle, 1);
 
         private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b, double2 pos,
-            double angle, double scale, double2? stretch = null)
+            double angle, double scale, double2? stretch = null, double heldGlow = 0)
         {
             var dirt = piece.Dirt;
             if (dirt != null && (!dirt.Clean || dirt.Active))
@@ -284,6 +286,10 @@ namespace Glasswright.Core.Bench.Table
             if (piece.CleanGlow > 0)
                 into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, pos, angle, piece.Back,
                     box, piece.CleanGlow * CleanGlowAlpha, true, default, scale, stretch));
+            else if (heldGlow > 0)
+                // D04 · HTML: sem limpaBrilho, a peça na mão perto do tabuleiro soma a acesa com b · ,2 · C.
+                into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, pos, angle, piece.Back, box, heldGlow,
+                    true, default, scale, stretch));
         }
 
         private static double4 Grow(double4 r, double m) => new double4(r.x - m, r.y - m, r.z + m * 2, r.w + m * 2);
