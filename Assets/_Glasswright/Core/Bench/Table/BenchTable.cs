@@ -633,6 +633,8 @@ namespace Glasswright.Core.Bench.Table
             {
                 Complete = true;
                 CompleteTime = 0;
+                // D05 · HTML: ns, v.filtro = null.
+                Filter = TableFilter.None;
                 Completed?.Invoke();
             }
         }

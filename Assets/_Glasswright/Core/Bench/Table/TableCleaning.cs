@@ -66,9 +66,11 @@ namespace Glasswright.Core.Bench.Table
             table.Completed += OnCompleted;
         }
 
-        // D03 · HTML: ns, ao fechar a janela as peças ainda sujas começam a apagar a sujeira (sujaFade = 1).
+        // D03 · HTML: ns, ao fechar a janela as peças ainda sujas começam a apagar a sujeira (sujaFade = 1). D05 · e o
+        // pano desliga (B = false).
         private void OnCompleted()
         {
+            ClothOn = false;
             foreach (var p in _table.Pieces)
                 if (p.Dirt != null && !p.Dirt.Clean)
                     p.DirtFade = 1;

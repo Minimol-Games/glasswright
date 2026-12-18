@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Glasswright.Bench.Table;
 using Glasswright.UI.Bench;
 using NUnit.Framework;
@@ -12,7 +13,8 @@ namespace Glasswright.PlayMode.Tests.Sandbox
 {
     /// <summary>
     /// D05 · a interface da mesa no momento de janela (HTML: #palco.gw103-jan): com a última peça posta, as barras, os
-    /// montes, o mapa, os avisos e os papeizinhos somem e não pegam o ponteiro; no fim do momento voltam.
+    /// montes, o mapa, os avisos e os papeizinhos somem e não pegam o ponteiro; no fim do momento voltam. A lupa desliga
+    /// e a seleção limpa (o resto do ns).
     /// </summary>
     public sealed class BenchWindowMomentTests : InputTestFixture
     {
@@ -47,11 +49,21 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsFalse(Hidden<BenchToolbarView>());
             Assert.IsFalse(Hidden<BenchTopBarView>());
 
+            // HTML: ns, na última peça: a lupa desliga e a seleção limpa.
+            var input = Object.FindAnyObjectByType<TablePieceInput>();
             var table = preview.Table;
-            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            input.MagnifierOn = true;
+            var last = table.Pieces.Last();
+            foreach (var p in table.Pieces.Where(p => p != last)) table.PlaceDirect(p);
+            table.FinishMotion();
+            input.Selection.Toggle(last);
+            Assert.AreEqual(1, input.Selection.Count);
+            table.PlaceDirect(last);
             table.FinishMotion();
             yield return null;
             yield return null;
+            Assert.IsFalse(input.MagnifierOn, "a lupa desligou (HTML: w = false)");
+            Assert.AreEqual(0, input.Selection.Count, "a seleção limpou (HTML: v.selecao.clear())");
             Assert.IsTrue(preview.WindowMoment);
             Assert.IsTrue(Hidden<BenchToolbarView>(), "a barra de ferramentas some");
             Assert.IsTrue(Hidden<BenchTopBarView>(), "a barra do topo some");
