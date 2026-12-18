@@ -2225,6 +2225,10 @@ MonoBehaviour:
     m_Localized: GLASS
     m_Metadata:
       m_Items: []
+  - m_Id: 5855642300350464
+    m_Localized: <b>{0} shillings</b> in the tin.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

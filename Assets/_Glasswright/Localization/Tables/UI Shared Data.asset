@@ -2203,6 +2203,10 @@ MonoBehaviour:
     m_Key: bench.box.glass
     m_Metadata:
       m_Items: []
+  - m_Id: 5855642300350464
+    m_Key: 7a40a6e8
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
