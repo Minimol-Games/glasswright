@@ -398,6 +398,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4602169849631487769}
   - component: {fileID: 2140673371325115181}
+  - component: {fileID: 5302404059789311253}
   m_Layer: 0
   m_Name: Room_Shop
   m_TagString: Untagged
@@ -447,7 +448,7 @@ MonoBehaviour:
   - {fileID: 9001821473366346126}
   - {fileID: 728829199736666841}
   - {fileID: 597688986626231426}
-  - {fileID: 4542584171502996868}
+  - {fileID: 8590978935161638912}
   - {fileID: 3452349466711857050}
   - {fileID: 521607448857494091}
   - {fileID: 205280827930751299}
@@ -455,7 +456,62 @@ MonoBehaviour:
   - {fileID: 6819342366757302684}
   - {fileID: 7879125821744001244}
   - {fileID: 9033759046713602820}
-  - {fileID: 6229931209558833623}
+  - {fileID: 8318215449433232330}
+  _lighting: {fileID: 5302404059789311253}
+--- !u!114 &5302404059789311253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1925714098180339363}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3f2cb3be4226c4a9653cf1a1008119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.RoomHourLighting
+  _sun: {fileID: 2441788588575713877}
+  _yawOffset: 180
+  _lights:
+  - {fileID: 7071229326606718920}
+  - {fileID: 1065613334211616436}
+  - {fileID: 7571705520958265086}
+  - {fileID: 5141830486322680698}
+  _ground: {r: 0.541, g: 0.416, b: 0.29, a: 1}
+  _hours:
+  - Azimuth: 22
+    Elevation: 40
+    SunColor: {r: 1, g: 0.88627446, b: 0.7215686, a: 1}
+    SunIntensity: 1.6800001
+    AmbientSky: {r: 0.862745, g: 0.90196073, b: 0.9411764, a: 1}
+    AmbientIntensity: 1.15
+    Intensities:
+    - 0.7
+    - 5.25
+    - 0
+    - 1.75
+  - Azimuth: -12
+    Elevation: 22
+    SunColor: {r: 1, g: 0.78823525, b: 0.5411764, a: 1}
+    SunIntensity: 1.98
+    AmbientSky: {r: 0.945098, g: 0.9215686, b: 0.8666666, a: 1}
+    AmbientIntensity: 0.95
+    Intensities:
+    - 0.6
+    - 3.85
+    - 0
+    - 1.5749999
+  - Azimuth: 8
+    Elevation: 44
+    SunColor: {r: 0.5607843, g: 0.6392156, b: 0.7843137, a: 1}
+    SunIntensity: 0.78000003
+    AmbientSky: {r: 0.24313721, g: 0.31372544, b: 0.4705882, a: 1}
+    AmbientIntensity: 0.42
+    Intensities:
+    - 0
+    - 0.84000003
+    - 1.4699999
+    - 0.21000001
 --- !u!1 &3085622533597118511
 GameObject:
   m_ObjectHideFlags: 0
@@ -849,7 +905,7 @@ Transform:
   - {fileID: 8196410379982633742}
   - {fileID: 526579708371929177}
   - {fileID: 367309213766614530}
-  - {fileID: 3627960676132323076}
+  - {fileID: 8821094734574396032}
   - {fileID: 2502504629675418906}
   - {fileID: 751683365531627723}
   - {fileID: 1119943768927028163}
@@ -857,7 +913,7 @@ Transform:
   - {fileID: 6048528910216020764}
   - {fileID: 6920867210959569500}
   - {fileID: 8074321649263542660}
-  - {fileID: 6568133174769208151}
+  - {fileID: 9089293049115058506}
   m_Father: {fileID: 4602169849631487769}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8141876837026190970
@@ -3985,7 +4041,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 1e91430135800d14793a92cdb0ffcbaa, type: 3}
---- !u!114 &6229931209558833623 stripped
+--- !u!114 &8318215449433232330 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6665860284508701107, guid: 1e91430135800d14793a92cdb0ffcbaa, type: 3}
   m_PrefabInstance: {fileID: 3454780423373378169}
@@ -3996,7 +4052,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4713246ae8027d46a86d563c8474eb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Picking.Hotspot
---- !u!4 &6568133174769208151 stripped
+--- !u!4 &9089293049115058506 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5895915201643606835, guid: 1e91430135800d14793a92cdb0ffcbaa, type: 3}
   m_PrefabInstance: {fileID: 3454780423373378169}
@@ -5137,12 +5193,7 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d1ee4db7a59f3d84f84625fb2fbf2694, type: 3}
---- !u!4 &3627960676132323076 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 4367349041326472021, guid: d1ee4db7a59f3d84f84625fb2fbf2694, type: 3}
-  m_PrefabInstance: {fileID: 5111904695585610197}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &4542584171502996868 stripped
+--- !u!114 &8590978935161638912 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3587235779675703765, guid: d1ee4db7a59f3d84f84625fb2fbf2694, type: 3}
   m_PrefabInstance: {fileID: 5111904695585610197}
@@ -5153,6 +5204,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4713246ae8027d46a86d563c8474eb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Picking.Hotspot
+--- !u!4 &8821094734574396032 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4367349041326472021, guid: d1ee4db7a59f3d84f84625fb2fbf2694, type: 3}
+  m_PrefabInstance: {fileID: 5111904695585610197}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5410680577454413861
 PrefabInstance:
   m_ObjectHideFlags: 0

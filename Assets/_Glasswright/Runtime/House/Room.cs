@@ -22,7 +22,12 @@ namespace Glasswright.House
         [Tooltip("Estações do cômodo, na ordem do HTML (stations).")]
         [SerializeField] private Hotspot[] _hotspots = new Hotspot[0];
 
+        [Tooltip("A luz do cômodo por hora do dia (C04).")]
+        [SerializeField] private RoomHourLighting _lighting;
+
         public string Id => _id;
+
+        public RoomHourLighting Lighting => _lighting;
 
         public Transform CameraAnchor => _cameraAnchor;
 

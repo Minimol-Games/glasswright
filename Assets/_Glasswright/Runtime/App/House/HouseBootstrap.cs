@@ -60,6 +60,7 @@ namespace Glasswright.App.House
             foreach (var h in room.Hotspots)
                 h.Activated += OnActivated;
 
+            _house.SetHour(State.Hour);
             Navigation.RoomChanged += OnRoomChanged;
             Navigation.Enter(_startRoom);
         }
