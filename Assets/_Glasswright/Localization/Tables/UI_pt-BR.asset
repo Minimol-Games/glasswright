@@ -2053,6 +2053,70 @@ MonoBehaviour:
     m_Localized: "Selo de lat\xE3o: {0} montado no Desafio. Fica na galeria e no \xE1lbum."
     m_Metadata:
       m_Items: []
+  - m_Id: 5696261202018304
+    m_Localized: Vitral montado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Localized: "{0} pe\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Localized: "{0} pe\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Localized: 'Seu tempo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Localized: sem ajuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Localized: com ajuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Localized: Novo recorde! O anterior era {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Localized: Primeiro tempo neste vitral, corte e tamanho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Localized: 'Recorde: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Localized: 'Recorde: {0} (sem ajuda)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Localized: "Este vitral tem o selo de lat\xE3o do Desafio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Localized: "Voltar \xE0 mesa livre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Localized: "Cl\xE1ssico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Localized: Pelo chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Localized: Estrutura primeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

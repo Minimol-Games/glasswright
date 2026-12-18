@@ -149,10 +149,14 @@ namespace Glasswright.Bench.Table
         [Tooltip("D11 · a cintilação do segredo e os papeizinhos soltos (implementa IBenchSecret).")]
         [SerializeField] private MonoBehaviour _secretView;
 
+        [Tooltip("D11 · o painel do fim da mesa (IBenchEndPanel; HTML: ua, .t06-fim).")]
+        [SerializeField] private MonoBehaviour _endPanel;
+
         private TableSecret _secret;
         private TableTimer _timer;
         private bool _completeSeen;
         private double _sealIn = -1;
+        private double _endIn = -1;
         private readonly TablePaperNotes _papers = new TablePaperNotes();
 
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
@@ -289,8 +293,10 @@ namespace Glasswright.Bench.Table
         /// <summary>D11 · o relógio da mesa aberta e as ajudas usadas (HTML: h1 e F1).</summary>
         public TableTimer Timer => _timer;
 
-        /// <summary>D11 · o tempo registrado no fim da mesa, ou null antes dele (HTML: ds → registrarTempo).</summary>
-        public TimeRecordResult LastTime { get; private set; }
+        /// <summary>
+        /// D11 · o painel do fim da mesa com o tempo registrado, ou null antes dele (HTML: ua e ds → registrarTempo).
+        /// </summary>
+        public TableEndSummary EndSummary { get; private set; }
 
         /// <summary>D11 · a mesa é o Desafio de verdade (HTML: f.mesaDesafio); vale para a próxima mesa completa.</summary>
         public bool ChallengeTable
@@ -448,6 +454,7 @@ namespace Glasswright.Bench.Table
                 _input.Undone += OnUndone;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
+            if (_endPanel is IBenchEndPanel end) end.Back += OnEndBack;
             if (_map is IBenchMap map) map.MapPressed += OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -475,6 +482,7 @@ namespace Glasswright.Bench.Table
                 _input.Undone -= OnUndone;
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
+            if (_endPanel is IBenchEndPanel end) end.Back -= OnEndBack;
             if (_map is IBenchMap map) map.MapPressed -= OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -1043,7 +1051,10 @@ namespace Glasswright.Bench.Table
             _timer = new TableTimer();
             _completeSeen = false;
             _sealIn = -1;
-            LastTime = null;
+            _endIn = -1;
+            EndSummary = null;
+            (_endPanel as IBenchEndPanel)?.Show(null);
+            SetBenchInput(!_cardOpen);
             // D11 · HTML: E3 = L0(t), d0 com f.s.segredos[t.id] e ga = 2 + random · 3.
             _secret = new TableSecret(_table, glass, IntroState.Secrets.ContainsKey(glass.Id),
                 TableSecret.TwinkleStartMin + UnityEngine.Random.value * TableSecret.TwinkleStartRange);
@@ -1620,9 +1631,24 @@ namespace Glasswright.Bench.Table
                     if (text != null && _noticeQueue.Push(text, "selo")) view.Show(_noticeQueue.Shown);
                 }
             }
-            if (PolishDone && LastTime == null)
-                LastTime = BenchRecords.RegisterTime(IntroState,
-                    BenchRecords.Key(_glass.Id, _cut.HtmlId(), _table.Pieces.Count), _timer.Seconds, _timer.NoHelp);
+            // HTML: cs, 650 ms depois do polimento: ua, o painel do fim (ds registra o tempo); com ele aberto a mesa não
+            // recebe a entrada (HTML: if (a2) return).
+            if (PolishDone && EndSummary == null && _endIn < 0) _endIn = TableEndSummary.Delay;
+            if (_endIn < 0) return;
+            _endIn -= Time.unscaledDeltaTime;
+            if (_endIn >= 0) return;
+            EndSummary = TableEndSummary.Register(IntroState, _glass.Id, _cut.HtmlId(), _table.Pieces.Count, _timer);
+            if (!(_endPanel is IBenchEndPanel panel)) return;
+            panel.Show(EndSummary);
+            SetBenchInput(false);
+        }
+
+        // D11 · HTML: "Voltar à mesa livre" (L.ir("T07", …)). A cena de teste não tem a lista da mesa livre: abre a mesa
+        // de novo.
+        private void OnEndBack()
+        {
+            if (EndSummary == null) return;
+            Show();
         }
 
         // D03 · há algo do pano andando: o preparar, um traço, uma limpeza, uma escala ou um brilho a caminho.
