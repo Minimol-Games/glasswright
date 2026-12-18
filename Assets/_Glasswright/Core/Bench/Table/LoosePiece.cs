@@ -98,7 +98,10 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D04 · a luz da mesa, de 0 a 1, que dá a força da luz colorida da peça na mão (HTML: luzMesa).</summary>
         public double TableLight { get; }
 
-        /// <summary>D04 · a escala do quique da encaixada que assenta (HTML: g, 1 − ,02 · sen(π · t)).</summary>
+        /// <summary>
+        /// D04 · a escala g da arte (HTML: _desenharPeca, scale(g, g)): o quique da encaixada que assenta, o afundar da
+        /// solta e o respirar da limpa; não vale para a sombra nem para a espessura.
+        /// </summary>
         public double Bounce { get; }
 
         /// <summary>

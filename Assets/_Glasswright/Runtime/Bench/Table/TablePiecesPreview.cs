@@ -1101,7 +1101,9 @@ namespace Glasswright.Bench.Table
                 var settling = _table.AdvanceSettle(Time.deltaTime);
                 // D04 · HTML: atualizar, fx.t += dt (o contorno, o clarão e o acender do encaixe).
                 var effects = _table.AdvanceSnapEffects(Time.deltaTime);
-                if (lifted || hovered || lit || settling || effects) Sync();
+                // D04 · HTML: atualizar, solto.t e respira.t.
+                var popping = _table.AdvancePop(Time.deltaTime);
+                if (lifted || hovered || lit || settling || effects || popping) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1979,13 +1981,14 @@ namespace Glasswright.Bench.Table
                 {
                     var pose = _table.SettleOf(p);
                     return new LoosePiece(p.Shape.SourceIndex, pose.Position, pose.Angle, false, p.IsLead, false, 1,
-                        p.Dirt, p.CleanGlow, 1, true, p.DirtFade ?? 1, bounce: pose.Scale);
+                        p.Dirt, p.CleanGlow, 1, true, p.DirtFade ?? 1, bounce: pose.Scale * _table.PopOf(p));
                 });
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),
                     _table.TiltOf(p), p.Hover, _table.DrawOffset(p, zoom), p.Squash,
-                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p), _table.Light)))
+                    double.IsNaN(p.Light) ? (double?)null : p.Light, _table.PulseOf(p), _table.Light,
+                    _table.PopOf(p))))
                 .Concat(LightUps()));
         }
 

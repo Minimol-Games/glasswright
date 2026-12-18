@@ -157,6 +157,7 @@ namespace Glasswright.Core.Bench.Table
             if (piece.Dirt == null) return;
             piece.Dirt.CleanAll();
             piece.CleanGlow = 1;
+            piece.BreathTime = 0; // HTML: E5, respira = {t: 0}
             PieceCleaned?.Invoke(piece);
         }
 

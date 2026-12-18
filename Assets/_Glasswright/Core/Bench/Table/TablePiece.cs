@@ -137,6 +137,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Assentar em curso depois do encaixe, ou null (HTML: settle).</summary>
         public PieceSettle? Settle { get; internal set; }
 
+        /// <summary>D04 · segundos desde que a peça foi solta sem encaixar, ou null (HTML: solto.t).</summary>
+        internal double? DropTime { get; set; }
+
+        /// <summary>D03 · segundos desde que a peça foi limpa de vez, ou null (HTML: respira.t).</summary>
+        internal double? BreathTime { get; set; }
+
         /// <summary>D04 · segundos do assentar, negativo no atraso da cascata (HTML: settle.t).</summary>
         internal double SettleTime { get; set; }
 

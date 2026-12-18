@@ -580,8 +580,27 @@ namespace Glasswright.Core.Tests.Bench
                 PieceSpriteLayout.ForLines(glass, lines, 1), TablePieceShape.LeadCenter(lines),
                 PieceSpriteLayout.BoardScale(glass), 1, true, Camera);
             Assert.AreEqual(.99, lead.Single().Scale, Tolerance);
-            Assert.AreEqual(1, LoosePieceDraws.For(new LoosePiece(5, at, 0, false, bounce: .5), sprite, center, s, 1,
-                true, Camera)[0].Scale, Tolerance, "só a encaixada quica");
+        }
+
+        [Test]
+        public void For_LoosePieceWithPop_ScalesTheArtButNotTheShadowNorTheThickness()
+        {
+            // D04 · HTML: _desenharPeca, gwRelPeca (sombra e espessura) antes do scale(g, g); o relevo, a sobreposição,
+            // o pairar, o brilho e a sujeira depois.
+            var (_, piece, sprite, center, s) = Piece();
+            var draws = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, hover: 1, pulse: 1,
+                bounce: .98), sprite, center, s, 1, true, Camera);
+            foreach (var d in draws)
+            {
+                var flat = d.Sprite == LooseSprite.Shadow || d.Sprite == LooseSprite.Thickness;
+                Assert.AreEqual(flat ? 1 : .98, d.Scale, Tolerance, d.Sprite.ToString());
+            }
+            Assert.IsTrue(draws.Any(d => d.Sprite == LooseSprite.Relief));
+
+            var held = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, held: true, lift: 1,
+                bounce: 1.05), sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(1.06, held[0].Scale, Tolerance, "a sombra erguida só cresce com a subida");
+            Assert.AreEqual(1.06 * 1.05, held.First(d => d.Sprite == LooseSprite.Front).Scale, Tolerance);
         }
 
         [Test]
