@@ -58,6 +58,11 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             table.FinishMotion();
             input.Selection.Toggle(last);
             Assert.AreEqual(1, input.Selection.Count);
+            // D13 · a luz da mesa segue o progresso e a superfície a desenha (HTML: luzMesa).
+            var surface = Object.FindAnyObjectByType<TableSurface>();
+            yield return null;
+            Assert.Less(table.Light, 1, "antes da última peça a mesa ainda não acendeu inteira");
+            Assert.AreEqual((float)table.Light, surface.TableLight, 1e-6f);
             table.PlaceDirect(last);
             table.FinishMotion();
             yield return null;
@@ -65,6 +70,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsFalse(input.MagnifierOn, "a lupa desligou (HTML: w = false)");
             Assert.AreEqual(0, input.Selection.Count, "a seleção limpou (HTML: v.selecao.clear())");
             Assert.IsTrue(preview.WindowMoment);
+            Assert.AreEqual(1f, surface.TableLight, "na última peça a mesa acende inteira (HTML: v.luzMesa = 1)");
             Assert.IsTrue(Hidden<BenchToolbarView>(), "a barra de ferramentas some");
             Assert.IsTrue(Hidden<BenchTopBarView>(), "a barra do topo some");
             Assert.IsTrue(Hidden<BenchPhasesView>(), "as fases somem");

@@ -1039,6 +1039,12 @@ namespace Glasswright.Bench.Table
             UpdateGestureLabel();
             UpdateMomentHidden();
             UpdateBoxLabel();
+            // D13 · HTML: atualizar, a luz da mesa segue o progresso.
+            if (_table != null)
+            {
+                _table.AdvanceLight(Time.deltaTime);
+                if (_surface != null) _surface.TableLight = (float)_table.Light;
+            }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
