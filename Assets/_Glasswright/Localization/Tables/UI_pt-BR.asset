@@ -2229,6 +2229,18 @@ MonoBehaviour:
     m_Localized: <b>{0} xelins</b> na lata.
     m_Metadata:
       m_Items: []
+  - m_Id: 5860214846685184
+    m_Localized: "O gato dorme no canto quente do balc\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988352
+    m_Localized: "O gato foi para a po\xE7a de sol do janel\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988353
+    m_Localized: O gato escolheu o canto da lamparina.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

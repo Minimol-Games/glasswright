@@ -2229,6 +2229,18 @@ MonoBehaviour:
     m_Localized: <b>{0} chelines</b> en la lata.
     m_Metadata:
       m_Items: []
+  - m_Id: 5860214846685184
+    m_Localized: "El gato duerme en el rinc\xF3n tibio del mostrador."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988352
+    m_Localized: El gato se fue al charco de sol del ventanal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988353
+    m_Localized: "El gato eligi\xF3 el rinc\xF3n de la l\xE1mpara."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

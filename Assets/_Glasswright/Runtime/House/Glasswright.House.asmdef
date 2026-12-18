@@ -6,6 +6,7 @@
         "Glasswright.Framework",
         "Unity.Mathematics",
         "Unity.InputSystem",
+        "Unity.Localization",
         "MoreMountains.Tools",
         "DOTween.Modules"
     ],

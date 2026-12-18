@@ -135,6 +135,7 @@ namespace Glasswright.App.House
             _input.SetHotspots(room.Hotspots);
             RefreshMarker();
             SyncTin();
+            SyncCat();
         }
 
         /// <summary>Põe o marcador na estação do próximo passo do cômodo atual (HTML: ev, chamado a cada troca de estado).</summary>
@@ -145,6 +146,7 @@ namespace Glasswright.App.House
             var door = h.GetComponent<RoomDoor>();
             if (door != null) Navigation.Enter(door.Target);
             else if (h.GetComponent<CoinTinView>() != null) ShakeTin();
+            else if (h.GetComponent<ShopCatView>() is { } cat) LookAtCat(cat);
         }
 
         /// <summary>A pilha da lata segue o saldo (HTML: lataSync, chamado pelo sync da loja).</summary>
@@ -170,5 +172,25 @@ namespace Glasswright.App.House
         }
 
         private const string TinStation = "lata";
+        private const string CatStation = "gato";
+
+        /// <summary>O gato vai ao lugar da hora (HTML: catSync, chamado ao mudar a hora e ao montar a loja).</summary>
+        internal void SyncCat()
+        {
+            var cat = _house.Find(RoomIds.Shop)?.Station(CatStation)?.GetComponent<ShopCatView>();
+            if (cat != null) cat.Place(_house.Hour);
+        }
+
+        /// <summary>
+        /// Olhar o gato mostra a legenda do canto da hora (HTML: caption da estação gato). O carinho (j_: animação e
+        /// ronronar) é Juice e áudio, fora do porte (decisão 6).
+        /// </summary>
+        internal void LookAtCat(ShopCatView cat)
+        {
+            var caption = cat.Caption;
+            if (caption == null || caption.IsEmpty) return;
+            Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = caption },
+                Time.realtimeSinceStartupAsDouble);
+        }
     }
 }
