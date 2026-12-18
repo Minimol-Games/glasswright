@@ -225,6 +225,45 @@ namespace Glasswright.Core.Tests.Bench
         }
     
         [Test]
+        public void Prepare_WithDirt_ShowsTheTrayAndCleanAllOnlyWhenQuick()
+        {
+            // HTML: ts: os rótulos da bandeja e das limpas só com sujas; o "Limpar tudo" só com I7 (rápida ou Pano
+            // macio).
+            var c = Case("e07-montar-ja");
+            var table = Table(c);
+            var slow = new TableCleaning(table, new TableCloth(table));
+            slow.Open(new TableCamera());
+            Assert.AreEqual(BenchStage.Prepare, slow.Stage);
+            Assert.IsTrue(slow.HasTray);
+            Assert.IsFalse(slow.ShowsCleanAll);
+            Assert.IsFalse(slow.CleanAll(), "sem a limpeza rápida não há o limpar tudo");
+
+            table = Table(c);
+            var quick = new TableCleaning(table, new TableCloth(table), quick: true);
+            quick.Open(new TableCamera());
+            Assert.IsTrue(quick.ShowsCleanAll);
+            quick.Assemble(new TableCamera());
+            Assert.IsFalse(quick.HasTray, "no montar a bandeja sai");
+            Assert.IsFalse(quick.ShowsCleanAll);
+        }
+
+        [Test]
+        public void CleanAll_Quick_SweepsEveryDirtyPieceInPointEightSeconds()
+        {
+            // HTML: q7: _2 = as sujas à vista; o laço varre todas em ,8 s e cada uma passa por E5.
+            var c = Case("e07-montar-ja");
+            var table = Table(c);
+            var cloth = new TableCloth(table);
+            var cleaning = new TableCleaning(table, cloth, quick: true);
+            cleaning.Open(new TableCamera());
+            Assert.IsTrue(cleaning.AnyDirty);
+            Assert.IsTrue(cleaning.CleanAll());
+            for (var t = 0; t < 60; t++) cleaning.Update(1 / 60.0, new TableCamera());
+            Assert.IsFalse(cleaning.AnyDirty, "tudo limpo depois de ,8 s");
+            Assert.IsFalse(cleaning.CleanAll(), "sem suja, nada a varrer");
+        }
+
+        [Test]
         public void BeginSolder_FromAssembleWithTheCloth_TurnsItOffAndFocusesTheBoard()
         {
             // D06 · HTML: ca, S = "soldar" e v.focarTabuleiro(); o pano é do montar (L2).

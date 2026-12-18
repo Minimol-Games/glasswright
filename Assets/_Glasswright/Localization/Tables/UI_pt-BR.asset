@@ -2173,6 +2173,22 @@ MonoBehaviour:
     m_Localized: anel {0} de {1}
     m_Metadata:
       m_Items: []
+  - m_Id: 5711649973370880
+    m_Localized: Bandeja de limpeza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256960
+    m_Localized: "Pe\xE7as limpas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256961
+    m_Localized: Limpar tudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256962
+    m_Localized: "Montar j\xE1"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

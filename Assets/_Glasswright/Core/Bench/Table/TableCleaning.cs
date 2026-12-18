@@ -92,6 +92,21 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Gestos por clique: um clique na suja a limpa sozinha (HTML: acesso.gestos_clique).</summary>
         public bool ClickGestures { get; }
 
+        /// <summary>
+        /// O preparar abriu com peças na bandeja: os rótulos "Bandeja de limpeza" e "Peças limpas" ficam à vista (HTML:
+        /// ts, só com A.length).
+        /// </summary>
+        public bool HasTray { get; private set; }
+
+        /// <summary>O botão "Limpar tudo" está à vista: no preparar com bandeja e a limpeza rápida (HTML: ts e I7).</summary>
+        public bool ShowsCleanAll => Stage == BenchStage.Prepare && HasTray && Quick;
+
+        /// <summary>
+        /// D03 · o "Limpar tudo": varre todas as sujas à vista em ,8 s (HTML: q7). Só com o botão à vista; devolve false
+        /// sem ele ou sem suja.
+        /// </summary>
+        public bool CleanAll() => ShowsCleanAll && _cloth.StartQuickClean();
+
         /// <summary>Segundos até o montar sozinho depois da última limpa, ou null (HTML: Q2.auto).</summary>
         public double? AutoAssembleIn { get; private set; }
 
@@ -127,12 +142,14 @@ namespace Glasswright.Core.Bench.Table
         public void Prepare(TableCamera camera)
         {
             Stage = BenchStage.Prepare;
+            HasTray = false;
             camera?.FocusBoard(true);
             ClothOn = false;
             var dirty = _table.Pieces.Where(p => p.Dirt != null && !p.Dirt.Clean && !p.Placed).ToList();
             foreach (var p in _table.Pieces) p.Hidden = false;
             if (dirty.Count > 0)
             {
+                HasTray = true;
                 var d = dirty.Count;
                 var cols = math.min(d, d <= 3 ? d : (int)math.ceil(math.sqrt(d * 1.6)));
                 var rows = (int)math.ceil(d / (double)cols);
@@ -182,6 +199,7 @@ namespace Glasswright.Core.Bench.Table
             var fromPrepare = Stage == BenchStage.Prepare;
             Stage = BenchStage.Assemble;
             AutoAssembleIn = null;
+            HasTray = false;
             if (fromPrepare) camera?.Center(false);
             var tray = _table.Pieces.Where(p => p.InCleaningTray).ToList();
             foreach (var p in _table.Pieces)

@@ -161,6 +161,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D04 · a barra de fases da mesa (IBenchPhases; HTML: .t06-fases).")]
         [SerializeField] private MonoBehaviour _phases;
 
+        [Tooltip("D03 · a tela do preparar (IBenchPrepare; HTML: .t06-prep): os rótulos, o \"Limpar tudo\" e o \"Montar já\".")]
+        [SerializeField] private MonoBehaviour _prepare;
+
         private TableSecret _secret;
         private TableTimer _timer;
         private bool _completeSeen;
@@ -466,6 +469,11 @@ namespace Glasswright.Bench.Table
             if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
             if (_endPanel is IBenchEndPanel end) end.Back += OnEndBack;
             if (_topBar is IBenchTopBar top) top.ClockPressed += OnClockPressed;
+            if (_prepare is IBenchPrepare prep)
+            {
+                prep.CleanAllPressed += OnCleanAllPressed;
+                prep.AssemblePressed += OnAssemblePressed;
+            }
             if (_map is IBenchMap map) map.MapPressed += OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -495,6 +503,11 @@ namespace Glasswright.Bench.Table
             if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
             if (_endPanel is IBenchEndPanel end) end.Back -= OnEndBack;
             if (_topBar is IBenchTopBar top) top.ClockPressed -= OnClockPressed;
+            if (_prepare is IBenchPrepare prep)
+            {
+                prep.CleanAllPressed -= OnCleanAllPressed;
+                prep.AssemblePressed -= OnAssemblePressed;
+            }
             if (_map is IBenchMap map) map.MapPressed -= OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -1000,6 +1013,7 @@ namespace Glasswright.Bench.Table
             UpdateTimer();
             UpdateTopBar();
             UpdatePhases();
+            UpdatePrepare();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1690,6 +1704,26 @@ namespace Glasswright.Bench.Table
             if (key.Equals(_phasesKey)) return;
             _phasesKey = key;
             bar.Show(TablePhases.Of(_table, stage, !_automaticSolder, TablePolish.Applies(_polishMode, false)));
+        }
+
+        // D03 · a tela do preparar (HTML: ts monta a camada .t06-prep e y6 a esconde): à vista só no preparar, sem a
+        // mesa de corte.
+        private void UpdatePrepare()
+        {
+            if (!(_prepare is IBenchPrepare prep)) return;
+            var shown = _table != null && _cutting == null && _cleaning != null &&
+                        _cleaning.Stage == BenchStage.Prepare;
+            prep.Show(shown, shown && _cleaning.HasTray, shown && _cleaning.ShowsCleanAll);
+        }
+
+        // D03 · HTML: q7, o "Limpar tudo".
+        private void OnCleanAllPressed() => _cleaning?.CleanAll();
+
+        // D03 · HTML: y6, o "Montar já": sai do preparar mesmo com peça suja.
+        private void OnAssemblePressed()
+        {
+            if (_cleaning == null || _cleaning.Stage != BenchStage.Prepare) return;
+            _cleaning.Assemble(_rig != null ? _rig.Model : null);
         }
 
         // D11 · HTML: o clique no relógio o esconde ou mostra e salva.
