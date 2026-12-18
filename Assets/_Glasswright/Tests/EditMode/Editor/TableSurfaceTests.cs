@@ -454,7 +454,11 @@ namespace Glasswright.Editor.Tests
                 surface.CompleteTime = c["complete"] != null ? (double)c["complete"]! : -1;
                 foreach (var i in (JArray)c["placedLead"]!) surface.PlaceLead((int)i);
                 if (c["placed"] is JArray placed)
+                {
                     foreach (var i in placed) surface.Place((int)i);
+                    // D13 · as encaixadas da captura já têm o chumbo da v10 fechado (HTML: gw10_chumbo, fe).
+                    surface.SetV10Lead(placed.Select(i => (int)i));
+                }
                 surface.SetLoose(((JArray)c["loose"]!).Select(l => new LoosePiece((int)l[1]!,
                     new double2((double)l[2]!, (double)l[3]!), (double)l[4]!, (int)l[5]! == 1, (int)l[0]! == 1,
                     fade: ((JArray)l).Count > 6 ? (double)l[6]! : 1)));

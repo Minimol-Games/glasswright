@@ -945,6 +945,7 @@ namespace Glasswright.Bench.Table
                     }
                 }
             }
+            AddLeadGrowth(m);
             AddSnapGlows(m);
             mats.ShowLocator(m, (float)(_rig != null ? _rig.PixelRatio : 1));
             if (_surface != null) _surface.Mats = mats.Layer;
@@ -955,6 +956,44 @@ namespace Glasswright.Bench.Table
             new Dictionary<TablePiece, (double2[][], Vector2[][])>();
 
         private BenchTable _targetPathsTable;
+
+        // D13 · HTML: gw10_chumbo, o chumbo que fecha em volta de cada vidro que encaixa (,42 s).
+        private V10LeadGrowth _leadGrowth = new V10LeadGrowth();
+
+        private static readonly int3 LeadOuterRgb = new int3(38, 36, 44), LeadCoreRgb = new int3(75, 73, 84);
+
+        // D13 · HTML: gw10_chumbo, para cada peça que fecha: gw10_traco no pathAlvo com setLineDash([L·e, L + 4]) e
+        // largura g·(1 + ,25·(1 − e)), depois o brilho #FFE9B8 somado com alfa ,35·(1 − k). Vai na camada dos tapetes,
+        // antes do clarão do contato, com alfa comum (como os outros efeitos do encaixe).
+        private void AddLeadGrowth(LocatorMarks m)
+        {
+            if (_table == null || _rig == null || _surface == null || !_surface.V10Active) return;
+            var cam = _rig.Model;
+            var z = cam.Zoom;
+            var leadWidth = V10Lead.Width(_glass, _table.BoardScale);
+            foreach (var p in _leadGrowth.Growing)
+            {
+                var k = _leadGrowth.Progress(p);
+                var world = TableLocator.TargetPath(_table, p);
+                var g = leadWidth * V10LeadGrowth.WidthFactor(k);
+                var part = V10LeadGrowth.Partial(world,
+                    V10LeadGrowth.DashLength(k, V10LeadGrowth.Perimeter(world)));
+                var trace = m.AddGlow();
+                foreach (var line in part) trace.Lines.Add(line.Select(q => CanvasPoint(q, cam)).ToArray());
+                trace.Layers.Add(((float)(g * V10Lead.PieceOuter * z), Rgba(LeadOuterRgb, 1)));
+                trace.Layers.Add(((float)(g * V10Lead.PieceCore * z), Rgba(LeadCoreRgb, 1)));
+                var shine = m.AddGlow();
+                var shift = new double2(g * V10Lead.PieceHighlightOffset);
+                foreach (var line in part) shine.Lines.Add(line.Select(q => CanvasPoint(q - shift, cam)).ToArray());
+                shine.Layers.Add(((float)(V10Lead.Highlight(g, V10Lead.PieceHighlight) * z),
+                    Rgba(new int3(255), V10Lead.PieceHighlightAlpha)));
+                var glow = m.AddGlow();
+                glow.Closed = true;
+                foreach (var line in world) glow.Lines.Add(line.Select(q => CanvasPoint(q, cam)).ToArray());
+                glow.Layers.Add(((float)(leadWidth * V10LeadGrowth.GlowWidth * z),
+                    Rgba(V10LeadGrowth.GlowRgb, V10LeadGrowth.GlowAlpha(k))));
+            }
+        }
 
         // D04 · HTML: _desenharPisca (o clarão do contato, com o preenchimento) e _desenharFx do encaixe (o contorno que
         // some), ambos d6 sobre o pathAlvo. Compostos com alfa comum na camada dos tapetes, como o localizador.
@@ -1103,7 +1142,9 @@ namespace Glasswright.Bench.Table
                 var effects = _table.AdvanceSnapEffects(Time.deltaTime);
                 // D04 · HTML: atualizar, solto.t e respira.t.
                 var popping = _table.AdvancePop(Time.deltaTime);
-                if (lifted || hovered || lit || settling || effects || popping) Sync();
+                // D13 · HTML: gw10_chumbo, t − _g10.
+                var leading = _surface != null && _surface.V10Active && _leadGrowth.Advance(_table, Time.deltaTime);
+                if (lifted || hovered || lit || settling || effects || popping || leading) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1154,6 +1195,7 @@ namespace Glasswright.Bench.Table
             var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
             _benchCut = cut;
+            _leadGrowth = new V10LeadGrowth();
             _table = new BenchTable(glass, cut, new TableSetup
             {
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
@@ -1966,6 +2008,13 @@ namespace Glasswright.Bench.Table
                 if (!p.Placed || DirtShown(p) || p.Settle.HasValue) continue;
                 if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
                 else _surface.Place(p.Shape.SourceIndex);
+            }
+            if (_surface.V10Active)
+            {
+                // D13 · HTML: gw10_chumbo, a primeira vez (ini) já fecha o chumbo das encaixadas.
+                _leadGrowth.Advance(_table, 0);
+                _surface.SetV10Lead(_table.Pieces.Where(p => !p.IsLead && _leadGrowth.Grown(p))
+                    .Select(p => p.Shape.SourceIndex));
             }
             _surface.SetFelts(_table.Felts);
             // HTML: desenhar, _anelFoco calculado uma vez para todas as peças.
