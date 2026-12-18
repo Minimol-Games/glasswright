@@ -1937,6 +1937,70 @@ MonoBehaviour:
     m_Localized: Undo
     m_Metadata:
       m_Items: []
+  - m_Id: 5505391580315648
+    m_Localized: Lucy's cat, asleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Localized: Davy's ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Localized: the teacher's glasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Localized: the key to the manor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Localized: the chapel bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Localized: a theater mask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Localized: a ladybug in the leaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Localized: the bakery cat's paw prints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Localized: a fish by the lighthouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Localized: the mark of whoever made the rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Localized: Cecily's paintbrush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Localized: the first train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Localized: 'A secret in the glass: {0}. It''s in the album now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Localized: 'That glass glinted differently. Take a closer look: hold {0} over it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Localized: 'That glass glinted differently. Take a closer look: hold {0} over it, or use the Magnifier.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Localized: Against the light
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

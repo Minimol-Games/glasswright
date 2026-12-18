@@ -146,6 +146,12 @@ namespace Glasswright.Bench.Table
 
         private readonly TableNotices _noticeQueue = new TableNotices();
 
+        [Tooltip("D11 · a cintilação do segredo e os papeizinhos soltos (implementa IBenchSecret).")]
+        [SerializeField] private MonoBehaviour _secretView;
+
+        private TableSecret _secret;
+        private readonly TablePaperNotes _papers = new TablePaperNotes();
+
         [Tooltip("D08 · o trilho de montes (implementa IBenchPiles).")]
         [SerializeField] private MonoBehaviour _piles;
 
@@ -269,6 +275,9 @@ namespace Glasswright.Bench.Table
 
         /// <summary>A mesa aberta, ou null.</summary>
         public BenchTable Table => _table;
+
+        /// <summary>D11 · o segredo da mesa aberta (HTML: E3, V5).</summary>
+        public TableSecret Secret => _secret;
 
         /// <summary>O vitral da mesa aberta, ou null.</summary>
         public StainedGlass Glass => _glass;
@@ -943,6 +952,7 @@ namespace Glasswright.Bench.Table
             UpdateGestureHand();
             UpdateIntro();
             UpdateMap();
+            UpdateSecret();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -982,6 +992,8 @@ namespace Glasswright.Bench.Table
             _mapDrawnAt = double.NegativeInfinity;
             _noticeQueue.Clear();
             (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
+            _papers.Clear();
+            (_secretView as IBenchSecret)?.ShowNotes(_papers.Shown);
             EndPolish();
             PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
@@ -1002,6 +1014,9 @@ namespace Glasswright.Bench.Table
             _cleaning = new TableCleaning(_table, _cloth, _quickCleaning, _clickGestures, _softCloth);
             _table.Rotated += OnRotated;
             _table.Snapped += OnSnapped;
+            // D11 · HTML: E3 = L0(t), d0 com f.s.segredos[t.id] e ga = 2 + random · 3.
+            _secret = new TableSecret(_table, glass, IntroState.Secrets.ContainsKey(glass.Id),
+                TableSecret.TwinkleStartMin + UnityEngine.Random.value * TableSecret.TwinkleStartRange);
             if (_rig != null) _rig.SetHome(_table.HomeZoom, _table.BigTableZoom);
             // D02 · HTML: o gancho da bancada; gw10_aplicarFolhas(m.v, E.folhas) antes de tudo.
             var cutting = BenchCutting.Applies(glass, _cut);
@@ -1317,6 +1332,7 @@ namespace Glasswright.Bench.Table
         private void OnSnapped(TablePiece piece)
         {
             _lastFit = piece;
+            HintSecret(piece);
             _intro.PieceFitted();
             ScheduleIntro(ToolIntro.NextAfterFit, false);
         }
@@ -1325,6 +1341,55 @@ namespace Glasswright.Bench.Table
         private void OnToolUsed(string tool)
         {
             if (_intro.Use(tool)) ScheduleIntro(ToolIntro.NextAfterUse, false);
+        }
+
+        // D11 · HTML: us e fs no passo da mesa, e ps no achado: guarda em f.s.segredos e põe o papel no ponteiro
+        // (contra a luz) ou no motivo (lupa), 36 px acima.
+        private void UpdateSecret()
+        {
+            var view = _secretView as IBenchSecret;
+            if (_secret == null || _rig == null || _input == null)
+            {
+                view?.ShowTwinkle(Vector2.zero, 0, 0);
+                return;
+            }
+            var cam = _rig.Model;
+            var dt = Time.deltaTime;
+            var closeUp = _input.CloseUp.Piece;
+            var assembling = _input.Assembling;
+            var spotBefore = _secret.Spot(cam);
+            var how = _secret.Advance(dt, assembling, closeUp, _input.MagnifierOn && _input.CanMagnify,
+                _input.Pointer, cam);
+            if (how != null)
+            {
+                _secret.Record(IntroState, _glass.Id, _cut.HtmlId(), how);
+                var at = how == TableSecret.ByLight || spotBefore == null
+                    ? _input.Pointer ?? new double2(960, 540)
+                    : spotBefore.Value.xy;
+                var text = view?.Text("bench.secret.found", view.Text("bench.secret.motif." + _secret.MotifId));
+                if (text != null)
+                    _papers.Push(text, at - new double2(0, TableSecret.FoundLift), TableSecret.NoteSeconds(text));
+            }
+            var a = _secret.Twinkle(dt, assembling, closeUp != null, cam, _toolsReducedMotion, out var spot);
+            view?.ShowTwinkle(new Vector2((float)spot.x, (float)spot.y), (float)TableSecret.TwinkleSize(spot.z),
+                (float)a);
+            _papers.Advance(Time.unscaledDeltaTime);
+            view?.ShowNotes(_papers.Shown);
+        }
+
+        // D11 · HTML: ms, na primeira vez que a peça do motivo encaixa: o papel da dica no alvo dela, 34 px acima.
+        private void HintSecret(TablePiece piece)
+        {
+            if (_secret == null || _rig == null || !(_secretView is IBenchSecret view)) return;
+            if (!_secret.ShouldHint(piece, IntroState.SecretHintShown, _toolTutorial)) return;
+            var key = _input != null ? _input.CloseUpKey : null;
+            if (string.IsNullOrEmpty(key)) key = view.Text("bench.secret.closeUp");
+            var lens = BenchToolbar.Available(_magnifierAccess, BenchToolbar.MagnifierId, _ownedTools);
+            var text = view.Text(lens ? "bench.secret.hintLens" : "bench.secret.hint", key);
+            if (text == null) return;
+            IntroState.SecretHintShown = true;
+            var at = _rig.Model.WorldToScreen(piece.Target) - new double2(0, TableSecret.HintLift);
+            _papers.Push(text, at, TableSecret.NoteSeconds(text));
         }
 
         private void OnClothRubbed() => OnToolUsed(ToolIntro.Cloth);

@@ -1242,7 +1242,7 @@ namespace Glasswright.Core.Bench.Table
         }
 
         // HTML: $5 no vidro: fora da caixa bruta com 12 px de folga não pega; senão, algum polígono contém o ponto.
-        private static bool ContainsDesignPoint(TablePieceShape shape, double2 point)
+        internal static bool ContainsDesignPoint(TablePieceShape shape, double2 point)
         {
             var b = shape.RawBounds;
             if (point.x < b.x - 12 || point.x > b.x + b.z + 12 || point.y < b.y - 12 || point.y > b.y + b.w + 12)

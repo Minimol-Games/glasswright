@@ -1937,6 +1937,70 @@ MonoBehaviour:
     m_Localized: Deshacer
     m_Metadata:
       m_Items: []
+  - m_Id: 5505391580315648
+    m_Localized: el gato de Lucy, dormido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Localized: la pelota de Davy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Localized: los anteojos del profesor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Localized: "la llave de la mansi\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Localized: la campana de la capilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Localized: "una m\xE1scara de teatro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Localized: una mariquita entre las hojas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Localized: "las huellas del gato de la panader\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Localized: un pez junto al faro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Localized: "la marca de quien hizo el roset\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Localized: el pincel de Cecily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Localized: el primer tren
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Localized: "Un secreto en el vidrio: {0}. Ya est\xE1 en el \xE1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Localized: "Ese vidrio brill\xF3 distinto. M\xEDralo de cerca: mant\xE9n {0} sobre \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Localized: "Ese vidrio brill\xF3 distinto. M\xEDralo de cerca: mant\xE9n {0} sobre \xE9l, o usa la Lupa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Localized: A contraluz
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
