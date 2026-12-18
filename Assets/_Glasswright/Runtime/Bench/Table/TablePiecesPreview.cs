@@ -1051,7 +1051,8 @@ namespace Glasswright.Bench.Table
                     _rig.Model, _input.Assembling);
                 // D04 · a luz de cada peça segue o tabuleiro em ,06 s e pulsa ao acender (HTML: ftq_imgPeca).
                 var lit = _table.AdvancePieceLight(Time.deltaTime);
-                if (lifted || hovered || lit) Sync();
+                var settling = _table.AdvanceSettle(Time.deltaTime);
+                if (lifted || hovered || lit || settling) Sync();
             }
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
@@ -1911,7 +1912,7 @@ namespace Glasswright.Bench.Table
             _surface.CompleteTime = _table.CompleteTime;
             foreach (var p in _table.Pieces)
             {
-                if (!p.Placed || DirtShown(p)) continue;
+                if (!p.Placed || DirtShown(p) || p.Settle.HasValue) continue;
                 if (p.IsLead) _surface.PlaceLead(p.Shape.SourceIndex);
                 else _surface.Place(p.Shape.SourceIndex);
             }
@@ -1922,9 +1923,15 @@ namespace Glasswright.Bench.Table
             _surface.ActiveRing = ring;
             // D03 · HTML: desenhar, as encaixadas ainda sujas (ou úmidas) ficam fora da camada do vidro e vão antes das
             // soltas, sozinhas no alvo; as ocultas ficam fora da mesa (soltas()); as da bandeja, na escala vista.
-            var placedDirty = _table.Pieces.Where(p => p.Placed && DirtShown(p)).OrderBy(p => p.IsLead)
-                .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Target, 0, false, p.IsLead, false, 1, p.Dirt,
-                    p.CleanGlow, 1, true, p.DirtFade ?? 1));
+            // D04 · HTML: desenhar, as que assentam (settle) também, na pose do assentar.
+            var placedDirty = _table.Pieces.Where(p => p.Placed && (DirtShown(p) || p.Settle.HasValue))
+                .OrderBy(p => p.IsLead)
+                .Select(p =>
+                {
+                    var pose = _table.SettleOf(p);
+                    return new LoosePiece(p.Shape.SourceIndex, pose.Position, pose.Angle, false, p.IsLead, false, 1,
+                        p.Dirt, p.CleanGlow, 1, true, p.DirtFade ?? 1, bounce: pose.Scale);
+                });
             _surface.SetLoose(placedDirty.Concat(_table.Pieces.Where(p => !p.Placed && !p.OffTable).OrderBy(p => p.Z)
                 .Select(p => new LoosePiece(p.Shape.SourceIndex, p.Position, p.Angle, p.Back, p.IsLead, p.Held,
                     _table.PieceFade(p, ring), p.Dirt, p.CleanGlow, p.Scale, false, 1, _table.LiftOf(p),

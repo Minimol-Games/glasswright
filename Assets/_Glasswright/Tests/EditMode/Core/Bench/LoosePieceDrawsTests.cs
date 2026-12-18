@@ -561,6 +561,30 @@ namespace Glasswright.Core.Tests.Bench
         }
     
         [Test]
+        public void For_SettlingPlacedPiece_AtThePoseTurnedAndBouncing()
+        {
+            // D04 · HTML: desenhar, a enc com settle fora da camada: _desenharPeca em (d, m, h) do assentar, scale(g, g).
+            var (_, piece, sprite, center, s) = Piece();
+            var at = new double2(905, 498);
+            var draws = LoosePieceDraws.For(new LoosePiece(5, at, .1, false, placed: true, bounce: .985), sprite, center,
+                s, 1, true, Camera);
+            Assert.AreEqual(1, draws.Count);
+            AssertClose(at, draws[0].Position);
+            Assert.AreEqual(.1, draws[0].Angle, Tolerance);
+            Assert.AreEqual(.985, draws[0].Scale, Tolerance);
+            Assert.AreEqual(LooseArt.Lit, draws[0].Art);
+
+            var glass = HtmlWindows.Get("V05");
+            var lines = CutGenerator.Generate(glass, CutKind.Structure, 48).Panels[3].Lines;
+            var lead = LoosePieceDraws.For(new LoosePiece(3, at, .1, false, true, placed: true, bounce: .99),
+                PieceSpriteLayout.ForLines(glass, lines, 1), TablePieceShape.LeadCenter(lines),
+                PieceSpriteLayout.BoardScale(glass), 1, true, Camera);
+            Assert.AreEqual(.99, lead.Single().Scale, Tolerance);
+            Assert.AreEqual(1, LoosePieceDraws.For(new LoosePiece(5, at, 0, false, bounce: .5), sprite, center, s, 1,
+                true, Camera)[0].Scale, Tolerance, "só a encaixada quica");
+        }
+
+        [Test]
         public void For_DirtFade_ScalesOnlyTheDirtAlpha()
         {
             // D03 · HTML: _desenharPeca, a sujeira com globalAlpha = b · (sujaFade ?? 1).

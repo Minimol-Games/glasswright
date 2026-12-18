@@ -848,6 +848,8 @@ namespace Glasswright.Core.Bench.Table
         private void Place(TablePiece piece, PieceSettle settle)
         {
             piece.Settle = settle;
+            piece.SettleTime = -settle.Delay; // HTML: ftq_cascata, settle.t = −atraso
+            piece.SettleContact = false;
             piece.Placed = true;
             piece.Move = null;
             piece.Position = piece.Target;
@@ -1387,6 +1389,49 @@ namespace Glasswright.Core.Bench.Table
         }
 
         private static int JsRound(double v) => (int)math.floor(v + .5);
+
+        /// <summary>D04 · a peça que assenta chegou ao alvo, no fim do puxão (HTML: settle.contato, cb.contato).</summary>
+        public event Action<TablePiece> SettleContact;
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s o assentar das peças encaixadas: no fim do puxão avisa o contato
+        /// (<see cref="SettleContact"/>) e, passada a duração, a peça fica no lugar (HTML: atualizar, settle.t += dt).
+        /// Devolve se alguma peça assentava.
+        /// </summary>
+        public bool AdvanceSettle(double dt)
+        {
+            var any = false;
+            foreach (var p in _pieces)
+            {
+                if (p.Settle is not PieceSettle s) continue;
+                any = true;
+                p.SettleTime += dt;
+                if (!p.SettleContact && p.SettleTime >= s.Pull)
+                {
+                    p.SettleContact = true;
+                    SettleContact?.Invoke(p);
+                }
+                if (p.SettleTime >= s.Duration) p.Settle = null;
+            }
+            return any;
+        }
+
+        /// <summary>
+        /// D04 · onde a peça é desenhada: assentando, do ponto onde encaixou ao alvo com k = t² no puxão, o ângulo
+        /// indo à volta inteira e, no quique, a escala 1 − ,02 · sen(π · t); fora disso, no alvo, sem giro e inteira
+        /// (HTML: _desenharPeca com settle).
+        /// </summary>
+        public SettlePose SettleOf(TablePiece piece)
+        {
+            if (piece.Settle is not PieceSettle s) return new SettlePose(piece.Target, 0, 1);
+            var t = piece.SettleTime;
+            var b = s.Pull > 0 ? math.saturate(t / s.Pull) : 1;
+            var k = b * b;
+            var scale = 1.0;
+            if (s.Bounce > 0 && t > s.Pull)
+                scale = 1 - PieceSettle.BounceDepth * math.sin(math.PI_DBL * math.saturate((t - s.Pull) / s.Bounce));
+            return new SettlePose(math.lerp(s.From, piece.Target, k), math.lerp(s.FromAngle, s.FinalAngle, k), scale);
+        }
 
         /// <summary>Termina movimentos e assentares em curso (HTML: GWflush, por corte).</summary>
         public void FinishMotion()
