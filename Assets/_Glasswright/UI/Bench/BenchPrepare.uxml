@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchPrepare.uss" />
+    <ui:VisualElement name="prep-root" class="gw-prep-raiz gw-prep-escondido" picking-mode="Ignore">
+        <ui:VisualElement name="prep-stage" class="gw-prep-palco" picking-mode="Ignore">
+            <ui:Label name="prep-tray" class="t06-prep__rot t06-prep__rot--escuro t06-prep__bandeja" picking-mode="Ignore" />
+            <ui:Label name="prep-clean" class="t06-prep__rot t06-prep__limpas" picking-mode="Ignore" />
+            <ui:Button name="prep-clean-all" class="t06-prep__btn t06-prep__limpar-tudo" />
+            <ui:Button name="prep-assemble" class="t06-prep__btn t06-prep__btn--primario t06-prep__montar-ja" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
