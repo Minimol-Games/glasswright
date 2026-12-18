@@ -403,6 +403,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a7c982ae3e4682241a83b62dadcf4037, type: 3}
+--- !u!1001 &152409241
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179804402111137819, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4897421887242377918, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+      propertyPath: m_Name
+      value: Hud_BenchGestureLabel
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+--- !u!114 &152409242 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4774880946280763055, guid: ec944531bcdd8f6418ba0a399f17bc0e, type: 3}
+  m_PrefabInstance: {fileID: 152409241}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34a72175ae071cd488c64678b3216276, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Bench.BenchGestureLabelView
 --- !u!1001 &306492210
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -937,6 +1005,10 @@ PrefabInstance:
       propertyPath: _cameraInput
       value: 
       objectReference: {fileID: 1329458824}
+    - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
+      propertyPath: _gestureLabel
+      value: 
+      objectReference: {fileID: 152409242}
     - target: {fileID: 2893979832159614402, guid: 92be2c5ac3b224246a12c06819c87931, type: 3}
       propertyPath: _gestureLayer
       value: 
@@ -1813,5 +1885,6 @@ SceneRoots:
   - {fileID: 1887522659}
   - {fileID: 1412577085}
   - {fileID: 447056549}
+  - {fileID: 152409241}
   - {fileID: 1336190850}
   - {fileID: 487016376}
