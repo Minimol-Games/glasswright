@@ -838,15 +838,17 @@ namespace Glasswright.Core.Bench.Table
         {
             if (piece.Placed || piece.Rotation % 4 != 0 || piece.Back || !CanPlace(piece) || !IsNear(piece))
                 return false;
-            Place(piece, new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion));
+            Place(piece, new PieceSettle(piece.Position, piece.Angle, _setup.ReducedMotion), -.08, .6);
             // D08 · HTML: tentarEncaixe, a peça localizada que encaixa apaga o localizador.
             if (Locator.Piece == piece) Locator.Clear();
             Cascade(piece);
             return true;
         }
 
-        private void Place(TablePiece piece, PieceSettle settle)
+        private void Place(TablePiece piece, PieceSettle settle, double snapTime = 0, double snapDuration = .7)
         {
+            // D04 · HTML: tentarEncaixe (t = −,08, dur ,6) e colocarDireto (t = 0, dur ,7), fx encaixe.
+            _effects.Add(new SnapEffect(SnapEffectKind.Snap, piece, snapTime, snapDuration));
             piece.Settle = settle;
             piece.SettleTime = -settle.Delay; // HTML: ftq_cascata, settle.t = −atraso
             piece.SettleContact = false;
@@ -1409,11 +1411,54 @@ namespace Glasswright.Core.Bench.Table
                 if (!p.SettleContact && p.SettleTime >= s.Pull)
                 {
                     p.SettleContact = true;
+                    _effects.Add(new SnapEffect(SnapEffectKind.Flash, p, 0, FlashDuration));
+                    LightUp(p);
                     SettleContact?.Invoke(p);
                 }
                 if (p.SettleTime >= s.Duration) p.Settle = null;
             }
             return any;
+        }
+
+        private const double FlashDuration = .32; // HTML: pisca, dur ,32
+        private const double LightDuration = .4, LightAlpha = .35; // HTML: _ftxAcender, a peça
+        private const double NeighborLightDuration = .32, NeighborLightAlpha = .16, NeighborLightStep = .04;
+        private const int NeighborLightCount = 4;
+        private const double NeighborLightReach = 1.7, BoundsMargin = 4; // HTML: max(bb.w, bb.h) · s · 1,7; bb = bbBruto ± 4/s
+
+        private readonly List<SnapEffect> _effects = new List<SnapEffect>();
+
+        /// <summary>D04 · os efeitos do encaixe em curso, na ordem em que nasceram (HTML: fx).</summary>
+        public IReadOnlyList<SnapEffect> Effects => _effects;
+
+        /// <summary>
+        /// D04 · a peça que fez contato acende, e as 4 encaixadas paradas mais perto (alvo a menos de
+        /// max(bb.w, bb.h) · s · 1,7) acendem depois, cada uma ,04 s após a anterior (HTML: _ftxAcender).
+        /// </summary>
+        private void LightUp(TablePiece piece)
+        {
+            _effects.Add(new SnapEffect(SnapEffectKind.Light, piece, 0, LightDuration, LightAlpha));
+            var b = piece.Shape.RawBounds;
+            var reach = (math.max(b.z, b.w) * BoardScale + 2 * BoundsMargin) * NeighborLightReach;
+            var near = _pieces
+                .Where(n => n != piece && n.Placed && !n.Settle.HasValue
+                    && math.distance(n.Target, piece.Target) < reach)
+                .OrderBy(n => math.distance(n.Target, piece.Target)).Take(NeighborLightCount).ToList();
+            for (var k = 0; k < near.Count; k++)
+                _effects.Add(new SnapEffect(SnapEffectKind.Light, near[k], -NeighborLightStep * (k + 1),
+                    NeighborLightDuration, NeighborLightAlpha));
+        }
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s os efeitos do encaixe e tira os que acabaram (HTML: atualizar,
+        /// fx.t += dt, filter t &lt; dur). Devolve se havia algum.
+        /// </summary>
+        public bool AdvanceSnapEffects(double dt)
+        {
+            if (_effects.Count == 0) return false;
+            foreach (var e in _effects) e.Time += dt;
+            _effects.RemoveAll(e => e.Time >= e.Duration);
+            return true;
         }
 
         /// <summary>
