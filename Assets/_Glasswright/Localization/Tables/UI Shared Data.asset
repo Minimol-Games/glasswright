@@ -2199,6 +2199,10 @@ MonoBehaviour:
     m_Key: bench.gesture.rotate
     m_Metadata:
       m_Items: []
+  - m_Id: 5739528446705664
+    m_Key: bench.box.glass
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

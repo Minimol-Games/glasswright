@@ -29,6 +29,17 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Label_BaselineTwelveAboveTheBottom_RisesAndFadesWithTheLid()
+        {
+            // HTML: fillText("VIDROS", t.x + t.w/2, t.y + t.h − 12) depois do translate(0, −K2(r)·40), em rgba(…, ,75).
+            Assert.AreEqual(new Unity.Mathematics.double2(1546, 668), GlassBox.LabelBaseline(0));
+            Assert.AreEqual(new Unity.Mathematics.double2(1546, 648), GlassBox.LabelBaseline(.5));
+            Assert.AreEqual(.75, GlassBox.LabelAlpha(0), 1e-12);
+            Assert.AreEqual(.375, GlassBox.LabelAlpha(.5), 1e-12);
+            Assert.AreEqual(0, GlassBox.LabelAlpha(1), 1e-12);
+        }
+
+        [Test]
         public void Rect_IsTheHtmlBox() =>
             Assert.AreEqual(new Unity.Mathematics.double4(1396, 380, 300, 300), GlassBox.Rect);
     }
