@@ -1937,6 +1937,70 @@ MonoBehaviour:
     m_Localized: Desfazer
     m_Metadata:
       m_Items: []
+  - m_Id: 5505391580315648
+    m_Localized: o gato da Lucy, dormindo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Localized: a bola do Davy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Localized: "os \xF3culos do professor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Localized: "a chave da mans\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Localized: o sino da capela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Localized: "uma m\xE1scara de teatro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Localized: uma joaninha nas folhas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Localized: as patas do gato da padaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Localized: um peixe perto do farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Localized: "a marca de quem fez a ros\xE1cea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Localized: o pincel da Cecily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Localized: o primeiro trem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Localized: "Um segredo no vidro: {0}. Ficou no \xE1lbum."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Localized: 'Esse vidro brilhou diferente. Olhe de perto: segure {0} sobre ele.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Localized: 'Esse vidro brilhou diferente. Olhe de perto: segure {0} sobre ele, ou passe a Lupa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Localized: Contra a luz
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

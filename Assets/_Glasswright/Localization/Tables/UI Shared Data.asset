@@ -1915,6 +1915,70 @@ MonoBehaviour:
     m_Key: bench.piles.undo
     m_Metadata:
       m_Items: []
+  - m_Id: 5505391580315648
+    m_Key: bench.secret.motif.gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Key: bench.secret.motif.bola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Key: bench.secret.motif.oculos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Key: bench.secret.motif.chave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Key: bench.secret.motif.sino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Key: bench.secret.motif.mascara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Key: bench.secret.motif.joaninha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Key: bench.secret.motif.patas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Key: bench.secret.motif.peixe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Key: bench.secret.motif.assinatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Key: bench.secret.motif.pincel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Key: bench.secret.motif.trem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Key: bench.secret.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Key: bench.secret.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Key: bench.secret.hintLens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Key: bench.secret.closeUp
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

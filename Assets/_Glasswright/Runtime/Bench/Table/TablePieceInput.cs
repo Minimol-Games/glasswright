@@ -229,6 +229,11 @@ namespace Glasswright.Bench.Table
         /// <summary>D08 · a peça contra a luz (HTML: P e I).</summary>
         public TableCloseUp CloseUp { get; } = new TableCloseUp();
 
+        /// <summary>D11 · o nome da tecla da peça contra a luz, para a dica do segredo (HTML: S1("contra_luz")).</summary>
+        public string CloseUpKey => _closeUp != null && _closeUp.action != null
+            ? _closeUp.action.GetBindingDisplayString()
+            : null;
+
         /// <summary>D08 · a lupa ligada (HTML: w), pela tecla L e pelo botão; só aparece na montagem.</summary>
         public bool MagnifierOn { get; set; }
 

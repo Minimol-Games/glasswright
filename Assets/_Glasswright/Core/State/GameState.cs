@@ -52,6 +52,12 @@ namespace Glasswright.Core.State
         /// <summary>D10 · o objetivo do tutorial de 3 peças já sumiu na primeira peça (f.s.flags.objetivoVisto).</summary>
         public bool ObjectiveSeen { get; set; }
 
+        /// <summary>D11 · os segredos achados, por id do vitral (f.s.segredos).</summary>
+        public Dictionary<string, SecretRecord> Secrets { get; } = new Dictionary<string, SecretRecord>();
+
+        /// <summary>D11 · a dica do segredo já apareceu uma vez (f.s.flags.dicaSegredo).</summary>
+        public bool SecretHintShown { get; set; }
+
         /// <summary>
         /// D10 · gestos que o jogador já fez com a mão do gesto acesa ou depois dela: a mão não ensina mais, nomes do HTML
         /// ("limpar", "soldar", "girar"; f.s.flags.maoGesto).
