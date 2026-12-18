@@ -2221,6 +2221,10 @@ MonoBehaviour:
     m_Localized: "{0} \xB7 right button"
     m_Metadata:
       m_Items: []
+  - m_Id: 5739528446705664
+    m_Localized: GLASS
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

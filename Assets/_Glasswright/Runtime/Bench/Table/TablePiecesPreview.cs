@@ -176,6 +176,9 @@ namespace Glasswright.Bench.Table
                  "tampo e a frente, a #camada-sobre, os avisos e os papeizinhos).")]
         [SerializeField] private UIDocument[] _momentHidden;
 
+        [Tooltip("D13 · o rótulo \"VIDROS\" da tampa da caixa de vidros (IBenchBoxLabel; HTML: _desenharCaixaVidros).")]
+        [SerializeField] private MonoBehaviour _boxLabel;
+
         private bool _momentHiding;
 
         private bool _hintsGamepad;
@@ -1034,6 +1037,7 @@ namespace Glasswright.Bench.Table
             UpdateHints();
             UpdateGestureLabel();
             UpdateMomentHidden();
+            UpdateBoxLabel();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1760,6 +1764,24 @@ namespace Glasswright.Bench.Table
             var shown = _table != null && _cutting == null && !WindowMoment &&
                         TableHints.Shown(stage, EndSummary != null, TableTopBar.Counter(_table));
             bar.Show(shown ? TableHints.Items(_hintsGamepad, _table.Setup.Rotation) : null, _hintsGamepad);
+        }
+
+        // D13 · HTML: _desenharCaixaVidros escreve "VIDROS" na tampa enquanto a caixa do corte de estrutura não abriu,
+        // com a tampa subindo e sumindo; a mesa de corte por cima a cobre.
+        private void UpdateBoxLabel()
+        {
+            if (!(_boxLabel is IBenchBoxLabel label)) return;
+            if (_table == null || _rig == null || _cutting != null || _table.Kind != CutKind.Structure ||
+                _table.GlassBoxOpen >= 1)
+            {
+                label.Show(default, 1, 0);
+                return;
+            }
+            var open = _table.GlassBoxOpen;
+            var baseline = GlassBox.LabelBaseline(open);
+            var at = _rig.Model.WorldToScreen(baseline);
+            var scale = GestureLabel.Scale(at, _rig.Model.WorldToScreen(baseline + new double2(100, 0)));
+            label.Show(at, (float)scale, (float)GlassBox.LabelAlpha(open));
         }
 
         // D05 · HTML: gw103_janela põe a classe gw103-jan no palco por 3,3 s: a interface da mesa fica com opacidade 0 e
