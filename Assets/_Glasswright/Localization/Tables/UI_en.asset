@@ -2229,6 +2229,18 @@ MonoBehaviour:
     m_Localized: <b>{0} shillings</b> in the tin.
     m_Metadata:
       m_Items: []
+  - m_Id: 5860214846685184
+    m_Localized: The cat is asleep in the warm corner of the counter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988352
+    m_Localized: The cat has moved to the pool of sun by the big window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988353
+    m_Localized: The cat has picked the corner by the lamp.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

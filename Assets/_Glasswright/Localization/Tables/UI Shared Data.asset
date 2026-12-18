@@ -2207,6 +2207,18 @@ MonoBehaviour:
     m_Key: 7a40a6e8
     m_Metadata:
       m_Items: []
+  - m_Id: 5860214846685184
+    m_Key: house.cat.counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988352
+    m_Key: house.cat.sunPool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5860214917988353
+    m_Key: house.cat.lamp
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
