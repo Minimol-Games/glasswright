@@ -19,8 +19,10 @@ namespace Glasswright.Bench.Rendering
             RenderTexture shadow,
             PieceSpriteSheet shadowSheet, RenderTexture thickness, PieceSpriteSheet thicknessSheet,
             RenderTexture relief, RenderTexture reliefMixed, PieceSpriteSheet reliefSheet, RenderTexture back,
-            IReadOnlyList<TriangleMesh> meshes)
+            IReadOnlyList<TriangleMesh> meshes, RenderTexture liftShadow, PieceSpriteSheet liftShadowSheet)
         {
+            LiftShadow = liftShadow;
+            LiftShadowSheet = liftShadowSheet;
             Lit = lit;
             Quality = quality;
             K = k;
@@ -54,6 +56,11 @@ namespace Glasswright.Bench.Rendering
 
         public PieceSpriteSheet ShadowSheet { get; }
 
+        /// <summary>D04 · a sombra da peça erguida na mão, da arte acesa (HTML: ct, cvSombra).</summary>
+        public RenderTexture LiftShadow { get; }
+
+        public PieceSpriteSheet LiftShadowSheet { get; }
+
         public RenderTexture Thickness { get; }
 
         public PieceSpriteSheet ThicknessSheet { get; }
@@ -75,7 +82,7 @@ namespace Glasswright.Bench.Rendering
 
         public void Dispose()
         {
-            foreach (var t in new[] { Shadow, Thickness, Relief, ReliefMixed, Back })
+            foreach (var t in new[] { Shadow, Thickness, Relief, ReliefMixed, Back, LiftShadow })
             {
                 if (t == null) continue;
                 t.Release();

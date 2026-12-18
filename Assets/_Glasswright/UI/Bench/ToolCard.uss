@@ -1,0 +1,240 @@
+/* E08 · o cartão de ferramenta nova (HTML: GWL8 SCR.cartao, #cartao, e as classes comuns .paper, .stamp, .cap, .key,
+   .demo e .mao). Coordenadas do palco de papel de 1600 × 900 (E01), escalado para caber. Georgia → Cormorant
+   Garamond (o 400 vira o 500, que é o mais leve do projeto); o 600 do DM Sans vira o 700. Os gradientes e as sombras
+   do papel ficam de fora, e a entrada (cartin, ,34 s) e o carimbo (stamp pop) também (decisão 6). */
+
+.gw-cartao-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(20, 12, 6, 0.74); /* HTML: A.host.style.background */
+}
+
+.gw-cartao-escondido {
+    display: none;
+}
+
+.gw-cartao-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1600px;
+    height: 900px;
+    transform-origin: 0 0;
+}
+
+/* HTML: .paper, cor chapada no lugar do gradiente. */
+.paper {
+    background-color: #F1E6CC;
+    color: #3A2A1C;
+}
+
+/* HTML: #cartao, left 50% e top 50% com margem −520 e −290; padding 26 30 24; a grade de 510 px e 1fr com 30 px. */
+.cartao {
+    position: absolute;
+    left: 280px;
+    top: 160px;
+    width: 1040px;
+    padding: 26px 30px 24px 30px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+}
+
+.cartao__topo {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.cartao__lado {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin-left: 30px;
+}
+
+/* HTML: .stamp.green, à direita no alto, girado −6°. */
+.stamp {
+    position: absolute;
+    right: 22px;
+    top: 8px;
+    padding: 2px 10px;
+    border-width: 2.5px;
+    border-radius: 4px;
+    font-size: 15px;
+    letter-spacing: 2.1px;
+    rotate: -6deg;
+    opacity: 0.88;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.stamp--green {
+    border-color: #3F5A45;
+    color: #3F5A45;
+}
+
+/* HTML: .demo, a moldura da animação (510 × 300). */
+.demo {
+    width: 510px;
+    height: 300px;
+    flex-shrink: 0;
+    border-width: 2px;
+    border-color: #5A4630;
+    border-radius: 4px;
+    background-color: #5C3F27;
+    overflow: hidden;
+}
+
+.demo__lbl {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    margin: 0;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #F1E6CC;
+    font-size: 15px;
+    letter-spacing: 2.1px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+/* HTML: .cap, 15 px em maiúsculas com .16em. */
+.cap {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    letter-spacing: 2.4px;
+    color: #5A4630;
+}
+
+.cartao__de {
+    margin-top: 14px;
+}
+
+.cartao__nome {
+    margin: 2px 0 6px 0;
+    padding: 0;
+    font-size: 38px;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.cartao__para {
+    margin-top: 10px;
+}
+
+.cartao__faz {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+}
+
+/* HTML: #cartao .como, a linha de 2 px por cima. */
+.como {
+    margin-top: 14px;
+    padding-top: 10px;
+    border-top-width: 2px;
+    border-color: #3A2A1C;
+}
+
+.como__linha {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.como__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+}
+
+.como__how {
+    flex-shrink: 1;
+}
+
+/* HTML: .key (e #cartao .como .key: 34 × 30, 18 px, fundo #fbf6ea). */
+.key {
+    min-width: 34px;
+    height: 30px;
+    margin: 0 3px;
+    padding: 0 6px;
+    border-width: 1.5px;
+    border-color: #3A2A1C;
+    border-radius: 6px;
+    background-color: #FBF6EA;
+    font-size: 18px;
+    color: #3A2A1C;
+    opacity: 0.9;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* No botão o .key herda a cor clara do texto e não tem o fundo do .como. */
+.key--ok {
+    min-width: 26px;
+    height: 24px;
+    margin: 0 8px 0 0;
+    border-color: #F6EFDC;
+    background-color: rgba(0, 0, 0, 0);
+    color: #F6EFDC;
+    font-size: 15px;
+}
+
+/* HTML: #cartao .ada, o bilhete amarelo da Ada, Caveat 25 px, −0,7°. */
+.cartao__ada {
+    margin: 16px 40px 0 6px;
+    padding: 10px 18px;
+    background-color: #F6DD8A;
+    color: #2C3D5C;
+    font-size: 25px;
+    white-space: normal;
+    rotate: -0.7deg;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.cartao__pe {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+}
+
+.cartao__depois {
+    margin: 0;
+    padding: 0;
+    font-size: 15.5px;
+    color: #5A4630;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: #cartao #ok, DM Sans 20 px, pílula escura. */
+.cartao__ok {
+    flex-direction: row;
+    align-items: center;
+    margin: 0;
+    padding: 11px 26px 11px 18px;
+    border-width: 0;
+    border-radius: 26px;
+    border-bottom-width: 3px;
+    border-bottom-color: #1C120A; /* HTML: box-shadow 0 3px 0 #1c120a */
+    background-color: #3A2A1C;
+}
+
+.cartao__ok:hover {
+    background-color: #5A3F26;
+}
+
+.cartao__ok--espera {
+    opacity: 0.45;
+}
+
+.cartao__ok-texto {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: #F6EFDC;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}

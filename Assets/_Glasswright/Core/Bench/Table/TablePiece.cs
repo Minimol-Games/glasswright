@@ -101,6 +101,15 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Na mão do jogador, sendo arrastada (HTML: arrastando).</summary>
         public bool Held { get; internal set; }
 
+        /// <summary>D04 · quanto a peça na mão já subiu, de 0 a 1 em ,09 s (HTML: liftT).</summary>
+        public double LiftTime { get; internal set; }
+
+        /// <summary>D04 · a inclinação da peça na mão pela velocidade em x, em radianos (HTML: tilt).</summary>
+        public double Tilt { get; internal set; }
+
+        /// <summary>D04 · o x da peça no passo anterior, para a velocidade (HTML: _px).</summary>
+        internal double? LastX { get; set; }
+
         /// <summary>Movimento em curso, ou null (HTML: anim).</summary>
         public PieceMove? Move { get; internal set; }
 

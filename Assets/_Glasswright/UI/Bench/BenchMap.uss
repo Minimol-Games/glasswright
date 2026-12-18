@@ -1,0 +1,49 @@
+/* D11 · a seta da rolagem pela borda e o mapa da mesa grande (HTML: .ftq-seta e .ftq-mapa). Tudo em px da tela lógica de
+   1920 × 1080: o palco é escalado pelo BenchMapView como o da barra de ferramentas. */
+.gw-mapa-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-mapa-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+.gw-escondido {
+    display: none;
+}
+
+/* HTML: .ftq-seta, 40 × 40, girada pelo ângulo da rolagem; o triângulo é desenhado pelo view. */
+.ftq-seta {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    transform-origin: center;
+}
+
+/* HTML: .ftq-mapa, o canvas de 280 × 180 mostrado a 140 × 90 no canto de baixo à esquerda. */
+.ftq-mapa {
+    position: absolute;
+    left: 18px;
+    top: 864px;
+    width: 140px;
+    height: 90px;
+    border-top-left-radius: 7px;
+    border-top-right-radius: 7px;
+    border-bottom-left-radius: 7px;
+    border-bottom-right-radius: 7px;
+    opacity: 0.9;
+}
+
+.ftq-mapa:hover {
+    opacity: 1;
+}

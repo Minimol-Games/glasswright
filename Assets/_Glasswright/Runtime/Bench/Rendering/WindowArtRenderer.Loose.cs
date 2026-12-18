@@ -21,14 +21,14 @@ namespace Glasswright.Bench.Rendering
         private static readonly int LidCamId = Shader.PropertyToID("_LidCam");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
-            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7;
+            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7, SourceLiftShadow = 8;
 
         // Modo de cada passo da camada (TableSprites, draw.z).
         private const int ModeOver = 0, ModeSpecular = 1, ModeAdd = 2, ModeDirt = 3;
 
-        private static readonly int[] SrcIds = Enumerable.Range(0, 8).Select(i => Shader.PropertyToID("_Src" + i))
+        private static readonly int[] SrcIds = Enumerable.Range(0, 9).Select(i => Shader.PropertyToID("_Src" + i))
             .ToArray();
-        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 8)
+        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 9)
             .Select(i => Shader.PropertyToID("_SrcSize" + i)).ToArray();
         private static readonly int MixLitId = Shader.PropertyToID("_MixLit");
         private static readonly int MixUnlitId = Shader.PropertyToID("_MixUnlit");
@@ -53,6 +53,9 @@ namespace Glasswright.Bench.Rendering
                 out var shadowSheet);
             var thickness = RenderPieceEffects(frontLit, glass, pieces, quality, PieceEffect.Thickness,
                 out var thicknessSheet);
+            // D04 · HTML: ct(i.lit), a sombra da peça erguida na mão.
+            var liftShadow = RenderPieceEffects(frontLit, glass, pieces, quality, PieceEffect.LiftShadow,
+                out var liftShadowSheet);
             RenderTexture relief, reliefMixed = null, back;
             PieceSpriteSheet reliefSheet;
             if (lit)
@@ -78,7 +81,7 @@ namespace Glasswright.Bench.Rendering
             var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
             var meshes = pieces.Select(p => Triangulator.Triangulate(p.Polygons)).ToList();
             return new LoosePieceArt(lit, quality, k, frontLit, frontUnlit, shadow, shadowSheet, thickness, thicknessSheet, relief,
-                reliefMixed, reliefSheet, back, meshes);
+                reliefMixed, reliefSheet, back, meshes, liftShadow, liftShadowSheet);
         }
 
         /// <summary>
@@ -124,6 +127,10 @@ namespace Glasswright.Bench.Rendering
                     {
                         case LooseSprite.Shadow:
                             mesh.Quad(d, SlotOf(art.ShadowSheet, i, PieceEffect.LooseShadow, sprite, q, s), SourceShadow);
+                            break;
+                        case LooseSprite.LiftShadow:
+                            mesh.Quad(d, SlotOf(art.LiftShadowSheet, i, PieceEffect.LiftShadow, sprite, q, s),
+                                SourceLiftShadow);
                             break;
                         case LooseSprite.Thickness:
                             mesh.Quad(d, SlotOf(art.ThicknessSheet, i, PieceEffect.Thickness, sprite, q, s),
@@ -182,6 +189,9 @@ namespace Glasswright.Bench.Rendering
                     cmd.SetGlobalTexture(SrcIds[i], sources[i]);
                     cmd.SetGlobalVector(SrcSizeIds[i], new Vector4(sources[i].width, sources[i].height));
                 }
+                cmd.SetGlobalTexture(SrcIds[SourceLiftShadow], art.LiftShadow);
+                cmd.SetGlobalVector(SrcSizeIds[SourceLiftShadow],
+                    new Vector4(art.LiftShadow.width, art.LiftShadow.height));
                 BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
                 var unlit = art.FrontUnlit != null ? art.FrontUnlit : art.FrontLit;
                 cmd.SetGlobalTexture(SrcIds[SourceFrontUnlit], unlit);
@@ -296,6 +306,7 @@ namespace Glasswright.Bench.Rendering
             private Vector3 ToScreen(LooseDraw d, double2 local)
             {
                 if (d.Mirrored) local.x = -local.x;
+                local *= d.Scale; // D04 · a peça erguida cresce em volta da posição (HTML: scale(1 + ,06K))
                 double c = math.cos(d.Angle), sn = math.sin(d.Angle);
                 var world = d.Position + new double2(local.x * c - local.y * sn, local.x * sn + local.y * c);
                 var screen = (world * _zoom + _cam) * _pxr;

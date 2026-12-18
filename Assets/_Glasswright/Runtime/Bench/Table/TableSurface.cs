@@ -75,7 +75,8 @@ namespace Glasswright.Bench.Table
         [Tooltip("Mesa de luz acesa (HTML: mesa.luz).")]
         [SerializeField] private bool _lit = true;
 
-        [Tooltip("Quanto a luz da mesa já acendeu, de 0 a 1, em passos de 0,05 (HTML: luzMesa).")]
+        [Tooltip("Quanto a luz da mesa já acendeu, de 0 a 1, em passos de 0,05 (HTML: luzMesa). Na bancada vem do Core " +
+                 "a cada quadro (BenchTable.Light).")]
         [SerializeField, Range(0, 1)] private float _tableLight = 1;
 
         [Tooltip("Silhueta do vitral no tabuleiro (HTML: mesa.silhueta; escondida na mesa Desafio). Provisório até " +

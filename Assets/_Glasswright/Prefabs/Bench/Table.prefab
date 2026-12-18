@@ -734,6 +734,7 @@ MonoBehaviour:
   _padPaint: {fileID: 4599826332190184315, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _piles: {fileID: 1171219741465221620, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _newPile: {fileID: -2009304327301452247, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _undo: {fileID: -3313599422490677284, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _locator: {fileID: 9136309386254389512, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _magnifier: {fileID: -7835239049555238371, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _closeUp: {fileID: -3027094251284269290, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}

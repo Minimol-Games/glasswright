@@ -43,6 +43,44 @@ namespace Glasswright.Core.Tests.Bench.Tools
         }
 
         [Test]
+        public void IdOf_TheToolbarButtons()
+        {
+            Assert.AreEqual("borda", ToolIntro.IdOf(BenchTool.Border));
+            Assert.AreEqual("referencia", ToolIntro.IdOf(BenchTool.Reference));
+            Assert.AreEqual("espalhar", ToolIntro.IdOf(BenchTool.Spread));
+            Assert.AreEqual("juntar", ToolIntro.IdOf(BenchTool.Gather));
+            Assert.AreEqual("chumbo", ToolIntro.IdOf(BenchTool.Lead));
+            Assert.AreEqual("bandejas", ToolIntro.IdOf(BenchTool.Piles));
+            Assert.AreEqual("localizador", ToolIntro.IdOf(BenchTool.Locator));
+            Assert.AreEqual("lupa", ToolIntro.IdOf(BenchTool.Magnifier));
+            Assert.AreEqual("pano", ToolIntro.IdOf(BenchTool.Cloth));
+        }
+
+        [Test]
+        public void ButtonOf_TheSuggestionsAndSoftClothUseTheirButtons()
+        {
+            // HTML: ftxA_btn.
+            Assert.AreEqual(BenchTool.Piles, ToolIntro.ButtonOf("sugerir"));
+            Assert.AreEqual(BenchTool.Piles, ToolIntro.ButtonOf("montesCor"));
+            Assert.AreEqual(BenchTool.Cloth, ToolIntro.ButtonOf("panoMacio"));
+            Assert.AreEqual(BenchTool.Gather, ToolIntro.ButtonOf("juntar"));
+        }
+
+        [Test]
+        public void NewButtons_TheCurrentGroupUntilUsed()
+        {
+            // HTML: R1, nova no botão do grupo do bilhete ainda não usado.
+            var s = new GameState();
+            foreach (var id in new[] { "referencia", "borda" }) s.ToolIntros[id] = new ToolIntroRecord { Used = true };
+            var intro = Intro(s, Setup(level: 1));
+            intro.Next(Assemble, 0);
+            intro.ConfirmCard(0);
+            CollectionAssert.AreEquivalent(new[] { BenchTool.Spread, BenchTool.Gather }, intro.NewButtons());
+            intro.Use("espalhar");
+            CollectionAssert.IsEmpty(intro.NewButtons());
+        }
+
+        [Test]
         public void QueueOn_OffInTheSoloAssemblyPreset()
         {
             Assert.IsTrue(ToolIntroSetup.QueueOn(false));

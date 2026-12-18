@@ -1519,6 +1519,690 @@ MonoBehaviour:
     m_Key: b7861413
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Key: bench.ada.referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Key: bench.ada.borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Key: bench.ada.pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Key: bench.ada.panoMacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Key: bench.ada.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Key: bench.ada.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Key: bench.ada.montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Key: bench.ada.bandejas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Key: bench.ada.montesCor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Key: bench.ada.lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Key: bench.ada.localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Key: bench.ada.sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Key: bench.ada.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Key: bench.ada.isso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Key: bench.objective
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224746590208
+    m_Key: bench.card.referencia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281984
+    m_Key: bench.card.referencia.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281985
+    m_Key: bench.card.referencia.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281986
+    m_Key: bench.card.referencia.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281987
+    m_Key: bench.card.borda.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281988
+    m_Key: bench.card.borda.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281989
+    m_Key: bench.card.borda.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281990
+    m_Key: bench.card.borda.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281991
+    m_Key: bench.card.pano.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281992
+    m_Key: bench.card.pano.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281993
+    m_Key: bench.card.pano.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281994
+    m_Key: bench.card.pano.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281995
+    m_Key: bench.card.panoMacio.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281996
+    m_Key: bench.card.panoMacio.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281997
+    m_Key: bench.card.panoMacio.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281998
+    m_Key: bench.card.panoMacio.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281999
+    m_Key: bench.card.espalhar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282000
+    m_Key: bench.card.espalhar.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282001
+    m_Key: bench.card.espalhar.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282002
+    m_Key: bench.card.espalhar.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282003
+    m_Key: bench.card.chumbo.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282004
+    m_Key: bench.card.chumbo.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282005
+    m_Key: bench.card.chumbo.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282006
+    m_Key: bench.card.chumbo.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282007
+    m_Key: bench.card.bandejas.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282008
+    m_Key: bench.card.bandejas.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282009
+    m_Key: bench.card.bandejas.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282010
+    m_Key: bench.card.bandejas.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282011
+    m_Key: bench.card.sugerir.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282012
+    m_Key: bench.card.sugerir.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282013
+    m_Key: bench.card.sugerir.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282014
+    m_Key: bench.card.sugerir.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282015
+    m_Key: bench.card.sugerirForma.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282016
+    m_Key: bench.card.sugerirForma.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282017
+    m_Key: bench.card.sugerirForma.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282018
+    m_Key: bench.card.sugerirForma.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282019
+    m_Key: bench.card.montesCor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282020
+    m_Key: bench.card.montesCor.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282021
+    m_Key: bench.card.montesCor.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282022
+    m_Key: bench.card.montesCor.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282023
+    m_Key: bench.card.lupa.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282024
+    m_Key: bench.card.lupa.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282025
+    m_Key: bench.card.lupa.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282026
+    m_Key: bench.card.lupa.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282027
+    m_Key: bench.card.localizador.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282028
+    m_Key: bench.card.localizador.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282029
+    m_Key: bench.card.localizador.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282030
+    m_Key: bench.card.localizador.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282031
+    m_Key: bench.card.ferro.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282032
+    m_Key: bench.card.ferro.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282033
+    m_Key: bench.card.ferro.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282034
+    m_Key: bench.card.ferro.how
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282035
+    m_Key: bench.card.stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282036
+    m_Key: bench.card.demo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282037
+    m_Key: bench.card.from.store
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282038
+    m_Key: bench.card.from.kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282039
+    m_Key: bench.card.for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282040
+    m_Key: bench.card.use
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282041
+    m_Key: bench.card.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282042
+    m_Key: bench.card.later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282043
+    m_Key: bench.card.ok
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282044
+    m_Key: bench.card.and
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314721685504
+    m_Key: bench.undo.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Key: bench.undo.juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Key: bench.undo.selecao
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Key: bench.undo.sugerir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Key: bench.undo.guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Key: bench.undo.tirar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Key: bench.undo.novoMonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Key: bench.undo.devolver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Key: bench.undo.devolverTodas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Key: bench.undo.espalharAqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Key: bench.undo.juntarAqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Key: bench.undo.apagarMonte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Key: bench.undo.fundir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Key: bench.undo.tapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Key: bench.undo.moverTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Key: bench.undo.arrumarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Key: bench.undo.recolherTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Key: bench.undo.guardarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Key: bench.undo.tirarTapete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Key: bench.undo.outro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Key: bench.undo.nada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Key: bench.piles.undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391580315648
+    m_Key: bench.secret.motif.gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Key: bench.secret.motif.bola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Key: bench.secret.motif.oculos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Key: bench.secret.motif.chave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Key: bench.secret.motif.sino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Key: bench.secret.motif.mascara
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Key: bench.secret.motif.joaninha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Key: bench.secret.motif.patas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Key: bench.secret.motif.peixe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Key: bench.secret.motif.assinatura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Key: bench.secret.motif.pincel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Key: bench.secret.motif.trem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Key: bench.secret.found
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Key: bench.secret.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Key: bench.secret.hintLens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Key: bench.secret.closeUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689435824128
+    m_Key: glass.name.V01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Key: glass.name.V02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Key: glass.name.V03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Key: glass.name.V04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Key: glass.name.V05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Key: glass.name.V06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Key: glass.name.V07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Key: glass.name.V08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Key: glass.name.V09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Key: glass.name.V10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Key: glass.name.B01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Key: glass.name.B02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Key: bench.seal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261202018304
+    m_Key: bench.end.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Key: bench.end.piece
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Key: bench.end.pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Key: bench.end.time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Key: bench.end.noHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Key: bench.end.withHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Key: bench.end.newRecord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Key: bench.end.firstTime
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Key: bench.end.record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Key: bench.end.recordNoHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Key: bench.end.sealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Key: bench.end.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Key: bench.cut.name.classico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Key: bench.cut.name.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Key: bench.cut.name.estrutura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Key: bench.cut.name.radial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620314570752
+    m_Key: bench.top.freeMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873920
+    m_Key: bench.top.counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873921
+    m_Key: bench.top.inPlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873922
+    m_Key: bench.top.clockHidden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873923
+    m_Key: bench.top.clockShow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873924
+    m_Key: bench.top.clockHide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701347196928
+    m_Key: bench.phase.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Key: bench.phase.openBox
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Key: bench.phase.assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Key: bench.phase.solder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Key: bench.phase.polish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Key: bench.phase.sub.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Key: bench.phase.sub.glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Key: bench.phase.sub.ring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711649973370880
+    m_Key: bench.prep.tray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256960
+    m_Key: bench.prep.clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256961
+    m_Key: bench.prep.cleanAll
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256962
+    m_Key: bench.prep.assembleNow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149207465984
+    m_Key: bench.hints.drag
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Key: bench.hints.pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Key: bench.hints.reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Key: bench.hints.grab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Key: bench.hints.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Key: bench.hints.piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5721875564888064
+    m_Key: bench.prep.clothFirst
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5725507903455232
+    m_Key: bench.gesture.rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5739528446705664
+    m_Key: bench.box.glass
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

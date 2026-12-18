@@ -1,0 +1,167 @@
+/* D11 · o painel do fim da mesa (HTML: .painel.t06-fim no tema de nogueira). Tudo em px da tela lógica de
+   1920 × 1080: o palco é escalado pelo BenchEndPanelView como o dos avisos. */
+.gw-fim-raiz {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-fim-escondido {
+    display: none;
+}
+
+.gw-fim-palco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1920px;
+    height: 1080px;
+    transform-origin: left top;
+}
+
+/* HTML: .t06-fim (left 610, top 330, 700 de largura, folga 40/44/36, centrado) com o .painel de nogueira: gradiente
+   #2C2119 → #211812 (aqui a média), borda de latão a 30%, canto 22. */
+.t06-fim {
+    position: absolute;
+    left: 610px;
+    top: 330px;
+    width: 700px;
+    padding: 40px 44px 36px;
+    align-items: center;
+    background-color: rgb(38, 29, 22);
+    border-width: 1px;
+    border-color: rgba(214, 170, 98, 0.3);
+    border-radius: 22px;
+}
+
+/* HTML: .t06-fim h2, Cormorant Garamond 600 52 px, --perg; margem de baixo 8. */
+.t06-fim__titulo {
+    margin: 0 0 8px;
+    padding: 0;
+    font-size: 52px;
+    color: #F3EEE4;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+/* HTML: .t06-fim p, 20 px --perg-2 com 28 de margem embaixo; vale também para as linhas do tempo e do recorde, que
+   perdem a margem e o tamanho próprios para ele (especificidade maior). */
+.t06-fim__p {
+    margin: 0 0 28px;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+    color: rgba(243, 238, 228, 0.72);
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+/* HTML: .t06-fim-tempo, DM Sans 700 22 px --ouro-claro. */
+.t06-fim-tempo {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 28px;
+}
+
+.t06-fim-tempo__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: #F4D58D;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: .t06-fim .sem-ajuda, a pílula verde a 10 px; .com-ajuda, a pílula apagada com peso 500. */
+.sem-ajuda {
+    margin: 0 0 0 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border-width: 1px;
+    border-color: rgba(143, 208, 160, 0.55);
+    background-color: rgba(143, 208, 160, 0.16);
+    color: #A8E0B6;
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.sem-ajuda--com {
+    border-color: rgba(230, 214, 190, 0.35);
+    background-color: rgba(255, 255, 255, 0.05);
+    color: rgba(240, 228, 210, 0.78);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+/* HTML: .t06-recorde (flex centrado, 8 de vão, peso 500) com o tamanho e a margem do .t06-fim p; .novo em
+   --ouro-claro 700; .selo em #E6C36A. */
+.t06-recorde {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    margin: 0 0 28px;
+    color: rgba(243, 238, 228, 0.72);
+}
+
+.t06-recorde--novo {
+    color: #F4D58D;
+}
+
+.t06-recorde--selo {
+    color: #E6C36A;
+}
+
+.t06-recorde__ic {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin-right: 8px;
+}
+
+.t06-recorde__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-recorde--novo > .t06-recorde__texto {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: .t06-fim .acoes, linha centrada com 14 de vão. */
+.t06-fim__acoes {
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* HTML: .btn (72 de altura, folga 0 30, canto 12, DM Sans 500 24 px) .primario de latão (gradiente #F6DA92 → #C88B34,
+   aqui o tom do meio) com a tinta #2A1806 e a borda #8E6124. */
+.t06-fim__btn {
+    min-height: 72px;
+    margin: 0 7px;
+    padding: 0 30px;
+    border-radius: 12px;
+    border-width: 1.5px;
+    border-color: rgba(214, 170, 98, 0.36);
+    background-color: rgb(50, 37, 28);
+    color: #F3EEE4;
+    font-size: 24px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.t06-fim__btn--primario {
+    border-color: #8E6124;
+    background-color: #E4B252;
+    color: #2A1806;
+}
+
+.t06-fim__btn--primario:hover,
+.t06-fim__btn--primario:focus {
+    background-color: #EBBC60;
+}

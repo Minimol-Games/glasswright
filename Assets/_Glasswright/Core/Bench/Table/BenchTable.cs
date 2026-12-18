@@ -73,6 +73,7 @@ namespace Glasswright.Core.Bench.Table
             // D08 · HTML: refModo = mesa.referencia; com o cartão aberto as peças já abrem fora do canto.
             Reference = new TableReference(setup.Reference);
             Piles = new TablePiles(this);
+            History = new TableHistory(this);
             if (Reference.WindowOpen) setup.ReferenceWindow = true;
             Kind = cut.Kind;
             var fit = TableBoardFit.For(glass);
@@ -101,6 +102,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D08 · os montes do trilho (HTML: montes).</summary>
         public TablePiles Piles { get; }
+
+        /// <summary>D11 · o desfazer da mesa (HTML: pilha, lembrar, desfazer).</summary>
+        public TableHistory History { get; }
 
         /// <summary>D08 · o localizador (HTML: loc, localizar).</summary>
         public TableLocator Locator { get; } = new TableLocator();
@@ -137,7 +141,7 @@ namespace Glasswright.Core.Bench.Table
         public IReadOnlyList<TablePiece> Pieces => _pieces;
 
         /// <summary>Zoom de casa, em que as peças espalhadas cabem na tela (HTML: zCasa).</summary>
-        public double HomeZoom { get; private set; } = 1;
+        public double HomeZoom { get; internal set; } = 1;
 
         /// <summary>Zoom em que a mesa grande inteira cabe na tela, ou null (HTML: _ftqGrande.zl).</summary>
         public double? BigTableZoom { get; private set; }
@@ -344,6 +348,7 @@ namespace Glasswright.Core.Bench.Table
             var pieces = _pieces.Where(p => !p.Placed && !p.OffTable && !p.InCleaningTray && !p.Held && !IsLocked(p) &&
                                             p.Cluster == null && Piles.MatOf(p) == null).ToList();
             if (pieces.Count == 0) return;
+            History.Remember(pieces, TableHistory.Gather);
             var zones = CameraZones(camera);
             double Area(ScatterZone z) => z.Rect.z * z.Rect.w;
             var left = zones.Where(z => z.Side < 0).OrderByDescending(Area).ToList();
@@ -412,6 +417,8 @@ namespace Glasswright.Core.Bench.Table
         public void Respread(TableCamera camera)
         {
             var loose = Loose.Where(p => Piles.MatOf(p) == null).ToList(); // HTML: espalhar, !tapeteDe(t)
+            // HTML: espalhar, lembrar(pecas sem enc, sem bandeja e fora dos tapetes).
+            History.Remember(_pieces.Where(p => !p.Placed && p.Pile == null && Piles.MatOf(p) == null), TableHistory.Spread);
             if (Kind == CutKind.Structure && GlassBoxOpen < 1) loose = loose.Where(p => p.IsLead).ToList();
             ManualPile = false;
             _respreads++;
@@ -516,6 +523,102 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D03 · diferença em que a escala chega ao alvo (HTML: |escalaVis − alvo| &lt; ,005).</summary>
         public const double ScaleSnap = .005;
+
+        /// <summary>D04 · tempo para a peça pega subir inteira (HTML: liftT += dt / ,09).</summary>
+        public const double LiftDuration = .09;
+
+        /// <summary>D04 · a velocidade em x (px/s) que dá a inclinação máxima (HTML: v / 900).</summary>
+        public const double TiltSpeed = 900;
+
+        /// <summary>D04 · a inclinação máxima, 2° (HTML: ,0349 rad).</summary>
+        public const double MaxTilt = .0349;
+
+        /// <summary>D04 · velocidade com que a inclinação segue o alvo (HTML: min(1, dt · 12)).</summary>
+        public const double TiltRate = 12;
+
+        /// <summary>
+        /// D04 · a curva da subida, que passa um pouco do alvo e volta (HTML: ftxA_back: x = clamp(t) − 1,
+        /// 1 + 2,05x³ + 1,05x²).
+        /// </summary>
+        public static double LiftEase(double t)
+        {
+            var x = math.clamp(t, 0, 1) - 1;
+            return 1 + 2.05 * x * x * x + 1.05 * x * x;
+        }
+
+        /// <summary>
+        /// D04 · quanto a peça está erguida no desenho: 0 fora da mão, 1 com movimento reduzido, e a curva do tempo de
+        /// subida (HTML: ftxK = s ? movReduzido ? 1 : ftxA_back(liftT) : 0).
+        /// </summary>
+        public double LiftOf(TablePiece piece) =>
+            !piece.Held ? 0 : _setup.ReducedMotion ? 1 : LiftEase(piece.LiftTime);
+
+        /// <summary>D04 · a inclinação no desenho: só na mão e sem movimento reduzido (HTML: ftxTl).</summary>
+        public double TiltOf(TablePiece piece) => piece.Held && !_setup.ReducedMotion ? piece.Tilt : 0;
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s a subida e a inclinação das peças na mão; a que saiu da mão volta ao
+        /// chão (HTML: atualizar, o ramo de arrastando). Devolve se alguma peça mudou (para redesenhar).
+        /// </summary>
+        public bool AdvanceLift(double dt)
+        {
+            var changed = false;
+            foreach (var p in _pieces)
+            {
+                if (p.Held)
+                {
+                    p.LiftTime = math.min(1, p.LiftTime + dt / LiftDuration);
+                    var v = p.LastX == null ? 0 : (p.Position.x - p.LastX.Value) / math.max(dt, .001);
+                    var target = _setup.ReducedMotion ? 0 : math.clamp(v / TiltSpeed, -1, 1) * MaxTilt;
+                    p.Tilt += (target - p.Tilt) * math.min(1, dt * TiltRate);
+                    p.LastX = p.Position.x;
+                    changed = true;
+                }
+                else if (p.LiftTime != 0)
+                {
+                    p.LiftTime = 0;
+                    p.Tilt = 0;
+                    p.LastX = null;
+                    changed = true;
+                }
+            }
+            return changed;
+        }
+
+        /// <summary>D13 · a fração das peças no lugar, com as fixas (HTML: progresso).</summary>
+        public double Progress
+        {
+            get
+            {
+                var placed = 0;
+                foreach (var p in _pieces)
+                    if (p.Placed) placed++;
+                return _pieces.Count == 0 ? 0 : (double)placed / _pieces.Count;
+            }
+        }
+
+        /// <summary>
+        /// D13 · quanto a mesa de luz já acendeu, de 0 a 1: começa apagada, segue o progresso e acende inteira na
+        /// última peça (HTML: luzMesa).
+        /// </summary>
+        public double Light { get; private set; }
+
+        /// <summary>Velocidade com que a luz segue o progresso (HTML: 1 − exp(−dt · 5)).</summary>
+        public const double LightRate = 5;
+
+        /// <summary>A luz a menos disto do progresso encosta nele (HTML: |r − luzMesa| &lt; ,002).</summary>
+        public const double LightSnap = .002;
+
+        /// <summary>
+        /// D13 · avança <paramref name="dt"/> s a luz da mesa rumo ao progresso (HTML: atualizar, luzMesa += (r −
+        /// luzMesa) · (1 − exp(−dt · 5)), direto com movimento reduzido).
+        /// </summary>
+        public void AdvanceLight(double dt)
+        {
+            var r = Progress;
+            Light = _setup.ReducedMotion ? r : Light + (r - Light) * (1 - math.exp(-dt * LightRate));
+            if (math.abs(r - Light) < LightSnap) Light = r;
+        }
 
         /// <summary>
         /// D03 · avança <paramref name="dt"/> s a escala das peças rumo ao alvo (HTML: atualizar, escalaVis += (alvo −
@@ -626,6 +729,9 @@ namespace Glasswright.Core.Bench.Table
             {
                 Complete = true;
                 CompleteTime = 0;
+                // D05 · HTML: ns, v.filtro = null; gw103_janela, v.luzMesa = 1.
+                Filter = TableFilter.None;
+                Light = 1;
                 Completed?.Invoke();
             }
         }
@@ -684,6 +790,7 @@ namespace Glasswright.Core.Bench.Table
         {
             if (piece?.Cluster == null) return false;
             var members = Members(piece);
+            History.Remember(members, TableHistory.BreakCluster); // HTML: ftq_desfazerBloco
             foreach (var m in members) m.Cluster = null;
             if (_setup.ReducedMotion) return true;
             foreach (var m in members)
@@ -712,6 +819,8 @@ namespace Glasswright.Core.Bench.Table
             var tol = SnapDistance;
             var pairs = Pairs(dropped, tol);
             if (pairs.Count == 0) return;
+            // HTML: ftq_encaixarBloco, lembrar(as soltas e os blocos das vizinhas, "bloco") antes de puxar.
+            History.Remember(dropped.Concat(pairs.SelectMany(pr => Members(pr.q))).Distinct().ToList(), TableHistory.Cluster);
             var first = pairs[0];
             foreach (var r in dropped) r.Position += first.shift;
             var cluster = ++_lastCluster;
@@ -862,11 +971,16 @@ namespace Glasswright.Core.Bench.Table
             foreach (var m in pieces)
                 if (m != piece && !m.Placed && !_held.Contains(m))
                     _held.Add(m);
+            if (_held.Count > 1) History.Remember(_held, TableHistory.Group); // HTML: Q7, A.length > 1 && lembrar
             foreach (var m in _held)
             {
                 m.Held = true;
                 m.Z = ++MaxZ;
                 m.Move = null;
+                // D04 · HTML: Q7, liftT = 0, tilt = 0, _px = undefined.
+                m.LiftTime = 0;
+                m.Tilt = 0;
+                m.LastX = null;
                 _grabOffsets.Add(m.Position - world);
             }
         }
@@ -882,6 +996,16 @@ namespace Glasswright.Core.Bench.Table
             screen = new double2(math.clamp(screen.x, DragMinX, DragMaxX), math.clamp(screen.y, DragMinY, DragMaxY));
             var at = camera.ScreenToWorld(screen);
             for (var k = 0; k < _held.Count; k++) _held[k].Position = at + _grabOffsets[k];
+        }
+
+        /// <summary>
+        /// D11 · a câmera andou <paramref name="screenMove"/> px de tela com zoom <paramref name="zoom"/>: as peças na
+        /// mão andam o contrário no mundo e ficam sob o ponteiro (HTML: ftq_rolarBorda, p2.x −= dx/c.z).
+        /// </summary>
+        public void CarryHeld(double2 screenMove, double zoom)
+        {
+            if (Held == null) return;
+            foreach (var p in _held) p.Position -= screenMove / zoom;
         }
 
         /// <summary>
@@ -1221,7 +1345,7 @@ namespace Glasswright.Core.Bench.Table
         }
 
         // HTML: $5 no vidro: fora da caixa bruta com 12 px de folga não pega; senão, algum polígono contém o ponto.
-        private static bool ContainsDesignPoint(TablePieceShape shape, double2 point)
+        internal static bool ContainsDesignPoint(TablePieceShape shape, double2 point)
         {
             var b = shape.RawBounds;
             if (point.x < b.x - 12 || point.x > b.x + b.z + 12 || point.y < b.y - 12 || point.y > b.y + b.w + 12)

@@ -79,6 +79,12 @@ namespace Glasswright.Core.Bench.Table
                 return;
             }
 
+            if (piece.Held)
+            {
+                AddHeld(into, piece, sprite, box, quality, lit, camera);
+                return;
+            }
+
             if (piece.Back)
             {
                 into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
@@ -116,6 +122,61 @@ namespace Glasswright.Core.Bench.Table
             AddDirt(into, piece, box, b);
         }
 
+        private const double LiftShadowAlpha = .55; // HTML: b · ,55 · (1 − ,6C)
+        private const double LiftGrow = .06; // HTML: scale(1 + ,06K)
+        private const double LiftRise = 6; // HTML: m −= 6K
+        private static readonly double2 LiftShadowBase = new double2(2, 4); // HTML: translate(d + 2 + 4K, m + 4 + 10K)
+        private static readonly double2 LiftShadowRise = new double2(4, 10);
+
+        // D04 · HTML: _desenharPeca com arrastando (s): a sombra ct deslocada e crescida com a subida K, depois a peça
+        // 6K acima, girada com a inclinação e crescida, sem gwRelPeca nem relevo: a arte de ftq_imgPeca (acesa no
+        // tabuleiro, a mistura fora, a apagada com a mesa apagada), o brilho e a sujeira. A luz colorida sob a peça
+        // (C, lt) e a transição de ,06 s entre as artes ficam para depois.
+        private static void AddHeld(List<LooseDraw> into, LoosePiece piece, PieceSpriteLayout sprite, double4 box,
+            double quality, bool lit, SpecularBand.Camera camera)
+        {
+            var k = piece.Lift;
+            var scale = 1 + LiftGrow * k;
+            var angle = piece.Angle + piece.Tilt;
+            var b = piece.Fade;
+            var shadow = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight,
+                quality, 0);
+            into.Add(new LooseDraw(LooseSprite.LiftShadow, LooseArt.Lit,
+                piece.Position + LiftShadowBase + LiftShadowRise * k, angle, piece.Back,
+                Grow(box, shadow.Margin / quality), LiftShadowAlpha * b, false, default, scale));
+
+            var pos = piece.Position - new double2(0, LiftRise * k);
+            if (piece.Back)
+            {
+                into.Add(new LooseDraw(LooseSprite.Back, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, true, box, b,
+                    false, default, scale));
+                AddDirt(into, piece, box, b, pos, angle, scale);
+                return;
+            }
+
+            var art = ArtFor(lit, piece.Position);
+            if (art == LooseArt.Mixed)
+            {
+                // HTML: ftq_mix, a apagada e por cima a acesa com alfa ,4 (FTQ_PISO_LUZ).
+                into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Unlit, pos, angle, false, box, b, false, default,
+                    scale));
+                into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, angle, false, box, b * LitFloor, false,
+                    default, scale));
+            }
+            else
+                into.Add(new LooseDraw(LooseSprite.Front, art, pos, angle, false, box, b, false, default, scale));
+
+            if (lit)
+            {
+                var band = SpecularBand.ForPiece(camera, pos, angle, box, sprite.PixelWidth, sprite.PixelHeight, b,
+                    false, 0);
+                if (band.Drawn)
+                    into.Add(new LooseDraw(LooseSprite.Specular, LooseArt.Lit, pos, angle, false, box, band.Alpha,
+                        true, band, scale));
+            }
+            AddDirt(into, piece, box, b, pos, angle, scale);
+        }
+
         /// <summary>D03 · acima desta escala a peça perde o relevo, a sombra e a espessura (HTML: escalaVis &gt; 1,01).</summary>
         public const double EnlargedScale = 1.01;
 
@@ -132,15 +193,19 @@ namespace Glasswright.Core.Bench.Table
 
         // D03 · HTML: _desenharPeca, depois do relevo e do brilho, ainda com o scale(M, 1) do verso: a sujeira (com
         // alfa b, enquanto suja ou úmida) e o brilho da peça recém-limpa (somado, com alfa limpaBrilho · ,6).
-        private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b)
+        private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b) =>
+            AddDirt(into, piece, box, b, piece.Position, piece.Angle, 1);
+
+        private static void AddDirt(List<LooseDraw> into, LoosePiece piece, double4 box, double b, double2 pos,
+            double angle, double scale)
         {
             var dirt = piece.Dirt;
             if (dirt != null && (!dirt.Clean || dirt.Active))
-                into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, piece.Position, piece.Angle, piece.Back, box,
-                    b * piece.DirtFade, false));
+                into.Add(new LooseDraw(LooseSprite.Dirt, LooseArt.Lit, pos, angle, piece.Back, box,
+                    b * piece.DirtFade, false, default, scale));
             if (piece.CleanGlow > 0)
-                into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, piece.Position, piece.Angle, piece.Back,
-                    box, piece.CleanGlow * CleanGlowAlpha, true));
+                into.Add(new LooseDraw(LooseSprite.CleanGlow, LooseArt.Lit, pos, angle, piece.Back,
+                    box, piece.CleanGlow * CleanGlowAlpha, true, default, scale));
         }
 
         private static double4 Grow(double4 r, double m) => new double4(r.x - m, r.y - m, r.z + m * 2, r.w + m * 2);

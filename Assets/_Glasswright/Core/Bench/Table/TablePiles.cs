@@ -61,6 +61,7 @@ namespace Glasswright.Core.Bench.Table
         {
             var n = _piles.Count(p => p.Base.Kind == PileBaseKind.Number) + 1;
             var @base = pieces.Count > 0 ? PileBase.For(_table, pieces, n) : PileBase.Numbered(n);
+            _table.History.Remember(pieces, TableHistory.NewPile);
             var pile = NewPile(@base, null, false, null);
             foreach (var p in pieces) Store(p, pile);
             return pile;
@@ -97,6 +98,7 @@ namespace Glasswright.Core.Bench.Table
                 .Select(x => (x.g, pieces: x.Item2.Where(p => p.Cluster == null).ToList())).ToList();
             var count = groups.SelectMany(x => x.pieces).Distinct().Count();
             if (count == 0) return 0;
+            _table.History.Remember(groups.SelectMany(x => x.pieces).Distinct().ToList(), TableHistory.Suggest);
             foreach (var (g, pieces) in groups)
             {
                 if (pieces.Count == 0) continue;
@@ -126,10 +128,14 @@ namespace Glasswright.Core.Bench.Table
             _piles.RemoveAll(p => p.Auto && p.Mat == null && !used.Contains(p));
         }
 
-        /// <summary>Guarda as peças no monte (HTML: guardarEm).</summary>
-        public void StoreIn(IReadOnlyList<TablePiece> pieces, TablePile pile)
+        /// <summary>
+        /// Guarda as peças no monte (HTML: guardarEm); sem <paramref name="remember"/>, não guarda passo de desfazer
+        /// (HTML: guardar direto, a peça tirada que volta ao mesmo monte).
+        /// </summary>
+        public void StoreIn(IReadOnlyList<TablePiece> pieces, TablePile pile, bool remember = true)
         {
             if (pieces.Count == 0 || !_piles.Contains(pile)) return;
+            if (remember) _table.History.Remember(pieces, TableHistory.Store);
             foreach (var p in pieces) Store(p, pile);
         }
 
@@ -148,7 +154,7 @@ namespace Glasswright.Core.Bench.Table
         /// Devolve as peças à mesa: saem do trilho e se arrumam na grade livre que a câmera vê (HTML: devolverPecas,
         /// _layout com as zonas da câmera).
         /// </summary>
-        public void ReturnPieces(IReadOnlyList<TablePiece> pieces, TableCamera camera)
+        public void ReturnPieces(IReadOnlyList<TablePiece> pieces, TableCamera camera, bool fromRail = true)
         {
             if (pieces.Count == 0) return;
             var from = camera.ScreenToWorld(RailScreen);
@@ -156,7 +162,7 @@ namespace Glasswright.Core.Bench.Table
             {
                 p.Pile = null;
                 p.Held = false;
-                p.Position = from;
+                if (fromRail) p.Position = from;
                 p.Z = _table.NextZ();
             }
             _returns++;
@@ -167,6 +173,8 @@ namespace Glasswright.Core.Bench.Table
         public int Return(TablePile pile, TableCamera camera)
         {
             var pieces = PiecesIn(pile);
+            if (pieces.Count == 0) return 0;
+            _table.History.Remember(pieces, TableHistory.Return);
             ReturnPieces(pieces, camera);
             return pieces.Count;
         }
@@ -176,6 +184,7 @@ namespace Glasswright.Core.Bench.Table
         {
             var pieces = _table.Pieces.Where(p => p.Pile != null && !p.Placed).ToList();
             if (pieces.Count == 0) return 0;
+            _table.History.Remember(pieces, TableHistory.ReturnAll);
             ReturnPieces(pieces, camera);
             RemoveEmptyAuto();
             return pieces.Count;
@@ -189,6 +198,7 @@ namespace Glasswright.Core.Bench.Table
         {
             var pieces = PiecesIn(pile);
             if (pieces.Count == 0) return 0;
+            _table.History.Remember(pieces, TableHistory.SpreadHere);
             var zones = _table.CameraZones(camera);
             double2 center;
             if (zones.Count > 0)
@@ -215,6 +225,7 @@ namespace Glasswright.Core.Bench.Table
         public int Delete(TablePile pile, TableCamera camera)
         {
             var pieces = PiecesIn(pile);
+            _table.History.Remember(pieces, TableHistory.DeletePile);
             _piles.Remove(pile);
             pile.Mat = null;
             ReturnPieces(pieces, camera);
@@ -228,7 +239,9 @@ namespace Glasswright.Core.Bench.Table
         public bool Merge(TablePile from, TablePile into)
         {
             if (from == into || !_piles.Contains(from) || !_piles.Contains(into)) return false;
-            foreach (var p in PiecesIn(from).Concat(PiecesOnMat(from)).ToList()) Store(p, into);
+            var pieces = PiecesIn(from).Concat(PiecesOnMat(from)).ToList();
+            _table.History.Remember(pieces, TableHistory.Merge);
+            foreach (var p in pieces) Store(p, into);
             _piles.Remove(from);
             return true;
         }
@@ -243,6 +256,24 @@ namespace Glasswright.Core.Bench.Table
             if (n.Length > NameLength) n = n.Substring(0, NameLength);
             pile.Name = n.Length > 0 ? n : null;
             pile.Auto = false;
+        }
+
+        /// <summary>
+        /// D11 · uma cópia dos montes, com o tapete de cada um, e a contagem dos criados, para o desfazer (HTML: lembrar,
+        /// montes.map com tapete copiado e _nMonte).
+        /// </summary>
+        internal (List<TablePile> piles, int created) Save() =>
+            (_piles.Select(p => new TablePile(p.Id, p.Base, p.Swatch, p.Pattern)
+            {
+                Name = p.Name, Auto = p.Auto, Mat = p.Mat, HandleLabelWidth = p.HandleLabelWidth,
+            }).ToList(), _created);
+
+        /// <summary>D11 · volta aos montes guardados por <see cref="Save"/> (HTML: desfazer, montes e _nMonte).</summary>
+        internal void Restore(List<TablePile> piles, int created)
+        {
+            _piles.Clear();
+            _piles.AddRange(piles);
+            _created = created;
         }
 
         /// <summary>Troca a cor da amostra (HTML: pintar).</summary>

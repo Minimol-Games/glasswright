@@ -1,0 +1,164 @@
+using System;
+using System.Globalization;
+using Glasswright.Core.Bench.Tools;
+using Glasswright.Framework.Bench;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
+using UnityEngine.Localization.Tables;
+using UnityEngine.UIElements;
+
+namespace Glasswright.UI.Bench
+{
+    /// <summary>
+    /// E08 · o cartão de ferramenta nova por cima da mesa (HTML: GWL8 SCR.cartao): véu, o papel de 1040 px no palco de
+    /// 1600 × 900, o carimbo "Ferramenta nova", a moldura de "Como funciona", de onde vem, o nome, "Para que serve",
+    /// "Como se usa" com as teclas, o bilhete da Ada, a nota da prateleira e o "Entendi". Os textos vêm da tabela UI
+    /// (bench.card.*). O "Entendi" vem do botão, do Enter, do Espaço, do Esc e do A ou B do gamepad
+    /// (HTML: act e key); quem decide se já vale é a bancada.
+    /// </summary>
+    public sealed class ToolCardView : MonoBehaviour, IToolCardScreen
+    {
+        private const string HiddenClass = "gw-cartao-escondido";
+        private const string WaitClass = "cartao__ok--espera";
+
+        [SerializeField] private UIDocument _document;
+
+        [Tooltip("A tabela dos textos (UI): bench.card.*.")]
+        [SerializeField] private LocalizedStringTable _texts;
+
+        private VisualElement _root;
+        private VisualElement _stage;
+        private Button _ok;
+        private StringTable _table;
+        private ToolCard _card;
+
+        /// <inheritdoc />
+        public event Action Confirmed;
+
+        /// <summary>O cartão está à vista (para os testes).</summary>
+        internal bool Shown => _card != null && _root != null && !_root.ClassListContains(HiddenClass);
+
+        /// <summary>O "Entendi" já tem cor cheia (para os testes).</summary>
+        internal bool Ready => _ok != null && !_ok.ClassListContains(WaitClass);
+
+        /// <summary>O texto de um elemento do cartão (para os testes); null escondido.</summary>
+        internal string TextOf(string name)
+        {
+            var e = _root?.Q(name);
+            for (var a = e; a != null; a = a.parent)
+                if (a.ClassListContains(HiddenClass)) return null;
+            return e is TextElement t ? t.text : null;
+        }
+
+        /// <inheritdoc />
+        public void Show(ToolCard card)
+        {
+            if (card == _card) return;
+            _card = card;
+            SetReady(false);
+            Refresh();
+        }
+
+        /// <inheritdoc />
+        public void SetReady(bool ready) => _ok?.EnableInClassList(WaitClass, !ready);
+
+        private void OnEnable()
+        {
+            _root = _document != null ? _document.rootVisualElement?.Q("card-root") : null;
+            if (_root == null) return;
+            _stage = _root.Q("card-stage");
+            _ok = _root.Q<Button>("card-ok");
+            _ok.clicked += OnOk;
+            _root.RegisterCallback<GeometryChangedEvent>(_ => Fit());
+            _texts.TableChanged += OnTable;
+            Refresh();
+        }
+
+        private void OnDisable()
+        {
+            if (_ok != null) _ok.clicked -= OnOk;
+            _texts.TableChanged -= OnTable;
+        }
+
+        private void OnTable(StringTable table)
+        {
+            _table = table;
+            Refresh();
+        }
+
+        // HTML: SCR.cartao.key, Enter, Espaço e Esc; o A e o B do gamepad fazem o mesmo.
+        private void Update()
+        {
+            if (!Shown) return;
+            var k = Keyboard.current;
+            var pad = Gamepad.current;
+            var pressed = k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame ||
+                                        k.spaceKey.wasPressedThisFrame || k.escapeKey.wasPressedThisFrame)
+                          || pad != null && (pad.buttonSouth.wasPressedThisFrame || pad.buttonEast.wasPressedThisFrame);
+            if (pressed) Confirmed?.Invoke();
+        }
+
+        private void OnOk() => Confirmed?.Invoke();
+
+        private void Refresh()
+        {
+            if (_root == null) return;
+            _root.EnableInClassList(HiddenClass, _card == null);
+            if (_card == null) return;
+            var id = _card.Id;
+            Set("card-stamp", Upper(Text("bench.card.stamp")));
+            Set("card-demo-label", Upper(Text("bench.card.demo")));
+            Set("card-from", Upper(Text(_card.Store ? "bench.card.from.store" : "bench.card.from.kit")));
+            Set("card-name", Text($"bench.card.{id}.name"));
+            Set("card-for", Upper(Text("bench.card.for")));
+            Set("card-does", Text($"bench.card.{id}.does"));
+            Set("card-use", Upper(Text("bench.card.use")));
+            // HTML: "Tecla " + KEY(tecla) + (tecla2 ? " e " + KEY(tecla2) : "") + " " + como + ".".
+            var key = _card.Key != null;
+            Set("card-key-word", key ? Text("bench.card.key").TrimEnd() : null);
+            Set("card-key", _card.Key);
+            Set("card-and", _card.Key2 != null ? Text("bench.card.and").Trim() : null);
+            Set("card-key2", _card.Key2);
+            Set("card-how", Text($"bench.card.{id}.how") + ".");
+            Set("card-ada", $"“{Text($"bench.card.{id}.ada")}” — A.");
+            Set("card-later", Text("bench.card.later"));
+            Set("card-ok-key", "Enter");
+            Set("card-ok-text", Text("bench.card.ok"));
+        }
+
+        private void Set(string name, string text)
+        {
+            var l = _root.Q<Label>(name);
+            if (l == null) return;
+            l.text = text ?? "";
+            l.EnableInClassList(HiddenClass, text == null);
+        }
+
+        // HTML: text-transform: uppercase, que o USS não tem.
+        private static string Upper(string s)
+        {
+            var locale = LocalizationSettings.SelectedLocale;
+            var culture = locale != null ? locale.Identifier.CultureInfo : null;
+            return s.ToUpper(culture ?? CultureInfo.InvariantCulture);
+        }
+
+        private string Text(string key)
+        {
+            var entry = _table?.GetEntry(key);
+            return entry == null ? key : entry.GetLocalizedString();
+        }
+
+        // O palco de papel de 1600 × 900 no centro do painel, na maior escala que cabe (HTML: GWL8, E01).
+        private void Fit()
+        {
+            var size = _root.layout.size;
+            if (size.x <= 0 || size.y <= 0) return;
+            var s = Mathf.Min(size.x / 1600f, size.y / 900f);
+            _stage.style.scale = new Scale(new Vector3(s, s, 1));
+            _stage.style.left = (size.x - 1600 * s) / 2;
+            _stage.style.top = (size.y - 900 * s) / 2;
+        }
+    }
+}

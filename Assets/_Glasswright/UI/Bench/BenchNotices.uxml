@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchNotices.uss" />
+    <ui:VisualElement name="avisos-root" class="gw-avisos-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="avisos-stage" class="gw-avisos-palco" picking-mode="Ignore">
+            <ui:VisualElement name="camada-avisos" class="gw-camada-avisos" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

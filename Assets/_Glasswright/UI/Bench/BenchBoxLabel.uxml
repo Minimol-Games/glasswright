@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchBoxLabel.uss" />
+    <ui:VisualElement name="caixa-root" class="gw-caixa-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="caixa-stage" class="gw-caixa-palco" picking-mode="Ignore">
+            <ui:Label name="caixa-label" class="gw-caixa-rotulo gw-caixa-escondido" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

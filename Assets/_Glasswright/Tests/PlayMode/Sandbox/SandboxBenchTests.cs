@@ -598,6 +598,15 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             Assert.AreEqual(("Leve o ferro até a junção que pisca.", (string)null), overlay.NoteText, "o primeiro bilhete");
 
+            // E08 · HTML: prim && gwFerrCard("ferro"): o cartão do ferro abre na primeira solda e segura a mesa até o
+            // "Entendi".
+            var card = Object.FindAnyObjectByType<ToolCardView>();
+            Assert.IsTrue(card.Shown, "o cartão do ferro");
+            Assert.AreEqual("Ferro de solda", card.TextOf("card-name"));
+            yield return new WaitForSeconds(.7f);
+            yield return Tap(_keyboard.enterKey);
+            Assert.IsFalse(card.Shown);
+
             var cam = _rig.Model;
             cam.FocusBoard(true);
             var key = solder.Plan.Keys[0];

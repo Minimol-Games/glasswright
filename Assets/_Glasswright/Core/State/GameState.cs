@@ -43,11 +43,29 @@ namespace Glasswright.Core.State
         /// </summary>
         public Dictionary<string, ToolIntroRecord> ToolIntros { get; } = new Dictionary<string, ToolIntroRecord>();
 
+        /// <summary>E08 · os cartões de ferramenta nova já vistos, por id do HTML (de.ferrCard).</summary>
+        public HashSet<string> ToolCardsSeen { get; } = new HashSet<string>();
+
         /// <summary>D10 · o tutorial de 3 peças do "só montar" já acabou (f.s.flags.ftue.ferr._tut).</summary>
         public bool ToolTutorialDone { get; set; }
 
         /// <summary>D10 · o objetivo do tutorial de 3 peças já sumiu na primeira peça (f.s.flags.objetivoVisto).</summary>
         public bool ObjectiveSeen { get; set; }
+
+        /// <summary>D11 · os recordes de tempo, pela chave "vitral|corte|peças" (f.s.recordes).</summary>
+        public Dictionary<string, TimeRecord> Records { get; } = new Dictionary<string, TimeRecord>();
+
+        /// <summary>D11 · os selos de latão do Desafio, por id do vitral (f.s.selos).</summary>
+        public Dictionary<string, SealRecord> Seals { get; } = new Dictionary<string, SealRecord>();
+
+        /// <summary>D11 · o relógio da mesa está escondido (f.s.flags.relogioOculto).</summary>
+        public bool ClockHidden { get; set; }
+
+        /// <summary>D11 · os segredos achados, por id do vitral (f.s.segredos).</summary>
+        public Dictionary<string, SecretRecord> Secrets { get; } = new Dictionary<string, SecretRecord>();
+
+        /// <summary>D11 · a dica do segredo já apareceu uma vez (f.s.flags.dicaSegredo).</summary>
+        public bool SecretHintShown { get; set; }
 
         /// <summary>
         /// D10 · gestos que o jogador já fez com a mão do gesto acesa ou depois dela: a mão não ensina mais, nomes do HTML

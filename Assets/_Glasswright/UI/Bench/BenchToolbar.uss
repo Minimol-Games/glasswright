@@ -504,3 +504,129 @@
     rotate: -2deg;
     background-color: rgba(236, 222, 186, .78);
 }
+
+/* D10 · HTML: .t06-ferr button.nova (a regra que vale por último): borda de 2 px #A23B2A e o ponto de 10 px no
+   canto (o ::after vira um elemento). */
+.t06-ferr__botao--nova {
+    border-width: 2px;
+    border-color: #A23B2A;
+}
+
+.t06-ferr__ponto {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-color: #A23B2A;
+    border-width: 2px;
+    border-color: #FBF4E0;
+}
+
+/* D10 · HTML: .ada-tag com .ftxA-lado, o bilhete da Ada ao lado do botão: papel, 320 px, Caveat 500 24 px, -1,5°,
+   o fio de 40 px saindo pela esquerda e a assinatura "— A." à direita (a sombra do HTML fica de fora). */
+.ada-tag {
+    position: absolute;
+    width: 320px;
+    padding: 14px 18px 12px 18px;
+    background-color: #F1E6CC;
+    border-width: 1px;
+    border-color: rgba(74, 53, 36, 0.18);
+    border-top-left-radius: 3px;
+    border-top-right-radius: 3px;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 6px;
+    rotate: -1.5deg;
+    transform-origin: -30px 30px;
+    align-items: flex-start;
+}
+
+/* HTML: .t06 .ada-tag.ftxA-transparente, com o ponteiro em cima. */
+.ada-tag--transparente {
+    opacity: 0.22;
+}
+
+.ada-tag__fio {
+    position: absolute;
+    left: -38px;
+    top: 30px;
+    width: 40px;
+    height: 2px;
+    background-color: #B89A6A;
+    rotate: -6deg;
+    transform-origin: 100% 50%;
+}
+
+.ada-tag__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    color: #2B1C11;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.ada-tag__tecla {
+    margin: 6px 0 0 0;
+    padding: 1px 8px;
+    border-width: 1.5px;
+    border-color: rgba(74, 53, 36, 0.5);
+    border-radius: 5px;
+    font-size: 18px;
+    letter-spacing: 0.72px; /* HTML: .04em a 18 px */
+    color: #2B1C11;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.ada-tag__ass {
+    align-self: flex-end;
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 22px;
+    opacity: 0.85;
+    color: #2B1C11;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+/* D10 · HTML: .t06-objetivo com .ftxA-preso e o papel do A-16: centrado, 100 px do topo, até 760 px, Georgia 600
+   20 px, -0,5°. Georgia → Cormorant Garamond. */
+.t06-objetivo-linha {
+    position: absolute;
+    top: 100px;
+    left: 0;
+    width: 1920px;
+    align-items: center;
+}
+
+.t06-objetivo {
+    max-width: 760px;
+    padding: 14px 24px;
+    background-color: #F1E6CE;
+    border-width: 1px;
+    border-color: #C9B386;
+    border-radius: 4px;
+    rotate: -0.5deg;
+    font-size: 20px;
+    color: #2B1C11;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* D10 · HTML: .ftx-flutua, o "Isso.": Caveat 600 40 px na cor da luz, centrado no ponto (a sombra do texto e a
+   subida ficam de fora). */
+.ftx-flutua {
+    position: absolute;
+    width: 400px;
+    height: 60px;
+    margin: -30px 0 0 -200px;
+    padding: 0;
+    font-size: 40px;
+    color: #FFF3D6;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-text-outline-width: 0.4px;
+    -unity-text-outline-color: rgba(0, 0, 0, 0.65);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}

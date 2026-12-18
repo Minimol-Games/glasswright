@@ -1541,6 +1541,690 @@ MonoBehaviour:
     m_Localized: Dispatch wall
     m_Metadata:
       m_Items: []
+  - m_Id: 5476990358290432
+    m_Localized: "The drawing stays in view. Looking at the cartoon isn\u2019t cheating; it\u2019s method."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176512
+    m_Localized: This button shows only the edge pieces. Fence the drawing in and you know where it lives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176513
+    m_Localized: Dirty glass hides its colour. A dry cloth, short strokes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176514
+    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176515
+    m_Localized: A crowded table tires the eyes. Spread to see, gather to tidy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176516
+    m_Localized: Along the lead, each glass is one piece; its shape tells you where it lives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176517
+    m_Localized: 'Sort before your eyes tire: the long ones, the round ones, the pointed ones.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176518
+    m_Localized: 'Suggested piles: the table sorts for you. No shame in it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176519
+    m_Localized: It sorts the glass by colour, shade by shade.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176520
+    m_Localized: "The loupe brings close what a tired eye can\u2019t separate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176521
+    m_Localized: "Lost a piece? The table\u2019s light points to where it is."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176522
+    m_Localized: "\u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176523
+    m_Localized: Key {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176524
+    m_Localized: "That\u2019s it."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5476990442176525
+    m_Localized: Drag the pieces into the frame. The right piece snaps in by itself when it gets close to its spot.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224746590208
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281984
+    m_Localized: The finished design of the window, on a card in the corner of the table. Hide it when you want to assemble from memory, and bring it back when you need it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281985
+    m_Localized: "Keep the design always in view. Looking at the card isn\u2019t cheating, it\u2019s craft."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281986
+    m_Localized: shows and hides the design
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281987
+    m_Localized: Edge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281988
+    m_Localized: "Keeps only the window\u2019s edge pieces lit. The others stay dimmed until you switch it off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281989
+    m_Localized: Start with the edge. Whoever frames the design already knows where it lives.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281990
+    m_Localized: or the Edge button, left of the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281991
+    m_Localized: Cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281992
+    m_Localized: The glass comes from the rack dusty. Clean each piece before assembling, and the colour appears.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281993
+    m_Localized: Dirty glass hides the colour. Wipe it with a dry cloth, in short strokes, and it comes back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281994
+    m_Localized: Hold the mouse button and rub the glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281995
+    m_Localized: Soft cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281996
+    m_Localized: One wipe cleans the whole tray.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281997
+    m_Localized: "If I were you, I\u2019d buy this one first. Cleaning was never the pretty part of the trade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281998
+    m_Localized: "It\u2019s already in hand: when cleaning, hold and wipe once"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826281999
+    m_Localized: Spread and Gather
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282000
+    m_Localized: Spread lays the loose pieces out on the table, none covering another. Gather collects them all into one pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282001
+    m_Localized: A crowded table tires the eyes. Spread to see, gather to tidy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282002
+    m_Localized: or the Spread and Gather buttons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282003
+    m_Localized: Lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282004
+    m_Localized: Highlights only the pieces with a lot of lead, which give the design its structure. Press again to see them all.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282005
+    m_Localized: The pieces with a lot of lead give the structure. Start with them when the design confuses the eye.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282006
+    m_Localized: or the Lead button, left of the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282007
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282008
+    m_Localized: 'Opens the piles beside the table, to sort the pieces your way: by colour, by shape, however you like.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282009
+    m_Localized: 'Sort before your eyes tire: the long ones, the round ones, the pointed ones.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282010
+    m_Localized: Then drag the pieces to a pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282011
+    m_Localized: Suggest piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282012
+    m_Localized: "With Mr Hale\u2019s trays, the table sorts the pieces for you: rubis \xB7 \xE2mbares \xB7 verdes \xB7 azuis \xB7 claros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282013
+    m_Localized: Let the table suggest the piles. Accepting help never spoiled a window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282014
+    m_Localized: "Open the Piles and choose \u201CSuggest piles\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282015
+    m_Localized: Suggest piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282016
+    m_Localized: "With Mr Hale\u2019s trays, the table sorts the pieces for you: corners, edges and middle."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282017
+    m_Localized: Start with the corners, then go to the edges. The middle ends up sorting itself out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282018
+    m_Localized: "Open the Piles and choose \u201CSuggest piles\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282019
+    m_Localized: Piles by colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282020
+    m_Localized: "Suggests piles by the window\u2019s colours, each tone with its name."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282021
+    m_Localized: When the colours get jumbled, sort them tone by tone. The table will thank you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282022
+    m_Localized: "Open the Piles and choose \u201CSuggest piles\u2026\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282023
+    m_Localized: Loupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282024
+    m_Localized: "Magnifies what\u2019s under it, without moving the table."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282025
+    m_Localized: "It\u2019s for the tiny pieces. And for finding what I hide in the windows."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282026
+    m_Localized: and move the mouse to the piece. Press again to put it away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282027
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282028
+    m_Localized: 'Pick up a piece and ask the table: it shows the quarter, then the ninth, then the exact spot.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282029
+    m_Localized: "That\u2019s not cheating, no. My master called it \u201Casking the table\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282030
+    m_Localized: with the piece in hand. Each press narrows it down
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282031
+    m_Localized: Soldering iron
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282032
+    m_Localized: Solders the lead joints and holds the window together. Each joint gets a dot of tin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282033
+    m_Localized: Hot iron, calm hand. Hold on the joint and only let go when the needle enters the golden band.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282034
+    m_Localized: Hold the mouse button on the joint and let go in the golden band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282035
+    m_Localized: New tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282036
+    m_Localized: How it works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282037
+    m_Localized: From the Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282038
+    m_Localized: "From Ada\u2019s kit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282039
+    m_Localized: "What it\u2019s for"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282040
+    m_Localized: How to use it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282041
+    m_Localized: 'Key '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282042
+    m_Localized: "To review later: Ada\u2019s Tools, on the workshop shelf."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282043
+    m_Localized: Got it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5483224826282044
+    m_Localized: ' e '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314721685504
+    m_Localized: Spread undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182976
+    m_Localized: Gather undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182977
+    m_Localized: Move undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182978
+    m_Localized: 'Suggestions undone: the pieces are back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182979
+    m_Localized: The piece left the pile again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182980
+    m_Localized: The piece went back to its pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182981
+    m_Localized: New pile undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182982
+    m_Localized: The pieces went back to the pile.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182983
+    m_Localized: The pieces went back to their piles.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182984
+    m_Localized: The pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182985
+    m_Localized: The pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182986
+    m_Localized: The pile is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182987
+    m_Localized: The two piles are apart again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182988
+    m_Localized: 'Mat undone: the pieces went back.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182989
+    m_Localized: The mat went back to where it was.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182990
+    m_Localized: The mat pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182991
+    m_Localized: The mat pieces went back to where they were.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182992
+    m_Localized: The mat is back on the table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182993
+    m_Localized: The mat is back.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182994
+    m_Localized: Undone.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182995
+    m_Localized: Nothing to undo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5499314797182996
+    m_Localized: Undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391580315648
+    m_Localized: Lucy's cat, asleep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813120
+    m_Localized: Davy's ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813121
+    m_Localized: the teacher's glasses
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813122
+    m_Localized: the key to the manor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813123
+    m_Localized: the chapel bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813124
+    m_Localized: a theater mask
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813125
+    m_Localized: a ladybug in the leaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813126
+    m_Localized: the bakery cat's paw prints
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813127
+    m_Localized: a fish by the lighthouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813128
+    m_Localized: the mark of whoever made the rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813129
+    m_Localized: Cecily's paintbrush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813130
+    m_Localized: the first train
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813131
+    m_Localized: 'A secret in the glass: {0}. It''s in the album now.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813132
+    m_Localized: 'That glass glinted differently. Take a closer look: hold {0} over it.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813133
+    m_Localized: 'That glass glinted differently. Take a closer look: hold {0} over it, or use the Magnifier.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5505391655813134
+    m_Localized: Against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689435824128
+    m_Localized: Wheat and sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Localized: Birds on a branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Localized: Owl and moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Localized: Peacock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Localized: Dove and branches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Localized: Art deco fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Localized: Iris and dragonfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Localized: Cakes and cups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Localized: Lighthouse and sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Localized: Rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Localized: Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Localized: Station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Localized: 'Brass seal: {0} assembled on Challenge. It shows in the gallery and the album.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261202018304
+    m_Localized: Window assembled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Localized: '{0} piece'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Localized: '{0} pieces'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Localized: 'Your time: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Localized: no help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Localized: with help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Localized: New record! The previous one was {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Localized: First time for this window, cut and size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Localized: 'Record: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Localized: 'Record: {0} (no help)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Localized: This window has the brass Challenge seal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Localized: Back to the free table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Localized: Along the lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Localized: Frame first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620314570752
+    m_Localized: Free mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873920
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873921
+    m_Localized: '{0} already in place'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873922
+    m_Localized: Time
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873923
+    m_Localized: Show the clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873924
+    m_Localized: Hide the clock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701347196928
+    m_Localized: Clean
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917184
+    m_Localized: Open the box
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917185
+    m_Localized: Assemble
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917186
+    m_Localized: Solder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917187
+    m_Localized: Polish
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917188
+    m_Localized: lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917189
+    m_Localized: glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5705701405917190
+    m_Localized: ring {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711649973370880
+    m_Localized: Cleaning tray
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256960
+    m_Localized: Clean pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256961
+    m_Localized: Clean all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5711650057256962
+    m_Localized: Assemble now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149207465984
+    m_Localized: Drag the pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934976
+    m_Localized: Pause and leave the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934977
+    m_Localized: Show or hide the drawing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934978
+    m_Localized: Pick up and drop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934979
+    m_Localized: Rotate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5716149303934980
+    m_Localized: Piles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5721875564888064
+    m_Localized: 'Cloth first: hold and wipe over the dirty pieces.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5725507903455232
+    m_Localized: "{0} \xB7 right button"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5739528446705664
+    m_Localized: GLASS
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchHints.uss" />
+    <ui:VisualElement name="dicas-root" class="gw-dicas-raiz gw-dicas-escondido" picking-mode="Ignore">
+        <ui:VisualElement name="dicas-stage" class="gw-dicas-palco" picking-mode="Ignore">
+            <ui:VisualElement class="gw-dicas-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="dicas-bar" class="gw-dicas" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

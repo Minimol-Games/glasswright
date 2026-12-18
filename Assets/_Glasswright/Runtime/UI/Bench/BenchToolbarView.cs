@@ -28,6 +28,9 @@ namespace Glasswright.UI.Bench
         private const string PadHoverClass = "t06-ferr__botao--gp";
         private const string LockedClass = "gw103-tranc";
         private const float TipRight = 12, TipDown = 18; // HTML: X1, à direita + 12 e abaixo + 18 do botão
+        private const string NewClass = "t06-ferr__botao--nova";
+        private const string SeeThroughClass = "ada-tag--transparente";
+        private const float NoteRight = 48, NoteUp = 4; // HTML: ftxA_posTag, x = direita + 48, y = topo − 4
 
         [SerializeField] private UIDocument _document;
 
@@ -68,6 +71,13 @@ namespace Glasswright.UI.Bench
         private Image _refArt;
         private readonly ReferenceCard _refShown = new ReferenceCard();
         private bool _refTexts;
+        private VisualElement _ada, _objectiveRow;
+        private Label _adaText, _adaKey, _adaSign, _objective, _float;
+        private AdaNote _note;
+        private readonly HashSet<BenchTool> _new = new HashSet<BenchTool>();
+        private bool _objectiveOn;
+        private string _floatKey;
+        private float _floatLeft;
 
         // HTML: .gw-refcanto.clara .qd, borda 2,5 px dashed rgba(58,36,19,,55), raio 5 (a madeira é clara: gwRCcor).
         private static readonly Color RefFrameColor = new Color(58 / 255f, 36 / 255f, 19 / 255f, .55f);
@@ -145,6 +155,13 @@ namespace Glasswright.UI.Bench
             {
                 if (e.target == _kitPanel) CloseKit();
             });
+            _ada = _root.Q("tools-ada");
+            _adaText = _root.Q<Label>("tools-ada-text");
+            _adaKey = _root.Q<Label>("tools-ada-key");
+            _adaSign = _root.Q<Label>("tools-ada-sign");
+            _objectiveRow = _root.Q("tools-objective-row");
+            _objective = _root.Q<Label>("tools-objective");
+            _float = _root.Q<Label>("tools-float");
             _root.RegisterCallback<GeometryChangedEvent>(_ => Fit());
             _texts.TableChanged += OnTable;
         }
@@ -171,6 +188,119 @@ namespace Glasswright.UI.Bench
             Rebuild();
             RefreshSelection();
             RefreshReference();
+            RefreshNote();
+            RefreshObjective();
+        }
+
+        /// <inheritdoc />
+        public void SetAdaNote(AdaNote note)
+        {
+            if (note == _note) return;
+            _note = note;
+            RefreshNote();
+        }
+
+        /// <inheritdoc />
+        public void SetNewTools(IReadOnlyCollection<BenchTool> tools)
+        {
+            if (tools != null && _new.SetEquals(tools) || tools == null && _new.Count == 0) return;
+            _new.Clear();
+            if (tools != null) _new.UnionWith(tools);
+            RefreshNew();
+        }
+
+        /// <inheritdoc />
+        public void SetObjective(bool shown)
+        {
+            if (shown == _objectiveOn) return;
+            _objectiveOn = shown;
+            RefreshObjective();
+        }
+
+        /// <inheritdoc />
+        public void Float(string key, Vector2 point, float seconds)
+        {
+            if (_float == null) return;
+            _floatKey = key;
+            _floatLeft = seconds;
+            _float.style.left = point.x;
+            _float.style.top = point.y;
+            _float.text = Text(key);
+            _float.RemoveFromClassList(Hidden);
+        }
+
+        /// <summary>Para os testes: o texto do bilhete da Ada à vista, ou null.</summary>
+        public string AdaNoteText => _ada == null || _ada.ClassListContains(Hidden) ? null : _adaText.text;
+
+        /// <summary>Para os testes: a tecla no bilhete da Ada, ou null.</summary>
+        public string AdaNoteKey =>
+            AdaNoteText == null || _adaKey.ClassListContains(Hidden) ? null : _adaKey.text;
+
+        /// <summary>Para os testes: o objetivo à vista, ou null.</summary>
+        public string ObjectiveText =>
+            _objectiveRow == null || _objectiveRow.ClassListContains(Hidden) ? null : _objective.text;
+
+        /// <summary>Para os testes: o texto flutuante à vista, ou null.</summary>
+        public string FloatText => _float == null || _float.ClassListContains(Hidden) ? null : _float.text;
+
+        /// <summary>Para os testes: o botão está destacado como novo.</summary>
+        public bool IsNew(BenchTool tool) => _buttons.TryGetValue(tool, out var b) && b.ClassListContains(NewClass);
+
+        // HTML: ftx_tag(ftx_t("ada." + id), {tecla: ftx_t("tecla", k10)}) e ftxA_posTag.
+        private void RefreshNote()
+        {
+            if (_ada == null) return;
+            var on = _note != null && _table != null;
+            _ada.EnableInClassList(Hidden, !on);
+            if (!on) return;
+            _adaText.text = Text($"bench.ada.{_note.Id}");
+            _adaSign.text = Text("bench.ada.sign");
+            var keys = string.Join(" · ", _note.Keys.Select(KeyOf).Where(k => !string.IsNullOrEmpty(k)));
+            _adaKey.text = keys.Length > 0 ? Text("bench.ada.key", keys) : "";
+            _adaKey.EnableInClassList(Hidden, keys.Length == 0);
+            PlaceNote();
+        }
+
+        private void PlaceNote()
+        {
+            if (_note == null || _ada == null) return;
+            var at = _note.Point;
+            if (_note.Button is BenchTool tool)
+            {
+                // HTML: sem o botão na tela, o bilhete fica onde estava.
+                if (!_buttons.TryGetValue(tool, out var b) || b.panel == null || float.IsNaN(b.layout.width)) return;
+                var r = b.ChangeCoordinatesTo(_stage, new Rect(Vector2.zero, b.layout.size));
+                at = new Vector2(r.xMax + NoteRight, r.yMin - NoteUp);
+            }
+            _ada.style.left = Mathf.Round(at.x);
+            _ada.style.top = Mathf.Round(at.y);
+        }
+
+        // HTML: a classe nova e o ponto vermelho no canto.
+        private void RefreshNew()
+        {
+            foreach (var kv in _buttons)
+            {
+                var on = _new.Contains(kv.Key);
+                kv.Value.EnableInClassList(NewClass, on);
+                var dot = kv.Value.Q(className: "t06-ferr__ponto");
+                if (on && dot == null)
+                {
+                    dot = new VisualElement { pickingMode = PickingMode.Ignore };
+                    dot.AddToClassList("t06-ferr__ponto");
+                    kv.Value.Add(dot);
+                }
+                else if (!on) dot?.RemoveFromHierarchy();
+            }
+        }
+
+        // HTML: X4.textContent = p.t06.objetivo com ftxA-preso.
+        private void RefreshObjective()
+        {
+            if (_objectiveRow == null) return;
+            var on = _objectiveOn && _table != null;
+            _objectiveRow.EnableInClassList(Hidden, !on);
+            if (on) _objective.text = Text("bench.objective");
         }
 
         private void OnRefLabel() => ToolClicked?.Invoke(BenchTool.Reference);
@@ -443,6 +573,23 @@ namespace Glasswright.UI.Bench
         private void Update()
         {
             if (_root?.panel == null) return;
+            if (_floatKey != null)
+            {
+                _floatLeft -= Time.unscaledDeltaTime;
+                if (_floatLeft <= 0)
+                {
+                    _floatKey = null;
+                    _float.AddToClassList(Hidden);
+                }
+            }
+            if (_note != null)
+            {
+                PlaceNote();
+                // HTML: ftxA_mouseEm, o bilhete fica quase transparente com o ponteiro em cima.
+                var m = Mouse.current;
+                var over = m != null && _ada.worldBound.Contains(ToPanel(m.position.ReadValue()));
+                _ada.EnableInClassList(SeeThroughClass, over);
+            }
             if (KitOpen && (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                             Gamepad.current?.buttonEast.wasPressedThisFrame == true))
                 CloseKit();
@@ -533,6 +680,7 @@ namespace Glasswright.UI.Bench
             _kitClose.text = Text("bench.tools.kit.close");
             FillKit();
             _filterShown = (TableFilter)(-1);
+            RefreshNew();
         }
 
         private Button ToolButton(BenchTool tool, string label)

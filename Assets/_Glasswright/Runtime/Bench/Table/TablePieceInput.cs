@@ -86,6 +86,7 @@ namespace Glasswright.Bench.Table
 
         [Tooltip("N: novo monte com a seleção, ou com a peça sob o ponteiro.")]
         [SerializeField] private InputActionReference _newPile;
+        [SerializeField] private InputActionReference _undo;
 
         [Header("D08 · localizador (HTML: k2, F10)")]
         [Tooltip("F: localiza a peça na mão, ou a última sob o ponteiro.")]
@@ -153,6 +154,19 @@ namespace Glasswright.Bench.Table
         /// <summary>Alguma peça mudou de lugar, de giro, de face ou de ordem (para redesenhar as soltas).</summary>
         public event Action Changed;
 
+        /// <summary>
+        /// D11 · um desfazer pedido: o nome do passo desfeito (HTML: o nome do lembrar), ou null quando o Ctrl+Z não
+        /// tinha o que desfazer (HTML: d2(desfeito.nada)).
+        /// </summary>
+        public event Action<string> Undone;
+
+        /// <summary>
+        /// D10 · o jogador usou uma ferramenta, com o id do HTML (<see cref="ToolIntro"/>): o botão da barra, a tecla, o
+        /// "Novo monte" pela tecla e as sugestões dos montes (HTML: ftxA_usou nos cliques, nas teclas, no novo_monte e
+        /// no uso "sugerir").
+        /// </summary>
+        public event Action<string> ToolUsed;
+
         /// <summary>A mesa que o jogador mexe e a limpeza dela (D03, opcional); null desliga.</summary>
         public void Init(BenchTable table, TableCleaning cleaning = null)
         {
@@ -215,6 +229,11 @@ namespace Glasswright.Bench.Table
         /// <summary>D08 · a peça contra a luz (HTML: P e I).</summary>
         public TableCloseUp CloseUp { get; } = new TableCloseUp();
 
+        /// <summary>D11 · o nome da tecla da peça contra a luz, para a dica do segredo (HTML: S1("contra_luz")).</summary>
+        public string CloseUpKey => _closeUp != null && _closeUp.action != null
+            ? _closeUp.action.GetBindingDisplayString()
+            : null;
+
         /// <summary>D08 · a lupa ligada (HTML: w), pela tecla L e pelo botão; só aparece na montagem.</summary>
         public bool MagnifierOn { get; set; }
 
@@ -229,6 +248,12 @@ namespace Glasswright.Bench.Table
         /// zeram o parado da mão-guia).
         /// </summary>
         public event Action PointerActive;
+
+        /// <summary>
+        /// D11 · uma ajuda que tira o "sem ajuda" do recorde foi usada (HTML: o1): "borda", "lupa" (só ao ligar),
+        /// "localizador" (só ao achar) e "sugestoes" (só com sugestões aplicadas ou a mesa arrumada).
+        /// </summary>
+        public event Action<string> AidUsed;
 
         private double2? _lastPointer;
 
@@ -396,6 +421,7 @@ namespace Glasswright.Bench.Table
             yield return _padPaint;
             yield return _piles;
             yield return _newPile;
+            yield return _undo;
             yield return _locator;
             yield return _magnifier;
             yield return _closeUp;
@@ -712,6 +738,7 @@ namespace Glasswright.Bench.Table
                 {
                     Pile = mat, From = screen, World = world, Members = _table.Piles.PiecesOnMat(mat), ByPad = byPad,
                 };
+                _table.History.Remember(_matDrag.Members, TableHistory.MoveMat); // D11 · HTML: lembrar(B2, "moverTapete")
                 return false;
             }
 
@@ -782,7 +809,11 @@ namespace Glasswright.Bench.Table
             if (!up) return changed;
             _matDrag = null;
             if (d.Moved) _table.Piles.DropMat(d.Pile, d.Members, cam);
-            else Piles?.OpenMatMenu(d.Pile.Id, byPad ? ToVector(_rig.Viewport.ToPixel(at)) : pixel);
+            else
+            {
+                _table.History.Forget(TableHistory.MoveMat); // D11 · HTML: esquecer("moverTapete")
+                Piles?.OpenMatMenu(d.Pile.Id, byPad ? ToVector(_rig.Viewport.ToPixel(at)) : pixel);
+            }
             return true;
         }
 
@@ -821,14 +852,14 @@ namespace Glasswright.Bench.Table
             // D08 · o renomear e o menu do monte ficam com o teclado (HTML: ocupado).
             if (Piles != null && Piles.Busy) return false;
             var changed = false;
-            if (Pressed(_spread)) changed |= Use(BenchTool.Spread, false, cam);
-            if (Pressed(_borderFilter)) changed |= Use(BenchTool.Border, false, cam);
-            if (Pressed(_leadFilter)) changed |= Use(BenchTool.Lead, false, cam);
-            if (Pressed(_gather)) changed |= Use(BenchTool.Gather, false, cam);
-            if (Pressed(_reference)) changed |= Use(BenchTool.Reference, false, cam);
-            if (Pressed(_piles)) changed |= Use(BenchTool.Piles, false, cam);
-            if (Pressed(_locator)) changed |= Use(BenchTool.Locator, false, cam);
-            if (Pressed(_magnifier)) changed |= Use(BenchTool.Magnifier, false, cam);
+            if (Pressed(_spread)) changed |= Key(BenchTool.Spread, cam);
+            if (Pressed(_borderFilter)) changed |= Key(BenchTool.Border, cam);
+            if (Pressed(_leadFilter)) changed |= Key(BenchTool.Lead, cam);
+            if (Pressed(_gather)) changed |= Key(BenchTool.Gather, cam);
+            if (Pressed(_reference)) changed |= Key(BenchTool.Reference, cam);
+            if (Pressed(_piles)) changed |= Key(BenchTool.Piles, cam);
+            if (Pressed(_locator)) changed |= Key(BenchTool.Locator, cam);
+            if (Pressed(_magnifier)) changed |= Key(BenchTool.Magnifier, cam);
             // D08 · HTML: contra_luz no keydown e ys no keyup; W, ou a encaixada sob o ponteiro.
             if (Pressed(_closeUp))
                 CloseUp.Press(_table, HoverPiece, Pointer != null ? cam.ScreenToWorld(Pointer.Value) : (double2?)null,
@@ -836,8 +867,22 @@ namespace Glasswright.Bench.Table
             if (Released(_closeUp)) CloseUp.Release(_toggleHold);
             // HTML: novo_monte, só sem Ctrl (Ctrl+N é do navegador).
             if (Pressed(_newPile) && !(Keyboard.current != null && Keyboard.current.ctrlKey.isPressed))
+            {
+                // D10 · HTML: novo_monte, ftxA_usou("bandejas") só no montar.
+                if (Assembling) ToolUsed?.Invoke(ToolIntro.Piles);
                 changed |= NewPileFromKey(cam);
+            }
+            // D11 · HTML: desfazer, Z só com Ctrl (a ação é o composto Ctrl+Z) e na montagem; sem passo, o aviso
+            // "Nada para desfazer".
+            if (Pressed(_undo) && Assembling) changed |= Undo(true);
             return changed;
+        }
+
+        // D10 · HTML: vs, ftxA_usou na tecla da ferramenta, antes de fazê-la.
+        private bool Key(BenchTool tool, TableCamera cam)
+        {
+            ToolUsed?.Invoke(ToolIntro.IdOf(tool));
+            return Use(tool, false, cam);
         }
 
         /// <summary>
@@ -858,6 +903,7 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public void UseTool(BenchTool tool)
         {
+            if (_table != null) ToolUsed?.Invoke(ToolIntro.IdOf(tool));
             if (_table != null && _rig != null && Use(tool, true, _rig.Model)) Changed?.Invoke();
         }
 
@@ -879,6 +925,7 @@ namespace Glasswright.Bench.Table
                     _table.Respread(cam);
                     return true;
                 case BenchTool.Border when Assembling:
+                    AidUsed?.Invoke(TableTimer.Border);
                     if (button) _table.CycleBorderFilter();
                     else _table.ToggleFilter(TableFilter.Border);
                     return true;
@@ -898,10 +945,12 @@ namespace Glasswright.Bench.Table
                     var piece = _table.Held ?? HoverPiece;
                     if (piece == null || piece.Placed) return false;
                     _table.Locator.Locate(piece);
+                    AidUsed?.Invoke(TableTimer.Locator);
                     return true;
                 case BenchTool.Magnifier when CanMagnify:
                     // HTML: lupa, f.disponivel("lupa") && (w = !w), em qualquer etapa; só desenha na montagem.
                     MagnifierOn = !MagnifierOn;
+                    if (MagnifierOn) AidUsed?.Invoke(TableTimer.Magnifier);
                     return true;
                 case BenchTool.Piles:
                     // HTML: n1, fora da solda.
@@ -926,7 +975,12 @@ namespace Glasswright.Bench.Table
             if (from != null && math.distance(screen, _fromPileAt) <= ReturnDistance || target.Kind == PileDropKind.Rail)
                 piles.ReturnPieces(_table.ReleaseHeld(), cam);
             else if (target.Kind == PileDropKind.Pile && piles.Find(target.PileId) is TablePile pile)
-                piles.StoreIn(_table.ReleaseHeld(), pile);
+            {
+                // D11 · HTML: A6, a peça tirada que volta ao mesmo monte é guardada sem passo, e o "tirar" se esquece.
+                var same = from != null && from == pile.Id;
+                piles.StoreIn(_table.ReleaseHeld(), pile, !same);
+                if (same) _table.History.Forget(TableHistory.Take);
+            }
             else if (target.Kind == PileDropKind.New)
             {
                 piles.Create(_table.ReleaseHeld());
@@ -952,12 +1006,36 @@ namespace Glasswright.Bench.Table
             var world = cam.ScreenToWorld(screen);
             _fromPile = piece.Pile.Id;
             _fromPileAt = screen;
+            _table.History.Remember(new[] { piece }, TableHistory.Take); // D11 · HTML: R2, lembrar([A], "tirar")
             _table.Piles.Take(piece, world);
             _table.Grab(piece, new List<TablePiece> { piece }, world);
             _heldByPad = byPad;
             _timing.NewGrab();
             Changed?.Invoke();
         }
+
+        /// <summary>
+        /// D11 · desfaz o último passo da mesa (HTML: d1, só na montagem): as peças que voltaram saem da seleção e
+        /// <see cref="Undone"/> avisa o nome. Sem passo, só o Ctrl+Z (<paramref name="fromKey"/>) avisa, com null.
+        /// Devolve se desfez.
+        /// </summary>
+        public bool Undo(bool fromKey)
+        {
+            if (_table == null || _rig == null || !Assembling || _table.Held != null) return false;
+            _undone.Clear();
+            var name = _table.History.Undo(_rig.Model, _undone);
+            _selection?.Remove(_undone);
+            if (name == null)
+            {
+                if (fromKey) Undone?.Invoke(null);
+                return false;
+            }
+            Undone?.Invoke(name);
+            Changed?.Invoke();
+            return true;
+        }
+
+        private readonly List<TablePiece> _undone = new List<TablePiece>();
 
         /// <summary>D08 · um pedido do trilho de montes (HTML: os handlers de dr).</summary>
         public void PileCommand(PileCommand command)
@@ -973,6 +1051,9 @@ namespace Glasswright.Bench.Table
                     break;
                 case PileCommandKind.ReturnAll:
                     piles.ReturnAll(cam);
+                    break;
+                case PileCommandKind.Undo:
+                    Undo(false);
                     break;
                 case PileCommandKind.Return when pile != null:
                     piles.Return(pile, cam);
@@ -1024,26 +1105,33 @@ namespace Glasswright.Bench.Table
                     // HTML: a1, o diálogo com o que as ferramentas compradas sabem separar.
                     if (!Assembling || !SuggestByColor && !SuggestByShape || _table.Held != null) return;
                     Suggestions = PileSuggestions.For(_table, SuggestByColor, SuggestByShape);
+                    // D10 · HTML: o uso "sugerir" dos montes, ftxA_usou("sugerir") e ftxA_usou("montesCor").
+                    ToolUsed?.Invoke(ToolIntro.Suggest);
+                    ToolUsed?.Invoke(ToolIntro.PilesByColor);
                     Piles?.ShowSuggestions(Suggestions);
                     break;
                 case PileCommandKind.CreateSuggested:
                     // HTML: U2 com as marcas do diálogo; o trilho aparece na lista.
                     if (Suggestions == null) return;
-                    if (_table.Held == null) piles.ApplySuggestions(Suggestions);
+                    if (_table.Held == null && piles.ApplySuggestions(Suggestions) > 0)
+                        AidUsed?.Invoke(TableTimer.Suggestions); // D11 · HTML: uso("sugerir") → o1("sugestoes")
                     CloseSuggestions();
                     PilesShown = true;
                     break;
                 case PileCommandKind.Tidy:
                     // HTML: T2, só pela cor, de uma vez.
                     if (!Assembling || !SuggestByColor || _table.Held != null) return;
-                    piles.Tidy();
+                    if (piles.Tidy().pieces > 0) AidUsed?.Invoke(TableTimer.Suggestions); // D11 · HTML: uso("arrumar")
                     PilesShown = true;
                     break;
                 case PileCommandKind.ReturnPiece:
                     // HTML: s1, a peça apertada pelo teclado volta à mesa.
                     if (int.TryParse(command.Text, out var i) && i >= 0 && i < _table.Pieces.Count &&
                         _table.Pieces[i].Pile != null && _table.Held == null)
+                    {
+                        _table.History.Remember(new[] { _table.Pieces[i] }, TableHistory.Take); // D11 · HTML: s1
                         piles.ReturnPieces(new[] { _table.Pieces[i] }, cam);
+                    }
                     break;
                 default:
                     return;

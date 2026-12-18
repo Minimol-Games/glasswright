@@ -30,6 +30,17 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void Complete_ClearsTheFilter()
+        {
+            // D05 · HTML: ns, na última peça: v.filtro = null.
+            var t = Table();
+            t.ToggleFilter(TableFilter.Lead);
+            foreach (var p in t.Pieces.ToList()) t.PlaceDirect(p);
+            Assert.IsTrue(t.Complete);
+            Assert.AreEqual(TableFilter.None, t.Filter);
+        }
+
+        [Test]
         public void CycleBorderFilter_NoneBorderCornersNone()
         {
             var t = Table();

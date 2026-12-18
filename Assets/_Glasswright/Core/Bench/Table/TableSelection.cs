@@ -39,6 +39,12 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Esvazia a seleção (HTML: selecao.clear()).</summary>
         public void Clear() => _pieces.Clear();
 
+        /// <summary>D11 · tira estas peças da seleção (HTML: desfazer, selecao.delete).</summary>
+        public void Remove(IEnumerable<TablePiece> pieces)
+        {
+            foreach (var p in pieces) _pieces.Remove(p);
+        }
+
         /// <summary>
         /// Shift ou Ctrl + clique: tira a peça e o bloco dela se ela estava, senão põe (HTML: ftq_alternarSelecao).
         /// </summary>
@@ -123,13 +129,17 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>"Espalhar aqui": o grupo em grade em volta do centro dele (HTML: espalharEm(D, L7(D))).</summary>
         public void SpreadHere()
         {
-            if (_pieces.Count > 0) _table.SpreadAt(_pieces, Center);
+            if (_pieces.Count == 0) return;
+            _table.History.Remember(_pieces, TableHistory.SpreadHere);
+            _table.SpreadAt(_pieces, Center);
         }
 
         /// <summary>"Juntar aqui": o grupo num monte em volta do centro dele (HTML: juntarEm(D, L7(D), 40)).</summary>
         public void GatherHere()
         {
-            if (_pieces.Count > 0) _table.GatherAt(_pieces, Center, GatherRadius);
+            if (_pieces.Count == 0) return;
+            _table.History.Remember(_pieces, TableHistory.GatherHere);
+            _table.GatherAt(_pieces, Center, GatherRadius);
         }
 
         // HTML: o3, o ponto dentro do polígono pela regra par-ímpar.

@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchMap.uss" />
+    <ui:VisualElement name="mapa-root" class="gw-mapa-raiz" picking-mode="Ignore">
+        <ui:VisualElement name="mapa-stage" class="gw-mapa-palco" picking-mode="Ignore">
+            <ui:VisualElement name="mapa-seta" class="ftq-seta gw-escondido" picking-mode="Ignore" />
+            <ui:VisualElement name="mapa" class="ftq-mapa gw-escondido" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

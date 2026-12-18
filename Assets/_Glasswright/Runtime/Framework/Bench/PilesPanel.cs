@@ -25,5 +25,8 @@ namespace Glasswright.Framework.Bench
         /// presetBase === "aconchego").
         /// </summary>
         public bool CanTidy { get; set; }
+
+        /// <summary>D11 · há o que desfazer: o link "Desfazer" aparece na lista (HTML: a.podeDesfazer).</summary>
+        public bool CanUndo { get; set; }
     }
 }
