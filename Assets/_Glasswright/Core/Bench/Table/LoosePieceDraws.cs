@@ -74,11 +74,14 @@ namespace Glasswright.Core.Bench.Table
             var b = piece.Fade; // HTML: _desenharPeca, globalAlpha = b em todos os passos
             // D03 · HTML: _desenharPeca da enc: no alvo, sem giro, verso nem gwRelPeca/cvSolta/gwBrilho; a arte acesa
             // (ftq_imgPeca dá a acesa à enc) ou a apagada, a sujeira e o brilho da recém-limpa.
+            // D04 · HTML: a encaixada que assenta vai do ponto do encaixe ao alvo, girando à volta inteira, e quica
+            // (scale(g, g)); parada, fica no alvo e sem giro.
+            var bounce = piece.Placed ? piece.Bounce : 1;
             if (piece.Placed && !piece.IsLead)
             {
-                into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, 0, false, box, b,
-                    false));
-                AddDirt(into, piece, box, b);
+                into.Add(new LooseDraw(LooseSprite.Front, lit ? LooseArt.Lit : LooseArt.Unlit, pos, angle, false, box, b,
+                    false, default, bounce));
+                AddDirt(into, piece, box, b, pos, angle, bounce);
                 return;
             }
 
@@ -87,7 +90,8 @@ namespace Glasswright.Core.Bench.Table
                 if (piece.Held) AddHeldLead(into, piece, sprite, box, quality);
                 else
                 {
-                    into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
+                    into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false, default,
+                        bounce));
                     // D04 · HTML: ftq_sobrePeca, na tira só o pairar (a tira somada com b · ,07 · pairaT).
                     if (lit && piece.Hover > HoverGlowMin)
                         into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box,

@@ -136,5 +136,11 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>Assentar em curso depois do encaixe, ou null (HTML: settle).</summary>
         public PieceSettle? Settle { get; internal set; }
+
+        /// <summary>D04 · segundos do assentar, negativo no atraso da cascata (HTML: settle.t).</summary>
+        internal double SettleTime { get; set; }
+
+        /// <summary>D04 · o assentar já chegou ao contato, o fim do puxão (HTML: settle.contato).</summary>
+        internal bool SettleContact { get; set; }
     }
 }
