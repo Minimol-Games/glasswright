@@ -524,6 +524,41 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D03 · diferença em que a escala chega ao alvo (HTML: |escalaVis − alvo| &lt; ,005).</summary>
         public const double ScaleSnap = .005;
 
+        /// <summary>D13 · a fração das peças no lugar, com as fixas (HTML: progresso).</summary>
+        public double Progress
+        {
+            get
+            {
+                var placed = 0;
+                foreach (var p in _pieces)
+                    if (p.Placed) placed++;
+                return _pieces.Count == 0 ? 0 : (double)placed / _pieces.Count;
+            }
+        }
+
+        /// <summary>
+        /// D13 · quanto a mesa de luz já acendeu, de 0 a 1: começa apagada, segue o progresso e acende inteira na
+        /// última peça (HTML: luzMesa).
+        /// </summary>
+        public double Light { get; private set; }
+
+        /// <summary>Velocidade com que a luz segue o progresso (HTML: 1 − exp(−dt · 5)).</summary>
+        public const double LightRate = 5;
+
+        /// <summary>A luz a menos disto do progresso encosta nele (HTML: |r − luzMesa| &lt; ,002).</summary>
+        public const double LightSnap = .002;
+
+        /// <summary>
+        /// D13 · avança <paramref name="dt"/> s a luz da mesa rumo ao progresso (HTML: atualizar, luzMesa += (r −
+        /// luzMesa) · (1 − exp(−dt · 5)), direto com movimento reduzido).
+        /// </summary>
+        public void AdvanceLight(double dt)
+        {
+            var r = Progress;
+            Light = _setup.ReducedMotion ? r : Light + (r - Light) * (1 - math.exp(-dt * LightRate));
+            if (math.abs(r - Light) < LightSnap) Light = r;
+        }
+
         /// <summary>
         /// D03 · avança <paramref name="dt"/> s a escala das peças rumo ao alvo (HTML: atualizar, escalaVis += (alvo −
         /// escalaVis) · min(1, dt · 9), direto com movimento reduzido).
@@ -633,8 +668,9 @@ namespace Glasswright.Core.Bench.Table
             {
                 Complete = true;
                 CompleteTime = 0;
-                // D05 · HTML: ns, v.filtro = null.
+                // D05 · HTML: ns, v.filtro = null; gw103_janela, v.luzMesa = 1.
                 Filter = TableFilter.None;
+                Light = 1;
                 Completed?.Invoke();
             }
         }
