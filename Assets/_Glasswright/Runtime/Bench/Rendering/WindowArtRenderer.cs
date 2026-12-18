@@ -344,20 +344,9 @@ namespace Glasswright.Bench.Rendering
                 PieceEffectLayout.ReliefScale(l, boardScale))).ToList();
             sheet = PieceSpriteSheet.Pack(layouts.Select(l => new int2(l.Width, l.Height)).ToList(), EffectSheetWidth,
                 EffectSheetGap);
-            int w = math.max(1, sheet.Size.x), h = math.max(1, sheet.Size.y);
-            var output = NewOutput(w, h, $"PieceEffect_{effect}_{glass.Id}");
-            var msaaDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
-                { msaaSamples = _msaa };
-            var plainDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None);
-            var copy = RenderTexture.GetTemporary(msaaDesc);
-            var a = RenderTexture.GetTemporary(plainDesc);
-            var b = RenderTexture.GetTemporary(plainDesc);
-            foreach (var t in new[] { copy, a, b }) t.Create();
-
             // Cada peça vai para o canvas dela: o sprite em Draw (drawImage com escala), o canvas no slot da folha.
             var meshB = new ArtMeshBuilder();
             var clips = new List<int>();
-            var rects = new List<int>();
             var maps = new List<Vector4>();
             for (var i = 0; i < pieces.Count; i++)
             {
@@ -368,18 +357,69 @@ namespace Glasswright.Bench.Rendering
                 var offset = new double2(slot.x + e.Draw.x, slot.y + e.Draw.y) - new double2(l.X, l.Y) * k * scale;
                 clips.Add(meshB.Add(Triangulator.Triangulate(pieces[i].Polygons
                     .Select(poly => poly.Select(v => v * k * scale + offset).ToArray()).ToArray())));
-                rects.Add(meshB.Add(Rect(slot.x, slot.y, e.Width, e.Height)));
                 maps.Add(new Vector4((float)scale.x, (float)scale.y, (float)offset.x, (float)offset.y));
             }
+            return RenderEffects(front, effect, layouts, sheet, meshB, clips, maps, $"{effect}_{glass.Id}");
+        }
+
+        /// <summary>
+        /// D04 · um efeito (<see cref="PieceEffectLayout"/>) de cada tira de chumbo de <paramref name="lead"/>, numa
+        /// folha (<paramref name="sheet"/>), a partir do sprite da tira (HTML: ct(i.lit) da tira na mão). Quem chama é
+        /// dono da textura.
+        /// </summary>
+        public RenderTexture RenderLeadEffects(LeadStripArt lead, PieceEffect effect, out PieceSpriteSheet sheet)
+        {
+            if (_effect == null) throw new InvalidOperationException("WindowArtStyle sem o shader dos efeitos.");
+            var layouts = lead.Layouts.Select(l => PieceEffectLayout.For(effect, l.PixelWidth, l.PixelHeight,
+                lead.Quality, 0)).ToList();
+            sheet = PieceSpriteSheet.Pack(layouts.Select(l => new int2(l.Width, l.Height)).ToList(), EffectSheetWidth,
+                EffectSheetGap);
+            // O sprite inteiro da tira (transparente fora dela) em Draw, lido do slot dela na folha das tiras.
+            var meshB = new ArtMeshBuilder();
+            var clips = new List<int>();
+            var maps = new List<Vector4>();
+            for (var i = 0; i < layouts.Count; i++)
+            {
+                var src = lead.Slot(i);
+                var e = layouts[i];
+                var slot = sheet.Slots[i];
+                var scale = new double2(e.Draw.z / src.z, e.Draw.w / src.w);
+                var at = new double2(slot.x + e.Draw.x, slot.y + e.Draw.y);
+                var offset = at - src.xy * scale;
+                clips.Add(meshB.Add(Rect(at.x, at.y, e.Draw.z, e.Draw.w)));
+                maps.Add(new Vector4((float)scale.x, (float)scale.y, (float)offset.x, (float)offset.y));
+            }
+            return RenderEffects(lead.Texture, effect, layouts, sheet, meshB, clips, maps, $"{effect}_Lead");
+        }
+
+        // Copia cada sprite (clips, com o mapa canvas → fonte) para o canvas dele na folha, desfoca dentro de cada
+        // canvas e aplica o passo final do efeito.
+        private RenderTexture RenderEffects(RenderTexture front, PieceEffect effect,
+            List<PieceEffectLayout> layouts, PieceSpriteSheet sheet, ArtMeshBuilder meshB, List<int> clips,
+            List<Vector4> maps, string name)
+        {
+            int w = math.max(1, sheet.Size.x), h = math.max(1, sheet.Size.y);
+            var output = NewOutput(w, h, "PieceEffect_" + name);
+            var msaaDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None)
+                { msaaSamples = _msaa };
+            var plainDesc = new RenderTextureDescriptor(w, h, GraphicsFormat.R8G8B8A8_UNorm, GraphicsFormat.None);
+            var copy = RenderTexture.GetTemporary(msaaDesc);
+            var a = RenderTexture.GetTemporary(plainDesc);
+            var b = RenderTexture.GetTemporary(plainDesc);
+            foreach (var t in new[] { copy, a, b }) t.Create();
+
+            var rects = new List<int>();
+            for (var i = 0; i < layouts.Count; i++)
+                rects.Add(meshB.Add(Rect(sheet.Slots[i].x, sheet.Slots[i].y, layouts[i].Width, layouts[i].Height)));
             var meshes = meshB.Build("PieceEffects");
-            var cmd = new CommandBuffer { name = $"PieceEffects {effect} {glass.Id}" };
+            var cmd = new CommandBuffer { name = "PieceEffects " + name };
             try
             {
                 cmd.SetRenderTarget(copy);
                 cmd.ClearRenderTarget(false, true, Color.clear);
                 SetCanvasMatrices(cmd, w, h);
                 SetEffectSource(cmd, front);
-                for (var i = 0; i < pieces.Count; i++)
+                for (var i = 0; i < layouts.Count; i++)
                 {
                     if (meshB.IsEmpty(clips[i])) continue;
                     _props.Clear();
@@ -400,7 +440,7 @@ namespace Glasswright.Bench.Rendering
                 cmd.ClearRenderTarget(false, true, Color.clear);
                 SetCanvasMatrices(cmd, w, h);
                 SetEffectSource(cmd, a);
-                for (var i = 0; i < pieces.Count; i++)
+                for (var i = 0; i < layouts.Count; i++)
                 {
                     var e = layouts[i];
                     var slot = sheet.Slots[i];

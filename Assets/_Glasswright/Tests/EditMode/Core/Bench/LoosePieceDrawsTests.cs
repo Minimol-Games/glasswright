@@ -393,6 +393,42 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_HeldLeadStrip_RaisedShadowThenTheStripUpTiltedAndBigger()
+        {
+            // D04 · HTML: _desenharPeca com arrastando e tipo "chumbo": a sombra ct da tira em (d + 2 + 4K, m + 4 + 10K)
+            // com ,55 e escala 1 + ,06K, e a tira 6K acima com a inclinação, a escala e o aperto; sem a luz colorida
+            // (só vidro).
+            var glass = HtmlWindows.Get("V05");
+            var cut = CutGenerator.Generate(glass, CutKind.Structure, 48);
+            var lines = cut.Panels[3].Lines;
+            var sprite = PieceSpriteLayout.ForLines(glass, lines, 1);
+            var center = TablePieceShape.LeadCenter(lines);
+            var s = PieceSpriteLayout.BoardScale(glass);
+            var pos = new double2(900, 500);
+            var draws = LoosePieceDraws.For(new LoosePiece(3, pos, .5, false, true, held: true, lift: 1, tilt: .02,
+                squash: .03, tableLight: 1), sprite, center, s, 1, true, Camera);
+
+            Assert.AreEqual(2, draws.Count);
+            var shadow = draws[0];
+            Assert.AreEqual(LooseSprite.LiftShadow, shadow.Sprite);
+            Assert.AreEqual(.55, shadow.Alpha, Tolerance);
+            AssertClose(pos + new double2(6, 14), shadow.Position);
+            Assert.AreEqual(.52, shadow.Angle, Tolerance);
+            Assert.AreEqual(1.06, shadow.Scale, Tolerance);
+            var margin = PieceEffectLayout.For(PieceEffect.LiftShadow, sprite.PixelWidth, sprite.PixelHeight, 1, 0)
+                .Margin;
+            var strip = draws[1];
+            Assert.AreEqual(strip.Rect.x - margin, shadow.Rect.x, Tolerance);
+            Assert.AreEqual(strip.Rect.w + margin * 2, shadow.Rect.w, Tolerance);
+            Assert.AreEqual(LooseSprite.Lead, strip.Sprite);
+            AssertClose(pos - new double2(0, 6), strip.Position);
+            Assert.AreEqual(.52, strip.Angle, Tolerance);
+            Assert.AreEqual(1.06, strip.Scale, Tolerance);
+            AssertClose(new double2(1.03, .97), strip.Stretch);
+            Assert.AreEqual(1, strip.Alpha, Tolerance);
+        }
+
+        [Test]
         public void For_LeadStrip_OnlyTheStripSprite()
         {
             // HTML: _desenharPeca com tipo "chumbo": sem gwRelPeca, relevo nem brilho (só vidro); a tira nunca vira.

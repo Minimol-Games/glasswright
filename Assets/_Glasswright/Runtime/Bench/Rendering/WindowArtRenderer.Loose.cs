@@ -21,14 +21,15 @@ namespace Glasswright.Bench.Rendering
         private static readonly int LidCamId = Shader.PropertyToID("_LidCam");
         private static readonly int BoxRectId = Shader.PropertyToID("_BoxRect");
         private const int SourceShadow = 0, SourceThickness = 1, SourceRelief = 2, SourceReliefMixed = 3,
-            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7, SourceLiftShadow = 8, SourceGlow = 9;
+            SourceBack = 4, SourceFront = 5, SourceFrontUnlit = 7, SourceLiftShadow = 8, SourceGlow = 9,
+            SourceLeadLiftShadow = 10;
 
         // Modo de cada passo da camada (TableSprites, draw.z).
         private const int ModeOver = 0, ModeSpecular = 1, ModeAdd = 2, ModeDirt = 3;
 
-        private static readonly int[] SrcIds = Enumerable.Range(0, 10).Select(i => Shader.PropertyToID("_Src" + i))
+        private static readonly int[] SrcIds = Enumerable.Range(0, 11).Select(i => Shader.PropertyToID("_Src" + i))
             .ToArray();
-        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 10)
+        private static readonly int[] SrcSizeIds = Enumerable.Range(0, 11)
             .Select(i => Shader.PropertyToID("_SrcSize" + i)).ToArray();
         private static readonly int MixLitId = Shader.PropertyToID("_MixLit");
         private static readonly int MixUnlitId = Shader.PropertyToID("_MixUnlit");
@@ -124,7 +125,12 @@ namespace Glasswright.Bench.Rendering
                     if (lead == null) continue;
                     draws.Clear();
                     LoosePieceDraws.Add(draws, piece, lead.Layouts[i], lead.Centers[i], s, q, art.Lit, camera);
-                    foreach (var d in draws) mesh.Quad(d, lead.Slot(i), SourceLead);
+                    foreach (var d in draws)
+                    {
+                        if (d.Sprite != LooseSprite.LiftShadow) mesh.Quad(d, lead.Slot(i), SourceLead);
+                        else if (lead.LiftShadow != null)
+                            heldUnder.Quad(d, lead.LiftShadowSlot(i), SourceLeadLiftShadow);
+                    }
                     continue;
                 }
 
@@ -213,6 +219,9 @@ namespace Glasswright.Bench.Rendering
                     new Vector4(art.LiftShadow.width, art.LiftShadow.height));
                 var glow = art.Glow != null ? art.Glow : art.LiftShadow;
                 cmd.SetGlobalTexture(SrcIds[SourceGlow], glow);
+                var leadShadow = lead?.LiftShadow != null ? lead.LiftShadow : art.LiftShadow;
+                cmd.SetGlobalTexture(SrcIds[SourceLeadLiftShadow], leadShadow);
+                cmd.SetGlobalVector(SrcSizeIds[SourceLeadLiftShadow], new Vector4(leadShadow.width, leadShadow.height));
                 cmd.SetGlobalVector(SrcSizeIds[SourceGlow], new Vector4(glow.width, glow.height));
                 BindLeadSource(cmd, lead != null ? lead.Texture : art.FrontLit);
                 var unlit = art.FrontUnlit != null ? art.FrontUnlit : art.FrontLit;

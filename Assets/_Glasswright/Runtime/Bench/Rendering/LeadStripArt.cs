@@ -14,8 +14,11 @@ namespace Glasswright.Bench.Rendering
     public sealed class LeadStripArt : IDisposable
     {
         public LeadStripArt(RenderTexture sheetTexture, PieceSpriteSheet sheet, IReadOnlyList<PieceSpriteLayout> layouts,
-            IReadOnlyList<double2> centers, double quality)
+            IReadOnlyList<double2> centers, double quality, RenderTexture liftShadow = null,
+            PieceSpriteSheet liftShadowSheet = null)
         {
+            LiftShadow = liftShadow;
+            LiftShadowSheet = liftShadowSheet;
             Texture = sheetTexture;
             Sheet = sheet;
             Layouts = layouts;
@@ -37,16 +40,32 @@ namespace Glasswright.Bench.Rendering
 
         public double Quality { get; }
 
+        /// <summary>D04 · a sombra de cada tira erguida na mão (HTML: ct da tira), numa folha própria; pode faltar.</summary>
+        public RenderTexture LiftShadow { get; }
+
+        public PieceSpriteSheet LiftShadowSheet { get; }
+
+        /// <summary>D04 · a sombra da tira <paramref name="i"/> na folha das sombras: x, y, largura e altura em px.</summary>
+        public double4 LiftShadowSlot(int i)
+        {
+            var e = PieceEffectLayout.For(PieceEffect.LiftShadow, Layouts[i].PixelWidth, Layouts[i].PixelHeight,
+                Quality, 0);
+            return new double4(LiftShadowSheet.Slots[i].x, LiftShadowSheet.Slots[i].y, e.Width, e.Height);
+        }
+
         /// <summary>O sprite da tira <paramref name="i"/> na folha: x, y, largura e altura em px.</summary>
         public double4 Slot(int i) =>
             new double4(Sheet.Slots[i].x, Sheet.Slots[i].y, Layouts[i].PixelWidth, Layouts[i].PixelHeight);
 
         public void Dispose()
         {
-            if (Texture == null) return;
-            Texture.Release();
-            if (Application.isPlaying) UnityEngine.Object.Destroy(Texture);
-            else UnityEngine.Object.DestroyImmediate(Texture);
+            foreach (var t in new[] { Texture, LiftShadow })
+            {
+                if (t == null) continue;
+                t.Release();
+                if (Application.isPlaying) UnityEngine.Object.Destroy(t);
+                else UnityEngine.Object.DestroyImmediate(t);
+            }
         }
     }
 }

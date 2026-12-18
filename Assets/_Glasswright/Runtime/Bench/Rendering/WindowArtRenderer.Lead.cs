@@ -37,7 +37,11 @@ namespace Glasswright.Bench.Rendering
             var texture = RenderLeadStrips(glass, panels, quality, out var sheet);
             var layouts = panels.Select(p => PieceSpriteLayout.ForLines(glass, p.Lines, quality)).ToList();
             var centers = panels.Select(p => TablePieceShape.LeadCenter(p.Lines)).ToList();
-            return new LeadStripArt(texture, sheet, layouts, centers, quality);
+            var art = new LeadStripArt(texture, sheet, layouts, centers, quality);
+            if (_effect == null) return art;
+            // D04 · HTML: ct(i.lit) da tira, a sombra dela erguida na mão.
+            var shadow = RenderLeadEffects(art, PieceEffect.LiftShadow, out var shadowSheet);
+            return new LeadStripArt(texture, sheet, layouts, centers, quality, shadow, shadowSheet);
         }
 
         /// <summary>
