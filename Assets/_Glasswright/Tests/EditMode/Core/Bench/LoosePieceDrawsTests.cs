@@ -429,6 +429,37 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_HoveredLeadStrip_TheStripAddedOverItself()
+        {
+            // D04 · HTML: ftq_sobrePeca com tipo "chumbo" (ftq_imgPeca devolve i.lit, sem luzT nem pulso): só o pairar,
+            // a tira somada com b · ,07 · pairaT, com a mesa acesa e fora da mão.
+            var glass = HtmlWindows.Get("V05");
+            var cut = CutGenerator.Generate(glass, CutKind.Structure, 48);
+            var lines = cut.Panels[3].Lines;
+            var sprite = PieceSpriteLayout.ForLines(glass, lines, 1);
+            var center = TablePieceShape.LeadCenter(lines);
+            var s = PieceSpriteLayout.BoardScale(glass);
+            var pos = new double2(250, 600);
+            var draws = LoosePieceDraws.For(new LoosePiece(3, pos, .5, false, true, fade: .5, hover: .8,
+                offset: new double2(0, -2)), sprite, center, s, 1, true, Camera);
+
+            Assert.AreEqual(2, draws.Count);
+            var glow = draws[1];
+            Assert.AreEqual(LooseSprite.Lead, glow.Sprite);
+            Assert.IsTrue(glow.Additive);
+            Assert.AreEqual(.5 * .07 * .8, glow.Alpha, Tolerance);
+            AssertClose(draws[0].Position, glow.Position);
+            Assert.AreEqual(.5, glow.Angle, Tolerance);
+
+            Assert.AreEqual(1, LoosePieceDraws.For(new LoosePiece(3, pos, .5, false, true, hover: .8), sprite, center,
+                s, 1, false, Camera).Count, "apagada");
+            Assert.AreEqual(1, LoosePieceDraws.For(new LoosePiece(3, pos, .5, false, true, hover: .01), sprite, center,
+                s, 1, true, Camera).Count, "até ,01");
+            Assert.IsFalse(LoosePieceDraws.For(new LoosePiece(3, pos, .5, false, true, held: true, lift: 1, hover: .8),
+                sprite, center, s, 1, true, Camera).Any(d => d.Additive), "na mão");
+        }
+
+        [Test]
         public void For_LeadStrip_OnlyTheStripSprite()
         {
             // HTML: _desenharPeca com tipo "chumbo": sem gwRelPeca, relevo nem brilho (só vidro); a tira nunca vira.

@@ -388,7 +388,7 @@ namespace Glasswright.Bench.Rendering
                     _pos.Add(ToScreen(d, r.xy + f * r.zw));
                     var src = slot.xy + f * slot.zw;
                     _uv.Add(new Vector4((float)src.x, (float)src.y, 0, 0));
-                    _draw.Add(new Vector4(source, (float)d.Alpha, 0, 0));
+                    _draw.Add(new Vector4(source, (float)d.Alpha, d.Additive ? ModeAdd : ModeOver, 0));
                     _gradient.Add(Vector4.zero);
                 }
                 _tris.AddRange(new[] { start, start + 1, start + 2, start, start + 2, start + 3 });

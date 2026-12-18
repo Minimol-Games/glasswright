@@ -85,7 +85,14 @@ namespace Glasswright.Core.Bench.Table
             if (piece.IsLead)
             {
                 if (piece.Held) AddHeldLead(into, piece, sprite, box, quality);
-                else into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
+                else
+                {
+                    into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box, b, false));
+                    // D04 · HTML: ftq_sobrePeca, na tira só o pairar (a tira somada com b · ,07 · pairaT).
+                    if (lit && piece.Hover > HoverGlowMin)
+                        into.Add(new LooseDraw(LooseSprite.Lead, LooseArt.Lit, pos, angle, false, box,
+                            b * HoverGlow * piece.Hover, true));
+                }
                 return;
             }
 
