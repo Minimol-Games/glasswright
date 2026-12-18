@@ -39,6 +39,14 @@ namespace Glasswright.Core.Bench.Table
         public static LooseArt ArtFor(bool lit, double2 position) =>
             !lit ? LooseArt.Unlit : OnBoard(position) ? LooseArt.Lit : LooseArt.Mixed;
 
+        private const double FullLight = .99; // HTML: luzT ≥ ,99 dá a acesa
+
+        // D04 · HTML: ftq_imgPeca: com a luz da peça, a acesa a partir de ,99 e a mistura abaixo; sem ela, pela posição.
+        private static LooseArt ArtFor(bool lit, LoosePiece piece) =>
+            !lit ? LooseArt.Unlit
+            : piece.Light is double light ? light >= FullLight ? LooseArt.Lit : LooseArt.Mixed
+            : ArtFor(true, piece.Position);
+
         /// <summary>
         /// Os passos de <paramref name="piece"/>, cujo sprite é <paramref name="sprite"/> (na qualidade
         /// <paramref name="quality"/>) e cujo centro no desenho é <paramref name="center"/>, numa mesa de escala
@@ -117,12 +125,34 @@ namespace Glasswright.Core.Bench.Table
             // HTML: o relevo com a margem E.margem · (S / l.width).
             var relief = PieceEffectLayout.For(PieceEffect.Relief, sprite.PixelWidth, sprite.PixelHeight, quality,
                 PieceEffectLayout.ReliefScale(sprite, s));
-            into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, piece.Position), pos, angle, false,
+            into.Add(new LooseDraw(LooseSprite.Relief, ArtFor(lit, piece), pos, angle, false,
                 Grow(box, relief.Margin * box.z / sprite.PixelWidth), b, false));
 
+            AddOver(into, piece, pos, angle, box, b, lit, 1, null);
             AddHover(into, piece, pos, box, b, lit);
             AddSpecular(into, piece, sprite, box, b, lit, camera, pos);
             AddDirt(into, piece, box, b, pos, angle, 1);
+        }
+
+        private const double PulseGlow = .28; // HTML: ftq_sobrePeca, lighter com b · ,28 · sin(π · ac2)
+        private const double OverMin = .01;
+
+        // D04 · HTML: ftq_sobrePeca, logo depois da arte: na mistura, a acesa por cima com (luzT − ,4) / ,6 (o
+        // caminho de ,06 s entre as duas), e o pulso de quando a peça acende, somado.
+        private static void AddOver(List<LooseDraw> into, LoosePiece piece, double2 pos, double angle, double4 box,
+            double b, bool lit, double scale, double2? stretch)
+        {
+            if (!lit) return;
+            if (piece.Light is double light && light < FullLight)
+            {
+                var over = (light - LitFloor) / (1 - LitFloor);
+                if (over > OverMin)
+                    into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, angle, false, box, b * over, false,
+                        default, scale, stretch));
+            }
+            if (piece.Pulse > 0)
+                into.Add(new LooseDraw(LooseSprite.Front, LooseArt.Lit, pos, angle, false, box,
+                    b * PulseGlow * piece.Pulse, true, default, scale, stretch));
         }
 
         private const double HoverGlow = .07; // HTML: ftq_sobrePeca, lighter com b · ,07 · pairaT
@@ -171,7 +201,7 @@ namespace Glasswright.Core.Bench.Table
                 return;
             }
 
-            var art = ArtFor(lit, piece.Position);
+            var art = ArtFor(lit, piece);
             if (art == LooseArt.Mixed)
             {
                 // HTML: ftq_mix, a apagada e por cima a acesa com alfa ,4 (FTQ_PISO_LUZ).
@@ -182,6 +212,7 @@ namespace Glasswright.Core.Bench.Table
             }
             else
                 into.Add(new LooseDraw(LooseSprite.Front, art, pos, angle, false, box, b, false, default, scale, stretch));
+            AddOver(into, piece, pos, angle, box, b, lit, scale, stretch);
 
             if (lit)
             {

@@ -596,6 +596,52 @@ namespace Glasswright.Core.Bench.Table
             return changed;
         }
 
+        private const double PieceLightTime = .06; // HTML: min(1, dt / ,06)
+        private const double PieceLightMaxDt = .1; // HTML: min(,1, tt2 − _lzT)
+        private const double PieceLightSnap = .01;
+        private const double PulseFrom = .6; // HTML: ant < ,6 && luzT ≥ ,6
+        private const double PulseLength = .18; // HTML: (t − _ftqAcende) / ,18
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s a luz de cada peça de vidro: o alvo é 1 no lugar ou dentro do tabuleiro
+        /// e ,4 fora; começa no alvo e o segue em ,06 s (dt até ,1 s), indo direto a ele a menos de ,01; ao passar de
+        /// ,6 subindo, sem movimento reduzido, começa o pulso (HTML: ftq_imgPeca). Devolve se algo mudou.
+        /// </summary>
+        public bool AdvancePieceLight(double dt)
+        {
+            var changed = false;
+            var step = math.min(1, math.clamp(dt, 0, PieceLightMaxDt) / PieceLightTime);
+            foreach (var p in _pieces)
+            {
+                if (p.IsLead) continue;
+                if (p.PulseAge is double age)
+                {
+                    p.PulseAge = age + dt >= PulseLength ? (double?)null : age + dt;
+                    changed = true;
+                }
+                var target = p.Placed || LoosePieceDraws.OnBoard(p.Position) ? 1 : LoosePieceDraws.LitFloor;
+                if (double.IsNaN(p.Light))
+                {
+                    p.Light = target;
+                    changed = true;
+                    continue;
+                }
+                if (p.Light == target) continue;
+                var before = p.Light;
+                var light = before + (target - before) * step;
+                if (math.abs(target - light) < PieceLightSnap) light = target;
+                if (light > before + .005 && before < PulseFrom && light >= PulseFrom && !_setup.ReducedMotion)
+                    p.PulseAge = 0;
+                p.Light = light;
+                changed = true;
+            }
+            return changed;
+        }
+
+        /// <summary>D04 · o pulso de quando a peça acende, de 0 a 1 e de volta em ,18 s (HTML: sin(π · ac2)).</summary>
+        public double PulseOf(TablePiece piece) =>
+            piece.PulseAge is double age ? math.sin(math.PI * age / PulseLength) : 0;
+
         /// <summary>D04 · o aperto da peça recém-pega (HTML: _ftqSq = ,04 · (1 − k)).</summary>
         public const double MaxSquash = .04;
 

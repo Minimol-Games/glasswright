@@ -13,8 +13,10 @@ namespace Glasswright.Core.Bench.Table
         public LoosePiece(int index, double2 position, double angle, bool back, bool lead = false, bool held = false,
             double fade = 1, DirtMask dirt = null, double cleanGlow = 0, double scale = 1, bool placed = false,
             double dirtFade = 1, double lift = 0, double tilt = 0, double hover = 0, double2 offset = default,
-            double squash = 0)
+            double squash = 0, double? light = null, double pulse = 0)
         {
+            Light = light;
+            Pulse = pulse;
             Hover = hover;
             Offset = offset;
             Squash = squash;
@@ -79,6 +81,15 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>D04 · o deslocamento do desenho, em px da mesa (HTML: ftq_desloc; ver <see cref="BenchTable.DrawOffset"/>).</summary>
         public double2 Offset { get; }
+
+        /// <summary>
+        /// D04 · a luz da peça, de ,4 a 1 (HTML: luzT; ver <see cref="TablePiece.Light"/>); null, a arte sai da posição
+        /// (<see cref="LoosePieceDraws.ArtFor(bool, double2)"/>).
+        /// </summary>
+        public double? Light { get; }
+
+        /// <summary>D04 · o pulso de quando a peça acende, de 0 a 1 (HTML: sin(π · ac2); ver <see cref="BenchTable.PulseOf"/>).</summary>
+        public double Pulse { get; }
 
         /// <summary>D04 · o aperto da peça recém-pega (HTML: _ftqSq).</summary>
         public double Squash { get; }
