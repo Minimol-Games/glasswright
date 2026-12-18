@@ -2217,6 +2217,10 @@ MonoBehaviour:
     m_Localized: "Primero el pa\xF1o: mant\xE9n y p\xE1salo por encima de las piezas sucias."
     m_Metadata:
       m_Items: []
+  - m_Id: 5725507903455232
+    m_Localized: "{0} \xB7 bot\xF3n derecho"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

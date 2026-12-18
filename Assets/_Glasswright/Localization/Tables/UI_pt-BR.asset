@@ -2217,6 +2217,10 @@ MonoBehaviour:
     m_Localized: "Primeiro o pano: segure e passe por cima das pe\xE7as sujas."
     m_Metadata:
       m_Items: []
+  - m_Id: 5725507903455232
+    m_Localized: "{0} \xB7 bot\xE3o direito"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

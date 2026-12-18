@@ -168,6 +168,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("D04 · a barra de dicas da montagem (IBenchHints; HTML: .gw-dicas).")]
         [SerializeField] private MonoBehaviour _hints;
 
+        [Tooltip("D10 · o rótulo do girar (IBenchGestureLabel; HTML: a pílula do A5 acima do arco).")]
+        [SerializeField] private MonoBehaviour _gestureLabel;
+
         private bool _hintsGamepad;
 
         private TableSecret _secret;
@@ -1022,6 +1025,7 @@ namespace Glasswright.Bench.Table
             UpdatePhases();
             UpdatePrepare();
             UpdateHints();
+            UpdateGestureLabel();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1748,6 +1752,22 @@ namespace Glasswright.Bench.Table
             var shown = _table != null && _cutting == null && !WindowMoment &&
                         TableHints.Shown(stage, EndSummary != null, TableTopBar.Counter(_table));
             bar.Show(shown ? TableHints.Items(_hintsGamepad, _table.Setup.Rotation) : null, _hintsGamepad);
+        }
+
+        // D10 · HTML: A5.desenhar, no girar a pílula em (x, y − raio − 26) com o rótulo this.o.rotulo(): "LB · RB" no
+        // gamepad (P3), senão "R · botão direito". A pose é a do último quadro da camada da mão (LateUpdate).
+        private void UpdateGestureLabel()
+        {
+            if (!(_gestureLabel is IBenchGestureLabel label)) return;
+            var pose = _gestureLayer != null && _gestureLayer.Hand != null ? _gestureLayer.LabelPose : default;
+            if (!pose.Label || pose.LabelAlpha <= 0 || _rig == null)
+            {
+                label.Show(default, 1, 0, _hintsGamepad);
+                return;
+            }
+            var at = _rig.Model.WorldToScreen(pose.LabelAnchor);
+            var scale = GestureLabel.Scale(at, _rig.Model.WorldToScreen(pose.LabelAnchor + new double2(100, 0)));
+            label.Show(at, (float)scale, (float)pose.LabelAlpha, _hintsGamepad);
         }
 
         // HTML: W6("mouse") no ponteiro que anda mais de 2 px ou na tecla; W6("pad") no gamepad.

@@ -2217,6 +2217,10 @@ MonoBehaviour:
     m_Localized: 'Cloth first: hold and wipe over the dirty pieces.'
     m_Metadata:
       m_Items: []
+  - m_Id: 5725507903455232
+    m_Localized: "{0} \xB7 right button"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
