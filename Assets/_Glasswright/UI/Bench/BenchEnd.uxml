@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Bench/BenchEnd.uss" />
+    <ui:VisualElement name="fim-root" class="gw-fim-raiz gw-fim-escondido" picking-mode="Ignore">
+        <ui:VisualElement name="fim-stage" class="gw-fim-palco" picking-mode="Ignore">
+            <ui:VisualElement name="fim-panel" class="t06-fim">
+                <ui:Label name="fim-title" class="t06-fim__titulo" />
+                <ui:Label name="fim-line" class="t06-fim__p" />
+                <ui:VisualElement name="fim-time-row" class="t06-fim-tempo">
+                    <ui:Label name="fim-time" class="t06-fim-tempo__texto" />
+                    <ui:Label name="fim-help" class="sem-ajuda" />
+                </ui:VisualElement>
+                <ui:VisualElement name="fim-record-row" class="t06-recorde">
+                    <ui:VisualElement name="fim-record-icon" class="t06-recorde__ic" />
+                    <ui:Label name="fim-record" class="t06-recorde__texto" />
+                </ui:VisualElement>
+                <ui:VisualElement name="fim-seal-row" class="t06-recorde t06-recorde--selo">
+                    <ui:VisualElement name="fim-seal-icon" class="t06-recorde__ic" />
+                    <ui:Label name="fim-seal" class="t06-recorde__texto" />
+                </ui:VisualElement>
+                <ui:VisualElement class="t06-fim__acoes">
+                    <ui:Button name="fim-back" class="t06-fim__btn t06-fim__btn--primario" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -84,6 +84,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Papelzinho | `TablePaperNotes`, `TablePaperNote` | `ftx_papelzinho`, `.ftx-papel` | D11: o papel solto na mesa, preso num ponto da tela, que some sozinho |
 | Recorde (de tempo) | `TimeRecord`, `BenchRecords`, `GameState.Records` | `recordes`, `registrarTempo` | D11: o melhor tempo de um vitral num corte e tamanho, com ou sem ajuda |
 | Relógio da mesa | `TableTimer` | `h1`, `F1`, `#t06-relogio` | D11: o tempo de montagem e as ajudas usadas |
+| Painel do fim (da mesa) | `TableEndSummary`, `IBenchEndPanel`, `BenchEndPanelView` | `ua`, `ds`, `.t06-fim` | D11: "Vitral montado" com o tempo, o recorde e o selo |
 | Selo de latão | `SealRecord`, `GameState.Seals`, `BenchRecords.Seal` | `selos`, `selar`, `selo` | D11: o vitral montado na mesa Desafio |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |

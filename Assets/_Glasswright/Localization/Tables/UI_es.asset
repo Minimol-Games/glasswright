@@ -2053,6 +2053,70 @@ MonoBehaviour:
     m_Localized: "Sello de lat\xF3n: {0} montado en Desaf\xEDo. Aparece en la galer\xEDa y en el \xE1lbum."
     m_Metadata:
       m_Items: []
+  - m_Id: 5696261202018304
+    m_Localized: Vitral montado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Localized: '{0} pieza'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Localized: '{0} piezas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Localized: 'Tu tiempo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Localized: sin ayuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Localized: con ayuda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Localized: "\xA1R\xE9cord nuevo! El anterior era {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Localized: "Primera vez con esta ventana, corte y tama\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Localized: "R\xE9cord: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Localized: "R\xE9cord: {0} (sin ayuda)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Localized: "Esta ventana tiene el sello de lat\xF3n del Desaf\xEDo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Localized: Volver a la mesa libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Localized: "Cl\xE1sico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Localized: Por el plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Localized: Primero la estructura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

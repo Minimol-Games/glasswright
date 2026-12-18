@@ -2053,6 +2053,70 @@ MonoBehaviour:
     m_Localized: 'Brass seal: {0} assembled on Challenge. It shows in the gallery and the album.'
     m_Metadata:
       m_Items: []
+  - m_Id: 5696261202018304
+    m_Localized: Window assembled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710080
+    m_Localized: '{0} piece'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710081
+    m_Localized: '{0} pieces'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710082
+    m_Localized: 'Your time: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710083
+    m_Localized: no help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710084
+    m_Localized: with help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710085
+    m_Localized: New record! The previous one was {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710086
+    m_Localized: First time for this window, cut and size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710087
+    m_Localized: 'Record: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710088
+    m_Localized: 'Record: {0} (no help)'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710089
+    m_Localized: This window has the brass Challenge seal.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710090
+    m_Localized: Back to the free table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710091
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710092
+    m_Localized: Along the lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710093
+    m_Localized: Frame first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5696261281710094
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
