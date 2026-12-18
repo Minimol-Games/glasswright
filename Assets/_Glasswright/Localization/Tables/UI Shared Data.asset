@@ -2191,6 +2191,10 @@ MonoBehaviour:
     m_Key: bench.hints.piles
     m_Metadata:
       m_Items: []
+  - m_Id: 5721875564888064
+    m_Key: bench.prep.clothFirst
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
