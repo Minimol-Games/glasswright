@@ -2001,6 +2001,58 @@ MonoBehaviour:
     m_Localized: A contraluz
     m_Metadata:
       m_Items: []
+  - m_Id: 5691689435824128
+    m_Localized: Trigo y sol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Localized: "P\xE1jaros en la rama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Localized: "B\xFAho y luna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Localized: Pavo real
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Localized: Paloma y ramas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Localized: "Abanico art d\xE9co"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Localized: "Lirio y lib\xE9lula"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Localized: Pasteles y tazas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Localized: Faro y mar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Localized: "Roset\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Localized: Estudio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Localized: "Estaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Localized: "Sello de lat\xF3n: {0} montado en Desaf\xEDo. Aparece en la galer\xEDa y en el \xE1lbum."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

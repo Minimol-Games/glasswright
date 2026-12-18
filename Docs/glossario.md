@@ -82,6 +82,9 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Aviso (canto da tela) | `TableNotices`, `TableNotice`, `IBenchNotices`, `BenchNoticesView` | `d2`, `pe`, `.aviso`, `#camada-avisos` | D11: o bilhete de papel no canto de baixo à direita |
 | Segredo (do vitral) | `TableSecret`, `SecretRecord`, `GameState.Secrets`, `IBenchSecret`, `BenchSecretView` | `segredos`, `E3`, `us`, `ps`, `fs`, `ms` | D11: o motivo escondido achado contra a luz ou com a lupa; fica no álbum |
 | Papelzinho | `TablePaperNotes`, `TablePaperNote` | `ftx_papelzinho`, `.ftx-papel` | D11: o papel solto na mesa, preso num ponto da tela, que some sozinho |
+| Recorde (de tempo) | `TimeRecord`, `BenchRecords`, `GameState.Records` | `recordes`, `registrarTempo` | D11: o melhor tempo de um vitral num corte e tamanho, com ou sem ajuda |
+| Relógio da mesa | `TableTimer` | `h1`, `F1`, `#t06-relogio` | D11: o tempo de montagem e as ajudas usadas |
+| Selo de latão | `SealRecord`, `GameState.Seals`, `BenchRecords.Seal` | `selos`, `selar`, `selo` | D11: o vitral montado na mesa Desafio |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |

@@ -52,6 +52,15 @@ namespace Glasswright.Core.State
         /// <summary>D10 · o objetivo do tutorial de 3 peças já sumiu na primeira peça (f.s.flags.objetivoVisto).</summary>
         public bool ObjectiveSeen { get; set; }
 
+        /// <summary>D11 · os recordes de tempo, pela chave "vitral|corte|peças" (f.s.recordes).</summary>
+        public Dictionary<string, TimeRecord> Records { get; } = new Dictionary<string, TimeRecord>();
+
+        /// <summary>D11 · os selos de latão do Desafio, por id do vitral (f.s.selos).</summary>
+        public Dictionary<string, SealRecord> Seals { get; } = new Dictionary<string, SealRecord>();
+
+        /// <summary>D11 · o relógio da mesa está escondido (f.s.flags.relogioOculto).</summary>
+        public bool ClockHidden { get; set; }
+
         /// <summary>D11 · os segredos achados, por id do vitral (f.s.segredos).</summary>
         public Dictionary<string, SecretRecord> Secrets { get; } = new Dictionary<string, SecretRecord>();
 

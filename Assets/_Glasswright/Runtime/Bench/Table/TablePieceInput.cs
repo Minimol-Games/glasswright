@@ -249,6 +249,12 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public event Action PointerActive;
 
+        /// <summary>
+        /// D11 · uma ajuda que tira o "sem ajuda" do recorde foi usada (HTML: o1): "borda", "lupa" (só ao ligar),
+        /// "localizador" (só ao achar) e "sugestoes" (só com sugestões aplicadas ou a mesa arrumada).
+        /// </summary>
+        public event Action<string> AidUsed;
+
         private double2? _lastPointer;
 
         /// <summary>D08 · uma aba de tapete está sendo arrastada (HTML: c2 com moveu).</summary>
@@ -919,6 +925,7 @@ namespace Glasswright.Bench.Table
                     _table.Respread(cam);
                     return true;
                 case BenchTool.Border when Assembling:
+                    AidUsed?.Invoke(TableTimer.Border);
                     if (button) _table.CycleBorderFilter();
                     else _table.ToggleFilter(TableFilter.Border);
                     return true;
@@ -938,10 +945,12 @@ namespace Glasswright.Bench.Table
                     var piece = _table.Held ?? HoverPiece;
                     if (piece == null || piece.Placed) return false;
                     _table.Locator.Locate(piece);
+                    AidUsed?.Invoke(TableTimer.Locator);
                     return true;
                 case BenchTool.Magnifier when CanMagnify:
                     // HTML: lupa, f.disponivel("lupa") && (w = !w), em qualquer etapa; só desenha na montagem.
                     MagnifierOn = !MagnifierOn;
+                    if (MagnifierOn) AidUsed?.Invoke(TableTimer.Magnifier);
                     return true;
                 case BenchTool.Piles:
                     // HTML: n1, fora da solda.
@@ -1104,14 +1113,15 @@ namespace Glasswright.Bench.Table
                 case PileCommandKind.CreateSuggested:
                     // HTML: U2 com as marcas do diálogo; o trilho aparece na lista.
                     if (Suggestions == null) return;
-                    if (_table.Held == null) piles.ApplySuggestions(Suggestions);
+                    if (_table.Held == null && piles.ApplySuggestions(Suggestions) > 0)
+                        AidUsed?.Invoke(TableTimer.Suggestions); // D11 · HTML: uso("sugerir") → o1("sugestoes")
                     CloseSuggestions();
                     PilesShown = true;
                     break;
                 case PileCommandKind.Tidy:
                     // HTML: T2, só pela cor, de uma vez.
                     if (!Assembling || !SuggestByColor || _table.Held != null) return;
-                    piles.Tidy();
+                    if (piles.Tidy().pieces > 0) AidUsed?.Invoke(TableTimer.Suggestions); // D11 · HTML: uso("arrumar")
                     PilesShown = true;
                     break;
                 case PileCommandKind.ReturnPiece:

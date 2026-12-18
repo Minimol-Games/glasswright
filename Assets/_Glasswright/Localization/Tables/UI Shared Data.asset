@@ -1979,6 +1979,58 @@ MonoBehaviour:
     m_Key: bench.secret.closeUp
     m_Metadata:
       m_Items: []
+  - m_Id: 5691689435824128
+    m_Key: glass.name.V01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Key: glass.name.V02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Key: glass.name.V03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Key: glass.name.V04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Key: glass.name.V05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Key: glass.name.V06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Key: glass.name.V07
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Key: glass.name.V08
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Key: glass.name.V09
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Key: glass.name.V10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Key: glass.name.B01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Key: glass.name.B02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Key: bench.seal
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

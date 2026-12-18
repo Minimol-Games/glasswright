@@ -9,8 +9,11 @@ namespace Glasswright.Framework.Bench
     /// </summary>
     public interface IBenchNotices
     {
-        /// <summary>O texto da chave na língua atual, ou null enquanto a tabela não carregou.</summary>
-        string Text(string key);
+        /// <summary>
+        /// O texto da chave na língua atual, com os <paramref name="args"/> no lugar de {0}, {1}…, ou null enquanto a
+        /// tabela não carregou.
+        /// </summary>
+        string Text(string key, params object[] args);
 
         /// <summary>Mostra estes avisos, do mais antigo ao mais novo; vazio esconde.</summary>
         void Show(IReadOnlyList<TableNotice> notices);

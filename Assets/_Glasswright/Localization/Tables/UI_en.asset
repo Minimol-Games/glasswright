@@ -2001,6 +2001,58 @@ MonoBehaviour:
     m_Localized: Against the light
     m_Metadata:
       m_Items: []
+  - m_Id: 5691689435824128
+    m_Localized: Wheat and sun
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293120
+    m_Localized: Birds on a branch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293121
+    m_Localized: Owl and moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293122
+    m_Localized: Peacock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293123
+    m_Localized: Dove and branches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293124
+    m_Localized: Art deco fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293125
+    m_Localized: Iris and dragonfly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293126
+    m_Localized: Cakes and cups
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293127
+    m_Localized: Lighthouse and sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293128
+    m_Localized: Rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293129
+    m_Localized: Studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293130
+    m_Localized: Station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5691689532293131
+    m_Localized: 'Brass seal: {0} assembled on Challenge. It shows in the gallery and the album.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
