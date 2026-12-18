@@ -26,6 +26,9 @@ namespace Glasswright.Core.Bench.Table
         /// drawImage(l), com escalaVis &gt; 1,01).
         /// </summary>
         Front,
+        /// <summary>D04 · a sombra da peça erguida na mão (HTML: ct, cvSombra).</summary>
+        LiftShadow,
+
         /// <summary>D03 · a sujeira da peça por cima dela (HTML: e0.desenharOverlay).</summary>
         Dirt,
 

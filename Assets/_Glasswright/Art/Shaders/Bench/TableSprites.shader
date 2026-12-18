@@ -23,8 +23,9 @@ Shader "Glasswright/Bench/TableSprites"
     // tiras de chumbo, 7 arte apagada no lugar (debaixo da sujeira). No relevo do chumbo: 0 a camada das tiras, 1 a
     // sombra em meia resolução (pré-multiplicadas).
     TEXTURE2D(_Src0); TEXTURE2D(_Src1); TEXTURE2D(_Src2); TEXTURE2D(_Src3); TEXTURE2D(_Src4); TEXTURE2D(_Src5);
-    TEXTURE2D(_Src6); TEXTURE2D(_Src7);
-    float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5, _SrcSize6, _SrcSize7; // largura e altura
+    TEXTURE2D(_Src6); TEXTURE2D(_Src7); TEXTURE2D(_Src8);
+    float4 _SrcSize0, _SrcSize1, _SrcSize2, _SrcSize3, _SrcSize4, _SrcSize5, _SrcSize6, _SrcSize7,
+        _SrcSize8; // largura e altura
     // As máscaras da sujeira (32 × 32 por peça, empilhadas; r sujeira, g úmido, b brilho) e as texturas dos cinco
     // tipos (HTML: Lc; poeira, fuligem, musgo, sal, cera; 192 × 192, repetidas).
     TEXTURE2D(_DirtMask);
@@ -98,6 +99,7 @@ Shader "Glasswright/Bench/TableSprites"
         if (index == 4) return BilinearP(_Src4, _SrcSize4.xy, p);
         if (index == 5) return BilinearP(_Src5, _SrcSize5.xy, p);
         if (index == 7) return BilinearP(_Src7, _SrcSize7.xy, p);
+        if (index == 8) return BilinearP(_Src8, _SrcSize8.xy, p); // D04 · a sombra da peça erguida (ct)
         return BilinearP(_Src6, _SrcSize6.xy, p);
     }
 

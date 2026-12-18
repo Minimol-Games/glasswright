@@ -524,6 +524,67 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>D03 · diferença em que a escala chega ao alvo (HTML: |escalaVis − alvo| &lt; ,005).</summary>
         public const double ScaleSnap = .005;
 
+        /// <summary>D04 · tempo para a peça pega subir inteira (HTML: liftT += dt / ,09).</summary>
+        public const double LiftDuration = .09;
+
+        /// <summary>D04 · a velocidade em x (px/s) que dá a inclinação máxima (HTML: v / 900).</summary>
+        public const double TiltSpeed = 900;
+
+        /// <summary>D04 · a inclinação máxima, 2° (HTML: ,0349 rad).</summary>
+        public const double MaxTilt = .0349;
+
+        /// <summary>D04 · velocidade com que a inclinação segue o alvo (HTML: min(1, dt · 12)).</summary>
+        public const double TiltRate = 12;
+
+        /// <summary>
+        /// D04 · a curva da subida, que passa um pouco do alvo e volta (HTML: ftxA_back: x = clamp(t) − 1,
+        /// 1 + 2,05x³ + 1,05x²).
+        /// </summary>
+        public static double LiftEase(double t)
+        {
+            var x = math.clamp(t, 0, 1) - 1;
+            return 1 + 2.05 * x * x * x + 1.05 * x * x;
+        }
+
+        /// <summary>
+        /// D04 · quanto a peça está erguida no desenho: 0 fora da mão, 1 com movimento reduzido, e a curva do tempo de
+        /// subida (HTML: ftxK = s ? movReduzido ? 1 : ftxA_back(liftT) : 0).
+        /// </summary>
+        public double LiftOf(TablePiece piece) =>
+            !piece.Held ? 0 : _setup.ReducedMotion ? 1 : LiftEase(piece.LiftTime);
+
+        /// <summary>D04 · a inclinação no desenho: só na mão e sem movimento reduzido (HTML: ftxTl).</summary>
+        public double TiltOf(TablePiece piece) => piece.Held && !_setup.ReducedMotion ? piece.Tilt : 0;
+
+        /// <summary>
+        /// D04 · avança <paramref name="dt"/> s a subida e a inclinação das peças na mão; a que saiu da mão volta ao
+        /// chão (HTML: atualizar, o ramo de arrastando). Devolve se alguma peça mudou (para redesenhar).
+        /// </summary>
+        public bool AdvanceLift(double dt)
+        {
+            var changed = false;
+            foreach (var p in _pieces)
+            {
+                if (p.Held)
+                {
+                    p.LiftTime = math.min(1, p.LiftTime + dt / LiftDuration);
+                    var v = p.LastX == null ? 0 : (p.Position.x - p.LastX.Value) / math.max(dt, .001);
+                    var target = _setup.ReducedMotion ? 0 : math.clamp(v / TiltSpeed, -1, 1) * MaxTilt;
+                    p.Tilt += (target - p.Tilt) * math.min(1, dt * TiltRate);
+                    p.LastX = p.Position.x;
+                    changed = true;
+                }
+                else if (p.LiftTime != 0)
+                {
+                    p.LiftTime = 0;
+                    p.Tilt = 0;
+                    p.LastX = null;
+                    changed = true;
+                }
+            }
+            return changed;
+        }
+
         /// <summary>D13 · a fração das peças no lugar, com as fixas (HTML: progresso).</summary>
         public double Progress
         {
@@ -916,6 +977,10 @@ namespace Glasswright.Core.Bench.Table
                 m.Held = true;
                 m.Z = ++MaxZ;
                 m.Move = null;
+                // D04 · HTML: Q7, liftT = 0, tilt = 0, _px = undefined.
+                m.LiftTime = 0;
+                m.Tilt = 0;
+                m.LastX = null;
                 _grabOffsets.Add(m.Position - world);
             }
         }

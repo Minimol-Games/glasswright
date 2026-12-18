@@ -44,6 +44,62 @@ namespace Glasswright.Core.Tests.Bench
         }
 
         [Test]
+        public void For_HeldPiece_RaisedShadowThenThePieceUpTiltedAndBigger()
+        {
+            // D04 · HTML: _desenharPeca com arrastando: a sombra ct em (2 + 4K, 4 + 10K), alfa ,55, escala 1 + ,06K;
+            // a peça 6K acima, girada com a inclinação e na mesma escala, sem gwRelPeca nem relevo; fora do
+            // tabuleiro, a mistura (a apagada e ,4 da acesa por cima).
+            var (_, piece, sprite, center, s) = Piece();
+            var pos = new double2(300, 400);
+            const double tilt = .02;
+            var draws = LoosePieceDraws.For(new LoosePiece(5, pos, .5, false, held: true, lift: 1, tilt: tilt),
+                sprite, center, s, 1, true, Camera);
+
+            double v = (sprite.X - center.x) * s, w = (sprite.Y - center.y) * s;
+            double sw = sprite.Width * s, sh = sprite.Height * s;
+            Assert.IsFalse(draws.Any(d => d.Sprite == LooseSprite.Thickness || d.Sprite == LooseSprite.Relief ||
+                                          d.Sprite == LooseSprite.Shadow));
+
+            var shadow = draws[0];
+            Assert.AreEqual(LooseSprite.LiftShadow, shadow.Sprite);
+            Assert.AreEqual(300 + 6, shadow.Position.x, Tolerance);
+            Assert.AreEqual(400 + 14, shadow.Position.y, Tolerance);
+            Assert.AreEqual(.5 + tilt, shadow.Angle, Tolerance);
+            Assert.AreEqual(1.06, shadow.Scale, Tolerance);
+            Assert.AreEqual(.55, shadow.Alpha, Tolerance);
+            const double m = 10; // ct: margem ceil(10q) / q
+            Assert.AreEqual(v - m, shadow.Rect.x, Tolerance);
+            Assert.AreEqual(w - m, shadow.Rect.y, Tolerance);
+            Assert.AreEqual(sw + 2 * m, shadow.Rect.z, Tolerance);
+            Assert.AreEqual(sh + 2 * m, shadow.Rect.w, Tolerance);
+
+            var unlit = draws[1];
+            Assert.AreEqual(LooseSprite.Front, unlit.Sprite);
+            Assert.AreEqual(LooseArt.Unlit, unlit.Art);
+            Assert.AreEqual(1, unlit.Alpha, Tolerance);
+            Assert.AreEqual(394, unlit.Position.y, Tolerance);
+            Assert.AreEqual(.5 + tilt, unlit.Angle, Tolerance);
+            Assert.AreEqual(1.06, unlit.Scale, Tolerance);
+            var lit = draws[2];
+            Assert.AreEqual(LooseSprite.Front, lit.Sprite);
+            Assert.AreEqual(LooseArt.Lit, lit.Art);
+            Assert.AreEqual(LoosePieceDraws.LitFloor, lit.Alpha, Tolerance);
+            Assert.IsFalse(lit.Additive);
+
+            var onBoard = LoosePieceDraws.For(new LoosePiece(5, new double2(900, 500), 0, false, held: true, lift: 1),
+                sprite, center, s, 1, true, Camera);
+            Assert.AreEqual(1, onBoard.Count(d => d.Sprite == LooseSprite.Front), "no tabuleiro, só a acesa");
+            Assert.AreEqual(LooseArt.Lit, onBoard.First(d => d.Sprite == LooseSprite.Front).Art);
+
+            var low = LoosePieceDraws.For(new LoosePiece(5, pos, 0, false, held: true, lift: 0), sprite, center, s, 1,
+                false, Camera);
+            Assert.AreEqual(302, low[0].Position.x, Tolerance, "no chão: (2, 4)");
+            Assert.AreEqual(404, low[0].Position.y, Tolerance);
+            Assert.AreEqual(1, low[0].Scale, Tolerance);
+            Assert.AreEqual(400, low[1].Position.y, Tolerance);
+        }
+
+        [Test]
         public void For_FrontOfAPiece_ShadowThicknessAndRelief()
         {
             var (_, piece, sprite, center, s) = Piece();
