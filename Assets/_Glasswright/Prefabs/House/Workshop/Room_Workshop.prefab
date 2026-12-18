@@ -197,6 +197,7 @@ GameObject:
   m_Component:
   - component: {fileID: 901473628871138319}
   - component: {fileID: 9117549452412944080}
+  - component: {fileID: 8521601431739576867}
   m_Layer: 0
   m_Name: Room_Workshop
   m_TagString: Untagged
@@ -247,6 +248,69 @@ MonoBehaviour:
   - {fileID: 8530541678440933565}
   - {fileID: 75364179405096141}
   - {fileID: 5591946811935413212}
+  _lighting: {fileID: 8521601431739576867}
+--- !u!114 &8521601431739576867
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137660164306139595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf3f2cb3be4226c4a9653cf1a1008119, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.RoomHourLighting
+  _sun: {fileID: 5450965359781379511}
+  _yawOffset: 180
+  _lights:
+  - {fileID: 983426199288316626}
+  - {fileID: 1690143787965055521}
+  - {fileID: 144315797646293528}
+  - {fileID: 8389374289382653209}
+  - {fileID: 5253950383905449953}
+  - {fileID: 644149768184146943}
+  _ground: {r: 0.541, g: 0.416, b: 0.29, a: 1}
+  _hours:
+  - Azimuth: -16
+    Elevation: 47
+    SunColor: {r: 1, g: 0.88627446, b: 0.7215686, a: 1}
+    SunIntensity: 1.5600001
+    AmbientSky: {r: 0.862745, g: 0.90196073, b: 0.9411764, a: 1}
+    AmbientIntensity: 1.15
+    Intensities:
+    - 1.045
+    - 0.55
+    - 4.9
+    - 0
+    - 1.05
+    - 0.175
+  - Azimuth: 14
+    Elevation: 43
+    SunColor: {r: 1, g: 0.9529411, b: 0.8392156, a: 1}
+    SunIntensity: 1.7400001
+    AmbientSky: {r: 0.945098, g: 0.9215686, b: 0.8666666, a: 1}
+    AmbientIntensity: 1
+    Intensities:
+    - 0.95
+    - 0.5
+    - 4.2
+    - 0
+    - 1.12
+    - 0.175
+  - Azimuth: 6
+    Elevation: 46
+    SunColor: {r: 0.5607843, g: 0.6392156, b: 0.7843137, a: 1}
+    SunIntensity: 0.72
+    AmbientSky: {r: 0.24313721, g: 0.31372544, b: 0.4705882, a: 1}
+    AmbientIntensity: 0.4
+    Intensities:
+    - 0
+    - 0
+    - 0.77
+    - 1.925
+    - 0.105000004
+    - 1.05
 --- !u!1 &1500194883481725629
 GameObject:
   m_ObjectHideFlags: 0

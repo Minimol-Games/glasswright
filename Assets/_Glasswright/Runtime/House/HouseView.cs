@@ -20,6 +20,20 @@ namespace Glasswright.House
         /// <summary>O cômodo à vista, ou null antes do primeiro <see cref="Show"/>.</summary>
         public Room Current { get; private set; }
 
+        /// <summary>A hora do dia aplicada aos cômodos (C04); ver <see cref="SetHour"/>.</summary>
+        public int Hour { get; private set; }
+
+        /// <summary>
+        /// Põe todos os cômodos na hora (HTML: Nh aplica o ENV da hora a cada cômodo) e o ambiente do cômodo à vista.
+        /// </summary>
+        public void SetHour(int hour)
+        {
+            Hour = Glasswright.Core.House.HouseHour.Wrap(hour);
+            foreach (var r in _rooms)
+                if (r != null && r.Lighting != null) r.Lighting.Apply(Hour);
+            if (Current != null && Current.Lighting != null) Current.Lighting.ApplyAmbient();
+        }
+
         public Room Find(string id)
         {
             foreach (var r in _rooms)
@@ -38,6 +52,11 @@ namespace Glasswright.House
             _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
             _camera.fieldOfView = room.FieldOfView;
             Current = room;
+            if (room.Lighting != null)
+            {
+                if (room.Lighting.Hour != Hour) room.Lighting.Apply(Hour);
+                room.Lighting.ApplyAmbient();
+            }
             return room;
         }
     }
