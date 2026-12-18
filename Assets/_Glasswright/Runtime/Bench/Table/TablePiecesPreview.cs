@@ -152,6 +152,12 @@ namespace Glasswright.Bench.Table
         [Tooltip("D11 · o painel do fim da mesa (IBenchEndPanel; HTML: ua, .t06-fim).")]
         [SerializeField] private MonoBehaviour _endPanel;
 
+        [Tooltip("D11 · a barra do topo da mesa: o título, o relógio e o contador (IBenchTopBar; HTML: .t06-topo).")]
+        [SerializeField] private MonoBehaviour _topBar;
+
+        [Tooltip("D11 · HTML: mesa.contador \"ligado\": o contador de peças na barra do topo.")]
+        [SerializeField] private bool _counterOption = true;
+
         private TableSecret _secret;
         private TableTimer _timer;
         private bool _completeSeen;
@@ -455,6 +461,7 @@ namespace Glasswright.Bench.Table
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed += OnCardConfirmed;
             if (_endPanel is IBenchEndPanel end) end.Back += OnEndBack;
+            if (_topBar is IBenchTopBar top) top.ClockPressed += OnClockPressed;
             if (_map is IBenchMap map) map.MapPressed += OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -483,6 +490,7 @@ namespace Glasswright.Bench.Table
             }
             if (_toolCard is IToolCardScreen card) card.Confirmed -= OnCardConfirmed;
             if (_endPanel is IBenchEndPanel end) end.Back -= OnEndBack;
+            if (_topBar is IBenchTopBar top) top.ClockPressed -= OnClockPressed;
             if (_map is IBenchMap map) map.MapPressed -= OnMapPressed;
             if (_piles is IBenchPiles piles)
             {
@@ -986,6 +994,7 @@ namespace Glasswright.Bench.Table
             UpdateMap();
             UpdateSecret();
             UpdateTimer();
+            UpdateTopBar();
             if (_noticeQueue.Advance(Time.unscaledDeltaTime)) (_notices as IBenchNotices)?.Show(_noticeQueue.Shown);
             _solder?.Update(Time.deltaTime);
             _polish?.Update(Time.deltaTime);
@@ -1641,6 +1650,31 @@ namespace Glasswright.Bench.Table
             if (!(_endPanel is IBenchEndPanel panel)) return;
             panel.Show(EndSummary);
             SetBenchInput(false);
+        }
+
+        // D11 · a barra do topo (HTML: .t06-topo): some com a mesa de corte por cima e no momento de janela (a interface
+        // da mesa sai). O relógio fica em toda mesa da cena de teste, que conta os recordes em todas (HTML: só com J1).
+        private void UpdateTopBar()
+        {
+            if (!(_topBar is IBenchTopBar bar)) return;
+            if (_table == null || _glass == null || _cutting != null || WindowMoment)
+            {
+                bar.SetTitle(null, null, 0);
+                return;
+            }
+            bar.SetTitle(_glass.Id, _cut.HtmlId(), _table.Pieces.Count);
+            bar.SetCounter(TableTopBar.Counter(_table), _counterOption);
+            bar.SetClock(_timer != null ? TableTopBar.ClockSeconds(_timer) : 0, true, IntroState.ClockHidden);
+        }
+
+        // D11 · HTML: o clique no relógio o esconde ou mostra e salva.
+        private void OnClockPressed() => TableTopBar.ToggleClock(IntroState);
+
+        /// <summary>D11 · HTML: mesa.contador; o contador de peças na barra do topo.</summary>
+        public bool CounterOption
+        {
+            get => _counterOption;
+            set => _counterOption = value;
         }
 
         // D11 · HTML: "Voltar à mesa livre" (L.ir("T07", …)). A cena de teste não tem a lista da mesa livre: abre a mesa

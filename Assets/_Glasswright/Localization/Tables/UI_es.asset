@@ -2117,6 +2117,30 @@ MonoBehaviour:
     m_Localized: Radial
     m_Metadata:
       m_Items: []
+  - m_Id: 5701620314570752
+    m_Localized: Modo libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873920
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873921
+    m_Localized: '{0} ya en su lugar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873922
+    m_Localized: Tiempo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873923
+    m_Localized: Mostrar el reloj
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5701620385873924
+    m_Localized: Ocultar el reloj
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
