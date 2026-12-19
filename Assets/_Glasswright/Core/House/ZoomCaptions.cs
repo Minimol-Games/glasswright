@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Glasswright.Core.Calendar;
 using Glasswright.Core.State;
 
@@ -69,5 +70,32 @@ namespace Glasswright.Core.House
         /// F[(n + dia) % 4]. <paramref name="pats"/> conta desde 1 e não vai no save (NV._eguaN).
         /// </summary>
         public static int MarePatLine(int pats, int day) => pats == 1 ? 0 : ((pats + day) % MarePatLines + MarePatLines) % MarePatLines;
+    
+        /// <summary>Quantas etiquetas a legenda do muro lista (HTML: NV.muroTexto, L.slice(-6)).</summary>
+        public const int DispatchWallCaptionLabels = 6;
+
+        /// <summary>
+        /// O muro dos despachos (C03; HTML: NV.muroLista): as encomendas entregues, na ordem de de.o, com o dia do despacho
+        /// (de.desp), e depois as vendas a Bath, na ordem de f.s.galJa. Vazio, a estação fica desligada (off).
+        /// </summary>
+        public static IReadOnlyList<DispatchLabel> DispatchWall(GameState s)
+        {
+            var labels = new List<DispatchLabel>();
+            foreach (var id in s.Orders.Ids)
+                if (s.Orders[id] == OrderStage.Delivered)
+                    labels.Add(new DispatchLabel(id, null, s.DispatchDay.TryGetValue(id, out var day) ? day : 0));
+            foreach (var sale in s.GallerySold)
+                labels.Add(new DispatchLabel(null, sale.Key.Split('|')[0], sale.Value));
+            return labels;
+        }
+
+        /// <summary>As etiquetas da legenda do muro: as 6 últimas, da mais nova à mais velha (HTML: L.slice(-6).reverse()).</summary>
+        public static IReadOnlyList<DispatchLabel> DispatchWallCaption(GameState s)
+        {
+            var all = DispatchWall(s);
+            var labels = new List<DispatchLabel>();
+            for (var i = all.Count - 1; i >= 0 && labels.Count < DispatchWallCaptionLabels; i--) labels.Add(all[i]);
+            return labels;
+        }
     }
 }

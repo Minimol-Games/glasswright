@@ -2509,6 +2509,42 @@ MonoBehaviour:
     m_Localized: "\u201CThe last delivery arrived in one piece. She and I took it slow.\u201D <i>\u2014 Mr Tobin</i>"
     m_Metadata:
       m_Items: []
+  - m_Id: 5896312947900416
+    m_Localized: <b>The dispatch wall.</b> One label for every crate that left from here.<br>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592192
+    m_Localized: "Bath \xB7 Pembroke Gallery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592193
+    m_Localized: "Lucy\u2019s Bakery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592194
+    m_Localized: "The Ellerys\u2019 house"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592195
+    m_Localized: Merrowby Chapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592196
+    m_Localized: '{0} {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592197
+    m_Localized: Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592198
+    m_Localized: Lowhaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592199
+    m_Localized: Porthwenna
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
