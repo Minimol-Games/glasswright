@@ -1,0 +1,98 @@
+using System.Collections;
+using Glasswright.App.House;
+using Glasswright.Core.Glass;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Framework.Reading;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Glasswright.PlayMode.Tests.House
+{
+    /// <summary>C01 · legendas de perto da placa e do calendário (HTML: ge.st placa e cal, caption).</summary>
+    public sealed class HouseZoomCaptionTests : InputTestFixture
+    {
+        private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
+
+        private HouseBootstrap _boot;
+
+        public override void Setup()
+        {
+            base.Setup();
+            InputSystem.AddDevice<Keyboard>();
+            InputSystem.AddDevice<Gamepad>();
+            InputSystem.AddDevice<Mouse>();
+        }
+
+        public override void TearDown()
+        {
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            base.TearDown();
+        }
+
+        private IEnumerator LoadScene(string locale)
+        {
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(locale);
+#if UNITY_EDITOR
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            _boot = Object.FindAnyObjectByType<HouseBootstrap>();
+            Assert.IsNotNull(_boot, "cena da casa sem o bootstrap");
+            yield return null;
+        }
+
+        private string OpenCaption(string station)
+        {
+            _boot.House.Find(RoomIds.Shop).Station(station).Activate();
+            var active = _boot.Reading.Active;
+            Assert.IsNotNull(active, $"legenda de {station}");
+            Assert.AreEqual(ReadingKind.Caption, active.Kind);
+            var text = active.Body.GetLocalizedString();
+            _boot.Unzoom();
+            return text;
+        }
+
+        [UnityTest]
+        public IEnumerator Sign_FollowsTheOrderAndTheGlassOnTheWay()
+        {
+            yield return LoadScene("pt-BR");
+
+            Assert.AreEqual("A placa da porta. Virar para <b>Fechado</b> encerra o dia.", OpenCaption("placa"));
+
+            _boot.State.CurrentOrder = "E01";
+            _boot.State.Glass = new GlassState { Ordered = new GlassAmounts().Set("az", 0.2) };
+            Assert.AreEqual(
+                "A placa da porta. Virar para <b>Fechado</b> encerra o dia; a encomenda em produção espera."
+                + " O Sr. Tobin traz o vidro amanhã cedo.",
+                OpenCaption("placa"));
+        }
+
+        [UnityTest]
+        public IEnumerator Calendar_LongDateAndTheOrderInProgress()
+        {
+            yield return LoadScene("pt-BR");
+            _boot.State.Day = 1;
+            Assert.AreEqual("quarta-feira, 3 de abril de 1907.", OpenCaption("cal"));
+
+            _boot.State.Day = 4;
+            _boot.State.CurrentOrder = "E02";
+            Assert.AreEqual("segunda-feira, 8 de abril de 1907. Em produção: <b>Pássaros na sala</b>.",
+                OpenCaption("cal"));
+        }
+
+        [UnityTest]
+        public IEnumerator Calendar_InEnglish()
+        {
+            yield return LoadScene("en");
+            _boot.State.Day = 1;
+            _boot.State.CurrentOrder = "E01";
+            Assert.AreEqual("Wednesday, 3 April 1907. In progress: <b>The kitchen window</b>.", OpenCaption("cal"));
+        }
+    }
+}
