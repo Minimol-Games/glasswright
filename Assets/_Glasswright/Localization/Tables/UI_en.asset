@@ -2241,6 +2241,154 @@ MonoBehaviour:
     m_Localized: The cat has picked the corner by the lamp.
     m_Metadata:
       m_Items: []
+  - m_Id: 5877689252478976
+    m_Localized: The door sign. Turning it to <b>Closed</b> ends the day; the commission in progress will wait.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422016
+    m_Localized: The door sign. Turning it to <b>Closed</b> ends the day.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422017
+    m_Localized: ' Mr Tobin brings the glass early tomorrow.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422018
+    m_Localized: '{0}, {1} {2} 1907'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422019
+    m_Localized: ' In progress: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422020
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422021
+    m_Localized: Sunday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422022
+    m_Localized: Monday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422023
+    m_Localized: Tuesday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422024
+    m_Localized: Wednesday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422025
+    m_Localized: Thursday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422026
+    m_Localized: Friday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422027
+    m_Localized: Saturday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422028
+    m_Localized: January
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422029
+    m_Localized: February
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422030
+    m_Localized: March
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422031
+    m_Localized: April
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422032
+    m_Localized: May
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422033
+    m_Localized: June
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422034
+    m_Localized: July
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422035
+    m_Localized: August
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422036
+    m_Localized: September
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422037
+    m_Localized: October
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422038
+    m_Localized: November
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422039
+    m_Localized: December
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422040
+    m_Localized: The kitchen window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422041
+    m_Localized: Birds in the living room
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422042
+    m_Localized: The Brackenford owl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422043
+    m_Localized: The village chapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422044
+    m_Localized: The Hotel Belvedere fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422045
+    m_Localized: The Porthwenna oculus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422046
+    m_Localized: The staircase peacock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422047
+    m_Localized: Irises in the greenhouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422048
+    m_Localized: The bakery shop window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422049
+    m_Localized: The cathedral rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422050
+    m_Localized: Cecily's studio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422051
+    m_Localized: The station reopens
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

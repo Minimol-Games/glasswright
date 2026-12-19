@@ -2241,6 +2241,154 @@ MonoBehaviour:
     m_Localized: "El gato eligi\xF3 el rinc\xF3n de la l\xE1mpara."
     m_Metadata:
       m_Items: []
+  - m_Id: 5877689252478976
+    m_Localized: "El cartel de la puerta. Darlo vuelta a <b>Cerrado</b> termina el d\xEDa; el encargo en curso espera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422016
+    m_Localized: "El cartel de la puerta. Girarlo a <b>Cerrado</b> termina el d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422017
+    m_Localized: " El se\xF1or Tobin trae el vidrio ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422018
+    m_Localized: '{0}, {1} de {2} de 1907'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422019
+    m_Localized: " En producci\xF3n: <b>{0}</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422020
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422021
+    m_Localized: domingo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422022
+    m_Localized: lunes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422023
+    m_Localized: martes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422024
+    m_Localized: "mi\xE9rcoles"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422025
+    m_Localized: jueves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422026
+    m_Localized: viernes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422027
+    m_Localized: "s\xE1bado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422028
+    m_Localized: enero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422029
+    m_Localized: febrero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422030
+    m_Localized: marzo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422031
+    m_Localized: abril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422032
+    m_Localized: mayo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422033
+    m_Localized: junio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422034
+    m_Localized: julio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422035
+    m_Localized: agosto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422036
+    m_Localized: septiembre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422037
+    m_Localized: octubre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422038
+    m_Localized: noviembre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422039
+    m_Localized: diciembre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422040
+    m_Localized: La ventana de la cocina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422041
+    m_Localized: "P\xE1jaros en la sala"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422042
+    m_Localized: "El b\xFAho de Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422043
+    m_Localized: La capilla del pueblo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422044
+    m_Localized: El abanico del Hotel Belvedere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422045
+    m_Localized: "El \xF3culo de Porthwenna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422046
+    m_Localized: El pavo real de la escalera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422047
+    m_Localized: Lirios en el invernadero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422048
+    m_Localized: "El escaparate de la panader\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422049
+    m_Localized: "El roset\xF3n de la catedral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422050
+    m_Localized: El estudio de Cecily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422051
+    m_Localized: "La estaci\xF3n reabre"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

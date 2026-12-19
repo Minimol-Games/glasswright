@@ -2241,6 +2241,154 @@ MonoBehaviour:
     m_Localized: O gato escolheu o canto da lamparina.
     m_Metadata:
       m_Items: []
+  - m_Id: 5877689252478976
+    m_Localized: "A placa da porta. Virar para <b>Fechado</b> encerra o dia; a encomenda em produ\xE7\xE3o espera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422016
+    m_Localized: A placa da porta. Virar para <b>Fechado</b> encerra o dia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422017
+    m_Localized: " O Sr. Tobin traz o vidro amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422018
+    m_Localized: '{0}, {1} de {2} de 1907'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422019
+    m_Localized: " Em produ\xE7\xE3o: <b>{0}</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422020
+    m_Localized: '{0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422021
+    m_Localized: domingo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422022
+    m_Localized: segunda-feira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422023
+    m_Localized: "ter\xE7a-feira"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422024
+    m_Localized: quarta-feira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422025
+    m_Localized: quinta-feira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422026
+    m_Localized: sexta-feira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422027
+    m_Localized: "s\xE1bado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422028
+    m_Localized: janeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422029
+    m_Localized: fevereiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422030
+    m_Localized: "mar\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422031
+    m_Localized: abril
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422032
+    m_Localized: maio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422033
+    m_Localized: junho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422034
+    m_Localized: julho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422035
+    m_Localized: agosto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422036
+    m_Localized: setembro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422037
+    m_Localized: outubro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422038
+    m_Localized: novembro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422039
+    m_Localized: dezembro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422040
+    m_Localized: A janela da cozinha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422041
+    m_Localized: "P\xE1ssaros na sala"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422042
+    m_Localized: A coruja de Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422043
+    m_Localized: A capela de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422044
+    m_Localized: O leque do Hotel Belvedere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422045
+    m_Localized: "O \xF3culo de Porthwenna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422046
+    m_Localized: "O pav\xE3o da escadaria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422047
+    m_Localized: "\xCDris na estufa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422048
+    m_Localized: A vitrine da padaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422049
+    m_Localized: "A ros\xE1cea da catedral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422050
+    m_Localized: "O ateli\xEA da Cecily"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5877689294422051
+    m_Localized: "A esta\xE7\xE3o reaberta"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

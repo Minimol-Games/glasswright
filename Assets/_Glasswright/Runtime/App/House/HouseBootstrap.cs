@@ -36,6 +36,34 @@ namespace Glasswright.App.House
         [Tooltip("Legenda ao chacoalhar a lata (HTML: lata.saldo, GWt 7a40a6e8, com o saldo em {0}).")]
         [SerializeField] private LocalizedString _tinBalance;
 
+        [Header("Legendas de perto (HTML: caption das estações zoom)")]
+        [Tooltip("Texto já montado, sem tradução própria: {0}. Para legendas feitas de vários pedaços.")]
+        [SerializeField] private LocalizedString _plainText;
+
+        [Tooltip("Placa sem encomenda em produção (GWf 360f4265).")]
+        [SerializeField] private LocalizedString _signCaption;
+
+        [Tooltip("Placa com encomenda em produção (GWf 2ecd876a).")]
+        [SerializeField] private LocalizedString _signCaptionOrder;
+
+        [Tooltip("Linha do vidro pedido, depois da placa (GWt 9a3044ee).")]
+        [SerializeField] private LocalizedString _signGlassComing;
+
+        [Tooltip("Data longa do calendário: {0} dia da semana, {1} dia, {2} mês (GWf 6b889531).")]
+        [SerializeField] private LocalizedString _calendarDate;
+
+        [Tooltip("Linha da encomenda em produção, depois da data: {0} título (GWf 7564ef20).")]
+        [SerializeField] private LocalizedString _calendarOrder;
+
+        [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
+        [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
+
+        [Tooltip("Meses, de janeiro a dezembro (HTML: NV.meses).")]
+        [SerializeField] private LocalizedString[] _months = new LocalizedString[12];
+
+        [Tooltip("Títulos das encomendas (HTML: M2[eid].titulo).")]
+        [SerializeField] private OrderTitleText[] _orderTitles = new OrderTitleText[0];
+
         [Tooltip("Cômodo em que o jogo começa (HTML: a casa abre na loja da frente).")]
         [SerializeField] private string _startRoom = RoomIds.Shop;
 
@@ -176,9 +204,15 @@ namespace Glasswright.App.House
                 return;
             }
             if (!_house.Zoom(h)) return;
-            // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto próprio.
+            // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto portado.
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<ShopCatView>() is { } cat) LookAtCat(cat);
+            else if (Navigation.Current == RoomIds.Shop)
+            {
+                var id = _house.Current.StationId(h);
+                if (id == SignStation) ShowPlain(SignCaptionText());
+                else if (id == CalendarStation) ShowPlain(CalendarCaptionText());
+            }
         }
 
         /// <summary>
@@ -209,6 +243,61 @@ namespace Glasswright.App.House
                 Arguments = new object[] { State.Coins },
             };
             Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = text },
+                Time.realtimeSinceStartupAsDouble);
+        }
+
+        private const string SignStation = "placa";
+        private const string CalendarStation = "cal";
+
+        /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
+        internal string SignCaptionText()
+        {
+            var c = ZoomCaptions.Sign(State);
+            var text = (c.OrderInProgress ? _signCaptionOrder : _signCaption).GetLocalizedString();
+            return c.GlassComing ? text + _signGlassComing.GetLocalizedString() : text;
+        }
+
+        /// <summary>A legenda de perto do calendário (HTML: ge.st cal, caption: data longa + encomenda em produção).</summary>
+        internal string CalendarCaptionText()
+        {
+            var c = ZoomCaptions.Calendar(State);
+            var date = new LocalizedString(_calendarDate.TableReference, _calendarDate.TableEntryReference)
+            {
+                Arguments = new object[]
+                {
+                    _weekdays[(int)c.Date.DayOfWeek].GetLocalizedString(), c.Date.Day,
+                    _months[c.Date.Month - 1].GetLocalizedString(),
+                },
+            };
+            var text = date.GetLocalizedString() + ".";
+            var title = OrderTitle(c.OrderInProgress);
+            if (title == null) return text;
+            var order = new LocalizedString(_calendarOrder.TableReference, _calendarOrder.TableEntryReference)
+            {
+                Arguments = new object[] { title },
+            };
+            return text + order.GetLocalizedString();
+        }
+
+        private string OrderTitle(string orderId)
+        {
+            if (orderId == null) return null;
+            foreach (var t in _orderTitles)
+                if (t.OrderId == orderId && t.Title != null && !t.Title.IsEmpty) return t.Title.GetLocalizedString();
+            return orderId;
+        }
+
+        /// <summary>
+        /// Abre uma legenda já montada de vários pedaços. A língua só muda recarregando no HTML (A01), então montar na
+        /// hora basta.
+        /// </summary>
+        private void ShowPlain(string text)
+        {
+            var body = new LocalizedString(_plainText.TableReference, _plainText.TableEntryReference)
+            {
+                Arguments = new object[] { text },
+            };
+            Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = body },
                 Time.realtimeSinceStartupAsDouble);
         }
 
