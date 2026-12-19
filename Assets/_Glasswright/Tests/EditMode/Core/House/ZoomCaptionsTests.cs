@@ -3,6 +3,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
 using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.House
@@ -168,6 +169,53 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(6, caption.Count);
             Assert.AreEqual(8, caption[0].Day);
             Assert.AreEqual(3, caption[5].Day);
+        }
+    
+        [Test]
+        public void Board_PinnedOrderWinsOverTheGuardedLetter()
+        {
+            var s = new GameState { CurrentOrder = "E02", Accepted = true, Glass = new GlassState() };
+            s.Glass.Guarded.Add("E03");
+            var b = ZoomCaptions.Board(s, HtmlContent.Instance);
+            Assert.AreEqual("E02", b.PinnedOrder);
+            Assert.AreEqual("E03", b.GuardedOrder);
+
+            s.Accepted = false;
+            Assert.IsNull(ZoomCaptions.Board(s, HtmlContent.Instance).PinnedOrder, "de.accepted só depois de aceitar");
+        }
+
+        [Test]
+        public void Board_GuardedLetter_MissingGlassUntilTheStockCovers()
+        {
+            var c = HtmlContent.Instance;
+            var s = new GameState { GlassMode = GlassMode.On, Glass = new GlassState() };
+            s.Glass.Guarded.Add("E03");
+            var b = ZoomCaptions.Board(s, c);
+            var need = c.GlassNeed("E03");
+            CollectionAssert.AreEqual(need.Families, b.Missing.Families, "sem estoque falta tudo");
+            Assert.IsFalse(b.CargoInYard);
+            Assert.IsFalse(b.GlassOrdered);
+
+            foreach (var f in need.Families) s.Glass.Stock.Set(f, need.Get(f));
+            s.Glass.Cargo = new GlassAmounts().Set("az", 0.2);
+            b = ZoomCaptions.Board(s, c);
+            Assert.AreEqual(0, b.Missing.Count, "o vidro chegou: já dá para aceitar");
+            Assert.IsTrue(b.CargoInYard);
+
+            s.GlassMode = GlassMode.Relax;
+            s.Glass.Stock = new GlassAmounts();
+            Assert.AreEqual(0, ZoomCaptions.Board(s, c).Missing.Count, "fora do modo on nada falta");
+        }
+
+        [Test]
+        public void Board_Empty_CountsTheDemoOrdersDelivered()
+        {
+            var s = new GameState();
+            Assert.AreEqual(0, ZoomCaptions.Board(s, HtmlContent.Instance).Delivered);
+            s.Orders["E01"] = OrderStage.Delivered;
+            s.Orders["E02"] = OrderStage.Delivered;
+            s.Orders["E04"] = OrderStage.Delivered;
+            Assert.AreEqual(2, ZoomCaptions.Board(s, HtmlContent.Instance).Delivered, "E04 não está em NV.ordem");
         }
     }
 }

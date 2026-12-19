@@ -1,6 +1,9 @@
 using System;
 using System.Collections.Generic;
 using Glasswright.Core.Calendar;
+using Glasswright.Core.Content;
+using Glasswright.Core.Flow;
+using Glasswright.Core.Glass;
 using Glasswright.Core.State;
 
 namespace Glasswright.Core.House
@@ -96,6 +99,22 @@ namespace Glasswright.Core.House
             var labels = new List<DispatchLabel>();
             for (var i = all.Count - 1; i >= 0 && labels.Count < DispatchWallCaptionLabels; i--) labels.Add(all[i]);
             return labels;
+        }
+    
+        /// <summary>
+        /// O quadro de encomendas (C01; HTML: ge.st quadro, caption): a encomenda aceita presa no quadro; senão a 1ª
+        /// carta guardada, com o vidro que falta e onde ele está; senão quantas janelas já foram entregues.
+        /// </summary>
+        public static BoardCaption Board(GameState s, IGameContent c)
+        {
+            var g = s.Glass;
+            var guarded = g != null && g.Guarded.Count > 0 ? g.Guarded[0] : null;
+            var delivered = 0;
+            foreach (var id in c.OrderSequence)
+                if (s.Orders[id] == OrderStage.Delivered) delivered++;
+            return new BoardCaption(s.Accepted ? s.CurrentOrder : null, guarded,
+                guarded == null ? new GlassAmounts() : GlassFlow.Shortfall(s, c, guarded),
+                g?.Cargo != null, g?.Ordered != null, delivered);
         }
     }
 }

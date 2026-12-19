@@ -5,6 +5,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.Framework.Content;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
@@ -143,6 +144,42 @@ namespace Glasswright.App.House
         [Tooltip("O nome de cada vitral (glass.name.*), para o muro dos despachos.")]
         [SerializeField] private StainedGlassNameText[] _stainedGlassNames = new StainedGlassNameText[0];
 
+        [Tooltip("O conteúdo do jogo (encomendas, vidro pedido…), gerado dos dados do HTML.")]
+        [SerializeField] private GameContentAsset _content;
+
+        [Tooltip("Encomenda presa no quadro: {0} cliente, {1} título (GWf 08c65534).")]
+        [SerializeField] private LocalizedString _boardPinned;
+
+        [Tooltip("Carta guardada com vidro: o vidro chegou (GWVIDTX quadro.pronta, GWt d29ed438).")]
+        [SerializeField] private LocalizedString _boardReady;
+
+        [Tooltip("Carta guardada sem vidro: {0} o que falta (GWVIDTX quadro.guardada, GWt b84873f1).")]
+        [SerializeField] private LocalizedString _boardGuarded;
+
+        [Tooltip("A charrete está no pátio (GWt d428a0e8).")]
+        [SerializeField] private LocalizedString _boardCartInYard;
+
+        [Tooltip("O vidro está a caminho (GWt 7a07d1e9).")]
+        [SerializeField] private LocalizedString _boardGlassComing;
+
+        [Tooltip("Compre na Glass Co. (GWt 6abb1ae6).")]
+        [SerializeField] private LocalizedString _boardBuyGlass;
+
+        [Tooltip("Quadro vazio depois de entregas: {0} as janelas entregues (GWVIDTX quadro.vazioAcao, GWt 08fd79c3).")]
+        [SerializeField] private LocalizedString _boardDelivered;
+
+        [Tooltip("Uma janela entregue (GWt c1bf581b).")]
+        [SerializeField] private LocalizedString _boardDeliveredOne;
+
+        [Tooltip("{0} janelas entregues (GWf 0a4120dc).")]
+        [SerializeField] private LocalizedString _boardDeliveredMany;
+
+        [Tooltip("Os números por extenso de dois a seis, na ordem (GWt 0554de0a…ed8a7983).")]
+        [SerializeField] private LocalizedString[] _boardNumbers = new LocalizedString[5];
+
+        [Tooltip("Quadro vazio (GWt f44417a8).")]
+        [SerializeField] private LocalizedString _boardEmpty;
+
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
 
@@ -156,6 +193,9 @@ namespace Glasswright.App.House
         [SerializeField] private string _startRoom = RoomIds.Shop;
 
         internal GameState State { get; private set; }
+
+        /// <summary>O conteúdo do jogo ligado no Inspector.</summary>
+        internal GameContentAsset Content => _content;
 
         internal RoomNavigation Navigation { get; private set; }
 
@@ -315,6 +355,7 @@ namespace Glasswright.App.House
             {
                 var id = _house.Current.StationId(h);
                 if (id == SignStation) ShowPlain(SignCaptionText());
+                else if (id == BoardStation) ShowPlain(BoardCaptionText());
                 else if (id == CalendarStation) ShowPlain(CalendarCaptionText());
                 else if (id == WindowStation) ShowPlain(WindowCaptionText());
                 else if (h.GetComponent<PhotoView>() is { } photo) ShowPlain(PhotoCaptionText(photo));
@@ -373,6 +414,7 @@ namespace Glasswright.App.House
         private const string StoveStation = "forno";
         private const string CartStation = "carroca";
         private const string MareStation = "egua";
+        private const string BoardStation = "quadro";
         private const string DispatchWallStation = "muro";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
@@ -442,6 +484,33 @@ namespace Glasswright.App.House
             text += " <i>“" + _rackAdaOffcuts.GetLocalizedString() + "”</i> — A.";
             if (!c.AnyBuilt) text += " " + _rackNothingBuilt.GetLocalizedString() + ".";
             return text;
+        }
+
+        /// <summary>A legenda do quadro de encomendas (C01; HTML: ge.st quadro, caption).</summary>
+        internal string BoardCaptionText()
+        {
+            var b = ZoomCaptions.Board(State, _content);
+            if (b.PinnedOrder != null) return Format(_boardPinned, OrderClient(b.PinnedOrder), OrderTitle(b.PinnedOrder));
+            if (b.GuardedOrder != null)
+            {
+                var head = "\u201C" + OrderTitle(b.GuardedOrder) + "\u201D \u00B7 ";
+                if (b.Missing.Count == 0) return head + _boardReady.GetLocalizedString() + ".";
+                var where = b.CargoInYard ? _boardCartInYard : b.GlassOrdered ? _boardGlassComing : _boardBuyGlass;
+                return head + Format(_boardGuarded, GlassList(b.Missing)) + where.GetLocalizedString();
+            }
+            if (b.Delivered == 0) return _boardEmpty.GetLocalizedString();
+            var count = b.Delivered == 1
+                ? _boardDeliveredOne.GetLocalizedString()
+                : Format(_boardDeliveredMany, b.Delivered - 2 < _boardNumbers.Length
+                    ? _boardNumbers[b.Delivered - 2].GetLocalizedString() : b.Delivered.ToString());
+            return Format(_boardDelivered, count);
+        }
+
+        private string OrderClient(string orderId)
+        {
+            foreach (var t in _orderTitles)
+                if (t.OrderId == orderId && t.Client != null && !t.Client.IsEmpty) return t.Client.GetLocalizedString();
+            return "";
         }
 
         /// <summary>A legenda da charrete do Sr. Tobin (C03; HTML: ge.st carroca, caption).</summary>
