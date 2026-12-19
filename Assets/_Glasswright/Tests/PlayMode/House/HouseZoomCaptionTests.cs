@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros e forno, caption).</summary>
+    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros, forno, carroca e egua).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -174,6 +174,45 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.State.GalleryShownDesigns.Add("V01");
             Assert.AreEqual("Stock of sheets and offcuts. <i>“Never throw away an offcut. With the scraps you can make a "
                 + "whole design again, and Honor, over in Bath, buys it.”</i> — A.", OpenWorkshopCaption("vidros"));
+            _boot.Unzoom();
+        }
+    
+        private string OpenYardCaption(string station)
+        {
+            _boot.Navigation.Enter(RoomIds.Yard);
+            _boot.House.Find(RoomIds.Yard).Station(station).Activate();
+            return _boot.Reading.Active.Body.GetLocalizedString();
+        }
+
+        [UnityTest]
+        public IEnumerator Cart_DefaultWithGlassTomorrow_ThenTheCargo()
+        {
+            yield return LoadScene("pt-BR");
+            _boot.State.Glass ??= new GlassState();
+            _boot.State.Glass.Ordered = new GlassAmounts().Set("az", 0.2);
+            Assert.AreEqual("A carroça do Sr. Tobin leva os caixotes grandes. O carteiro só leva cartas. "
+                + "A charrete do Sr. Tobin traz o vidro amanhã cedo.", OpenYardCaption("carroca"));
+            _boot.Unzoom();
+
+            _boot.State.Glass.Cargo = new GlassAmounts().Set("rb", 0.6).Set("cl", 0.4);
+            Assert.AreEqual("Na caçamba: Rubis 0,6 m² · Claros 0,4 m²", OpenYardCaption("carroca"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator Mare_CaptionThenPats_FirstIsTheNuzzleThenTobinByTheDay()
+        {
+            yield return LoadScene("en");
+            _boot.State.Day = 1;
+            Assert.AreEqual("Mr Tobin’s mare waits by the cart, in no hurry.", OpenYardCaption("egua"));
+
+            var mare = _boot.House.Find(RoomIds.Yard).Station("egua");
+            mare.Activate();
+            Assert.AreEqual("<b>Hfff…</b> The mare noses at your hand. <i>A small pleasure, no reward.</i>",
+                _boot.Reading.Active.Body.GetLocalizedString());
+            mare.Activate();
+            Assert.AreEqual("“The last delivery arrived in one piece. She and I took it slow.” <i>— Mr Tobin</i>",
+                _boot.Reading.Active.Body.GetLocalizedString(), "F[(2 + 1) % 4]");
             _boot.Unzoom();
         }
     }

@@ -2473,6 +2473,42 @@ MonoBehaviour:
     m_Localized: Claros
     m_Metadata:
       m_Items: []
+  - m_Id: 5891035703967744
+    m_Localized: 'En la caja del carro: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853824
+    m_Localized: "Caj\xF3n en el carro. El se\xF1or Tobin lo lleva a la panader\xEDa: sal por el <b>port\xF3n de la calle</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853825
+    m_Localized: "El carro del se\xF1or Tobin lleva los cajones grandes. El cartero solo lleva cartas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853826
+    m_Localized: "El carro del se\xF1or Tobin trae el vidrio ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853827
+    m_Localized: "La yegua del se\xF1or Tobin espera junto al carro, sin prisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853828
+    m_Localized: "<b>Bfff\u2026</b> La yegua te arrima el hocico a la mano. <i>Un peque\xF1o placer, sin recompensa.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853829
+    m_Localized: "\u201CLe caes bien. Conmigo solo le gustan las zanahorias.\u201D <i>\u2014 se\xF1or Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853830
+    m_Localized: "\u201CVa a llover hasta el jueves. Ella lo sabe antes que yo.\u201D <i>\u2014 se\xF1or Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853831
+    m_Localized: "\u201CLa \xFAltima entrega lleg\xF3 entera. Ella y yo fuimos despacio.\u201D <i>\u2014 se\xF1or Tobin</i>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

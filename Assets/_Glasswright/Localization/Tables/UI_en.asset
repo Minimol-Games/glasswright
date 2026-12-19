@@ -2473,6 +2473,42 @@ MonoBehaviour:
     m_Localized: Clears
     m_Metadata:
       m_Items: []
+  - m_Id: 5891035703967744
+    m_Localized: 'In the cart bed: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853824
+    m_Localized: 'Crate on the wagon. Mr Tobin takes it to the bakery: go out through the <b>street gate</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853825
+    m_Localized: "Mr Tobin\u2019s wagon carries the big crates. The postman only carries letters."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853826
+    m_Localized: "Mr Tobin\u2019s cart brings the glass early tomorrow."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853827
+    m_Localized: "Mr Tobin\u2019s mare waits by the cart, in no hurry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853828
+    m_Localized: "<b>Hfff\u2026</b> The mare noses at your hand. <i>A small pleasure, no reward.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853829
+    m_Localized: "\u201CShe likes you. With me, she only likes carrots.\u201D <i>\u2014 Mr Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853830
+    m_Localized: "\u201CRain till Thursday. She knows before I do.\u201D <i>\u2014 Mr Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853831
+    m_Localized: "\u201CThe last delivery arrived in one piece. She and I took it slow.\u201D <i>\u2014 Mr Tobin</i>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

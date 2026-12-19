@@ -7,7 +7,7 @@ using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.House
 {
-    /// <summary>C01/C02 · o que as legendas de perto que leem o estado dizem (HTML: ge.st placa, cal e vidros, caption).</summary>
+    /// <summary>C01/C02 · o que as legendas de perto que leem o estado dizem (HTML: ge.st placa, cal, vidros, carroca e egua).</summary>
     public sealed class ZoomCaptionsTests
     {
         [Test]
@@ -110,6 +110,34 @@ namespace Glasswright.Core.Tests.House
             var t = new GameState { Glass = new GlassState() };
             t.GalleryShownDesigns.Add("V03");
             Assert.IsTrue(ZoomCaptions.GlassRack(t).AnyBuilt, "estreou em Bath");
+        }
+    
+        [Test]
+        public void Cart_CargoFirst_ThenTheCrate_ThenTheGlassOrdered()
+        {
+            var s = new GameState { Glass = new GlassState { Ordered = new GlassAmounts().Set("az", 0.2) } };
+            var c = ZoomCaptions.Cart(s);
+            Assert.IsNull(c.Cargo);
+            Assert.IsFalse(c.CrateOnCart);
+            Assert.IsTrue(c.GlassOrdered, "de.vid.pedido: a linha patio.semCarga");
+
+            s.Panels = PanelsLocation.Cart;
+            Assert.IsTrue(ZoomCaptions.Cart(s).CrateOnCart, "de.panels === carroca");
+
+            var cargo = new GlassAmounts().Set("rb", 0.6);
+            s.Glass.Cargo = cargo;
+            Assert.AreSame(cargo, ZoomCaptions.Cart(s).Cargo, "a carga vence");
+        }
+
+        [TestCase(1, 1, 0)]
+        [TestCase(1, 7, 0)]
+        [TestCase(2, 1, 3)]
+        [TestCase(3, 1, 0)]
+        [TestCase(4, 1, 1)]
+        [TestCase(2, 4, 2)]
+        public void MarePatLine_FirstPatIsTheNuzzle_ThenRotatesWithTheDay(int pats, int day, int expected)
+        {
+            Assert.AreEqual(expected, ZoomCaptions.MarePatLine(pats, day), "n === 1 ? F[0] : F[(n + dia) % 4]");
         }
     }
 }
