@@ -1,0 +1,3175 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06933b944c0729749a8c8bbc35c75bac, type: 3}
+  m_Name: GameContent
+  m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Content.GameContentAsset
+  _orderSequence:
+  - E01
+  - E02
+  - E03
+  - E05
+  - E06
+  - E09
+  _orders:
+  - Id: E01
+    City: 1
+    LetterCoins: 30
+    Level: 1
+    DirtySheets: 0
+    PartialPercent: 0
+    Prestige: 10
+    Cut: chumbo
+    NominalSize: 30
+    StainedGlass: V01
+    Room: cozinha
+    GlassNeed:
+    - Family: am
+      Value: 0.3
+    - Family: cl
+      Value: 0.2
+    - Family: vd
+      Value: 0.1
+  - Id: E02
+    City: 1
+    LetterCoins: 65
+    Level: 2
+    DirtySheets: 3
+    PartialPercent: 0
+    Prestige: 10
+    Cut: chumbo
+    NominalSize: 48
+    StainedGlass: V02
+    Room: sala
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: vd
+      Value: 0.2
+    - Family: cl
+      Value: 0.2
+  - Id: E03
+    City: 0
+    LetterCoins: 60
+    Level: 2
+    DirtySheets: 0
+    PartialPercent: 0
+    Prestige: 15
+    Cut: chumbo
+    NominalSize: 10
+    StainedGlass: V03
+    Room: biblioteca
+    GlassNeed:
+    - Family: am
+      Value: 0.3
+    - Family: az
+      Value: 0.3
+    - Family: rb
+      Value: 0.2
+  - Id: E05
+    City: 1
+    LetterCoins: 110
+    Level: 4
+    DirtySheets: 4
+    PartialPercent: 0
+    Prestige: 25
+    Cut: chumbo
+    NominalSize: 108
+    StainedGlass: V05
+    Room: capela
+    GlassNeed:
+    - Family: rb
+      Value: 0.2
+    - Family: am
+      Value: 0.3
+    - Family: az
+      Value: 0.2
+  - Id: E06
+    City: 0
+    LetterCoins: 85
+    Level: 3
+    DirtySheets: 0
+    PartialPercent: 0
+    Prestige: 20
+    Cut: chumbo
+    NominalSize: 18
+    StainedGlass: V06
+    Room: foyer
+    GlassNeed:
+    - Family: az
+      Value: 0.3
+    - Family: cl
+      Value: 0.2
+    - Family: am
+      Value: 0.1
+  - Id: E09
+    City: 0
+    LetterCoins: 90
+    Level: 3
+    DirtySheets: 2
+    PartialPercent: 0
+    Prestige: 15
+    Cut: chumbo
+    NominalSize: 60
+    StainedGlass: V09
+    Room: lanterna
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: vd
+      Value: 0.2
+    - Family: cl
+      Value: 0.2
+  - Id: E04
+    City: 0
+    LetterCoins: 70
+    Level: 3
+    DirtySheets: 0
+    PartialPercent: 25
+    Prestige: 20
+    Cut: classico
+    NominalSize: 108
+    StainedGlass: V04
+    Room: escadaria
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: am
+      Value: 0.2
+    - Family: cl
+      Value: 0.1
+  - Id: E07
+    City: 0
+    LetterCoins: 130
+    Level: 4
+    DirtySheets: 3
+    PartialPercent: 0
+    Prestige: 20
+    Cut: classico
+    NominalSize: 16
+    StainedGlass: V07
+    Room: estufa
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: am
+      Value: 0.2
+    - Family: cl
+      Value: 0.2
+  - Id: E08
+    City: 0
+    LetterCoins: 55
+    Level: 1
+    DirtySheets: 0
+    PartialPercent: 50
+    Prestige: 15
+    Cut: chumbo
+    NominalSize: 12
+    StainedGlass: V08
+    Room: vitrine
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: am
+      Value: 0.2
+    - Family: cl
+      Value: 0.2
+  - Id: E10
+    City: 0
+    LetterCoins: 170
+    Level: 4
+    DirtySheets: 5
+    PartialPercent: 0
+    Prestige: 40
+    Cut: radial
+    NominalSize: 31
+    StainedGlass: V10
+    Room: nave
+    GlassNeed:
+    - Family: az
+      Value: 0.6
+    - Family: am
+      Value: 0.3
+    - Family: cl
+      Value: 0.2
+  - Id: E11
+    City: 0
+    LetterCoins: 90
+    Level: 3
+    DirtySheets: 0
+    PartialPercent: 0
+    Prestige: 20
+    Cut: classico
+    NominalSize: 16
+    StainedGlass: B01
+    Room: atelie
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: am
+      Value: 0.2
+    - Family: cl
+      Value: 0.1
+  - Id: E12
+    City: 0
+    LetterCoins: 120
+    Level: 4
+    DirtySheets: 3
+    PartialPercent: 0
+    Prestige: 20
+    Cut: radial
+    NominalSize: 25
+    StainedGlass: B02
+    Room: estacao
+    GlassNeed:
+    - Family: az
+      Value: 0.4
+    - Family: am
+      Value: 0.2
+    - Family: cl
+      Value: 0.2
+  _titleThresholds: 000000001400000037000000640000008700000096000000be000000i
+  _agenda:
+  - Type: 0
+    OrderId: E01
+    Skip: 1
+  - Type: 0
+    OrderId: E02
+    Skip: 1
+  - Type: 1
+    OrderId: 
+    Skip: 1
+  - Type: 0
+    OrderId: E03
+    Skip: 1
+  - Type: 0
+    OrderId: E05
+    Skip: 1
+  - Type: 1
+    OrderId: 
+    Skip: 1
+  - Type: 0
+    OrderId: E06
+    Skip: 1
+  - Type: 1
+    OrderId: 
+    Skip: 1
+  - Type: 0
+    OrderId: E09
+    Skip: 1
+  - Type: 2
+    OrderId: 
+    Skip: 1
+  _options:
+  - Id: oficio.chegada
+    Values:
+    - cena
+    - carta
+    - pular
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: pular
+    - Style: 0
+      Value: cena
+    - Style: 1
+      Value: cena
+    Tables: []
+  - Id: oficio.limpeza
+    Values:
+    - completa
+    - pular
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: pular
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.separacao
+    Values:
+    - automatica
+    - manual
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: automatica
+    - Style: 0
+      Value: automatica
+    - Style: 1
+      Value: automatica
+    Tables: []
+  - Id: oficio.solda
+    Values:
+    - gesto
+    - automatica
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: automatica
+    - Style: 0
+      Value: gesto
+    - Style: 1
+      Value: gesto
+    Tables: []
+  - Id: oficio.polimento
+    Values:
+    - gesto
+    - rapido
+    - pular
+    Scope: 2
+    Presets:
+    - Style: 1
+      Value: gesto
+    - Style: 0
+      Value: gesto
+    - Style: 2
+      Value: pular
+    Tables: []
+  - Id: oficio.visita
+    Values:
+    - completa
+    - automatica
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: automatica
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.medicao
+    Values:
+    - completa
+    - automatica
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: automatica
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.caixote
+    Values:
+    - automatica
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: automatica
+    - Style: 0
+      Value: automatica
+    - Style: 1
+      Value: automatica
+    Tables: []
+  - Id: oficio.instalacao
+    Values:
+    - completa
+    - pular
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: pular
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.entrega
+    Values:
+    - resumo
+    - pular
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: pular
+    - Style: 0
+      Value: resumo
+    - Style: 1
+      Value: resumo
+    Tables: []
+  - Id: oficio.orientacao
+    Values:
+    - completa
+    - bilhetes
+    - nenhuma
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: nenhuma
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: mesa.luz
+    Values:
+    - ligada
+    - desligada
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: ligada
+    - Style: 0
+      Value: ligada
+    - Style: 1
+      Value: ligada
+    Tables: []
+  - Id: mesa.referencia
+    Values:
+    - mesa
+    - janela
+    - desligada
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: mesa
+    - Level: 1
+      Value: janela
+    - Level: 2
+      Value: desligada
+  - Id: mesa.encaixe
+    Values:
+    - tolerante
+    - normal
+    - exato
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: tolerante
+    - Level: 1
+      Value: normal
+    - Level: 2
+      Value: exato
+  - Id: mesa.blocos
+    Values:
+    - ligados
+    - desligados
+    Scope: 2
+    Presets:
+    - Style: 2
+      Value: ligados
+    - Style: 0
+      Value: desligados
+    - Style: 1
+      Value: desligados
+    Tables:
+    - Level: 2
+      Value: ligados
+  - Id: mesa.brilho
+    Values:
+    - ligado
+    - desligado
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: ligado
+    - Level: 1
+      Value: ligado
+    - Level: 2
+      Value: desligado
+  - Id: mesa.rotacao
+    Values:
+    - ligada
+    - desligada
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: desligada
+    - Level: 1
+      Value: desligada
+    - Level: 2
+      Value: ligada
+  - Id: mesa.viradas
+    Values:
+    - ligada
+    - desligada
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: desligada
+    - Level: 1
+      Value: desligada
+    - Level: 2
+      Value: desligada
+  - Id: mesa.bandejas
+    Values:
+    - ligadas
+    - compradas
+    - desligadas
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: ligadas
+    - Style: 0
+      Value: ligadas
+    - Style: 1
+      Value: compradas
+    Tables: []
+  - Id: mesa.localizador
+    Values:
+    - ligado
+    - comprado
+    - desligado
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: desligado
+    - Style: 0
+      Value: ligado
+    - Style: 1
+      Value: comprado
+    Tables: []
+  - Id: mesa.lupa
+    Values:
+    - ligada
+    - comprada
+    - desligada
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: desligada
+    - Style: 0
+      Value: ligada
+    - Style: 1
+      Value: comprada
+    Tables: []
+  - Id: mesa.mao_guia
+    Values:
+    - ligada
+    - desligada
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: desligada
+    - Style: 0
+      Value: ligada
+    - Style: 1
+      Value: ligada
+    Tables: []
+  - Id: mesa.contador
+    Values:
+    - ligado
+    - desligado
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: ligado
+    - Style: 0
+      Value: ligado
+    - Style: 1
+      Value: ligado
+    Tables: []
+  - Id: mesa.silhueta
+    Values:
+    - visivel
+    - escondido
+    Scope: 1
+    Presets: []
+    Tables:
+    - Level: 0
+      Value: visivel
+    - Level: 1
+      Value: visivel
+    - Level: 2
+      Value: escondido
+  - Id: campanha.vitrais
+    Values:
+    - campanha
+    - todos
+    Scope: 0
+    Presets:
+    - Style: 2
+      Value: todos
+    - Style: 0
+      Value: campanha
+    - Style: 1
+      Value: campanha
+    Tables: []
+  - Id: oficio.corte
+    Values:
+    - completa
+    - automatica
+    Scope: 3
+    Presets:
+    - Style: 2
+      Value: completa
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.cavalete
+    Values:
+    - completa
+    - automatica
+    Scope: 3
+    Presets:
+    - Style: 2
+      Value: completa
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  - Id: oficio.massa
+    Values:
+    - completa
+    - automatica
+    Scope: 3
+    Presets:
+    - Style: 2
+      Value: completa
+    - Style: 0
+      Value: completa
+    - Style: 1
+      Value: completa
+    Tables: []
+  _familyPrices:
+  - Family: az
+    Value: 60
+  - Family: rb
+    Value: 100
+  - Family: am
+    Value: 70
+  - Family: vd
+    Value: 55
+  - Family: cl
+    Value: 40
+  _gallerySplits:
+  - StainedGlass: V01
+    Split:
+    - Family: am
+      Value: 0.5
+    - Family: cl
+      Value: 0.3
+    - Family: vd
+      Value: 0.2
+  - StainedGlass: V02
+    Split:
+    - Family: az
+      Value: 0.5
+    - Family: vd
+      Value: 0.3
+    - Family: cl
+      Value: 0.2
+  - StainedGlass: V03
+    Split:
+    - Family: am
+      Value: 0.4
+    - Family: az
+      Value: 0.35
+    - Family: rb
+      Value: 0.25
+  - StainedGlass: V06
+    Split:
+    - Family: az
+      Value: 0.5
+    - Family: cl
+      Value: 0.3
+    - Family: am
+      Value: 0.2
+  - StainedGlass: V09
+    Split:
+    - Family: az
+      Value: 0.45
+    - Family: vd
+      Value: 0.3
+    - Family: cl
+      Value: 0.25
+  - StainedGlass: V05
+    Split:
+    - Family: rb
+      Value: 0.3
+    - Family: am
+      Value: 0.4
+    - Family: az
+      Value: 0.3
+  _stainedGlass:
+  - V01
+  - V02
+  - V03
+  - V04
+  - V05
+  - V06
+  - V07
+  - V08
+  - V09
+  - V10
+  - B01
+  - B02
+  _records:
+  - Id: oficina
+    ForSale: 0
+    Price: 0
+  - Id: padaria
+    ForSale: 1
+    Price: 15
+  - Id: sala
+    ForSale: 1
+    Price: 15
+  - Id: biblioteca
+    ForSale: 1
+    Price: 20
+  - Id: capela
+    ForSale: 0
+    Price: 20
+  - Id: teatro
+    ForSale: 0
+    Price: 25
+  - Id: farol
+    ForSale: 0
+    Price: 25
+  - Id: cais
+    ForSale: 0
+    Price: 20
+  - Id: coreto
+    ForSale: 0
+    Price: 25
+  - Id: ninar
+    ForSale: 0
+    Price: 15
+  - Id: polca
+    ForSale: 0
+    Price: 15
+  - Id: noite
+    ForSale: 0
+    Price: 25
+  - Id: tempestade
+    ForSale: 0
+    Price: 30
+  _tools:
+  - Id: L05
+    Price: 60
+  - Id: L04
+    Price: 80
+  - Id: L02
+    Price: 90
+  - Id: L01
+    Price: 110
+  - Id: L03
+    Price: 150
+  - Id: mesa_de_luz
+    Price: 0
+  - Id: filtro_de_chumbo
+    Price: 0
+  - Id: peca_contra_a_luz
+    Price: 0
+  _pieces:
+  - StainedGlass: V01
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V01
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V01
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V01
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V01
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V01
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V01
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V01
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V01
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V01
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V01
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V01
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V01
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V01
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V01
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V01
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V01
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: V01
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V01
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 348
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 45
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 45
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 45
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 45
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V01
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 45
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 57
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 57
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 57
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 57
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V01
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 57
+  - StainedGlass: V02
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V02
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V02
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 109
+  - StainedGlass: V02
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V02
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V02
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V02
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V02
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 24
+  - StainedGlass: V02
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 434
+  - StainedGlass: V02
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V02
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V02
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V02
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V02
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 178
+  - StainedGlass: V02
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V02
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 249
+  - StainedGlass: V02
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V02
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 354
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V02
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 73
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 73
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 73
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 73
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V02
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 73
+  - StainedGlass: V03
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V03
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V03
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V03
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 109
+  - StainedGlass: V03
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V03
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V03
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V03
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 24
+  - StainedGlass: V03
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 434
+  - StainedGlass: V03
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V03
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V03
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V03
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V03
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V03
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 178
+  - StainedGlass: V03
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V03
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 249
+  - StainedGlass: V03
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V03
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 354
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 69
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 69
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 69
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 69
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: V03
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 69
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 81
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 81
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 81
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 81
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V03
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 81
+  - StainedGlass: V04
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V04
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V04
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V04
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V04
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V04
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V04
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V04
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V04
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 430
+  - StainedGlass: V04
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V04
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V04
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V04
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V04
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V04
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V04
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V04
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 251
+  - StainedGlass: V04
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V04
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 356
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 87
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 87
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 87
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 87
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V04
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 87
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 99
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 99
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 99
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 99
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V04
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 99
+  - StainedGlass: V05
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 8
+  - StainedGlass: V05
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V05
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V05
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V05
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V05
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V05
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V05
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 26
+  - StainedGlass: V05
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V05
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V05
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V05
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V05
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V05
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V05
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 178
+  - StainedGlass: V05
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V05
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 249
+  - StainedGlass: V05
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 30
+  - StainedGlass: V05
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 354
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 88
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 88
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 88
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 88
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V05
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 88
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V05
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 8
+  - StainedGlass: V06
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V06
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 11
+  - StainedGlass: V06
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V06
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V06
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V06
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V06
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V06
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 26
+  - StainedGlass: V06
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V06
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V06
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 60
+  - StainedGlass: V06
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V06
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 109
+  - StainedGlass: V06
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V06
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 181
+  - StainedGlass: V06
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V06
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 252
+  - StainedGlass: V06
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V06
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 361
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V06
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 110
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 110
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 110
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 110
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V06
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 110
+  - StainedGlass: V07
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V07
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V07
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V07
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V07
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V07
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V07
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V07
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V07
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V07
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V07
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V07
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V07
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V07
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V07
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V07
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V07
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: V07
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V07
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 348
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V07
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 100
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 112
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 112
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 112
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 112
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V07
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 112
+  - StainedGlass: V08
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V08
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V08
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V08
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V08
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 190
+  - StainedGlass: V08
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: V08
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 299
+  - StainedGlass: V08
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V08
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V08
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V08
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V08
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V08
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V08
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V08
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V08
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V08
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: V08
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V08
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 348
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 95
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 95
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 95
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 95
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V08
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 95
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 105
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 105
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 105
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 105
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V08
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 105
+  - StainedGlass: V09
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V09
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V09
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V09
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V09
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 15
+  - StainedGlass: V09
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V09
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V09
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 26
+  - StainedGlass: V09
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V09
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V09
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V09
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V09
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V09
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V09
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V09
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V09
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: V09
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V09
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 361
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 107
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 107
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 107
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 107
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: V09
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 107
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 119
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 119
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 119
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 119
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V09
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 119
+  - StainedGlass: V10
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V10
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 48
+  - StainedGlass: V10
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V10
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V10
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 15
+  - StainedGlass: V10
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: V10
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: V10
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: V10
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 26
+  - StainedGlass: V10
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 432
+  - StainedGlass: V10
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: V10
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: V10
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: V10
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: V10
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: V10
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: V10
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: V10
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: V10
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: V10
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 361
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 123
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 123
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 123
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 123
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: V10
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 123
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 22
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 135
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 22
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 135
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 22
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 135
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 22
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 135
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 22
+  - StainedGlass: V10
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 135
+  - StainedGlass: B01
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: B01
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 49
+  - StainedGlass: B01
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B01
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: B01
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 196
+  - StainedGlass: B01
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 20
+  - StainedGlass: B01
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: B01
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: B01
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 441
+  - StainedGlass: B01
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: B01
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 61
+  - StainedGlass: B01
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: B01
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 108
+  - StainedGlass: B01
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: B01
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 180
+  - StainedGlass: B01
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: B01
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 253
+  - StainedGlass: B01
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: B01
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 348
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 93
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 93
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 93
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 93
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 10
+  - StainedGlass: B01
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 93
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 105
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 105
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 105
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 105
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B01
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 105
+  - StainedGlass: B02
+    Cut: classico
+    Size: 48
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: B02
+    Cut: classico
+    Size: 48
+    Scale: real
+    Pieces: 46
+  - StainedGlass: B02
+    Cut: classico
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: classico
+    Size: 108
+    Scale: real
+    Pieces: 109
+  - StainedGlass: B02
+    Cut: classico
+    Size: 192
+    Scale: curta
+    Pieces: 16
+  - StainedGlass: B02
+    Cut: classico
+    Size: 192
+    Scale: real
+    Pieces: 192
+  - StainedGlass: B02
+    Cut: classico
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: classico
+    Size: 300
+    Scale: real
+    Pieces: 300
+  - StainedGlass: B02
+    Cut: classico
+    Size: 432
+    Scale: curta
+    Pieces: 24
+  - StainedGlass: B02
+    Cut: classico
+    Size: 432
+    Scale: real
+    Pieces: 435
+  - StainedGlass: B02
+    Cut: radial
+    Size: 60
+    Scale: curta
+    Pieces: 9
+  - StainedGlass: B02
+    Cut: radial
+    Size: 60
+    Scale: real
+    Pieces: 60
+  - StainedGlass: B02
+    Cut: radial
+    Size: 108
+    Scale: curta
+    Pieces: 13
+  - StainedGlass: B02
+    Cut: radial
+    Size: 108
+    Scale: real
+    Pieces: 109
+  - StainedGlass: B02
+    Cut: radial
+    Size: 180
+    Scale: curta
+    Pieces: 19
+  - StainedGlass: B02
+    Cut: radial
+    Size: 180
+    Scale: real
+    Pieces: 181
+  - StainedGlass: B02
+    Cut: radial
+    Size: 252
+    Scale: curta
+    Pieces: 25
+  - StainedGlass: B02
+    Cut: radial
+    Size: 252
+    Scale: real
+    Pieces: 252
+  - StainedGlass: B02
+    Cut: radial
+    Size: 360
+    Scale: curta
+    Pieces: 31
+  - StainedGlass: B02
+    Cut: radial
+    Size: 360
+    Scale: real
+    Pieces: 356
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 48
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 48
+    Scale: real
+    Pieces: 67
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 108
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 108
+    Scale: real
+    Pieces: 67
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 192
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 192
+    Scale: real
+    Pieces: 67
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 300
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 300
+    Scale: real
+    Pieces: 67
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 432
+    Scale: curta
+    Pieces: 12
+  - StainedGlass: B02
+    Cut: chumbo
+    Size: 432
+    Scale: real
+    Pieces: 67
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 48
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 48
+    Scale: real
+    Pieces: 79
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 108
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 108
+    Scale: real
+    Pieces: 79
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 192
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 192
+    Scale: real
+    Pieces: 79
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 300
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 300
+    Scale: real
+    Pieces: 79
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 432
+    Scale: curta
+    Pieces: 18
+  - StainedGlass: B02
+    Cut: estrutura
+    Size: 432
+    Scale: real
+    Pieces: 79
