@@ -2389,6 +2389,42 @@ MonoBehaviour:
     m_Localized: "A esta\xE7\xE3o reaberta"
     m_Metadata:
       m_Items: []
+  - m_Id: 5882024992604160
+    m_Localized: <i>A vitrine da Ada.</i> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295936
+    m_Localized: "A vitrine da Ada, inteira. Quando o sol da tarde bate nela, o ch\xE3o da loja se acende."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295937
+    m_Localized: "<i>\u201CVer\xE3o de 1889: a Ada, o mestre dela, um aprendiz mais velho e voc\xEA, com nove anos, "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295938
+    m_Localized: agarrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295939
+    m_Localized: " ao vidro azul.\u201D</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295940
+    m_Localized: "Atr\xE1s de voc\xEAs, a vitrine da loja, a mesma de hoje."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295941
+    m_Localized: "<i>\u201C{0} {1}\u201D</i><br><size=83%>No verso, a letra da Ada.</size>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295942
+    m_Localized: A melhor aprendiz que tive.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295943
+    m_Localized: A oficina sempre foi um pouco sua.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

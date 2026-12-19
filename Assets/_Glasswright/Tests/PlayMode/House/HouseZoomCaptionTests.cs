@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01 · legendas de perto da placa e do calendário (HTML: ge.st placa e cal, caption).</summary>
+    /// <summary>C01 · legendas de perto da placa, do calendário, da vitrine e da foto (HTML: ge.st placa, cal, vitr, foto).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -93,6 +93,38 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.State.Day = 1;
             _boot.State.CurrentOrder = "E01";
             Assert.AreEqual("Wednesday, 3 April 1907. In progress: <b>The kitchen window</b>.", OpenCaption("cal"));
+        }
+    
+        [UnityTest]
+        public IEnumerator Window_IsWhole()
+        {
+            yield return LoadScene("pt-BR");
+            Assert.AreEqual("<i>A vitrine da Ada.</i> A vitrine da Ada, inteira. Quando o sol da tarde bate nela, "
+                + "o chão da loja se acende.", OpenCaption("vitr"));
+        }
+
+        [UnityTest]
+        public IEnumerator Photo_ActFlipsToAdasHandwritingAndBack()
+        {
+            yield return LoadScene("en");
+            var station = _boot.House.Find(RoomIds.Shop).Station("foto");
+            var photo = station.GetComponent<Glasswright.House.PhotoView>();
+            Assert.IsNotNull(photo, "foto sem o PhotoView");
+
+            station.Activate();
+            Assert.AreEqual("<i>“Summer of 1889: Ada, her master, an older apprentice, and you, nine years old, clinging"
+                + " to the blue glass.”</i><br><size=83%>Behind you, the shop window, the same as today.</size>",
+                _boot.Reading.Active.Body.GetLocalizedString());
+
+            station.Activate();
+            Assert.IsTrue(photo.Flipped);
+            Assert.AreEqual("<i>“The best apprentice I ever had. The workshop was always a little bit yours.”</i>"
+                + "<br><size=83%>On the back, Ada’s handwriting.</size>", _boot.Reading.Active.Body.GetLocalizedString());
+
+            station.Activate();
+            Assert.IsFalse(photo.Flipped);
+            StringAssert.StartsWith("<i>“Summer of 1889", _boot.Reading.Active.Body.GetLocalizedString());
+            _boot.Unzoom();
         }
     }
 }

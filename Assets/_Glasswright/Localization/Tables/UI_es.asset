@@ -2389,6 +2389,42 @@ MonoBehaviour:
     m_Localized: "La estaci\xF3n reabre"
     m_Metadata:
       m_Items: []
+  - m_Id: 5882024992604160
+    m_Localized: <i>El escaparate de Ada.</i> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295936
+    m_Localized: El escaparate de Ada, entero. Cuando le da el sol de la tarde, el suelo de la tienda se enciende.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295937
+    m_Localized: "<i>\u201CVerano de 1889: Ada, su maestro, un aprendiz mayor y t\xFA, con nueve a\xF1os, "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295938
+    m_Localized: agarrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295939
+    m_Localized: " al vidrio azul.\u201D</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295940
+    m_Localized: "Detr\xE1s de ustedes, el escaparate de la tienda, el mismo de hoy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295941
+    m_Localized: "<i>\u201C{0} {1}\u201D</i><br><size=83%>Al dorso, la letra de Ada.</size>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295942
+    m_Localized: La mejor aprendiz que tuve.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295943
+    m_Localized: El taller siempre fue un poco tuyo.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
