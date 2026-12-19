@@ -84,6 +84,9 @@ function dumpRooms() {
         bounds: s.group ? worldBox(s.group) : null,
         box: s.box && s.box.isBox3 ? box(s.box) : s.box,
         proxy: s.proxy && s.proxy.isObject3D ? worldBox(s.proxy) : null,
+        // Enquadramento de perto das estações "zoom" (Pf: ei(Sn(), n.cam, 0.6)) e a legenda, quando é texto fixo.
+        cam: s.cam && s.cam.pos ? { pos: v3(s.cam.pos), tgt: v3(s.cam.tgt), fov: s.cam.fov } : null,
+        caption: typeof s.caption === "string" ? s.caption : s.caption ? "(função)" : null,
       })),
       lights, meshes,
     };
