@@ -99,13 +99,17 @@ namespace Glasswright.Core.Flow
             return true;
         }
 
-        /// <summary>Descarrega a charrete na estante. HTML: NV.vidUnloadDo.</summary>
+        /// <summary>
+        /// Descarrega a charrete na estante e marca o vidro como recém-chegado. HTML: NV.vidUnloadDo; todo chamador põe
+        /// de.vid.novo = !0 logo depois.
+        /// </summary>
         public static void Unload(GameState s)
         {
             var g = s.Glass;
             if (g == null || g.Cargo == null) return;
             foreach (var f in g.Cargo.Families) g.Stock.Set(f, GlassRules.RoundTenth(g.Stock.Get(f) + g.Cargo.Get(f)));
             g.Cargo = null;
+            g.JustArrived = true;
         }
     }
 }

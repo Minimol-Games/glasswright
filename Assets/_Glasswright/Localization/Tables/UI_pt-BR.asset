@@ -2425,6 +2425,54 @@ MonoBehaviour:
     m_Localized: A oficina sempre foi um pouco sua.
     m_Metadata:
       m_Items: []
+  - m_Id: 5886752350699520
+    m_Localized: "<b>Fog\xE3o a lenha</b>: segura o frio de abril longe dos vidros. A chaleira da Ada mora em cima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391296
+    m_Localized: "<b>Chegou vidro</b> \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391297
+    m_Localized: "Estante de vidros, folhas em p\xE9 por cor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391298
+    m_Localized: Estoque de folhas e sobras.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391299
+    m_Localized: 'a caminho: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391300
+    m_Localized: "Nunca jogue fora um retalho. Com as sobras voc\xEA refaz um desenho inteiro, e a Honor, l\xE1 em Bath, compra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391301
+    m_Localized: A pasta da galeria abre depois da primeira janela entregue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391302
+    m_Localized: Azuis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362816
+    m_Localized: Rubis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362817
+    m_Localized: "\xC2mbares"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362818
+    m_Localized: Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362819
+    m_Localized: Claros
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

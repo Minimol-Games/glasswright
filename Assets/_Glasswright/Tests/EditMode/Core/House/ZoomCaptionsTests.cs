@@ -1,4 +1,5 @@
 using System;
+using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -6,7 +7,7 @@ using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.House
 {
-    /// <summary>C01 · o que as legendas de perto da placa e do calendário dizem (HTML: ge.st placa e cal, caption).</summary>
+    /// <summary>C01/C02 · o que as legendas de perto que leem o estado dizem (HTML: ge.st placa, cal e vidros, caption).</summary>
     public sealed class ZoomCaptionsTests
     {
         [Test]
@@ -48,6 +49,67 @@ namespace Glasswright.Core.Tests.House
 
             Assert.AreEqual(new DateTime(1907, 4, 8), c.Date);
             Assert.AreEqual("E02", c.OrderInProgress);
+        }
+    
+        [Test]
+        public void GlassRack_NewGame_CountsGlass_NothingComing_NothingBuilt()
+        {
+            var s = new GameState { Glass = new GlassState() };
+
+            var c = ZoomCaptions.GlassRack(s);
+
+            Assert.IsTrue(c.Counted, "vidMode on");
+            Assert.IsFalse(c.JustArrived);
+            Assert.IsNull(c.Coming);
+            Assert.IsFalse(c.AnyBuilt, "vidMontados vazio");
+        }
+
+        [Test]
+        public void GlassRack_CargoWinsOverTheOrder_AndRelaxedModeDoesNotCount()
+        {
+            var cargo = new GlassAmounts().Set("rb", 0.6);
+            var s = new GameState
+            {
+                GlassMode = GlassMode.Relax,
+                Glass = new GlassState { Ordered = new GlassAmounts().Set("az", 0.2), Cargo = cargo },
+            };
+
+            var c = ZoomCaptions.GlassRack(s);
+
+            Assert.IsFalse(c.Counted);
+            Assert.AreSame(cargo, c.Coming, "v.carga || v.pedido");
+        }
+
+        [Test]
+        public void GlassRack_AfterUnload_IsJustArrived_UntilTheRackIsLookedAt()
+        {
+            var s = new GameState { Glass = new GlassState { Cargo = new GlassAmounts().Set("rb", 0.6) } };
+
+            GlassFlow.Unload(s);
+            Assert.IsTrue(ZoomCaptions.GlassRack(s).JustArrived, "de.vid.novo depois da descarga");
+
+            ZoomCaptions.LookAtGlassRack(s);
+            Assert.IsFalse(ZoomCaptions.GlassRack(s).JustArrived, "o act da estante apaga o novo");
+        }
+
+        [Test]
+        public void GlassRack_AnyBuilt_FromDeliveredOrBuiltOrders_TheCurrentBuiltOrBath()
+        {
+            var s = new GameState { Glass = new GlassState() };
+            s.Orders["E01"] = OrderStage.Accepted;
+            Assert.IsFalse(ZoomCaptions.GlassRack(s).AnyBuilt);
+
+            s.CurrentOrder = "E01";
+            s.Built = true;
+            Assert.IsTrue(ZoomCaptions.GlassRack(s).AnyBuilt, "e === de.cur && de.built");
+
+            s.Built = false;
+            s.Orders["E01"] = OrderStage.Delivered;
+            Assert.IsTrue(ZoomCaptions.GlassRack(s).AnyBuilt, "entregue");
+
+            var t = new GameState { Glass = new GlassState() };
+            t.GalleryShownDesigns.Add("V03");
+            Assert.IsTrue(ZoomCaptions.GlassRack(t).AnyBuilt, "estreou em Bath");
         }
     }
 }

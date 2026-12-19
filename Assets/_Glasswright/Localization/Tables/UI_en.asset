@@ -2425,6 +2425,54 @@ MonoBehaviour:
     m_Localized: The workshop was always a little bit yours.
     m_Metadata:
       m_Items: []
+  - m_Id: 5886752350699520
+    m_Localized: "<b>Wood stove</b>: keeps the April cold away from the glass. Ada\u2019s kettle lives on top."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391296
+    m_Localized: "<b>Glass has arrived</b> \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391297
+    m_Localized: Glass rack, sheets standing by colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391298
+    m_Localized: Stock of sheets and offcuts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391299
+    m_Localized: 'on its way: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391300
+    m_Localized: Never throw away an offcut. With the scraps you can make a whole design again, and Honor, over in Bath, buys it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391301
+    m_Localized: The gallery portfolio opens after the first window is delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391302
+    m_Localized: Blues
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362816
+    m_Localized: Rubies
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362817
+    m_Localized: Ambers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362818
+    m_Localized: Greens
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362819
+    m_Localized: Clears
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

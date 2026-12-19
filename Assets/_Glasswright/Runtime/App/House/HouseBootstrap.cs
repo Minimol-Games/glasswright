@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using Glasswright.Core.Flow;
+using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Input;
@@ -10,6 +12,7 @@ using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 namespace Glasswright.App.House
 {
@@ -81,6 +84,30 @@ namespace Glasswright.App.House
 
         [Tooltip("Verso, segunda frase (T7TX foto.verso3, GWt 275b0a8c).")]
         [SerializeField] private LocalizedString _photoBackSecond;
+
+        [Tooltip("Fogão a lenha (GWt 3cc5d7ed).")]
+        [SerializeField] private LocalizedString _stoveCaption;
+
+        [Tooltip("Estante: \"Chegou vidro · \" depois da descarga (GWt e74ca5a2).")]
+        [SerializeField] private LocalizedString _rackJustArrived;
+
+        [Tooltip("Estante com o vidro contado (GWVIDTX estante.legenda, GWt 65eaab33).")]
+        [SerializeField] private LocalizedString _rackCounted;
+
+        [Tooltip("Estante sem o vidro contado (GWt b47f4eef).")]
+        [SerializeField] private LocalizedString _rackStock;
+
+        [Tooltip("O que vem a caminho: {0} lista (GWVIDTX estante.pedido).")]
+        [SerializeField] private LocalizedString _rackComing;
+
+        [Tooltip("A frase da Ada sobre os retalhos (GWVIDTX ada.retalhos, GWt dfce7b84).")]
+        [SerializeField] private LocalizedString _rackAdaOffcuts;
+
+        [Tooltip("Sem desenho montado ainda (GWVIDTX estante.semMontados, GWt dbf9b3fa).")]
+        [SerializeField] private LocalizedString _rackNothingBuilt;
+
+        [Tooltip("Nomes das famílias de vidro, na ordem az, rb, am, vd, cl (GWVIDTX fam.*).")]
+        [SerializeField] private LocalizedString[] _glassFamilies = new LocalizedString[5];
 
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
@@ -234,6 +261,12 @@ namespace Glasswright.App.House
             // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto portado.
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<ShopCatView>() is { } cat) LookAtCat(cat);
+            else if (Navigation.Current == RoomIds.Workshop)
+            {
+                var id = _house.Current.StationId(h);
+                if (id == RackStation) ShowPlain(GlassRackCaptionText());
+                else if (id == StoveStation) ShowPlain(_stoveCaption.GetLocalizedString());
+            }
             else if (Navigation.Current == RoomIds.Shop)
             {
                 var id = _house.Current.StationId(h);
@@ -252,6 +285,12 @@ namespace Glasswright.App.House
         {
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
+            else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
+            {
+                // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
+                ZoomCaptions.LookAtGlassRack(State);
+                ShowPlain(GlassRackCaptionText());
+            }
         }
 
         /// <summary>Vira o retrato e troca a legenda pela do outro lado (HTML: GWfotoVirar). O som A17 fica com o áudio.</summary>
@@ -286,6 +325,7 @@ namespace Glasswright.App.House
         private const string SignStation = "placa";
         private const string CalendarStation = "cal";
         private const string WindowStation = "vitr";
+        private const string StoveStation = "forno";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
         internal string SignCaptionText()
@@ -334,6 +374,41 @@ namespace Glasswright.App.House
             // HTML: <br><small>…</small>; o rich text do UI Toolkit não tem <small>, então vai <size=83%>.
             return _photoFrontStart.GetLocalizedString() + _photoClinging.GetLocalizedString()
                 + _photoFrontEnd.GetLocalizedString() + "<br><size=83%>" + _photoBehind.GetLocalizedString() + "</size>";
+        }
+
+        /// <summary>
+        /// A legenda da estante de vidro (C02; HTML: ge.st vidros, caption). A lista do estoque que o HTML monta não
+        /// aparece: o texto de estante.legenda não tem {lista}.
+        /// </summary>
+        internal string GlassRackCaptionText()
+        {
+            var c = ZoomCaptions.GlassRack(State);
+            var text = c.JustArrived ? _rackJustArrived.GetLocalizedString() : "";
+            if (c.Counted)
+            {
+                text += _rackCounted.GetLocalizedString();
+                if (c.Coming != null) text += " · " + Format(_rackComing, GlassList(c.Coming));
+                text += ".";
+            }
+            else text += _rackStock.GetLocalizedString();
+            text += " <i>“" + _rackAdaOffcuts.GetLocalizedString() + "”</i> — A.";
+            if (!c.AnyBuilt) text += " " + _rackNothingBuilt.GetLocalizedString() + ".";
+            return text;
+        }
+
+        /// <summary>"Rubis 0,6 m² · Azuis 0,2 m²" na ordem das chaves (HTML: NV.vidLista, NV.m2Txt).</summary>
+        private string GlassList(GlassAmounts amounts)
+        {
+            var culture = LocalizationSettings.SelectedLocale?.Identifier.CultureInfo;
+            var separator = culture != null ? culture.NumberFormat.NumberDecimalSeparator[0] : ',';
+            var parts = new List<string>();
+            foreach (var f in amounts.Families)
+            {
+                var i = Array.IndexOf(GlassFlow.Families, f);
+                var name = i >= 0 && i < _glassFamilies.Length ? _glassFamilies[i].GetLocalizedString() : f;
+                parts.Add(name + " " + GlassRules.FormatSquareMeters(amounts.Get(f), separator));
+            }
+            return string.Join(" · ", parts);
         }
 
         private static string Format(LocalizedString format, params object[] args) =>
