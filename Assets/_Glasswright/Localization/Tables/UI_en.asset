@@ -2545,6 +2545,102 @@ MonoBehaviour:
     m_Localized: Porthwenna
     m_Metadata:
       m_Items: []
+  - m_Id: 5906745884835840
+    m_Localized: "<b>{0}</b>\u2019s commission pinned to the board: \u201C{1}\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304832
+    m_Localized: The glass has arrived. You can accept now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304833
+    m_Localized: "Pinned to the board. Still missing: {0}. The letter will wait; there\u2019s no deadline."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304834
+    m_Localized: ' The cart is in the <b>yard</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304835
+    m_Localized: ' The glass is on its way.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304836
+    m_Localized: ' Buy it at the <b>Merrowby Glass Co.</b>, on the map.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304837
+    m_Localized: '{0} on the board. The next one comes by post.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304838
+    m_Localized: One window delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304839
+    m_Localized: '{0} windows delivered'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304840
+    m_Localized: Two
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304841
+    m_Localized: Three
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304842
+    m_Localized: Four
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304843
+    m_Localized: Five
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304844
+    m_Localized: Six
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304845
+    m_Localized: Empty board. The letters you keep for later show up here.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304846
+    m_Localized: Lucy Bunting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304847
+    m_Localized: The Ellery family
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304848
+    m_Localized: Agatha Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304849
+    m_Localized: Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304850
+    m_Localized: Irene Pascoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304851
+    m_Localized: Felix Arden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304852
+    m_Localized: Helen Marsh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304853
+    m_Localized: The Treloars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304854
+    m_Localized: The Cathedral Chapter
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

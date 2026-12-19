@@ -2545,6 +2545,102 @@ MonoBehaviour:
     m_Localized: Porthwenna
     m_Metadata:
       m_Items: []
+  - m_Id: 5906745884835840
+    m_Localized: "Encargo de <b>{0}</b> clavado en el tablero: \u201C{1}\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304832
+    m_Localized: "Lleg\xF3 el vidrio. Ya puedes aceptar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304833
+    m_Localized: Clavada en el tablero. Falta {0}. La carta espera, sin plazo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304834
+    m_Localized: " El carro est\xE1 en el <b>patio</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304835
+    m_Localized: " El vidrio est\xE1 en camino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304836
+    m_Localized: " C\xF3mpralo en la <b>Merrowby Glass Co.</b>, en el mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304837
+    m_Localized: "{0} en el tablero. La pr\xF3xima llega por correo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304838
+    m_Localized: Una ventana entregada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304839
+    m_Localized: '{0} ventanas entregadas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304840
+    m_Localized: Dos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304841
+    m_Localized: Tres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304842
+    m_Localized: Cuatro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304843
+    m_Localized: Cinco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304844
+    m_Localized: Seis
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304845
+    m_Localized: "Tablero vac\xEDo. Las cartas que guardes aparecen aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304846
+    m_Localized: Lucy Bunting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304847
+    m_Localized: La familia Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304848
+    m_Localized: Agatha Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304849
+    m_Localized: Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304850
+    m_Localized: Irene Pascoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304851
+    m_Localized: Felix Arden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304852
+    m_Localized: Helen Marsh
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304853
+    m_Localized: Los Treloar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5906745981304854
+    m_Localized: El cabildo de la catedral
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

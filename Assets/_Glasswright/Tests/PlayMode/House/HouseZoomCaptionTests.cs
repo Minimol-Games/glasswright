@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros, forno, carroca, egua e muro).</summary>
+    /// <summary>C01/C02 · legendas de perto (HTML: ge.st quadro, placa, cal, vitr, foto, vidros, forno, carroca, egua e muro).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -246,5 +246,54 @@ namespace Glasswright.PlayMode.Tests.House
                 + "The Ellerys’ house · <i>Birds on a branch</i> · 4 April", OpenYardCaption("muro"));
             _boot.Unzoom();
         }
+    
+        [UnityTest]
+        public IEnumerator Board_EmptyThenDeliveredThenPinned()
+        {
+            yield return LoadScene("pt-BR");
+            Assert.AreEqual("Quadro vazio. As cartas que você guardar aparecem aqui.", OpenShopCaption("quadro"));
+            _boot.Unzoom();
+
+            _boot.State.Orders["E01"] = OrderStage.Delivered;
+            _boot.State.Orders["E02"] = OrderStage.Delivered;
+            Assert.AreEqual("Duas janelas entregues no quadro. A próxima chega pelo correio.", OpenShopCaption("quadro"));
+            _boot.Unzoom();
+
+            _boot.State.CurrentOrder = "E05";
+            _boot.State.Accepted = true;
+            Assert.AreEqual("Encomenda de <b>Irene Pascoe</b> presa no quadro: “" + Title("E05") + "”.",
+                OpenShopCaption("quadro"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator Board_InEnglish_GuardedLetterShortOfGlassThenReady()
+        {
+            yield return LoadScene("en");
+            _boot.State.GlassMode = GlassMode.On;
+            _boot.State.Glass ??= new GlassState();
+            _boot.State.Glass.Stock = new GlassAmounts();
+            _boot.State.Glass.Guarded.Add("E03");
+            _boot.State.Glass.Ordered = new GlassAmounts().Set("az", 0.2);
+            var need = _boot.Content.GlassNeed("E03");
+            var caption = OpenShopCaption("quadro");
+            StringAssert.StartsWith("“" + Title("E03") + "” · Pinned to the board. Still missing: ", caption);
+            StringAssert.EndsWith(". The letter will wait; there’s no deadline. The glass is on its way.", caption);
+            _boot.Unzoom();
+
+            foreach (var f in need.Families) _boot.State.Glass.Stock.Set(f, need.Get(f));
+            Assert.AreEqual("“" + Title("E03") + "” · The glass has arrived. You can accept now.", OpenShopCaption("quadro"));
+            _boot.Unzoom();
+        }
+
+        private string OpenShopCaption(string station)
+        {
+            _boot.Navigation.Enter(RoomIds.Shop);
+            _boot.House.Find(RoomIds.Shop).Station(station).Activate();
+            return _boot.Reading.Active.Body.GetLocalizedString();
+        }
+
+        private static string Title(string orderId) =>
+            LocalizationSettings.StringDatabase.GetLocalizedString("UI", "order." + orderId + ".title");
     }
 }
