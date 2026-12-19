@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2938310169378076814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3842379411345535793}
+  m_Layer: 0
+  m_Name: ZoomView
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3842379411345535793
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2938310169378076814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0.06586286, y: -0.23662923, z: 0.016079826, w: 0.9692317}
+  m_LocalPosition: {x: 2.7322001, y: 0.8499999, z: -5.0899}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8238987099438103099}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5469606586286193093
 GameObject:
   m_ObjectHideFlags: 0
@@ -200,8 +231,33 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6163782713239203006, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1376438414515559909}
-    m_AddedComponents: []
+    - targetCorrespondingSourceObject: {fileID: 6163782713239203006, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3842379411345535793}
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8152372084099316969, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1867349386866190966}
   m_SourcePrefab: {fileID: 100100000, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
+--- !u!1 &6268992619785005676 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8152372084099316969, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
+  m_PrefabInstance: {fileID: 2872422060151821957}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1867349386866190966
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6268992619785005676}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa8fbfd1f1fec5a40903556ab36f247b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.StationZoom
+  _view: {fileID: 3842379411345535793}
+  _fieldOfView: 40
 --- !u!4 &8238987099438103099 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6163782713239203006, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}

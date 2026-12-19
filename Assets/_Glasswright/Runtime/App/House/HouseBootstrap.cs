@@ -99,6 +99,12 @@ namespace Glasswright.App.House
         {
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
+            if (_house.Zoomed != null)
+            {
+                // De perto, Q/E não trocam de cômodo e Esc (B) volta à vista do cômodo (HTML: K0 só no hub; em).
+                if (Pressed(_back)) Unzoom();
+                return;
+            }
             if (Pressed(_prevRoom)) CycleRoom(-1);
             else if (Pressed(_nextRoom)) CycleRoom(1);
             else if (Pressed(_back)) GoBack();
@@ -121,6 +127,16 @@ namespace Glasswright.App.House
                 return;
             }
             Navigation.Enter(target);
+        }
+
+        /// <summary>Sai da vista de perto (HTML: em): câmera do cômodo e as estações do cômodo de novo no foco.</summary>
+        internal void Unzoom()
+        {
+            if (_house.Zoomed == null) return;
+            _house.Unzoom();
+            // HTML: em → Oe.caption(""). Só a legenda; uma fala aberta não chega aqui (Owner.Top).
+            if (Reading.Active != null && Reading.Active.Kind == ReadingKind.Caption)
+                Reading.Close(Time.realtimeSinceStartupAsDouble);
         }
 
         // Na loja, Esc é a pausa (E11), que ainda não existe.
@@ -146,11 +162,32 @@ namespace Glasswright.App.House
 
         private void OnActivated(Hotspot h)
         {
+            // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).
+            if (_house.Zoomed != null)
+            {
+                if (h == _house.Zoomed) Act(h);
+                return;
+            }
             if (TryPullSheet(h)) return;
             var door = h.GetComponent<RoomDoor>();
-            if (door != null) Navigation.Enter(door.Target);
-            else if (h.GetComponent<CoinTinView>() != null) ShakeTin();
+            if (door != null)
+            {
+                Navigation.Enter(door.Target);
+                return;
+            }
+            if (!_house.Zoom(h)) return;
+            // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto próprio.
+            if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<ShopCatView>() is { } cat) LookAtCat(cat);
+        }
+
+        /// <summary>
+        /// A ação da estação vista de perto (HTML: act). Chacoalhar a lata repete o saldo; o carinho no gato é Juice e
+        /// áudio (decisão 6); as outras ações vêm com as telas.
+        /// </summary>
+        private void Act(Hotspot h)
+        {
+            if (h.GetComponent<CoinTinView>() != null) ShakeTin();
         }
 
         /// <summary>A pilha da lata segue o saldo (HTML: lataSync, chamado pelo sync da loja).</summary>

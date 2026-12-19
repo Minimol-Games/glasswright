@@ -70,6 +70,34 @@ namespace Glasswright.House
             return null;
         }
 
+        /// <summary>A estação vista de perto, ou null na vista do cômodo (HTML: ie.mode "zoom" e ie.zoom).</summary>
+        public Hotspot Zoomed { get; private set; }
+
+        /// <summary>Corta a câmera para o enquadramento de perto da estação (HTML: Pf → ei(Sn(), n.cam)).</summary>
+        public bool Zoom(Hotspot station)
+        {
+            var zoom = station != null ? station.GetComponent<StationZoom>() : null;
+            if (zoom == null || zoom.View == null) return false;
+            _camera.transform.SetPositionAndRotation(zoom.View.position, zoom.View.rotation);
+            _camera.fieldOfView = zoom.FieldOfView;
+            Zoomed = station;
+            return true;
+        }
+
+        /// <summary>Volta a câmera ao enquadramento do cômodo (HTML: em, ei(Sn(), Sn().home)).</summary>
+        public void Unzoom()
+        {
+            Zoomed = null;
+            if (Current != null) CutToRoom(Current);
+        }
+
+        private void CutToRoom(Room room)
+        {
+            var anchor = room.CameraAnchor != null ? room.CameraAnchor : room.transform;
+            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+            _camera.fieldOfView = room.FieldOfView;
+        }
+
         /// <summary>Mostra o cômodo e corta a câmera para ele.</summary>
         public Room Show(string id)
         {
@@ -77,9 +105,8 @@ namespace Glasswright.House
             foreach (var r in _rooms)
                 if (r != null) r.gameObject.SetActive(r == room);
 
-            var anchor = room.CameraAnchor != null ? room.CameraAnchor : room.transform;
-            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
-            _camera.fieldOfView = room.FieldOfView;
+            Zoomed = null;
+            CutToRoom(room);
             Current = room;
             if (room.Lighting != null)
             {
