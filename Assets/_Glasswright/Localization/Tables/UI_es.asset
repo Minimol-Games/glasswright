@@ -2425,6 +2425,54 @@ MonoBehaviour:
     m_Localized: El taller siempre fue un poco tuyo.
     m_Metadata:
       m_Items: []
+  - m_Id: 5886752350699520
+    m_Localized: "<b>Estufa de le\xF1a</b>: mantiene el fr\xEDo de abril lejos de los vidrios. La tetera de Ada vive encima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391296
+    m_Localized: "<b>Lleg\xF3 vidrio</b> \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391297
+    m_Localized: "Estante de vidrios, l\xE1minas de pie por color"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391298
+    m_Localized: "Existencias de l\xE1minas y sobras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391299
+    m_Localized: 'en camino: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391300
+    m_Localized: "Nunca tires un retal. Con las sobras rehaces un dise\xF1o entero, y Honor, all\xE1 en Bath, lo compra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391301
+    m_Localized: "La carpeta de la galer\xEDa se abre despu\xE9s de entregar la primera ventana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752430391302
+    m_Localized: Azules
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362816
+    m_Localized: "Rub\xEDes"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362817
+    m_Localized: "\xC1mbares"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362818
+    m_Localized: Verdes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5886752451362819
+    m_Localized: Claros
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

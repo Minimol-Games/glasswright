@@ -21,6 +21,9 @@ namespace Glasswright.Core.State
         /// <summary>Encomenda aceita sem vidro, esperando a compra (semV).</summary>
         public string AcceptedWithoutGlass { get; set; }
 
+        /// <summary>Vidro recém-descarregado, ainda não visto na estante (novo).</summary>
+        public bool JustArrived { get; set; }
+
         /// <summary>Última encomenda que teve falta de vidro (teveFalta).</summary>
         public string HadShortage { get; set; }
     }

@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01 · legendas de perto da placa, do calendário, da vitrine e da foto (HTML: ge.st placa, cal, vitr, foto).</summary>
+    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros e forno, caption).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -124,6 +124,56 @@ namespace Glasswright.PlayMode.Tests.House
             station.Activate();
             Assert.IsFalse(photo.Flipped);
             StringAssert.StartsWith("<i>“Summer of 1889", _boot.Reading.Active.Body.GetLocalizedString());
+            _boot.Unzoom();
+        }
+    
+        private string OpenWorkshopCaption(string station)
+        {
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            var h = _boot.House.Find(RoomIds.Workshop).Station(station);
+            h.Activate();
+            var text = _boot.Reading.Active.Body.GetLocalizedString();
+            return text;
+        }
+
+        [UnityTest]
+        public IEnumerator Stove_IsTheHtmlLine()
+        {
+            yield return LoadScene("pt-BR");
+            Assert.AreEqual("<b>Fogão a lenha</b>: segura o frio de abril longe dos vidros. A chaleira da Ada mora em cima.",
+                OpenWorkshopCaption("forno"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator GlassRack_NewArrivalAndGlassOnItsWay_ActClearsTheNewArrival()
+        {
+            yield return LoadScene("pt-BR");
+            _boot.State.Glass ??= new GlassState();
+            _boot.State.Glass.JustArrived = true;
+            _boot.State.Glass.Ordered = new GlassAmounts().Set("rb", 0.6).Set("az", 0.25);
+            const string ada = " <i>“Nunca jogue fora um retalho. Com as sobras você refaz um desenho inteiro, e a Honor, "
+                + "lá em Bath, compra.”</i> — A.";
+            const string folder = " A pasta da galeria abre depois da primeira janela entregue.";
+
+            Assert.AreEqual("<b>Chegou vidro</b> · Estante de vidros, folhas em pé por cor · a caminho: Rubis 0,6 m² · "
+                + "Azuis 0,3 m²." + ada + folder, OpenWorkshopCaption("vidros"));
+
+            _boot.House.Find(RoomIds.Workshop).Station("vidros").Activate();
+            Assert.IsFalse(_boot.State.Glass.JustArrived, "o act apaga o novo");
+            StringAssert.StartsWith("Estante de vidros, folhas em pé por cor · a caminho:",
+                _boot.Reading.Active.Body.GetLocalizedString());
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator GlassRack_InEnglish_RelaxedWithAWindowBuilt()
+        {
+            yield return LoadScene("en");
+            _boot.State.GlassMode = GlassMode.Relax;
+            _boot.State.GalleryShownDesigns.Add("V01");
+            Assert.AreEqual("Stock of sheets and offcuts. <i>“Never throw away an offcut. With the scraps you can make a "
+                + "whole design again, and Honor, over in Bath, buys it.”</i> — A.", OpenWorkshopCaption("vidros"));
             _boot.Unzoom();
         }
     }
