@@ -2389,6 +2389,42 @@ MonoBehaviour:
     m_Localized: The station reopens
     m_Metadata:
       m_Items: []
+  - m_Id: 5882024992604160
+    m_Localized: "<i>Ada\u2019s shop window.</i> {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295936
+    m_Localized: "Ada\u2019s shop window, whole. When the afternoon sun hits it, the shop floor lights up."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295937
+    m_Localized: "<i>\u201CSummer of 1889: Ada, her master, an older apprentice, and you, nine years old, "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295938
+    m_Localized: clinging
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295939
+    m_Localized: " to the blue glass.\u201D</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295940
+    m_Localized: Behind you, the shop window, the same as today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295941
+    m_Localized: "<i>\u201C{0} {1}\u201D</i><br><size=83%>On the back, Ada\u2019s handwriting.</size>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295942
+    m_Localized: The best apprentice I ever had.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5882025072295943
+    m_Localized: The workshop was always a little bit yours.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

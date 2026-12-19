@@ -55,6 +55,33 @@ namespace Glasswright.App.House
         [Tooltip("Linha da encomenda em produção, depois da data: {0} título (GWf 7564ef20).")]
         [SerializeField] private LocalizedString _calendarOrder;
 
+        [Tooltip("Vitrine: {0} a linha da vitrine (GWf e0391919).")]
+        [SerializeField] private LocalizedString _windowCaption;
+
+        [Tooltip("A vitrine inteira (T7TX vitr.inteira, GWt 92225cd8).")]
+        [SerializeField] private LocalizedString _windowWhole;
+
+        [Tooltip("Frente da foto, começo da legenda (GWt 214ee334).")]
+        [SerializeField] private LocalizedString _photoFrontStart;
+
+        [Tooltip("Frente da foto, a palavra no feminino (HTML: GWg agarrado/agarrada).")]
+        [SerializeField] private LocalizedString _photoClinging;
+
+        [Tooltip("Frente da foto, fim da citação (GWt 3bacd165).")]
+        [SerializeField] private LocalizedString _photoFrontEnd;
+
+        [Tooltip("Frente da foto, a linha pequena (T7TX foto.zoomPosto, GWt f9dc0dd1).")]
+        [SerializeField] private LocalizedString _photoBehind;
+
+        [Tooltip("Verso da foto: {0} e {1} na letra da Ada (GWf f6450035).")]
+        [SerializeField] private LocalizedString _photoBack;
+
+        [Tooltip("Verso, primeira frase (T7TX foto.verso, GWt b7ec80b0).")]
+        [SerializeField] private LocalizedString _photoBackFirst;
+
+        [Tooltip("Verso, segunda frase (T7TX foto.verso3, GWt 275b0a8c).")]
+        [SerializeField] private LocalizedString _photoBackSecond;
+
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
 
@@ -212,6 +239,8 @@ namespace Glasswright.App.House
                 var id = _house.Current.StationId(h);
                 if (id == SignStation) ShowPlain(SignCaptionText());
                 else if (id == CalendarStation) ShowPlain(CalendarCaptionText());
+                else if (id == WindowStation) ShowPlain(WindowCaptionText());
+                else if (h.GetComponent<PhotoView>() is { } photo) ShowPlain(PhotoCaptionText(photo));
             }
         }
 
@@ -222,6 +251,14 @@ namespace Glasswright.App.House
         private void Act(Hotspot h)
         {
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
+            else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
+        }
+
+        /// <summary>Vira o retrato e troca a legenda pela do outro lado (HTML: GWfotoVirar). O som A17 fica com o áudio.</summary>
+        internal void FlipPhoto(PhotoView photo)
+        {
+            photo.Flip();
+            ShowPlain(PhotoCaptionText(photo));
         }
 
         /// <summary>A pilha da lata segue o saldo (HTML: lataSync, chamado pelo sync da loja).</summary>
@@ -248,6 +285,7 @@ namespace Glasswright.App.House
 
         private const string SignStation = "placa";
         private const string CalendarStation = "cal";
+        private const string WindowStation = "vitr";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
         internal string SignCaptionText()
@@ -278,6 +316,28 @@ namespace Glasswright.App.House
             };
             return text + order.GetLocalizedString();
         }
+
+        /// <summary>
+        /// A legenda da vitrine (HTML: GW94vitrCaption). Sem o caco azul (decisão 3), NV.cacoPosto() é sempre verdade e
+        /// a vitrine está sempre inteira.
+        /// </summary>
+        internal string WindowCaptionText() => Format(_windowCaption, _windowWhole.GetLocalizedString());
+
+        /// <summary>
+        /// A legenda da foto de 1889 (HTML: GW94fotoCaption, com cacoPosto sempre verdade): a citação na frente, ou as
+        /// duas frases da Ada no verso.
+        /// </summary>
+        internal string PhotoCaptionText(PhotoView photo)
+        {
+            if (photo.Flipped)
+                return Format(_photoBack, _photoBackFirst.GetLocalizedString(), _photoBackSecond.GetLocalizedString());
+            // HTML: <br><small>…</small>; o rich text do UI Toolkit não tem <small>, então vai <size=83%>.
+            return _photoFrontStart.GetLocalizedString() + _photoClinging.GetLocalizedString()
+                + _photoFrontEnd.GetLocalizedString() + "<br><size=83%>" + _photoBehind.GetLocalizedString() + "</size>";
+        }
+
+        private static string Format(LocalizedString format, params object[] args) =>
+            new LocalizedString(format.TableReference, format.TableEntryReference) { Arguments = args }.GetLocalizedString();
 
         private string OrderTitle(string orderId)
         {
