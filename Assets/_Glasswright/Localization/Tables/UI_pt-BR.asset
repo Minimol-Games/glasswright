@@ -2509,6 +2509,42 @@ MonoBehaviour:
     m_Localized: "\u201CA \xFAltima entrega chegou inteira. Eu e ela fomos devagar.\u201D <i>\u2014 Sr. Tobin</i>"
     m_Metadata:
       m_Items: []
+  - m_Id: 5896312947900416
+    m_Localized: <b>O muro dos despachos.</b> Uma etiqueta para cada caixote que saiu daqui.<br>
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592192
+    m_Localized: "Bath \xB7 Galeria Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592193
+    m_Localized: Padaria da Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592194
+    m_Localized: Casa dos Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592195
+    m_Localized: Capela de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592196
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592197
+    m_Localized: Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592198
+    m_Localized: Lowhaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5896313027592199
+    m_Localized: Porthwenna
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

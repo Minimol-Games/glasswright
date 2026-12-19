@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros, forno, carroca e egua).</summary>
+    /// <summary>C01/C02 · legendas de perto (HTML: ge.st placa, cal, vitr, foto, vidros, forno, carroca, egua e muro).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -213,6 +213,37 @@ namespace Glasswright.PlayMode.Tests.House
             mare.Activate();
             Assert.AreEqual("“The last delivery arrived in one piece. She and I took it slow.” <i>— Mr Tobin</i>",
                 _boot.Reading.Active.Body.GetLocalizedString(), "F[(2 + 1) % 4]");
+            _boot.Unzoom();
+        }
+    
+        [UnityTest]
+        public IEnumerator DispatchWall_OffWhenEmpty_ThenNewestLabelFirst()
+        {
+            yield return LoadScene("pt-BR");
+            _boot.Navigation.Enter(RoomIds.Yard);
+            _boot.House.Find(RoomIds.Yard).Station("muro").Activate();
+            Assert.IsNull(_boot.House.Zoomed, "muro vazio: a estação fica desligada");
+
+            _boot.State.Orders["E01"] = OrderStage.Delivered;
+            _boot.State.DispatchDay["E01"] = 2;
+            _boot.State.Orders["E03"] = OrderStage.Delivered;
+            _boot.State.DispatchDay["E03"] = 5;
+            _boot.State.GallerySold["v04|radial|100"] = 7;
+            Assert.AreEqual("<b>O muro dos despachos.</b> Uma etiqueta para cada caixote que saiu daqui.<br>"
+                + "Bath · Galeria Pembroke · <i>Pavão</i> · 11 de abril<br>"
+                + "Brackenford · <i>Coruja e lua</i> · 9 de abril<br>"
+                + "Padaria da Lucy · <i>Trigo e sol</i> · 4 de abril", OpenYardCaption("muro"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator DispatchWall_InEnglish_ShortDateWithoutDe()
+        {
+            yield return LoadScene("en");
+            _boot.State.Orders["E02"] = OrderStage.Delivered;
+            _boot.State.DispatchDay["E02"] = 2;
+            Assert.AreEqual("<b>The dispatch wall.</b> One label for every crate that left from here.<br>"
+                + "The Ellerys’ house · <i>Birds on a branch</i> · 4 April", OpenYardCaption("muro"));
             _boot.Unzoom();
         }
     }

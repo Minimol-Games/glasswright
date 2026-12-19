@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Glasswright.Core.Calendar;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
@@ -126,6 +127,21 @@ namespace Glasswright.App.House
 
         [Tooltip("As falas do carinho na égua, na ordem do HTML (NV.eguaCarinho, F).")]
         [SerializeField] private LocalizedString[] _marePatLines = new LocalizedString[4];
+
+        [Tooltip("O título do muro dos despachos, com o <br> do fim (GWt 51602144).")]
+        [SerializeField] private LocalizedString _dispatchWallTitle;
+
+        [Tooltip("O lugar das vendas a Bath (GWt 6b355bf2).")]
+        [SerializeField] private LocalizedString _bathGallery;
+
+        [Tooltip("A data curta: {0} dia, {1} mês (HTML: NV.dataTxt(d).curto).")]
+        [SerializeField] private LocalizedString _shortDate;
+
+        [Tooltip("O lugar e o vitral de cada encomenda, para o muro dos despachos.")]
+        [SerializeField] private OrderPlaceText[] _orderPlaces = new OrderPlaceText[0];
+
+        [Tooltip("O nome de cada vitral (glass.name.*), para o muro dos despachos.")]
+        [SerializeField] private StainedGlassNameText[] _stainedGlassNames = new StainedGlassNameText[0];
 
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
@@ -275,6 +291,9 @@ namespace Glasswright.App.House
                 Navigation.Enter(door.Target);
                 return;
             }
+            // O muro vazio fica desligado (HTML: off da estação muro).
+            if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == DispatchWallStation
+                && ZoomCaptions.DispatchWall(State).Count == 0) return;
             if (!_house.Zoom(h)) return;
             // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto portado.
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
@@ -284,6 +303,7 @@ namespace Glasswright.App.House
                 var id = _house.Current.StationId(h);
                 if (id == CartStation) ShowPlain(CartCaptionText());
                 else if (id == MareStation) ShowPlain(_mareCaption.GetLocalizedString());
+                else if (id == DispatchWallStation) ShowPlain(DispatchWallCaptionText());
             }
             else if (Navigation.Current == RoomIds.Workshop)
             {
@@ -353,6 +373,7 @@ namespace Glasswright.App.House
         private const string StoveStation = "forno";
         private const string CartStation = "carroca";
         private const string MareStation = "egua";
+        private const string DispatchWallStation = "muro";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
         internal string SignCaptionText()
@@ -431,6 +452,49 @@ namespace Glasswright.App.House
             if (c.CrateOnCart) return _cartCrate.GetLocalizedString();
             var text = _cartDefault.GetLocalizedString();
             return c.GlassOrdered ? text + " " + _cartGlassTomorrow.GetLocalizedString() : text;
+        }
+
+        /// <summary>
+        /// A legenda do muro dos despachos (C03; HTML: NV.muroTexto): o título e as 6 últimas etiquetas, da mais nova
+        /// à mais velha, cada uma com o lugar, o vitral em itálico e a data curta.
+        /// </summary>
+        internal string DispatchWallCaptionText()
+        {
+            var lines = new List<string>();
+            foreach (var label in ZoomCaptions.DispatchWallCaption(State))
+            {
+                string place, glass;
+                if (label.OrderId != null)
+                {
+                    var p = Array.Find(_orderPlaces, x => x.OrderId == label.OrderId);
+                    place = p.Place == null || p.Place.IsEmpty ? "" : p.Place.GetLocalizedString();
+                    glass = p.StainedGlass;
+                }
+                else
+                {
+                    place = _bathGallery.GetLocalizedString();
+                    glass = label.StainedGlass;
+                }
+                var line = place;
+                var name = StainedGlassName(glass);
+                if (!string.IsNullOrEmpty(name)) line += " · <i>" + name + "</i>";
+                if (label.Day > 0) line += " · " + ShortDate(label.Day);
+                lines.Add(line);
+            }
+            return _dispatchWallTitle.GetLocalizedString() + string.Join("<br>", lines);
+        }
+
+        private string StainedGlassName(string id)
+        {
+            if (string.IsNullOrEmpty(id)) return "";
+            var n = Array.Find(_stainedGlassNames, x => string.Equals(x.StainedGlass, id, StringComparison.OrdinalIgnoreCase));
+            return n.Name == null || n.Name.IsEmpty ? "" : n.Name.GetLocalizedString();
+        }
+
+        private string ShortDate(int day)
+        {
+            var date = CalendarRules.DateOfDay(day);
+            return Format(_shortDate, date.Day, _months[date.Month - 1].GetLocalizedString());
         }
 
         private int _marePats;

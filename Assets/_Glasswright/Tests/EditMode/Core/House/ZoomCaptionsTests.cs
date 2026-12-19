@@ -139,5 +139,35 @@ namespace Glasswright.Core.Tests.House
         {
             Assert.AreEqual(expected, ZoomCaptions.MarePatLine(pats, day), "n === 1 ? F[0] : F[(n + dia) % 4]");
         }
+    
+        [Test]
+        public void DispatchWall_DeliveredOrdersThenBathSales_EmptyOnANewGame()
+        {
+            var s = new GameState();
+            Assert.IsEmpty(ZoomCaptions.DispatchWall(s), "sem despacho o muro fica desligado");
+
+            s.Orders["E01"] = OrderStage.Delivered;
+            s.Orders["E02"] = OrderStage.Accepted;
+            s.Orders["E03"] = OrderStage.Delivered;
+            s.DispatchDay["E01"] = 2;
+            s.GallerySold["v04|radial|100"] = 7;
+
+            var wall = ZoomCaptions.DispatchWall(s);
+            Assert.AreEqual(3, wall.Count);
+            Assert.AreEqual(("E01", (string)null, 2), (wall[0].OrderId, wall[0].StainedGlass, wall[0].Day));
+            Assert.AreEqual(("E03", (string)null, 0), (wall[1].OrderId, wall[1].StainedGlass, wall[1].Day), "sem de.desp, sem data");
+            Assert.AreEqual(((string)null, "v04", 7), (wall[2].OrderId, wall[2].StainedGlass, wall[2].Day));
+        }
+
+        [Test]
+        public void DispatchWallCaption_LastSixNewestFirst()
+        {
+            var s = new GameState();
+            for (var i = 1; i <= 8; i++) s.GallerySold["v0" + (i % 10) + "|classico|" + i] = i;
+            var caption = ZoomCaptions.DispatchWallCaption(s);
+            Assert.AreEqual(6, caption.Count);
+            Assert.AreEqual(8, caption[0].Day);
+            Assert.AreEqual(3, caption[5].Day);
+        }
     }
 }
