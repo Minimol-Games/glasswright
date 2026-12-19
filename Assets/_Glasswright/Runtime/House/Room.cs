@@ -51,6 +51,14 @@ namespace Glasswright.House
             return null;
         }
 
+        /// <summary>O id do HTML da estação, ou null se ela não for deste cômodo.</summary>
+        public string StationId(Hotspot station)
+        {
+            for (var i = 0; i < _stationIds.Length && i < _hotspots.Length; i++)
+                if (_hotspots[i] == station) return _stationIds[i];
+            return null;
+        }
+
         /// <summary>A altura fixa do marcador sobre a estação (HTML: markY), se ela tiver uma.</summary>
         public float? MarkHeight(string id)
         {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Input;
@@ -137,6 +138,7 @@ namespace Glasswright.App.House
             SyncTin();
             SyncCat();
             SyncRack();
+            SyncSheets();
         }
 
         /// <summary>Põe o marcador na estação do próximo passo do cômodo atual (HTML: ev, chamado a cada troca de estado).</summary>
@@ -144,6 +146,7 @@ namespace Glasswright.App.House
 
         private void OnActivated(Hotspot h)
         {
+            if (TryPullSheet(h)) return;
             var door = h.GetComponent<RoomDoor>();
             if (door != null) Navigation.Enter(door.Target);
             else if (h.GetComponent<CoinTinView>() != null) ShakeTin();
@@ -175,6 +178,36 @@ namespace Glasswright.App.House
         private const string TinStation = "lata";
         private const string CatStation = "gato";
         private const string RackStation = "vidros";
+
+        /// <summary>Os lençóis do cômodo seguem o estado (HTML: NV.makeSheets, chamado ao montar a casa).</summary>
+        internal void SyncSheets()
+        {
+            var room = _house.Current;
+            if (room == null) return;
+            foreach (var h in room.Hotspots)
+            {
+                var sheet = h.GetComponent<DustSheetView>();
+                if (sheet == null) continue;
+                var id = room.StationId(h);
+                sheet.Show(DustSheets.IsCovered(State, room.Id, id));
+            }
+        }
+
+        /// <summary>
+        /// Ativar uma estação coberta puxa o lençol em vez da ação dela (HTML: Pf → NV.pullSheet). O pano some na hora
+        /// (a queda, a poeira e o som ficam para o Juice e o áudio) e o marcador do próximo passo é recalculado.
+        /// </summary>
+        private bool TryPullSheet(Hotspot h)
+        {
+            var sheet = h.GetComponent<DustSheetView>();
+            var room = _house.Current;
+            var id = room?.StationId(h);
+            if (sheet == null || !DustSheets.IsCovered(State, room?.Id, id)) return false;
+            ProductionFlow.PullSheet(State, id);
+            sheet.Show(false);
+            RefreshMarker();
+            return true;
+        }
 
         /// <summary>As folhas da estante de vidro seguem o estoque (HTML: T14 #10, lido a cada quadro no HTML).</summary>
         internal void SyncRack()
