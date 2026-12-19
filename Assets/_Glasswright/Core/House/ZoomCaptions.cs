@@ -5,7 +5,7 @@ using Glasswright.Core.State;
 namespace Glasswright.Core.House
 {
     /// <summary>
-    /// O que dizem as legendas de perto das estações que leem o estado (C01, C02). A apresentação escolhe os textos
+    /// O que dizem as legendas de perto das estações que leem o estado (C01–C03). A apresentação escolhe os textos
     /// localizados a partir disto.
     /// </summary>
     public static class ZoomCaptions
@@ -53,5 +53,21 @@ namespace Glasswright.Core.House
             }
             return false;
         }
+    
+        /// <summary>Quantas falas o carinho na égua tem (HTML: NV.eguaCarinho, F).</summary>
+        public const int MarePatLines = 4;
+
+        /// <summary>
+        /// A charrete do Sr. Tobin (C03; HTML: ge.st carroca, caption): a carga a descarregar, senão o caixote na carroça
+        /// (de.panels === "carroca"), senão a frase da carroça com a linha do vidro pedido.
+        /// </summary>
+        public static CartCaption Cart(GameState s) =>
+            new CartCaption(s.Glass?.Cargo, s.Panels == PanelsLocation.Cart, s.Glass?.Ordered != null);
+
+        /// <summary>
+        /// A fala do carinho na égua (HTML: NV.eguaCarinho): o 1º carinho é sempre o focinho; depois, roda com o dia,
+        /// F[(n + dia) % 4]. <paramref name="pats"/> conta desde 1 e não vai no save (NV._eguaN).
+        /// </summary>
+        public static int MarePatLine(int pats, int day) => pats == 1 ? 0 : ((pats + day) % MarePatLines + MarePatLines) % MarePatLines;
     }
 }

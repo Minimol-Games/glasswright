@@ -2473,6 +2473,42 @@ MonoBehaviour:
     m_Localized: Claros
     m_Metadata:
       m_Items: []
+  - m_Id: 5891035703967744
+    m_Localized: "Na ca\xE7amba: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853824
+    m_Localized: "Caixote na carro\xE7a. O Sr. Tobin leva at\xE9 a padaria: saia pelo <b>port\xE3o da rua</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853825
+    m_Localized: "A carro\xE7a do Sr. Tobin leva os caixotes grandes. O carteiro s\xF3 leva cartas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853826
+    m_Localized: "A charrete do Sr. Tobin traz o vidro amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853827
+    m_Localized: "A \xE9gua do Sr. Tobin espera a charrete sem pressa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853828
+    m_Localized: "<b>Bfff\u2026</b> A \xE9gua encosta o focinho na sua m\xE3o. <i>Pequeno prazer, sem recompensa.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853829
+    m_Localized: "\u201CEla gosta de voc\xEA. Comigo, s\xF3 gosta de cenoura.\u201D <i>\u2014 Sr. Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853830
+    m_Localized: "\u201CVai chover at\xE9 quinta. Ela sabe antes de mim.\u201D <i>\u2014 Sr. Tobin</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 5891035787853831
+    m_Localized: "\u201CA \xFAltima entrega chegou inteira. Eu e ela fomos devagar.\u201D <i>\u2014 Sr. Tobin</i>"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -109,6 +109,24 @@ namespace Glasswright.App.House
         [Tooltip("Nomes das famílias de vidro, na ordem az, rb, am, vd, cl (GWVIDTX fam.*).")]
         [SerializeField] private LocalizedString[] _glassFamilies = new LocalizedString[5];
 
+        [Tooltip("Charrete com carga: {0} lista (GWf c8f4ba18).")]
+        [SerializeField] private LocalizedString _cartCargo;
+
+        [Tooltip("Caixote na carroça (GWt a442a65c).")]
+        [SerializeField] private LocalizedString _cartCrate;
+
+        [Tooltip("A carroça leva os caixotes grandes (GWt b774b6bd).")]
+        [SerializeField] private LocalizedString _cartDefault;
+
+        [Tooltip("O vidro chega amanhã (GWVIDTX patio.semCarga, GWt 0da996db).")]
+        [SerializeField] private LocalizedString _cartGlassTomorrow;
+
+        [Tooltip("A égua espera a charrete (GW3 3ce1ea77 / d46ae5ae / 33afae56).")]
+        [SerializeField] private LocalizedString _mareCaption;
+
+        [Tooltip("As falas do carinho na égua, na ordem do HTML (NV.eguaCarinho, F).")]
+        [SerializeField] private LocalizedString[] _marePatLines = new LocalizedString[4];
+
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
 
@@ -261,6 +279,12 @@ namespace Glasswright.App.House
             // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto portado.
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<ShopCatView>() is { } cat) LookAtCat(cat);
+            else if (Navigation.Current == RoomIds.Yard)
+            {
+                var id = _house.Current.StationId(h);
+                if (id == CartStation) ShowPlain(CartCaptionText());
+                else if (id == MareStation) ShowPlain(_mareCaption.GetLocalizedString());
+            }
             else if (Navigation.Current == RoomIds.Workshop)
             {
                 var id = _house.Current.StationId(h);
@@ -285,6 +309,7 @@ namespace Glasswright.App.House
         {
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
+            else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
                 // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
@@ -326,6 +351,8 @@ namespace Glasswright.App.House
         private const string CalendarStation = "cal";
         private const string WindowStation = "vitr";
         private const string StoveStation = "forno";
+        private const string CartStation = "carroca";
+        private const string MareStation = "egua";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
         internal string SignCaptionText()
@@ -394,6 +421,28 @@ namespace Glasswright.App.House
             text += " <i>“" + _rackAdaOffcuts.GetLocalizedString() + "”</i> — A.";
             if (!c.AnyBuilt) text += " " + _rackNothingBuilt.GetLocalizedString() + ".";
             return text;
+        }
+
+        /// <summary>A legenda da charrete do Sr. Tobin (C03; HTML: ge.st carroca, caption).</summary>
+        internal string CartCaptionText()
+        {
+            var c = ZoomCaptions.Cart(State);
+            if (c.Cargo != null) return Format(_cartCargo, GlassList(c.Cargo));
+            if (c.CrateOnCart) return _cartCrate.GetLocalizedString();
+            var text = _cartDefault.GetLocalizedString();
+            return c.GlassOrdered ? text + " " + _cartGlassTomorrow.GetLocalizedString() : text;
+        }
+
+        private int _marePats;
+
+        /// <summary>
+        /// Carinho na égua: uma fala do Sr. Tobin (HTML: NV.eguaCarinho). O balanço de 2 s é Juice (decisão 6); a conta
+        /// é da sessão, como NV._eguaN.
+        /// </summary>
+        internal void PatMare()
+        {
+            _marePats++;
+            ShowPlain(_marePatLines[ZoomCaptions.MarePatLine(_marePats, State.Day)].GetLocalizedString());
         }
 
         /// <summary>"Rubis 0,6 m² · Azuis 0,2 m²" na ordem das chaves (HTML: NV.vidLista, NV.m2Txt).</summary>
