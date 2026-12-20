@@ -116,6 +116,8 @@ namespace Glasswright.LookDev
             var outDesc = cdesc; outDesc.name = "GW_Composto"; outDesc.clearBuffer = false;
             var dst = renderGraph.CreateTexture(outDesc);
             Full(renderGraph, "GW · Nanquim, sombras, névoa e AgX", PassB, texA, dst, Vector4.zero, color, aov, depth, default, bloom, bloom.IsValid());
+            // Antisserrilhado de estudo (decisão do Mauricio): FXAA sobre o resultado final, antes do realce e do HUD.
+            if (vol.aaAtivo.value) dst = GwAaRender.Record(renderGraph, dst, outDesc, new Vector4(vol.aaLimiar.value, 0.0312f, vol.aaSubpixel.value, 0f));
             res.cameraColor = dst;
 
             // M06.6 · realce branco de estudo: depois do bloom e antes do HUD; sem estudo ativo não faz nada.
@@ -165,7 +167,7 @@ namespace Glasswright.LookDev
             m.SetVector(IdEdge2, new Vector4(v.limiteQuinas.value, v.forcaTraco.value, v.hpPesoPorPeca.value, v.contornoAtivo.value ? 1f : 0f));
             m.SetVector(IdSepia, Lin(v.corSepia.value)); m.SetVector(IdMorning, Lin(v.luzDeManha.value)); m.SetVector(IdWalnut, Lin(v.tintaDeNoz.value));
             var ink = Lin(v.corNanquim.value); ink.w = v.tracoIntensidade.value; m.SetVector(IdInk, ink);
-            m.SetVector(IdInkOn, new Vector4(v.tracoAtivo.value ? 1f : 0f, 0, 0, 0));
+            m.SetVector(IdInkOn, new Vector4(v.tracoAtivo.value ? 1f : 0f, v.tracoAmostrasFixas.value ? 1f : 0f, 0, 0));
             m.SetVector(IdShadow, new Vector4(v.sombraFaixaA.value, v.sombraFaixaB.value, v.sombraMistura.value, v.sombraAtiva.value ? 1f : 0f));
             m.SetVector(IdShadowCol, Lin(v.sombraCor.value)); m.SetVector(IdPlum, Lin(v.sombraAmeixa.value));
             m.SetVector(IdFog, new Vector4(v.nevoaInicio.value, Mathf.Max(1e-4f, v.nevoaAlcance.value), v.nevoaForca.value, v.nevoaAtiva.value ? 1f : 0f));

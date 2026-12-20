@@ -41,6 +41,13 @@ namespace Glasswright.LookDev
 
         [Header("Traço a nanquim")]
         public BoolParameter tracoAtivo = new BoolParameter(true);
+        [Tooltip("M08 · nanquim com número fixo de amostras (custo constante com a resolução). Desligado = referência da M05.")]
+        public BoolParameter tracoAmostrasFixas = new BoolParameter(false);
+
+        [Header("Antisserrilhado (FXAA de estudo)")]
+        public BoolParameter aaAtivo = new BoolParameter(true);
+        public ClampedFloatParameter aaLimiar = new ClampedFloatParameter(0.125f, 0.03f, 0.35f);
+        public ClampedFloatParameter aaSubpixel = new ClampedFloatParameter(0.6f, 0f, 1f);
         public FloatParameter tracoIntensidade = new FloatParameter(0.89f);
         public ColorParameter corNanquim = new ColorParameter(new Color(0.062f, 0.028f, 0.015f), false, false, true);
 

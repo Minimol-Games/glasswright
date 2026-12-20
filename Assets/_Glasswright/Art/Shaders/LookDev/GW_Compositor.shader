@@ -20,7 +20,7 @@ Shader "Hidden/Glasswright/LookDev/GW_Compositor"
     float4 _GW_Edge2;         // limite das quinas, força do traço, HP peso por peça, liga
     float4 _GW_Sepia; float4 _GW_Morning; float4 _GW_Walnut;
     float4 _GW_Ink;           // rgb cor do nanquim, a intensidade
-    float4 _GW_InkOn;         // x liga traço
+    float4 _GW_InkOn;         // x liga traço, y amostras fixas (M08)
     float4 _GW_Shadow;        // a (−3,15), b (1,04), mistura (0,72), liga
     float4 _GW_ShadowCol; float4 _GW_Plum;
     float4 _GW_Fog;           // início, alcance, força, liga
@@ -176,6 +176,23 @@ Shader "Hidden/Glasswright/LookDev/GW_Compositor"
             float d0 = max(EyeDepth(p), 0.1);
             float cam = 1.0 / (d0 + 1.0);
             float m1 = cam, m2 = cam, m3 = cam, m5 = cam;
+            if (_GW_InkOn.y > 0.5)
+            {
+                // M08 · amostras fixas: grade de 11×11 em pixels do Blender, espaçada por s (custo constante com a resolução)
+                [unroll] for (int y = -5; y <= 5; y++)
+                [unroll] for (int x = -5; x <= 5; x++)
+                {
+                    float r2 = x * x + y * y;
+                    if (r2 > 25.0) continue;
+                    float cq = 1.0 / (max(EyeDepth(p + int2(round(float2(x, y) * s))), 0.1) + 1.0);
+                    m5 = max(m5, cq);
+                    if (r2 <= 9.0) m3 = max(m3, cq);
+                    if (r2 <= 4.0) m2 = max(m2, cq);
+                    if (r2 <= 1.0) m1 = max(m1, cq);
+                }
+            }
+            else
+            {
             int R = (int)ceil(5.0 * s);
             [loop] for (int y = -R; y <= R; y++)
             [loop] for (int x = -R; x <= R; x++)
@@ -188,18 +205,33 @@ Shader "Hidden/Glasswright/LookDev/GW_Compositor"
                 if (r2 <= 4.0 * s * s) m2 = max(m2, cq);
                 if (r2 <= 1.0 * s * s) m1 = max(m1, cq);
             }
+            }
             float p1 = saturate((m1 / cam - 1.017) * 16.0) * MapR(m1, 0.106, 0.285, 0.0, 0.72);
             float p2 = saturate((m2 / cam - 1.029) * 12.0) * MapR(m2, 0.206, 0.38, 0.0, 0.885);
             float p3 = saturate((m3 / cam - 1.041) * 9.0) * MapR(m3, 0.296, 0.418, 0.0, 0.965);
             float inten = saturate(max(max(p2, p3), p1) * _GW_Ink.a);
             float corpo = MapR(m5 / cam, 1.064, 1.184, 0.0, 1.0) * MapR(m5, 0.324, 0.446, 0.0, 0.74);
             // luz sobre a linha: Blur gaussiano de 6 px da imagem original, convertido para valor (média RGB)
-            float3 bl = 0; float wsum = 0; int B = (int)ceil(6.0 * s); float sig = 2.0 * s;
+            float3 bl = 0; float wsum = 0;
+            if (_GW_InkOn.y > 0.5)
+            {
+                // M08 · amostras fixas: 13×13 em pixels do Blender (sigma 2), espaçadas por s
+                [unroll] for (int by = -6; by <= 6; by++)
+                [unroll] for (int bx = -6; bx <= 6; bx++)
+                {
+                    float w = exp(-(bx * bx + by * by) / 8.0);
+                    bl += OrigAt(p + int2(round(float2(bx, by) * s))) * w; wsum += w;
+                }
+            }
+            else
+            {
+            int B = (int)ceil(6.0 * s); float sig = 2.0 * s;
             [loop] for (int by = -B; by <= B; by++)
             [loop] for (int bx = -B; bx <= B; bx++)
             {
                 float w = exp(-(bx * bx + by * by) / (2.0 * sig * sig));
                 bl += OrigAt(p + int2(bx, by)) * w; wsum += w;
+            }
             }
             float luz = MapR(dot(bl / wsum, 1.0 / 3.0), 0.045, 0.79, 0.0, 0.114);
             float2 pix = float2(p.x, _GW_Size.y - 1 - p.y) / s;           // Pixel do Blender (origem embaixo)

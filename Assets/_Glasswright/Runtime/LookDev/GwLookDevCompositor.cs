@@ -15,11 +15,13 @@ namespace Glasswright.LookDev
         [SerializeField] private Shader _shader;
         [SerializeField, Tooltip("LUT 3D do AgX · Medium High Contrast gerado pelo Blender (b35_lut_agx.py).")]
         private Texture3D _agxLut;
+        [SerializeField, Tooltip("Shaders ocultos usados no fim do compositor; a referência garante que entrem na build.")]
+        private Shader _aaShader, _highlightShader;
 
         private Material _material;
         private GwCompositorPass _pass;
 
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
         // C01 · somente na loja de estudo em Play Mode. Não serializar a câmera da casa.
         private Camera _game, _reference;
         private bool _physical;
@@ -68,11 +70,16 @@ namespace Glasswright.LookDev
         }
 #endif
 
-        private void OnEnable() => RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+        private void OnEnable()
+        {
+            GwAaRender.ShaderOverride = _aaShader;
+            GwHighlightRender.ShaderOverride = _highlightShader;
+            RenderPipelineManager.beginCameraRendering += OnBeginCamera;
+        }
 
         private void OnDisable()
         {
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
             RestoreCamera();
 #endif
             RenderPipelineManager.beginCameraRendering -= OnBeginCamera;
@@ -85,7 +92,7 @@ namespace Glasswright.LookDev
         {
             if (_shader == null || cam == null) return;
             bool preview = cam.transform.IsChildOf(transform);
-#if UNITY_EDITOR
+#if UNITY_EDITOR || UNITY_STANDALONE
             preview |= cam == _game;
 #endif
             if (!preview) return;

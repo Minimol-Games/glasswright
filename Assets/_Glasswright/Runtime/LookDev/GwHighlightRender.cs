@@ -13,6 +13,8 @@ namespace Glasswright.LookDev
         private static readonly int IdFade = Shader.PropertyToID("_GwHlFade");
         private static readonly int IdParams = Shader.PropertyToID("_GwHlParams");
         private static Material _material;
+        /// <summary>Shader ligado pelo GwLookDevCompositor (garante inclusão na build); senão, Shader.Find.</summary>
+        public static Shader ShaderOverride;
 
         /// <summary>Diagnóstico do estudo: por que o último quadro não desenhou (vazio = desenhou).</summary>
         public static string LastSkip { get; private set; } = "nunca chamado";
@@ -27,7 +29,7 @@ namespace Glasswright.LookDev
             if (LastSkip.Length > 0) return;
             if (_material == null)
             {
-                var shader = Shader.Find("Hidden/Glasswright/LookDev/GW_RealceBranco");
+                var shader = ShaderOverride != null ? ShaderOverride : Shader.Find("Hidden/Glasswright/LookDev/GW_RealceBranco");
                 if (shader == null) return;
                 _material = CoreUtils.CreateEngineMaterial(shader);
             }
