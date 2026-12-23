@@ -183,9 +183,13 @@ namespace Glasswright.PlayMode.Tests.House
             var attachment = _boot.House.CurrentScreen.GetComponentInChildren<AttachmentPaperView>();
             Assert.AreEqual(LetterAttachment.Sketch, attachment.Kind);
             Assert.AreEqual("esboço da Lucy", attachment.Text, "HTML: drawSketch, GWf 6e15604d");
+            Assert.IsTrue(desk.AttachmentClick.gameObject.activeInHierarchy, "o esboço se clica");
+            Assert.AreSame(desk.Paper, desk.AttachmentClick.GetComponentInParent<Hotspot>(),
+                "clicar no esboço é clicar na carta (HTML: rt obj [k, attP, attL])");
 
             desk.Paper.Activate();
             Assert.IsFalse(desk.AttachmentShown, "o papel sai da mesa com a carta");
+            Assert.IsFalse(desk.AttachmentClick.gameObject.activeSelf, "e a caixa de clique dele");
             Assert.AreEqual(OrderStage.Accepted, _boot.State.Orders["E01"]);
             var caption = _boot.Reading.Active;
             Assert.IsNotNull(caption, "a legenda do aceite (HTML: n.done1(msg))");

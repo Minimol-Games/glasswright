@@ -43,6 +43,9 @@ namespace Glasswright.House
         [Tooltip("O papel que vem junto da carta de encomenda (HTML: attP), ao lado da carta aberta.")]
         [SerializeField] private GameObject _attachment;
 
+        [Tooltip("A caixa de clique do papel junto da carta, filha do papel da carta: clicar no bilhete ou no esboço é clicar na carta (HTML: rt obj [k, attP, attL]).")]
+        [SerializeField] private GameObject _attachmentClick;
+
         [Tooltip("A planta azul das encomendas por correio (HTML: attL), com o verbo \"Ver a planta\".")]
         [SerializeField] private Hotspot _plan;
 
@@ -60,6 +63,9 @@ namespace Glasswright.House
 
         /// <summary>Se o papel junto da carta está na mesa.</summary>
         public bool AttachmentShown => _attachment != null && _attachment.activeSelf;
+
+        /// <summary>A caixa de clique do papel junto da carta, que pertence ao hotspot da carta.</summary>
+        public Collider AttachmentClick => _attachmentClick != null ? _attachmentClick.GetComponent<Collider>() : null;
 
         public int VisibleSheets { get; private set; }
 
@@ -96,6 +102,7 @@ namespace Glasswright.House
             if (_letter != null) _letter.gameObject.SetActive(step == MailDeskStep.Ready);
             if (_paper != null) _paper.gameObject.SetActive(step == MailDeskStep.Open);
             if (_attachment != null) _attachment.SetActive(step == MailDeskStep.Open && attachment);
+            if (_attachmentClick != null) _attachmentClick.SetActive(step == MailDeskStep.Open && attachment);
             if (_plan != null) _plan.gameObject.SetActive(step == MailDeskStep.Open && plan);
         }
     }
