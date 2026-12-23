@@ -186,6 +186,9 @@ namespace Glasswright.Framework.Input
             if (_owner.Top == null && Focused != null) Focused.Activate();
         }
 
+        /// <summary>Leva o foco a uma estação (para os testes).</summary>
+        internal void Focus(Hotspot h) => SetFocus(h);
+
         private void SetFocus(Hotspot h)
         {
             if (h == Focused) return;

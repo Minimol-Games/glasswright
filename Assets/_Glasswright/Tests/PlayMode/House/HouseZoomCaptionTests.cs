@@ -395,6 +395,15 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.AreEqual("Montar o vitral", table.Verb.GetLocalizedString());
 
+            // O rótulo do foco: apagado só com a mesa bloqueada (HTML: #label.gwDim).
+            _boot.Input.Focus(table);
+            yield return null;
+            Assert.IsFalse(_boot.Captions.VerbDimmed);
+            _boot.State.Measured = false;
+            yield return null;
+            Assert.IsTrue(_boot.Captions.VerbDimmed, "por medir");
+            _boot.State.Measured = true;
+
             _boot.State.Built = true;
             _boot.State.Panels = PanelsLocation.Table;
             yield return null;

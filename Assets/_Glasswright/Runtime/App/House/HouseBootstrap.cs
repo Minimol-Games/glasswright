@@ -1259,6 +1259,9 @@ namespace Glasswright.App.House
         {
             var room = _house != null ? _house.Current : null;
             if (room == null || State == null) return;
+            var focused = _input != null ? _input.Focused : null;
+            if (_captions != null)
+                _captions.SetVerbDimmed(focused != null && StationBlocks.DimsTheLabel(State, _content, room.Id, room.StationId(focused)));
             var hotspots = room.Hotspots;
             for (var i = 0; i < hotspots.Count; i++)
             {
