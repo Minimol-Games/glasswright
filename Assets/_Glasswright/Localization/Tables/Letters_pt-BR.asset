@@ -402,6 +402,22 @@ MonoBehaviour:
     m_Localized: "MERROWBY-ON-SEA \xB7 6.45 AM \xB7 AP 3 07"
     m_Metadata:
       m_Items: []
+  - m_Id: 33303092428800
+    m_Localized: Desculpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33303184703488
+    m_Localized: pela bola.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33303184703489
+    m_Localized: bilhete do Davy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 33303184703490
+    m_Localized: "esbo\xE7o da {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

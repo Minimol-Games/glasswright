@@ -1,6 +1,5 @@
 using Glasswright.Core.House;
 using UnityEngine;
-using UnityEngine.Experimental.Rendering;
 using UnityEngine.UIElements;
 
 namespace Glasswright.UI.House
@@ -56,8 +55,7 @@ namespace Glasswright.UI.House
         [Tooltip("Pixels da textura por pixel do canvas do HTML (2 deixa o texto nítido de perto).")]
         [SerializeField, Range(1f, 3f)] private float _pixelRatio = 2f;
 
-        private PanelSettings _settings;
-        private RenderTexture _texture;
+        private PaperTexture _paperTexture;
         private VisualElement _paper;
         private Label _place;
         private Label _greeting;
@@ -80,7 +78,6 @@ namespace Glasswright.UI.House
         private int _placeSize = PlaceStart;
         private float _cardHeight;
         private string[] _paragraphs = new string[0];
-        private MaterialPropertyBlock _block;
         private string _pendingPlace = "";
         private string _pendingGreeting = "";
         private string _pendingSignature = "";
@@ -90,7 +87,7 @@ namespace Glasswright.UI.House
         public int BodySize { get; private set; } = BodyStart;
 
         /// <summary>A textura com o papel desenhado.</summary>
-        public RenderTexture Texture => _texture;
+        public RenderTexture Texture => _paperTexture?.Texture;
 
         public string PlaceText => _place?.text;
 
@@ -120,32 +117,7 @@ namespace Glasswright.UI.House
         {
             if (_document == null) _document = GetComponent<UIDocument>();
             if (_document.panelSettings == null) return;
-            // A cópia aponta para a textura própria; o asset do prefab fica intacto.
-            _settings = Instantiate(_document.panelSettings);
-            _settings.name = "PanelSettings_LetterPaper";
-            _settings.scaleMode = PanelScaleMode.ConstantPixelSize;
-            _settings.scale = _pixelRatio;
-            _settings.clearColor = true;
-            _settings.colorClearValue = Color.clear;
-            // sRGB: o UI Toolkit mistura em linear e grava em sRGB, como na mesa (BenchMatsView).
-            _texture = new RenderTexture(Mathf.RoundToInt(CanvasWidth * _pixelRatio),
-                Mathf.RoundToInt(CanvasHeight * _pixelRatio), GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.D24_UNorm_S8_UInt)
-            {
-                name = "LetterPaper",
-                filterMode = FilterMode.Trilinear,
-                useMipMap = true,
-                autoGenerateMips = true,
-            };
-            _texture.Create();
-            _settings.targetTexture = _texture;
-            _document.panelSettings = _settings;
-            if (_sheet != null)
-            {
-                _block = new MaterialPropertyBlock();
-                _sheet.GetPropertyBlock(_block);
-                _block.SetTexture("_BaseMap", _texture);
-                _sheet.SetPropertyBlock(_block);
-            }
+            _paperTexture = new PaperTexture(_document, _sheet, CanvasWidth, CanvasHeight, _pixelRatio, "LetterPaper");
         }
 
         private void OnEnable()
@@ -190,16 +162,7 @@ namespace Glasswright.UI.House
             _place?.UnregisterCallback<GeometryChangedEvent>(OnPlaceLayout);
         }
 
-        private void OnDestroy()
-        {
-            if (_settings != null) _settings.targetTexture = null;
-            if (_texture != null)
-            {
-                _texture.Release();
-                Destroy(_texture);
-            }
-            if (_settings != null) Destroy(_settings);
-        }
+        private void OnDestroy() => _paperTexture?.Release();
 
         /// <summary>
         /// Escreve a carta: local e data no alto à direita, saudação, corpo (parágrafos separados por "\n") e "— "

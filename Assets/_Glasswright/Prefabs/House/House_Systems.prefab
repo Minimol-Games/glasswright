@@ -1319,6 +1319,44 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  _attachmentPaper: {fileID: 0}
+  _stainedGlassCatalog: {fileID: 11400000, guid: 70f62d939b973a04785d1a3af527f461, type: 2}
+  _davyLine1:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 33303092428800
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _davyLine2:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 33303184703488
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _davyCaption:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 33303184703489
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sketchTitle:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 33303184703490
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _looseLetters:
   - LetterId: hale
     Place:

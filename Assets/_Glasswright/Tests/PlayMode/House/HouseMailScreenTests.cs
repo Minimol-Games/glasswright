@@ -179,8 +179,13 @@ namespace Glasswright.PlayMode.Tests.House
                 "HTML: NV.fichaLetter l1 e l2 (pagaPrev com 45 peças)");
             Assert.AreEqual("MERROWBY|7.45 AM|AP 3 07", paper.PostmarkText, "HTML: GWselo com GWcarimbos.merrowby");
             Assert.AreEqual("Aceitar a encomenda", desk.Paper.Verb.GetLocalizedString(), "HTML: carta.btnAceitar");
+            Assert.IsTrue(desk.AttachmentShown, "o esboço vem junto da carta da cidade (HTML: n.att = attP)");
+            var attachment = _boot.House.CurrentScreen.GetComponentInChildren<AttachmentPaperView>();
+            Assert.AreEqual(LetterAttachment.Sketch, attachment.Kind);
+            Assert.AreEqual("esboço da Lucy", attachment.Text, "HTML: drawSketch, GWf 6e15604d");
 
             desk.Paper.Activate();
+            Assert.IsFalse(desk.AttachmentShown, "o papel sai da mesa com a carta");
             Assert.AreEqual(OrderStage.Accepted, _boot.State.Orders["E01"]);
             var caption = _boot.Reading.Active;
             Assert.IsNotNull(caption, "a legenda do aceite (HTML: n.done1(msg))");
@@ -193,6 +198,28 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble);
             yield return new WaitForSeconds(HouseBootstrap.MailLeaveAfterCaption + 0.2f);
             Assert.IsNull(_boot.Navigation.Screen, "fechada a legenda, volta à loja");
+        }
+
+        [UnityTest]
+        public IEnumerator MailDesk_ElleryLetter_ComesWithDavysNote()
+        {
+            yield return LoadScene();
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.Order("E02"));
+            _boot.State.Orders["E02"] = OrderStage.Letter;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.IsFalse(desk.AttachmentShown, "fechada, a carta não mostra o papel");
+            desk.Letter.Activate();
+            yield return null;
+            yield return null;
+
+            Assert.IsTrue(desk.AttachmentShown);
+            var attachment = _boot.House.CurrentScreen.GetComponentInChildren<AttachmentPaperView>();
+            Assert.AreEqual(LetterAttachment.DavyNote, attachment.Kind);
+            Assert.AreEqual("Desculpa|pela bola.|bilhete do Davy", attachment.Text, "HTML: drawDavy");
         }
 
         [UnityTest]

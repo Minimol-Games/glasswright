@@ -198,6 +198,22 @@ namespace Glasswright.App.House
         [Tooltip("Os carimbos das cartas por chave, com {0} a data (HTML: GWcarimbos).")]
         [SerializeField] private PostmarkText[] _postmarks = new PostmarkText[0];
 
+        [Tooltip("O papel que vem junto da carta de encomenda, dentro da tela do correio (HTML: attP).")]
+        [SerializeField] private AttachmentPaperView _attachmentPaper;
+
+        [Tooltip("Os desenhos dos vitrais, para a silhueta do esboço (HTML: Z2[vitral].silhueta).")]
+        [SerializeField] private StainedGlassCatalog _stainedGlassCatalog;
+
+        [Tooltip("O bilhete do Davy: as duas linhas e a legenda (HTML: drawDavy, GWt abdb77ac, 5fe66f4f, 40037479).")]
+        [SerializeField] private LocalizedString _davyLine1;
+
+        [SerializeField] private LocalizedString _davyLine2;
+
+        [SerializeField] private LocalizedString _davyCaption;
+
+        [Tooltip("Título do esboço, com {0} = primeiro nome do cliente (HTML: drawSketch, GWf 6e15604d).")]
+        [SerializeField] private LocalizedString _sketchTitle;
+
         [Tooltip("As cartas avulsas (HTML: NV.carta).")]
         [SerializeField] private LooseLetterText[] _looseLetters = new LooseLetterText[0];
 
@@ -617,6 +633,7 @@ namespace Glasswright.App.House
                 var signature = Text(letter.Signature);
                 _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id),
                     card: OrderCardText(id, letter), postmark: PostmarkOf(item));
+                WriteAttachment(id);
             }
             else if (item.Kind == MailKind.Letter)
             {
@@ -683,6 +700,31 @@ namespace Glasswright.App.House
 
         private LooseLetterText LooseLetter(string id) => Array.Find(_looseLetters, x => x.LetterId == id);
 
+        /// <summary>
+        /// Desenha o papel que vem junto da carta de encomenda: o bilhete do Davy ou o esboço da janela. HTML: correio,
+        /// n.att (drawDavy, drawSketch). A planta das encomendas por correio ainda não é desenhada.
+        /// </summary>
+        private void WriteAttachment(string orderId)
+        {
+            if (_attachmentPaper == null) return;
+            switch (MailDesk.Attachment(_content, MailKind.Order, orderId))
+            {
+                case LetterAttachment.DavyNote:
+                    _attachmentPaper.ShowDavyNote(Text(_davyLine1), Text(_davyLine2), Text(_davyCaption));
+                    break;
+                case LetterAttachment.Sketch when _stainedGlassCatalog != null:
+                    var glass = _stainedGlassCatalog.Get(_content.OrderStainedGlass(orderId).ToUpperInvariant());
+                    _attachmentPaper.ShowSketch(Format(_sketchTitle, ClientNames.First(OrderClient(orderId))),
+                        glass.Silhouette, glass.Width, glass.Height);
+                    break;
+            }
+        }
+
+        /// <summary>O papel junto da carta aberta (HTML: n.att), ou nenhum.</summary>
+        private LetterAttachment CurrentAttachment(MailDeskSession desk) =>
+            _attachmentPaper == null || desk.Current is not { } item ? LetterAttachment.None
+            : MailDesk.Attachment(_content, item.Kind, item.OrderId) is var a && a == LetterAttachment.Plan ? LetterAttachment.None : a;
+
         private static string Text(LocalizedString s) => s == null || s.IsEmpty ? "" : s.GetLocalizedString();
 
         /// <summary>
@@ -694,7 +736,7 @@ namespace Glasswright.App.House
             var desk = MailSession;
             var view = MailDeskView;
             view.ShowPile(desk.PileSheets);
-            view.ShowCentre(desk.Step, desk.CurrentKeep);
+            view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None);
             var screen = _house.CurrentScreen;
             if (desk.Step == MailDeskStep.Open && view.ReadView != null)
                 _house.CutScreenCamera(view.ReadView, view.ReadSize);

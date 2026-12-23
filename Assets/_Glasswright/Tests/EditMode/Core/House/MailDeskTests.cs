@@ -244,5 +244,18 @@ namespace Glasswright.Core.Tests.House
             // HTML: GWcarimbo, "{ab} {n} 07" com abril → AP (dia 1 = qua 3/4, pula o fim de semana).
             Assert.AreEqual(expected, MailDesk.PostmarkDate(day));
         }
+
+        [TestCase(MailKind.Order, "E02", LetterAttachment.DavyNote)]
+        [TestCase(MailKind.Order, "E01", LetterAttachment.Sketch)]
+        [TestCase(MailKind.Order, "E05", LetterAttachment.Sketch)]
+        [TestCase(MailKind.Order, "E03", LetterAttachment.Plan)]
+        [TestCase(MailKind.Order, "E09", LetterAttachment.Plan)]
+        [TestCase(MailKind.Thanks, "E01", LetterAttachment.None)]
+        [TestCase(MailKind.Ada, null, LetterAttachment.None)]
+        public void Attachment_ByKindAndOrder_IsTheHtmlPaper(MailKind kind, string orderId, LetterAttachment expected)
+        {
+            // HTML: correio, n.att = E02 → drawDavy; NV.postal → planta; outra encomenda → drawSketch.
+            Assert.AreEqual(expected, MailDesk.Attachment(C, kind, orderId));
+        }
     }
 }
