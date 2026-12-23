@@ -124,5 +124,25 @@ namespace Glasswright.Core.Tests.House
             // HTML: a guarda pede de.cur !== it.eid.
             Assert.AreEqual(MailKeptMessage.OrderAccepted, MailDesk.KeptMessage(WithOrderInProduction("E01"), C, MailItem.Order("E01")));
         }
+
+        [TestCase(MailKind.Letter, 1, 1)]
+        [TestCase(MailKind.Letter, 5, 4)]
+        [TestCase(MailKind.Order, 5, 5)]
+        [TestCase(MailKind.Thanks, 5, 5)]
+        public void LetterDay_Kind_LooseLettersShowYesterday(MailKind kind, int today, int expected)
+        {
+            // HTML: NV.carta (ont = NV.dataTxt(max(1, dia − 1))); mailLetter enc e agr usam NV.dia().
+            Assert.AreEqual(expected, MailDesk.LetterDay(kind, today));
+        }
+
+        [Test]
+        public void BathNewsSent_AfterAGalleryShipment_IsTheOtherBody()
+        {
+            // HTML: NV.carta("bath") → de.galN > 0 ? corpo_se_despachou : corpo_se_nao_despachou.
+            var s = Game();
+            Assert.IsFalse(MailDesk.BathNewsSent(s));
+            s.GalleryShipments = 1;
+            Assert.IsTrue(MailDesk.BathNewsSent(s));
+        }
     }
 }

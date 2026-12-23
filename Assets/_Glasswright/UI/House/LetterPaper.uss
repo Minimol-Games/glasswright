@@ -88,3 +88,20 @@
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
     -unity-text-align: upper-right;
 }
+
+/* HTML: no agradecimento, o tempo explicado em italic 21px Georgia #5F594F, x = 100, linhas de base em H − 100 e
+   H − 76, largura W − 160, no máximo 2 linhas. */
+.gw-carta-tempo {
+    position: absolute;
+    left: 100px;
+    top: 800px;
+    width: 520px;
+    max-height: 52px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    color: rgb(95, 89, 79);
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}

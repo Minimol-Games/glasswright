@@ -134,6 +134,206 @@ MonoBehaviour:
     m_Localized: "El cabildo de la catedral, ahora tambi\xE9n de la estaci\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 12959707201536
+    m_Localized: "Merrowby Glass Co. \xB7 {0} de {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670528
+    m_Localized: 'Al taller de Ada:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670529
+    m_Localized: "La ventana de Lucy pas\xF3 por aqu\xED en el carro, y vi la pieza entera. Es un trabajo que Ada firmar\xEDa.\nLa cuenta del taller est\xE1 abierta en mi mostrador: vidrio por l\xE1mina y las herramientas del oficio. Pague cuando pueda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670530
+    m_Localized: S. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670531
+    m_Localized: "La <b>Merrowby Glass Co.</b> abri\xF3 la cuenta del taller y est\xE1 en el mapa. La tarjeta del se\xF1or Hale qued\xF3 en la repisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670532
+    m_Localized: Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670533
+    m_Localized: "Al taller de la se\xF1ora Ada:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670534
+    m_Localized: "Adjunto el cat\xE1logo de discos del \xC1ngel Escribiente.\nElija por n\xFAmero y deje el pedido con el cartero. Los discos llegan por correo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670535
+    m_Localized: "El \xC1ngel Escribiente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670536
+    m_Localized: "El cat\xE1logo de discos qued\xF3 encima del mueble, a la derecha del <b>gram\xF3fono</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670537
+    m_Localized: Bath, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670538
+    m_Localized: 'Estimado taller:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670539
+    m_Localized: "Ada me escribi\xF3 desde el camino y dijo que la casa est\xE1 en buenas manos. No suele equivocarse. Vendo sus vidrios desde 1889 y nunca tuve que devolver ninguno.\nEl trato es el de siempre: lo que salga de esa mesa, lo compro. Rehaga los dise\xF1os que ya conoce, en el tama\xF1o y el corte que quiera. Cada uno distinto me sirve, pero dos iguales, no. M\xE1ndelo todo con el se\xF1or Tobin, y el giro sigue en el correo del d\xEDa siguiente.\nLa carpeta con mi etiqueta est\xE1 en el taller, junto a la ventana. Desate la cinta.\nP.D. Pago por tama\xF1o: de 20 chelines, por los peque\xF1os, a 80, por los de m\xE1s de doscientas piezas. Corte fuera del cl\xE1sico, 5 m\xE1s. Dise\xF1o que a\xFAn no he visto, 10 m\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670540
+    m_Localized: Honor Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670541
+    m_Localized: "La cinta de la carpeta de la galer\xEDa se puede desatar. Est\xE1 en el taller, junto a la ventana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670542
+    m_Localized: Merrowby-on-Sea, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670543
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670544
+    m_Localized: "Hoy a las siete el sol dio en el vidrio y cay\xF3 justo encima de la artesa. Me qued\xE9 ah\xED parada, mirando, y se me quem\xF3 una hornada entera.\nNo me arrepiento ni un poquito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670545
+    m_Localized: Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670546
+    m_Localized: Exeter, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670547
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670548
+    m_Localized: "La catedral de aqu\xED tiene una ventana que quer\xEDa ver desde ni\xF1a. Me qued\xE9 una hora parada delante, y un sacrist\xE1n vino a preguntar si me encontraba bien. Me encontraba.\nLucy me escribi\xF3. Dice que ahora la harina cae de colores sobre la mesa. No necesit\xE9 preguntar nada m\xE1s.\nUn d\xEDa sin carta tambi\xE9n es un buen d\xEDa. Haz algo solo porque quieres: Honor lo compra, y la mano aprende m\xE1s cuando nadie espera.\nNo tengas prisa por m\xED. Yo no la tengo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670549
+    m_Localized: A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670550
+    m_Localized: Bath, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670551
+    m_Localized: 'Estimado taller:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670552
+    m_Localized: "Traigo noticias, no un reclamo. El escaparate de Milsom Street tiene un lugar libre, y puse en \xE9l una tarjeta: \u201CMuy pronto, de Merrowby\u201D. Ya me preguntaron dos veces.\nUn can\xF3nigo de Wells quiere saber si el taller sigue trabajando. Le dije que s\xED, y que no se apura quien hace las cosas bien.\nLa carpeta sigue en el taller, junto a la ventana. Cuando la mano lo pida, aqu\xED estoy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670553
+    m_Localized: H. Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670554
+    m_Localized: Chartres, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670555
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670556
+    m_Localized: "Vuelvo con el mes. Todo el pueblo me escribe sobre tus ventanas.\nEn la esquina, a l\xE1piz: \u201CEl azul de aqu\xED no tiene nombre. Prob\xE9 tres.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670557
+    m_Localized: A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670558
+    m_Localized: "Traigo noticias, no una cuenta. Puse el nombre de Merrowby en una tarjeta, en el escaparate, junto a lo que lleg\xF3 de ah\xED. Ayer entraron once personas solo para preguntar d\xF3nde queda.\nUn can\xF3nigo de Wells se qued\xF3 media hora frente al vidrio y se fue sin comprar. Volvi\xF3 al d\xEDa siguiente, con su hermana, que es quien decide.\nAda siempre dec\xEDa que la mesa no deb\xEDa enfriarse. No se enfri\xF3. Le escrib\xED para cont\xE1rselo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670559
+    m_Localized: "Vitralista, te escribo con harina en los dedos, antes de la primera hornada. La luz entra de colores en la cocina, la harina se calm\xF3 y el gato no sale del cuadrado rojo del suelo. Los clientes ahora tardan en irse, solo para mirar. Te mand\xE9 un bollo dulce con el chico de los recados. No es pago, es un regalito."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670560
+    m_Localized: Lucy Bunting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670561
+    m_Localized: "Escrito temprano por la ma\xF1ana, entregado en mano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670562
+    m_Localized: "Vitralista, Davy quer\xEDa escribir \xE9l mismo, pero su letra todav\xEDa tropieza. As\xED que escribo yo, esa misma noche: los p\xE1jaros de la sala est\xE1n en su lugar, y la pelota ahora duerme en el patio. Gracias por tu paciencia con \xE9l. Y conmigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670563
+    m_Localized: Sra. Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670564
+    m_Localized: "Escrito por la noche, echado en el buz\xF3n de la esquina. Llega con el reparto de la ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447744
+    m_Localized: "Vitralista, le escribo en cuanto lleg\xF3 la caja: dos d\xEDas de tren, y ni un rasgu\xF1o. El carpintero encaj\xF3 la lechuza en el arco en media hora, porque el plano no ment\xEDa. Las ni\xF1as ahora se disputan la mesa de debajo, y yo hago como que no veo. A Ada le gustar\xE1 saberlo. Much\xEDsimas gracias, de coraz\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447745
+    m_Localized: Agatha Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447746
+    m_Localized: "Dos d\xEDas de tren para la caja, uno para que vuelva la carta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447747
+    m_Localized: "Vitralista, te escribo esa misma noche, porque quer\xEDa contarte c\xF3mo fue. La capilla se llen\xF3 para la campana de las seis, y todos miraron hacia arriba, hasta los que hab\xEDan venido solo por el pastel. El pueblo te lo agradece, cada familia un poco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447748
+    m_Localized: Irene Pascoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447749
+    m_Localized: "Escrito esa misma noche, despu\xE9s de la campana. Entregado a la ma\xF1ana siguiente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447750
+    m_Localized: "Vitralista, el abanico lleg\xF3 la v\xEDspera de la reapertura, y confieso que solo entonces pude respirar. Est\xE1 sobre la puerta, y por la tarde la luz dibuja un arco en la alfombra de la entrada. Los hu\xE9spedes siempre preguntan qui\xE9n lo hizo, y a todos les doy su nombre, con mucho gusto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447751
+    m_Localized: Felix Arden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447752
+    m_Localized: "La caja se fue en el tren de la ma\xF1ana. La carta volvi\xF3 en el de la tarde siguiente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447753
+    m_Localized: "Vitralista, disculpe la demora: el barco del correo solo pasa por aqu\xED dos veces por semana. El \xF3culo vino envuelto como un beb\xE9 y ya est\xE1 en su sitio. De noche, cuando gira la l\xE1mpara, el mar se llena de color. Los pescadores dicen que ahora saben de lejos cu\xE1l es nuestro faro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447754
+    m_Localized: Familia Treloar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447755
+    m_Localized: El barco del correo pasa los martes y viernes.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

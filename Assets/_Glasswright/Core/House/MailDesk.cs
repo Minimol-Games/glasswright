@@ -62,5 +62,15 @@ namespace Glasswright.Core.House
                     return MailKeptMessage.None;
             }
         }
+
+        /// <summary>
+        /// O dia que a carta leva no local: a avulsa foi escrita "ontem", a de encomenda e o agradecimento hoje.
+        /// HTML: NV.carta (ont = NV.dataTxt(Math.max(1, NV.dia() − 1))); mailLetter enc e agr (NV.dataTxt(NV.dia())).
+        /// </summary>
+        public static int LetterDay(MailKind kind, int today) =>
+            kind == MailKind.Letter ? math.max(1, today - 1) : today;
+
+        /// <summary>A notícia de Bath fala da venda já feita. HTML: NV.carta("bath"), de.galN > 0.</summary>
+        public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
     }
 }

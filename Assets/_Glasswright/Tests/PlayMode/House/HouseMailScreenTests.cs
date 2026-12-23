@@ -181,5 +181,44 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNotNull(caption, "a legenda do aceite (HTML: n.done1(msg))");
             StringAssert.StartsWith("Encomenda da <b>Lucy</b> aceita", caption.Body.GetLocalizedString());
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_HalesCardThenLucysThanks_ShowTheirTextsAndCaptions()
+        {
+            yield return LoadScene();
+            _boot.State.Day = 2;
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.LetterFrom("hale"));
+            _boot.State.Mail.Add(new MailItem { Kind = MailKind.Thanks, OrderId = "E01" });
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            desk.Letter.Activate();
+            yield return null;
+            yield return null;
+
+            var paper = desk.Paper.GetComponent<LetterPaperView>();
+            Assert.AreEqual("Merrowby Glass Co. · 3 de abril", paper.PlaceText, "HTML: NV.carta(\"hale\"), a data de ontem");
+            Assert.AreEqual("À oficina da Ada,", paper.GreetingText);
+            StringAssert.StartsWith("A janela da Lucy passou aqui", paper.Paragraphs[0]);
+            Assert.AreEqual("Ler e guardar", desk.Paper.Verb.GetLocalizedString());
+
+            desk.Paper.Activate();
+            StringAssert.StartsWith("A <b>Merrowby Glass Co.</b> abriu a conta", _boot.Reading.Active.Body.GetLocalizedString(),
+                "HTML: NV.cartaLida(\"hale\")");
+
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            desk.Letter.Activate();
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Merrowby-on-Sea, 4 de abril de 1907", paper.PlaceText, "o agradecimento leva a data de hoje");
+            StringAssert.StartsWith("Vitralista, escrevo com farinha", paper.Paragraphs[0]);
+            Assert.AreEqual("Escrito de manhã cedo, entregue em mãos.", paper.TimeText, "HTML: o tempo explicado");
+            Assert.AreEqual("Guardar na parede", desk.Paper.Verb.GetLocalizedString());
+
+            desk.Paper.Activate();
+            StringAssert.Contains("<b>Lucy</b>", _boot.Reading.Active.Body.GetLocalizedString());
+        }
     }
 }

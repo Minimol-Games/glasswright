@@ -1,0 +1,100 @@
+{
+  "letters": {
+    "hale": {
+      "place": "Merrowby Glass Co. · {0} {1}",
+      "greeting": "To Ada’s workshop,",
+      "body": "Lucy’s window passed by here on the cart, and I saw the whole piece. It’s work Ada would sign.\nThe workshop’s account is open at my counter: glass by the sheet and the tools of the trade. Pay when you can.",
+      "signature": "S. Hale"
+    },
+    "catalogo": {
+      "place": "London",
+      "greeting": "To Mrs Ada’s workshop,",
+      "body": "Please find enclosed the Recording Angel record catalogue.\nChoose by number and leave the order with the postman. The records arrive by post.",
+      "signature": "The Recording Angel"
+    },
+    "pembroke": {
+      "place": "Bath, 4 April 1907",
+      "greeting": "Dear workshop,",
+      "body": "Ada wrote to me on her way and said the house is in good hands. She is rarely wrong. I have been selling her glass since 1889 and never once had to return any.\nThe arrangement is as always: whatever leaves that table, I buy. Make again the designs you already know, in whatever size and cut you like. Each different one suits me, but not two the same. Send everything with Mr Tobin, and the postal order follows by the next day’s post.\nThe portfolio with my label is in the workshop, by the window. Untie the ribbon.\nP.S. I pay by size: from 20 shillings for the small ones to 80 for those over two hundred pieces. A cut other than the classic, 5 more. A design I haven’t yet seen, 10 more.",
+      "signature": "Honor Pembroke"
+    },
+    "lucy": {
+      "place": "Merrowby-on-Sea, 4 April 1907",
+      "greeting": "",
+      "body": "At seven today the sun hit the glass and fell right on the kneading trough. I stood there, looking, and burnt a whole batch.\nI don’t regret it one bit.",
+      "signature": "Lucy"
+    },
+    "ada2": {
+      "place": "Exeter, 8 April 1907",
+      "greeting": "",
+      "body": "The cathedral here has a window I’ve wanted to see since I was a girl. I stood in front of it for an hour, and a verger came to ask if I was all right. I was.\nLucy wrote to me. She said the flour now falls on the table in colours. I didn’t need to ask anything more.\nA day without letters is a good day too. Make something just because you want to: Honor buys it, and the hand learns more when nobody is waiting.\nDon’t hurry on my account. I don’t.",
+      "signature": "A."
+    },
+    "bath": {
+      "place": "Bath, 13 April 1907",
+      "greeting": "Dear workshop,",
+      "body": "I bring news, not a demand. The window on Milsom Street has an empty place, and I have put a card in it: “Coming soon, from Merrowby”. I have been asked twice already.\nA canon from Wells wants to know if the workshop is still working. I said yes, and that whoever does it well does not hurry.\nThe portfolio is still in the workshop, by the window. When the hand asks, I am here.",
+      "signature": "H. Pembroke"
+    },
+    "adaPostal2": {
+      "place": "Chartres, 11 April 1907",
+      "greeting": "",
+      "body": "I’ll be back with the month. The whole town writes to me about your windows.\nIn the corner, in pencil: “The blue here has no name. I tried three.”",
+      "signature": "A."
+    }
+  },
+  "bathSent": "I bring news, not a bill. I put Merrowby’s name on a card in the window, beside what came from you. Yesterday eleven people came in just to ask where it is.\nA canon from Wells stood half an hour before the glass and left without buying. He came back the next day, with his sister, who is the one who decides.\nAda always said the table should never go cold. It hasn’t. I wrote to tell her.",
+  "read": {
+    "hale": "The <b>Merrowby Glass Co.</b> has opened the workshop’s account and is on the map. Mr Hale’s card is on the shelf.",
+    "catalogo": "The record catalogue is on top of the cabinet, to the right of the <b>gramophone</b>.",
+    "pembroke": "The ribbon on the gallery portfolio can be untied. It’s in the workshop, by the window.",
+    "lucy": "",
+    "ada2": "",
+    "bath": "",
+    "adaPostal2": ""
+  },
+  "thanks": {
+    "E01": {
+      "city": "",
+      "body": "Glasswright, I’m writing with flour on my fingers, before the first batch. The light comes into the kitchen in colours, the flour has settled, and the cat won’t leave the red square on the floor. Customers take longer to leave now, just to look. I sent a sweet bun with the delivery boy. It isn’t payment, it’s a treat.",
+      "signature": "Lucy Bunting",
+      "time": "Written early in the morning, delivered by hand.",
+      "paper": ""
+    },
+    "E02": {
+      "city": "",
+      "body": "Glasswright, Davy wanted to write himself, but his handwriting still stumbles. So I’m writing, the same night: the birds in the sitting room are in their place, and the ball now sleeps in the garden. Thank you for your patience with him. And with me.",
+      "signature": "Sra. Ellery",
+      "time": "Written at night, posted in the box on the corner. Arrives with the morning delivery.",
+      "paper": ""
+    },
+    "E03": {
+      "city": "Brackenford",
+      "body": "Glasswright, I write the moment the crate arrived: two days on the train, and not a scratch. The carpenter fitted the owl into the arch in half an hour, for the plan did not lie. The girls now squabble over the table beneath it, and I pretend not to see. Ada will be glad to know. Thank you, with all my heart.",
+      "signature": "Agatha Penrose",
+      "time": "Two days by train for the crate, one for the letter to come back.",
+      "paper": "pautado"
+    },
+    "E05": {
+      "city": "",
+      "body": "Glasswright, I’m writing the same night, because I wanted to tell you how it went. The chapel filled for the six o’clock bell, and everyone looked up, even those who had come only for the cake. The town thanks you, each family a little.",
+      "signature": "Irene Pascoe",
+      "time": "Written the same night, after the bell. Delivered the next morning.",
+      "paper": ""
+    },
+    "E06": {
+      "city": "Lowhaven",
+      "body": "Glasswright, the fan arrived the day before we reopened, and I confess only then could I breathe. It sits over the door, and in the afternoon the light draws an arch on the rug in the entrance. Guests always ask who made it, and I give them all your name, with great pleasure.",
+      "signature": "Felix Arden",
+      "time": "The crate went on the morning train. The letter came back on the next afternoon’s.",
+      "paper": "fino"
+    },
+    "E09": {
+      "city": "Porthwenna",
+      "body": "Glasswright, forgive our delay: the mail boat only calls here twice a week. The roundel came wrapped up like a baby and is already in its place. At night, when the lamp turns, the sea takes on colour. The fishermen say they can now tell from far off which lighthouse is ours.",
+      "signature": "The Treloar family",
+      "time": "The mail boat calls on Tuesdays and Fridays.",
+      "paper": "maresia"
+    }
+  }
+}

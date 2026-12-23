@@ -10,5 +10,6 @@
             <ui:VisualElement name="carta-corpo" class="gw-carta-corpo" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:Label name="carta-assinatura" class="gw-carta-assinatura" picking-mode="Ignore" />
+        <ui:Label name="carta-tempo" class="gw-carta-tempo" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>
