@@ -28,15 +28,21 @@ namespace Glasswright.UI.Hud
         private Label _unit;
         private VisualElement _date;
         private Label _dateText;
+        private VisualElement _pause;
+        private Label _pauseText;
 
         /// <summary>O clique na pílula da data (HTML: NV.calPainel(!NV.virarLiberado())).</summary>
         public event Action DateClicked;
+
+        /// <summary>O clique na pílula da Pausa (HTML: #gwPauseBtn → NV.pause(!0)).</summary>
+        public event Action PauseClicked;
 
         internal bool Shown => _root != null && !_root.ClassListContains(EarlyClass);
         internal string CountText => _count?.text;
         internal string UnitText => _unit?.text;
         internal string DateText => _dateText?.text;
         internal bool Folded => _date != null && _date.ClassListContains(FoldClass);
+        internal string PauseText => _pauseText?.text;
 
         private void OnEnable()
         {
@@ -52,9 +58,52 @@ namespace Glasswright.UI.Hud
             var fold = doc.Q("status-fold");
             if (fold != null) fold.generateVisualContent += DrawFold;
             _date?.RegisterCallback<ClickEvent>(OnDateClick);
+            _pause = doc.Q("status-pause");
+            _pauseText = doc.Q<Label>("status-pause-text");
+            _pause?.RegisterCallback<ClickEvent>(OnPauseClick);
+            var icon = doc.Q("status-pause-icon");
+            if (icon != null) icon.generateVisualContent += DrawPauseIcon;
         }
 
-        private void OnDisable() => _date?.UnregisterCallback<ClickEvent>(OnDateClick);
+        private void OnDisable()
+        {
+            _date?.UnregisterCallback<ClickEvent>(OnDateClick);
+            _pause?.UnregisterCallback<ClickEvent>(OnPauseClick);
+        }
+
+        /// <summary>O texto da pílula da Pausa.</summary>
+        public void SetPauseText(string text)
+        {
+            if (_root == null) OnEnable();
+            if (_pauseText != null) _pauseText.text = text ?? "";
+        }
+
+        /// <summary>Clica a pílula da Pausa, para os testes.</summary>
+        internal void ClickPause() => PauseClicked?.Invoke();
+
+        private void OnPauseClick(ClickEvent e)
+        {
+            e.StopPropagation();
+            PauseClicked?.Invoke();
+        }
+
+        // HTML: o svg 24 × 24 com M7 5v14 e M17 5v14, traço 2,4 de pontas redondas.
+        private static void DrawPauseIcon(MeshGenerationContext ctx)
+        {
+            var w = ctx.visualElement.layout.width;
+            if (w <= 0) return;
+            var k = w / 24f;
+            var p = ctx.painter2D;
+            p.strokeColor = new Color(43 / 255f, 28 / 255f, 17 / 255f);
+            p.lineWidth = 2.4f * k;
+            p.lineCap = LineCap.Round;
+            p.BeginPath();
+            p.MoveTo(new Vector2(7 * k, 5 * k));
+            p.LineTo(new Vector2(7 * k, 19 * k));
+            p.MoveTo(new Vector2(17 * k, 5 * k));
+            p.LineTo(new Vector2(17 * k, 19 * k));
+            p.Stroke();
+        }
 
         /// <summary>Mostra o saldo, a data e o cantinho; <paramref name="early"/> esconde tudo (HTML: gwHudCedo).</summary>
         public void Show(int coins, string unit, string date, bool folded, bool early)

@@ -1,7 +1,7 @@
 /* E10 · o canto do HUD da casa (HTML: #gwHud, right 1.3em, top 1.2em, gap .45em): a pílula da lata (#gwCoins, a
    moeda e o saldo) colada à pílula da data (#gwDatePill, com o "·" latão-escuro na frente). Papel #F6EFDC → #EDE0C2
    (aqui a cor de cima), borda #C9B386; DM Sans 600 e o número na fonte de exibição. Até aceitar a primeira encomenda
-   as duas somem (body.gwHudCedo). */
+   as duas somem (body.gwHudCedo); a pílula da Pausa (#gwPauseBtn) fica sempre, .45em à direita. */
 .gw-status {
     position: absolute;
     right: 26px;
@@ -10,7 +10,8 @@
     align-items: stretch;
 }
 
-.gw-status--cedo {
+.gw-status--cedo .gw-status__coins,
+.gw-status--cedo .gw-status__date {
     display: none;
 }
 
@@ -96,4 +97,24 @@
 
 .gw-status__date--dobra .gw-status__fold {
     display: flex;
+}
+
+/* HTML: #gwPauseBtn, pílula inteira com o ícone de duas barras (1.15em) e o texto "Pausa". */
+.gw-status__pause {
+    margin-left: 9px;
+    border-radius: 999px;
+}
+
+.gw-status__pause:hover {
+    background-color: rgb(251, 244, 224);
+}
+
+.gw-status--cedo .gw-status__pause {
+    margin-left: 0;
+}
+
+.gw-status__pause-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 6px;
 }

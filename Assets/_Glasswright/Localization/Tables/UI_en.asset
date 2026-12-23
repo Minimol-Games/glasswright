@@ -3413,6 +3413,70 @@ MonoBehaviour:
     m_Localized: shillings
     m_Metadata:
       m_Items: []
+  - m_Id: 7677841214701568
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828800
+    m_Localized: Something stuck? Tidy the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828801
+    m_Localized: "Workshop tidied, everything in place. If you still can\u2019t go on, turn the sign and end the day."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828802
+    m_Localized: Apprentice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828803
+    m_Localized: Pause
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828804
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828805
+    m_Localized: "It\u2019s safe to leave. The game saves by itself."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828806
+    m_Localized: '{0} shillings'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828807
+    m_Localized: 'Name in town: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828808
+    m_Localized: "<b>Mouse</b> point and click; drag for gestures \xB7 <b>Arrows</b> focus between objects and doors \xB7 <b>Enter</b> A: activate, hold for gestures \xB7 <b>Esc</b> B: back one level \xB7 <b>Q</b>/<b>E</b> LB/RB: rooms visited"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828809
+    m_Localized: Glazier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828810
+    m_Localized: Neighbourhood glasswright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828811
+    m_Localized: Town glasswright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828812
+    m_Localized: Glasswright of renown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828813
+    m_Localized: Master glasswright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828814
+    m_Localized: Cathedral master
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1,0 +1,19 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/Pause.uss" />
+    <ui:VisualElement name="pausa-tela" class="gw-pausa gw-pausa--oculta">
+        <ui:VisualElement name="pausa-caixa" class="gw-pausa__caixa">
+            <ui:Label name="pausa-titulo" class="gw-pausa__titulo" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-pausa__meta" picking-mode="Ignore">
+                <ui:VisualElement name="pausa-moeda" class="gw-pausa__moeda" picking-mode="Ignore" />
+                <ui:Label name="pausa-meta" class="gw-pausa__meta-texto" enable-rich-text="true" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="pausa-continuar" class="gw-pausa__botao gw-pausa__botao--continuar" focusable="false" />
+            <ui:Button name="pausa-caderno" class="gw-pausa__botao" focusable="false" />
+            <ui:Button name="pausa-arrumar" class="gw-pausa__botao" focusable="false" />
+            <ui:Button name="pausa-controles" class="gw-pausa__botao" focusable="false" />
+            <ui:Label name="pausa-seguro" class="gw-pausa__seguro" picking-mode="Ignore" />
+            <ui:Label name="pausa-ajuda" class="gw-pausa__ajuda" enable-rich-text="true" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

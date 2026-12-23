@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using Glasswright.Core.Calendar;
+using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
@@ -261,6 +262,30 @@ namespace Glasswright.App.House
 
         [Tooltip("O \" xelins\" depois do saldo (HTML: #gwCoins b:after, só em português).")]
         [SerializeField] private LocalizedString _statusUnit;
+
+        [Header("Pausa da casa (E11; HTML: #gwPause, NV.pause)")]
+        [SerializeField] private PauseView _pause;
+
+        [Tooltip("Título da pausa e texto da pílula (GW_DOM \"Pausa\").")]
+        [SerializeField] private LocalizedString _pauseTitle;
+
+        [Tooltip("Botões: Continuar (b8cb6f8b), Caderno (0e9b4b54), Arrumar a oficina (981997d8), Controles (GW_DOM).")]
+        [SerializeField] private LocalizedString[] _pauseButtons = new LocalizedString[0];
+
+        [Tooltip("Linha de estado: {0} saldo (GWf 19083f42, sem o HTML), {1} nome na cidade (GWf deab4fb6).")]
+        [SerializeField] private LocalizedString[] _pauseMeta = new LocalizedString[0];
+
+        [Tooltip("Os títulos da cidade, do Aprendiz ao Mestre da catedral (f2.titulos[].nome).")]
+        [SerializeField] private LocalizedString[] _titleNames = new LocalizedString[0];
+
+        [Tooltip("\"Sair é seguro. O jogo salva sozinho.\" (GW_DOM).")]
+        [SerializeField] private LocalizedString _pauseSafe;
+
+        [Tooltip("A ajuda das teclas que o Controles abre (#gwHelp, GW_DOM), em rich text.")]
+        [SerializeField] private LocalizedString _pauseHelp;
+
+        [Tooltip("Legenda depois de arrumar a oficina (GWt a1ed607e).")]
+        [SerializeField] private LocalizedString _pauseTidied;
 
         [Header("Painel do calendário (E12; HTML: NV.calPainel)")]
         [Tooltip("Cabeçalhos e linhas: Hoje (ba008427), A caminho (8683f137), Nada a caminho. (c426f66b), Na mesa: {0} · {1} (2a46af81), Dia livre (a7929376), Virar a folha (56a87f5f), Fechar (7b2006fd).")]
@@ -620,7 +645,12 @@ namespace Glasswright.App.House
                 h.Activated += OnActivated;
 
             _house.SetHour(State.Hour);
-            if (_status != null) _status.DateClicked += OnDateClicked;
+            if (_status != null)
+            {
+                _status.DateClicked += OnDateClicked;
+                _status.PauseClicked += OpenPause;
+                _status.SetPauseText(Text(_pauseTitle));
+            }
             Navigation.RoomChanged += OnRoomChanged;
             Navigation.ScreenOpened += OnScreenOpened;
             Navigation.Enter(_startRoom);
@@ -628,7 +658,11 @@ namespace Glasswright.App.House
 
         private void OnDestroy()
         {
-            if (_status != null) _status.DateClicked -= OnDateClicked;
+            if (_status != null)
+            {
+                _status.DateClicked -= OnDateClicked;
+                _status.PauseClicked -= OpenPause;
+            }
             if (Navigation != null)
             {
                 Navigation.RoomChanged -= OnRoomChanged;
@@ -674,6 +708,71 @@ namespace Glasswright.App.House
             if (key == _statusKey) return;
             _statusKey = key;
             _status.Show(key.Item1, Text(_statusUnit), ShortDate(State.Day), key.Item3, key.Item4);
+            _status.SetPauseText(Text(_pauseTitle));
+        }
+
+        private IDisposable _pauseLayer;
+
+        /// <summary>A pausa da casa (para os testes).</summary>
+        internal PauseView Pause => _pause;
+
+        /// <summary>
+        /// Abre a pausa com a linha do saldo, do nome na cidade (fora do preset Aconchego) e da data curta, se nada estiver
+        /// por cima. HTML: NV.pause(!0), #gwPauseMeta.
+        /// </summary>
+        internal void OpenPause()
+        {
+            if (_pause == null || _pause.Shown || Owner == null || Owner.Top != null) return;
+            _pause.SetTexts(Text(_pauseTitle), Array.ConvertAll(_pauseButtons, Text), Text(_pauseSafe), Text(_pauseHelp));
+            _pauseLayer ??= Owner.Open(InputLayer.Pause);
+            _pause.Closed += OnPauseClosed;
+            _pause.Show(PauseMetaText(), OnPauseChoice);
+        }
+
+        // HTML: GWf 19083f42 com o saldo, o "Nome na cidade" (vazio no Aconchego, NV.relax) e a data curta, separados
+        // pelo "·" latão-escuro do .meta>span+span:before.
+        internal string PauseMetaText()
+        {
+            const string dot = " <color=#9A7432><b>\u00B7</b></color> ";
+            var parts = new List<string> { Format(_pauseMeta[0], State.Coins) };
+            if (State.GlassMode != GlassMode.Relax && _titleNames.Length > 0)
+            {
+                var i = TitleRules.CurrentTitleIndex(State.Prestige, _content.TitleThresholds);
+                parts.Add(Format(_pauseMeta[1], Text(_titleNames[Math.Clamp(i, 0, _titleNames.Length - 1)])));
+            }
+            parts.Add(ShortDate(State.Day));
+            return string.Join(dot, parts);
+        }
+
+        private void OnPauseChoice(PauseChoice choice)
+        {
+            switch (choice)
+            {
+                case PauseChoice.Notebook:
+                    GoToTheNotebook(); // HTML: St.go("caderno")
+                    break;
+                case PauseChoice.Tidy:
+                    // HTML: NV.arruma("pausa") e a legenda a1ed607e.
+                    RepairFlow.Repair(State, _content);
+                    Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _pauseTidied },
+                        Time.realtimeSinceStartupAsDouble);
+                    break;
+            }
+        }
+
+        // A camada sai no quadro seguinte, para a tecla que fechou a pausa não chegar à casa.
+        private async void OnPauseClosed()
+        {
+            _pause.Closed -= OnPauseClosed;
+            try
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            _pauseLayer?.Dispose();
+            _pauseLayer = null;
         }
 
         // HTML: o clique na pílula da data, só com a casa livre (NV.virarOk: cena "A", sem tela, painel ou cartão).
@@ -704,7 +803,12 @@ namespace Glasswright.App.House
             }
             if (Pressed(_prevRoom)) CycleRoom(-1);
             else if (Pressed(_nextRoom)) CycleRoom(1);
-            else if (Pressed(_back)) GoBack();
+            else if (Pressed(_back))
+            {
+                // HTML: Esc na loja abre a pausa; nos outros cômodos volta à loja.
+                if (Navigation.BackTarget == null) OpenPause();
+                else GoBack();
+            }
         }
 
         private static bool Pressed(InputActionReference a) => a != null && a.action.WasPressedThisFrame();

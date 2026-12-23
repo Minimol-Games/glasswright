@@ -3413,6 +3413,70 @@ MonoBehaviour:
     m_Localized: chelines
     m_Metadata:
       m_Items: []
+  - m_Id: 7677841214701568
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828800
+    m_Localized: "\xBFAlgo se trab\xF3? Ordenar el taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828801
+    m_Localized: "Taller ordenado, todo en su lugar. Si todav\xEDa no puedes seguir, gira el cartel y cierra el d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828802
+    m_Localized: Aprendiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828803
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828804
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828805
+    m_Localized: Salir es seguro. El juego se guarda solo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828806
+    m_Localized: '{0} chelines'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828807
+    m_Localized: 'Nombre en el pueblo: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828808
+    m_Localized: "<b>Rat\xF3n</b> apuntar y hacer clic; arrastrar en los gestos \xB7 <b>Flechas</b> foco entre objetos y puertas \xB7 <b>Enter</b> A: activar, mantener en los gestos \xB7 <b>Esc</b> B: volver un nivel \xB7 <b>Q</b>/<b>E</b> LB/RB: estancias visitadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828809
+    m_Localized: Oficial de vitrales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828810
+    m_Localized: Vitralista de barrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828811
+    m_Localized: Vitralista del pueblo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828812
+    m_Localized: Vitralista de renombre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828813
+    m_Localized: Maestro vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828814
+    m_Localized: Maestro de la catedral
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

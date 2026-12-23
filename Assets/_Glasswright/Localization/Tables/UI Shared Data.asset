@@ -3391,6 +3391,70 @@ MonoBehaviour:
     m_Key: hud.shillings
     m_Metadata:
       m_Items: []
+  - m_Id: 7677841214701568
+    m_Key: b8cb6f8b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828800
+    m_Key: 981997d8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828801
+    m_Key: a1ed607e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828802
+    m_Key: d8dbfede
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828803
+    m_Key: pause.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828804
+    m_Key: pause.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828805
+    m_Key: pause.safe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828806
+    m_Key: pause.meta.coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828807
+    m_Key: pause.meta.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828808
+    m_Key: pause.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828809
+    m_Key: title.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828810
+    m_Key: title.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828811
+    m_Key: title.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828812
+    m_Key: title.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828813
+    m_Key: title.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828814
+    m_Key: title.7
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
