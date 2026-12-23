@@ -3161,6 +3161,190 @@ MonoBehaviour:
     m_Localized: records
     m_Metadata:
       m_Items: []
+  - m_Id: 7661226477649920
+    m_Localized: Look
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971456
+    m_Localized: Lucy is waiting for her window. The page only turns after the first delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971457
+    m_Localized: There are letters to open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971458
+    m_Localized: The cart is still loaded. Mr Tobin is waiting.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971459
+    m_Localized: 'Nothing arrives tomorrow. The window for {0} stays at this step: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971460
+    m_Localized: 'Turn the page? Early tomorrow: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971461
+    m_Localized: Turn the page? Early tomorrow the postman brings a new letter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971462
+    m_Localized: 'Turn the page? Early tomorrow the postman brings a new letter, and with it: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971463
+    m_Localized: Turn the page? No new letter arrives tomorrow morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971464
+    m_Localized: ' Whatever is on the table stays on the table.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971465
+    m_Localized: Turn the page
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971466
+    m_Localized: Not yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971467
+    m_Localized: See the letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971468
+    m_Localized: Go to the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971469
+    m_Localized: See it in the notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971470
+    m_Localized: Turn it anyway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971471
+    m_Localized: "glass \xB7 early tomorrow, cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971472
+    m_Localized: "Mr Hale\u2019s parcel \xB7 tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971473
+    m_Localized: "postal order from {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971474
+    m_Localized: "Pembroke Gallery postal order \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971475
+    m_Localized: measure the window (front door, map)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971476
+    m_Localized: assemble the window on the table (workshop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971477
+    m_Localized: take the panel to the yard (workshop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971478
+    m_Localized: send off the gallery crate first (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971479
+    m_Localized: pack and send off the crate (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971480
+    m_Localized: pack and load the crate (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971481
+    m_Localized: send it with Mr Tobin (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971482
+    m_Localized: fit the window (map)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971483
+    m_Localized: follow the commission on the board (shop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971484
+    m_Localized: measure the window (map); the glass arrives tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971485
+    m_Localized: 'turn the page: the cart brings the glass'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971486
+    m_Localized: measure the window and buy the glass (map)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971487
+    m_Localized: open the letter in the post (shop table)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971488
+    m_Localized: read the post (shop table)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971489
+    m_Localized: accept the letter kept on the board (board, shop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971490
+    m_Localized: unload the cart (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971491
+    m_Localized: 'end the day: the cart brings the glass'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971492
+    m_Localized: buy the missing glass (map, Glass Co.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971493
+    m_Localized: earn shillings with the gallery portfolio (workshop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971494
+    m_Localized: assemble the gallery design (table)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971495
+    m_Localized: take the gallery window to the crate (yard)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971496
+    m_Localized: send the crate to Bath (cart)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971497
+    m_Localized: turn the calendar page (shop)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971498
+    m_Localized: 'On the way: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971499
+    m_Localized: "record \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971500
+    m_Localized: tomorrow
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

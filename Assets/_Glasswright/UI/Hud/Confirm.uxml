@@ -1,0 +1,13 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/Confirm.uss" />
+    <ui:VisualElement name="conf-tela" class="gw-conf gw-conf--oculto">
+        <ui:VisualElement name="conf-caixa" class="gw-conf__caixa">
+            <ui:Label name="conf-texto" class="gw-conf__texto" enable-rich-text="true" picking-mode="Ignore" />
+            <ui:VisualElement name="conf-botoes" class="gw-conf__botoes">
+                <ui:Button name="conf-ok" class="gw-conf__botao" focusable="false" />
+                <ui:Button name="conf-nao" class="gw-conf__botao" focusable="false" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

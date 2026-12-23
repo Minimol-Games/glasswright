@@ -3161,6 +3161,190 @@ MonoBehaviour:
     m_Localized: discos
     m_Metadata:
       m_Items: []
+  - m_Id: 7661226477649920
+    m_Localized: Mirar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971456
+    m_Localized: "Lucy espera su ventana. La hoja solo pasa despu\xE9s de la primera entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971457
+    m_Localized: Hay cartas por abrir.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971458
+    m_Localized: "El carro todav\xEDa est\xE1 cargado. El se\xF1or Tobin espera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971459
+    m_Localized: "Ma\xF1ana no llega nada. La ventana de {0} sigue en la etapa: {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971460
+    m_Localized: "\xBFPasar la hoja? Ma\xF1ana temprano llega: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971461
+    m_Localized: "\xBFPasar la hoja? Ma\xF1ana temprano el cartero trae carta nueva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971462
+    m_Localized: "\xBFPasar la hoja? Ma\xF1ana temprano el cartero trae carta nueva, y llega: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971463
+    m_Localized: "\xBFPasar la hoja? Ma\xF1ana temprano no llega carta nueva."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971464
+    m_Localized: " Lo que est\xE1 en la mesa se queda en la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971465
+    m_Localized: Pasar la hoja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971466
+    m_Localized: "Todav\xEDa no"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971467
+    m_Localized: Ver las cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971468
+    m_Localized: Ir al patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971469
+    m_Localized: Ver en el cuaderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971470
+    m_Localized: Pasar igual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971471
+    m_Localized: "vidrio \xB7 ma\xF1ana temprano, carro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971472
+    m_Localized: "paquete del se\xF1or Hale \xB7 ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971473
+    m_Localized: "giro de {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971474
+    m_Localized: "giro de la Galer\xEDa Pembroke \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971475
+    m_Localized: medir la ventana (puerta de la calle, mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971476
+    m_Localized: montar el vitral en la mesa (taller)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971477
+    m_Localized: llevar el panel al patio (taller)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971478
+    m_Localized: "despachar antes el caj\xF3n de la galer\xEDa (patio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971479
+    m_Localized: "embalar y despachar el caj\xF3n (patio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971480
+    m_Localized: "embalar y cargar el caj\xF3n (patio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971481
+    m_Localized: "despachar con el se\xF1or Tobin (patio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971482
+    m_Localized: instalar la ventana (mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971483
+    m_Localized: seguir el encargo en el tablero (tienda)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971484
+    m_Localized: "medir la ventana (mapa); el vidrio llega ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971485
+    m_Localized: 'pasar la hoja: el carro trae el vidrio'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971486
+    m_Localized: medir la ventana y comprar el vidrio (mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971487
+    m_Localized: abrir la carta en la correspondencia (mesa de la tienda)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971488
+    m_Localized: leer la correspondencia (mesa de la tienda)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971489
+    m_Localized: aceptar la carta guardada (tablero, tienda)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971490
+    m_Localized: descargar el carro (patio)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971491
+    m_Localized: "cerrar el d\xEDa: el carro trae el vidrio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971492
+    m_Localized: comprar el vidrio que falta (mapa, Glass Co.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971493
+    m_Localized: "ganar chelines con la carpeta de la galer\xEDa (taller)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971494
+    m_Localized: "montar el dise\xF1o de la galer\xEDa (mesa)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971495
+    m_Localized: "llevar el vitral de la galer\xEDa al caj\xF3n (patio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971496
+    m_Localized: "despachar el caj\xF3n a Bath (carro)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971497
+    m_Localized: pasar la hoja del calendario (tienda)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971498
+    m_Localized: 'En camino: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971499
+    m_Localized: "disco \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971500
+    m_Localized: "ma\xF1ana"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

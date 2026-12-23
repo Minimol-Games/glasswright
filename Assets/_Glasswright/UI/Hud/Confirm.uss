@@ -1,0 +1,65 @@
+/* E12 · a confirmação da casa (HTML: NV.conf, #gwConf): véu rgba(20,14,8,.55), caixa de papel #F6EFDC → #EDE0C2 até
+   30em, borda #C9B386, texto Georgia (aqui a Cormorant) e os botões DM Sans 600 à direita; o focado tem o contorno
+   #E2B866 e o fundo #FBF4E0. */
+.gw-conf {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 14, 8, 0.55);
+}
+
+.gw-conf--oculto {
+    display: none;
+}
+
+.gw-conf__caixa {
+    max-width: 600px;
+    padding: 28px 32px 24px 32px;
+    background-color: rgb(246, 239, 220);
+    border-width: 1px;
+    border-color: rgb(201, 179, 134);
+    border-radius: 4px;
+}
+
+.gw-conf__texto {
+    margin: 0 0 20px 0;
+    padding: 0;
+    font-size: 24px;
+    white-space: normal;
+    color: var(--gw-tinta);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-conf__botoes {
+    flex-direction: row;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+
+.gw-conf__botao {
+    min-height: 44px;
+    margin: 0 0 0 14px;
+    padding: 6px 18px;
+    border-width: 1px;
+    border-color: rgb(185, 162, 116);
+    border-radius: 6px;
+    background-color: rgb(226, 209, 168);
+    color: var(--gw-tinta);
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+}
+
+.gw-conf__botao--foco {
+    background-color: rgb(251, 244, 224);
+    border-color: rgb(226, 184, 102);
+    border-width: 2px;
+}
+
+.gw-conf__botao--oculto {
+    display: none;
+}
