@@ -2641,6 +2641,34 @@ MonoBehaviour:
     m_Localized: Cabido da catedral
     m_Metadata:
       m_Items: []
+  - m_Id: 7539186844205056
+    m_Localized: "<b>Desenho da encomenda</b> de \u201C{0}\u201D: o desenho que {1} aprovou. <b>Falta a medida do v\xE3o</b>: ela se tira na casa de {2}, com a fita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645568
+    m_Localized: "<b>Desenho da encomenda</b> de \u201C{0}\u201D: o desenho pequeno que o cliente aprova antes do corte. O cart\xE3o em tamanho real ({1}) est\xE1 na mesa da <b>oficina</b>.{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645569
+    m_Localized: ' Medida enviada por {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645570
+    m_Localized: "<b>Desenho da encomenda</b>: aqui fica o desenho da pr\xF3xima encomenda. Por enquanto, a prancheta est\xE1 vazia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645571
+    m_Localized: arco pleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645572
+    m_Localized: arco abatido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645573
+    m_Localized: ogiva
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

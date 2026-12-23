@@ -4,6 +4,7 @@ using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Glass;
 using Glasswright.Core.Options;
+using Glasswright.Core.Windows;
 using Newtonsoft.Json.Linq;
 
 namespace Glasswright.Core.Tests.Support
@@ -103,6 +104,13 @@ namespace Glasswright.Core.Tests.Support
         }
 
         public bool HasStainedGlass(string stainedGlass) => HtmlData.Windows[stainedGlass] != null;
+
+        public WindowShape StainedGlassShape(string stainedGlass)
+        {
+            var v = HtmlData.Windows[stainedGlass]!;
+            return WindowShape.FromSilhouette(v.Value<int>("W"), v.Value<int>("H"), v.Value<string>("forma"),
+                v["silhueta"]!.Select(p => (p[0]!.Value<double>(), p[1]!.Value<double>())));
+        }
 
         public bool RecordForSale(string recordId) =>
             HtmlData.House["DISCOS"]!.Any(d => d.Value<string>("id") == recordId && (d.Value<int?>("preco") ?? 0) > 0 && d["demo"]?.Value<bool>() != false);

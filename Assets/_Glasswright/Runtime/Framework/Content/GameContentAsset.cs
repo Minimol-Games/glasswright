@@ -5,6 +5,7 @@ using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Glass;
 using Glasswright.Core.Options;
+using Glasswright.Core.Windows;
 using UnityEngine;
 
 namespace Glasswright.Framework.Content
@@ -26,6 +27,7 @@ namespace Glasswright.Framework.Content
         [SerializeField] private FamilyAmountData[] _familyPrices = new FamilyAmountData[0];
         [SerializeField] private StainedGlassSplitData[] _gallerySplits = new StainedGlassSplitData[0];
         [SerializeField] private string[] _stainedGlass = new string[0];
+        [SerializeField] private WindowShapeData[] _windowShapes = new WindowShapeData[0];
         [SerializeField] private RecordContentData[] _records = new RecordContentData[0];
         [SerializeField] private ToolPriceData[] _tools = new ToolPriceData[0];
         [SerializeField] private PieceCountData[] _pieces = new PieceCountData[0];
@@ -92,6 +94,13 @@ namespace Glasswright.Framework.Content
 
         public bool HasStainedGlass(string stainedGlass) => Array.IndexOf(_stainedGlass, stainedGlass) >= 0;
 
+        public WindowShape StainedGlassShape(string stainedGlass)
+        {
+            foreach (var w in _windowShapes)
+                if (w.StainedGlass == stainedGlass) return new WindowShape(w.Width, w.Height, w.Shape, w.SpringY);
+            throw new KeyNotFoundException($"Vitral {stainedGlass} fora do conteúdo.");
+        }
+
         public int ToolPrice(string toolId)
         {
             foreach (var t in _tools)
@@ -111,7 +120,8 @@ namespace Glasswright.Framework.Content
         /// <summary>Troca o conteúdo (só o importador do Editor chama).</summary>
         public void Replace(string[] orderSequence, OrderContentData[] orders, int[] titleThresholds,
             AgendaBeatData[] agenda, OptionDefinitionData[] options, FamilyAmountData[] familyPrices,
-            StainedGlassSplitData[] gallerySplits, string[] stainedGlass, RecordContentData[] records,
+            StainedGlassSplitData[] gallerySplits, string[] stainedGlass, WindowShapeData[] windowShapes,
+            RecordContentData[] records,
             ToolPriceData[] tools, PieceCountData[] pieces)
         {
             _orderSequence = orderSequence;
@@ -122,6 +132,7 @@ namespace Glasswright.Framework.Content
             _familyPrices = familyPrices;
             _gallerySplits = gallerySplits;
             _stainedGlass = stainedGlass;
+            _windowShapes = windowShapes;
             _records = records;
             _tools = tools;
             _pieces = pieces;

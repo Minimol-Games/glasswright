@@ -2641,6 +2641,34 @@ MonoBehaviour:
     m_Localized: The Cathedral Chapter
     m_Metadata:
       m_Items: []
+  - m_Id: 7539186844205056
+    m_Localized: "<b>Commission design</b> for \u201C{0}\u201D: the design {1} approved. <b>The opening still needs measuring</b>: you do it at {2}, with the tape."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645568
+    m_Localized: "<b>Commission design</b> for \u201C{0}\u201D: the small drawing the client approves before cutting. The full-size cartoon ({1}) is on the <b>workshop</b> table.{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645569
+    m_Localized: ' Measurements sent by {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645570
+    m_Localized: "<b>Commission design</b>: the next commission\u2019s drawing goes here. For now, the board is empty."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645571
+    m_Localized: round arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645572
+    m_Localized: segmental arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645573
+    m_Localized: pointed arch
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

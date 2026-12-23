@@ -715,6 +715,67 @@ MonoBehaviour:
   - V10
   - B01
   - B02
+  _windowShapes:
+  - StainedGlass: V01
+    Width: 600
+    Height: 480
+    Shape: retangular
+    SpringY: 0
+  - StainedGlass: V02
+    Width: 520
+    Height: 660
+    Shape: arco
+    SpringY: 260
+  - StainedGlass: V03
+    Width: 520
+    Height: 660
+    Shape: arco
+    SpringY: 260
+  - StainedGlass: V04
+    Width: 420
+    Height: 780
+    Shape: arco_alto
+    SpringY: 210
+  - StainedGlass: V05
+    Width: 380
+    Height: 820
+    Shape: lanceta
+    SpringY: 328.6
+  - StainedGlass: V06
+    Width: 760
+    Height: 380
+    Shape: meia_lua
+    SpringY: 0
+  - StainedGlass: V07
+    Width: 480
+    Height: 720
+    Shape: retangular_alta
+    SpringY: 0
+  - StainedGlass: V08
+    Width: 760
+    Height: 440
+    Shape: vitrine
+    SpringY: 0
+  - StainedGlass: V09
+    Width: 600
+    Height: 600
+    Shape: oculo
+    SpringY: 0
+  - StainedGlass: V10
+    Width: 720
+    Height: 720
+    Shape: rosacea
+    SpringY: 0
+  - StainedGlass: B01
+    Width: 560
+    Height: 560
+    Shape: quadrada
+    SpringY: 0
+  - StainedGlass: B02
+    Width: 700
+    Height: 520
+    Shape: arco_abatido
+    SpringY: 170
   _records:
   - Id: oficina
     ForSale: 0

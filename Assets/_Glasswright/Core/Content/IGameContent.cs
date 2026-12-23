@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Glass;
 using Glasswright.Core.Options;
+using Glasswright.Core.Windows;
 
 namespace Glasswright.Core.Content
 {
@@ -52,6 +53,9 @@ namespace Glasswright.Core.Content
 
         /// <summary>O vitral existe (Z2).</summary>
         bool HasStainedGlass(string stainedGlass);
+
+        /// <summary>A forma do vão de um vitral (Z2: W, H, forma e silhueta; NV.geo).</summary>
+        WindowShape StainedGlassShape(string stainedGlass);
 
         /// <summary>Vitral de uma encomenda, em maiúsculas (M2.vitral → V01…).</summary>
         string OrderStainedGlass(string orderId);

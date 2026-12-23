@@ -4,6 +4,7 @@ using System.Linq;
 using Glasswright.Core.Content;
 using Glasswright.Core.Glass;
 using Glasswright.Core.Options;
+using Glasswright.Core.Windows;
 using Glasswright.Framework.Content;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
@@ -43,6 +44,13 @@ namespace Glasswright.Editor.Data
             var asset = ScriptableObject.CreateInstance<GameContentAsset>();
             Fill(asset);
             return asset;
+        }
+
+        private static WindowShapeData Shape(string id, JObject v)
+        {
+            var s = WindowShape.FromSilhouette((int)v["W"]!, (int)v["H"]!, (string)v["forma"],
+                v["silhueta"]!.Select(p => ((double)p[0]!, (double)p[1]!)));
+            return new WindowShapeData { StainedGlass = id, Width = s.Width, Height = s.Height, Shape = s.Shape, SpringY = s.SpringY };
         }
 
         private static void Fill(GameContentAsset asset)
@@ -92,6 +100,7 @@ namespace Glasswright.Editor.Data
                 ((JObject)house["FAMPRECO"]!).Properties().Select(p => new FamilyAmountData(p.Name, (int)p.Value)).ToArray(),
                 gallerySplits.ToArray(),
                 windows.Properties().Select(p => p.Name).ToArray(),
+                windows.Properties().Select(p => Shape(p.Name, (JObject)p.Value)).ToArray(),
                 house["DISCOS"]!.Select(d => new RecordContentData
                 {
                     Id = (string)d["id"],
