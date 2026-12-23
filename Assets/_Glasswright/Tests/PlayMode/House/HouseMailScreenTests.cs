@@ -385,5 +385,42 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(st.Notes.Contains("postal"));
             Assert.IsFalse(desk.Postcard.gameObject.activeSelf);
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_PaymentBundle_PullsTheString_AndTheBannerPutsTheCoinsInTheTin()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.Mail.Clear();
+            st.Mail.Add(new MailItem { Kind = MailKind.Payment, OrderId = "E01" });
+            st.Pending.Add(new PendingPayment { OrderId = "E01", Total = 85, Mailed = true });
+            var coins = st.Coins;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.IsTrue(desk.Bundle.gameObject.activeSelf, "o maço no lugar da carta");
+            Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+
+            // HTML: rt "Puxar o barbante" → Oe.banner(d86c77d8, recibo + total, "Guardar na lata").
+            desk.Bundle.Activate();
+            yield return null;
+            var banner = _boot.Banner;
+            Assert.IsNotNull(banner, "o banner ligado no House_Systems");
+            Assert.AreEqual(MailDeskStep.Open, _boot.MailSession.Step, "o barbante solto");
+            Assert.IsTrue(banner.Shown);
+            Assert.AreEqual("Um bilhete junto com as moedas", banner.TitleText);
+            StringAssert.StartsWith("Para a vitralista: 85 xelins, que eu contei duas vezes", banner.ReceiptText);
+            StringAssert.StartsWith("85 xelins \u00B7 ", banner.TotalText, "o total e o nome da janela");
+            Assert.AreEqual("Guardar na lata", banner.ButtonText);
+            Assert.AreEqual(coins, st.Coins, "as moedas só vão à lata no botão");
+
+            banner.Press();
+            yield return null;
+            Assert.IsFalse(banner.Shown);
+            Assert.AreEqual(coins + 85, st.Coins);
+            Assert.AreEqual(0, st.Pending.Count);
+            Assert.IsFalse(desk.Bundle.gameObject.activeSelf);
+        }
     }
 }

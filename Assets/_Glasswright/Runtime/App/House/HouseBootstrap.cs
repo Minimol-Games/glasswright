@@ -207,6 +207,25 @@ namespace Glasswright.App.House
         [Tooltip("O postal da Ada, dentro da tela do correio (HTML: S, drawPostal).")]
         [SerializeField] private PostcardPaperView _postcardPaper;
 
+        [Header("Maço de pagamento (C11)")]
+        [Tooltip("O banner da casa (HTML: #banner, Oe.banner).")]
+        [SerializeField] private BannerView _banner;
+
+        [Tooltip("Título do maço: um bilhete junto com as moedas (GWt d86c77d8).")]
+        [SerializeField] private LocalizedString _paymentTitle;
+
+        [Tooltip("Título do maço só da galeria: Vale postal · Galeria Pembroke (GWt 3b18270b).")]
+        [SerializeField] private LocalizedString _galleryVoucherTitle;
+
+        [Tooltip("O valor do banner: {0} o total, {1} \" · \" e os nomes das janelas (GWf 3760e76a, sem o HTML).")]
+        [SerializeField] private LocalizedString _paymentTotal;
+
+        [Tooltip("O botão do maço: Guardar na lata (GWt 1263b3d9).")]
+        [SerializeField] private LocalizedString _paymentKeep;
+
+        [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
+        [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
+
         [Header("Postal da Ada (C11)")]
         [Tooltip("O começo do texto do postal (Ftue.S postal.texto, a parte comum).")]
         [SerializeField] private LocalizedString _postcardText;
@@ -403,6 +422,9 @@ namespace Glasswright.App.House
 
         internal InputOwner Owner { get; private set; }
 
+        /// <summary>O banner da casa (para os testes).</summary>
+        internal BannerView Banner => _banner;
+
         internal ReadingAdvance Reading { get; private set; }
 
         internal HouseView House => _house;
@@ -540,6 +562,7 @@ namespace Glasswright.App.House
 
 
         private MailDeskSession _mailLeaving;
+        private IDisposable _bannerLayer;
 
         /// <summary>
         /// C11 · a mesa do correio abre com a pilha de cartas no canto e, depois de um instante, traz a primeira ao
@@ -607,7 +630,8 @@ namespace Glasswright.App.House
         }
 
         /// <summary>
-        /// Clique na mesa: a carta fechada abre (o maço e o postal, ainda sem gesto, são lidos direto) e a carta aberta é
+        /// Clique na mesa: a carta fechada abre, o postal se vira, o maço de pagamento abre o banner (o pacote e o disco
+        /// ainda são lidos direto) e a carta aberta é
         /// lida e guardada. HTML: correio rt "Abrir a carta" (prog hold/line da espátula) e o tap de "Ler e guardar".
         /// </summary>
         private void ActOnMail(Hotspot h)
@@ -617,6 +641,13 @@ namespace Glasswright.App.House
             if (h == MailDeskView.Letter && desk.Step == MailDeskStep.Ready)
             {
                 if (desk.Open()) WriteLetter(desk.Current);
+                else KeepMail();
+            }
+            else if (h == MailDeskView.Bundle && desk.Step == MailDeskStep.Ready)
+            {
+                // HTML: rt "Puxar o barbante": o pagamento abre o banner; o pacote e o disco são lidos direto.
+                var banner = MailDesk.PaymentBannerFor(State, desk.Current);
+                if (banner != null && desk.Open()) ShowPaymentBanner(desk, banner);
                 else KeepMail();
             }
             else if (h == MailDeskView.Postcard && desk.Step == MailDeskStep.Ready)
@@ -649,6 +680,45 @@ namespace Glasswright.App.House
                 : KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
             if (!string.IsNullOrEmpty(text)) ShowPlain(text);
             if (MailSession.AdaGlassNoteDelay > 0) _ = AdaGlassNoteLater((float)MailSession.AdaGlassNoteDelay);
+        }
+
+        /// <summary>
+        /// O banner do maço de pagamento: o título, o bilhete de cada cliente, o total com o nome das janelas e
+        /// "Guardar na lata", que põe as moedas na lata. HTML: rt "Puxar o barbante" done → Oe.banner(…, GWrest, "66%").
+        /// </summary>
+        private void ShowPaymentBanner(MailDeskSession desk, PaymentBanner banner)
+        {
+            if (_banner == null)
+            {
+                KeepPayment(desk);
+                return;
+            }
+            var receipts = new List<string>();
+            foreach (var r in banner.Receipts)
+                if (Receipt(r.Key) is { IsEmpty: false } text) receipts.Add(Format(text, r.Value));
+            var windows = new List<string>();
+            foreach (var id in banner.OrderIds)
+                if (OrderTitle(id) is { } title && title != id) windows.Add(title);
+            var total = Format(_paymentTotal, banner.Total, windows.Count > 0 ? " \u00B7 " + string.Join(" \u00B7 ", windows) : "");
+            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _banner.Show(Text(banner.GalleryVoucher ? _galleryVoucherTitle : _paymentTitle), string.Join("\n", receipts),
+                total, Text(_paymentKeep), () => KeepPayment(desk));
+        }
+
+        private void KeepPayment(MailDeskSession desk)
+        {
+            _bannerLayer?.Dispose();
+            _bannerLayer = null;
+            if (MailSession != desk || desk.Step != MailDeskStep.Open) return;
+            KeepMail();
+            SyncMail();
+        }
+
+        private LocalizedString Receipt(string orderId)
+        {
+            foreach (var r in _receipts)
+                if (r.OrderId == orderId) return r.Title;
+            return null;
         }
 
         /// <summary>O verso do postal: o texto da Ada pelo jeito de jogar, o endereço e o carimbo de Paris. HTML: drawPostal(…, back).</summary>
@@ -899,16 +969,20 @@ namespace Glasswright.App.House
             if (!plan) _planZoom = false;
             view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None, plan, desk.CurrentObject);
             var postcard = desk.CurrentObject == MailDeskObject.Postcard;
+            var bundle = desk.CurrentObject == MailDeskObject.Bundle;
             if (plan) view.Plan.SetVerb(_planZoom ? _backToLetterVerb : _seePlanVerb);
             var screen = _house.CurrentScreen;
             if (_planZoom && view.PlanView != null)
                 _house.CutScreenCamera(view.PlanView, view.PlanSize);
             else if (postcard && view.PostcardTurned && view.PostcardView != null)
                 _house.CutScreenCamera(view.PostcardView, view.PostcardSize);
-            else if (desk.Step == MailDeskStep.Open && !postcard && view.ReadView != null)
+            else if (desk.Step == MailDeskStep.Open && !postcard && !bundle && view.ReadView != null)
                 _house.CutScreenCamera(view.ReadView, view.ReadSize);
             else if (screen != null) _house.CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
-            var target = postcard && desk.Step != MailDeskStep.Done ? view.Postcard : desk.Step switch
+            // O maço aberto espera o botão do banner, sem hotspot.
+            var target = postcard && desk.Step != MailDeskStep.Done ? view.Postcard
+                : bundle ? (desk.Step == MailDeskStep.Ready ? view.Bundle : null)
+                : desk.Step switch
             {
                 MailDeskStep.Ready => view.Letter,
                 MailDeskStep.Open => view.Paper,

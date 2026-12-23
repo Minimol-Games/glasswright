@@ -556,6 +556,30 @@ MonoBehaviour:
     m_Localized: "PARIS \xB7 D\xC9PART \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 59341386186752
+    m_Localized: 'For the glasswright: {0} shillings, which I counted twice with a hand full of flour. The sweet bun is on the house, mind. Lucy'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518400
+    m_Localized: Through the sitting-room window come {0} shillings. Fifteen of them are for the glass you saved from the paint. Davy insisted on carrying the envelope himself, and says sorry once more. Mrs Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518401
+    m_Localized: I enclose a postal order for {0} shillings, which you may cash at the Merrowby post office. Ada chose well. With regards, Agatha Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518402
+    m_Localized: Please find enclosed a cheque for {0} shillings, drawn on the Hotel Belvedere account, with the sincere thanks of the house. Felix Arden, manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518403
+    m_Localized: We send a postal order for {0} shillings. The money came out of the lighthouse tin, coin by coin. The Treloars
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518404
+    m_Localized: "Here are {0} shillings, from Sunday\u2019s collection. Every family gave what it could, and nobody was left out. Irene"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

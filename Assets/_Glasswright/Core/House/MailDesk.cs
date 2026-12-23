@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using Glasswright.Core.Calendar;
 using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
@@ -78,6 +80,24 @@ namespace Glasswright.Core.House
 
         /// <summary>A notícia de Bath fala da venda já feita. HTML: NV.carta("bath"), de.galN > 0.</summary>
         public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
+
+        /// <summary>
+        /// O banner do maço de pagamento, lido antes de guardar (guardar tira os pagamentos do de.pend). Null se o item
+        /// não for um pagamento. HTML: rt "Puxar o barbante" done: pds = de.pend.filter(ids.includes(q.eid)).
+        /// </summary>
+        public static PaymentBanner PaymentBannerFor(GameState s, MailItem item)
+        {
+            if (item == null || item.Kind != MailKind.Payment) return null;
+            var ids = item.OrderIds ?? new List<string> { item.OrderId };
+            var paid = s.Pending.Where(p => ids.Contains(p.OrderId)).ToList();
+            return new PaymentBanner(paid.Sum(p => p.Total), paid.Select(p => p.OrderId).ToList(),
+                paid.Where(p => !p.Gallery && ReceiptOrders.Contains(p.OrderId))
+                    .Select(p => new KeyValuePair<string, int>(p.OrderId, p.Total)).ToList(),
+                paid.Count > 0 && paid.All(p => p.Gallery));
+        }
+
+        /// <summary>As encomendas com bilhete junto das moedas. HTML: NV.RECIBO (E01, E02, E03, E05, E06, E09).</summary>
+        public static readonly IReadOnlyCollection<string> ReceiptOrders = new HashSet<string> { "E01", "E02", "E03", "E05", "E06", "E09" };
 
         /// <summary>
         /// Segundos que o verso do postal espera um gesto antes de ir sozinho para o caderno. HTML: T9 CART-03,

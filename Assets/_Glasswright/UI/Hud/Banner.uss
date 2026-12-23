@@ -1,0 +1,100 @@
+/* C11 · o banner da casa (HTML: #banner, Oe.banner): uma faixa de papel #F1E6CC de largura inteira que some nas
+   pontas (gradiente 0 → 14% → 86% → 100%, feito no código), com um fio #B88A3A em cima e embaixo; o título na fonte
+   de exibição, o texto e o botão verde. O maço de pagamento o abre em top 66%. */
+.gw-banner-tela {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-banner-tela--oculto {
+    display: none;
+}
+
+/* HTML: #banner top 50,5%, height 12,5% (aqui a altura mínima: o recibo cresce a faixa), gap .2em; o maço usa 66%. */
+.gw-banner {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 66%;
+    min-height: 12.5%;
+    padding: 14px 0;
+    align-items: center;
+    justify-content: center;
+    translate: 0 -50%;
+}
+
+/* HTML: .bt, Cormorant Garamond 700 a max(30px, 2,5em), letter-spacing .03em, tinta. */
+.gw-banner__titulo {
+    margin: 0 0 4px 0;
+    padding: 0;
+    font-size: 40px;
+    letter-spacing: 1.2px;
+    color: var(--gw-tinta);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: .gw10recibo, papel #FBF4E2 → #EEDFBE, tinta #2B1C11, Caveat 600 a 1,35em, girado −1,2°, sombra. */
+.gw-banner__recibo {
+    max-width: 760px;
+    margin: 3px 0 11px 0;
+    padding: 9px 14px;
+    background-color: rgb(245, 234, 208);
+    border-radius: 2px;
+    border-bottom-width: 2px;
+    border-color: rgba(0, 0, 0, 0.25);
+    rotate: -1.2deg;
+    font-size: 26px;
+    color: rgb(43, 28, 17);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
+
+.gw-banner__recibo--vazio {
+    display: none;
+}
+
+/* HTML: .bs, Georgia a max(17px, 1,2em), tinta-2, centrado. */
+.gw-banner__valor {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+/* HTML: .coin, 1em de diâmetro: aro #8A6420, anel de papel e miolo #B88A3A (as bordas saem do código). */
+.gw-banner__moeda {
+    width: 19px;
+    height: 19px;
+    margin-right: 6px;
+}
+
+.gw-banner__total {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    color: var(--gw-tinta-2);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+/* HTML: #bannerBtn, 700 a max(17px, 1,05em), #3F5A45 com borda e sombra #253A2B, raio 6px, min-height 2,4em. */
+.gw-banner__botao {
+    margin: 0;
+    min-height: 41px;
+    padding: 5px 19px;
+    font-size: 18px;
+    color: rgb(251, 244, 224);
+    background-color: rgb(63, 90, 69);
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-color: rgb(37, 58, 43);
+    border-radius: 6px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-banner__botao:hover,
+.gw-banner__botao:focus {
+    background-color: rgb(74, 106, 81);
+}

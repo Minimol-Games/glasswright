@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/Banner.uss" />
+    <ui:VisualElement name="banner-tela" class="gw-banner-tela gw-banner-tela--oculto" picking-mode="Ignore">
+        <ui:VisualElement name="banner" class="gw-banner">
+            <ui:Label name="banner-titulo" class="gw-banner__titulo" picking-mode="Ignore" />
+            <ui:Label name="banner-recibo" class="gw-banner__recibo" enable-rich-text="true" picking-mode="Ignore" />
+            <ui:VisualElement name="banner-valor" class="gw-banner__valor" picking-mode="Ignore">
+                <ui:VisualElement name="banner-moeda" class="gw-banner__moeda" picking-mode="Ignore" />
+                <ui:Label name="banner-total" class="gw-banner__total" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="banner-botao" class="gw-banner__botao" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
