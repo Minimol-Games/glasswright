@@ -3345,6 +3345,70 @@ MonoBehaviour:
     m_Localized: "ma\xF1ana"
     m_Metadata:
       m_Items: []
+  - m_Id: 7666172224765952
+    m_Localized: Hoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172489007104
+    m_Localized: En camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172489007105
+    m_Localized: Nada en camino.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978624
+    m_Localized: "En la mesa: {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978625
+    m_Localized: "D\xEDa libre"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978626
+    m_Localized: Cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978627
+    m_Localized: "Ma\xF1ana temprano \xB7 en tu patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978628
+    m_Localized: "Ma\xF1ana temprano, con el correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978629
+    m_Localized: vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978630
+    m_Localized: paquete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978631
+    m_Localized: disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978632
+    m_Localized: giro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978633
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978634
+    m_Localized: Llega {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978635
+    m_Localized: de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7669295089614848
+    m_Localized: ' Encargo: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -78,11 +78,11 @@ namespace Glasswright.PlayMode.Tests.House
         {
             yield return LoadScene("pt-BR");
             _boot.State.Day = 1;
-            Assert.AreEqual("quarta-feira, 3 de abril de 1907.", OpenCaption("cal"));
+            Assert.AreEqual("quarta-feira, 3 de abril de 1907. Nada a caminho.", OpenCaption("cal"));
 
             _boot.State.Day = 4;
             _boot.State.CurrentOrder = "E02";
-            Assert.AreEqual("segunda-feira, 8 de abril de 1907. Em produção: <b>Pássaros na sala</b>.",
+            Assert.AreEqual("segunda-feira, 8 de abril de 1907. Encomenda: <b>Pássaros na sala</b>. Nada a caminho.",
                 OpenCaption("cal"));
         }
 
@@ -92,7 +92,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return LoadScene("en");
             _boot.State.Day = 1;
             _boot.State.CurrentOrder = "E01";
-            Assert.AreEqual("Wednesday, 3 April 1907. In progress: <b>The kitchen window</b>.", OpenCaption("cal"));
+            Assert.AreEqual("Wednesday, 3 April 1907. Commission: <b>The kitchen window</b>. Nothing on the way.", OpenCaption("cal"));
         }
     
         [UnityTest]
