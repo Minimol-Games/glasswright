@@ -2793,6 +2793,14 @@ MonoBehaviour:
     m_Localized: "Voltar \xE0 carta"
     m_Metadata:
       m_Items: []
+  - m_Id: 7602709079162880
+    m_Localized: "<i>Bilhete da Ada:</i> \u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7602709297266688
+    m_Localized: "Vidro bom a gente escolhe contra a luz e compra antes de faltar. A Glass Co. fica a poucas ruas daqui, \xE9 s\xF3 sair pela porta da rua. O Sr. Tobin entrega tudo na manh\xE3 seguinte."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

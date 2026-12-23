@@ -324,5 +324,32 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.Contains(" Falta vidro: ", body, "HTML: NV.vidAvisoAceite (7ba13645)");
             StringAssert.EndsWith("depois da primeira entrega. Primeiro, a janela da Lucy.", body, "HTML: NV.lojaMotivo (90aae023)");
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_E03GuardedOnTheBoard_BringsAdasGlassNote()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.Orders["E01"] = OrderStage.Accepted;
+            st.CurrentOrder = "E01";
+            st.Mail.Clear();
+            st.Mail.Add(MailItem.Order("E03"));
+            st.Orders["E03"] = OrderStage.Letter;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            desk.Letter.Activate();
+            yield return null;
+            desk.Paper.Activate();
+            StringAssert.StartsWith("Guardada no quadro. Falta ", _boot.Reading.Active.Body.GetLocalizedString());
+
+            // HTML: Bt(4.5, NV.vidAda("ada.vidroE03")) e o Bt(0.4) do vidAda.
+            yield return new WaitForSeconds((float)MailDesk.AdaGlassNoteAfterGuard + 0.2f);
+            var note = _boot.Reading.Active.Body.GetLocalizedString();
+            StringAssert.StartsWith("<i>Bilhete da Ada:</i> \u201CVidro bom a gente escolhe contra a luz", note, "GWf 9e08b7ed");
+            StringAssert.EndsWith("na manh\u00E3 seguinte.\u201D \u2014 A.", note);
+            Assert.IsTrue(st.Glass.Seen.Contains(MailDesk.AdaGlassNoteSeen));
+        }
     }
 }

@@ -76,9 +76,40 @@ namespace Glasswright.Core.House
         /// <summary>A notícia de Bath fala da venda já feita. HTML: NV.carta("bath"), de.galN > 0.</summary>
         public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
 
+        /// <summary>A encomenda que traz o bilhete da Ada sobre o vidro. HTML: "ada.vidroE03".</summary>
+        public const string AdaGlassNoteOrder = "E03";
+
+        /// <summary>A chave do bilhete em <see cref="GlassState.Seen"/>. HTML: de.vid.seen.e03.</summary>
+        public const string AdaGlassNoteSeen = "e03";
+
+        /// <summary>Segundos até o bilhete depois de guardar a carta no quadro. HTML: Bt(4.5) + o Bt(0.4) do NV.vidAda.</summary>
+        public const double AdaGlassNoteAfterGuard = 4.9;
+
+        /// <summary>Segundos até o bilhete depois de aceitar a carta. HTML: Bt(6) do NV.vidAvisoAceite + o Bt(0.4) do NV.vidAda.</summary>
+        public const double AdaGlassNoteAfterAccept = 6.4;
+
+        /// <summary>
+        /// O bilhete da Ada sobre comprar vidro, uma vez no jogo, quando a carta da E03 é guardada no quadro (ou
+        /// aceita da cidade sendo a que espera vidro, caminho que a E03, por correio, não percorre). Chamado depois de
+        /// aplicar o efeito; marca o bilhete como visto e devolve em quantos segundos ele aparece (0: nenhum).
+        /// HTML: o tap de "Guardar" (it.eid === "E03" && !de.vid.seen.e03) e NV.vidAvisoAceite.
+        /// </summary>
+        public static double TakeAdaGlassNote(GameState s, IGameContent c, string orderId, MailKeptMessage message)
+        {
+            if (orderId != AdaGlassNoteOrder || s.Glass == null || s.Glass.Seen.Contains(AdaGlassNoteSeen)) return 0;
+            var delay = message switch
+            {
+                MailKeptMessage.OrderGuarded or MailKeptMessage.OrderGuardedShortOfGlass => AdaGlassNoteAfterGuard,
+                MailKeptMessage.OrderAccepted when GuidanceRules.GlassTarget(s) == orderId => AdaGlassNoteAfterAccept,
+                _ => 0,
+            };
+            if (delay > 0) s.Glass.Seen.Add(AdaGlassNoteSeen);
+            return delay;
+        }
+
         /// <summary>
         /// O aviso de vidro depois de aceitar a encomenda: só quando ela é a que espera vidro (o vidAlvo), e conforme a
-        /// Glass Co. está aberta. Chamado depois do aceite. HTML: NV.vidAvisoAceite (sem a fala da Ada da E03).
+        /// Glass Co. está aberta. Chamado depois do aceite. HTML: NV.vidAvisoAceite (a fala da Ada da E03 é o TakeAdaGlassNote).
         /// </summary>
         public static AcceptGlassNote AcceptGlassNote(GameState s, IGameContent c, string orderId)
         {

@@ -26,5 +26,8 @@ namespace Glasswright.Core.State
 
         /// <summary>Última encomenda que teve falta de vidro (teveFalta).</summary>
         public string HadShortage { get; set; }
+
+        /// <summary>Falas e avisos do vidro já mostrados, por chave ("e03": o bilhete da Ada da E03) (seen).</summary>
+        public HashSet<string> Seen { get; } = new HashSet<string>();
     }
 }

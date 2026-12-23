@@ -279,6 +279,12 @@ namespace Glasswright.App.House
         [Tooltip("Encomenda por correio aceita: {0} a cidade (GWf 25f50fdc).")]
         [SerializeField] private LocalizedString _orderAcceptedByPostKept;
 
+        [Tooltip("O bilhete da Ada na legenda: {0} o texto (GWf 9e08b7ed, NV.vidAda).")]
+        [SerializeField] private LocalizedString _adaNote;
+
+        [Tooltip("O bilhete da Ada sobre comprar vidro, com a E03 (GWt 0002650b, ada.vidroE03).")]
+        [SerializeField] private LocalizedString _adaGlassE03;
+
         [Tooltip("Encomenda guardada no quadro, com vidro (GWt 9829b172).")]
         [SerializeField] private LocalizedString _orderGuardedKept;
 
@@ -605,6 +611,21 @@ namespace Glasswright.App.House
                 ? read
                 : KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
             if (!string.IsNullOrEmpty(text)) ShowPlain(text);
+            if (MailSession.AdaGlassNoteDelay > 0) _ = AdaGlassNoteLater((float)MailSession.AdaGlassNoteDelay);
+        }
+
+        /// <summary>O bilhete da Ada sobre o vidro, na legenda, depois do aviso da carta. HTML: Bt(4.5) → NV.vidAda.</summary>
+        private async Awaitable AdaGlassNoteLater(float delay)
+        {
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(delay, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            ShowPlain(Format(_adaNote, Text(_adaGlassE03)));
         }
 
         /// <summary>A legenda depois de guardar o item. HTML: o msg do tap de "Ler e guardar".</summary>
