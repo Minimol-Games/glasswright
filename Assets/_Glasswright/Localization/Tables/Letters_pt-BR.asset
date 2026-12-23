@@ -418,6 +418,126 @@ MonoBehaviour:
     m_Localized: "esbo\xE7o da {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 39486045978624
+    m_Localized: "Biblioteca \xB7 Escola para Mo\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807744
+    m_Localized: Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807745
+    m_Localized: J. Hollis, arquiteto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807746
+    m_Localized: "mar\xE7o de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196352
+    m_Localized: "Arco pleno em pedra calc\xE1ria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196353
+    m_Localized: "Entregar na esta\xE7\xE3o de Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196354
+    m_Localized: "Bandeira da porta \xB7 Hotel Belvedere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196355
+    m_Localized: Lowhaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196356
+    m_Localized: E. Marsh & Filhos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196357
+    m_Localized: abril de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196358
+    m_Localized: Meia-lua sobre a porta principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196359
+    m_Localized: Vidro martelado, pedido do gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196360
+    m_Localized: "\xD3culo da sala da lanterna \xB7 Farol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196361
+    m_Localized: Porthwenna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196362
+    m_Localized: R. Pask, eng. do porto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196363
+    m_Localized: maio de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196364
+    m_Localized: "\xD3culo voltado para o mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196365
+    m_Localized: 'Vedar bem: maresia'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196366
+    m_Localized: Planta de encomenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196367
+    m_Localized: "V\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196368
+    m_Localized: Detalhe do caixilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196369
+    m_Localized: "chumbo em H \xB7 6 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196370
+    m_Localized: vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196371
+    m_Localized: moldura de madeira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196372
+    m_Localized: massa de vidraceiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196373
+    m_Localized: Obra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196374
+    m_Localized: Local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196375
+    m_Localized: Desenho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196376
+    m_Localized: Data
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196377
+    m_Localized: Escala 1:10
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

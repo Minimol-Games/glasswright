@@ -2785,6 +2785,14 @@ MonoBehaviour:
     m_Localized: "falta {0} \xB7 cerca de {1} xelins na Glass Co."
     m_Metadata:
       m_Items: []
+  - m_Id: 7594465061404672
+    m_Localized: Ver a planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7594465145290752
+    m_Localized: "Voltar \xE0 carta"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

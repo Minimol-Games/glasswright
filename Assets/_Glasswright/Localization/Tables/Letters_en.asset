@@ -420,6 +420,126 @@ MonoBehaviour:
     m_Localized: sketch for {0}
     m_Metadata:
       m_Items: []
+  - m_Id: 39486045978624
+    m_Localized: "Library \xB7 Girls' School"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807744
+    m_Localized: Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807745
+    m_Localized: J. Hollis, architect
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807746
+    m_Localized: March 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196352
+    m_Localized: Round arch in limestone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196353
+    m_Localized: Deliver to Brackenford station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196354
+    m_Localized: "Door fanlight \xB7 Hotel Belvedere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196355
+    m_Localized: Lowhaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196356
+    m_Localized: E. Marsh & Sons
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196357
+    m_Localized: April 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196358
+    m_Localized: Half-moon over the main door
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196359
+    m_Localized: Hammered glass, as the manager asks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196360
+    m_Localized: "Lantern-room oculus \xB7 Lighthouse"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196361
+    m_Localized: Porthwenna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196362
+    m_Localized: R. Pask, harbour eng.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196363
+    m_Localized: May 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196364
+    m_Localized: Oculus facing the sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196365
+    m_Localized: 'Seal well: sea air'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196366
+    m_Localized: Commission plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196367
+    m_Localized: Opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196368
+    m_Localized: Frame detail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196369
+    m_Localized: "H lead came \xB7 6 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196370
+    m_Localized: glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196371
+    m_Localized: wooden frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196372
+    m_Localized: glazing putty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196373
+    m_Localized: Work
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196374
+    m_Localized: Place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196375
+    m_Localized: Drawn by
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196376
+    m_Localized: Date
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196377
+    m_Localized: Scale 1:10
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

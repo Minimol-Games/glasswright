@@ -2785,6 +2785,14 @@ MonoBehaviour:
     m_Localized: "faltan {0} \xB7 unos {1} chelines en la Glass Co."
     m_Metadata:
       m_Items: []
+  - m_Id: 7594465061404672
+    m_Localized: Ver el plano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7594465145290752
+    m_Localized: Volver a la carta
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -201,6 +201,32 @@ namespace Glasswright.App.House
         [Tooltip("O papel que vem junto da carta de encomenda, dentro da tela do correio (HTML: attP).")]
         [SerializeField] private AttachmentPaperView _attachmentPaper;
 
+        [Tooltip("A planta azul das encomendas por correio, dentro da tela do correio (HTML: attL).")]
+        [SerializeField] private PlanPaperView _planPaper;
+
+        [Tooltip("Os textos da planta de cada encomenda por correio (HTML: gwTx(\"planta\", eid)).")]
+        [SerializeField] private PlanText[] _plans = new PlanText[0];
+
+        [Tooltip("Os rótulos da planta (HTML: gwT plantaCab, vao, caixilho, chumboH, vidro, moldura, massa, obra, local, des, data, escala).")]
+        [SerializeField] private LocalizedString _planHeader;
+
+        [SerializeField] private LocalizedString _planOpening;
+        [SerializeField] private LocalizedString _planFrameDetail;
+        [SerializeField] private LocalizedString _planLead;
+        [SerializeField] private LocalizedString _planGlass;
+        [SerializeField] private LocalizedString _planFrame;
+        [SerializeField] private LocalizedString _planPutty;
+        [SerializeField] private LocalizedString _planWorkLabel;
+        [SerializeField] private LocalizedString _planPlaceLabel;
+        [SerializeField] private LocalizedString _planDrawerLabel;
+        [SerializeField] private LocalizedString _planDateLabel;
+        [SerializeField] private LocalizedString _planScale;
+
+        [Tooltip("O verbo da planta: ver e voltar (HTML: GWt ed57e55f, a1e9297e).")]
+        [SerializeField] private LocalizedString _seePlanVerb;
+
+        [SerializeField] private LocalizedString _backToLetterVerb;
+
         [Tooltip("Os desenhos dos vitrais, para a silhueta do esboço (HTML: Z2[vitral].silhueta).")]
         [SerializeField] private StainedGlassCatalog _stainedGlassCatalog;
 
@@ -474,6 +500,11 @@ namespace Glasswright.App.House
 
         internal MailDeskView MailDeskView { get; private set; }
 
+        // HTML: n.plantaZoom, a câmera na planta.
+
+        private bool _planZoom;
+
+
         private MailDeskSession _mailLeaving;
 
         /// <summary>
@@ -554,7 +585,13 @@ namespace Glasswright.App.House
                 if (desk.Open()) WriteLetter(desk.Current);
                 else KeepMail();
             }
-            else if (h == MailDeskView.Paper && desk.Step == MailDeskStep.Open) KeepMail();
+            else if (h == MailDeskView.Paper && desk.Step == MailDeskStep.Open)
+            {
+                _planZoom = false;
+                KeepMail();
+            }
+            // HTML: rt attL "Ver a planta" / "Voltar à carta": n.plantaZoom alterna o zoomRead "planta".
+            else if (h == MailDeskView.Plan && desk.Step == MailDeskStep.Open) _planZoom = !_planZoom;
             else return;
             SyncMail();
         }
@@ -634,6 +671,7 @@ namespace Glasswright.App.House
                 _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id),
                     card: OrderCardText(id, letter), postmark: PostmarkOf(item));
                 WriteAttachment(id);
+                WritePlan(id);
             }
             else if (item.Kind == MailKind.Letter)
             {
@@ -720,6 +758,43 @@ namespace Glasswright.App.House
             }
         }
 
+        /// <summary>Desenha a planta azul da encomenda por correio. HTML: correio, attL com o gwPlantaSVG.</summary>
+        private void WritePlan(string orderId)
+        {
+            _planZoom = false;
+            if (_planPaper == null || _stainedGlassCatalog == null) return;
+            if (MailDesk.Attachment(_content, MailKind.Order, orderId) != LetterAttachment.Plan) return;
+            var glass = _stainedGlassCatalog.Get(_content.OrderStainedGlass(orderId).ToUpperInvariant());
+            var p = Array.Find(_plans, x => x.OrderId == orderId);
+            var notes = p.Notes ?? new LocalizedString[0];
+            var texts = new PlanPaperTexts
+            {
+                Header = Text(_planHeader),
+                Work = Text(p.Work),
+                Place = Text(p.Place),
+                Drawer = Text(p.Drawer),
+                Date = Text(p.Date),
+                Notes = Array.ConvertAll(notes, Text),
+                Opening = Text(_planOpening),
+                FrameDetail = Text(_planFrameDetail),
+                Lead = Text(_planLead),
+                Glass = Text(_planGlass),
+                Frame = Text(_planFrame),
+                Putty = Text(_planPutty),
+                WorkLabel = Text(_planWorkLabel),
+                PlaceLabel = Text(_planPlaceLabel),
+                DrawerLabel = Text(_planDrawerLabel),
+                DateLabel = Text(_planDateLabel),
+                ScaleLabel = Text(_planScale),
+            };
+            _planPaper.Show(new PlanSheet(glass.Shape, glass.Width, glass.Height, glass.Silhouette), texts);
+        }
+
+        /// <summary>Se a carta aberta traz a planta (HTML: n.att === attL).</summary>
+        private bool CurrentHasPlan(MailDeskSession desk) =>
+            _planPaper != null && desk.Current is { } item
+            && MailDesk.Attachment(_content, item.Kind, item.OrderId) == LetterAttachment.Plan;
+
         /// <summary>O papel junto da carta aberta (HTML: n.att), ou nenhum.</summary>
         private LetterAttachment CurrentAttachment(MailDeskSession desk) =>
             _attachmentPaper == null || desk.Current is not { } item ? LetterAttachment.None
@@ -736,9 +811,14 @@ namespace Glasswright.App.House
             var desk = MailSession;
             var view = MailDeskView;
             view.ShowPile(desk.PileSheets);
-            view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None);
+            var plan = desk.Step == MailDeskStep.Open && CurrentHasPlan(desk);
+            if (!plan) _planZoom = false;
+            view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None, plan);
+            if (plan) view.Plan.SetVerb(_planZoom ? _backToLetterVerb : _seePlanVerb);
             var screen = _house.CurrentScreen;
-            if (desk.Step == MailDeskStep.Open && view.ReadView != null)
+            if (_planZoom && view.PlanView != null)
+                _house.CutScreenCamera(view.PlanView, view.PlanSize);
+            else if (desk.Step == MailDeskStep.Open && view.ReadView != null)
                 _house.CutScreenCamera(view.ReadView, view.ReadSize);
             else if (screen != null) _house.CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
             var target = desk.Step switch
@@ -747,7 +827,8 @@ namespace Glasswright.App.House
                 MailDeskStep.Open => view.Paper,
                 _ => null,
             };
-            _input.SetHotspots(target != null ? new[] { target } : Array.Empty<Hotspot>());
+            _input.SetHotspots(target == null ? Array.Empty<Hotspot>()
+                : plan ? new[] { target, view.Plan } : new[] { target });
             if (desk.Step == MailDeskStep.Done && _mailLeaving != desk)
             {
                 _mailLeaving = desk;
