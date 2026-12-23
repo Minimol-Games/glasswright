@@ -36,6 +36,9 @@ namespace Glasswright.Framework.Input
         private InputOwner _owner;
         private ReadingAdvance _reading;
         private IReadOnlyList<Hotspot> _hotspots = Array.Empty<Hotspot>();
+        private readonly List<Hotspot> _onHotspots = new List<Hotspot>();
+        private readonly RaycastHit[] _hits = new RaycastHit[16];
+        private Func<Hotspot, bool> _isOff;
         private IDisposable _dialogueLayer;
         private Vector2 _lastPointer;
         private bool _navigateHeld;
@@ -54,6 +57,14 @@ namespace Glasswright.Framework.Input
         }
 
         /// <summary>Troca os hotspots que o input enxerga (ex.: ao mudar de cômodo) e solta o foco atual.</summary>
+        /// <summary>
+        /// A regra das estações desligadas: o mouse passa por elas e as setas as pulam (HTML: off() da estação, filtrado
+        /// no picking e no bw). Null liga todas.
+        /// </summary>
+        public void SetOffRule(Func<Hotspot, bool> isOff) => _isOff = isOff;
+
+        private bool IsOn(Hotspot h) => h != null && (_isOff == null || !_isOff(h));
+
         public void SetHotspots(IReadOnlyList<Hotspot> hotspots)
         {
             SetFocus(null);
@@ -154,10 +165,16 @@ namespace Glasswright.Framework.Input
             // Só as quatro direções das setas (HTML: ArrowLeft/Right/Up/Down).
             var dir = Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? new Vector2(Mathf.Sign(v.x), 0) : new Vector2(0, Mathf.Sign(v.y));
             _screen.Clear();
-            foreach (var h in _hotspots) _screen.Add(ToNormalizedScreen(h.AnchorPosition));
-            var current = Focused == null ? -1 : IndexOf(Focused);
+            _onHotspots.Clear();
+            foreach (var h in _hotspots)
+            {
+                if (!IsOn(h)) continue;
+                _onHotspots.Add(h);
+                _screen.Add(ToNormalizedScreen(h.AnchorPosition));
+            }
+            var current = Focused == null ? -1 : _onHotspots.IndexOf(Focused);
             var next = FocusNavigator.Next(_screen, current, dir);
-            if (next >= 0) SetFocus(_hotspots[next]);
+            if (next >= 0) SetFocus(_onHotspots[next]);
         }
 
         private void HandleSubmit(double now)
@@ -194,9 +211,20 @@ namespace Glasswright.Framework.Input
         private Hotspot Pick(Vector2 screen)
         {
             if (_camera == null) return null;
-            return Physics.Raycast(_camera.ScreenPointToRay(screen), out var hit, _maxPickDistance)
-                ? hit.collider.GetComponentInParent<Hotspot>()
-                : null;
+            // A estação desligada não bloqueia: o raio segue para o que está atrás (HTML: intersectObjects filtrado).
+            var n = Physics.RaycastNonAlloc(_camera.ScreenPointToRay(screen), _hits, _maxPickDistance);
+            Hotspot best = null;
+            var bestDistance = float.MaxValue;
+            var blocked = float.MaxValue;
+            for (var i = 0; i < n; i++)
+            {
+                var h = _hits[i].collider.GetComponentInParent<Hotspot>();
+                var d = _hits[i].distance;
+                if (h != null && !IsOn(h)) continue;
+                if (h == null) { if (d < blocked) blocked = d; continue; }
+                if (d < bestDistance) { bestDistance = d; best = h; }
+            }
+            return best != null && bestDistance <= blocked ? best : null;
         }
 
         private bool IsOnScene(Vector2 screen)

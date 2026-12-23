@@ -169,5 +169,45 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNotNull(_boot.Input.Focused);
             CollectionAssert.Contains(_boot.House.Find(RoomIds.Workshop).Hotspots.ToList(), _boot.Input.Focused);
         }
+
+        [UnityTest]
+        public IEnumerator OffStations_TheCatBeforeAdasLetterAndTheEmptyWall_TakeNoFocus()
+        {
+            // HTML: o picking filtra e o bw pula a estação com off() (v6 A-06 no gato, !muroLista().length no muro).
+            yield return LoadScene();
+            var cat = _boot.House.Find(RoomIds.Shop).Station("gato");
+            var mouse = Mouse.current;
+            var over = (Vector2)Camera.main.WorldToScreenPoint(cat.GetComponentInChildren<Collider>().bounds.center);
+            Move(mouse.position, over - Vector2.one * 40);
+            yield return null;
+            Move(mouse.position, over);
+            yield return null;
+            Assert.AreNotEqual(cat, _boot.Input.Focused, "o mouse passa pelo gato até a carta da Ada");
+            foreach (var key in new[] { _keyboard.rightArrowKey, _keyboard.downArrowKey, _keyboard.leftArrowKey, _keyboard.upArrowKey })
+            for (var i = 0; i < 6; i++)
+            {
+                yield return Tap(key);
+                Assert.AreNotEqual(cat, _boot.Input.Focused, "as setas pulam o gato");
+            }
+
+            _boot.State.Ftue = 1;
+            Move(mouse.position, over - Vector2.one * 40);
+            yield return null;
+            Move(mouse.position, over);
+            yield return null;
+            Assert.AreEqual(cat, _boot.Input.Focused, "depois da carta o gato entra em foco");
+
+            Door(RoomIds.Workshop).Activate();
+            yield return null;
+            Door(RoomIds.Yard).Activate();
+            yield return null;
+            var wall = _boot.House.Find(RoomIds.Yard).Station("muro");
+            var yard = _boot.House.Find(RoomIds.Yard).Hotspots.Count;
+            for (var i = 0; i < yard + 2; i++)
+            {
+                yield return Tap(_keyboard.rightArrowKey);
+                Assert.AreNotEqual(wall, _boot.Input.Focused, "o muro vazio fica desligado");
+            }
+        }
     }
 }
