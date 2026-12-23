@@ -3045,6 +3045,22 @@ MonoBehaviour:
     m_Localized: "Caj\xF3n vac\xEDo. Los paneles vienen aqu\xED despu\xE9s de montados en la <b>mesa</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 7646932662910976
+    m_Localized: "Quitar la s\xE1bana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209088
+    m_Localized: Ver lo que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209089
+    m_Localized: "Llevar al caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209090
+    m_Localized: Montar el vitral
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

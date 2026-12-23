@@ -88,6 +88,8 @@ namespace Glasswright.UI.Hud
             SetBody(null);
             SetVerb(null);
             if (_input != null) _input.FocusChanged -= OnFocusChanged;
+            if (_focused != null) _focused.VerbChanged -= OnFocusedVerb;
+            _focused = null;
         }
 
         private void Watch(LocalizedString s, ReadingHint hint)
@@ -118,6 +120,8 @@ namespace Glasswright.UI.Hud
             _hint.style.display = DisplayStyle.None;
         }
 
+        private Hotspot _focused;
+
         private void SetBody(LocalizedString body)
         {
             if (_shownBody != null) _shownBody.StringChanged -= OnBody;
@@ -127,7 +131,16 @@ namespace Glasswright.UI.Hud
 
         private void OnBody(string value) => _text.text = value;
 
-        private void OnFocusChanged(Hotspot h) => SetVerb(h != null ? h.Verb : null);
+        private void OnFocusChanged(Hotspot h)
+        {
+            if (_focused != null) _focused.VerbChanged -= OnFocusedVerb;
+            _focused = h;
+            if (h != null) h.VerbChanged += OnFocusedVerb;
+            SetVerb(h != null ? h.Verb : null);
+        }
+
+        // O verbo da estação em foco mudou com o estado (HTML: GWverboCasa, lido a cada quadro).
+        private void OnFocusedVerb(Hotspot h) => SetVerb(h.Verb);
 
         private void SetVerb(LocalizedString verb)
         {

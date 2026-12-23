@@ -374,5 +374,31 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Sem cartas novas hoje. O carteiro volta segunda \u00E0s nove.", _boot.Reading.Active.Body.GetLocalizedString());
             Assert.IsNull(_boot.Navigation.Screen, "a mesa do correio não abre");
         }
+
+        [UnityTest]
+        public IEnumerator TableVerb_FollowsTheSheetTheOrderAndThePanels()
+        {
+            // HTML: GWverboCasa (lençol, GWbloqMesa, painéis na mesa).
+            yield return LoadScene("pt-BR");
+            var table = _boot.House.Find(RoomIds.Workshop).Station("mesa");
+            _boot.State.Sheets["mesa"] = 1;
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            Assert.AreEqual("Puxar o len\u00E7ol", table.Verb.GetLocalizedString(), "a mesa coberta");
+
+            _boot.State.Sheets["mesa"] = 0;
+            yield return null;
+            Assert.AreEqual("Ver o que falta", table.Verb.GetLocalizedString(), "sem encomenda");
+
+            _boot.State.Accepted = true;
+            _boot.State.Measured = true;
+            yield return null;
+            Assert.AreEqual("Montar o vitral", table.Verb.GetLocalizedString());
+
+            _boot.State.Built = true;
+            _boot.State.Panels = PanelsLocation.Table;
+            yield return null;
+            Assert.AreEqual("Levar ao caixote", table.Verb.GetLocalizedString());
+        }
     }
 }
