@@ -3001,6 +3001,14 @@ MonoBehaviour:
     m_Localized: RB
     m_Metadata:
       m_Items: []
+  - m_Id: 7637978847281152
+    m_Localized: "El agua canta en la estufa. Un t\xE9, en la taza que dej\xF3 Ada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7637979056996352
+    m_Localized: Calentar la tetera
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -3001,6 +3001,14 @@ MonoBehaviour:
     m_Localized: RB
     m_Metadata:
       m_Items: []
+  - m_Id: 7637978847281152
+    m_Localized: The water sings on the stove. A cup of tea, in the mug Ada left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7637979056996352
+    m_Localized: Warm the kettle
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
