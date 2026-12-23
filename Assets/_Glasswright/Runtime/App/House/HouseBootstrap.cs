@@ -232,8 +232,32 @@ namespace Glasswright.App.House
         [Tooltip("A ação da placa: \"Virar a placa: Fechado\" (placa.verbo, GWt 5f162df3).")]
         [SerializeField] private LocalizedString _actCloseDay;
 
-        [Tooltip("\"Fechado por hoje. A luz baixa, a oficina descansa.\" (placa.fechar, GWt 10c29c24).")]
-        [SerializeField] private LocalizedString _closedForToday;
+        [Tooltip("A confirmação da casa (HTML: NV.conf, #gwConf).")]
+        [SerializeField] private ConfirmView _confirm;
+
+        [Tooltip("A ação da placa antes da primeira entrega: \"Olhar\" (agenda.virar_a_folha.verbo_olhar, GWt 30fc6a99).")]
+        [SerializeField] private LocalizedString _actLook;
+
+        [Tooltip("\"A Lucy espera a janela. A folha só vira depois da primeira entrega.\" (GWt 5c0e8cfb).")]
+        [SerializeField] private LocalizedString _turnLocked;
+
+        [Tooltip("As frases da confirmação, na ordem de DayTurnMessage: 3c911d76, fff02e1c, 675e2fc0, ca98c69e, 51e9a325, b3fb3bd3, c7cd7769.")]
+        [SerializeField] private LocalizedString[] _turnMessages = new LocalizedString[0];
+
+        [Tooltip("\" O que está na mesa fica na mesa.\" (agenda.virar_a_folha.acrescimo_mesa, GWt cf96d8e0).")]
+        [SerializeField] private LocalizedString _turnTableNote;
+
+        [Tooltip("\"A caminho: {0}\" (agenda.calendario.a_caminho; no HTML só em português).")]
+        [SerializeField] private LocalizedString _turnLater;
+
+        [Tooltip("Os botões: Virar a folha (56a87f5f), Ainda não (bb05a970), Ver as cartas (7314d8a5), Ir ao pátio (9e231a8f), Ver no caderno (c97f5a4c), Virar mesmo assim (368034be).")]
+        [SerializeField] private LocalizedString[] _turnButtons = new LocalizedString[0];
+
+        [Tooltip("Os itens a caminho: vidro (a8244a66), pacote (31290564), disco · {0}, vale de {0} · {1} (0904cd4c), vale da Galeria Pembroke · {0} (61479903), amanhã.")]
+        [SerializeField] private LocalizedString[] _arrivingTexts = new LocalizedString[0];
+
+        [Tooltip("A etapa curta de cada NextStepKind, na ordem do enum (HTML: NV.proximoPasso().curto).")]
+        [SerializeField] private LocalizedString[] _stepNames = new LocalizedString[0];
 
         [Tooltip("A linha do correio no cartão: \"No correio: {0}\" (agenda.correio.prefixo, GWt ec7e10c0).")]
         [SerializeField] private LocalizedString _dayCardMail;
@@ -940,17 +964,159 @@ namespace Glasswright.App.House
         /// <summary>O cartão do dia (para os testes).</summary>
         internal DayCardView DayCardScreen => _dayCard;
 
+        private IDisposable _confirmLayer;
+
+        /// <summary>A confirmação (para os testes).</summary>
+        internal ConfirmView Confirm => _confirm;
+
         /// <summary>
-        /// A placa "Fechado" vira o dia: a legenda, o dia novo (DayFlow), o cartão do dia com o que a manhã trouxe e,
-        /// ao continuar, a loja de manhã com a legenda da manhã. HTML: NV.vidCloseDay → NV.virarDia("placa"). O Sr. Tobin
-        /// à porta (NV.vidTobin), a batida do carteiro, o título e o momento da loja ainda não existem no porte.
+        /// A placa pede para virar a folha: antes da primeira entrega, a legenda da Lucy; com cartas por abrir ou a
+        /// charrete carregada, o atalho para lá; amanhã sem nada e encomenda aberta, "Ver no caderno" ou "Virar mesmo
+        /// assim"; senão a confirmação com o que chega. HTML: NV.proxDia, NV.virarPrev, NV.conf.
         /// </summary>
-        internal void CloseDay()
+        internal void ProposeDayTurn()
+        {
+            if (_confirm == null || _confirm.Shown || _dayCard == null || _dayCard.Shown) return;
+            if (!DayTurn.Unlocked(State))
+            {
+                ShowPlain(Text(_turnLocked));
+                return;
+            }
+            var p = DayTurn.Preview(State, _content);
+            var text = TurnMessageText(p);
+            string ok, no;
+            Action onOk, onNo = null;
+            var focusOk = false;
+            switch (p.Kind)
+            {
+                case DayTurnKind.Letters:
+                    (ok, onOk, no) = (TurnButton(2), GoToTheMail, TurnButton(1));
+                    break;
+                case DayTurnKind.Cart:
+                    (ok, onOk, no) = (TurnButton(3), GoToTheCart, TurnButton(1));
+                    break;
+                case DayTurnKind.Nothing:
+                    (ok, onOk, no, onNo, focusOk) = (TurnButton(4), GoToTheNotebook, TurnButton(5), (Action)TurnDay, true);
+                    break;
+                default:
+                    (ok, onOk, no) = (TurnButton(0), TurnDay, TurnButton(1));
+                    break;
+            }
+            _confirmLayer ??= Owner.Open(InputLayer.Confirm);
+            _confirm.Closed -= OnConfirmClosed;
+            _confirm.Closed += OnConfirmClosed;
+            _confirm.Show(text, ok, onOk, no, onNo, focusOk);
+        }
+
+        // A camada sai no quadro seguinte, para a tecla que fechou não chegar à casa (HTML: stopPropagation).
+        private async void OnConfirmClosed()
+        {
+            _confirm.Closed -= OnConfirmClosed;
+            try
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+            }
+            _confirmLayer?.Dispose();
+            _confirmLayer = null;
+        }
+
+        private string TurnButton(int i) => i < _turnButtons.Length ? Text(_turnButtons[i]) : "";
+
+        /// <summary>A frase da confirmação com os itens, o "A caminho" e a nota da mesa (HTML: NV.virarPrev, msg).</summary>
+        internal string TurnMessageText(DayTurnPreview p)
+        {
+            var i = (int)p.Message;
+            if (i >= _turnMessages.Length) return "";
+            var items = ArrivingList(p.Items);
+            string text = p.Message switch
+            {
+                DayTurnMessage.Nothing => Format(_turnMessages[i], ClientNames.First(OrderClient(p.OrderId)), StepName()),
+                DayTurnMessage.OnTheWay or DayTurnMessage.NewLetterWithItems => Format(_turnMessages[i], items),
+                _ => Text(_turnMessages[i]),
+            };
+            text = WeekendWording.Apply(text, Language, State.Day);
+            if (p.Kind == DayTurnKind.Letters || p.Kind == DayTurnKind.Cart) return text;
+            if (p.Later.Count > 0) text += " " + Format(_turnLater, ArrivingList(p.Later)) + ".";
+            if (p.OnTheTable) text += Text(_turnTableNote);
+            return text;
+        }
+
+        // HTML: etapaNome, a etapa curta do próximo passo sem o parêntese.
+        private string StepName()
+        {
+            var i = (int)GuidanceRules.NextStep(State, _content).Kind;
+            if (i >= _stepNames.Length) return "";
+            var text = WeekendWording.Apply(Text(_stepNames[i]), Language, State.Day);
+            var cut = text.IndexOf(" (", StringComparison.Ordinal);
+            return cut < 0 ? text : text.Substring(0, cut);
+        }
+
+        // HTML: q.txt de cada item de NV.aCaminho, juntos por ", ".
+        private string ArrivingList(IReadOnlyList<ArrivingItem> items)
+        {
+            var parts = new List<string>();
+            foreach (var q in items)
+            {
+                string t = q.Kind switch
+                {
+                    ArrivingKind.Glass => ArrivingText(0),
+                    ArrivingKind.Package => ArrivingText(1),
+                    ArrivingKind.Record => _arrivingTexts.Length > 2 ? Format(_arrivingTexts[2], ShortDate(q.Day)) : "",
+                    _ => PaymentItem(q),
+                };
+                if (!string.IsNullOrEmpty(t)) parts.Add(t);
+            }
+            return string.Join(", ", parts);
+        }
+
+        private string ArrivingText(int i) => i < _arrivingTexts.Length ? Text(_arrivingTexts[i]) : "";
+
+        private string PaymentItem(ArrivingItem q)
+        {
+            if (_arrivingTexts.Length < 6) return "";
+            var when = q.Day > 0 ? ShortDate(q.Day) : WeekendWording.Apply(Text(_arrivingTexts[5]), Language, State.Day);
+            return q.Gallery ? Format(_arrivingTexts[4], when) : Format(_arrivingTexts[3], ClientNames.First(OrderClient(q.OrderId)), when);
+        }
+
+        // HTML: NV.irPara("cartas"): a loja, o foco na correspondência e ela aberta.
+        private void GoToTheMail()
+        {
+            Unzoom();
+            if (Navigation.Current != RoomIds.Shop) Navigation.Enter(RoomIds.Shop);
+            var h = _house.Find(RoomIds.Shop).Station(MailStation);
+            _input.Focus(h);
+            h.Activate();
+        }
+
+        // HTML: NV.irPara("patio"): o pátio e o foco na charrete.
+        private void GoToTheCart()
+        {
+            Unzoom();
+            if (Navigation.Current != RoomIds.Yard) Navigation.Enter(RoomIds.Yard);
+            _input.Focus(_house.Find(RoomIds.Yard).Station(CartStation));
+        }
+
+        // HTML: NV.irPara("caderno"): a loja e o foco no caderno (o caderno da oficina é das telas de papel, E07).
+        private void GoToTheNotebook()
+        {
+            Unzoom();
+            if (Navigation.Current != RoomIds.Shop) Navigation.Enter(RoomIds.Shop);
+            _input.Focus(_house.Find(RoomIds.Shop).Station(NotebookStation));
+        }
+
+        /// <summary>
+        /// Vira a folha: o dia novo (DayFlow), o cartão do dia com o que a manhã trouxe e, ao continuar, a loja de manhã
+        /// com a legenda da manhã. HTML: NV.virarDia("folha"). O Sr. Tobin à porta (NV.vidTobin), a batida do carteiro,
+        /// o título e o momento da loja ainda não existem no porte.
+        /// </summary>
+        internal void TurnDay()
         {
             if (_dayCard == null || _dayCard.Shown) return;
             var before = new HashSet<MailItem>(State.Mail);
             Unzoom();
-            ShowPlain(Text(_closedForToday));
             DayFlow.TurnDay(State, _content);
             _dayLayer ??= Owner.Open(InputLayer.Day);
             var date = CalendarRules.DateOfDay(State.Day);
@@ -1329,7 +1495,8 @@ namespace Glasswright.App.House
             if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
             if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
             if (Navigation.Current == RoomIds.Workshop && id == StoveStation) return Text(_actKettle);
-            if (Navigation.Current == RoomIds.Shop && id == SignStation && _dayCard != null) return Text(_actCloseDay);
+            if (Navigation.Current == RoomIds.Shop && id == SignStation && _dayCard != null)
+                return Text(DayTurn.Unlocked(State) ? _actCloseDay : _actLook);
             return null;
         }
 
@@ -1501,7 +1668,7 @@ namespace Glasswright.App.House
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == StoveStation)
                 ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
-            else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == SignStation) CloseDay();
+            else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == SignStation) ProposeDayTurn();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
                 // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
@@ -1558,6 +1725,10 @@ namespace Glasswright.App.House
         }
 
         private const string SignStation = "placa";
+        private const string MailStation = "cor";
+        private const string NotebookStation = "cad";
+
+        private static string Language => LocalizationSettings.SelectedLocale?.Identifier.Code;
         private const string CalendarStation = "cal";
         private const string WindowStation = "vitr";
         private const string StoveStation = "forno";

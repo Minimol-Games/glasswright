@@ -3161,6 +3161,190 @@ MonoBehaviour:
     m_Localized: discos
     m_Metadata:
       m_Items: []
+  - m_Id: 7661226477649920
+    m_Localized: Olhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971456
+    m_Localized: "A Lucy espera a janela. A folha s\xF3 vira depois da primeira entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971457
+    m_Localized: "H\xE1 cartas por abrir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971458
+    m_Localized: "A charrete ainda est\xE1 carregada. O Sr. Tobin espera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971459
+    m_Localized: "Amanh\xE3 n\xE3o chega nada. A janela de {0} continua na etapa: {1}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971460
+    m_Localized: "Virar a folha? Amanh\xE3 cedo chega: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971461
+    m_Localized: "Virar a folha? Amanh\xE3 cedo o carteiro passa com carta nova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971462
+    m_Localized: "Virar a folha? Amanh\xE3 cedo o carteiro passa com carta nova, e chega: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971463
+    m_Localized: "Virar a folha? Amanh\xE3 cedo n\xE3o chega carta nova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971464
+    m_Localized: " O que est\xE1 na mesa fica na mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971465
+    m_Localized: Virar a folha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971466
+    m_Localized: "Ainda n\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971467
+    m_Localized: Ver as cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971468
+    m_Localized: "Ir ao p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971469
+    m_Localized: Ver no caderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971470
+    m_Localized: Virar mesmo assim
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971471
+    m_Localized: "vidro \xB7 amanh\xE3 cedo, charrete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971472
+    m_Localized: "pacote do Sr. Hale \xB7 amanh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971473
+    m_Localized: "vale de {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971474
+    m_Localized: "vale da Galeria Pembroke \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971475
+    m_Localized: medir a janela (porta da rua, mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971476
+    m_Localized: montar o vitral na mesa (oficina)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971477
+    m_Localized: "levar o painel ao p\xE1tio (oficina)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971478
+    m_Localized: "despachar antes o caixote da galeria (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971479
+    m_Localized: "embalar e despachar o caixote (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971480
+    m_Localized: "embalar e carregar o caixote (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971481
+    m_Localized: "despachar com o Sr. Tobin (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971482
+    m_Localized: instalar a janela (mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971483
+    m_Localized: seguir a encomenda no quadro (loja)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971484
+    m_Localized: "medir a janela (mapa); o vidro chega amanh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971485
+    m_Localized: 'virar a folha: a charrete traz o vidro'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971486
+    m_Localized: medir a janela e comprar o vidro (mapa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971487
+    m_Localized: "abrir a carta na correspond\xEAncia (mesa da loja)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971488
+    m_Localized: "ler a correspond\xEAncia (mesa da loja)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971489
+    m_Localized: aceitar a carta guardada (quadro, loja)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971490
+    m_Localized: "descarregar a charrete (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971491
+    m_Localized: 'fechar o dia: a charrete traz o vidro'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971492
+    m_Localized: comprar o vidro que falta (mapa, Glass Co.)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971493
+    m_Localized: ganhar xelins na pasta da galeria (oficina)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971494
+    m_Localized: montar o desenho da galeria (mesa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971495
+    m_Localized: "levar o vitral da galeria ao caixote (p\xE1tio)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971496
+    m_Localized: despachar o caixote para Bath (charrete)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971497
+    m_Localized: "virar a folha no calend\xE1rio (loja)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971498
+    m_Localized: 'A caminho: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971499
+    m_Localized: "disco \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7661226829971500
+    m_Localized: "amanh\xE3"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

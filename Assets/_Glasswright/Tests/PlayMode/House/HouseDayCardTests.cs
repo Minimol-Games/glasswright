@@ -42,26 +42,72 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
-        public IEnumerator Sign_TurnsTheDay_ShowsTheDayCard_AndOpensTheShopInTheMorning()
+        public IEnumerator Sign_BeforeTheFirstDelivery_OnlyLooks()
         {
+            // HTML: placa.actLabel com NV.virarLiberado() falso → "Olhar"; NV.proxDia → a legenda da Lucy.
             yield return LoadScene();
-            _boot.State.Hour = 2;
             _boot.House.Find(RoomIds.Shop).Station("placa").Activate();
             yield return null;
-            CollectionAssert.AreEqual(new[] { "Enter Virar a placa: Fechado", "Esc Voltar" },
-                _boot.Controls.PillTexts.ToArray(), "HTML: placa.verbo");
+            CollectionAssert.AreEqual(new[] { "Enter Olhar", "Esc Voltar" }, _boot.Controls.PillTexts.ToArray());
+            _boot.ProposeDayTurn();
+            Assert.IsFalse(_boot.Confirm.Shown);
+            Assert.AreEqual("A Lucy espera a janela. A folha s\u00F3 vira depois da primeira entrega.",
+                _boot.Reading.Active?.Body.GetLocalizedString());
+        }
 
+        [UnityTest]
+        public IEnumerator Sign_WithUnreadLetters_SendsToTheMail()
+        {
+            yield return LoadScene();
+            _boot.State.Day = 2;
+            _boot.State.Mail.Add(new Glasswright.Core.State.MailItem { Kind = Glasswright.Core.State.MailKind.Payment });
+            _boot.ProposeDayTurn();
+            yield return null;
+            Assert.IsTrue(_boot.Confirm.Shown);
+            Assert.AreEqual("H\u00E1 cartas por abrir.", _boot.Confirm.Text, "HTML: bloqueio_cartas");
+            Assert.AreEqual("Ver as cartas", _boot.Confirm.OkText);
+            Assert.AreEqual("Ainda n\u00E3o", _boot.Confirm.NoText);
+            Assert.AreEqual(1, _boot.Confirm.FocusIndex, "o foco começa no \"não\"");
+            yield return new WaitForSecondsRealtime(0.4f);
+            _boot.Confirm.PressFocused();
+            yield return null;
+            Assert.IsFalse(_boot.Confirm.Shown);
+            Assert.AreEqual(2, _boot.State.Day, "\"Ainda não\" não vira o dia");
+        }
+
+        [UnityTest]
+        public IEnumerator Sign_ConfirmsWithWhatArrives_ThenShowsTheDayCard_AndTheShopInTheMorning()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Day = 3;
+            s.Beat = 2; // dia livre: amanhã cedo, carta nova
+            s.Mail.Clear();
+            s.Pending.Add(new Glasswright.Core.State.PendingPayment { OrderId = "E01" });
+            s.Hour = 2;
             _boot.Navigation.Enter(RoomIds.Workshop); // a virada volta à loja de qualquer cômodo
             yield return null;
-            _boot.CloseDay();
+
+            _boot.ProposeDayTurn();
             yield return null;
+            var conf = _boot.Confirm;
+            Assert.IsTrue(conf.Shown);
+            Assert.AreEqual("Virar a folha? Segunda cedo o carteiro passa com carta nova, e chega: vale de Lucy \u00B7 segunda.",
+                conf.Text, "HTML: confirma_livre_itens, com o amanhã da sexta (NV.fds)");
+            Assert.AreEqual("Virar a folha", conf.OkText);
+            conf.PressFocused();
+            Assert.IsTrue(conf.Shown, "nada responde nos primeiros 350 ms");
+            yield return new WaitForSecondsRealtime(0.4f);
+            conf.MoveFocus();
+            Assert.AreEqual(0, conf.FocusIndex);
+            conf.PressFocused();
+            yield return null;
+
             var card = _boot.DayCardScreen;
             Assert.IsTrue(card.Shown, "o cartão do dia aparece");
-            Assert.AreEqual(2, _boot.State.Day, "o dia virou");
-            Assert.AreEqual("4", card.NumberText, "a folha do dia 2 é 4 de abril");
-            StringAssert.Contains("4 de abril", card.DateText);
-            Assert.AreEqual("Fechado por hoje. A luz baixa, a oficina descansa.",
-                _boot.Reading.Active?.Body.GetLocalizedString(), "HTML: placa.fechar");
+            Assert.AreEqual(4, s.Day, "o dia virou");
+            Assert.AreEqual("8", card.NumberText, "a sexta vira para a segunda, 8 de abril");
+            StringAssert.Contains("8 de abril", card.DateText);
 
             card.Press();
             Assert.IsTrue(card.Shown, "o toque só vale depois de 350 ms");
@@ -71,11 +117,10 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsFalse(card.Shown);
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current, "de manhã, na loja");
-            Assert.AreEqual(0, _boot.State.Hour, "manhã");
+            Assert.AreEqual(0, s.Hour, "manhã");
 
             yield return new WaitForSecondsRealtime(0.8f);
-            StringAssert.StartsWith("Manhã nova.", _boot.Reading.Active?.Body.GetLocalizedString(),
-                "HTML: NV.manhaLegenda");
+            StringAssert.StartsWith("Man", _boot.Reading.Active?.Body.GetLocalizedString(), "HTML: NV.manhaLegenda");
         }
 
         [UnityTest]

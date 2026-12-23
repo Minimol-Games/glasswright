@@ -187,7 +187,8 @@ namespace Glasswright.Framework.Input
         }
 
         /// <summary>Leva o foco a uma estação (para os testes).</summary>
-        internal void Focus(Hotspot h) => SetFocus(h);
+        /// <summary>Põe o foco no hotspot (HTML: ua(c, !0), o foco depois de um atalho entre telas, NV.irPara).</summary>
+        public void Focus(Hotspot h) => SetFocus(h);
 
         private void SetFocus(Hotspot h)
         {
