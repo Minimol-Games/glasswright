@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Glasswright.Framework.Picking;
 using UnityEngine;
 using UnityEngine.Rendering;
 
@@ -24,7 +26,12 @@ namespace Glasswright.House
         [Tooltip("Luz hemisférica da tela: cor do chão × intensidade.")]
         [SerializeField] private Color _ambientGround = Color.gray;
 
+        [Tooltip("O que se clica na tela (a carta no centro, o papel aberto…).")]
+        [SerializeField] private Hotspot[] _hotspots = new Hotspot[0];
+
         public string Id => _id;
+
+        public IReadOnlyList<Hotspot> Hotspots => _hotspots;
 
         public Transform CameraAnchor => _cameraAnchor != null ? _cameraAnchor : transform;
 

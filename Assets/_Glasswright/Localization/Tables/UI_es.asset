@@ -2677,6 +2677,18 @@ MonoBehaviour:
     m_Localized: Encargo de <b>{0}</b> aceptado. El primer paso es medir la ventana.
     m_Metadata:
       m_Items: []
+  - m_Id: 7554980378476544
+    m_Localized: Abrir la carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391104
+    m_Localized: Leer y guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391105
+    m_Localized: La carta de Ada fue al <b>cuaderno</b>.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

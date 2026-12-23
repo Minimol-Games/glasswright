@@ -2677,6 +2677,18 @@ MonoBehaviour:
     m_Localized: "Encomenda da <b>{0}</b> aceita. O primeiro passo \xE9 medir a janela."
     m_Metadata:
       m_Items: []
+  - m_Id: 7554980378476544
+    m_Localized: Abrir a carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391104
+    m_Localized: Ler e guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391105
+    m_Localized: A carta da Ada foi para o <b>caderno</b>.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

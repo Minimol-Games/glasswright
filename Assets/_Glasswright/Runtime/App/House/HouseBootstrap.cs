@@ -11,6 +11,7 @@ using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using Glasswright.House;
+using Glasswright.UI.House;
 using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -148,6 +149,22 @@ namespace Glasswright.App.House
         [Tooltip("O conteúdo do jogo (encomendas, vidro pedido…), gerado dos dados do HTML.")]
         [SerializeField] private GameContentAsset _content;
 
+        [Header("Correio (C11)")]
+        [Tooltip("O papel da carta aberta, dentro da tela do correio.")]
+        [SerializeField] private LetterPaperView _letterPaper;
+
+        [Tooltip("A carta da Ada: local e data, saudação, corpo e assinatura (HTML: Ftue.S carta.ada.*).")]
+        [SerializeField] private LocalizedString _adaPlace;
+
+        [SerializeField] private LocalizedString _adaGreeting;
+
+        [SerializeField] private LocalizedString _adaBody;
+
+        [SerializeField] private LocalizedString _adaSignature;
+
+        [Tooltip("Legenda depois de guardar a carta da Ada (GWt fd05aef8).")]
+        [SerializeField] private LocalizedString _adaLetterKept;
+
         [Tooltip("Encomenda presa no quadro: {0} cliente, {1} título (GWf 08c65534).")]
         [SerializeField] private LocalizedString _boardPinned;
 
@@ -241,6 +258,9 @@ namespace Glasswright.App.House
             foreach (var room in _house.Rooms)
             foreach (var h in room.Hotspots)
                 h.Activated += OnActivated;
+            foreach (var screen in _house.Screens)
+            foreach (var h in screen.Hotspots)
+                h.Activated += OnActivated;
 
             _house.SetHour(State.Hour);
             Navigation.RoomChanged += OnRoomChanged;
@@ -258,6 +278,9 @@ namespace Glasswright.App.House
             if (_house == null) return;
             foreach (var room in _house.Rooms)
             foreach (var h in room.Hotspots)
+                if (h != null) h.Activated -= OnActivated;
+            foreach (var screen in _house.Screens)
+            foreach (var h in screen.Hotspots)
                 if (h != null) h.Activated -= OnActivated;
         }
 
@@ -343,29 +366,120 @@ namespace Glasswright.App.House
             if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
         }
 
+        /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
+        internal MailDeskSession MailSession { get; private set; }
+
+        internal MailDeskView MailDeskView { get; private set; }
+
+        private MailDeskSession _mailLeaving;
+
         /// <summary>
-        /// C11 · a mesa do correio abre com a pilha de cartas no canto; sem cartas, o correio do dia está lido e a tela
-        /// volta sozinha à loja. HTML: correio enter (Bt(0.45) → next ou finish) e n.finish (Bt(1.4, St.leave)).
+        /// C11 · a mesa do correio abre com a pilha de cartas no canto e, depois de um instante, traz a primeira ao
+        /// centro; sem cartas, o correio do dia está lido e a tela volta sozinha à loja.
+        /// HTML: correio enter (Bt(0.45) → next ou finish), n.finish (Bt(1.4, St.leave)).
         /// </summary>
         private void EnterMail(MailDeskView desk)
         {
-            desk.ShowPile(MailDesk.PileSheets(State.Mail.Count, letterOut: false));
-            if (State.Mail.Count == 0) _ = FinishEmptyMail();
+            MailDeskView = desk;
+            MailSession = new MailDeskSession(State, _content);
+            SyncMail();
+            _ = NextMailLater(MailEnterDelay);
         }
 
-        private async Awaitable FinishEmptyMail()
+        private async Awaitable NextMailLater(float delay)
         {
-            var token = destroyCancellationToken;
+            var desk = MailSession;
             try
             {
-                await Awaitable.WaitForSecondsAsync(MailEnterDelay, token);
-                if (Navigation.Screen != ScreenIds.Mail || State.Mail.Count != 0) return;
-                MailFlow.Finish(State);
-                await Awaitable.WaitForSecondsAsync(MailLeaveDelay, token);
-                if (Navigation.Screen == ScreenIds.Mail) GoBack();
+                await Awaitable.WaitForSecondsAsync(delay, destroyCancellationToken);
             }
             catch (OperationCanceledException)
             {
+                return;
+            }
+            if (Navigation.Screen != ScreenIds.Mail || MailSession != desk || desk.Step != MailDeskStep.Waiting) return;
+            desk.Next();
+            SyncMail();
+        }
+
+        private async Awaitable LeaveMailLater()
+        {
+            var desk = MailSession;
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(MailLeaveDelay, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Mail && MailSession == desk) GoBack();
+        }
+
+        /// <summary>
+        /// Clique na mesa: a carta fechada abre (o maço e o postal, ainda sem gesto, são lidos direto) e a carta aberta é
+        /// lida e guardada. HTML: correio rt "Abrir a carta" (prog hold/line da espátula) e o tap de "Ler e guardar".
+        /// </summary>
+        private void ActOnMail(Hotspot h)
+        {
+            var desk = MailSession;
+            if (desk == null || MailDeskView == null) return;
+            if (h == MailDeskView.Letter && desk.Step == MailDeskStep.Ready)
+            {
+                if (desk.Open()) WriteLetter(desk.Current);
+                else KeepMail();
+            }
+            else if (h == MailDeskView.Paper && desk.Step == MailDeskStep.Open) KeepMail();
+            else return;
+            SyncMail();
+        }
+
+        private void KeepMail()
+        {
+            var item = MailSession.Keep();
+            if (item == null) return;
+            // HTML: n.done1(msg) → Oe.legenda(msg); por enquanto só a carta da Ada tem mensagem portada.
+            if (item.Kind == MailKind.Ada && !_adaLetterKept.IsEmpty)
+                Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _adaLetterKept },
+                    Time.realtimeSinceStartupAsDouble);
+        }
+
+        /// <summary>Escreve a carta aberta no papel. HTML: drawLetter(…, mailLetter(it)); só a da Ada está portada.</summary>
+        private void WriteLetter(MailItem item)
+        {
+            if (_letterPaper == null) return;
+            if (item.Kind == MailKind.Ada)
+                _letterPaper.Show(Text(_adaPlace), Text(_adaGreeting), Text(_adaBody), Text(_adaSignature));
+            else _letterPaper.Show("", "", "", "", item.Kind == MailKind.Thanks);
+        }
+
+        private static string Text(LocalizedString s) => s == null || s.IsEmpty ? "" : s.GetLocalizedString();
+
+        /// <summary>
+        /// Põe a mesa como a sessão diz: a pilha, o item do centro, o que se clica e a câmera (de perto com a carta
+        /// aberta). HTML: n.refreshPile, n.next, n.fx (zoomRead "carta").
+        /// </summary>
+        private void SyncMail()
+        {
+            var desk = MailSession;
+            var view = MailDeskView;
+            view.ShowPile(desk.PileSheets);
+            view.ShowCentre(desk.Step);
+            var screen = _house.CurrentScreen;
+            if (desk.Step == MailDeskStep.Open && view.ReadView != null)
+                _house.CutScreenCamera(view.ReadView, view.ReadSize);
+            else if (screen != null) _house.CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
+            var target = desk.Step switch
+            {
+                MailDeskStep.Ready => view.Letter,
+                MailDeskStep.Open => view.Paper,
+                _ => null,
+            };
+            _input.SetHotspots(target != null ? new[] { target } : Array.Empty<Hotspot>());
+            if (desk.Step == MailDeskStep.Done && _mailLeaving != desk)
+            {
+                _mailLeaving = desk;
+                _ = LeaveMailLater();
             }
         }
 
@@ -385,6 +499,11 @@ namespace Glasswright.App.House
 
         private void OnActivated(Hotspot h)
         {
+            if (Navigation.Screen == ScreenIds.Mail)
+            {
+                ActOnMail(h);
+                return;
+            }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).
             if (_house.Zoomed != null)
             {
