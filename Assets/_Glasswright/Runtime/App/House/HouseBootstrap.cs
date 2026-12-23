@@ -484,6 +484,7 @@ namespace Glasswright.App.House
 
             _input.Init(Owner, Reading, new List<Hotspot>());
             _captions.Init(Reading, _input);
+            _input.SetOffRule(IsOff);
             foreach (var room in _house.Rooms)
             foreach (var h in room.Hotspots)
                 h.Activated += OnActivated;
@@ -1099,6 +1100,14 @@ namespace Glasswright.App.House
             }
         }
 
+        /// <summary>A estação do cômodo à vista está desligada (C01, C03; HTML: off() da estação).</summary>
+        private bool IsOff(Hotspot h)
+        {
+            if (State == null || Navigation == null || _house == null || _house.Current == null) return false;
+            var id = _house.Current.StationId(h);
+            return id != null && StationOff.IsOff(State, Navigation.Current, id);
+        }
+
         private void OnRoomChanged(string id)
         {
             _captions.ShowScreenHint("");
@@ -1142,8 +1151,7 @@ namespace Glasswright.App.House
                 return;
             }
             // O muro vazio fica desligado (HTML: off da estação muro).
-            if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == DispatchWallStation
-                && ZoomCaptions.DispatchWall(State).Count == 0) return;
+            if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == DispatchWallStation && IsOff(h)) return;
             if (!_house.Zoom(h)) return;
             // A legenda de perto (HTML: n.caption): por enquanto só as estações que já têm texto portado.
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
