@@ -2669,6 +2669,14 @@ MonoBehaviour:
     m_Localized: pointed arch
     m_Metadata:
       m_Items: []
+  - m_Id: 7543314882396160
+    m_Localized: "<b>{0}</b>\u2019s commission accepted: the plan has the measurements. Just assemble it in the <b>workshop</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7543314983059456
+    m_Localized: "<b>{0}</b>\u2019s commission accepted. The first step is to measure the window."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

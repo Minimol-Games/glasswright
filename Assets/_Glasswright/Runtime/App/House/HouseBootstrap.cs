@@ -178,6 +178,12 @@ namespace Glasswright.App.House
         [Tooltip("Os números por extenso de dois a seis, na ordem (GWt 0554de0a…ed8a7983).")]
         [SerializeField] private LocalizedString[] _boardNumbers = new LocalizedString[5];
 
+        [Tooltip("Carta por correio aceita no quadro: {0} a cidade (GWf 57c4e822).")]
+        [SerializeField] private LocalizedString _boardAcceptedLetter;
+
+        [Tooltip("Encomenda presencial aceita no quadro: {0} o primeiro nome do cliente (GWf 425f8b0e).")]
+        [SerializeField] private LocalizedString _boardAcceptedCity;
+
         [Tooltip("Quadro vazio (GWt f44417a8).")]
         [SerializeField] private LocalizedString _boardEmpty;
 
@@ -388,11 +394,30 @@ namespace Glasswright.App.House
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
+            else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
                 // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
                 ZoomCaptions.LookAtGlassRack(State);
                 ShowPlain(GlassRackCaptionText());
+            }
+        }
+
+        /// <summary>
+        /// Aceita de perto a carta guardada no quadro quando o vidro dela chegou (HTML: act do quadro, NV.accept). O
+        /// carimbo, os sons e os alfinetes do quadro (vidRefreshQuadro) ficam com o Juice, o áudio e a vista do quadro.
+        /// </summary>
+        internal void AcceptFromBoard()
+        {
+            var id = ZoomCaptions.BoardAcceptable(State, _content);
+            if (id == null) return;
+            OrderFlow.Accept(State, _content, id);
+            if (_content.IsCityOrder(id))
+                ShowPlain(Format(_boardAcceptedCity, ClientNames.First(OrderClient(id))));
+            else
+            {
+                var p = Array.Find(_orderPlaces, x => x.OrderId == id);
+                ShowPlain(Format(_boardAcceptedLetter, p.Place != null && !p.Place.IsEmpty ? p.Place.GetLocalizedString() : ""));
             }
         }
 

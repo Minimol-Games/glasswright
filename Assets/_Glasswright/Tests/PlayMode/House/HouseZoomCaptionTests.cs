@@ -316,6 +316,35 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Unzoom();
         }
 
+        [UnityTest]
+        public IEnumerator Board_ActAcceptsTheGuardedLetterOnceTheGlassIsIn()
+        {
+            yield return LoadScene("pt-BR");
+            var s = _boot.State;
+            s.GlassMode = GlassMode.On;
+            s.Glass ??= new GlassState();
+            s.Glass.Stock = new GlassAmounts();
+            s.Glass.Guarded.Add("E03");
+            var board = _boot.House.Find(RoomIds.Shop).Station("quadro");
+
+            OpenShopCaption("quadro");
+            board.Activate();
+            Assert.IsNull(s.CurrentOrder, "sem vidro o quadro não aceita");
+            _boot.Unzoom();
+
+            var need = _boot.Content.GlassNeed("E03");
+            foreach (var f in need.Families) s.Glass.Stock.Set(f, need.Get(f));
+            OpenShopCaption("quadro");
+            board.Activate();
+            Assert.AreEqual("E03", s.CurrentOrder);
+            Assert.IsTrue(s.Accepted);
+            CollectionAssert.DoesNotContain(s.Glass.Guarded, "E03");
+            var city = LocalizationSettings.StringDatabase.GetLocalizedString("UI", "order.E03.city");
+            Assert.AreEqual("Encomenda de <b>" + city + "</b> aceita: a planta traz as medidas. É só montar na <b>oficina</b>.",
+                _boot.Reading.Active.Body.GetLocalizedString());
+            _boot.Unzoom();
+        }
+
         private string OpenShopCaption(string station)
         {
             _boot.Navigation.Enter(RoomIds.Shop);
