@@ -30,6 +30,15 @@ namespace Glasswright.Core.House
         /// <summary>O objeto do item no centro, ou null.</summary>
         public MailDeskObject? CurrentObject => Current is { } item ? MailDesk.ObjectFor(item.Kind) : (MailDeskObject?)null;
 
+        /// <summary>O botão da carta do centro, ou null. HTML: correio rt verb.</summary>
+        public MailKeepAction? CurrentKeep => Current is { } item ? MailDesk.KeepAction(_state, item) : (MailKeepAction?)null;
+
+        /// <summary>A legenda do último item guardado. HTML: o msg de n.done1.</summary>
+        public MailKeptMessage LastMessage { get; private set; }
+
+        /// <summary>A encomenda do último item guardado (para o nome ou a cidade da legenda), ou null.</summary>
+        public string LastOrderId { get; private set; }
+
         /// <summary>Folhas à vista na pilha do canto, sem a do centro. HTML: n.refreshPile.</summary>
         public int PileSheets => MailDesk.PileSheets(_state.Mail.Count, OnTheCentre);
 
@@ -68,7 +77,11 @@ namespace Glasswright.Core.House
             var ready = Step == MailDeskStep.Open
                 || (Step == MailDeskStep.Ready && CurrentObject != MailDeskObject.Letter);
             if (!ready) return null;
+            var head = _state.Mail[0];
+            var message = MailDesk.KeptMessage(_state, _content, head);
             var item = MailFlow.ReadNext(_state, _content);
+            LastMessage = message;
+            LastOrderId = item.OrderId;
             Step = MailDeskStep.Waiting;
             Next();
             return item;

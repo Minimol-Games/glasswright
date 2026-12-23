@@ -165,6 +165,36 @@ namespace Glasswright.App.House
         [Tooltip("Legenda depois de guardar a carta da Ada (GWt fd05aef8).")]
         [SerializeField] private LocalizedString _adaLetterKept;
 
+        [Tooltip("O corpo e a assinatura da carta de cada encomenda (HTML: M2[eid].carta, .assinatura).")]
+        [SerializeField] private OrderLetterText[] _orderLetters = new OrderLetterText[0];
+
+        [Tooltip("Local da carta de encomenda da cidade: {0} a data curta (GWf bd0d84a6).")]
+        [SerializeField] private LocalizedString _letterPlaceTown;
+
+        [Tooltip("Local da carta de encomenda por correio: {0} a cidade, {1} a data curta (HTML: `${cidade}, ${d.curto} de 1907`).")]
+        [SerializeField] private LocalizedString _letterPlaceCity;
+
+        [Tooltip("Encomenda da cidade aceita: {0} o primeiro nome (GWf 7a13a12f).")]
+        [SerializeField] private LocalizedString _orderAcceptedKept;
+
+        [Tooltip("Encomenda por correio aceita: {0} a cidade (GWf 25f50fdc).")]
+        [SerializeField] private LocalizedString _orderAcceptedByPostKept;
+
+        [Tooltip("Encomenda guardada no quadro, com vidro (GWt 9829b172).")]
+        [SerializeField] private LocalizedString _orderGuardedKept;
+
+        [Tooltip("Encomenda guardada sem vidro: {0} o que falta (quadro.guardada, GWt b84873f1).")]
+        [SerializeField] private LocalizedString _orderGuardedShortKept;
+
+        [Tooltip("A Glass Co. fica no mapa, depois da guarda sem vidro (GWt fe19a097).")]
+        [SerializeField] private LocalizedString _glassCoOnTheMap;
+
+        [Tooltip("Carta avulsa guardada no caderno (GWt 46b8a02f).")]
+        [SerializeField] private LocalizedString _letterKept;
+
+        [Tooltip("Agradecimento na parede: {0} a cidade (GWf dfe162bf).")]
+        [SerializeField] private LocalizedString _thanksKept;
+
         [Tooltip("Encomenda presa no quadro: {0} cliente, {1} título (GWf 08c65534).")]
         [SerializeField] private LocalizedString _boardPinned;
 
@@ -438,18 +468,49 @@ namespace Glasswright.App.House
         {
             var item = MailSession.Keep();
             if (item == null) return;
-            // HTML: n.done1(msg) → Oe.legenda(msg); por enquanto só a carta da Ada tem mensagem portada.
-            if (item.Kind == MailKind.Ada && !_adaLetterKept.IsEmpty)
-                Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _adaLetterKept },
-                    Time.realtimeSinceStartupAsDouble);
+            // HTML: n.done1(msg) → Oe.legenda(msg).
+            var text = KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
+            if (!string.IsNullOrEmpty(text)) ShowPlain(text);
         }
 
-        /// <summary>Escreve a carta aberta no papel. HTML: drawLetter(…, mailLetter(it)); só a da Ada está portada.</summary>
+        /// <summary>A legenda depois de guardar o item. HTML: o msg do tap de "Ler e guardar".</summary>
+        internal string KeptMessageText(MailKeptMessage message, string orderId) => message switch
+        {
+            MailKeptMessage.AdaInTheNotebook => Text(_adaLetterKept),
+            MailKeptMessage.OrderAccepted => Format(_orderAcceptedKept, ClientNames.First(OrderClient(orderId))),
+            MailKeptMessage.OrderAcceptedByPost => Format(_orderAcceptedByPostKept, PlaceOf(orderId)),
+            MailKeptMessage.OrderGuarded => Text(_orderGuardedKept),
+            MailKeptMessage.OrderGuardedShortOfGlass =>
+                Format(_orderGuardedShortKept, GlassList(GlassFlow.Shortfall(State, _content, orderId))) + Text(_glassCoOnTheMap),
+            MailKeptMessage.LetterInTheNotebook => Text(_letterKept),
+            MailKeptMessage.ThanksOnTheWall => Format(_thanksKept, PlaceOf(orderId)),
+            _ => "",
+        };
+
+        private string PlaceOf(string orderId)
+        {
+            var p = Array.Find(_orderPlaces, x => x.OrderId == orderId);
+            return p.Place == null || p.Place.IsEmpty ? "" : p.Place.GetLocalizedString();
+        }
+
+        /// <summary>
+        /// Escreve a carta aberta no papel. HTML: drawLetter(…, mailLetter(it)); a da Ada e as de encomenda estão
+        /// portadas.
+        /// </summary>
         private void WriteLetter(MailItem item)
         {
             if (_letterPaper == null) return;
             if (item.Kind == MailKind.Ada)
                 _letterPaper.Show(Text(_adaPlace), Text(_adaGreeting), Text(_adaBody), Text(_adaSignature));
+            else if (item.Kind == MailKind.Order)
+            {
+                var id = item.OrderId;
+                var letter = Array.Find(_orderLetters, x => x.OrderId == id);
+                var date = ShortDate(State.Day);
+                var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
+                var signature = Text(letter.Signature);
+                _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id));
+            }
             else _letterPaper.Show("", "", "", "", item.Kind == MailKind.Thanks);
         }
 
@@ -464,7 +525,7 @@ namespace Glasswright.App.House
             var desk = MailSession;
             var view = MailDeskView;
             view.ShowPile(desk.PileSheets);
-            view.ShowCentre(desk.Step);
+            view.ShowCentre(desk.Step, desk.CurrentKeep);
             var screen = _house.CurrentScreen;
             if (desk.Step == MailDeskStep.Open && view.ReadView != null)
                 _house.CutScreenCamera(view.ReadView, view.ReadSize);

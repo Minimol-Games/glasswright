@@ -30,6 +30,9 @@ namespace Glasswright.Framework.Picking
 
         public LocalizedString Verb => _verb;
 
+        /// <summary>Troca o verbo (ex.: a carta aberta mostra "Aceitar a encomenda" ou "Guardar no quadro").</summary>
+        public void SetVerb(LocalizedString verb) => _verb = verb;
+
         public LocalizedString Text => _text;
 
         public ReadingKind Kind => _kind;

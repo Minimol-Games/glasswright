@@ -1,3 +1,5 @@
+using Glasswright.Core.Content;
+using Glasswright.Core.Flow;
 using Glasswright.Core.State;
 using Unity.Mathematics;
 
@@ -23,5 +25,42 @@ namespace Glasswright.Core.House
             MailKind.Postcard => MailDeskObject.Postcard,
             _ => MailDeskObject.Letter,
         };
+
+        /// <summary>
+        /// O botão da carta aberta. HTML: correio rt verb (agr → "Guardar na parede"; enc → !NV.curAtiva() ?
+        /// carta.btnAceitar : carta.btnGuardar; o resto → "Ler e guardar").
+        /// </summary>
+        public static MailKeepAction KeepAction(GameState s, MailItem item) => item.Kind switch
+        {
+            MailKind.Thanks => MailKeepAction.PutOnTheWall,
+            MailKind.Order => OrderFlow.HasActiveOrder(s) ? MailKeepAction.GuardOrder : MailKeepAction.AcceptOrder,
+            _ => MailKeepAction.ReadAndKeep,
+        };
+
+        /// <summary>
+        /// A legenda depois de guardar o item, decidida antes de aplicar o efeito (a guarda depende da encomenda em
+        /// curso e do vidro). HTML: o tap de "Ler e guardar" (msg por it.k; enc com NV.curAtiva() e de.cur ≠ eid é
+        /// guardada, com NV.vidOk decidindo a frase; senão NV.postal escolhe a frase do aceite).
+        /// </summary>
+        public static MailKeptMessage KeptMessage(GameState s, IGameContent c, MailItem item)
+        {
+            switch (item.Kind)
+            {
+                case MailKind.Ada:
+                    return MailKeptMessage.AdaInTheNotebook;
+                case MailKind.Letter:
+                    return MailKeptMessage.LetterInTheNotebook;
+                case MailKind.Thanks:
+                    return MailKeptMessage.ThanksOnTheWall;
+                case MailKind.Order:
+                    if (OrderFlow.HasActiveOrder(s) && s.CurrentOrder != item.OrderId)
+                        return GlassFlow.HasGlassFor(s, c, item.OrderId)
+                            ? MailKeptMessage.OrderGuarded
+                            : MailKeptMessage.OrderGuardedShortOfGlass;
+                    return c.IsCityOrder(item.OrderId) ? MailKeptMessage.OrderAccepted : MailKeptMessage.OrderAcceptedByPost;
+                default:
+                    return MailKeptMessage.None;
+            }
+        }
     }
 }

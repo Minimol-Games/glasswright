@@ -1,6 +1,7 @@
 using Glasswright.Core.House;
 using Glasswright.Framework.Picking;
 using UnityEngine;
+using UnityEngine.Localization;
 
 namespace Glasswright.House
 {
@@ -19,6 +20,19 @@ namespace Glasswright.House
 
         [Tooltip("A carta aberta na mesa (HTML: k, 0,42 × 0,57 m), com o papel desenhado.")]
         [SerializeField] private Hotspot _paper;
+
+        [Header("Verbos da carta aberta (HTML: correio rt verb)")]
+        [Tooltip("Ler e guardar (GWt d6a92990): a carta da Ada e as avulsas.")]
+        [SerializeField] private LocalizedString _readVerb;
+
+        [Tooltip("Aceitar a encomenda (carta.btnAceitar, GWt 901e43b2).")]
+        [SerializeField] private LocalizedString _acceptVerb;
+
+        [Tooltip("Guardar no quadro (carta.btnGuardar, GWt 08219aca).")]
+        [SerializeField] private LocalizedString _guardVerb;
+
+        [Tooltip("Guardar na parede (GWt 0a1dfb46): os agradecimentos.")]
+        [SerializeField] private LocalizedString _wallVerb;
 
         [Tooltip("Pose da câmera para ler a carta (HTML: zoomRead \"carta\", pos (0,06; 3; −0,02)).")]
         [SerializeField] private Transform _readView;
@@ -45,8 +59,16 @@ namespace Glasswright.House
         }
 
         /// <summary>Mostra o item do centro: a carta fechada (pronta para abrir) ou a carta aberta; nada sem item.</summary>
-        public void ShowCentre(MailDeskStep step)
+        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null)
         {
+            if (_paper != null && keep is { } k)
+                _paper.SetVerb(k switch
+                {
+                    MailKeepAction.AcceptOrder => _acceptVerb,
+                    MailKeepAction.GuardOrder => _guardVerb,
+                    MailKeepAction.PutOnTheWall => _wallVerb,
+                    _ => _readVerb,
+                });
             if (_letter != null) _letter.gameObject.SetActive(step == MailDeskStep.Ready);
             if (_paper != null) _paper.gameObject.SetActive(step == MailDeskStep.Open);
         }

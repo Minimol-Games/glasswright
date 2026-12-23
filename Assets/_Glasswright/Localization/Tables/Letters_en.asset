@@ -34,6 +34,106 @@ MonoBehaviour:
     m_Localized: "By the time you read this I shall be aboard the seven o\u2019clock steamer to France. Don\u2019t fret: I\u2019m not ill, only old. My eyes can no longer tell cobalt from royal blue, and a glazier who can\u2019t see blue ought to hand over her bench.\nSo I hand it to you. The key comes with this letter; the workshop is under its dust sheets, just as I left it. Half the windows in this town are mine, and the sea wind and the boys\u2019 footballs will keep breaking every one of them. Answer whoever knocks. The tools know the rest, and I\u2019ve left notes.\nI\u2019m off to see the rose windows I only know from books. I\u2019ll write."
     m_Metadata:
       m_Items: []
+  - m_Id: 8448892633088
+    m_Localized: '{0}, {1} 1907'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547648
+    m_Localized: "Glasswright, it\u2019s Lucy, from the bakery. Yesterday\u2019s wind tore out my kitchen window, would you believe it? Now the flour flies all over the kitchen and the morning light comes in with no colour at all. Will you make me a new one? When you come, the kettle will already be on."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547649
+    m_Localized: Lucy, from the corner bakery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547650
+    m_Localized: Hello! Davy's ball went right through the living room window (he wrote an apology, it's enclosed). The glass that's left is covered in paint. Can it be saved? Lucy from the bakery says you work miracles with glass.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547651
+    m_Localized: The Ellery family
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547652
+    m_Localized: "Dear glasswright, my cousin Ada wrote to me before she sailed. She said the workshop is yours now, and that in Merrowby they talk of nothing but the bakery window. The library at our school has had an empty arch since the fire, and the girls read with their backs to it. I enclose the architect\u2019s plan, with every measurement. You may send it by train; we will fit it here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547653
+    m_Localized: Agatha Penrose, headmistress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547654
+    m_Localized: Glasswright, the chapel window has been boarded up since winter. The village gathered what it could to pay. They say your windows travel by train now, but the light we miss is right here, before the harvest feast.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547655
+    m_Localized: Irene, the caretaker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547656
+    m_Localized: 'Respected glasswright: the Hotel Belvedere reopens in summer, and the fanlight over our door is empty. In Brackenford they talk of nothing but your owl. The plan is enclosed. Start with the lead frame, as the good old school says.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547657
+    m_Localized: Felix Arden, manager
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547658
+    m_Localized: 'To the Merrowby glass workshop: the sea air broke the oculus of our lighthouse. A guest of the Belvedere gave us your address. The harbour engineer drew the plan, enclosed. It is round, like an eye. Start from the centre.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547659
+    m_Localized: The Treloars, lighthouse keepers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547660
+    m_Localized: Dear glasswright, my peacock lost some of its feathers; the rest is still firm in the frame. I'm sending the pieces I found in the garden and, with them, a gift for your workbench. Professor Thorne assured me the owl came out identical.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547661
+    m_Localized: Mrs. Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547662
+    m_Localized: Glasswright, the greenhouse got too damp and the iris window came loose. It's all greens, I know, hard to tell apart. I trust your eyes. I went to the Aurora Theater just to see the fan. I stayed for the play.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547663
+    m_Localized: Helen, from the botanical garden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547664
+    m_Localized: 'Glasswright! The bakery has grown: now there''s a shop window, tables and a line on Saturdays. Only the top of the window cracked. I drew cakes, because they sell the most. The kitchen window still puts sun on the bread every day.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547665
+    m_Localized: Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547666
+    m_Localized: 'To the Master Glasswright: from Lucy''s kitchen to Tom''s oculus, the whole city talks about your work. The cathedral''s rose window has waited a hundred years for steady hands. The Chapter accepts your price.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547667
+    m_Localized: The Cathedral Chapter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547668
+    m_Localized: Dear glasswright, I've started painting again. The manor's attic became a studio, but the skylight is plain glass and the light comes in gray. Would you make me a window of colors? It was the rose window that gave me courage.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547669
+    m_Localized: Mrs. Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547670
+    m_Localized: 'To the Master Glasswright: the station reopens after thirty years, and the first train arrives in spring. The hall window is covered in soot and half of it is missing. We want everyone stepping off the train to see right away what you have done for the city.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547671
+    m_Localized: The Cathedral Chapter, now of the station too
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []
