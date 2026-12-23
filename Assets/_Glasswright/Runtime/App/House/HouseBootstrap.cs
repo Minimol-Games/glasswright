@@ -186,6 +186,24 @@ namespace Glasswright.App.House
         [Tooltip("Encomenda da cidade aceita: {0} o primeiro nome (GWf 7a13a12f).")]
         [SerializeField] private LocalizedString _orderAcceptedKept;
 
+        [Tooltip("Aviso do aceite sem vidro com a Glass Co. aberta: {0} a lista (HTML: 12785023).")]
+        [SerializeField] private LocalizedString _acceptShortGlassOpen;
+
+        [Tooltip("Aviso do aceite sem vidro com a Glass Co. fechada: {0} a lista, {1} o motivo (HTML: 7ba13645).")]
+        [SerializeField] private LocalizedString _acceptShortGlassClosed;
+
+        [Tooltip("Motivos da Glass Co. fechada (HTML: NV.lojaMotivo): cartão do Hale no correio (4faa821a).")]
+        [SerializeField] private LocalizedString _glassCoClosedHalesCard;
+
+        [Tooltip("Abre amanhã (cec51810).")]
+        [SerializeField] private LocalizedString _glassCoClosedTomorrow;
+
+        [Tooltip("Abre amanhã, dito numa sexta: \"segunda\" (cec51810 com o NV.fds).")]
+        [SerializeField] private LocalizedString _glassCoClosedMonday;
+
+        [Tooltip("Só depois da primeira entrega (90aae023).")]
+        [SerializeField] private LocalizedString _glassCoClosedFirstDelivery;
+
         [Tooltip("Encomenda por correio aceita: {0} a cidade (GWf 25f50fdc).")]
         [SerializeField] private LocalizedString _orderAcceptedByPostKept;
 
@@ -488,7 +506,8 @@ namespace Glasswright.App.House
         internal string KeptMessageText(MailKeptMessage message, string orderId) => message switch
         {
             MailKeptMessage.AdaInTheNotebook => Text(_adaLetterKept),
-            MailKeptMessage.OrderAccepted => Format(_orderAcceptedKept, ClientNames.First(OrderClient(orderId))),
+            MailKeptMessage.OrderAccepted =>
+                Format(_orderAcceptedKept, ClientNames.First(OrderClient(orderId))) + AcceptGlassNoteText(orderId),
             MailKeptMessage.OrderAcceptedByPost => Format(_orderAcceptedByPostKept, PlaceOf(orderId)),
             MailKeptMessage.OrderGuarded => Text(_orderGuardedKept),
             MailKeptMessage.OrderGuardedShortOfGlass =>
@@ -498,6 +517,26 @@ namespace Glasswright.App.House
             // porte põe o primeiro nome do cliente.
             MailKeptMessage.ThanksOnTheWall => Format(_thanksKept,
                 _content.IsCityOrder(orderId) ? ClientNames.First(OrderClient(orderId)) : PlaceOf(orderId)),
+            _ => "",
+        };
+
+        /// <summary>O aviso de vidro que se soma ao aceite. HTML: NV.vidAvisoAceite.</summary>
+        private string AcceptGlassNoteText(string orderId)
+        {
+            var note = MailDesk.AcceptGlassNote(State, _content, orderId);
+            if (note == AcceptGlassNote.None) return "";
+            var list = GlassList(GlassFlow.Shortfall(State, _content, orderId));
+            return note == AcceptGlassNote.ShortBuyAtTheGlassCo
+                ? Format(_acceptShortGlassOpen, list)
+                : Format(_acceptShortGlassClosed, list, GlassCoClosedText());
+        }
+
+        /// <summary>Por que a Glass Co. está fechada. HTML: NV.lojaMotivo (com o NV.fds na sexta).</summary>
+        private string GlassCoClosedText() => GlassCoFlow.ClosedReason(State, _content) switch
+        {
+            GlassCoClosedReason.HalesCardInTheMail => Text(_glassCoClosedHalesCard),
+            GlassCoClosedReason.OpensTomorrow => Text(CalendarRules.IsFriday(State.Day) ? _glassCoClosedMonday : _glassCoClosedTomorrow),
+            GlassCoClosedReason.AfterTheFirstDelivery => Text(_glassCoClosedFirstDelivery),
             _ => "",
         };
 

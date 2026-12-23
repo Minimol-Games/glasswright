@@ -75,5 +75,16 @@ namespace Glasswright.Core.Flow
             }
             return from - s.Coins;
         }
+
+        /// <summary>Por que a Glass Co. está fechada; None quando aberta. HTML: NV.lojaMotivo.</summary>
+        public static GlassCoClosedReason ClosedReason(GameState s, IGameContent c)
+        {
+            if (IsOpen(s, c)) return GlassCoClosedReason.None;
+            foreach (var m in s.Mail)
+                if (m.Kind == MailKind.Letter && m.LetterId == "hale") return GlassCoClosedReason.HalesCardInTheMail;
+            foreach (var e in c.OrderSequence)
+                if (s.Orders[e] == OrderStage.Delivered) return GlassCoClosedReason.OpensTomorrow;
+            return GlassCoClosedReason.AfterTheFirstDelivery;
+        }
     }
 }

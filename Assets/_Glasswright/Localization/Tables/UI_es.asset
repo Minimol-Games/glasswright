@@ -2729,6 +2729,30 @@ MonoBehaviour:
     m_Localized: Carta de <b>{0}</b> clavada en la <b>pared de recuerdos</b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 7572190580867072
+    m_Localized: " Falta vidrio: {0}. La lista est\xE1 anotada en el <b>cuaderno</b>; c\xF3mpralo en la <b>Merrowby Glass Co.</b>, por el mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558848
+    m_Localized: ' Falta vidrio: {0}. {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558849
+    m_Localized: "El se\xF1or Hale escribi\xF3 al taller: su tarjeta est\xE1 en la <b>correspondencia</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558850
+    m_Localized: "La Glass Co. abre para el taller ma\xF1ana. El se\xF1or Hale avisa por correo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558851
+    m_Localized: "La Glass Co. solo abre la cuenta del taller despu\xE9s de la primera entrega. Primero, la ventana de Lucy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558852
+    m_Localized: "La Glass Co. abre para el taller el lunes. El se\xF1or Hale avisa por correo."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
