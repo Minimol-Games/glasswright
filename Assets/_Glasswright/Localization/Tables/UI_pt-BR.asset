@@ -2669,6 +2669,14 @@ MonoBehaviour:
     m_Localized: ogiva
     m_Metadata:
       m_Items: []
+  - m_Id: 7543314882396160
+    m_Localized: "Encomenda de <b>{0}</b> aceita: a planta traz as medidas. \xC9 s\xF3 montar na <b>oficina</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7543314983059456
+    m_Localized: "Encomenda da <b>{0}</b> aceita. O primeiro passo \xE9 medir a janela."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

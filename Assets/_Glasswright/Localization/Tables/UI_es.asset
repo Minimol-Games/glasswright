@@ -2669,6 +2669,14 @@ MonoBehaviour:
     m_Localized: ojiva
     m_Metadata:
       m_Items: []
+  - m_Id: 7543314882396160
+    m_Localized: 'Encargo de <b>{0}</b> aceptado: el plano trae las medidas. Solo hay que montarlo en el <b>taller</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7543314983059456
+    m_Localized: Encargo de <b>{0}</b> aceptado. El primer paso es medir la ventana.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

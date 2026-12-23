@@ -129,5 +129,17 @@ namespace Glasswright.Core.House
             return new DrawingCaption(id, s.CurrentKind == OrderKind.City && !s.Measured,
                 WindowSize.Of(c.StainedGlassShape(c.OrderStainedGlass(id))), s.CurrentKind == OrderKind.Letter);
         }
+    
+        /// <summary>
+        /// A carta guardada que o quadro aceita de perto (HTML: act da estação quadro): sem encomenda em produção, a 1ª
+        /// carta guardada, quando o vidro dela já está na estante (NV.vidOk). Null se não há o que aceitar.
+        /// </summary>
+        public static string BoardAcceptable(GameState s, IGameContent c)
+        {
+            var g = s.Glass;
+            if (s.CurrentOrder != null || g == null || g.Guarded.Count == 0) return null;
+            var id = g.Guarded[0];
+            return GlassFlow.HasGlassFor(s, c, id) ? id : null;
+        }
     }
 }

@@ -245,5 +245,23 @@ namespace Glasswright.Core.Tests.House
             Assert.IsFalse(d.NotMeasured, "por carta a medida vem do cliente");
             Assert.IsTrue(d.ByLetter);
         }
+    
+        [Test]
+        public void BoardAcceptable_GuardedLetterWithGlassAndNoOrderInProgress()
+        {
+            var c = HtmlContent.Instance;
+            var s = new GameState { GlassMode = GlassMode.On, Glass = new GlassState() };
+            Assert.IsNull(ZoomCaptions.BoardAcceptable(s, c), "quadro vazio");
+
+            s.Glass.Guarded.Add("E03");
+            Assert.IsNull(ZoomCaptions.BoardAcceptable(s, c), "sem vidro");
+
+            var need = c.GlassNeed("E03");
+            foreach (var f in need.Families) s.Glass.Stock.Set(f, need.Get(f));
+            Assert.AreEqual("E03", ZoomCaptions.BoardAcceptable(s, c));
+
+            s.CurrentOrder = "E02";
+            Assert.IsNull(ZoomCaptions.BoardAcceptable(s, c), "com outra encomenda em produção (de.cur)");
+        }
     }
 }
