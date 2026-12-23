@@ -1,0 +1,15 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/DayCard.uss" />
+    <ui:VisualElement name="dia-tela" class="gw-dia gw-dia--oculto">
+        <ui:VisualElement name="dia-caixa" class="gw-dia__caixa" picking-mode="Ignore">
+            <ui:VisualElement name="dia-folha" class="gw-dia__folha" picking-mode="Ignore">
+                <ui:VisualElement class="gw-dia__faixa" picking-mode="Ignore" />
+                <ui:Label name="dia-numero" class="gw-dia__numero" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="dia-data" class="gw-dia__data" picking-mode="Ignore" />
+            <ui:Label name="dia-linha" class="gw-dia__linha" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="dia-toque" class="gw-dia__toque gw-dia__toque--oculto" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

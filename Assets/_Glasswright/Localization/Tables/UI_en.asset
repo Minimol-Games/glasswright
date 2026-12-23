@@ -3061,6 +3061,106 @@ MonoBehaviour:
     m_Localized: Assemble the window
     m_Metadata:
       m_Items: []
+  - m_Id: 7655664662773760
+    m_Localized: 'Turn the sign: Closed'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043392
+    m_Localized: Closed for today. The light goes down, the workshop rests.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043393
+    m_Localized: 'In the post: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043394
+    m_Localized: "In the yard: Mr Tobin\u2019s cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043395
+    m_Localized: The weekend went by at the seaside.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043396
+    m_Localized: Market Saturday, church-bell Sunday. The workshop rested.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043397
+    m_Localized: Two days of wind and tide. The workshop rested.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043398
+    m_Localized: A new morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043399
+    m_Localized: A new morning. There are letters in the <b>post</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664922820608
+    m_Localized: 'No commission today. A letter came from Bath: see the <b>post</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664922820609
+    m_Localized: 'The cart has reached the <b>yard</b>: unload the glass.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014912
+    m_Localized: postal order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014913
+    m_Localized: postal orders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014914
+    m_Localized: parcel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014915
+    m_Localized: parcels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014916
+    m_Localized: postcard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014917
+    m_Localized: postcards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014918
+    m_Localized: card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014919
+    m_Localized: cards
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014920
+    m_Localized: letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014921
+    m_Localized: letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014922
+    m_Localized: letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014923
+    m_Localized: letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014924
+    m_Localized: record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014925
+    m_Localized: records
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

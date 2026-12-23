@@ -3061,6 +3061,106 @@ MonoBehaviour:
     m_Localized: Montar o vitral
     m_Metadata:
       m_Items: []
+  - m_Id: 7655664662773760
+    m_Localized: 'Virar a placa: Fechado'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043392
+    m_Localized: Fechado por hoje. A luz baixa, a oficina descansa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043393
+    m_Localized: 'No correio: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043394
+    m_Localized: "No p\xE1tio: a charrete do Sr. Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043395
+    m_Localized: O fim de semana passou na beira do mar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043396
+    m_Localized: "S\xE1bado de feira, domingo de sino. A oficina descansou."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043397
+    m_Localized: "Dois dias de vento e mar\xE9. A oficina descansou."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043398
+    m_Localized: "Manh\xE3 nova."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664906043399
+    m_Localized: "Manh\xE3 nova. H\xE1 cartas na <b>correspond\xEAncia</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664922820608
+    m_Localized: "Sem encomenda hoje. Chegou uma carta de Bath: veja a <b>correspond\xEAncia</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664922820609
+    m_Localized: "A charrete chegou ao <b>p\xE1tio</b>: descarregue o vidro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014912
+    m_Localized: vale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014913
+    m_Localized: vales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014914
+    m_Localized: pacote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014915
+    m_Localized: pacotes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014916
+    m_Localized: postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014917
+    m_Localized: postais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014918
+    m_Localized: "cart\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014919
+    m_Localized: "cart\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014920
+    m_Localized: carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014921
+    m_Localized: cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014922
+    m_Localized: carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014923
+    m_Localized: cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014924
+    m_Localized: disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7655664927014925
+    m_Localized: discos
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

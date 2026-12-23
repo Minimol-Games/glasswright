@@ -226,6 +226,36 @@ namespace Glasswright.App.House
         [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
         [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
 
+        [Header("Virar o dia pela placa (C01, C18, E12; HTML: NV.vidCloseDay → NV.virarDia)")]
+        [SerializeField] private DayCardView _dayCard;
+
+        [Tooltip("A ação da placa: \"Virar a placa: Fechado\" (placa.verbo, GWt 5f162df3).")]
+        [SerializeField] private LocalizedString _actCloseDay;
+
+        [Tooltip("\"Fechado por hoje. A luz baixa, a oficina descansa.\" (placa.fechar, GWt 10c29c24).")]
+        [SerializeField] private LocalizedString _closedForToday;
+
+        [Tooltip("A linha do correio no cartão: \"No correio: {0}\" (agenda.correio.prefixo, GWt ec7e10c0).")]
+        [SerializeField] private LocalizedString _dayCardMail;
+
+        [Tooltip("\"No pátio: a charrete do Sr. Tobin\" (agenda.correio.patio, GWt 36eecc27).")]
+        [SerializeField] private LocalizedString _dayCardYard;
+
+        [Tooltip("As palavras de cada grupo do correio, um e vários, na ordem de DayCardMail (HTML: cartaoDia, rot).")]
+        [SerializeField] private LocalizedString[] _dayCardMailWords = new LocalizedString[0];
+
+        [Tooltip("As frases da segunda depois do fim de semana (HTML: NV.FDS): f6cdbc77, 8400314b, f3c83a84.")]
+        [SerializeField] private LocalizedString[] _weekendLines = new LocalizedString[0];
+
+        [Tooltip("A dica de toque do cartão: \"clique para seguir\" (GWDLG.legenda, GWt 55182567).")]
+        [SerializeField] private LocalizedString _dayCardTap;
+
+        [Tooltip("A legenda da manhã, na ordem de MorningCaption: 2fd7d2d0, a99a7aee, c3712748 (NV.manhaLegenda).")]
+        [SerializeField] private LocalizedString[] _morningCaptions = new LocalizedString[0];
+
+        [Tooltip("A manhã com a charrete no pátio: \"A charrete chegou ao pátio: descarregue o vidro.\" (GWt e85db051).")]
+        [SerializeField] private LocalizedString _morningGlass;
+
         [Header("Estações que só respondem com legenda (C01–C03, HTML: q_ e Mw)")]
         [Tooltip("Um texto por StationBlock, na ordem do enum a partir de NothingOutside: f21e1fe6, 19d98369, 03885f94, "
             + "0a193a2f, 130f7dc5, 6a7e512f, 9a65dfef, dec5332a, b74bd37b. Os de {0} recebem o lugar da encomenda.")]
@@ -905,6 +935,88 @@ namespace Glasswright.App.House
         }
 
         /// <summary>O bilhete da Ada sobre o vidro, na legenda, depois do aviso da carta. HTML: Bt(4.5) → NV.vidAda.</summary>
+        private IDisposable _dayLayer;
+
+        /// <summary>O cartão do dia (para os testes).</summary>
+        internal DayCardView DayCardScreen => _dayCard;
+
+        /// <summary>
+        /// A placa "Fechado" vira o dia: a legenda, o dia novo (DayFlow), o cartão do dia com o que a manhã trouxe e,
+        /// ao continuar, a loja de manhã com a legenda da manhã. HTML: NV.vidCloseDay → NV.virarDia("placa"). O Sr. Tobin
+        /// à porta (NV.vidTobin), a batida do carteiro, o título e o momento da loja ainda não existem no porte.
+        /// </summary>
+        internal void CloseDay()
+        {
+            if (_dayCard == null || _dayCard.Shown) return;
+            var before = new HashSet<MailItem>(State.Mail);
+            Unzoom();
+            ShowPlain(Text(_closedForToday));
+            DayFlow.TurnDay(State, _content);
+            _dayLayer ??= Owner.Open(InputLayer.Day);
+            var date = CalendarRules.DateOfDay(State.Day);
+            var tap = Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard) + " " + Text(_dayCardTap) + " \u25BE";
+            _dayCard.Show(date.Day.ToString(), LongDate(State.Day), DayCardLine(before), tap, OnDayCardClosed);
+        }
+
+        private void OnDayCardClosed()
+        {
+            _dayLayer?.Dispose();
+            _dayLayer = null;
+            _house.SetHour(State.Hour);
+            Navigation.Enter(RoomIds.Shop);
+            _ = MorningLater();
+        }
+
+        // HTML: Bt(0.6, …): a charrete no pátio ou a legenda da manhã.
+        private async Awaitable MorningLater()
+        {
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(0.6f, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            if (Owner.Top != null) return;
+            if (DayCard.CartInTheYard(State)) ShowPlain(Text(_morningGlass));
+            else
+            {
+                var i = (int)DayCard.Morning(State, _content);
+                if (i < _morningCaptions.Length) ShowPlain(Text(_morningCaptions[i]));
+            }
+        }
+
+        /// <summary>A data longa do dia (HTML: NV.dataTxt(dia).longo).</summary>
+        private string LongDate(int day)
+        {
+            var date = CalendarRules.DateOfDay(day);
+            return Format(_calendarDate, _weekdays[(int)date.DayOfWeek].GetLocalizedString(), date.Day,
+                _months[date.Month - 1].GetLocalizedString());
+        }
+
+        /// <summary>
+        /// A linha do cartão: a frase do fim de semana na segunda, e o que chegou no correio e no pátio, com " · "
+        /// (HTML: NV.fdsLinha + NV.cartaoDia().linha).
+        /// </summary>
+        internal string DayCardLine(ICollection<MailItem> before)
+        {
+            var parts = new List<string>();
+            var items = new List<string>();
+            foreach (var p in DayCard.Mail(State, before))
+            {
+                var w = (int)p.Key * 2 + (p.Value > 1 ? 1 : 0);
+                if (w < _dayCardMailWords.Length) items.Add(p.Value + " " + Text(_dayCardMailWords[w]));
+            }
+            if (items.Count > 0) parts.Add(Format(_dayCardMail, string.Join(", ", items)));
+            if (DayCard.CartInTheYard(State)) parts.Add(Text(_dayCardYard));
+            var line = string.Join(" \u00B7 ", parts);
+            var weekend = CalendarRules.WeekendLineIndex(State.Day, _weekendLines.Length);
+            if (weekend < 0) return line;
+            var w2 = Text(_weekendLines[weekend]);
+            return line.Length > 0 ? w2 + "\n" + line : w2;
+        }
+
         private async Awaitable AdaGlassNoteLater(float delay)
         {
             try
@@ -1217,6 +1329,7 @@ namespace Glasswright.App.House
             if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
             if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
             if (Navigation.Current == RoomIds.Workshop && id == StoveStation) return Text(_actKettle);
+            if (Navigation.Current == RoomIds.Shop && id == SignStation && _dayCard != null) return Text(_actCloseDay);
             return null;
         }
 
@@ -1388,6 +1501,7 @@ namespace Glasswright.App.House
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == StoveStation)
                 ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
+            else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == SignStation) CloseDay();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
                 // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
