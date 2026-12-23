@@ -1,0 +1,93 @@
+/* C18 · o cartão do dia (HTML: #gwDay e a folha do calendário do CAL-01, NV.dayCard). A folha que cai, o balanço e
+   o fade de .7 s ficam com o Juice (decisão 6): aqui o cartão entra e sai por corte. */
+.gw-dia {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(13, 12, 11);
+}
+
+.gw-dia--oculto {
+    display: none;
+}
+
+.gw-dia__caixa {
+    align-items: center;
+}
+
+/* HTML: .gwCal div, 150×170, papel #FBF4E0, borda #C9B386, raio 3px, faixa #A23B2A de 34px no alto. */
+.gw-dia__folha {
+    width: 150px;
+    height: 170px;
+    margin-bottom: 18px;
+    background-color: rgb(251, 244, 224);
+    border-width: 1px;
+    border-color: rgb(201, 179, 134);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.gw-dia__faixa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 34px;
+    background-color: rgb(162, 59, 42);
+}
+
+/* HTML: Cormorant Garamond 700 a 90px, tinta #2B1C11, linha de 190px (o número desce sob a faixa). */
+.gw-dia__numero {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 34px;
+    bottom: 0;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    font-size: 90px;
+    color: rgb(43, 28, 17);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: #gwDay .s, 1,25em, #b9b2a2, letter-spacing .06em. */
+.gw-dia__data {
+    margin-top: 11px;
+    font-size: 25px;
+    letter-spacing: 1.5px;
+    color: rgb(185, 178, 162);
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+/* HTML: .gwLinha, itálico 17px Georgia, #5A4630, até 30em; Georgia vira a Cormorant itálica. */
+.gw-dia__linha {
+    max-width: 640px;
+    margin-top: 16px;
+    font-size: 22px;
+    color: var(--gw-tinta-2);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: .gwTap, embaixo a 2,2em, aparece depois de 1,5 s. */
+.gw-dia__toque {
+    position: absolute;
+    bottom: 40px;
+    left: 0;
+    right: 0;
+    -unity-text-align: middle-center;
+    font-size: 18px;
+    color: rgb(251, 244, 224);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-dia__toque--oculto {
+    visibility: hidden;
+}
