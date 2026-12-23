@@ -226,6 +226,19 @@ namespace Glasswright.App.House
         [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
         [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
 
+        [Header("Dica da mesa do correio (C11, HTML: correio hint(n))")]
+        [Tooltip("Uma por MailDeskHint, na ordem do enum (None fica vazio). As de {0} recebem o glifo do botão A.")]
+        [SerializeField] private LocalizedString[] _mailHints = new LocalizedString[0];
+
+        [Tooltip("O fim da dica do disco amarrado: \": puxe a ponta do barbante\" (GWt f9c41854).")]
+        [SerializeField] private LocalizedString _mailHintRecordSuffix;
+
+        [Tooltip("O glifo do botão A no teclado e no mouse (GWGLIF: Enter).")]
+        [SerializeField] private LocalizedString _glyphAKeyboard;
+
+        [Tooltip("O glifo do botão A no gamepad (GWGLIF: A).")]
+        [SerializeField] private LocalizedString _glyphAPad;
+
         [Header("Pacote da Glass Co. e disco (C11)")]
         [Tooltip("O título do banner do pacote e do disco: Chegou o pacote (GWt c67db653).")]
         [SerializeField] private LocalizedString _parcelTitle;
@@ -452,6 +465,9 @@ namespace Glasswright.App.House
 
         /// <summary>O banner da casa (para os testes).</summary>
         internal BannerView Banner => _banner;
+
+        /// <summary>A legenda, o verbo e a dica no alto da tela (para os testes).</summary>
+        internal CaptionView Captions => _captions;
 
         internal ReadingAdvance Reading { get; private set; }
 
@@ -731,6 +747,7 @@ namespace Glasswright.App.House
                 if (OrderTitle(id) is { } title && title != id) windows.Add(title);
             var total = Format(_paymentTotal, banner.Total, windows.Count > 0 ? " \u00B7 " + string.Join(" \u00B7 ", windows) : "");
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _captions.ShowScreenHint(""); // HTML: b_ com Oe.bannerCb → Oe.hint("")
             _banner.Show(Text(banner.GalleryVoucher ? _galleryVoucherTitle : _paymentTitle), string.Join("\n", receipts),
                 total, Text(_paymentKeep), () => KeepPayment(desk));
         }
@@ -759,6 +776,7 @@ namespace Glasswright.App.House
                 text = names.Count > 0 ? Format(_packageLine, string.Join(", ", names)) + "\n<i>" + Text(_packageCaption) + "</i>" : "";
             }
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _captions.ShowScreenHint("");
             _banner.ShowText(Text(_parcelTitle), text, Text(_parcelKeep), () => KeepPayment(desk));
         }
 
@@ -775,6 +793,17 @@ namespace Glasswright.App.House
                 names.Add(name);
             }
             return names;
+        }
+
+        /// <summary>O texto da dica da mesa; as de {0} levam o glifo do botão A pelo último dispositivo (HTML: He("A")).</summary>
+        private string MailHintText(MailDeskHint hint)
+        {
+            var i = (int)hint;
+            if (hint == MailDeskHint.None || i >= _mailHints.Length || _mailHints[i] == null || _mailHints[i].IsEmpty) return "";
+            if (hint == MailDeskHint.RecordPullTheString) return Text(_mailHints[i]) + Text(_mailHintRecordSuffix);
+            if (hint == MailDeskHint.ThanksToTheWall || hint == MailDeskHint.PostcardToTheNotebook)
+                return Format(_mailHints[i], Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard));
+            return Text(_mailHints[i]);
         }
 
         private void KeepPayment(MailDeskSession desk)
@@ -1036,6 +1065,7 @@ namespace Glasswright.App.House
         {
             var desk = MailSession;
             var view = MailDeskView;
+            _captions.ShowScreenHint(_banner != null && _banner.Shown ? "" : MailHintText(desk.Hint));
             view.ShowPile(desk.PileSheets);
             var plan = desk.Step == MailDeskStep.Open && CurrentHasPlan(desk);
             if (!plan) _planZoom = false;
@@ -1071,6 +1101,7 @@ namespace Glasswright.App.House
 
         private void OnRoomChanged(string id)
         {
+            _captions.ShowScreenHint("");
             var room = _house.Show(id);
             _input.SetHotspots(room.Hotspots);
             RefreshMarker();

@@ -2873,6 +2873,74 @@ MonoBehaviour:
     m_Localized: Com os cumprimentos da casa. Agulha nova a cada face, e o disco dura uma vida.
     m_Metadata:
       m_Items: []
+  - m_Id: 7624174834974720
+    m_Localized: "Ainda h\xE1 correspond\xEAncia no monte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827264
+    m_Localized: Nada mais por hoje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827265
+    m_Localized: "Passe a esp\xE1tula pela aba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604480
+    m_Localized: Leia com calma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604481
+    m_Localized: Leia com calma. Para esta, falta vidro na estante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604482
+    m_Localized: "Uma carta de agradecimento \xB7 {0} prende na parede de mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604483
+    m_Localized: Um postal. Vire para ler.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604484
+    m_Localized: "O verso do postal \xB7 {0} guarda no caderno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604485
+    m_Localized: Puxe a ponta do barbante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604486
+    m_Localized: "Os xelins v\xE3o para a lata"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604487
+    m_Localized: 'Um pacote: puxe a ponta do barbante'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604488
+    m_Localized: Um pacote da Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604489
+    m_Localized: Um pacote chato, de Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604490
+    m_Localized: "Papel\xE3o, barbante e palha fina. O disco vai para o lugar dele e toca um pouco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604491
+    m_Localized: ': puxe a ponta do barbante'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604492
+    m_Localized: Enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604493
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

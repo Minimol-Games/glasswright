@@ -33,6 +33,7 @@ namespace Glasswright.UI.Hud
         private Label _text;
         private Label _hint;
         private Label _verb;
+        private Label _screenHint;
         private ReadingText _shown;
         private LocalizedString _shownBody;
         private LocalizedString _shownVerb;
@@ -43,6 +44,18 @@ namespace Glasswright.UI.Hud
         internal string CurrentHint => _hint != null && _hint.style.display != DisplayStyle.None ? _hint.text : null;
 
         internal string CurrentVerb => _verb?.text;
+
+        /// <summary>A dica no alto da tela que está à vista, ou null (para os testes).</summary>
+        internal string CurrentScreenHint =>
+            _screenHint != null && _screenHint.style.display != DisplayStyle.None ? _screenHint.text : null;
+
+        /// <summary>A dica no alto da tela; vazia some. HTML: Oe.hint (#hint).</summary>
+        public void ShowScreenHint(string text)
+        {
+            if (_screenHint == null) return;
+            _screenHint.text = text ?? "";
+            _screenHint.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
+        }
 
         public void Init(ReadingAdvance reading, SceneInputDriver input)
         {
@@ -58,6 +71,8 @@ namespace Glasswright.UI.Hud
             _text = root.Q<Label>("caption-text");
             _hint = root.Q<Label>("caption-hint");
             _verb = root.Q<Label>("verb");
+            _screenHint = root.Q<Label>("screen-hint");
+            ShowScreenHint("");
             Watch(_hintClick, ReadingHint.Click);
             Watch(_hintEnter, ReadingHint.Enter);
             Watch(_hintButtonA, ReadingHint.ButtonA);

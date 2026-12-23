@@ -296,5 +296,42 @@ namespace Glasswright.Core.Tests.House
             Assert.IsTrue(MailDesk.PaymentBannerFor(s, new MailItem { Kind = MailKind.Payment, OrderId = "G1" }).GalleryVoucher);
             Assert.IsNull(MailDesk.PaymentBannerFor(s, new MailItem { Kind = MailKind.Package }));
         }
+
+        [TestCase(MailKind.Ada, MailDeskHint.RunTheSpatula, MailDeskHint.ReadCalmly)]
+        [TestCase(MailKind.Letter, MailDeskHint.RunTheSpatula, MailDeskHint.ReadCalmly)]
+        [TestCase(MailKind.Thanks, MailDeskHint.RunTheSpatula, MailDeskHint.ThanksToTheWall)]
+        [TestCase(MailKind.Postcard, MailDeskHint.TurnThePostcard, MailDeskHint.PostcardToTheNotebook)]
+        [TestCase(MailKind.Payment, MailDeskHint.PullTheString, MailDeskHint.ShillingsToTheTin)]
+        [TestCase(MailKind.Package, MailDeskHint.PackagePullTheString, MailDeskHint.PackageFromGlassCo)]
+        [TestCase(MailKind.Record, MailDeskHint.RecordPullTheString, MailDeskHint.RecordCaption)]
+        public void Hint_FollowsTheItemAndTheStep(MailKind kind, MailDeskHint ready, MailDeskHint open)
+        {
+            // HTML: correio hint(n), n.sub 1 e 2.
+            var desk = new MailDeskSession(Game(new MailItem { Kind = kind, OrderId = "E01" }), C);
+            Assert.AreEqual(MailDeskHint.None, desk.Hint, "nada no centro ainda");
+            desk.Next();
+            Assert.AreEqual(ready, desk.Hint);
+            Assert.IsTrue(desk.Open());
+            Assert.AreEqual(open, desk.Hint);
+        }
+
+        [Test]
+        public void Hint_AnOrderLetterShortOfGlass_SaysSo()
+        {
+            var s = Game(MailItem.Order("E01"));
+            var expected = GlassFlow.HasGlassFor(s, C, "E01") ? MailDeskHint.ReadCalmly : MailDeskHint.ReadCalmlyShortOfGlass;
+            Assert.AreEqual(expected, MailDesk.HintFor(s, C, MailDeskStep.Open, s.Mail[0]));
+            s.Glass.Stock = new Glasswright.Core.Glass.GlassAmounts();
+            Assert.AreEqual(MailDeskHint.ReadCalmlyShortOfGlass, MailDesk.HintFor(s, C, MailDeskStep.Open, s.Mail[0]));
+        }
+
+        [Test]
+        public void Hint_TheEmptyDesk_SaysWhetherThePileHasMore()
+        {
+            var s = Game();
+            Assert.AreEqual(MailDeskHint.NothingMoreToday, MailDesk.HintFor(s, C, MailDeskStep.Done, null));
+            s.Mail.Add(new MailItem { Kind = MailKind.Ada });
+            Assert.AreEqual(MailDeskHint.StillMailInThePile, MailDesk.HintFor(s, C, MailDeskStep.Done, null));
+        }
     }
 }

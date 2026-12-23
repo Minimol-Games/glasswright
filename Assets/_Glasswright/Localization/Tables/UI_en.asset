@@ -2873,6 +2873,74 @@ MonoBehaviour:
     m_Localized: With the compliments of the house. A new needle for each side, and the record lasts a lifetime.
     m_Metadata:
       m_Items: []
+  - m_Id: 7624174834974720
+    m_Localized: "There\u2019s still post in the pile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827264
+    m_Localized: Nothing more today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827265
+    m_Localized: Run the spatula under the flap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604480
+    m_Localized: Take your time reading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604481
+    m_Localized: "Take your time reading. For this one, there isn\u2019t enough glass on the rack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604482
+    m_Localized: "A thank-you letter \xB7 {0} pins it to the wall of memories"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604483
+    m_Localized: A postcard. Turn it over to read.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604484
+    m_Localized: "The back of the postcard \xB7 {0} keeps it in the notebook"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604485
+    m_Localized: Pull the end of the string
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604486
+    m_Localized: The shillings go into the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604487
+    m_Localized: 'A parcel: pull the end of the string'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604488
+    m_Localized: A parcel from the Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604489
+    m_Localized: A flat parcel, from London
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604490
+    m_Localized: Cardboard, string and fine straw. The record goes to its place and plays a little.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604491
+    m_Localized: ': pull the end of the string'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604492
+    m_Localized: Enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604493
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

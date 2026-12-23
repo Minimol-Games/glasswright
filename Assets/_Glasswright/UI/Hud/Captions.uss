@@ -6,6 +6,22 @@
     padding-bottom: 48px;
 }
 
+/* A dica no alto da tela (HTML: #hint, top 1,5em, pílula #2B1C11 a 92%, DM Sans 600 a clamp(15px,1,25vw,18px),
+   borda rgba(226,184,102,.45)). */
+.gw-screen-hint {
+    position: absolute;
+    top: 24px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+    font-size: 18px;
+    color: var(--gw-papel-claro);
+    background-color: rgba(43, 28, 17, 0.92);
+    border-color: rgba(226, 184, 102, 0.45);
+    border-width: 1px;
+    border-radius: 999px;
+    padding: 8px 19px;
+}
+
 .gw-verb {
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
     font-size: 22px;
