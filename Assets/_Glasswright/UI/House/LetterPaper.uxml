@@ -5,6 +5,15 @@
         <ui:VisualElement class="gw-carta-vinco gw-carta-vinco--2" picking-mode="Ignore" />
         <ui:VisualElement name="carta-margem" class="gw-carta-margem" picking-mode="Ignore" />
         <ui:Label name="carta-local" class="gw-carta-local" picking-mode="Ignore" />
+        <ui:VisualElement name="carta-selo" class="gw-carta-selo" picking-mode="Ignore">
+            <ui:Label text="1d" class="gw-carta-selo-valor" picking-mode="Ignore" />
+            <ui:Label text="ED. VII" class="gw-carta-selo-reino" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="carta-carimbo" class="gw-carta-carimbo" picking-mode="Ignore">
+            <ui:Label name="carta-carimbo-lugar" class="gw-carta-carimbo-linha" picking-mode="Ignore" />
+            <ui:Label name="carta-carimbo-hora" class="gw-carta-carimbo-linha" picking-mode="Ignore" />
+            <ui:Label name="carta-carimbo-data" class="gw-carta-carimbo-linha" picking-mode="Ignore" />
+        </ui:VisualElement>
         <ui:VisualElement name="carta-texto" class="gw-carta-texto" picking-mode="Ignore">
             <ui:Label name="carta-saudacao" class="gw-carta-saudacao" picking-mode="Ignore" />
             <ui:VisualElement name="carta-corpo" class="gw-carta-corpo" picking-mode="Ignore" />

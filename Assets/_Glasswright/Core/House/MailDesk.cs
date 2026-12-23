@@ -1,3 +1,4 @@
+using Glasswright.Core.Calendar;
 using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
@@ -105,5 +106,23 @@ namespace Glasswright.Core.House
         /// <summary>O preço na Glass Co. do que falta de uma família. HTML: NV.vidCusto({ [k]: falta }).</summary>
         public static int ShortfallCost(IGameContent c, string family, double squareMeters) =>
             GlassRules.Cost(new GlassAmounts().Set(family, squareMeters), c.FamilyPrices);
+
+        /// <summary>
+        /// A chave do carimbo da carta: a da Ada e as avulsas levam o "adaCarta", as outras o id da encomenda (sem
+        /// carimbo próprio, vale o de Merrowby). HTML: drawLetter → GWselo e GWcarimbos.
+        /// </summary>
+        public static string PostmarkKey(MailKind kind, string orderId) =>
+            kind == MailKind.Ada || kind == MailKind.Letter ? "adaCarta" : orderId;
+
+        /// <summary>
+        /// A data do carimbo, "AP 3 07": mês abreviado em inglês dos correios, dia e ano. HTML: GWcarimbo
+        /// ({ abril: "AP", maio: "MY", junho: "JN", julho: "JL" }).
+        /// </summary>
+        public static string PostmarkDate(int day)
+        {
+            var d = CalendarRules.DateOfDay(day);
+            var month = d.Month switch { 4 => "AP", 5 => "MY", 6 => "JN", 7 => "JL", _ => "AP" };
+            return month + " " + d.Day + " 07";
+        }
     }
 }

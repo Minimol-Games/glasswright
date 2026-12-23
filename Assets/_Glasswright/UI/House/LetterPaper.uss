@@ -235,3 +235,63 @@
     height: 64px;
     overflow: visible;
 }
+
+/* HTML: GWselo(c, 140, 8, false, …, 0,8): selo de 1d #B3402F de 56 × 68 em escala 0,8, picote #F5ECD6 e moldura
+   interna; "1d" em bold 24px e "ED. VII" em bold 8px (× 0,8). As bordas saem do código. */
+.gw-carta-selo {
+    position: absolute;
+    left: 140px;
+    top: 8px;
+    width: 44.8px;
+    height: 54.4px;
+    background-color: rgb(179, 64, 47);
+}
+
+.gw-carta-selo-valor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 13px;
+    margin: 0;
+    padding: 0;
+    font-size: 19.2px;
+    color: rgb(245, 236, 214);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-carta-selo-reino {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 39px;
+    margin: 0;
+    padding: 0;
+    font-size: 6.4px;
+    color: rgb(245, 236, 214);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: o carimbo em (x − 54·s, y + 36·s) = (96,8; 36,8), girado −0,12 rad, aros de raio 32 e 26,4 em
+   rgba(70,46,40,.72) de 2,5 px, e três linhas em bold 8,8px com as linhas de base em −6,4, 4,8 e 16. */
+.gw-carta-carimbo {
+    position: absolute;
+    left: 64.8px;
+    top: 4.8px;
+    width: 64px;
+    height: 64px;
+    rotate: -6.875deg;
+    padding-top: 18px;
+}
+
+.gw-carta-carimbo-linha {
+    margin: 0;
+    padding: 0;
+    height: 11.2px;
+    font-size: 8.8px;
+    color: rgba(70, 46, 40, 0.72);
+    -unity-text-align: upper-center;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}

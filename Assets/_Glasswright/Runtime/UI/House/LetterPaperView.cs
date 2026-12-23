@@ -34,6 +34,17 @@ namespace Glasswright.UI.House
         private static readonly Color CardDash = new Color(90 / 255f, 70 / 255f, 48 / 255f, 0.35f);
         private static readonly Color ClipWire = new Color(141 / 255f, 147 / 255f, 155 / 255f);
 
+        // HTML: GWselo, o picote #F5ECD6 e a moldura rgba(255,244,214,.7); o carimbo rgba(70,46,40,.72).
+        private static readonly Color StampPerforation = new Color(245 / 255f, 236 / 255f, 214 / 255f);
+        private static readonly Color StampFrame = new Color(1f, 244 / 255f, 214 / 255f, 0.7f);
+        private static readonly Color PostmarkInk = new Color(70 / 255f, 46 / 255f, 40 / 255f, 0.72f);
+        private const float StampScale = 0.8f;
+
+        // HTML: drawLetter, a fonte do local desce de 24 a 17 enquanto W − 44 − largura < W · 0,31.
+        private const int PlaceStart = 24;
+        private const int PlaceFloor = 17;
+        private const float PlaceMaxWidth = CanvasWidth - 44 - CanvasWidth * 0.31f;
+
         // Da linha de base ao topo da caixa do Label, para a Caveat a 47 px (medido no Editor).
         private const float SignatureAscent = 38;
 
@@ -62,6 +73,11 @@ namespace Glasswright.UI.House
         private Label _cardGlassNote;
         private VisualElement _cardColumns;
         private LetterCard _pendingCard;
+        private Label _postmarkPlace;
+        private Label _postmarkTime;
+        private Label _postmarkDate;
+        private string _pendingPostmark = "";
+        private int _placeSize = PlaceStart;
         private float _cardHeight;
         private string[] _paragraphs = new string[0];
         private MaterialPropertyBlock _block;
@@ -90,6 +106,12 @@ namespace Glasswright.UI.House
 
         /// <summary>Os textos da ficha na tela, para os testes: linhas, título, nota e cada coluna.</summary>
         public string CardText => _card == null || _pendingCard == null ? "" : string.Join("|", CardTexts());
+
+        /// <summary>As três linhas do carimbo, separadas por "|" (HTML: GWcarimbo dividido em " · ").</summary>
+        public string PostmarkText => _postmarkPlace == null ? "" : _postmarkPlace.text + "|" + _postmarkTime.text + "|" + _postmarkDate.text;
+
+        /// <summary>O corpo atual da fonte do local, depois de encolher para não entrar no selo.</summary>
+        public int PlaceSize => _placeSize;
 
         /// <summary>Os parágrafos do corpo, na ordem.</summary>
         public string[] Paragraphs => _paragraphs;
@@ -142,6 +164,14 @@ namespace Glasswright.UI.House
             _cardGlassTitle = root.Q<Label>("carta-ficha-vidro-titulo");
             _cardGlassNote = root.Q<Label>("carta-ficha-vidro-nota");
             _cardColumns = root.Q("carta-ficha-vidro-colunas");
+            _postmarkPlace = root.Q<Label>("carta-carimbo-lugar");
+            _postmarkTime = root.Q<Label>("carta-carimbo-hora");
+            _postmarkDate = root.Q<Label>("carta-carimbo-data");
+            var stamp = root.Q("carta-selo");
+            if (stamp != null) stamp.generateVisualContent += DrawStamp;
+            var postmark = root.Q("carta-carimbo");
+            if (postmark != null) postmark.generateVisualContent += DrawPostmark;
+            _place?.RegisterCallback<GeometryChangedEvent>(OnPlaceLayout);
             if (_card != null)
             {
                 _card.generateVisualContent += DrawCardRules;
@@ -157,6 +187,7 @@ namespace Glasswright.UI.House
         {
             _body?.UnregisterCallback<GeometryChangedEvent>(OnBodyLayout);
             _card?.UnregisterCallback<GeometryChangedEvent>(OnCardLayout);
+            _place?.UnregisterCallback<GeometryChangedEvent>(OnPlaceLayout);
         }
 
         private void OnDestroy()
@@ -175,8 +206,9 @@ namespace Glasswright.UI.House
         /// assinatura. HTML: drawLetter com L = mailLetter(it).
         /// </summary>
         public void Show(string place, string greeting, string body, string signature, bool thanks = false,
-            string time = "", LetterCard card = null)
+            string time = "", LetterCard card = null, string postmark = "")
         {
+            _pendingPostmark = postmark ?? "";
             _pendingCard = card;
             _pendingTime = time ?? "";
             _paragraphs = string.IsNullOrEmpty(body) ? new string[0] : body.Split('\n');
@@ -191,6 +223,9 @@ namespace Glasswright.UI.House
         {
             _paper.EnableInClassList("gw-carta--agradecimento", _thanks);
             _place.text = _pendingPlace;
+            _placeSize = PlaceStart;
+            _place.style.fontSize = PlaceStart;
+            FillPostmark();
             _greeting.text = _pendingGreeting;
             _greeting.style.display = _pendingGreeting.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _signature.text = _pendingSignature;
@@ -231,6 +266,87 @@ namespace Glasswright.UI.House
             }
             var floor = CanvasHeight - Mathf.Max(SignatureReserve, card + SignatureReserveOverCard);
             _signature.style.top = Mathf.Min(floor, bottom + SignatureGap) - SignatureAscent;
+        }
+
+        private void OnPlaceLayout(GeometryChangedEvent e)
+        {
+            if (_place.layout.width <= PlaceMaxWidth || _placeSize <= PlaceFloor) return;
+            _placeSize--;
+            _place.style.fontSize = _placeSize;
+        }
+
+        /// <summary>O carimbo em três linhas; o lugar perde o "-ON-SEA". HTML: GWselo, GWcarimbo(eid).split(" · ").</summary>
+        private void FillPostmark()
+        {
+            if (_postmarkPlace == null) return;
+            var parts = _pendingPostmark.Split(new[] { " \u00B7 " }, System.StringSplitOptions.None);
+            _postmarkPlace.text = parts.Length > 0 ? parts[0].Replace("-ON-SEA", "") : "";
+            _postmarkTime.text = parts.Length > 1 ? parts[1] : "";
+            _postmarkDate.text = parts.Length > 2 ? parts[2] : "";
+        }
+
+        // HTML: GWselo, picote [3, 4] de 3 px em (1,5; 1,5; 53; 65) e moldura de 1,5 px em (7; 7; 42; 54), × 0,8.
+        private static void DrawStamp(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            p.strokeColor = StampPerforation;
+            p.lineWidth = 3 * StampScale;
+            p.BeginPath();
+            Dashed(p, new Rect(1.5f, 1.5f, 53, 65), 3, 4);
+            p.Stroke();
+            p.strokeColor = StampFrame;
+            p.lineWidth = 1.5f * StampScale;
+            p.BeginPath();
+            var r = new Rect(7 * StampScale, 7 * StampScale, 42 * StampScale, 54 * StampScale);
+            p.MoveTo(r.min);
+            p.LineTo(new Vector2(r.xMax, r.yMin));
+            p.LineTo(r.max);
+            p.LineTo(new Vector2(r.xMin, r.yMax));
+            p.ClosePath();
+            p.Stroke();
+        }
+
+        // Um retângulo tracejado como o setLineDash do canvas, em coordenadas do selo antes da escala.
+        private static void Dashed(Painter2D p, Rect r, float on, float off)
+        {
+            var corners = new[] { r.min, new Vector2(r.xMax, r.yMin), r.max, new Vector2(r.xMin, r.yMax), r.min };
+            var phase = 0f;
+            for (var i = 0; i < 4; i++)
+            {
+                var a = corners[i] * StampScale;
+                var b = corners[i + 1] * StampScale;
+                var len = Vector2.Distance(a, b);
+                var dir = (b - a) / len;
+                var t = 0f;
+                while (t < len)
+                {
+                    var cycle = (on + off) * StampScale;
+                    var inDash = phase < on * StampScale;
+                    var step = Mathf.Min(len - t, inDash ? on * StampScale - phase : cycle - phase);
+                    if (inDash)
+                    {
+                        p.MoveTo(a + dir * t);
+                        p.LineTo(a + dir * (t + step));
+                    }
+                    t += step;
+                    phase = (phase + step) % cycle;
+                }
+            }
+        }
+
+        // HTML: c.arc(0, 0, 40·s) e c.arc(0, 0, 33·s), traço de 2,5 px.
+        private static void DrawPostmark(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            var c = new Vector2(32, 32);
+            p.strokeColor = PostmarkInk;
+            p.lineWidth = 2.5f;
+            foreach (var radius in new[] { 40 * StampScale, 33 * StampScale })
+            {
+                p.BeginPath();
+                p.Arc(c, radius, Angle.Degrees(0), Angle.Degrees(360));
+                p.Stroke();
+            }
         }
 
         // A ficha mede depois do corpo: quando a altura muda, o corpo volta a caber desde o começo.

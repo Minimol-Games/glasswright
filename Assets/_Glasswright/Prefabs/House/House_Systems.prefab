@@ -1268,6 +1268,57 @@ MonoBehaviour:
   - {r: 0.8509804, g: 0.6039216, b: 0.16862746, a: 1}
   - {r: 0.24705882, g: 0.5411765, b: 0.2901961, a: 1}
   - {r: 0.9098039, g: 0.89411765, b: 0.83137256, a: 1}
+  _postmarks:
+  - Key: merrowby
+    Text:
+      m_TableReference:
+        m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+      m_TableEntryReference:
+        m_KeyId: 26405010046976
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Key: E03
+    Text:
+      m_TableReference:
+        m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+      m_TableEntryReference:
+        m_KeyId: 26405093933056
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Key: E06
+    Text:
+      m_TableReference:
+        m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+      m_TableEntryReference:
+        m_KeyId: 26405093933057
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Key: E09
+    Text:
+      m_TableReference:
+        m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+      m_TableEntryReference:
+        m_KeyId: 26405093933058
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Key: adaCarta
+    Text:
+      m_TableReference:
+        m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+      m_TableEntryReference:
+        m_KeyId: 26405093933059
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _looseLetters:
   - LetterId: hale
     Place:
