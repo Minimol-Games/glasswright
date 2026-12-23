@@ -578,6 +578,78 @@ MonoBehaviour:
     m_Localized: "Aqu\xED van {0} chelines, de la colecta del domingo. Cada familia puso lo que pudo, y nadie qued\xF3 fuera. Irene"
     m_Metadata:
       m_Items: []
+  - m_Id: 64370595758080
+    m_Localized: Montones por color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032768
+    m_Localized: Montones por forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032769
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032770
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032771
+    m_Localized: "Pa\xF1o suave"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032772
+    m_Localized: "Ma\xF1ana en el Taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032773
+    m_Localized: Vals de las Siete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032774
+    m_Localized: "Los P\xE1jaros de la Ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032775
+    m_Localized: Nocturno en Re
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032776
+    m_Localized: Himno de la Tarde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421376
+    m_Localized: Obertura de Gala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421377
+    m_Localized: Barcarola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421378
+    m_Localized: Serenata del Muelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421379
+    m_Localized: Marcha del Quiosco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421380
+    m_Localized: "Canci\xF3n de Cuna"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421381
+    m_Localized: Polca del Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421382
+    m_Localized: Aria de la Noche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421383
+    m_Localized: Tormenta en el Canal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

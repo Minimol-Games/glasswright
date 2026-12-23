@@ -2845,6 +2845,34 @@ MonoBehaviour:
     m_Localized: '{0} chelines{1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 7619349296611328
+    m_Localized: "Lleg\xF3 el paquete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577792
+    m_Localized: Guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577793
+    m_Localized: "{0} \xB7 de la Merrowby Glass Co., para la repisa del taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577794
+    m_Localized: "Papel de estraza y cordel. El nudo es del se\xF1or Hale: sale con un solo tir\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577795
+    m_Localized: "{0} \xB7 del \xC1ngel Escribiente, de Londres, para la caja de discos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577796
+    m_Localized: "{0} \xB7 del \xC1ngel Escribiente, de Londres, para la caja de discos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349476966400
+    m_Localized: Con los saludos de la casa. Aguja nueva en cada cara, y el disco dura toda una vida.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

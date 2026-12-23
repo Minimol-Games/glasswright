@@ -132,14 +132,17 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(0, desk.PileSheets);
         }
 
-        [Test]
-        public void Keep_ABundleOnTheCentre_ReadsItAtOnce()
+        [TestCase(MailKind.Package)]
+        [TestCase(MailKind.Record)]
+        public void Bundle_APackageOrRecord_PullsTheStringBeforeItIsKept(MailKind kind)
         {
-            // Por enquanto o barbante não tem gesto: guardar lê direto (desvio da fatia, C11).
-            var s = Game(new MailItem { Kind = MailKind.Package });
+            // HTML: rt "Puxar o barbante" vale para pag, pres e disco; o banner "Guardar" faz o done1.
+            var s = Game(new MailItem { Kind = kind, Package = new List<string> { "L05" }, RecordIds = new List<string> { "padaria" } });
             var desk = new MailDeskSession(s, C);
             desk.Next();
 
+            Assert.IsNull(desk.Keep(), "o barbante vem antes");
+            Assert.IsTrue(desk.Open());
             Assert.IsNotNull(desk.Keep());
             Assert.AreEqual(MailDeskStep.Done, desk.Step);
         }

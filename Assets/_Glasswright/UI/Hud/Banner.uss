@@ -57,6 +57,11 @@
     display: none;
 }
 
+/* O pacote e o disco não têm moeda: o texto vai sozinho (HTML: pres ? `<span>${det}</span>`). */
+.gw-banner__moeda--oculta {
+    display: none;
+}
+
 /* HTML: .bs, Georgia a max(17px, 1,2em), tinta-2, centrado. */
 .gw-banner__valor {
     flex-direction: row;
@@ -72,8 +77,11 @@
 }
 
 .gw-banner__total {
+    max-width: 900px;
     margin: 0;
     padding: 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
     font-size: 19px;
     color: var(--gw-tinta-2);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");

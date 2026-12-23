@@ -14,6 +14,7 @@ namespace Glasswright.UI.Hud
     {
         private const string HiddenClass = "gw-banner-tela--oculto";
         private const string EmptyReceiptClass = "gw-banner__recibo--vazio";
+        private const string NoCoinClass = "gw-banner__moeda--oculta";
 
         // HTML: #banner, o papel #F1E6CC e o fio #B88A3A, sumindo nas pontas (0 → 14% → 86% → 100%).
         private static readonly Color Paper = new Color(241 / 255f, 230 / 255f, 204 / 255f);
@@ -28,6 +29,7 @@ namespace Glasswright.UI.Hud
         private Label _title;
         private Label _receipt;
         private Label _total;
+        private VisualElement _coin;
         private Button _button;
         private Action _onButton;
 
@@ -51,8 +53,8 @@ namespace Glasswright.UI.Hud
             _button = root.Q<Button>("banner-botao");
             var banner = root.Q("banner");
             if (banner != null) banner.generateVisualContent += DrawStrip;
-            var coin = root.Q("banner-moeda");
-            if (coin != null) coin.generateVisualContent += DrawCoin;
+            _coin = root.Q("banner-moeda");
+            if (_coin != null) _coin.generateVisualContent += DrawCoin;
             if (_button != null) _button.clicked += Press;
         }
 
@@ -62,13 +64,24 @@ namespace Glasswright.UI.Hud
         }
 
         /// <summary>Mostra o banner; o botão chama <paramref name="onButton"/> uma vez e fecha.</summary>
-        public void Show(string title, string receipt, string total, string button, Action onButton)
+        public void Show(string title, string receipt, string total, string button, Action onButton) =>
+            Show(title, receipt, total, button, onButton, true);
+
+        /// <summary>O banner sem moeda nem bilhete: só o título, um texto e o botão (o pacote e o disco).</summary>
+        public void ShowText(string title, string text, string button, Action onButton) =>
+            Show(title, null, text, button, onButton, false);
+
+        /// <summary>O texto abaixo do título: o total com a moeda ou o texto do pacote (para os testes).</summary>
+        public bool CoinShown => _coin != null && !_coin.ClassListContains(NoCoinClass);
+
+        private void Show(string title, string receipt, string total, string button, Action onButton, bool coin)
         {
             if (_screen == null) OnEnable();
             _title.text = title ?? "";
             _receipt.text = receipt ?? "";
             _receipt.EnableInClassList(EmptyReceiptClass, string.IsNullOrEmpty(receipt));
             _total.text = total ?? "";
+            _coin?.EnableInClassList(NoCoinClass, !coin);
             _button.text = button ?? "";
             _onButton = onButton;
             _screen.RemoveFromClassList(HiddenClass);
