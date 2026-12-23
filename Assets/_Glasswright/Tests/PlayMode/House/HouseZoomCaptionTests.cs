@@ -154,10 +154,10 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.State.Glass.Ordered = new GlassAmounts().Set("rb", 0.6).Set("az", 0.25);
             const string ada = " <i>“Nunca jogue fora um retalho. Com as sobras você refaz um desenho inteiro, e a Honor, "
                 + "lá em Bath, compra.”</i> — A.";
-            const string folder = " A pasta da galeria abre depois da primeira janela entregue.";
+            _boot.State.Orders["E01"] = OrderStage.Delivered; // antes da 1ª janela a estante só responde com legenda (q_)
 
             Assert.AreEqual("<b>Chegou vidro</b> · Estante de vidros, folhas em pé por cor · a caminho: Rubis 0,6 m² · "
-                + "Azuis 0,3 m²." + ada + folder, OpenWorkshopCaption("vidros"));
+                + "Azuis 0,3 m²." + ada, OpenWorkshopCaption("vidros"));
 
             _boot.House.Find(RoomIds.Workshop).Station("vidros").Activate();
             Assert.IsFalse(_boot.State.Glass.JustArrived, "o act apaga o novo");
@@ -354,5 +354,25 @@ namespace Glasswright.PlayMode.Tests.House
 
         private static string Title(string orderId) =>
             LocalizationSettings.StringDatabase.GetLocalizedString("UI", "order." + orderId + ".title");
+
+        [UnityTest]
+        public IEnumerator Blocked_GateTableAndReadMail_AnswerWithTheHtmlLine()
+        {
+            // HTML: q_ / Mw, antes de atravessar, abrir tela ou dar zoom.
+            yield return LoadScene("pt-BR");
+            Assert.AreEqual("Nada a buscar l\u00E1 fora por enquanto.", OpenYardCaption("portao"));
+
+            _boot.State.CurrentOrder = "E01";
+            _boot.State.Accepted = true;
+            Assert.AreEqual("Falta medir a janela, na <b>Padaria da Lucy</b>. Saia pela porta da rua e escolha o lugar no mapa.",
+                OpenWorkshopCaption("mesa"));
+
+            _boot.Navigation.Enter(RoomIds.Shop);
+            _boot.State.Day = 3; // sexta: "amanhã" vira "segunda" (NV.fds)
+            _boot.State.MailDone = true;
+            _boot.House.Find(RoomIds.Shop).Station("cor").Activate();
+            Assert.AreEqual("Sem cartas novas hoje. O carteiro volta segunda \u00E0s nove.", _boot.Reading.Active.Body.GetLocalizedString());
+            Assert.IsNull(_boot.Navigation.Screen, "a mesa do correio não abre");
+        }
     }
 }

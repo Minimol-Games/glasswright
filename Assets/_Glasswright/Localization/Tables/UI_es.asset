@@ -3009,6 +3009,42 @@ MonoBehaviour:
     m_Localized: Calentar la tetera
     m_Metadata:
       m_Items: []
+  - m_Id: 7642812119941120
+    m_Localized: Nada que buscar afuera por ahora.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656320
+    m_Localized: "Hoy no hay cartas nuevas. El cartero vuelve ma\xF1ana a las nueve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656321
+    m_Localized: "Ning\xFAn encargo aceptado todav\xEDa. Abre la <b>correspondencia</b>, en la tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656322
+    m_Localized: Falta medir la ventana, en <b>{0}</b>. Sal por la puerta de la calle y elige el lugar en el mapa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656323
+    m_Localized: "Mesa libre. Los paneles ya salieron de aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656324
+    m_Localized: "Se abre despu\xE9s de entregar la primera ventana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656325
+    m_Localized: "El caj\xF3n est\xE1 en el carro. La instalaci\xF3n es en <b>{0}</b>: sal por el <b>port\xF3n de la calle</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656326
+    m_Localized: "Caj\xF3n vac\xEDo. El encargo fue entregado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656327
+    m_Localized: "Caj\xF3n vac\xEDo. Los paneles vienen aqu\xED despu\xE9s de montados en la <b>mesa</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -226,6 +226,14 @@ namespace Glasswright.App.House
         [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
         [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
 
+        [Header("Estações que só respondem com legenda (C01–C03, HTML: q_ e Mw)")]
+        [Tooltip("Um texto por StationBlock, na ordem do enum a partir de NothingOutside: f21e1fe6, 19d98369, 03885f94, "
+            + "0a193a2f, 130f7dc5, 6a7e512f, 9a65dfef, dec5332a, b74bd37b. Os de {0} recebem o lugar da encomenda.")]
+        [SerializeField] private LocalizedString[] _blockTexts = new LocalizedString[0];
+
+        [Tooltip("O lugar de cada encomenda presencial (HTML: NV.lugar): E01, E02, E05.")]
+        [SerializeField] private MailNameText[] _placeNames = new MailNameText[0];
+
         [Header("Pílulas de controle e botão de voltar (A08, HTML: If → Z0, #back)")]
         [SerializeField] private HudControlsView _controls;
 
@@ -1221,6 +1229,26 @@ namespace Glasswright.App.House
         internal HudControlsView Controls => _controls;
 
         /// <summary>A estação do cômodo à vista está desligada (C01, C03; HTML: off() da estação).</summary>
+        private string BlockText(StationBlock block)
+        {
+            var i = (int)block - 1;
+            if (i < 0 || i >= _blockTexts.Length) return "";
+            if (block == StationBlock.MeasureFirst || block == StationBlock.CrateOnCart)
+                return Format(_blockTexts[i], PlaceName(State.CurrentOrder));
+            var text = Text(_blockTexts[i]);
+            // HTML: NV.fds, "amanhã" vira "segunda" na sexta.
+            return block == StationBlock.NoNewMail
+                ? WeekendWording.Apply(text, LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day)
+                : text;
+        }
+
+        private string PlaceName(string orderId)
+        {
+            foreach (var p in _placeNames)
+                if (p.Id == orderId) return Text(p.Name);
+            return "";
+        }
+
         private bool IsOff(Hotspot h)
         {
             if (State == null || Navigation == null || _house == null || _house.Current == null) return false;
@@ -1257,6 +1285,13 @@ namespace Glasswright.App.House
                 return;
             }
             if (TryPullSheet(h)) return;
+            // Estação que, por ora, só responde com legenda (HTML: Mw antes de atravessar, abrir tela ou dar zoom).
+            var block = StationBlocks.For(State, _content, Navigation.Current, _house.Current.StationId(h));
+            if (block != StationBlock.None)
+            {
+                ShowPlain(BlockText(block));
+                return;
+            }
             var door = h.GetComponent<RoomDoor>();
             if (door != null)
             {

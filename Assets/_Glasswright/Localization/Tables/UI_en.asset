@@ -3009,6 +3009,42 @@ MonoBehaviour:
     m_Localized: Warm the kettle
     m_Metadata:
       m_Items: []
+  - m_Id: 7642812119941120
+    m_Localized: Nothing to fetch outside for now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656320
+    m_Localized: No new letters today. The postman comes back tomorrow at nine.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656321
+    m_Localized: No commission accepted yet. Open the <b>post</b>, in the shop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656322
+    m_Localized: The window still needs measuring, at <b>{0}</b>. Go out the front door and choose the place on the map.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656323
+    m_Localized: Table free. The panels have already left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656324
+    m_Localized: Opens after the first window is delivered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656325
+    m_Localized: 'The crate is on the wagon. The fitting is at <b>{0}</b>: go out through the <b>street gate</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656326
+    m_Localized: Crate empty. The commission has been delivered.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656327
+    m_Localized: Crate empty. The panels come here once assembled on the <b>table</b>.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
