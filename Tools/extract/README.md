@@ -13,6 +13,7 @@ node extract-data.mjs     # dados do jogo rodando → Assets/_Glasswright/Data/H
 node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
 node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
 node extract-scene.mjs    # layout 3D dos cômodos da casa → Data/Html/scene/
+node extract-screens.mjs  # layout 3D das telas da casa (correspondência) → Data/Html/scene/
 node extract-golden.mjs   # valores dourados das funções reais → Tests/Golden/
 node extract-glass-colors.mjs  # cores do vidro da bancada (V3, Ci) → Tests/Golden/glass-colors.json
 node extract-bench-art.mjs     # padrões do vidro, juntas do chumbo e arte de referência da bancada
