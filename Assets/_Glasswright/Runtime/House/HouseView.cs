@@ -22,7 +22,15 @@ namespace Glasswright.House
         [Tooltip("Os cômodos da casa (instâncias dos prefabs Room_*), ligados na cena.")]
         [SerializeField] private Room[] _rooms = new Room[0];
 
+        [Tooltip("As telas 3D da casa (instâncias dos prefabs Screen_*), ligadas na cena.")]
+        [SerializeField] private HouseScreen[] _screens = new HouseScreen[0];
+
         public IReadOnlyList<Room> Rooms => _rooms;
+
+        public IReadOnlyList<HouseScreen> Screens => _screens;
+
+        /// <summary>A tela 3D à vista, ou null quando o que se vê é o cômodo.</summary>
+        public HouseScreen CurrentScreen { get; private set; }
 
         /// <summary>O cômodo à vista, ou null antes do primeiro <see cref="Show"/>.</summary>
         public Room Current { get; private set; }
@@ -95,6 +103,7 @@ namespace Glasswright.House
         {
             var anchor = room.CameraAnchor != null ? room.CameraAnchor : room.transform;
             _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+            _camera.orthographic = false;
             _camera.fieldOfView = room.FieldOfView;
         }
 
@@ -104,6 +113,7 @@ namespace Glasswright.House
             var room = Find(id) ?? throw new ArgumentException($"Cômodo sem prefab na cena: {id}", nameof(id));
             foreach (var r in _rooms)
                 if (r != null) r.gameObject.SetActive(r == room);
+            SetScreen(null);
 
             Zoomed = null;
             CutToRoom(room);
@@ -114,6 +124,40 @@ namespace Glasswright.House
                 room.Lighting.ApplyAmbient();
             }
             return room;
+        }
+
+        public HouseScreen FindScreen(string id)
+        {
+            foreach (var x in _screens)
+                if (x != null && x.Id == id) return x;
+            return null;
+        }
+
+        /// <summary>
+        /// Mostra a tela 3D no lugar do cômodo e corta a câmera para a vista de cima, ortográfica (HTML: camDef).
+        /// O cômodo fica desligado até <see cref="Show"/> voltar a ele.
+        /// </summary>
+        public HouseScreen ShowScreen(string id)
+        {
+            var screen = FindScreen(id) ?? throw new ArgumentException($"Tela sem prefab na cena: {id}", nameof(id));
+            foreach (var r in _rooms)
+                if (r != null) r.gameObject.SetActive(false);
+            Zoomed = null;
+            ShowMarker(null);
+            SetScreen(screen);
+            var anchor = screen.CameraAnchor;
+            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+            _camera.orthographic = true;
+            _camera.orthographicSize = screen.OrthographicSize;
+            screen.ApplyAmbient();
+            return screen;
+        }
+
+        private void SetScreen(HouseScreen screen)
+        {
+            foreach (var x in _screens)
+                if (x != null) x.gameObject.SetActive(x == screen);
+            CurrentScreen = screen;
         }
     }
 }

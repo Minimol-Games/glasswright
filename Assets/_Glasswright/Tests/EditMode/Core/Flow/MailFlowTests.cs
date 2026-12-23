@@ -140,5 +140,17 @@ namespace Glasswright.Core.Tests.Flow
             MailFlow.ReadNext(s, C);
             CollectionAssert.Contains(s.Notes, "postal");
         }
+
+        [Test]
+        public void Finish_EmptyDesk_MarksTheMailDone()
+        {
+            // HTML: correio n.finish → de.mailDone = !0.
+            var s = Game();
+            s.MailDone = false;
+
+            MailFlow.Finish(s);
+
+            Assert.IsTrue(s.MailDone);
+        }
     }
 }

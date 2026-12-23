@@ -1,0 +1,42 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+
+namespace Glasswright.House
+{
+    /// <summary>
+    /// Uma tela 3D da casa (correspondência, mapa…): um cenário próprio com câmera ortográfica vista de cima e luz
+    /// própria, mostrado no lugar do cômodo. HTML: ln(id, { camDef: { ortho, pos, tgt, up }, build }).
+    /// </summary>
+    public sealed class HouseScreen : MonoBehaviour
+    {
+        [Tooltip("Id da tela, o mesmo do HTML (correio…).")]
+        [SerializeField] private string _id;
+
+        [Tooltip("Pose da câmera (HTML: camDef.pos olhando para camDef.tgt, com camDef.up).")]
+        [SerializeField] private Transform _cameraAnchor;
+
+        [Tooltip("Metade da altura vista, em metros (HTML: camDef.ortho / 2).")]
+        [SerializeField] private float _orthographicSize = 0.525f;
+
+        [Tooltip("Luz hemisférica da tela: cor do céu × intensidade (HTML: HemisphereLight).")]
+        [SerializeField] private Color _ambientSky = Color.white;
+
+        [Tooltip("Luz hemisférica da tela: cor do chão × intensidade.")]
+        [SerializeField] private Color _ambientGround = Color.gray;
+
+        public string Id => _id;
+
+        public Transform CameraAnchor => _cameraAnchor != null ? _cameraAnchor : transform;
+
+        public float OrthographicSize => _orthographicSize;
+
+        /// <summary>Põe a luz ambiente da tela (trilight, como os cômodos).</summary>
+        public void ApplyAmbient()
+        {
+            RenderSettings.ambientMode = AmbientMode.Trilight;
+            RenderSettings.ambientSkyColor = _ambientSky;
+            RenderSettings.ambientGroundColor = _ambientGround;
+            RenderSettings.ambientEquatorColor = Color.Lerp(_ambientSky, _ambientGround, 0.5f);
+        }
+    }
+}
