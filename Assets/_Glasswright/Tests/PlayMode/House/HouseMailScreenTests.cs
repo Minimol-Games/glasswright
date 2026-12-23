@@ -153,5 +153,33 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.escapeKey);
             Assert.IsNull(_boot.Navigation.Screen, "Esc volta à loja com cartas na mesa");
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_LucysOrderLetter_ShowsHerTextAndAccepts()
+        {
+            yield return LoadScene();
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.Order("E01"));
+            _boot.State.Orders["E01"] = OrderStage.Letter;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            desk.Letter.Activate();
+            yield return null;
+            yield return null;
+
+            var paper = desk.Paper.GetComponent<LetterPaperView>();
+            Assert.AreEqual("Merrowby-on-Sea, 3 de abril de 1907", paper.PlaceText, "HTML: GWf bd0d84a6 com a data curta");
+            StringAssert.StartsWith("Vitralista, aqui é a Lucy", paper.Paragraphs[0]);
+            Assert.AreEqual("— Lucy, da padaria da esquina", paper.SignatureText);
+            Assert.AreEqual("Aceitar a encomenda", desk.Paper.Verb.GetLocalizedString(), "HTML: carta.btnAceitar");
+
+            desk.Paper.Activate();
+            Assert.AreEqual(OrderStage.Accepted, _boot.State.Orders["E01"]);
+            var caption = _boot.Reading.Active;
+            Assert.IsNotNull(caption, "a legenda do aceite (HTML: n.done1(msg))");
+            StringAssert.StartsWith("Encomenda da <b>Lucy</b> aceita", caption.Body.GetLocalizedString());
+        }
     }
 }

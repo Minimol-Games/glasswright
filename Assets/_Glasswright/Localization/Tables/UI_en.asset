@@ -2689,6 +2689,46 @@ MonoBehaviour:
     m_Localized: "Ada\u2019s letter went into the <b>notebook</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 7563427677372416
+    m_Localized: Accept the commission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064192
+    m_Localized: Pin it to the board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064193
+    m_Localized: Put it on the wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064194
+    m_Localized: Merrowby-on-Sea, {0} 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064195
+    m_Localized: "<b>{0}</b>\u2019s commission accepted: the plan has the measurements. Just assemble it in the <b>workshop</b>, pack it and send it off."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064196
+    m_Localized: "<b>{0}</b>\u2019s commission accepted: it\u2019s in the <b>notebook</b> and pinned to the <b>commission board</b>. The first step is to measure the window."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064197
+    m_Localized: "Pinned to the <b>board</b>: there\u2019s already a commission in progress. This one waits its turn."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064198
+    m_Localized: ' The <b>Merrowby Glass Co.</b> is on the map: go out through the front door.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064199
+    m_Localized: The letter went into the <b>notebook</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064200
+    m_Localized: "<b>{0}</b>\u2019s letter pinned to the <b>wall of memories</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

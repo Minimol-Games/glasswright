@@ -2689,6 +2689,46 @@ MonoBehaviour:
     m_Localized: A carta da Ada foi para o <b>caderno</b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 7563427677372416
+    m_Localized: Aceitar a encomenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064192
+    m_Localized: Guardar no quadro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064193
+    m_Localized: Guardar na parede
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064194
+    m_Localized: Merrowby-on-Sea, {0} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064195
+    m_Localized: "Encomenda de <b>{0}</b> aceita: a planta traz as medidas. \xC9 s\xF3 montar na <b>oficina</b>, embalar e despachar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064196
+    m_Localized: "Encomenda da <b>{0}</b> aceita: est\xE1 no <b>caderno</b> e presa no <b>quadro de encomendas</b>. O primeiro passo \xE9 medir a janela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064197
+    m_Localized: "Guardada no <b>quadro</b>: j\xE1 h\xE1 uma encomenda em andamento. Esta espera a sua vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064198
+    m_Localized: ' A <b>Merrowby Glass Co.</b> fica no mapa: saia pela porta da rua.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064199
+    m_Localized: A carta foi para o <b>caderno</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7563427757064200
+    m_Localized: "Carta de <b>{0}</b> presa na <b>parede de mem\xF3rias</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

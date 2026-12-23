@@ -142,5 +142,36 @@ namespace Glasswright.Core.Tests.House
             Assert.IsNotNull(desk.Keep());
             Assert.AreEqual(MailDeskStep.Done, desk.Step);
         }
+
+        [Test]
+        public void Keep_TheAdaLetter_LeavesItsMessage()
+        {
+            var desk = new MailDeskSession(Game(new MailItem { Kind = MailKind.Ada }), C);
+            desk.Next();
+            Assert.AreEqual(MailKeepAction.ReadAndKeep, desk.CurrentKeep);
+            desk.Open();
+
+            desk.Keep();
+
+            Assert.AreEqual(MailKeptMessage.AdaInTheNotebook, desk.LastMessage);
+            Assert.AreEqual("", desk.LastOrderId ?? "");
+        }
+
+        [Test]
+        public void Keep_AnOrderLetter_AcceptsItAndKeepsTheOrderForTheMessage()
+        {
+            var s = Game(MailItem.Order("E01"));
+            s.Orders["E01"] = OrderStage.Letter;
+            var desk = new MailDeskSession(s, C);
+            desk.Next();
+            Assert.AreEqual(MailKeepAction.AcceptOrder, desk.CurrentKeep);
+            desk.Open();
+
+            desk.Keep();
+
+            Assert.AreEqual(MailKeptMessage.OrderAccepted, desk.LastMessage);
+            Assert.AreEqual("E01", desk.LastOrderId);
+            Assert.AreEqual(OrderStage.Accepted, s.Orders["E01"]);
+        }
     }
 }

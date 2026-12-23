@@ -34,6 +34,106 @@ MonoBehaviour:
     m_Localized: "Quando voc\xEA ler isto, j\xE1 estarei no navio a vapor das sete, a caminho da Fran\xE7a. N\xE3o se assuste: n\xE3o estou doente, s\xF3 velha. Meus olhos j\xE1 n\xE3o separam o azul-cobalto do azul-real, e vitralista que n\xE3o v\xEA o azul precisa saber a hora de passar a bancada.\nPasso para voc\xEA. A chave vai junto. A oficina ficou do jeito que deixei, com tudo coberto por len\xE7\xF3is: puxe um por um, que cada coisa tem o seu bilhete. Metade das janelas desta cidade saiu daquela mesa, e o vento do mar e as bolas dos meninos n\xE3o v\xE3o parar de quebr\xE1-las. Atenda quem bater \xE0 porta. O resto as suas m\xE3os lembram. Onde n\xE3o lembrarem, deixei bilhetes.\nEu vou ver de perto as ros\xE1ceas que s\xF3 conhe\xE7o de livro. Escrevo do caminho, prometo."
     m_Metadata:
       m_Items: []
+  - m_Id: 8448892633088
+    m_Localized: '{0}, {1} de 1907'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547648
+    m_Localized: "Vitralista, aqui \xE9 a Lucy, da padaria. O vento de ontem arrancou a janela da minha cozinha, acredita? Agora a farinha voa pela cozinha inteira e a luz da manh\xE3 entra sem cor nenhuma. Voc\xEA me faz uma nova? Quando vier, a chaleira j\xE1 vai estar no fogo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547649
+    m_Localized: Lucy, da padaria da esquina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547650
+    m_Localized: "Vitralista, sinto muito incomodar, mas a bola do Davy atravessou a janela da nossa sala. Ele mesmo escreveu o pedido de desculpas, que vai junto com esta carta. Eu guardei os vidros que sobraram, s\xF3 que est\xE3o sujos de tinta. Ser\xE1 que ainda servem? A Lucy, da padaria, anda dizendo para todo mundo que voc\xEA faz milagre com vidro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547651
+    m_Localized: "Fam\xEDlia Ellery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547652
+    m_Localized: "Prezada vitralista, a minha prima Ada me escreveu antes de embarcar. Contou que a oficina agora \xE9 sua, e que em Merrowby s\xF3 se fala da janela da padaria. A biblioteca da nossa escola tem um arco vazio desde o inc\xEAndio, e as meninas leem de costas para ele. Envio a planta do arquiteto, com todas as medidas. Pode mandar pelo trem, que aqui n\xF3s instalamos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547653
+    m_Localized: Agatha Penrose, diretora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547654
+    m_Localized: "Vitralista, quem escreve \xE9 a Irene, que cuida da capela. A nossa janela est\xE1 fechada com t\xE1buas desde o inverno, e a cidade juntou o que p\xF4de para pagar. Dizem que os seus vitrais j\xE1 viajam de trem, mas a luz que nos falta \xE9 aqui mesmo, antes da festa da colheita."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547655
+    m_Localized: Irene, zeladora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547656
+    m_Localized: "Respeit\xE1vel vitralista, permita que eu me apresente: sou Felix Arden, gerente do Hotel Belvedere. A casa reabre no ver\xE3o, e a bandeira sobre a nossa porta continua vazia. Em Brackenford s\xF3 se fala da sua coruja. Envio a planta com esta carta. Pe\xE7o que comece pela estrutura de chumbo, como manda a boa escola."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547657
+    m_Localized: Felix Arden, gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547658
+    m_Localized: "\xC0 oficina de vitrais de Merrowby: aqui somos os Treloar, do farol de Porthwenna. O \xF3culo do nosso farol quebrou com a maresia, e um h\xF3spede do Belvedere nos deu o seu endere\xE7o. A planta vai junto, feita pelo engenheiro do porto. Ele \xE9 redondo, feito um olho. A gente acha melhor come\xE7ar pelo centro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547659
+    m_Localized: "Fam\xEDlia Treloar, faroleiros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547660
+    m_Localized: "Boa tarde, vitralista. Meu pav\xE3o perdeu parte das penas; o resto ainda est\xE1 firme na moldura. Mando as pe\xE7as que achei no jardim e, junto, um presente para a sua bancada. O professor Thorne me garantiu que a coruja ficou id\xEAntica."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547661
+    m_Localized: Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547662
+    m_Localized: "Vitralista, a estufa ficou \xFAmida demais e o vitral das \xEDris se soltou. \xC9 todo em verdes, eu sei, dif\xEDcil de distinguir. Confio nos seus olhos. Fui ao Teatro Aurora s\xF3 para ver o leque. Fiquei para a pe\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547663
+    m_Localized: "Helen, do jardim bot\xE2nico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547664
+    m_Localized: "Vitralista! A padaria cresceu: agora tem vitrine, mesas e fila no s\xE1bado. S\xF3 a parte de cima da vitrine trincou. Desenhei bolos, porque \xE9 o que mais sai. A janela da cozinha continua pintando a farinha de cor todo dia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547665
+    m_Localized: Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547666
+    m_Localized: "\xC0 oficina de vitrais da cidade: da cozinha da Lucy ao \xF3culo do Tom, a cidade inteira fala do seu trabalho. A ros\xE1cea da catedral espera h\xE1 cem anos por m\xE3os firmes. O cabido aceita o seu pre\xE7o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547667
+    m_Localized: Cabido da catedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547668
+    m_Localized: "Boa tarde, vitralista! Voltei a pintar. O s\xF3t\xE3o da mans\xE3o virou ateli\xEA, mas a claraboia \xE9 de vidro comum e a luz chega cinza. Faria uma janela de cores para mim? Foi a ros\xE1cea que me deu coragem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547669
+    m_Localized: Cecily Ashworth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547670
+    m_Localized: "\xC0 oficina de vitrais da cidade: a esta\xE7\xE3o vai reabrir depois de trinta anos, e o primeiro trem chega na primavera. O vitral do sagu\xE3o est\xE1 coberto de fuligem e falta metade. Queremos que quem desembarca veja logo o que voc\xEA fez pela cidade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8448955547671
+    m_Localized: "Cabido da catedral, agora tamb\xE9m da esta\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

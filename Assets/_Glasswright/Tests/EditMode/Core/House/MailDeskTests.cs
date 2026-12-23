@@ -1,4 +1,7 @@
+using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
 using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.House
@@ -6,6 +9,8 @@ namespace Glasswright.Core.Tests.House
     /// <summary>
     /// C11 · a pilha de cartas no canto da mesa do correio: até 4 folhas, sem contar a que está no centro.
     /// HTML: correio n.refreshPile (rest = max(0, de.mail.length − (n.sub > 0 ? 1 : 0)); pile[q].visible = q &lt; rest).
+    /// O botão da carta aberta e a mensagem depois de guardá-la dependem do tipo e da encomenda em curso.
+    /// HTML: correio rt verb (carta.btnAceitar, carta.btnGuardar, "Guardar na parede", "Ler e guardar") e o tap.
     /// </summary>
     public sealed class MailDeskTests
     {
@@ -20,6 +25,104 @@ namespace Glasswright.Core.Tests.House
         public void PileSheets_MailCount_ShowsAtMostFourWithoutTheOpenLetter(int mail, bool letterOut, int expected)
         {
             Assert.AreEqual(expected, MailDesk.PileSheets(mail, letterOut));
+        }
+
+        private static HtmlContent C => HtmlContent.Instance;
+
+        private static GameState Game()
+        {
+            var s = NewGameFactory.Create(C);
+            s.Mail.Clear();
+            return s;
+        }
+
+        private static GameState WithOrderInProduction(string orderId)
+        {
+            var s = Game();
+            s.Orders[orderId] = OrderStage.Accepted;
+            s.CurrentOrder = orderId;
+            return s;
+        }
+
+        [TestCase(MailKind.Ada, MailKeepAction.ReadAndKeep)]
+        [TestCase(MailKind.Letter, MailKeepAction.ReadAndKeep)]
+        [TestCase(MailKind.Thanks, MailKeepAction.PutOnTheWall)]
+        [TestCase(MailKind.Order, MailKeepAction.AcceptOrder)]
+        public void KeepAction_NothingInProduction_IsTheHtmlVerb(MailKind kind, MailKeepAction expected)
+        {
+            var item = new MailItem { Kind = kind, OrderId = kind == MailKind.Order ? "E01" : null };
+
+            Assert.AreEqual(expected, MailDesk.KeepAction(Game(), item));
+        }
+
+        [Test]
+        public void KeepAction_OrderWithAnotherInProduction_GuardsIt()
+        {
+            // HTML: !NV.curAtiva() ? carta.btnAceitar : carta.btnGuardar.
+            Assert.AreEqual(MailKeepAction.GuardOrder, MailDesk.KeepAction(WithOrderInProduction("E01"), MailItem.Order("E02")));
+        }
+
+        [Test]
+        public void KeptMessage_Ada_GoesToTheNotebook()
+        {
+            Assert.AreEqual(MailKeptMessage.AdaInTheNotebook, MailDesk.KeptMessage(Game(), C, new MailItem { Kind = MailKind.Ada }));
+        }
+
+        [Test]
+        public void KeptMessage_LooseLetter_GoesToTheNotebook()
+        {
+            Assert.AreEqual(MailKeptMessage.LetterInTheNotebook, MailDesk.KeptMessage(Game(), C, MailItem.LetterFrom("ada2")));
+        }
+
+        [Test]
+        public void KeptMessage_Thanks_GoesOnTheWall()
+        {
+            var item = new MailItem { Kind = MailKind.Thanks, OrderId = "E01" };
+
+            Assert.AreEqual(MailKeptMessage.ThanksOnTheWall, MailDesk.KeptMessage(Game(), C, item));
+        }
+
+        [Test]
+        public void KeptMessage_OrderInTown_IsAcceptedAndMeasuredFirst()
+        {
+            // HTML: GWf 7a13a12f, "o primeiro passo é medir a janela".
+            Assert.AreEqual(MailKeptMessage.OrderAccepted, MailDesk.KeptMessage(Game(), C, MailItem.Order("E01")));
+        }
+
+        [Test]
+        public void KeptMessage_OrderByPost_IsAcceptedWithThePlan()
+        {
+            // HTML: NV.postal → GWf 25f50fdc, "a planta traz as medidas".
+            Assert.IsFalse(C.IsCityOrder("E03"));
+            Assert.AreEqual(MailKeptMessage.OrderAcceptedByPost, MailDesk.KeptMessage(Game(), C, MailItem.Order("E03")));
+        }
+
+        [Test]
+        public void KeptMessage_OrderWithAnotherInProductionAndGlass_IsGuarded()
+        {
+            var s = WithOrderInProduction("E01");
+            s.GlassMode = GlassMode.Off;
+
+            Assert.AreEqual(MailKeptMessage.OrderGuarded, MailDesk.KeptMessage(s, C, MailItem.Order("E02")));
+        }
+
+        [Test]
+        public void KeptMessage_OrderWithAnotherInProductionShortOfGlass_SaysWhatIsMissing()
+        {
+            // HTML: NV.vidOk falso → quadro.guardada (b84873f1) com a lista e a Glass Co. no mapa (fe19a097).
+            var s = WithOrderInProduction("E01");
+            s.GlassMode = GlassMode.On;
+            GlassFlow.Init(s, C);
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+
+            Assert.AreEqual(MailKeptMessage.OrderGuardedShortOfGlass, MailDesk.KeptMessage(s, C, MailItem.Order("E02")));
+        }
+
+        [Test]
+        public void KeptMessage_TheOrderInProductionItself_IsAccepted()
+        {
+            // HTML: a guarda pede de.cur !== it.eid.
+            Assert.AreEqual(MailKeptMessage.OrderAccepted, MailDesk.KeptMessage(WithOrderInProduction("E01"), C, MailItem.Order("E01")));
         }
     }
 }
