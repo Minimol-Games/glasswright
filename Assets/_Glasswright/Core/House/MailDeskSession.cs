@@ -94,7 +94,9 @@ namespace Glasswright.Core.House
             return item;
         }
 
-        // A carta abre com a espátula e o postal se vira; o maço ainda não tem gesto (fatia do C11).
-        private static bool Opens(MailDeskObject? o) => o == MailDeskObject.Letter || o == MailDeskObject.Postcard;
+        // A carta abre com a espátula, o postal se vira e o maço de pagamento solta o barbante; o pacote e o disco
+        // ainda são lidos direto (fatia do C11).
+        private bool Opens(MailDeskObject? o) => o == MailDeskObject.Letter || o == MailDeskObject.Postcard
+            || o == MailDeskObject.Bundle && Current?.Kind == MailKind.Payment;
     }
 }

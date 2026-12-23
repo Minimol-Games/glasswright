@@ -2825,6 +2825,26 @@ MonoBehaviour:
     m_Localized: 'Postal: medio penique.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7614320053485568
+    m_Localized: Tirar del cordel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395072
+    m_Localized: Una nota junto con las monedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395073
+    m_Localized: "Giro postal \xB7 Galer\xEDa Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395074
+    m_Localized: Guardar en la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395075
+    m_Localized: '{0} chelines{1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

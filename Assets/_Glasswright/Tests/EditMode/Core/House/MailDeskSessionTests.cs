@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -258,6 +259,39 @@ namespace Glasswright.Core.Tests.House
             var s = Game();
             s.PlayStyle = style;
             Assert.AreEqual(gifts, MailDesk.PostcardMentionsGifts(s));
+        }
+
+        [Test]
+        public void PaymentBundle_PullsTheStringBeforeTheCoinsGoToTheTin()
+        {
+            // HTML: rt "Puxar o barbante" (n.sub 1 → 2,5, Oe.banner) e "Guardar na lata" (de.coins += pd.total, done1).
+            var s = Game(new MailItem { Kind = MailKind.Payment, OrderId = "E01" });
+            s.Pending.Add(new PendingPayment { OrderId = "E01", Total = 85, Mailed = true });
+            var desk = new MailDeskSession(s, C);
+            desk.Next();
+
+            Assert.IsNull(desk.Keep(), "o barbante vem antes");
+            Assert.IsTrue(desk.Open());
+            Assert.AreEqual(0, s.Coins);
+            Assert.IsNotNull(desk.Keep());
+            Assert.AreEqual(85, s.Coins);
+        }
+
+        [Test]
+        public void PaymentBannerFor_SumsThePaidOrders_AndOnlyTheClientsHaveANote()
+        {
+            var s = Game();
+            s.Pending.Add(new PendingPayment { OrderId = "E01", Total = 85 });
+            s.Pending.Add(new PendingPayment { OrderId = "G1", Total = 180, Gallery = true });
+            s.Pending.Add(new PendingPayment { OrderId = "E02", Total = 120 });
+            var b = MailDesk.PaymentBannerFor(s, new MailItem { Kind = MailKind.Payment, OrderIds = new List<string> { "E01", "G1" } });
+
+            Assert.AreEqual(265, b.Total);
+            CollectionAssert.AreEqual(new[] { "E01", "G1" }, b.OrderIds);
+            CollectionAssert.AreEqual(new[] { new KeyValuePair<string, int>("E01", 85) }, b.Receipts);
+            Assert.IsFalse(b.GalleryVoucher);
+            Assert.IsTrue(MailDesk.PaymentBannerFor(s, new MailItem { Kind = MailKind.Payment, OrderId = "G1" }).GalleryVoucher);
+            Assert.IsNull(MailDesk.PaymentBannerFor(s, new MailItem { Kind = MailKind.Package }));
         }
     }
 }

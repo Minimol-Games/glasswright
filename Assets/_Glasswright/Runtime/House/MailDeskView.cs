@@ -15,7 +15,7 @@ namespace Glasswright.House
         [Tooltip("As folhas da pilha, de baixo para cima (HTML: n.pile, 4 folhas).")]
         [SerializeField] private GameObject[] _pile = new GameObject[0];
 
-        [Tooltip("A carta fechada no centro, com o lacre (HTML: l). Também leva o maço até ele ter objeto.")]
+        [Tooltip("A carta fechada no centro, com o lacre (HTML: l).")]
         [SerializeField] private Hotspot _letter;
 
         [Tooltip("A carta aberta na mesa (HTML: k, 0,42 × 0,57 m), com o papel desenhado.")]
@@ -54,6 +54,15 @@ namespace Glasswright.House
 
         [Tooltip("Meia altura vista na planta (HTML: camDef.ortho / 2 / zoom 3).")]
         [SerializeField] private float _planSize = 0.175f;
+
+        [Header("Maço (HTML: g, 0,26 × 0,012 × 0,17 m, com o barbante M e a ponta _)")]
+        [Tooltip("O maço amarrado com barbante: pagamento, pacote de ferramentas ou disco.")]
+        [SerializeField] private Hotspot _bundle;
+
+        [Tooltip("Puxar o barbante (GWt 941a8af3).")]
+        [SerializeField] private LocalizedString _pullVerb;
+
+        public Hotspot Bundle => _bundle;
 
         [Header("Postal (HTML: S, 0,24 × 0,15 m)")]
         [Tooltip("O postal da Ada no centro: a frente para cima; virado (180° em x) mostra o verso.")]
@@ -127,7 +136,15 @@ namespace Glasswright.House
                 _postcard.transform.localEulerAngles = new Vector3(PostcardTurned ? 180 : 0, 0, 0);
                 _postcard.SetVerb(PostcardTurned ? _keepPostcardVerb : _flipVerb);
             }
-            if (postcard) step = MailDeskStep.Done; // com o postal, a carta, o papel e os anexos saem da mesa
+            // O maço fica na mesa até o banner fechar (HTML: g some no done1).
+            var bundle = item == MailDeskObject.Bundle && step != MailDeskStep.Done;
+            if (_bundle != null)
+            {
+                _bundle.gameObject.SetActive(bundle);
+                _bundle.SetVerb(_pullVerb);
+            }
+            // Com o postal ou o maço, a carta, o papel e os anexos saem da mesa.
+            if (postcard || bundle) step = MailDeskStep.Done;
             if (_paper != null && keep is { } k)
                 _paper.SetVerb(k switch
                 {

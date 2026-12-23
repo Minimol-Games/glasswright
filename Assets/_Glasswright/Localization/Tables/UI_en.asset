@@ -2825,6 +2825,26 @@ MonoBehaviour:
     m_Localized: 'Postcard: halfpenny.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7614320053485568
+    m_Localized: Pull the string
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395072
+    m_Localized: A note along with the coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395073
+    m_Localized: "Postal order \xB7 Pembroke Gallery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395074
+    m_Localized: Put it in the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395075
+    m_Localized: '{0} shillings{1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

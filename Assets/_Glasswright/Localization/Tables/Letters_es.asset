@@ -554,6 +554,30 @@ MonoBehaviour:
     m_Localized: "PARIS \xB7 D\xC9PART \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 59341386186752
+    m_Localized: "Para la vitralista: {0} chelines, que cont\xE9 dos veces, con la mano llena de harina. El bollo dulce va aparte de la cuenta, \xBFeh? Lucy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518400
+    m_Localized: "Por la ventana de la sala van {0} chelines. Quince son por los vidrios que salvaste de la pintura. Davy insisti\xF3 en llevar \xE9l mismo el sobre, y pide perd\xF3n una vez m\xE1s. Se\xF1ora Ellery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518401
+    m_Localized: "Le env\xEDo un giro postal de {0} chelines, que puede cobrar en el correo de Merrowby. Ada eligi\xF3 bien. Con aprecio, Agatha Penrose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518402
+    m_Localized: Adjunto un cheque de {0} chelines, de la cuenta del Hotel Belvedere, con el sincero agradecimiento de la casa. Felix Arden, gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518403
+    m_Localized: "Le mandamos un giro postal de {0} chelines. El dinero sali\xF3 de la lata del faro, moneda a moneda. Los Treloar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518404
+    m_Localized: "Aqu\xED van {0} chelines, de la colecta del domingo. Cada familia puso lo que pudo, y nadie qued\xF3 fuera. Irene"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

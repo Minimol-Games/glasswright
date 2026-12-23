@@ -554,6 +554,30 @@ MonoBehaviour:
     m_Localized: "PARIS \xB7 D\xC9PART \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 59341386186752
+    m_Localized: "Para a vitralista: {0} xelins, que eu contei duas vezes, com a m\xE3o cheia de farinha. O p\xE3o doce vai por fora da conta, viu? Lucy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518400
+    m_Localized: "Pela janela da sala, seguem {0} xelins. Quinze deles s\xE3o pelos vidros que voc\xEA salvou da tinta. O Davy fez quest\xE3o de levar o envelope ele mesmo, e pede desculpas mais uma vez. Sra. Ellery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518401
+    m_Localized: "Envio um vale postal de {0} xelins, que voc\xEA pode trocar no correio de Merrowby. A Ada escolheu bem. Com estima, Agatha Penrose"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518402
+    m_Localized: Envio em anexo um cheque de {0} xelins, da conta do Hotel Belvedere, com os sinceros agradecimentos da casa. Felix Arden, gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518403
+    m_Localized: Mandamos um vale postal de {0} xelins. O dinheiro saiu da lata do farol, moeda por moeda. Os Treloar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 59341436518404
+    m_Localized: "Seguem {0} xelins, da coleta de domingo. Cada fam\xEDlia p\xF4s o que p\xF4de, e ningu\xE9m ficou de fora. Irene"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

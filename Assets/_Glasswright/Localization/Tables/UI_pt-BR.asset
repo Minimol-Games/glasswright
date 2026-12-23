@@ -2825,6 +2825,26 @@ MonoBehaviour:
     m_Localized: "Cart\xE3o-postal: meio penny."
     m_Metadata:
       m_Items: []
+  - m_Id: 7614320053485568
+    m_Localized: Puxar o barbante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395072
+    m_Localized: Um bilhete junto com as moedas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395073
+    m_Localized: "Vale postal \xB7 Galeria Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395074
+    m_Localized: Guardar na lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7614320267395075
+    m_Localized: '{0} xelins{1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
