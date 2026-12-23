@@ -1,0 +1,86 @@
+/* As pílulas de controle e o botão de voltar da casa (HTML: #pills, .pill, #back, .k). */
+.gw-pills {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    flex-direction: row;
+}
+
+.gw-pill,
+.gw-back {
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(43, 28, 17, 0.92);
+    border-color: rgba(226, 184, 102, 0.45);
+    border-width: 1px;
+    border-radius: 999px;
+    color: var(--gw-papel-claro);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+    font-size: 18px;
+    padding: 7px 17px;
+    margin-left: 10px;
+}
+
+.gw-pill--click,
+.gw-back {
+    cursor: link;
+}
+
+.gw-pill__text {
+    padding: 0;
+    margin: 0 0 0 4px;
+}
+
+.gw-key {
+    min-width: 26px;
+    height: 24px;
+    padding: 0 7px;
+    margin: 0 3px;
+    border-width: 1.5px;
+    border-color: var(--gw-papel-claro);
+    border-radius: 5px;
+    font-size: 13px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+}
+
+.gw-key--pad {
+    min-width: 24px;
+    padding: 0;
+    border-radius: 12px;
+}
+
+.gw-key--wide {
+    padding: 0 6px;
+}
+
+.gw-key--a {
+    background-color: var(--gw-latao);
+    border-color: var(--gw-latao);
+    color: var(--gw-tinta);
+}
+
+.gw-back {
+    position: absolute;
+    left: 25px;
+    top: 23px;
+    display: none;
+    margin-left: 0;
+    padding: 7px 17px 7px 11px;
+}
+
+.gw-back__icon {
+    width: 23px;
+    height: 27px;
+    margin-right: 6px;
+}
+
+.gw-back__key {
+    flex-direction: row;
+}
+
+.gw-back__text {
+    padding: 0;
+    margin: 0 0 0 4px;
+}

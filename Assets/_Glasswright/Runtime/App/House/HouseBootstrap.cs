@@ -226,6 +226,42 @@ namespace Glasswright.App.House
         [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
         [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
 
+        [Header("Pílulas de controle e botão de voltar (A08, HTML: If → Z0, #back)")]
+        [SerializeField] private HudControlsView _controls;
+
+        [Tooltip("O nome de cada cômodo, para a pílula e o botão de voltar (HTML: Ih).")]
+        [SerializeField] private MailNameText[] _roomNames = new MailNameText[0];
+
+        [Tooltip("\"{0}{1} Cômodos\" (GWf ad2d9d86); os glifos vão nas teclas da pílula.")]
+        [SerializeField] private LocalizedString _pillRooms;
+
+        [Tooltip("\"{0} Voltar\" de perto (GWf f67b8c65).")]
+        [SerializeField] private LocalizedString _pillBack;
+
+        [Tooltip("\"{0} Carinho\" nas estações de fazer carinho (GWf 6b1010bc).")]
+        [SerializeField] private LocalizedString _pillPet;
+
+        [Tooltip("\"Voltar\" do botão de voltar de perto (GWt 6da1db5a).")]
+        [SerializeField] private LocalizedString _backButton;
+
+        [Tooltip("A ação da lata: \"Chacoalhar\" (GWt c14b814b).")]
+        [SerializeField] private LocalizedString _actShake;
+
+        [Tooltip("A ação do retrato: \"Virar o retrato\" (GWt 5da8c73e).")]
+        [SerializeField] private LocalizedString _actTurnPhoto;
+
+        [Tooltip("A ação do retrato virado: \"Desvirar o retrato\" (GWt 6cffa40f).")]
+        [SerializeField] private LocalizedString _actTurnPhotoBack;
+
+        [Tooltip("A ação do quadro: \"Aceitar a encomenda\" (carta.btnAceitar, GWt 901e43b2).")]
+        [SerializeField] private LocalizedString _actAccept;
+
+        [Tooltip("A ação da estante de vidro: \"Ver o registro da estante\" (NV.t6EstLabel, GWt 02bafc96).")]
+        [SerializeField] private LocalizedString _actRack;
+
+        [Tooltip("O carinho no gato: \"Rrrrr… pequeno prazer, sem recompensa.\" (j_, GWt 62f19ffe).")]
+        [SerializeField] private LocalizedString _catPet;
+
         [Header("Dica da mesa do correio (C11, HTML: correio hint(n))")]
         [Tooltip("Uma por MailDeskHint, na ordem do enum (None fica vazio). As de {0} recebem o glifo do botão A.")]
         [SerializeField] private LocalizedString[] _mailHints = new LocalizedString[0];
@@ -533,6 +569,7 @@ namespace Glasswright.App.House
 
         private void Update()
         {
+            SyncControls();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
@@ -1100,6 +1137,82 @@ namespace Glasswright.App.House
             }
         }
 
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept) _controlsKey;
+        private readonly List<HudPill> _pills = new List<HudPill>();
+        private static readonly string[] KeyA = { "A" };
+        private static readonly string[] KeyB = { "B" };
+        private static readonly string[] KeysRooms = { "LB", "RB" };
+
+        /// <summary>
+        /// As pílulas de controle e o botão de voltar, refeitos só quando o que mostram muda (HTML: If). No cômodo: A com o
+        /// verbo da estação em foco, LB/RB com mais de um cômodo visitado e B com o cômodo anterior; de perto: A com a ação
+        /// (ou o carinho) e B para voltar. Nas telas 3D somem (If só na cena "A").
+        /// </summary>
+        private void SyncControls()
+        {
+            if (_controls == null || Navigation == null) return;
+            var zoomed = _house.Zoomed;
+            var photo = zoomed != null ? zoomed.GetComponent<PhotoView>() : null;
+            var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
+            var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
+                Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept);
+            if (key.Equals(_controlsKey)) return;
+            _controlsKey = key;
+            var pad = key.Item5;
+            _pills.Clear();
+            if (Navigation.Screen != null)
+            {
+                _controls.Hide();
+                return;
+            }
+            var backTarget = Navigation.BackTarget;
+            if (zoomed != null)
+            {
+                var act = ActLabel(zoomed, photo, accept);
+                if (act != null) _pills.Add(new HudPill(KeyA, act, () => Act(zoomed)));
+                else if (IsPet(zoomed)) _pills.Add(new HudPill(KeyA, Format(_pillPet, "").Trim(), () => Act(zoomed)));
+                _pills.Add(new HudPill(KeyB, Format(_pillBack, "").Trim(), Unzoom));
+                _controls.Show(_pills, pad);
+                _controls.ShowBack(Text(_backButton), pad, Unzoom);
+                return;
+            }
+            var focus = _input.Focused;
+            if (focus != null && focus.Verb != null && !focus.Verb.IsEmpty)
+                _pills.Add(new HudPill(KeyA, focus.Verb.GetLocalizedString(), focus.Activate));
+            if (State.VisitedRooms.Count > 1) _pills.Add(new HudPill(KeysRooms, Format(_pillRooms, "", "").Trim(), null));
+            // Na loja o HTML mostra "Y Caderno"; o caderno (E07) ainda não existe no porte.
+            if (backTarget != null) _pills.Add(new HudPill(KeyB, RoomName(backTarget), GoBack));
+            _controls.Show(_pills, pad);
+            _controls.ShowBack(backTarget != null ? RoomName(backTarget) : null, pad, GoBack);
+        }
+
+        private string ZoomStation(Hotspot h) => _house.Current != null ? _house.Current.StationId(h) : null;
+
+        /// <summary>O rótulo da ação de perto (HTML: actLabel), só das estações que já têm a ação no porte.</summary>
+        private string ActLabel(Hotspot h, PhotoView photo, bool accept)
+        {
+            if (h.GetComponent<CoinTinView>() != null) return Text(_actShake);
+            if (photo != null) return Text(photo.Flipped ? _actTurnPhotoBack : _actTurnPhoto);
+            var id = ZoomStation(h);
+            if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
+            if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
+            return null;
+        }
+
+        /// <summary>As estações de fazer carinho (HTML: pet): o gato e a égua.</summary>
+        private bool IsPet(Hotspot h) =>
+            h.GetComponent<ShopCatView>() != null || (Navigation.Current == RoomIds.Yard && ZoomStation(h) == MareStation);
+
+        private string RoomName(string room)
+        {
+            foreach (var r in _roomNames)
+                if (r.Id == room) return Text(r.Name);
+            return room;
+        }
+
+        /// <summary>Os textos das pílulas à vista (para os testes).</summary>
+        internal HudControlsView Controls => _controls;
+
         /// <summary>A estação do cômodo à vista está desligada (C01, C03; HTML: off() da estação).</summary>
         private bool IsOff(Hotspot h)
         {
@@ -1190,6 +1303,7 @@ namespace Glasswright.App.House
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
+            else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet)); // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {

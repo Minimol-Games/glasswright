@@ -2941,6 +2941,66 @@ MonoBehaviour:
     m_Localized: A
     m_Metadata:
       m_Items: []
+  - m_Id: 7633801995780096
+    m_Localized: "{0}{1} C\xF4modos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471872
+    m_Localized: '{0} Voltar'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471873
+    m_Localized: '{0} Carinho'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471874
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471875
+    m_Localized: Chacoalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471876
+    m_Localized: Virar o retrato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471877
+    m_Localized: Desvirar o retrato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471878
+    m_Localized: Ver o registro da estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471879
+    m_Localized: "<b>Rrrrr\u2026</b> <i>pequeno prazer, sem recompensa.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471880
+    m_Localized: Esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471881
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471882
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471883
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471884
+    m_Localized: E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471885
+    m_Localized: RB
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -2941,6 +2941,66 @@ MonoBehaviour:
     m_Localized: A
     m_Metadata:
       m_Items: []
+  - m_Id: 7633801995780096
+    m_Localized: '{0}{1} Rooms'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471872
+    m_Localized: '{0} Back'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471873
+    m_Localized: '{0} Stroke'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471874
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471875
+    m_Localized: Shake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471876
+    m_Localized: Turn the portrait over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471877
+    m_Localized: Turn the portrait back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471878
+    m_Localized: See the rack ledger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471879
+    m_Localized: "<b>Prrrr\u2026</b> <i>a small pleasure, no reward.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471880
+    m_Localized: Esc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471881
+    m_Localized: B
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471882
+    m_Localized: Q
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471883
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471884
+    m_Localized: E
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7633802075471885
+    m_Localized: RB
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
