@@ -35,6 +35,12 @@ namespace Glasswright.Core.House
             return StationBlock.None;
         }
 
+        /// <summary>
+        /// O rótulo do foco fica apagado: a mesa ou a estante de vidro só respondem com legenda (HTML: GWbloqMesa).
+        /// </summary>
+        public static bool DimsTheLabel(GameState s, IGameContent c, string room, string station) =>
+            room == RoomIds.Workshop && (station == "mesa" || station == "vidros") && For(s, c, room, station) != StationBlock.None;
+
         // HTML: Ch() || NV.fornAberto() ? "" : f21e1fe6.
         private static StationBlock Outside(GameState s, IGameContent c) =>
             NeedsTheTown(s) || GlassCoFlow.IsOpen(s, c) ? StationBlock.None : StationBlock.NothingOutside;

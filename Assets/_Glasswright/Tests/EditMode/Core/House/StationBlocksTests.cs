@@ -99,5 +99,16 @@ namespace Glasswright.Core.Tests.House
         {
             Assert.AreEqual(StationBlock.None, For(new GameState(), room, station));
         }
+
+        [Test]
+        public void DimsTheLabel_OnlyTheBlockedTableAndGlassRack()
+        {
+            var s = new GameState();
+            Assert.IsTrue(StationBlocks.DimsTheLabel(s, C, RoomIds.Workshop, "mesa"));
+            Assert.IsTrue(StationBlocks.DimsTheLabel(s, C, RoomIds.Workshop, "vidros"));
+            Assert.IsFalse(StationBlocks.DimsTheLabel(s, C, RoomIds.Yard, "caixote"), "o caixote bloqueia sem apagar");
+            s.Orders["E01"] = OrderStage.Built;
+            Assert.IsFalse(StationBlocks.DimsTheLabel(s, C, RoomIds.Workshop, "vidros"));
+        }
     }
 }

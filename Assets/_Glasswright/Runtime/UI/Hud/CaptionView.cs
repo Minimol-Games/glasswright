@@ -45,6 +45,14 @@ namespace Glasswright.UI.Hud
 
         internal string CurrentVerb => _verb?.text;
 
+        /// <summary>O rótulo do foco está apagado (para os testes).</summary>
+        internal bool VerbDimmed => _verb != null && _verb.ClassListContains(DimClass);
+
+        private const string DimClass = "gw-verb--dim";
+
+        /// <summary>Apaga o rótulo do foco: a estação só responde com legenda (HTML: #label.gwDim, GWbloqMesa).</summary>
+        public void SetVerbDimmed(bool dimmed) => _verb?.EnableInClassList(DimClass, dimmed);
+
         /// <summary>A dica no alto da tela que está à vista, ou null (para os testes).</summary>
         internal string CurrentScreenHint =>
             _screenHint != null && _screenHint.style.display != DisplayStyle.None ? _screenHint.text : null;
