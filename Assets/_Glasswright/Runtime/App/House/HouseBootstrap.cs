@@ -256,6 +256,12 @@ namespace Glasswright.App.House
         [Tooltip("Os itens a caminho: vidro (a8244a66), pacote (31290564), disco · {0}, vale de {0} · {1} (0904cd4c), vale da Galeria Pembroke · {0} (61479903), amanhã.")]
         [SerializeField] private LocalizedString[] _arrivingTexts = new LocalizedString[0];
 
+        [Header("Canto do HUD (E10; HTML: #gwHud)")]
+        [SerializeField] private HudStatusView _status;
+
+        [Tooltip("O \" xelins\" depois do saldo (HTML: #gwCoins b:after, só em português).")]
+        [SerializeField] private LocalizedString _statusUnit;
+
         [Header("Painel do calendário (E12; HTML: NV.calPainel)")]
         [Tooltip("Cabeçalhos e linhas: Hoje (ba008427), A caminho (8683f137), Nada a caminho. (c426f66b), Na mesa: {0} · {1} (2a46af81), Dia livre (a7929376), Virar a folha (56a87f5f), Fechar (7b2006fd).")]
         [SerializeField] private LocalizedString[] _panelTexts = new LocalizedString[0];
@@ -614,6 +620,7 @@ namespace Glasswright.App.House
                 h.Activated += OnActivated;
 
             _house.SetHour(State.Hour);
+            if (_status != null) _status.DateClicked += OnDateClicked;
             Navigation.RoomChanged += OnRoomChanged;
             Navigation.ScreenOpened += OnScreenOpened;
             Navigation.Enter(_startRoom);
@@ -621,6 +628,7 @@ namespace Glasswright.App.House
 
         private void OnDestroy()
         {
+            if (_status != null) _status.DateClicked -= OnDateClicked;
             if (Navigation != null)
             {
                 Navigation.RoomChanged -= OnRoomChanged;
@@ -652,10 +660,34 @@ namespace Glasswright.App.House
             yield return _back;
         }
 
+        private (int coins, int day, bool folded, bool early, Locale locale) _statusKey = (-1, -1, false, false, null);
+
+        /// <summary>O canto do HUD (para os testes).</summary>
+        internal HudStatusView Status => _status;
+
+        // HTML: NV.hud (o saldo, a data curta, o cantinho do nada pendente e o gwHudCedo), só quando algo muda.
+        private void SyncStatus()
+        {
+            if (_status == null || State == null) return;
+            var key = (State.Coins, State.Day, IdleWatch.NothingPending(State, _content), HudRules.Early(State),
+                LocalizationSettings.SelectedLocale);
+            if (key == _statusKey) return;
+            _statusKey = key;
+            _status.Show(key.Item1, Text(_statusUnit), ShortDate(State.Day), key.Item3, key.Item4);
+        }
+
+        // HTML: o clique na pílula da data, só com a casa livre (NV.virarOk: cena "A", sem tela, painel ou cartão).
+        private void OnDateClicked()
+        {
+            if (Owner == null || Owner.Top != null || Navigation.Screen != null) return;
+            OpenCalendarPanel();
+        }
+
         private void Update()
         {
             SyncVerbs();
             SyncControls();
+            SyncStatus();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
