@@ -4,6 +4,7 @@ using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
+using Glasswright.Core.Windows;
 using NUnit.Framework;
 
 namespace Glasswright.Core.Tests.House
@@ -216,6 +217,33 @@ namespace Glasswright.Core.Tests.House
             s.Orders["E02"] = OrderStage.Delivered;
             s.Orders["E04"] = OrderStage.Delivered;
             Assert.AreEqual(2, ZoomCaptions.Board(s, HtmlContent.Instance).Delivered, "E04 não está em NV.ordem");
+        }
+    
+        [Test]
+        public void Drawing_NoOrder_IsTheEmptyBoard() =>
+            Assert.IsNull(ZoomCaptions.Drawing(new GameState(), HtmlContent.Instance).OrderId);
+
+        [Test]
+        public void Drawing_CityOrderBeforeMeasuring_StillNeedsTheMeasure()
+        {
+            var s = new GameState { CurrentOrder = "E02", CurrentKind = OrderKind.City };
+            var d = ZoomCaptions.Drawing(s, HtmlContent.Instance);
+            Assert.AreEqual("E02", d.OrderId);
+            Assert.IsTrue(d.NotMeasured);
+            Assert.IsFalse(d.ByLetter);
+
+            s.Measured = true;
+            d = ZoomCaptions.Drawing(s, HtmlContent.Instance);
+            Assert.IsFalse(d.NotMeasured);
+            Assert.AreEqual(WindowSize.Of(HtmlContent.Instance.StainedGlassShape("V02")), d.Size);
+        }
+
+        [Test]
+        public void Drawing_LetterOrder_HasTheMeasureFromTheClient()
+        {
+            var d = ZoomCaptions.Drawing(new GameState { CurrentOrder = "E03", CurrentKind = OrderKind.Letter }, HtmlContent.Instance);
+            Assert.IsFalse(d.NotMeasured, "por carta a medida vem do cliente");
+            Assert.IsTrue(d.ByLetter);
         }
     }
 }

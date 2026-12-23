@@ -5,6 +5,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.Core.Windows;
 using Glasswright.Framework.Content;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
@@ -179,6 +180,21 @@ namespace Glasswright.App.House
 
         [Tooltip("Quadro vazio (GWt f44417a8).")]
         [SerializeField] private LocalizedString _boardEmpty;
+
+        [Tooltip("Desenho antes da medida: {0} título, {1} e {2} o primeiro nome do cliente (GWf fea65933).")]
+        [SerializeField] private LocalizedString _drawingNotMeasured;
+
+        [Tooltip("Desenho com a medida: {0} título, {1} a medida, {2} quem mandou a medida (GWf 7a9bddc8).")]
+        [SerializeField] private LocalizedString _drawingMeasured;
+
+        [Tooltip("Medida enviada por {0} o cliente (GWf 97056a0b).")]
+        [SerializeField] private LocalizedString _drawingSentBy;
+
+        [Tooltip("Prancheta vazia (GWt aaa56e91).")]
+        [SerializeField] private LocalizedString _drawingEmpty;
+
+        [Tooltip("Arco pleno, arco abatido e ogiva, a 1ª parte de NV.arcoNome (GWt 4fd7e574, GWf 4a8a1ac9, ad8d975b).")]
+        [SerializeField] private LocalizedString[] _archNames = new LocalizedString[3];
 
         [Tooltip("Dias da semana, de domingo a sábado (HTML: NV.semana).")]
         [SerializeField] private LocalizedString[] _weekdays = new LocalizedString[7];
@@ -356,6 +372,7 @@ namespace Glasswright.App.House
                 var id = _house.Current.StationId(h);
                 if (id == SignStation) ShowPlain(SignCaptionText());
                 else if (id == BoardStation) ShowPlain(BoardCaptionText());
+                else if (id == DrawingStation) ShowPlain(DrawingCaptionText());
                 else if (id == CalendarStation) ShowPlain(CalendarCaptionText());
                 else if (id == WindowStation) ShowPlain(WindowCaptionText());
                 else if (h.GetComponent<PhotoView>() is { } photo) ShowPlain(PhotoCaptionText(photo));
@@ -415,6 +432,7 @@ namespace Glasswright.App.House
         private const string CartStation = "carroca";
         private const string MareStation = "egua";
         private const string BoardStation = "quadro";
+        private const string DrawingStation = "vidi";
         private const string DispatchWallStation = "muro";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>
@@ -504,6 +522,28 @@ namespace Glasswright.App.House
                 : Format(_boardDeliveredMany, b.Delivered - 2 < _boardNumbers.Length
                     ? _boardNumbers[b.Delivered - 2].GetLocalizedString() : b.Delivered.ToString());
             return Format(_boardDelivered, count);
+        }
+
+        /// <summary>A legenda do desenho da encomenda (C01; HTML: ge.st vidi, caption).</summary>
+        internal string DrawingCaptionText()
+        {
+            var d = ZoomCaptions.Drawing(State, _content);
+            if (d.OrderId == null) return _drawingEmpty.GetLocalizedString();
+            if (d.NotMeasured)
+            {
+                var first = ClientNames.First(OrderClient(d.OrderId));
+                return Format(_drawingNotMeasured, OrderTitle(d.OrderId), first, first);
+            }
+            return Format(_drawingMeasured, OrderTitle(d.OrderId), SizeText(d.Size),
+                d.ByLetter ? Format(_drawingSentBy, OrderClient(d.OrderId)) : "");
+        }
+
+        // HTML: NV.dimTxt (com a medida tirada).
+        private string SizeText(WindowSize s)
+        {
+            if (s.Round) return "\u00D8 " + s.Width + " cm";
+            var text = s.Width + " \u00D7 " + s.Height + " cm";
+            return s.Arch == ArchKind.None ? text : text + " \u00B7 " + _archNames[(int)s.Arch - 1].GetLocalizedString();
         }
 
         private string OrderClient(string orderId)

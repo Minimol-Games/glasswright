@@ -2641,6 +2641,34 @@ MonoBehaviour:
     m_Localized: El cabildo de la catedral
     m_Metadata:
       m_Items: []
+  - m_Id: 7539186844205056
+    m_Localized: "<b>Dise\xF1o del encargo</b> de \u201C{0}\u201D: el dise\xF1o que {1} aprob\xF3. <b>Falta la medida del vano</b>: se toma en casa de {2}, con la cinta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645568
+    m_Localized: "<b>Dise\xF1o del encargo</b> de \u201C{0}\u201D: el dibujo peque\xF1o que el cliente aprueba antes del corte. El cart\xF3n a tama\xF1o real ({1}) est\xE1 en la mesa del <b>taller</b>.{2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645569
+    m_Localized: ' Medidas enviadas por {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645570
+    m_Localized: "<b>Dise\xF1o del encargo</b>: aqu\xED va el dibujo del pr\xF3ximo encargo. Por ahora, el tablero est\xE1 vac\xEDo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645571
+    m_Localized: arco de medio punto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645572
+    m_Localized: arco rebajado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7539186961645573
+    m_Localized: ojiva
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

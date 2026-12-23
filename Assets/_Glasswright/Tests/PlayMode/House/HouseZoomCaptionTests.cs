@@ -13,7 +13,7 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01/C02 · legendas de perto (HTML: ge.st quadro, placa, cal, vitr, foto, vidros, forno, carroca, egua e muro).</summary>
+    /// <summary>C01/C02 · legendas de perto (HTML: ge.st quadro, vidi, placa, cal, vitr, foto, vidros, forno, carroca, egua e muro).</summary>
     public sealed class HouseZoomCaptionTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -283,6 +283,36 @@ namespace Glasswright.PlayMode.Tests.House
 
             foreach (var f in need.Families) _boot.State.Glass.Stock.Set(f, need.Get(f));
             Assert.AreEqual("“" + Title("E03") + "” · The glass has arrived. You can accept now.", OpenShopCaption("quadro"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator Drawing_EmptyThenBeforeMeasuringThenMeasured()
+        {
+            yield return LoadScene("pt-BR");
+            StringAssert.EndsWith("Por enquanto, a prancheta está vazia.", OpenShopCaption("vidi"));
+            _boot.Unzoom();
+
+            _boot.State.CurrentOrder = "E05";
+            _boot.State.CurrentKind = OrderKind.City;
+            Assert.AreEqual("<b>Desenho da encomenda</b> de “" + Title("E05") + "”: o desenho que Irene aprovou. "
+                + "<b>Falta a medida do vão</b>: ela se tira na casa de Irene, com a fita.", OpenShopCaption("vidi"));
+            _boot.Unzoom();
+
+            _boot.State.Measured = true;
+            StringAssert.Contains("O cartão em tamanho real (57 × 123 cm · ogiva) está na mesa da <b>oficina</b>.",
+                OpenShopCaption("vidi"));
+            _boot.Unzoom();
+        }
+
+        [UnityTest]
+        public IEnumerator Drawing_InEnglish_LetterOrderRoundWindowSentByTheClient()
+        {
+            yield return LoadScene("en");
+            _boot.State.CurrentOrder = "E09";
+            _boot.State.CurrentKind = OrderKind.Letter;
+            StringAssert.EndsWith("The full-size cartoon (Ø 90 cm) is on the <b>workshop</b> table. Measurements sent by The Treloars.",
+                OpenShopCaption("vidi"));
             _boot.Unzoom();
         }
 

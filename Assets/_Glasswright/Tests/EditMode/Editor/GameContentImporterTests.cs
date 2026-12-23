@@ -75,6 +75,7 @@ namespace Glasswright.Editor.Tests
             foreach (var id in HtmlData.Windows.Properties().Select(p => p.Name).Append("X99"))
             {
                 Assert.AreEqual(Html.HasStainedGlass(id), _asset.HasStainedGlass(id), id);
+                if (Html.HasStainedGlass(id)) Assert.AreEqual(Html.StainedGlassShape(id), _asset.StainedGlassShape(id), id);
                 var (h, a) = (Html.GallerySplit(id), _asset.GallerySplit(id));
                 Assert.AreEqual(h == null, a == null, id);
                 if (h == null) continue;

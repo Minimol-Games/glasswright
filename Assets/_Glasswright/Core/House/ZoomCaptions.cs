@@ -4,6 +4,7 @@ using Glasswright.Core.Calendar;
 using Glasswright.Core.Content;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Windows;
 using Glasswright.Core.State;
 
 namespace Glasswright.Core.House
@@ -115,6 +116,18 @@ namespace Glasswright.Core.House
             return new BoardCaption(s.Accepted ? s.CurrentOrder : null, guarded,
                 guarded == null ? new GlassAmounts() : GlassFlow.Shortfall(s, c, guarded),
                 g?.Cargo != null, g?.Ordered != null, delivered);
+        }
+    
+        /// <summary>
+        /// O desenho da encomenda (C01; HTML: ge.st vidi, caption): a encomenda em produção, se ainda falta medir o vão
+        /// (NV.semMedida) e a medida dele (NV.dimTxt).
+        /// </summary>
+        public static DrawingCaption Drawing(GameState s, IGameContent c)
+        {
+            var id = s.CurrentOrder;
+            if (id == null) return default;
+            return new DrawingCaption(id, s.CurrentKind == OrderKind.City && !s.Measured,
+                WindowSize.Of(c.StainedGlassShape(c.OrderStainedGlass(id))), s.CurrentKind == OrderKind.Letter);
         }
     }
 }
