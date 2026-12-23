@@ -134,6 +134,206 @@ MonoBehaviour:
     m_Localized: "Cabido da catedral, agora tamb\xE9m da esta\xE7\xE3o"
     m_Metadata:
       m_Items: []
+  - m_Id: 12959707201536
+    m_Localized: "Merrowby Glass Co. \xB7 {0} de {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670528
+    m_Localized: "\xC0 oficina da Ada,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670529
+    m_Localized: "A janela da Lucy passou aqui na charrete, e vi a pe\xE7a inteira. \xC9 trabalho que a Ada assinaria.\nA conta da oficina est\xE1 aberta no meu balc\xE3o: vidro por folha e as ferramentas do of\xEDcio. Pague quando puder."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670530
+    m_Localized: S. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670531
+    m_Localized: "A <b>Merrowby Glass Co.</b> abriu a conta da oficina e est\xE1 no mapa. O cart\xE3o do Sr. Hale ficou na prateleira."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670532
+    m_Localized: Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670533
+    m_Localized: "\xC0 oficina da Sra. Ada,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670534
+    m_Localized: "Segue o cat\xE1logo de discos do Anjo Escrevente.\nEscolha pelo n\xFAmero e deixe o pedido com o carteiro. Os discos chegam por correio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670535
+    m_Localized: O Anjo Escrevente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670536
+    m_Localized: "O cat\xE1logo de discos ficou em cima do gabinete, \xE0 direita do <b>gramofone</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670537
+    m_Localized: Bath, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670538
+    m_Localized: Prezada oficina,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670539
+    m_Localized: "A Ada me escreveu do caminho e disse que a casa est\xE1 em boas m\xE3os. Ela n\xE3o costuma errar. Eu vendo os vidros dela desde 1889 e nunca precisei devolver nenhum.\nO trato \xE9 o de sempre: o que sair dessa mesa, eu compro. Refa\xE7a os desenhos que voc\xEA j\xE1 conhece, no tamanho e no corte que quiser. Cada um diferente me serve, mas dois iguais, n\xE3o. Mande tudo pelo Sr. Tobin, e o vale segue no correio do dia seguinte.\nA pasta com a minha etiqueta est\xE1 na oficina, ao lado da janela. Desate a fita.\nP.S. Pago por tamanho: de 20 xelins, pelos pequenos, a 80, pelos de mais de duzentas pe\xE7as. Corte fora do cl\xE1ssico, 5 a mais. Desenho que eu ainda n\xE3o vi, 10 a mais."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670540
+    m_Localized: Honor Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670541
+    m_Localized: "A fita da pasta da galeria pode ser desatada. Ela est\xE1 na oficina, ao lado da janela."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670542
+    m_Localized: Merrowby-on-Sea, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670543
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670544
+    m_Localized: "Hoje \xE0s sete o sol bateu no vidro e caiu bem em cima da masseira. Fiquei ali parada, olhando, e queimei uma fornada inteira.\nN\xE3o me arrependo nem um pouco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670545
+    m_Localized: Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670546
+    m_Localized: Exeter, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670547
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670548
+    m_Localized: "A catedral daqui tem uma janela que eu queria ver desde menina. Fiquei uma hora parada na frente, e um sacrist\xE3o veio perguntar se eu estava bem. Estava.\nA Lucy me escreveu. Disse que agora a farinha cai colorida na mesa. N\xE3o precisei perguntar mais nada.\nDia sem carta \xE9 dia bom tamb\xE9m. Fa\xE7a alguma coisa s\xF3 porque quer: a Honor compra, e a m\xE3o aprende mais quando ningu\xE9m est\xE1 esperando.\nN\xE3o tenha pressa de mim. Eu n\xE3o tenho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670549
+    m_Localized: A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670550
+    m_Localized: Bath, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670551
+    m_Localized: Prezada oficina,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670552
+    m_Localized: "Trago not\xEDcia, e n\xE3o cobran\xE7a. A vitrine da Milsom Street est\xE1 com um lugar vago, e eu pus nele um cart\xE3o: \u201CEm breve, de Merrowby\u201D. J\xE1 me perguntaram duas vezes.\nUm c\xF4nego de Wells quer saber se a oficina ainda trabalha. Eu disse que sim, e que n\xE3o se apressa quem faz bem feito.\nA pasta continua na oficina, ao lado da janela. Quando a m\xE3o pedir, eu estou aqui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670553
+    m_Localized: H. Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670554
+    m_Localized: Chartres, {0} de {1} de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670555
+    m_Localized: 
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670556
+    m_Localized: "Volto com o m\xEAs. A cidade inteira me escreve sobre as suas janelas.\nNo canto, a l\xE1pis: \u201CO azul daqui n\xE3o tem nome. Tentei tr\xEAs.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670557
+    m_Localized: A.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670558
+    m_Localized: "Trago not\xEDcia, e n\xE3o conta. Pus o nome de Merrowby num cart\xE3o, na vitrine, ao lado do que veio da\xED. Ontem entraram onze pessoas s\xF3 para perguntar onde fica.\nUm c\xF4nego de Wells ficou meia hora diante do vidro e saiu sem comprar. Voltou no dia seguinte, com a irm\xE3, que \xE9 quem decide.\nA Ada sempre disse que a mesa n\xE3o devia esfriar. N\xE3o esfriou. Escrevi a ela para contar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670559
+    m_Localized: "Vitralista, escrevo com farinha nos dedos, antes da primeira fornada. A luz entra colorida na cozinha, a farinha sossegou, e o gato n\xE3o sai do quadrado vermelho do ch\xE3o. Os fregueses agora demoram para ir embora, s\xF3 para olhar. Mandei um p\xE3o doce pelo menino da entrega. N\xE3o \xE9 pagamento, \xE9 agrado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670560
+    m_Localized: Lucy Bunting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670561
+    m_Localized: "Escrito de manh\xE3 cedo, entregue em m\xE3os."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670562
+    m_Localized: "Vitralista, o Davy queria escrever ele mesmo, mas a letra dele ainda trope\xE7a. Ent\xE3o escrevo eu, na mesma noite: os p\xE1ssaros da sala est\xE3o no lugar, e a bola agora dorme no quintal. Obrigada pela paci\xEAncia com ele. E comigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670563
+    m_Localized: Sra. Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959803670564
+    m_Localized: "Escrito \xE0 noite, posto na caixa da esquina. Chega na entrega da manh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447744
+    m_Localized: "Vitralista, escrevo assim que a caixa chegou: foram dois dias de trem, e nem um arranh\xE3o. O carpinteiro encaixou a coruja no arco em meia hora, pois a planta n\xE3o mentia. As meninas agora disputam a mesa debaixo dela, e eu finjo que n\xE3o vejo. A Ada vai gostar de saber. Muito obrigada, de cora\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447745
+    m_Localized: Agatha Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447746
+    m_Localized: Dois dias de trem para a caixa, um para a carta voltar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447747
+    m_Localized: "Vitralista, escrevo na mesma noite, porque queria contar como foi. A capela encheu para o sino das seis, e todo mundo olhou para cima, at\xE9 quem tinha vindo s\xF3 pelo bolo. A cidade agradece, cada fam\xEDlia um pouco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447748
+    m_Localized: Irene Pascoe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447749
+    m_Localized: "Escrito na mesma noite, depois do sino. Entregue na manh\xE3 seguinte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447750
+    m_Localized: "Vitralista, o leque chegou na v\xE9spera da reabertura, e confesso que s\xF3 ent\xE3o consegui respirar. Ele est\xE1 sobre a porta, e \xE0 tarde a luz desenha um arco no tapete da entrada. Os h\xF3spedes sempre perguntam quem fez, e eu dou o seu nome a todos, com muito gosto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447751
+    m_Localized: Felix Arden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447752
+    m_Localized: "A caixa foi no trem da manh\xE3. A carta voltou no da tarde seguinte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447753
+    m_Localized: "Vitralista, desculpe a nossa demora: o barco do correio s\xF3 passa por aqui duas vezes por semana. O \xF3culo veio embrulhado feito um beb\xEA e j\xE1 est\xE1 no lugar dele. \xC0 noite, quando a lanterna gira, o mar ganha cor. Os pescadores dizem que agora sabem de longe qual farol \xE9 o nosso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447754
+    m_Localized: "Fam\xEDlia Treloar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 12959820447755
+    m_Localized: "O barco do correio passa \xE0s ter\xE7as e sextas."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

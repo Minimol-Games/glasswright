@@ -1,0 +1,100 @@
+{
+  "letters": {
+    "hale": {
+      "place": "Merrowby Glass Co. · {0} de {1}",
+      "greeting": "Al taller de Ada:",
+      "body": "La ventana de Lucy pasó por aquí en el carro, y vi la pieza entera. Es un trabajo que Ada firmaría.\nLa cuenta del taller está abierta en mi mostrador: vidrio por lámina y las herramientas del oficio. Pague cuando pueda.",
+      "signature": "S. Hale"
+    },
+    "catalogo": {
+      "place": "Londres",
+      "greeting": "Al taller de la señora Ada:",
+      "body": "Adjunto el catálogo de discos del Ángel Escribiente.\nElija por número y deje el pedido con el cartero. Los discos llegan por correo.",
+      "signature": "El Ángel Escribiente"
+    },
+    "pembroke": {
+      "place": "Bath, {0} de {1} de 1907",
+      "greeting": "Estimado taller:",
+      "body": "Ada me escribió desde el camino y dijo que la casa está en buenas manos. No suele equivocarse. Vendo sus vidrios desde 1889 y nunca tuve que devolver ninguno.\nEl trato es el de siempre: lo que salga de esa mesa, lo compro. Rehaga los diseños que ya conoce, en el tamaño y el corte que quiera. Cada uno distinto me sirve, pero dos iguales, no. Mándelo todo con el señor Tobin, y el giro sigue en el correo del día siguiente.\nLa carpeta con mi etiqueta está en el taller, junto a la ventana. Desate la cinta.\nP.D. Pago por tamaño: de 20 chelines, por los pequeños, a 80, por los de más de doscientas piezas. Corte fuera del clásico, 5 más. Diseño que aún no he visto, 10 más.",
+      "signature": "Honor Pembroke"
+    },
+    "lucy": {
+      "place": "Merrowby-on-Sea, {0} de {1} de 1907",
+      "greeting": "",
+      "body": "Hoy a las siete el sol dio en el vidrio y cayó justo encima de la artesa. Me quedé ahí parada, mirando, y se me quemó una hornada entera.\nNo me arrepiento ni un poquito.",
+      "signature": "Lucy"
+    },
+    "ada2": {
+      "place": "Exeter, {0} de {1} de 1907",
+      "greeting": "",
+      "body": "La catedral de aquí tiene una ventana que quería ver desde niña. Me quedé una hora parada delante, y un sacristán vino a preguntar si me encontraba bien. Me encontraba.\nLucy me escribió. Dice que ahora la harina cae de colores sobre la mesa. No necesité preguntar nada más.\nUn día sin carta también es un buen día. Haz algo solo porque quieres: Honor lo compra, y la mano aprende más cuando nadie espera.\nNo tengas prisa por mí. Yo no la tengo.",
+      "signature": "A."
+    },
+    "bath": {
+      "place": "Bath, {0} de {1} de 1907",
+      "greeting": "Estimado taller:",
+      "body": "Traigo noticias, no un reclamo. El escaparate de Milsom Street tiene un lugar libre, y puse en él una tarjeta: “Muy pronto, de Merrowby”. Ya me preguntaron dos veces.\nUn canónigo de Wells quiere saber si el taller sigue trabajando. Le dije que sí, y que no se apura quien hace las cosas bien.\nLa carpeta sigue en el taller, junto a la ventana. Cuando la mano lo pida, aquí estoy.",
+      "signature": "H. Pembroke"
+    },
+    "adaPostal2": {
+      "place": "Chartres, {0} de {1} de 1907",
+      "greeting": "",
+      "body": "Vuelvo con el mes. Todo el pueblo me escribe sobre tus ventanas.\nEn la esquina, a lápiz: “El azul de aquí no tiene nombre. Probé tres.”",
+      "signature": "A."
+    }
+  },
+  "bathSent": "Traigo noticias, no una cuenta. Puse el nombre de Merrowby en una tarjeta, en el escaparate, junto a lo que llegó de ahí. Ayer entraron once personas solo para preguntar dónde queda.\nUn canónigo de Wells se quedó media hora frente al vidrio y se fue sin comprar. Volvió al día siguiente, con su hermana, que es quien decide.\nAda siempre decía que la mesa no debía enfriarse. No se enfrió. Le escribí para contárselo.",
+  "read": {
+    "hale": "La <b>Merrowby Glass Co.</b> abrió la cuenta del taller y está en el mapa. La tarjeta del señor Hale quedó en la repisa.",
+    "catalogo": "El catálogo de discos quedó encima del mueble, a la derecha del <b>gramófono</b>.",
+    "pembroke": "La cinta de la carpeta de la galería se puede desatar. Está en el taller, junto a la ventana.",
+    "lucy": "",
+    "ada2": "",
+    "bath": "",
+    "adaPostal2": ""
+  },
+  "thanks": {
+    "E01": {
+      "city": "",
+      "body": "Vitralista, te escribo con harina en los dedos, antes de la primera hornada. La luz entra de colores en la cocina, la harina se calmó y el gato no sale del cuadrado rojo del suelo. Los clientes ahora tardan en irse, solo para mirar. Te mandé un bollo dulce con el chico de los recados. No es pago, es un regalito.",
+      "signature": "Lucy Bunting",
+      "time": "Escrito temprano por la mañana, entregado en mano.",
+      "paper": ""
+    },
+    "E02": {
+      "city": "",
+      "body": "Vitralista, Davy quería escribir él mismo, pero su letra todavía tropieza. Así que escribo yo, esa misma noche: los pájaros de la sala están en su lugar, y la pelota ahora duerme en el patio. Gracias por tu paciencia con él. Y conmigo.",
+      "signature": "Sra. Ellery",
+      "time": "Escrito por la noche, echado en el buzón de la esquina. Llega con el reparto de la mañana.",
+      "paper": ""
+    },
+    "E03": {
+      "city": "Brackenford",
+      "body": "Vitralista, le escribo en cuanto llegó la caja: dos días de tren, y ni un rasguño. El carpintero encajó la lechuza en el arco en media hora, porque el plano no mentía. Las niñas ahora se disputan la mesa de debajo, y yo hago como que no veo. A Ada le gustará saberlo. Muchísimas gracias, de corazón.",
+      "signature": "Agatha Penrose",
+      "time": "Dos días de tren para la caja, uno para que vuelva la carta.",
+      "paper": "pautado"
+    },
+    "E05": {
+      "city": "",
+      "body": "Vitralista, te escribo esa misma noche, porque quería contarte cómo fue. La capilla se llenó para la campana de las seis, y todos miraron hacia arriba, hasta los que habían venido solo por el pastel. El pueblo te lo agradece, cada familia un poco.",
+      "signature": "Irene Pascoe",
+      "time": "Escrito esa misma noche, después de la campana. Entregado a la mañana siguiente.",
+      "paper": ""
+    },
+    "E06": {
+      "city": "Lowhaven",
+      "body": "Vitralista, el abanico llegó la víspera de la reapertura, y confieso que solo entonces pude respirar. Está sobre la puerta, y por la tarde la luz dibuja un arco en la alfombra de la entrada. Los huéspedes siempre preguntan quién lo hizo, y a todos les doy su nombre, con mucho gusto.",
+      "signature": "Felix Arden",
+      "time": "La caja se fue en el tren de la mañana. La carta volvió en el de la tarde siguiente.",
+      "paper": "fino"
+    },
+    "E09": {
+      "city": "Porthwenna",
+      "body": "Vitralista, disculpe la demora: el barco del correo solo pasa por aquí dos veces por semana. El óculo vino envuelto como un bebé y ya está en su sitio. De noche, cuando gira la lámpara, el mar se llena de color. Los pescadores dicen que ahora saben de lejos cuál es nuestro faro.",
+      "signature": "Familia Treloar",
+      "time": "El barco del correo pasa los martes y viernes.",
+      "paper": "maresia"
+    }
+  }
+}

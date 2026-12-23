@@ -168,6 +168,15 @@ namespace Glasswright.App.House
         [Tooltip("O corpo e a assinatura da carta de cada encomenda (HTML: M2[eid].carta, .assinatura).")]
         [SerializeField] private OrderLetterText[] _orderLetters = new OrderLetterText[0];
 
+        [Tooltip("As cartas avulsas (HTML: NV.carta).")]
+        [SerializeField] private LooseLetterText[] _looseLetters = new LooseLetterText[0];
+
+        [Tooltip("O corpo da notícia de Bath depois de uma venda à galeria (HTML: corpo_se_despachou).")]
+        [SerializeField] private LocalizedString _bathSentBody;
+
+        [Tooltip("Os agradecimentos das encomendas (HTML: NV.tx(\"agradece\", eid), GWagr).")]
+        [SerializeField] private ThanksLetterText[] _thanksLetters = new ThanksLetterText[0];
+
         [Tooltip("Local da carta de encomenda da cidade: {0} a data curta (GWf bd0d84a6).")]
         [SerializeField] private LocalizedString _letterPlaceTown;
 
@@ -469,7 +478,9 @@ namespace Glasswright.App.House
             var item = MailSession.Keep();
             if (item == null) return;
             // HTML: n.done1(msg) → Oe.legenda(msg).
-            var text = KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
+            var text = item.Kind == MailKind.Letter && Text(LooseLetter(item.LetterId).ReadCaption) is { Length: > 0 } read
+                ? read
+                : KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
             if (!string.IsNullOrEmpty(text)) ShowPlain(text);
         }
 
@@ -483,7 +494,10 @@ namespace Glasswright.App.House
             MailKeptMessage.OrderGuardedShortOfGlass =>
                 Format(_orderGuardedShortKept, GlassList(GlassFlow.Shortfall(State, _content, orderId))) + Text(_glassCoOnTheMap),
             MailKeptMessage.LetterInTheNotebook => Text(_letterKept),
-            MailKeptMessage.ThanksOnTheWall => Format(_thanksKept, PlaceOf(orderId)),
+            // A cidade das encomendas por correio; nas da cidade o HTML escreve "null" (NV.tx("cidade") vazio), o
+            // porte põe o primeiro nome do cliente.
+            MailKeptMessage.ThanksOnTheWall => Format(_thanksKept,
+                _content.IsCityOrder(orderId) ? ClientNames.First(OrderClient(orderId)) : PlaceOf(orderId)),
             _ => "",
         };
 
@@ -494,8 +508,8 @@ namespace Glasswright.App.House
         }
 
         /// <summary>
-        /// Escreve a carta aberta no papel. HTML: drawLetter(…, mailLetter(it)); a da Ada e as de encomenda estão
-        /// portadas.
+        /// Escreve a carta aberta no papel. HTML: drawLetter(…, mailLetter(it)): a da Ada, as de encomenda, as avulsas
+        /// (NV.carta) e os agradecimentos.
         /// </summary>
         private void WriteLetter(MailItem item)
         {
@@ -511,8 +525,28 @@ namespace Glasswright.App.House
                 var signature = Text(letter.Signature);
                 _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id));
             }
-            else _letterPaper.Show("", "", "", "", item.Kind == MailKind.Thanks);
+            else if (item.Kind == MailKind.Letter)
+            {
+                var l = LooseLetter(item.LetterId);
+                var day = CalendarRules.DateOfDay(MailDesk.LetterDay(item.Kind, State.Day));
+                var body = item.LetterId == "bath" && MailDesk.BathNewsSent(State) ? Text(_bathSentBody) : Text(l.Body);
+                _letterPaper.Show(Format(l.Place, day.Day, _months[day.Month - 1].GetLocalizedString()),
+                    Text(l.Greeting), body, Text(l.Signature));
+            }
+            else if (item.Kind == MailKind.Thanks)
+            {
+                var id = item.OrderId;
+                var t = Array.Find(_thanksLetters, x => x.OrderId == id);
+                var date = ShortDate(MailDesk.LetterDay(item.Kind, State.Day));
+                // HTML: `${NV.tx("cidade", eid)}, ${d.curto} de 1907`. Nas encomendas da cidade o HTML escreve "null"
+                // (não há cidade); o porte usa o local das cartas da cidade, Merrowby-on-Sea.
+                var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
+                _letterPaper.Show(place, "", Text(t.Body), Text(t.Signature), thanks: true, time: Text(t.Time));
+            }
+            else _letterPaper.Show("", "", "", "");
         }
+
+        private LooseLetterText LooseLetter(string id) => Array.Find(_looseLetters, x => x.LetterId == id);
 
         private static string Text(LocalizedString s) => s == null || s.IsEmpty ? "" : s.GetLocalizedString();
 

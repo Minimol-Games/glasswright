@@ -43,6 +43,8 @@ namespace Glasswright.UI.House
         private Label _greeting;
         private VisualElement _body;
         private Label _signature;
+        private Label _time;
+        private string _pendingTime = "";
         private string[] _paragraphs = new string[0];
         private MaterialPropertyBlock _block;
         private string _pendingPlace = "";
@@ -61,6 +63,9 @@ namespace Glasswright.UI.House
         public string GreetingText => _greeting?.text;
 
         public string SignatureText => _signature?.text;
+
+        /// <summary>O tempo explicado no pé do agradecimento (HTML: GWagr[eid].tempo).</summary>
+        public string TimeText => _time?.text;
 
         /// <summary>Os parágrafos do corpo, na ordem.</summary>
         public string[] Paragraphs => _paragraphs;
@@ -105,6 +110,7 @@ namespace Glasswright.UI.House
             _greeting = root.Q<Label>("carta-saudacao");
             _body = root.Q("carta-corpo");
             _signature = root.Q<Label>("carta-assinatura");
+            _time = root.Q<Label>("carta-tempo");
             _body?.RegisterCallback<GeometryChangedEvent>(OnBodyLayout);
             if (_paragraphs.Length > 0) Fill();
         }
@@ -126,8 +132,10 @@ namespace Glasswright.UI.House
         /// Escreve a carta: local e data no alto à direita, saudação, corpo (parágrafos separados por "\n") e "— "
         /// assinatura. HTML: drawLetter com L = mailLetter(it).
         /// </summary>
-        public void Show(string place, string greeting, string body, string signature, bool thanks = false)
+        public void Show(string place, string greeting, string body, string signature, bool thanks = false,
+            string time = "")
         {
+            _pendingTime = time ?? "";
             _paragraphs = string.IsNullOrEmpty(body) ? new string[0] : body.Split('\n');
             _pendingPlace = place ?? "";
             _pendingGreeting = greeting ?? "";
@@ -143,6 +151,7 @@ namespace Glasswright.UI.House
             _greeting.text = _pendingGreeting;
             _greeting.style.display = _pendingGreeting.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _signature.text = _pendingSignature;
+            if (_time != null) _time.text = _pendingTime;
             _body.Clear();
             foreach (var p in _paragraphs)
             {
