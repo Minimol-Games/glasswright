@@ -134,5 +134,31 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsNull(s.Glass.Cargo);
             Assert.AreEqual(GlassRules.RoundTenth(rb + 0.6), s.Glass.Stock.Get("rb"));
         }
+
+        [Test]
+        public void ClosedReason_NewGame_IsAfterTheFirstDelivery()
+        {
+            // HTML: NV.lojaMotivo → 90aae023 (nenhuma entregue).
+            Assert.AreEqual(GlassCoClosedReason.AfterTheFirstDelivery, GlassCoFlow.ClosedReason(NewGameFactory.Create(C), C));
+        }
+
+        [Test]
+        public void ClosedReason_HalesCardInTheMail_PointsToTheMail()
+        {
+            var s = NewGameFactory.Create(C);
+            s.Mail.Add(MailItem.LetterFrom("hale"));
+            Assert.AreEqual(GlassCoClosedReason.HalesCardInTheMail, GlassCoFlow.ClosedReason(s, C));
+        }
+
+        [Test]
+        public void ClosedReason_OnTheDayOfTheFirstDelivery_OpensTomorrow_AndNoneOnceOpen()
+        {
+            var s = NewGameFactory.Create(C);
+            s.Orders["E01"] = OrderStage.Delivered;
+            s.ShopOpenDay = 1;
+            Assert.AreEqual(GlassCoClosedReason.OpensTomorrow, GlassCoFlow.ClosedReason(s, C));
+            s.Day = 2;
+            Assert.AreEqual(GlassCoClosedReason.None, GlassCoFlow.ClosedReason(s, C));
+        }
     }
 }

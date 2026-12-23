@@ -144,5 +144,42 @@ namespace Glasswright.Core.Tests.House
             s.GalleryShipments = 1;
             Assert.IsTrue(MailDesk.BathNewsSent(s));
         }
+
+        [Test]
+        public void AcceptGlassNote_WithGlass_IsNone()
+        {
+            var s = Game();
+            s.GlassMode = GlassMode.On;
+            GlassFlow.Init(s, C);
+            OrderFlow.Accept(s, C, "E01");
+            Assert.AreEqual(AcceptGlassNote.None, MailDesk.AcceptGlassNote(s, C, "E01"));
+        }
+
+        [Test]
+        public void AcceptGlassNote_ShortOfGlass_DependsOnTheGlassCo()
+        {
+            // HTML: NV.vidAvisoAceite → lojaAberta ? 12785023 : 7ba13645 com o lojaMotivo.
+            var s = Game();
+            s.GlassMode = GlassMode.On;
+            GlassFlow.Init(s, C);
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+            OrderFlow.Accept(s, C, "E01");
+            Assert.AreEqual(AcceptGlassNote.ShortGlassCoClosed, MailDesk.AcceptGlassNote(s, C, "E01"));
+            s.Orders["E02"] = OrderStage.Delivered;
+            s.Day = 2;
+            Assert.AreEqual(AcceptGlassNote.ShortBuyAtTheGlassCo, MailDesk.AcceptGlassNote(s, C, "E01"));
+        }
+
+        [Test]
+        public void AcceptGlassNote_AnotherOrderWaitsForGlass_IsNone()
+        {
+            // HTML: só quando o vidAlvo é a própria encomenda aceita.
+            var s = Game();
+            s.GlassMode = GlassMode.On;
+            GlassFlow.Init(s, C);
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+            OrderFlow.Accept(s, C, "E01");
+            Assert.AreEqual(AcceptGlassNote.None, MailDesk.AcceptGlassNote(s, C, "E02"));
+        }
     }
 }

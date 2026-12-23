@@ -1,5 +1,7 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Flow;
+using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
@@ -219,6 +221,31 @@ namespace Glasswright.PlayMode.Tests.House
 
             desk.Paper.Activate();
             StringAssert.Contains("<b>Lucy</b>", _boot.Reading.Active.Body.GetLocalizedString());
+        }
+
+        [UnityTest]
+        public IEnumerator MailDesk_AcceptingWithoutGlass_AddsTheGlassNote()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.GlassMode = GlassMode.On;
+            GlassFlow.Init(st, _boot.Content);
+            foreach (var f in GlassFlow.Families) st.Glass.Stock.Set(f, 0);
+            st.Mail.Clear();
+            st.Mail.Add(MailItem.Order("E01"));
+            st.Orders["E01"] = OrderStage.Letter;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            desk.Letter.Activate();
+            yield return null;
+            desk.Paper.Activate();
+
+            var body = _boot.Reading.Active.Body.GetLocalizedString();
+            StringAssert.StartsWith("Encomenda da <b>Lucy</b> aceita", body);
+            StringAssert.Contains(" Falta vidro: ", body, "HTML: NV.vidAvisoAceite (7ba13645)");
+            StringAssert.EndsWith("depois da primeira entrega. Primeiro, a janela da Lucy.", body, "HTML: NV.lojaMotivo (90aae023)");
         }
     }
 }

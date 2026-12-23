@@ -2729,6 +2729,30 @@ MonoBehaviour:
     m_Localized: "Carta de <b>{0}</b> presa na <b>parede de mem\xF3rias</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 7572190580867072
+    m_Localized: " Falta vidro: {0}. A lista est\xE1 anotada no <b>caderno</b>; compre na <b>Merrowby Glass Co.</b>, pelo mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558848
+    m_Localized: ' Falta vidro: {0}. {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558849
+    m_Localized: "O Sr. Hale escreveu \xE0 oficina: o cart\xE3o dele est\xE1 na <b>correspond\xEAncia</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558850
+    m_Localized: "A Glass Co. abre para a oficina amanh\xE3. O Sr. Hale avisa pelo correio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558851
+    m_Localized: "A Glass Co. s\xF3 abre a conta da oficina depois da primeira entrega. Primeiro, a janela da Lucy."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558852
+    m_Localized: A Glass Co. abre para a oficina segunda. O Sr. Hale avisa pelo correio.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

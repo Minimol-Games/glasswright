@@ -72,5 +72,15 @@ namespace Glasswright.Core.House
 
         /// <summary>A notícia de Bath fala da venda já feita. HTML: NV.carta("bath"), de.galN > 0.</summary>
         public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
+
+        /// <summary>
+        /// O aviso de vidro depois de aceitar a encomenda: só quando ela é a que espera vidro (o vidAlvo), e conforme a
+        /// Glass Co. está aberta. Chamado depois do aceite. HTML: NV.vidAvisoAceite (sem a fala da Ada da E03).
+        /// </summary>
+        public static AcceptGlassNote AcceptGlassNote(GameState s, IGameContent c, string orderId)
+        {
+            if (GuidanceRules.GlassTarget(s) != orderId) return House.AcceptGlassNote.None;
+            return GlassCoFlow.IsOpen(s, c) ? House.AcceptGlassNote.ShortBuyAtTheGlassCo : House.AcceptGlassNote.ShortGlassCoClosed;
+        }
     }
 }

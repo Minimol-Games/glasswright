@@ -2729,6 +2729,30 @@ MonoBehaviour:
     m_Localized: "<b>{0}</b>\u2019s letter pinned to the <b>wall of memories</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 7572190580867072
+    m_Localized: ' Glass short: {0}. The list is written in the <b>notebook</b>; buy it at the <b>Merrowby Glass Co.</b>, by the map.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558848
+    m_Localized: ' Glass short: {0}. {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558849
+    m_Localized: 'Mr Hale wrote to the workshop: his card is in the <b>post</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558850
+    m_Localized: The Glass Co. opens to the workshop tomorrow. Mr Hale will write.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558851
+    m_Localized: "The Glass Co. only opens the workshop\u2019s account after the first delivery. Lucy\u2019s window first."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7572190660558852
+    m_Localized: The Glass Co. opens to the workshop on Monday. Mr Hale will write.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
