@@ -82,6 +82,30 @@ namespace Glasswright.Core.House
         public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
 
         /// <summary>
+        /// A dica no alto da mesa do correio. HTML: correio hint(n): mesa vazia (sub 3 ou sem item) diz se há mais no
+        /// monte; a carta pede a espátula e depois a leitura; o postal, virar e guardar; o maço, puxar o barbante.
+        /// </summary>
+        public static MailDeskHint HintFor(GameState s, IGameContent c, MailDeskStep step, MailItem item)
+        {
+            if (step == MailDeskStep.Done || item == null)
+                return step == MailDeskStep.Waiting ? MailDeskHint.None
+                    : s.Mail.Count > 0 ? MailDeskHint.StillMailInThePile : MailDeskHint.NothingMoreToday;
+            if (step == MailDeskStep.Waiting) return MailDeskHint.None;
+            var ready = step == MailDeskStep.Ready;
+            switch (item.Kind)
+            {
+                case MailKind.Postcard: return ready ? MailDeskHint.TurnThePostcard : MailDeskHint.PostcardToTheNotebook;
+                case MailKind.Payment: return ready ? MailDeskHint.PullTheString : MailDeskHint.ShillingsToTheTin;
+                case MailKind.Record: return ready ? MailDeskHint.RecordPullTheString : MailDeskHint.RecordCaption;
+                case MailKind.Package: return ready ? MailDeskHint.PackagePullTheString : MailDeskHint.PackageFromGlassCo;
+            }
+            if (ready) return MailDeskHint.RunTheSpatula;
+            if (item.Kind == MailKind.Thanks) return MailDeskHint.ThanksToTheWall;
+            if (item.Kind == MailKind.Order && !GlassFlow.HasGlassFor(s, c, item.OrderId)) return MailDeskHint.ReadCalmlyShortOfGlass;
+            return MailDeskHint.ReadCalmly;
+        }
+
+        /// <summary>
         /// O banner do maço de pagamento, lido antes de guardar (guardar tira os pagamentos do de.pend). Null se o item
         /// não for um pagamento. HTML: rt "Puxar o barbante" done: pds = de.pend.filter(ids.includes(q.eid)).
         /// </summary>

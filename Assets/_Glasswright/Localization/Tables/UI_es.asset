@@ -2873,6 +2873,74 @@ MonoBehaviour:
     m_Localized: Con los saludos de la casa. Aguja nueva en cada cara, y el disco dura toda una vida.
     m_Metadata:
       m_Items: []
+  - m_Id: 7624174834974720
+    m_Localized: "Todav\xEDa hay correspondencia en el mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827264
+    m_Localized: "Nada m\xE1s por hoy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175090827265
+    m_Localized: "Pasa la esp\xE1tula por la solapa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604480
+    m_Localized: Lee con calma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604481
+    m_Localized: Lee con calma. Para esta, falta vidrio en el estante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604482
+    m_Localized: "Una carta de agradecimiento \xB7 {0} la clava en la pared de recuerdos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604483
+    m_Localized: Una postal. Dale la vuelta para leer.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604484
+    m_Localized: "El dorso de la postal \xB7 {0} la guarda en el cuaderno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604485
+    m_Localized: Tira de la punta del cordel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604486
+    m_Localized: Los chelines van a la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604487
+    m_Localized: 'Un paquete: tira de la punta del cordel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604488
+    m_Localized: Un paquete de la Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604489
+    m_Localized: Un paquete plano, de Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604490
+    m_Localized: "Cart\xF3n, cordel y paja fina. El disco va a su lugar y suena un poco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604491
+    m_Localized: ': tira de la punta del cordel'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604492
+    m_Localized: Enter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7624175107604493
+    m_Localized: A
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -39,6 +39,9 @@ namespace Glasswright.Framework.Reading
         /// <summary>O texto aberto, ou null.</summary>
         public ReadingText Active { get; private set; }
 
+        /// <summary>O último dispositivo usado (para os glifos: Enter no teclado e no mouse, A no gamepad).</summary>
+        public InputVia LastVia => _via;
+
         /// <summary>A dica "… para continuar" está à vista.</summary>
         public bool HintVisible { get; private set; }
 

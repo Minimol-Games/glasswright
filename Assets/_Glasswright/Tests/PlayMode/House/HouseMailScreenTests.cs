@@ -366,11 +366,13 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(desk.Postcard.gameObject.activeSelf, "o postal no lugar da carta");
             Assert.IsFalse(desk.Letter.gameObject.activeSelf);
             Assert.IsFalse(desk.PostcardTurned);
+            Assert.AreEqual("Um postal. Vire para ler.", _boot.Captions.CurrentScreenHint, "HTML: correio hint(n), sub 1");
 
             // HTML: rt "Virar o postal" → n.sub 2 e Oe.caption(59e31744).
             desk.Postcard.Activate();
             yield return null;
             Assert.IsTrue(desk.PostcardTurned);
+            Assert.AreEqual("O verso do postal \u00B7 Enter guarda no caderno", _boot.Captions.CurrentScreenHint, "o glifo do A no teclado");
             Assert.AreEqual("Cart\u00E3o-postal: meio penny. Selo de Eduardo VII e carimbo de Paris.",
                 _boot.Reading.Active.Body.GetLocalizedString());
             var paper = desk.Postcard.GetComponent<Glasswright.UI.House.PostcardPaperView>();
@@ -401,6 +403,7 @@ namespace Glasswright.PlayMode.Tests.House
             var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
             Assert.IsTrue(desk.Bundle.gameObject.activeSelf, "o maço no lugar da carta");
             Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            Assert.AreEqual("Puxe a ponta do barbante", _boot.Captions.CurrentScreenHint);
 
             // HTML: rt "Puxar o barbante" → Oe.banner(d86c77d8, recibo + total, "Guardar na lata").
             desk.Bundle.Activate();
@@ -414,6 +417,7 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.StartsWith("85 xelins \u00B7 ", banner.TotalText, "o total e o nome da janela");
             Assert.AreEqual("Guardar na lata", banner.ButtonText);
             Assert.AreEqual(coins, st.Coins, "as moedas só vão à lata no botão");
+            Assert.IsNull(_boot.Captions.CurrentScreenHint, "com o banner aberto a dica some (b_ com Oe.bannerCb)");
 
             banner.Press();
             yield return null;
@@ -421,6 +425,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(coins + 85, st.Coins);
             Assert.AreEqual(0, st.Pending.Count);
             Assert.IsFalse(desk.Bundle.gameObject.activeSelf);
+            Assert.AreEqual("Nada mais por hoje", _boot.Captions.CurrentScreenHint, "a mesa vazia");
         }
 
         [UnityTest]

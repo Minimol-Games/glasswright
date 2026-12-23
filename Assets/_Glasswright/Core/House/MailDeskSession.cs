@@ -30,6 +30,9 @@ namespace Glasswright.Core.House
         /// <summary>O objeto do item no centro, ou null.</summary>
         public MailDeskObject? CurrentObject => Current is { } item ? MailDesk.ObjectFor(item.Kind) : (MailDeskObject?)null;
 
+        /// <summary>A dica no alto da mesa (HTML: correio hint(n), com de.mail[0]).</summary>
+        public MailDeskHint Hint => MailDesk.HintFor(_state, _content, Step, Step == MailDeskStep.Done ? null : Current);
+
         /// <summary>O botão da carta do centro, ou null. HTML: correio rt verb.</summary>
         public MailKeepAction? CurrentKeep => Current is { } item ? MailDesk.KeepAction(_state, item) : (MailKeepAction?)null;
 
