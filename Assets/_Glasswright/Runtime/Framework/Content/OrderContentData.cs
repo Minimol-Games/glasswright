@@ -19,6 +19,9 @@ namespace Glasswright.Framework.Content
         public string Cut;
         public int NominalSize;
 
+        /// <summary>Peças da ficha da carta: Z2.v10.alvo, ou o tamanho (HTML: NV.pagaPrev).</summary>
+        public int CardPieces;
+
         /// <summary>O vitral, em maiúsculas (V01…, B01).</summary>
         public string StainedGlass;
 

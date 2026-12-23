@@ -74,6 +74,7 @@ namespace Glasswright.Editor.Data
                     Id = p.Name, City = city.Contains(p.Name), LetterCoins = (int)o["moedas"]!, Level = (int)o["nivel"]!,
                     DirtySheets = (int)o["sujas"]!, PartialPercent = (int)o["parcial"]!, Prestige = (int)o["prestigio"]!,
                     Cut = (string)o["corte"], NominalSize = (int)o["tamanho"]!, StainedGlass = glass,
+                    CardPieces = (int?)w["v10"]?["alvo"] is int t && t > 0 ? t : (int)o["tamanho"]!,
                     Room = (string)o["comodo"] ?? "", GlassNeed = Data(need),
                 };
             }).ToArray();

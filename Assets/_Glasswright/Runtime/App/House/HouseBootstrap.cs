@@ -168,6 +168,33 @@ namespace Glasswright.App.House
         [Tooltip("O corpo e a assinatura da carta de cada encomenda (HTML: M2[eid].carta, .assinatura).")]
         [SerializeField] private OrderLetterText[] _orderLetters = new OrderLetterText[0];
 
+        [Tooltip("Ficha da carta (HTML: NV.fichaLetter): encomenda por correio, {0} a cidade (59b43090).")]
+        [SerializeField] private LocalizedString _cardByPost;
+
+        [Tooltip("Ficha da carta da cidade: {0} o lugar, {1} a forma (703a677c).")]
+        [SerializeField] private LocalizedString _cardInTown;
+
+        [Tooltip("Ficha: \"Paga {0} xelins na entrega\" (b1d5eb20).")]
+        [SerializeField] private LocalizedString _cardPays;
+
+        [Tooltip("Ficha, vidro (HTML: NV.vidLetter): o título (2362b139).")]
+        [SerializeField] private LocalizedString _cardGlassTitle;
+
+        [Tooltip("Ficha, vidro: \"na estante\" (bf5fc117).")]
+        [SerializeField] private LocalizedString _cardOnRack;
+
+        [Tooltip("Ficha, vidro: {0} o que falta, {1} o preço na Glass Co. (6d77d37f).")]
+        [SerializeField] private LocalizedString _cardShortPrice;
+
+        [Tooltip("Ficha, vidro: tem tudo na estante (c3c0204e).")]
+        [SerializeField] private LocalizedString _cardHasEverything;
+
+        [Tooltip("Ficha, vidro no modo tranquilo (a097af55).")]
+        [SerializeField] private LocalizedString _cardRelaxed;
+
+        [Tooltip("A cor de cada família, na ordem az, rb, am, vd, cl (HTML: NV.FAMCOR).")]
+        [SerializeField] private Color[] _glassFamilyColors = new Color[5];
+
         [Tooltip("As cartas avulsas (HTML: NV.carta).")]
         [SerializeField] private LooseLetterText[] _looseLetters = new LooseLetterText[0];
 
@@ -562,7 +589,8 @@ namespace Glasswright.App.House
                 var date = ShortDate(State.Day);
                 var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
                 var signature = Text(letter.Signature);
-                _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id));
+                _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id),
+                    card: OrderCardText(id, letter));
             }
             else if (item.Kind == MailKind.Letter)
             {
@@ -583,6 +611,38 @@ namespace Glasswright.App.House
                 _letterPaper.Show(place, "", Text(t.Body), Text(t.Signature), thanks: true, time: Text(t.Time));
             }
             else _letterPaper.Show("", "", "", "");
+        }
+
+        /// <summary>Os textos da ficha presa com clipe. HTML: NV.fichaLetter e NV.vidLetter.</summary>
+        private LetterCard OrderCardText(string orderId, OrderLetterText letter)
+        {
+            var card = MailDesk.OrderCard(State, _content, orderId);
+            var text = new LetterCard
+            {
+                Line1 = card.ByPost ? Format(_cardByPost, PlaceOf(orderId)) : Format(_cardInTown, PlaceOf(orderId), Text(letter.Shape)),
+                Line2 = Format(_cardPays, card.PayPreview),
+                Glass = card.Glass,
+                GlassTitle = Text(_cardGlassTitle),
+                GlassNote = card.Glass == OrderCardGlass.HasEverything ? "\u2713 " + Text(_cardHasEverything) : Text(_cardRelaxed),
+            };
+            if (card.Glass != OrderCardGlass.Needs) return text;
+            var culture = LocalizationSettings.SelectedLocale?.Identifier.CultureInfo;
+            var separator = culture != null ? culture.NumberFormat.NumberDecimalSeparator[0] : ',';
+            var columns = new List<LetterCardColumn>();
+            foreach (var f in card.Need.Families)
+            {
+                var i = Array.IndexOf(GlassFlow.Families, f);
+                var name = i >= 0 && i < _glassFamilies.Length ? _glassFamilies[i].GetLocalizedString() : f;
+                var color = i >= 0 && i < _glassFamilyColors.Length ? _glassFamilyColors[i] : Color.gray;
+                var label = name + " " + GlassRules.FormatSquareMeters(card.Need.Get(f), separator);
+                var missing = card.Shortfall.Get(f);
+                var shortText = missing > 0
+                    ? Format(_cardShortPrice, GlassRules.FormatSquareMeters(missing, separator), MailDesk.ShortfallCost(_content, f, missing))
+                    : "";
+                columns.Add(new LetterCardColumn(color, label, shortText, "\u2713 " + Text(_cardOnRack)));
+            }
+            text.Columns = columns;
+            return text;
         }
 
         private LooseLetterText LooseLetter(string id) => Array.Find(_looseLetters, x => x.LetterId == id);

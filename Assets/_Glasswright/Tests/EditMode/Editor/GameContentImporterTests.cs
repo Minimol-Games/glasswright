@@ -46,6 +46,7 @@ namespace Glasswright.Editor.Tests
                 Assert.AreEqual(Html.PrestigeReward(id), _asset.PrestigeReward(id), id);
                 Assert.AreEqual(Html.Cut(id), _asset.Cut(id), id);
                 Assert.AreEqual(Html.NominalSize(id), _asset.NominalSize(id), id);
+                Assert.AreEqual(Html.CardPieces(id), _asset.CardPieces(id), id);
                 Assert.AreEqual(Html.OrderStainedGlass(id), _asset.OrderStainedGlass(id), id);
                 Assert.AreEqual(Html.OrderRoom(id), _asset.OrderRoom(id), id);
                 var (hn, an) = (Html.GlassNeed(id), _asset.GlassNeed(id));

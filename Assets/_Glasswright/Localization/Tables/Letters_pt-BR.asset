@@ -334,6 +334,54 @@ MonoBehaviour:
     m_Localized: "O barco do correio passa \xE0s ter\xE7as e sextas."
     m_Metadata:
       m_Items: []
+  - m_Id: 22502885457920
+    m_Localized: retangular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400960
+    m_Localized: arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400961
+    m_Localized: arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400962
+    m_Localized: lanceta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400963
+    m_Localized: meia-lua
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400964
+    m_Localized: "\xF3culo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400965
+    m_Localized: arco alto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400966
+    m_Localized: retangular alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400967
+    m_Localized: vitrine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400968
+    m_Localized: "ros\xE1cea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400969
+    m_Localized: quadrada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400970
+    m_Localized: arco abatido
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

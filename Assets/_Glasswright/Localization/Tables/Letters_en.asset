@@ -336,6 +336,54 @@ MonoBehaviour:
     m_Localized: The mail boat calls on Tuesdays and Fridays.
     m_Metadata:
       m_Items: []
+  - m_Id: 22502885457920
+    m_Localized: rectangular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400960
+    m_Localized: arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400961
+    m_Localized: arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400962
+    m_Localized: lancet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400963
+    m_Localized: half moon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400964
+    m_Localized: oculus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400965
+    m_Localized: tall arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400966
+    m_Localized: tall rectangle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400967
+    m_Localized: shop window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400968
+    m_Localized: rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400969
+    m_Localized: square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400970
+    m_Localized: low arch
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

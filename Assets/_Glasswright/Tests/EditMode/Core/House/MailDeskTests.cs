@@ -181,5 +181,49 @@ namespace Glasswright.Core.Tests.House
             OrderFlow.Accept(s, C, "E01");
             Assert.AreEqual(AcceptGlassNote.None, MailDesk.AcceptGlassNote(s, C, "E02"));
         }
+
+        [Test]
+        public void OrderCard_GlassOff_HasNoGlassBlock_AndThePayPreview()
+        {
+            // HTML: NV.fichaLetter l1/l2 e vidLetter (md === "off" → nada).
+            var s = Game();
+            s.GlassMode = GlassMode.Off;
+            var card = MailDesk.OrderCard(s, C, "E01");
+            Assert.IsFalse(card.ByPost);
+            Assert.AreEqual(30, card.PayPreview);
+            Assert.AreEqual(OrderCardGlass.None, card.Glass);
+        }
+
+        [Test]
+        public void OrderCard_GlassOn_HasEverythingOrSaysWhatIsShort()
+        {
+            var s = Game();
+            s.GlassMode = GlassMode.On;
+            GlassFlow.Init(s, C);
+            Assert.AreEqual(OrderCardGlass.HasEverything, MailDesk.OrderCard(s, C, "E01").Glass, "HTML: carta.temTudo");
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+            var card = MailDesk.OrderCard(s, C, "E01");
+            Assert.AreEqual(OrderCardGlass.Needs, card.Glass);
+            CollectionAssert.AreEqual(C.GlassNeed("E01").Families, card.Need.Families);
+            Assert.AreEqual(card.Need.Count, card.Shortfall.Count);
+        }
+
+        [Test]
+        public void OrderCard_Relaxed_AndByPost()
+        {
+            var s = Game();
+            s.GlassMode = GlassMode.Relax;
+            GlassFlow.Init(s, C);
+            var card = MailDesk.OrderCard(s, C, "E03");
+            Assert.IsTrue(card.ByPost, "HTML: NV.postal");
+            Assert.AreEqual(OrderCardGlass.Relaxed, card.Glass);
+        }
+
+        [Test]
+        public void ShortfallCost_OneFamily_IsTheGlassCoPrice()
+        {
+            // HTML: NV.vidCusto({k: falta}) = round(ceil(q·5)/5 · FAMPRECO): 0,3 m² de rubi → 0,4 · 100.
+            Assert.AreEqual(40, MailDesk.ShortfallCost(C, "rb", 0.3));
+        }
     }
 }

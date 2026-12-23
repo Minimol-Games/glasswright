@@ -29,6 +29,7 @@ MonoBehaviour:
     Prestige: 10
     Cut: chumbo
     NominalSize: 30
+    CardPieces: 45
     StainedGlass: V01
     Room: cozinha
     GlassNeed:
@@ -47,6 +48,7 @@ MonoBehaviour:
     Prestige: 10
     Cut: chumbo
     NominalSize: 48
+    CardPieces: 61
     StainedGlass: V02
     Room: sala
     GlassNeed:
@@ -65,6 +67,7 @@ MonoBehaviour:
     Prestige: 15
     Cut: chumbo
     NominalSize: 10
+    CardPieces: 69
     StainedGlass: V03
     Room: biblioteca
     GlassNeed:
@@ -83,6 +86,7 @@ MonoBehaviour:
     Prestige: 25
     Cut: chumbo
     NominalSize: 108
+    CardPieces: 88
     StainedGlass: V05
     Room: capela
     GlassNeed:
@@ -101,6 +105,7 @@ MonoBehaviour:
     Prestige: 20
     Cut: chumbo
     NominalSize: 18
+    CardPieces: 100
     StainedGlass: V06
     Room: foyer
     GlassNeed:
@@ -119,6 +124,7 @@ MonoBehaviour:
     Prestige: 15
     Cut: chumbo
     NominalSize: 60
+    CardPieces: 107
     StainedGlass: V09
     Room: lanterna
     GlassNeed:
@@ -137,6 +143,7 @@ MonoBehaviour:
     Prestige: 20
     Cut: classico
     NominalSize: 108
+    CardPieces: 108
     StainedGlass: V04
     Room: escadaria
     GlassNeed:
@@ -155,6 +162,7 @@ MonoBehaviour:
     Prestige: 20
     Cut: classico
     NominalSize: 16
+    CardPieces: 16
     StainedGlass: V07
     Room: estufa
     GlassNeed:
@@ -173,6 +181,7 @@ MonoBehaviour:
     Prestige: 15
     Cut: chumbo
     NominalSize: 12
+    CardPieces: 12
     StainedGlass: V08
     Room: vitrine
     GlassNeed:
@@ -191,6 +200,7 @@ MonoBehaviour:
     Prestige: 40
     Cut: radial
     NominalSize: 31
+    CardPieces: 31
     StainedGlass: V10
     Room: nave
     GlassNeed:
@@ -209,6 +219,7 @@ MonoBehaviour:
     Prestige: 20
     Cut: classico
     NominalSize: 16
+    CardPieces: 16
     StainedGlass: B01
     Room: atelie
     GlassNeed:
@@ -227,6 +238,7 @@ MonoBehaviour:
     Prestige: 20
     Cut: radial
     NominalSize: 25
+    CardPieces: 25
     StainedGlass: B02
     Room: estacao
     GlassNeed:

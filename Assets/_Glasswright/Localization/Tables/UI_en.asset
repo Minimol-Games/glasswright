@@ -2753,6 +2753,38 @@ MonoBehaviour:
     m_Localized: The Glass Co. opens to the workshop on Monday. Mr Hale will write.
     m_Metadata:
       m_Items: []
+  - m_Id: 7577481686974464
+    m_Localized: "{0} \xB7 plan enclosed"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889024
+    m_Localized: "{0} \xB7 {1} window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889025
+    m_Localized: Pays {0} shillings on delivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889026
+    m_Localized: Glass needed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889027
+    m_Localized: on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889028
+    m_Localized: 'Glass: all on the rack.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889029
+    m_Localized: The client sends the glass along, in a crate with straw.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889030
+    m_Localized: "{0} short \xB7 about {1} shillings at the Glass Co."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
