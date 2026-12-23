@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Letters_es
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: es
+  m_SharedData: {fileID: 11400000, guid: cddd01191f74aa1479fc605d07bf49e6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1233027072
+    m_Localized: Merrowby-on-Sea, 2 de abril de 1907, de noche
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718848
+    m_Localized: 'Mi aprendiz del verano de 1889:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718849
+    m_Localized: Ada Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718850
+    m_Localized: "Cuando leas esto, ya estar\xE9 en el vapor de las siete, camino a Francia. No te asustes: no estoy enferma, solo vieja. Mis ojos ya no distinguen el azul cobalto del azul real, y una vitralista que no ve el azul tiene que saber cu\xE1ndo pasar el banco.\nTe lo paso a ti. La llave va con esta carta. El taller qued\xF3 como lo dej\xE9, todo tapado con s\xE1banas: qu\xEDtalas una por una, que cada cosa tiene su nota. La mitad de las ventanas de este pueblo sali\xF3 de esa mesa, y el viento del mar y las pelotas de los chicos no van a dejar de romperlas. Atiende a quien llame a la puerta. El resto lo recuerdan tus manos. Donde no recuerden, dej\xE9 notas.\nMe voy a ver de cerca los rosetones que solo conozco por los libros. Te escribo desde el camino, lo prometo."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

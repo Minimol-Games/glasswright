@@ -1,3 +1,4 @@
+using Glasswright.Core.State;
 using Unity.Mathematics;
 
 namespace Glasswright.Core.House
@@ -14,5 +15,13 @@ namespace Glasswright.Core.House
         /// </summary>
         public static int PileSheets(int mailCount, bool letterOut) =>
             math.clamp(mailCount - (letterOut ? 1 : 0), 0, PileSize);
+
+        /// <summary>O objeto que leva o item ao centro. HTML: kindObj (pag, pres, disco → g; postal → S; resto → l).</summary>
+        public static MailDeskObject ObjectFor(MailKind kind) => kind switch
+        {
+            MailKind.Payment or MailKind.Package or MailKind.Record => MailDeskObject.Bundle,
+            MailKind.Postcard => MailDeskObject.Postcard,
+            _ => MailDeskObject.Letter,
+        };
     }
 }

@@ -49,6 +49,7 @@ MonoBehaviour:
   _marker: {fileID: 7905888216008869057}
   _markAbove: 0.32
   _rooms: []
+  _screens: []
 --- !u!1 &2692058199538375684
 GameObject:
   m_ObjectHideFlags: 0
@@ -806,6 +807,52 @@ MonoBehaviour:
       m_WaitForCompletion: 0
       m_LocalVariables: []
   _content: {fileID: 11400000, guid: 4cc5f8ab3a9634a4499a084dc8b891de, type: 2}
+  _letterPaper: {fileID: 0}
+  _adaPlace:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 1233027072
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _adaGreeting:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 1312718848
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _adaBody:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 1312718850
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _adaSignature:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 1312718849
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _adaLetterKept:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7554980441391105
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _boardPinned:
     m_TableReference:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a

@@ -1,0 +1,90 @@
+/* C11 · a carta aberta na mesa do correio. HTML: drawLetter no canvas LC de 680 × 918 (en(680, 918)), três dobras,
+   papel #F1EBDD (#EFE8D6 no agradecimento), tinta #2A2622, linha da margem #9A9488 em x = 78. O view mede o corpo e
+   o encolhe até caber acima da assinatura e põe a assinatura (HTML: o laço de fs de 36 até 22). */
+.gw-carta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 680px;
+    height: 918px;
+    background-color: rgb(241, 235, 221);
+    color: rgb(42, 38, 34);
+}
+
+.gw-carta--agradecimento {
+    background-color: rgb(239, 232, 214);
+}
+
+/* HTML: rgba(0,0,0,.05) em fillRect(0, H/3 − 1, W, 2) e (0, 2H/3 − 1, W, 2). */
+.gw-carta-vinco {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.gw-carta-vinco--1 {
+    top: 305px;
+}
+
+.gw-carta-vinco--2 {
+    top: 611px;
+}
+
+/* HTML: moveTo(78, 90) → lineTo(78, H − 200), traço de 2 px. */
+.gw-carta-margem {
+    position: absolute;
+    left: 77px;
+    top: 90px;
+    width: 2px;
+    height: 628px;
+    background-color: rgb(154, 148, 136);
+}
+
+/* HTML: italic 24px Georgia à direita, em W − 44 e linha de base 56 (encolhe até 17 px para não entrar no selo). */
+.gw-carta-local {
+    position: absolute;
+    right: 44px;
+    top: 36px;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    -unity-text-align: upper-right;
+}
+
+/* HTML: a saudação em x = 100, italic 28px, largura W − 150; o corpo em x = 90, largura W − 124. */
+.gw-carta-texto {
+    position: absolute;
+    left: 90px;
+    top: 68px;
+    width: 556px;
+}
+
+.gw-carta-saudacao {
+    margin: 0 0 6px 10px;
+    padding: 0;
+    width: 530px;
+    font-size: 28px;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-carta-paragrafo {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+/* HTML: "— " + assinatura em GWmao(36) (Caveat 47 px) à direita, em W − 60. */
+.gw-carta-assinatura {
+    position: absolute;
+    right: 60px;
+    margin: 0;
+    padding: 0;
+    font-size: 47px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-text-align: upper-right;
+}

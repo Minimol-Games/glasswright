@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Letters_en
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: en
+  m_SharedData: {fileID: 11400000, guid: cddd01191f74aa1479fc605d07bf49e6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1233027072
+    m_Localized: Merrowby-on-Sea, 3rd April 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718848
+    m_Localized: My apprentice of the summer of 1889,
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718849
+    m_Localized: Ada Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718850
+    m_Localized: "By the time you read this I shall be aboard the seven o\u2019clock steamer to France. Don\u2019t fret: I\u2019m not ill, only old. My eyes can no longer tell cobalt from royal blue, and a glazier who can\u2019t see blue ought to hand over her bench.\nSo I hand it to you. The key comes with this letter; the workshop is under its dust sheets, just as I left it. Half the windows in this town are mine, and the sea wind and the boys\u2019 footballs will keep breaking every one of them. Answer whoever knocks. The tools know the rest, and I\u2019ve left notes.\nI\u2019m off to see the rose windows I only know from books. I\u2019ll write."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

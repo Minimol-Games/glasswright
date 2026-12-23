@@ -4,6 +4,7 @@ using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
 using Glasswright.House;
+using Glasswright.UI.House;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -15,8 +16,9 @@ namespace Glasswright.PlayMode.Tests.House
 {
     /// <summary>
     /// C11 · a estação da correspondência abre a tela 3D da mesa do correio (vista de cima, ortográfica), com a pilha
-    /// de cartas no canto; Esc volta à loja, e a mesa vazia marca o correio lido e volta sozinha.
-    /// HTML: ln("correio") (camDef, n.refreshPile, enter, n.finish), Pf → Ls, tv.
+    /// de cartas no canto; Esc volta à loja, e a mesa vazia marca o correio lido e volta sozinha. A carta da Ada vem ao
+    /// centro, abre ("Abrir a carta"), mostra o texto de perto e "Ler e guardar" a lê.
+    /// HTML: ln("correio") (camDef, n.refreshPile, enter, n.next, zoomRead, n.done1, n.finish), Pf → Ls, tv.
     /// </summary>
     public sealed class HouseMailScreenTests : InputTestFixture
     {
@@ -104,6 +106,52 @@ namespace Glasswright.PlayMode.Tests.House
             yield return new WaitForSeconds(HouseBootstrap.MailLeaveDelay + 0.1f);
             Assert.IsNull(_boot.Navigation.Screen, "volta sozinha à loja");
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator MailDesk_AdaLetter_OpensReadsAndBringsTheNext()
+        {
+            yield return LoadScene();
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(new MailItem { Kind = MailKind.Ada });
+            _boot.State.MailDone = false;
+
+            MailStation().Activate();
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.AreEqual(1, desk.VisibleSheets, "a carta espera na pilha");
+            Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            Assert.AreEqual(MailDeskStep.Ready, _boot.MailSession.Step, "a carta vem ao centro (HTML: n.next)");
+            Assert.IsTrue(desk.Letter.gameObject.activeInHierarchy);
+            Assert.AreEqual(0, desk.VisibleSheets, "a do centro sai da pilha");
+
+            desk.Letter.Activate();
+            Assert.AreEqual(MailDeskStep.Open, _boot.MailSession.Step);
+            Assert.IsTrue(desk.Paper.gameObject.activeInHierarchy, "a carta aberta na mesa");
+            Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            var cam = Camera.main;
+            Assert.AreEqual(0.324f, cam.orthographicSize, 1e-3f, "de perto para ler (HTML: zoomRead carta, zoom 1,62)");
+            yield return null;
+            yield return null;
+            var paper = desk.Paper.GetComponent<LetterPaperView>();
+            StringAssert.Contains("Merrowby", paper.PlaceText);
+            StringAssert.StartsWith("— ", paper.SignatureText);
+            Assert.AreEqual(3, paper.Paragraphs.Length, "os três parágrafos da Ada");
+            Assert.IsNotNull(paper.Texture);
+
+            desk.Paper.Activate();
+            Assert.AreEqual(1, _boot.State.Ftue, "a carta da Ada abre o caderno (HTML: de.ftue = 1)");
+            Assert.AreEqual(0.525f, cam.orthographicSize, 1e-3f, "volta à mesa inteira");
+
+            // A carta da Ada chama o carteiro, que traz a carta seguinte: ela vem ao centro (HTML: n.done1 → n.next).
+            Assert.AreEqual(MailDeskStep.Ready, _boot.MailSession.Step);
+            Assert.IsNotNull(_boot.MailSession.Current);
+            Assert.AreNotEqual(MailKind.Ada, _boot.MailSession.Current.Kind);
+            Assert.IsTrue(desk.Letter.gameObject.activeInHierarchy, "a próxima carta no centro");
+
+            yield return Tap(_keyboard.escapeKey);
+            Assert.IsNull(_boot.Navigation.Screen, "Esc volta à loja com cartas na mesa");
         }
     }
 }

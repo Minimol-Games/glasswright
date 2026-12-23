@@ -20,6 +20,11 @@ MonoBehaviour:
     m_ReadOnly: 1
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: cddd01191f74aa1479fc605d07bf49e6
+    m_Address: Assets/_Glasswright/Localization/Tables/Letters Shared Data.asset
+    m_ReadOnly: 1
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
   m_ReadOnly: 1
   m_Settings: {fileID: 11400000, guid: e3489f83fe8d63440a8b9b5e84f81b44, type: 2}
   m_SchemaSet:

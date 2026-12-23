@@ -145,12 +145,20 @@ namespace Glasswright.House
             Zoomed = null;
             ShowMarker(null);
             SetScreen(screen);
-            var anchor = screen.CameraAnchor;
-            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
-            _camera.orthographic = true;
-            _camera.orthographicSize = screen.OrthographicSize;
+            CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
             screen.ApplyAmbient();
             return screen;
+        }
+
+        /// <summary>
+        /// Corta a câmera ortográfica da tela para outra pose (ler a carta de perto, voltar à mesa). HTML: ei(n, …) no
+        /// zoomRead, sem o tween (decisão 6).
+        /// </summary>
+        public void CutScreenCamera(Transform anchor, float orthographicSize)
+        {
+            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+            _camera.orthographic = true;
+            _camera.orthographicSize = orthographicSize;
         }
 
         private void SetScreen(HouseScreen screen)

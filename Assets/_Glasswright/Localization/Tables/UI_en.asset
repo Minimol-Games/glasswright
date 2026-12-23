@@ -2677,6 +2677,18 @@ MonoBehaviour:
     m_Localized: "<b>{0}</b>\u2019s commission accepted. The first step is to measure the window."
     m_Metadata:
       m_Items: []
+  - m_Id: 7554980378476544
+    m_Localized: Open the letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391104
+    m_Localized: Read and keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7554980441391105
+    m_Localized: "Ada\u2019s letter went into the <b>notebook</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

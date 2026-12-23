@@ -1,0 +1,14 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/LetterPaper.uss" />
+    <ui:VisualElement name="carta" class="gw-carta" picking-mode="Ignore">
+        <ui:VisualElement class="gw-carta-vinco gw-carta-vinco--1" picking-mode="Ignore" />
+        <ui:VisualElement class="gw-carta-vinco gw-carta-vinco--2" picking-mode="Ignore" />
+        <ui:VisualElement name="carta-margem" class="gw-carta-margem" picking-mode="Ignore" />
+        <ui:Label name="carta-local" class="gw-carta-local" picking-mode="Ignore" />
+        <ui:VisualElement name="carta-texto" class="gw-carta-texto" picking-mode="Ignore">
+            <ui:Label name="carta-saudacao" class="gw-carta-saudacao" picking-mode="Ignore" />
+            <ui:VisualElement name="carta-corpo" class="gw-carta-corpo" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="carta-assinatura" class="gw-carta-assinatura" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9620f8c34305754d8cc9a7e49e852d9, type: 3}
+  m_Name: Letters_pt-BR
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.StringTable
+  m_LocaleId:
+    m_Code: pt-BR
+  m_SharedData: {fileID: 11400000, guid: cddd01191f74aa1479fc605d07bf49e6, type: 2}
+  m_Metadata:
+    m_Items: []
+  m_TableData:
+  - m_Id: 1233027072
+    m_Localized: "Merrowby-on-Sea, 2 de abril de 1907, \xE0 noite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718848
+    m_Localized: "Minha aprendiz do ver\xE3o de 1889,"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718849
+    m_Localized: Ada Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 1312718850
+    m_Localized: "Quando voc\xEA ler isto, j\xE1 estarei no navio a vapor das sete, a caminho da Fran\xE7a. N\xE3o se assuste: n\xE3o estou doente, s\xF3 velha. Meus olhos j\xE1 n\xE3o separam o azul-cobalto do azul-real, e vitralista que n\xE3o v\xEA o azul precisa saber a hora de passar a bancada.\nPasso para voc\xEA. A chave vai junto. A oficina ficou do jeito que deixei, com tudo coberto por len\xE7\xF3is: puxe um por um, que cada coisa tem o seu bilhete. Metade das janelas desta cidade saiu daquela mesa, e o vento do mar e as bolas dos meninos n\xE3o v\xE3o parar de quebr\xE1-las. Atenda quem bater \xE0 porta. O resto as suas m\xE3os lembram. Onde n\xE3o lembrarem, deixei bilhetes.\nEu vou ver de perto as ros\xE1ceas que s\xF3 conhe\xE7o de livro. Escrevo do caminho, prometo."
+    m_Metadata:
+      m_Items: []
+  references:
+    version: 2
+    RefIds: []

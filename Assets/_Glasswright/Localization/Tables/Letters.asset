@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5be51871efa6c3e4eae1703925c8f5ac, type: 3}
+  m_Name: Letters
+  m_EditorClassIdentifier: Unity.Localization.Editor::UnityEditor.Localization.StringTableCollection
+  m_SharedTableData: {fileID: 11400000, guid: cddd01191f74aa1479fc605d07bf49e6, type: 2}
+  m_Tables:
+  - {fileID: 11400000, guid: 0a4aaf0e10630bf4ab5cdfc0cc9af6ac, type: 2}
+  - {fileID: 11400000, guid: bf78586c5c5dbd94c9ef792e30511a62, type: 2}
+  - {fileID: 11400000, guid: f1b31e2822a61a442a287df124fdd508, type: 2}
+  m_Extensions: []
+  m_Group: String Table
+  references:
+    version: 2
+    RefIds: []
