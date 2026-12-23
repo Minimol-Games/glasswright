@@ -489,12 +489,34 @@ namespace Glasswright.App.House
             SyncMail();
         }
 
+        /// <summary>
+        /// A volta à loja depois da última carta: com a legenda do item na tela, ela vira modal e a tela sai 0,15 s
+        /// depois de o jogador a fechar; sem legenda, sai em 1,4 s. HTML: n.finish (v8 D F-02: a carta da Lucy voltava
+        /// em 1,4 s antes de a legenda ser lida).
+        /// </summary>
         private async Awaitable LeaveMailLater()
         {
             var desk = MailSession;
+            var caption = Reading.Active;
+            if (caption != null && caption.Kind == ReadingKind.Caption)
+            {
+                caption.Modal = true;
+                var then = caption.OnAdvance;
+                caption.OnAdvance = () =>
+                {
+                    then?.Invoke();
+                    _ = LeaveMailAfter(MailLeaveAfterCaption, desk);
+                };
+                return;
+            }
+            await LeaveMailAfter(MailLeaveDelay, desk);
+        }
+
+        private async Awaitable LeaveMailAfter(float delay, MailDeskSession desk)
+        {
             try
             {
-                await Awaitable.WaitForSecondsAsync(MailLeaveDelay, destroyCancellationToken);
+                await Awaitable.WaitForSecondsAsync(delay, destroyCancellationToken);
             }
             catch (OperationCanceledException)
             {
@@ -841,6 +863,9 @@ namespace Glasswright.App.House
         // HTML: correio enter → Bt(0.45, next/finish); n.finish → Bt(1.4, St.leave).
         internal const float MailEnterDelay = 0.45f;
         internal const float MailLeaveDelay = 1.4f;
+
+        // HTML: n.finish, ga.fim → Bt(0.15, sai).
+        internal const float MailLeaveAfterCaption = 0.15f;
         private const string DispatchWallStation = "muro";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>

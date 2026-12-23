@@ -185,6 +185,14 @@ namespace Glasswright.PlayMode.Tests.House
             var caption = _boot.Reading.Active;
             Assert.IsNotNull(caption, "a legenda do aceite (HTML: n.done1(msg))");
             StringAssert.StartsWith("Encomenda da <b>Lucy</b> aceita", caption.Body.GetLocalizedString());
+
+            // HTML: n.finish espera a legenda (modal) e sai 0,15 s depois de ela fechar.
+            yield return new WaitForSeconds(HouseBootstrap.MailLeaveDelay + 0.3f);
+            Assert.AreEqual(ScreenIds.Mail, _boot.Navigation.Screen, "com a legenda na tela, a mesa não sai sozinha");
+            Assert.IsTrue(caption.Modal, "a legenda vira modal na saída");
+            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble);
+            yield return new WaitForSeconds(HouseBootstrap.MailLeaveAfterCaption + 0.2f);
+            Assert.IsNull(_boot.Navigation.Screen, "fechada a legenda, volta à loja");
         }
 
         [UnityTest]
