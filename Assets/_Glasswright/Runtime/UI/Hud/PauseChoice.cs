@@ -1,0 +1,15 @@
+namespace Glasswright.UI.Hud
+{
+    /// <summary>E11 · o botão escolhido na pausa da casa (HTML: #gwPause [data-p]).</summary>
+    public enum PauseChoice
+    {
+        /// <summary>"Continuar" ou Esc (data-p="cont").</summary>
+        Continue,
+
+        /// <summary>"Caderno" (data-p="cad").</summary>
+        Notebook,
+
+        /// <summary>"Algo travou? Arrumar a oficina" (data-p="arrumar").</summary>
+        Tidy,
+    }
+}

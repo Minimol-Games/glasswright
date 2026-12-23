@@ -3413,6 +3413,70 @@ MonoBehaviour:
     m_Localized: xelins
     m_Metadata:
       m_Items: []
+  - m_Id: 7677841214701568
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828800
+    m_Localized: Algo travou? Arrumar a oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828801
+    m_Localized: "Oficina arrumada, tudo no lugar. Se ainda n\xE3o der para seguir, vire a placa e feche o dia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828802
+    m_Localized: Aprendiz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828803
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828804
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828805
+    m_Localized: "Sair \xE9 seguro. O jogo salva sozinho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828806
+    m_Localized: '{0} xelins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828807
+    m_Localized: 'Nome na cidade: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828808
+    m_Localized: "<b>Mouse</b> apontar e clicar; arrastar nos gestos \xB7 <b>Setas</b> foco entre objetos e portas \xB7 <b>Enter</b> A: ativar, segurar nos gestos \xB7 <b>Esc</b> B: voltar um n\xEDvel \xB7 <b>Q</b>/<b>E</b> LB/RB: c\xF4modos visitados"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828809
+    m_Localized: Oficial de vitrais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828810
+    m_Localized: Vitralista de bairro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828811
+    m_Localized: Vitralista da cidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828812
+    m_Localized: Vitralista de renome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828813
+    m_Localized: Mestre vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7677841562828814
+    m_Localized: Mestre da catedral
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

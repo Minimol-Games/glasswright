@@ -1,0 +1,117 @@
+/* E11 · a pausa da casa (HTML: #gwPause, a versão de papel do tema). O véu rgba(20,12,6,.55) em toda a tela; o cartão
+   com o papel #F6EFDC → #EDE0C2 (aqui a cor de cima), borda #C9B386, raio 4px, largura mínima 24em (≈ 470 px a
+   1600) e padding 1.6em 2em 1.4em. */
+.gw-pausa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(20, 12, 6, 0.55);
+}
+
+.gw-pausa--oculta {
+    display: none;
+}
+
+.gw-pausa__caixa {
+    min-width: 470px;
+    padding: 31px 39px 27px 39px;
+    background-color: rgb(246, 239, 220);
+    border-width: 1px;
+    border-color: rgb(201, 179, 134);
+    border-radius: 4px;
+    color: var(--gw-tinta);
+}
+
+/* HTML: h2, 700 max(30px, 2.1em)/1.1 na fonte de exibição. */
+.gw-pausa__titulo {
+    margin: 0 0 3px 0;
+    padding: 0;
+    font-size: 41px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    color: var(--gw-tinta);
+}
+
+/* HTML: .meta, 500 max(15px, 1em) DM Sans, tinta-2, margem de baixo 1em; os pedaços separados por "·" latão-escuro. */
+.gw-pausa__meta {
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.gw-pausa__moeda {
+    width: 17px;
+    height: 17px;
+    margin-right: 6px;
+}
+
+.gw-pausa__meta-texto {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: var(--gw-tinta-2);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+/* HTML: button, papel-sombra, borda #B9A274, raio 6px, 600 max(16px, 1.1em), min-height 2.6em, padding .5em .9em,
+   margem .35em 0; o "▸" de foco fica no texto (aqui, a cor e a borda do foco). */
+.gw-pausa__botao {
+    margin: 7px 0;
+    padding: 9px 17px;
+    min-height: 51px;
+    -unity-text-align: middle-left;
+    background-color: var(--gw-papel-sombra);
+    border-width: 1px;
+    border-color: rgb(185, 162, 116);
+    border-radius: 6px;
+    color: var(--gw-tinta);
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+}
+
+/* HTML: [data-p=cont], latão-chapa com a borda latão-escuro. */
+.gw-pausa__botao--continuar {
+    background-color: rgb(226, 184, 102);
+    border-color: rgb(154, 116, 50);
+}
+
+.gw-pausa__botao:hover,
+.gw-pausa__botao--foco {
+    background-color: var(--gw-papel-claro);
+    border-color: rgb(154, 116, 50);
+    border-width: 2px;
+}
+
+.gw-pausa__botao--continuar:hover,
+.gw-pausa__botao--continuar.gw-pausa__botao--foco {
+    background-color: rgb(242, 213, 140);
+}
+
+/* HTML: .gwSafe, itálico 15px na serifa, tinta-2, margem de cima .9em. */
+.gw-pausa__seguro {
+    margin: 17px 0 0 0;
+    padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    color: var(--gw-tinta-2);
+}
+
+/* HTML: #gwHelp, fechada até o Controles; 1em com entrelinha 1.5, as teclas em <kbd>. */
+.gw-pausa__ajuda {
+    display: none;
+    max-width: 560px;
+    margin: 12px 0 0 0;
+    padding: 0;
+    font-size: 19px;
+    white-space: normal;
+    color: var(--gw-tinta);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-pausa__ajuda--on {
+    display: flex;
+}
