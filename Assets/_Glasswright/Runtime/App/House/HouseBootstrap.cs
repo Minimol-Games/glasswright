@@ -195,6 +195,9 @@ namespace Glasswright.App.House
         [Tooltip("A cor de cada família, na ordem az, rb, am, vd, cl (HTML: NV.FAMCOR).")]
         [SerializeField] private Color[] _glassFamilyColors = new Color[5];
 
+        [Tooltip("Os carimbos das cartas por chave, com {0} a data (HTML: GWcarimbos).")]
+        [SerializeField] private PostmarkText[] _postmarks = new PostmarkText[0];
+
         [Tooltip("As cartas avulsas (HTML: NV.carta).")]
         [SerializeField] private LooseLetterText[] _looseLetters = new LooseLetterText[0];
 
@@ -581,7 +584,8 @@ namespace Glasswright.App.House
         {
             if (_letterPaper == null) return;
             if (item.Kind == MailKind.Ada)
-                _letterPaper.Show(Text(_adaPlace), Text(_adaGreeting), Text(_adaBody), Text(_adaSignature));
+                _letterPaper.Show(Text(_adaPlace), Text(_adaGreeting), Text(_adaBody), Text(_adaSignature),
+                    postmark: PostmarkOf(item));
             else if (item.Kind == MailKind.Order)
             {
                 var id = item.OrderId;
@@ -590,7 +594,7 @@ namespace Glasswright.App.House
                 var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
                 var signature = Text(letter.Signature);
                 _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id),
-                    card: OrderCardText(id, letter));
+                    card: OrderCardText(id, letter), postmark: PostmarkOf(item));
             }
             else if (item.Kind == MailKind.Letter)
             {
@@ -598,7 +602,7 @@ namespace Glasswright.App.House
                 var day = CalendarRules.DateOfDay(MailDesk.LetterDay(item.Kind, State.Day));
                 var body = item.LetterId == "bath" && MailDesk.BathNewsSent(State) ? Text(_bathSentBody) : Text(l.Body);
                 _letterPaper.Show(Format(l.Place, day.Day, _months[day.Month - 1].GetLocalizedString()),
-                    Text(l.Greeting), body, Text(l.Signature));
+                    Text(l.Greeting), body, Text(l.Signature), postmark: PostmarkOf(item));
             }
             else if (item.Kind == MailKind.Thanks)
             {
@@ -608,9 +612,19 @@ namespace Glasswright.App.House
                 // HTML: `${NV.tx("cidade", eid)}, ${d.curto} de 1907`. Nas encomendas da cidade o HTML escreve "null"
                 // (não há cidade); o porte usa o local das cartas da cidade, Merrowby-on-Sea.
                 var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
-                _letterPaper.Show(place, "", Text(t.Body), Text(t.Signature), thanks: true, time: Text(t.Time));
+                _letterPaper.Show(place, "", Text(t.Body), Text(t.Signature), thanks: true, time: Text(t.Time),
+                    postmark: PostmarkOf(item));
             }
             else _letterPaper.Show("", "", "", "");
+        }
+
+        /// <summary>O carimbo da carta, com a data de hoje. HTML: GWcarimbo (GWcarimbos[eid] || merrowby).</summary>
+        private string PostmarkOf(MailItem item)
+        {
+            var key = MailDesk.PostmarkKey(item.Kind, item.OrderId);
+            var p = Array.Find(_postmarks, x => x.Key == key);
+            if (p.Text == null || p.Text.IsEmpty) p = Array.Find(_postmarks, x => x.Key == "merrowby");
+            return p.Text == null || p.Text.IsEmpty ? "" : Format(p.Text, MailDesk.PostmarkDate(State.Day));
         }
 
         /// <summary>Os textos da ficha presa com clipe. HTML: NV.fichaLetter e NV.vidLetter.</summary>

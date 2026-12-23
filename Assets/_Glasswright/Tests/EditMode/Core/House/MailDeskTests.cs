@@ -225,5 +225,24 @@ namespace Glasswright.Core.Tests.House
             // HTML: NV.vidCusto({k: falta}) = round(ceil(q·5)/5 · FAMPRECO): 0,3 m² de rubi → 0,4 · 100.
             Assert.AreEqual(40, MailDesk.ShortfallCost(C, "rb", 0.3));
         }
+
+        [TestCase(MailKind.Ada, null, "adaCarta")]
+        [TestCase(MailKind.Letter, null, "adaCarta")]
+        [TestCase(MailKind.Order, "E03", "E03")]
+        [TestCase(MailKind.Thanks, "E01", "E01")]
+        public void PostmarkKey_ByKind_IsTheHtmlGWseloKey(MailKind kind, string orderId, string expected)
+        {
+            // HTML: drawLetter → GWselo(..., it.k === "ada" || it.k === "car" ? "adaCarta" : it.eid).
+            Assert.AreEqual(expected, MailDesk.PostmarkKey(kind, orderId));
+        }
+
+        [TestCase(1, "AP 3 07")]
+        [TestCase(3, "AP 5 07")]
+        [TestCase(4, "AP 8 07")]
+        public void PostmarkDate_Day_IsTheMonthAbbreviationDayAndYear(int day, string expected)
+        {
+            // HTML: GWcarimbo, "{ab} {n} 07" com abril → AP (dia 1 = qua 3/4, pula o fim de semana).
+            Assert.AreEqual(expected, MailDesk.PostmarkDate(day));
+        }
     }
 }

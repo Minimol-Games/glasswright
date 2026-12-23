@@ -177,6 +177,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("— Lucy, da padaria da esquina", paper.SignatureText);
             StringAssert.StartsWith("Padaria da Lucy · janela retangular|Paga 30 xelins na entrega", paper.CardText,
                 "HTML: NV.fichaLetter l1 e l2 (pagaPrev com 45 peças)");
+            Assert.AreEqual("MERROWBY|7.45 AM|AP 3 07", paper.PostmarkText, "HTML: GWselo com GWcarimbos.merrowby");
             Assert.AreEqual("Aceitar a encomenda", desk.Paper.Verb.GetLocalizedString(), "HTML: carta.btnAceitar");
 
             desk.Paper.Activate();
@@ -204,6 +205,7 @@ namespace Glasswright.PlayMode.Tests.House
 
             var paper = desk.Paper.GetComponent<LetterPaperView>();
             Assert.AreEqual("Merrowby Glass Co. · 3 de abril", paper.PlaceText, "HTML: NV.carta(\"hale\"), a data de ontem");
+            Assert.AreEqual("MERROWBY|6.45 AM|AP 3 07", paper.PostmarkText, "HTML: a carta avulsa leva o carimbo adaCarta");
             Assert.AreEqual("À oficina da Ada,", paper.GreetingText);
             StringAssert.StartsWith("A janela da Lucy passou aqui", paper.Paragraphs[0]);
             Assert.AreEqual("Ler e guardar", desk.Paper.Verb.GetLocalizedString());
