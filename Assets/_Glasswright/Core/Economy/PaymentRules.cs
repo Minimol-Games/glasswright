@@ -76,5 +76,12 @@ namespace Glasswright.Core.Economy
 
         /// <summary>Math.round do JS = math.floor(x + 0.5) (CONVENCOES §5).</summary>
         private static double JsRound(double x) => math.floor(x + 0.5);
+
+        /// <summary>
+        /// O pagamento previsto na ficha da carta, para <paramref name="pieces"/> peças (as de <c>CardPieces</c>), com o
+        /// restauro parcial. HTML: NV.pagaPrev → f.pagamento(eid, n) → A0(M2, n, sujas).
+        /// </summary>
+        public static OrderPayment PreviewPayment(OrderTerms terms, int pieces, bool skipCleaning = false) =>
+            OrderPayment(terms, pieces, DirtySheets(terms, skipCleaning));
     }
 }

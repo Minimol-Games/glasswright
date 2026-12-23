@@ -1,3 +1,4 @@
+using Glasswright.Core.House;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.UIElements;
@@ -20,10 +21,18 @@ namespace Glasswright.UI.House
         internal const int BodyFloor = 22;
         private const float HandScale = 1.3f;
 
-        // HTML: o corpo cabe se y + altura < H − 190; a assinatura vai em min(H − 96, y + 60) (linha de base).
-        private const float BodyLimit = CanvasHeight - 190;
-        private const float SignatureFloor = CanvasHeight - 96;
+        // HTML: o corpo cabe se y + altura < H − max(190, ficha + 150); a assinatura vai em
+        // min(H − max(96, ficha + 70), y + 60) (linha de base). Sem ficha, a altura dela é 0.
+        private const float BodyReserve = 190;
+        private const float BodyReserveOverCard = 150;
+        private const float SignatureReserve = 96;
+        private const float SignatureReserveOverCard = 70;
         private const float SignatureGap = 60;
+
+        // HTML: NV.fichaLetter, as linhas de ficha a cada 34 px desde y + 46, e o clipe de arame #8D939B de 3,2 px.
+        private static readonly Color CardRule = new Color(120 / 255f, 150 / 255f, 180 / 255f, 0.22f);
+        private static readonly Color CardDash = new Color(90 / 255f, 70 / 255f, 48 / 255f, 0.35f);
+        private static readonly Color ClipWire = new Color(141 / 255f, 147 / 255f, 155 / 255f);
 
         // Da linha de base ao topo da caixa do Label, para a Caveat a 47 px (medido no Editor).
         private const float SignatureAscent = 38;
@@ -45,6 +54,15 @@ namespace Glasswright.UI.House
         private Label _signature;
         private Label _time;
         private string _pendingTime = "";
+        private VisualElement _card;
+        private Label _cardLine1;
+        private Label _cardLine2;
+        private VisualElement _cardGlass;
+        private Label _cardGlassTitle;
+        private Label _cardGlassNote;
+        private VisualElement _cardColumns;
+        private LetterCard _pendingCard;
+        private float _cardHeight;
         private string[] _paragraphs = new string[0];
         private MaterialPropertyBlock _block;
         private string _pendingPlace = "";
@@ -66,6 +84,12 @@ namespace Glasswright.UI.House
 
         /// <summary>O tempo explicado no pé do agradecimento (HTML: GWagr[eid].tempo).</summary>
         public string TimeText => _time?.text;
+
+        /// <summary>A ficha mostrada (HTML: NV.fichaLetter); nula fora da carta de encomenda.</summary>
+        public LetterCard Card => _pendingCard;
+
+        /// <summary>Os textos da ficha na tela, para os testes: linhas, título, nota e cada coluna.</summary>
+        public string CardText => _card == null || _pendingCard == null ? "" : string.Join("|", CardTexts());
 
         /// <summary>Os parágrafos do corpo, na ordem.</summary>
         public string[] Paragraphs => _paragraphs;
@@ -111,11 +135,29 @@ namespace Glasswright.UI.House
             _body = root.Q("carta-corpo");
             _signature = root.Q<Label>("carta-assinatura");
             _time = root.Q<Label>("carta-tempo");
+            _card = root.Q("carta-ficha");
+            _cardLine1 = root.Q<Label>("carta-ficha-linha1");
+            _cardLine2 = root.Q<Label>("carta-ficha-linha2");
+            _cardGlass = root.Q("carta-ficha-vidro");
+            _cardGlassTitle = root.Q<Label>("carta-ficha-vidro-titulo");
+            _cardGlassNote = root.Q<Label>("carta-ficha-vidro-nota");
+            _cardColumns = root.Q("carta-ficha-vidro-colunas");
+            if (_card != null)
+            {
+                _card.generateVisualContent += DrawCardRules;
+                _card.RegisterCallback<GeometryChangedEvent>(OnCardLayout);
+                _cardGlass.generateVisualContent += DrawGlassDash;
+                root.Q("carta-ficha-clipe").generateVisualContent += DrawClip;
+            }
             _body?.RegisterCallback<GeometryChangedEvent>(OnBodyLayout);
             if (_paragraphs.Length > 0) Fill();
         }
 
-        private void OnDisable() => _body?.UnregisterCallback<GeometryChangedEvent>(OnBodyLayout);
+        private void OnDisable()
+        {
+            _body?.UnregisterCallback<GeometryChangedEvent>(OnBodyLayout);
+            _card?.UnregisterCallback<GeometryChangedEvent>(OnCardLayout);
+        }
 
         private void OnDestroy()
         {
@@ -133,8 +175,9 @@ namespace Glasswright.UI.House
         /// assinatura. HTML: drawLetter com L = mailLetter(it).
         /// </summary>
         public void Show(string place, string greeting, string body, string signature, bool thanks = false,
-            string time = "")
+            string time = "", LetterCard card = null)
         {
+            _pendingCard = card;
             _pendingTime = time ?? "";
             _paragraphs = string.IsNullOrEmpty(body) ? new string[0] : body.Split('\n');
             _pendingPlace = place ?? "";
@@ -152,6 +195,7 @@ namespace Glasswright.UI.House
             _greeting.style.display = _pendingGreeting.Length > 0 ? DisplayStyle.Flex : DisplayStyle.None;
             _signature.text = _pendingSignature;
             if (_time != null) _time.text = _pendingTime;
+            FillCard();
             _body.Clear();
             foreach (var p in _paragraphs)
             {
@@ -174,16 +218,131 @@ namespace Glasswright.UI.House
             }
         }
 
-        private void OnBodyLayout(GeometryChangedEvent e)
+        private void OnBodyLayout(GeometryChangedEvent e) => Fit();
+
+        private void Fit()
         {
             var bottom = _body.worldBound.yMax - _paper.worldBound.yMin;
-            if (bottom >= BodyLimit && BodySize > BodyFloor)
+            var card = _pendingCard != null ? _cardHeight : 0;
+            if (bottom >= CanvasHeight - Mathf.Max(BodyReserve, card + BodyReserveOverCard) && BodySize > BodyFloor)
             {
                 Apply(Mathf.Max(BodyFloor, BodySize - 2));
                 return;
             }
-            var baseline = Mathf.Min(SignatureFloor, bottom + SignatureGap);
-            _signature.style.top = baseline - SignatureAscent;
+            var floor = CanvasHeight - Mathf.Max(SignatureReserve, card + SignatureReserveOverCard);
+            _signature.style.top = Mathf.Min(floor, bottom + SignatureGap) - SignatureAscent;
+        }
+
+        // A ficha mede depois do corpo: quando a altura muda, o corpo volta a caber desde o começo.
+        private void OnCardLayout(GeometryChangedEvent e)
+        {
+            var h = _card.layout.height;
+            if (Mathf.Approximately(h, _cardHeight)) return;
+            _cardHeight = h;
+            if (_pendingCard != null) Apply(BodyStart);
+        }
+
+        /// <summary>Monta a ficha. HTML: NV.fichaLetter (l1, l2) e NV.vidLetter.</summary>
+        private void FillCard()
+        {
+            if (_card == null) return;
+            _paper.EnableInClassList("gw-carta--ficha", _pendingCard != null);
+            if (_pendingCard == null) return;
+            var c = _pendingCard;
+            _cardLine1.text = c.Line1;
+            _cardLine2.text = c.Line2;
+            _cardGlass.style.display = c.Glass == OrderCardGlass.None ? DisplayStyle.None : DisplayStyle.Flex;
+            _card.EnableInClassList("gw-carta-ficha--tudo", c.Glass == OrderCardGlass.HasEverything);
+            var titled = c.Glass == OrderCardGlass.Needs || c.Glass == OrderCardGlass.Relaxed;
+            _cardGlassTitle.text = c.GlassTitle;
+            _cardGlassTitle.style.display = titled ? DisplayStyle.Flex : DisplayStyle.None;
+            _cardGlassNote.text = c.GlassNote;
+            _cardGlassNote.style.display = c.Glass == OrderCardGlass.Needs ? DisplayStyle.None : DisplayStyle.Flex;
+            _cardColumns.Clear();
+            _cardColumns.style.display = c.Glass == OrderCardGlass.Needs ? DisplayStyle.Flex : DisplayStyle.None;
+            if (c.Glass != OrderCardGlass.Needs) return;
+            foreach (var col in c.Columns)
+            {
+                var box = new VisualElement { pickingMode = PickingMode.Ignore };
+                box.AddToClassList("gw-carta-ficha-coluna");
+                var swatch = new VisualElement { pickingMode = PickingMode.Ignore };
+                swatch.AddToClassList("gw-carta-ficha-amostra");
+                swatch.style.backgroundColor = col.Swatch;
+                box.Add(swatch);
+                box.Add(CardLabel(col.Label, "gw-carta-ficha-familia"));
+                box.Add(string.IsNullOrEmpty(col.Shortfall)
+                    ? CardLabel(col.OnRack, "gw-carta-ficha-tem")
+                    : CardLabel(col.Shortfall, "gw-carta-ficha-falta"));
+                _cardColumns.Add(box);
+            }
+        }
+
+        private static Label CardLabel(string text, string cls)
+        {
+            var l = new Label(text) { pickingMode = PickingMode.Ignore };
+            l.AddToClassList(cls);
+            return l;
+        }
+
+        private System.Collections.Generic.IEnumerable<string> CardTexts()
+        {
+            var g = _pendingCard.Glass;
+            yield return _cardLine1.text;
+            yield return _cardLine2.text;
+            if (g == OrderCardGlass.Needs || g == OrderCardGlass.Relaxed) yield return _cardGlassTitle.text;
+            if (g == OrderCardGlass.HasEverything || g == OrderCardGlass.Relaxed) yield return _cardGlassNote.text;
+            foreach (var l in _cardColumns.Query<Label>().ToList()) yield return l.text;
+        }
+
+        // HTML: for (ly = y + 46; ly < y + h − 8; ly += 34) linha de x + 10 a x + w − 10.
+        private void DrawCardRules(MeshGenerationContext ctx)
+        {
+            var r = _card.contentRect;
+            var p = ctx.painter2D;
+            p.strokeColor = CardRule;
+            p.lineWidth = 1;
+            p.BeginPath();
+            for (var y = 46f; y < r.height - 8; y += 34)
+            {
+                p.MoveTo(new Vector2(10, y));
+                p.LineTo(new Vector2(r.width - 10, y));
+            }
+            p.Stroke();
+        }
+
+        // HTML: tracejado [5, 4] de x0 − 8 a W − 56 em y0 + 2 (o bloco começa em x0 + 4).
+        private void DrawGlassDash(MeshGenerationContext ctx)
+        {
+            if (_pendingCard == null || _pendingCard.Glass == OrderCardGlass.HasEverything) return;
+            var p = ctx.painter2D;
+            p.strokeColor = CardDash;
+            p.lineWidth = 1;
+            p.BeginPath();
+            for (var x = -12f; x < 520; x += 9)
+            {
+                p.MoveTo(new Vector2(x, 2));
+                p.LineTo(new Vector2(Mathf.Min(x + 5, 520), 2));
+            }
+            p.Stroke();
+        }
+
+        // HTML: o clipe em (cx, cy) = (x + 16, y − 16): desce de cy + 56 a cy + 6, meia-volta de raio 7, desce a
+        // cy + 44, meia-volta de raio 5 e sobe a cy + 14. O elemento começa em (x + 12, y − 20).
+        private static void DrawClip(MeshGenerationContext ctx)
+        {
+            const float cx = 4, cy = 4;
+            var p = ctx.painter2D;
+            p.strokeColor = ClipWire;
+            p.lineWidth = 3.2f;
+            p.lineCap = LineCap.Round;
+            p.BeginPath();
+            p.MoveTo(new Vector2(cx, cy + 56));
+            p.LineTo(new Vector2(cx, cy + 6));
+            p.Arc(new Vector2(cx + 7, cy + 6), 7, Angle.Degrees(180), Angle.Degrees(360), ArcDirection.Clockwise);
+            p.LineTo(new Vector2(cx + 14, cy + 44));
+            p.Arc(new Vector2(cx + 9, cy + 44), 5, Angle.Degrees(0), Angle.Degrees(180), ArcDirection.Clockwise);
+            p.LineTo(new Vector2(cx + 4, cy + 14));
+            p.Stroke();
         }
     }
 }

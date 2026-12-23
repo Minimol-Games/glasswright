@@ -1,5 +1,7 @@
 using Glasswright.Core.Content;
+using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
+using Glasswright.Core.Glass;
 using Glasswright.Core.State;
 using Unity.Mathematics;
 
@@ -82,5 +84,26 @@ namespace Glasswright.Core.House
             if (GuidanceRules.GlassTarget(s) != orderId) return House.AcceptGlassNote.None;
             return GlassCoFlow.IsOpen(s, c) ? House.AcceptGlassNote.ShortBuyAtTheGlassCo : House.AcceptGlassNote.ShortGlassCoClosed;
         }
+
+        /// <summary>
+        /// A ficha presa com clipe na carta de encomenda: por correio ou da cidade, o pagamento previsto e o bloco de
+        /// vidro. HTML: NV.fichaLetter, NV.pagaPrev e NV.vidLetter.
+        /// </summary>
+        public static OrderCard OrderCard(GameState s, IGameContent c, string orderId)
+        {
+            var pay = PaymentRules.PreviewPayment(c.Terms(orderId), c.CardPieces(orderId),
+                CraftFlow.IsAuto(s, CraftStage.Cleaning)).Total;
+            var need = c.GlassNeed(orderId);
+            var shortfall = GlassFlow.Shortfall(s, c, orderId);
+            var glass = s.GlassMode == GlassMode.Off || s.Glass == null ? OrderCardGlass.None
+                : s.GlassMode == GlassMode.Relax ? OrderCardGlass.Relaxed
+                : shortfall.Count == 0 ? OrderCardGlass.HasEverything
+                : OrderCardGlass.Needs;
+            return new House.OrderCard(!c.IsCityOrder(orderId), pay, glass, need, shortfall);
+        }
+
+        /// <summary>O preço na Glass Co. do que falta de uma família. HTML: NV.vidCusto({ [k]: falta }).</summary>
+        public static int ShortfallCost(IGameContent c, string family, double squareMeters) =>
+            GlassRules.Cost(new GlassAmounts().Set(family, squareMeters), c.FamilyPrices);
     }
 }

@@ -93,5 +93,24 @@ namespace Glasswright.Core.Tests.Economy
             Assert.AreEqual(p.Total, p.Letter + p.Pieces + p.Dirty + p.Level);
             Assert.AreEqual(0, p.Total % 5);
         }
+
+        // HTML: NV.pagaPrev(eid) = f.pagamento(eid, Z2.v10.alvo || M2.tamanho).total, lido do jogo no dia 1.
+        [TestCase("E01", 30)]
+        [TestCase("E02", 60)]
+        [TestCase("E03", 50)]
+        [TestCase("E05", 95)]
+        [TestCase("E06", 70)]
+        [TestCase("E09", 85)]
+        [TestCase("E04", 65)]
+        [TestCase("E07", 65)]
+        [TestCase("E08", 15)]
+        [TestCase("E10", 80)]
+        [TestCase("E11", 40)]
+        [TestCase("E12", 65)]
+        public void PreviewPayment_TheCardPieces_IsTheHtmlPagaPrev(string orderId, int expected)
+        {
+            var c = Glasswright.Core.Tests.Support.HtmlContent.Instance;
+            Assert.AreEqual(expected, PaymentRules.PreviewPayment(c.Terms(orderId), c.CardPieces(orderId)).Total);
+        }
     }
 }

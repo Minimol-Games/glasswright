@@ -175,6 +175,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Merrowby-on-Sea, 3 de abril de 1907", paper.PlaceText, "HTML: GWf bd0d84a6 com a data curta");
             StringAssert.StartsWith("Vitralista, aqui é a Lucy", paper.Paragraphs[0]);
             Assert.AreEqual("— Lucy, da padaria da esquina", paper.SignatureText);
+            StringAssert.StartsWith("Padaria da Lucy · janela retangular|Paga 30 xelins na entrega", paper.CardText,
+                "HTML: NV.fichaLetter l1 e l2 (pagaPrev com 45 peças)");
             Assert.AreEqual("Aceitar a encomenda", desk.Paper.Verb.GetLocalizedString(), "HTML: carta.btnAceitar");
 
             desk.Paper.Activate();

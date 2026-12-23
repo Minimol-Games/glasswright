@@ -105,3 +105,133 @@
     white-space: normal;
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
 }
+
+/* HTML: NV.fichaLetter, a ficha presa com clipe na carta de encomenda: x = 64, largura W − 104, a 34 px da borda de
+   baixo, papel #FBF6E6 com borda rgba(90,70,48,.35) e girada −0,008 rad; as linhas de ficha saem do código. */
+.gw-carta-ficha {
+    display: none;
+    position: absolute;
+    left: 64px;
+    width: 576px;
+    bottom: 34px;
+    padding-bottom: 6px;
+    background-color: rgb(251, 246, 230);
+    border-width: 1px;
+    border-color: rgba(90, 70, 48, 0.35);
+    rotate: -0.458deg;
+    overflow: visible;
+}
+
+.gw-carta--ficha .gw-carta-ficha {
+    display: flex;
+}
+
+/* l1 bold 24px Georgia em (x + 36, y + 36) e l2 24px em y + 70 (linhas de base); o bloco de vidro começa em y + 92. */
+.gw-carta-ficha-topo {
+    height: 92px;
+    padding-left: 36px;
+    padding-top: 15px;
+}
+
+.gw-carta-ficha-linha1 {
+    margin: 0;
+    padding: 0;
+    height: 34px;
+    font-size: 24px;
+    color: rgb(42, 38, 34);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-carta-ficha-linha2 {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    color: rgb(42, 38, 34);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+}
+
+/* HTML: NV.vidLetter em x0 = 100 (o bloco em x0 + 4); tem tudo: 34 px; tranquilo: 100 px; com falta: 74 + 20 por linha. */
+.gw-carta-ficha-vidro {
+    margin-left: 40px;
+    width: 520px;
+}
+
+.gw-carta-ficha-vidro-titulo {
+    margin: 8px 0 0 0;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(60, 56, 51);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-carta-ficha-vidro-nota {
+    margin: 6px 0 0 0;
+    padding: 0;
+    min-height: 34px;
+    font-size: 22px;
+    color: rgb(60, 56, 51);
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-carta-ficha--tudo .gw-carta-ficha-vidro-nota {
+    margin: 0 0 0 -4px;
+    color: rgb(63, 90, 69);
+}
+
+.gw-carta-ficha-vidro-colunas {
+    flex-direction: row;
+    margin-top: 10px;
+    padding-bottom: 14px;
+}
+
+.gw-carta-ficha-coluna {
+    width: 173px;
+    padding-left: 26px;
+}
+
+/* O quadrado da família: 18 × 18 na cor NV.FAMCOR com traço #3C3833 de 1,5 px. */
+.gw-carta-ficha-amostra {
+    position: absolute;
+    left: 0;
+    top: 6px;
+    width: 18px;
+    height: 18px;
+    border-width: 1.5px;
+    border-color: rgb(60, 56, 51);
+}
+
+.gw-carta-ficha-familia {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: rgb(60, 56, 51);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-carta-ficha-falta {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 16px;
+    color: rgb(168, 116, 28);
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-carta-ficha-tem {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 19px;
+    color: rgb(63, 122, 58);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* O clipe de arame no canto (x + 16, y − 16), traço #8D939B de 3,2 px, desenhado no código. */
+.gw-carta-ficha-clipe {
+    position: absolute;
+    left: 12px;
+    top: -20px;
+    width: 26px;
+    height: 64px;
+    overflow: visible;
+}

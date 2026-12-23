@@ -2753,6 +2753,38 @@ MonoBehaviour:
     m_Localized: "La Glass Co. abre para el taller el lunes. El se\xF1or Hale avisa por correo."
     m_Metadata:
       m_Items: []
+  - m_Id: 7577481686974464
+    m_Localized: "{0} \xB7 plano adjunto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889024
+    m_Localized: "{0} \xB7 ventana {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889025
+    m_Localized: Paga {0} chelines a la entrega
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889026
+    m_Localized: Vidrio necesario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889027
+    m_Localized: en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889028
+    m_Localized: 'Vidrio: todo en el estante.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889029
+    m_Localized: "El cliente manda el vidrio tambi\xE9n, en un caj\xF3n con paja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889030
+    m_Localized: "faltan {0} \xB7 unos {1} chelines en la Glass Co."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

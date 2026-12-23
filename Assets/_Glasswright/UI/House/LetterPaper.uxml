@@ -11,5 +11,17 @@
         </ui:VisualElement>
         <ui:Label name="carta-assinatura" class="gw-carta-assinatura" picking-mode="Ignore" />
         <ui:Label name="carta-tempo" class="gw-carta-tempo" picking-mode="Ignore" />
+        <ui:VisualElement name="carta-ficha" class="gw-carta-ficha" picking-mode="Ignore">
+            <ui:VisualElement name="carta-ficha-topo" class="gw-carta-ficha-topo" picking-mode="Ignore">
+                <ui:Label name="carta-ficha-linha1" class="gw-carta-ficha-linha1" picking-mode="Ignore" />
+                <ui:Label name="carta-ficha-linha2" class="gw-carta-ficha-linha2" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="carta-ficha-vidro" class="gw-carta-ficha-vidro" picking-mode="Ignore">
+                <ui:Label name="carta-ficha-vidro-titulo" class="gw-carta-ficha-vidro-titulo" picking-mode="Ignore" />
+                <ui:Label name="carta-ficha-vidro-nota" class="gw-carta-ficha-vidro-nota" picking-mode="Ignore" />
+                <ui:VisualElement name="carta-ficha-vidro-colunas" class="gw-carta-ficha-vidro-colunas" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="carta-ficha-clipe" class="gw-carta-ficha-clipe" picking-mode="Ignore" />
+        </ui:VisualElement>
     </ui:VisualElement>
 </ui:UXML>

@@ -67,6 +67,8 @@ namespace Glasswright.Framework.Content
 
         public int NominalSize(string orderId) => Order(orderId).NominalSize;
 
+        public int CardPieces(string orderId) => Order(orderId).CardPieces;
+
         public GlassAmounts GlassNeed(string orderId) => Amounts(Order(orderId).GlassNeed);
 
         public string OrderStainedGlass(string orderId) => Order(orderId).StainedGlass;

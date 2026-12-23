@@ -72,6 +72,13 @@ namespace Glasswright.Core.Tests.Support
 
         public int NominalSize(string orderId) => HtmlData.Orders[orderId]!["tamanho"]!.Value<int>();
 
+        public int CardPieces(string orderId)
+        {
+            var glass = HtmlData.Orders[orderId]!["vitral"]!.Value<string>()!.ToUpperInvariant();
+            var target = HtmlData.Windows[glass]?["v10"]?["alvo"]?.Value<int>() ?? 0;
+            return target > 0 ? target : NominalSize(orderId);
+        }
+
         public GlassAmounts GlassNeed(string orderId)
         {
             var (w, h) = HtmlData.OrderWindowSize(orderId);

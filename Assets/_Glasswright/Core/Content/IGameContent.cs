@@ -30,6 +30,9 @@ namespace Glasswright.Core.Content
         /// <summary>Tamanho nominal em peças (M2.tamanho).</summary>
         int NominalSize(string orderId);
 
+        /// <summary>Peças que a ficha da carta conta no pagamento previsto: Z2.v10.alvo do vitral, ou M2.tamanho. HTML: NV.pagaPrev.</summary>
+        int CardPieces(string orderId);
+
         /// <summary>Vidro necessário por família (NV.vidNeed).</summary>
         GlassAmounts GlassNeed(string orderId);
 

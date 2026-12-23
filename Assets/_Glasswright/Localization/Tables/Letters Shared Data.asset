@@ -331,6 +331,54 @@ MonoBehaviour:
     m_Key: thanks.E09.tempo
     m_Metadata:
       m_Items: []
+  - m_Id: 22502885457920
+    m_Key: letter.E01.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400960
+    m_Key: letter.E02.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400961
+    m_Key: letter.E03.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400962
+    m_Key: letter.E05.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400963
+    m_Key: letter.E06.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400964
+    m_Key: letter.E09.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400965
+    m_Key: letter.E04.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400966
+    m_Key: letter.E07.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400967
+    m_Key: letter.E08.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400968
+    m_Key: letter.E10.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400969
+    m_Key: letter.E11.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 22502927400970
+    m_Key: letter.E12.forma
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -2753,6 +2753,38 @@ MonoBehaviour:
     m_Localized: A Glass Co. abre para a oficina segunda. O Sr. Hale avisa pelo correio.
     m_Metadata:
       m_Items: []
+  - m_Id: 7577481686974464
+    m_Localized: "{0} \xB7 planta anexa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889024
+    m_Localized: "{0} \xB7 janela {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889025
+    m_Localized: Paga {0} xelins na entrega
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889026
+    m_Localized: "Vidro necess\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889027
+    m_Localized: na estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889028
+    m_Localized: 'Vidro: tem tudo na estante.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889029
+    m_Localized: O cliente manda o vidro junto, num caixote com palha.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7577481749889030
+    m_Localized: "falta {0} \xB7 cerca de {1} xelins na Glass Co."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

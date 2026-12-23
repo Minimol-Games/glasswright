@@ -19,5 +19,8 @@ namespace Glasswright.House
 
         [Tooltip("A assinatura (M2[eid].assinatura; vazia usa o nome do cliente, NV.nomeCli).")]
         public LocalizedString Signature;
+
+        [Tooltip("A forma da janela em minúsculas, para a ficha (Z2.forma_nome.toLowerCase()).")]
+        public LocalizedString Shape;
     }
 }
