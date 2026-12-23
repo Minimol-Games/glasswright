@@ -85,6 +85,11 @@ namespace Glasswright.Core.Flow
             return item;
         }
 
+        /// <summary>
+        /// A mesa do correio ficou vazia: o correio do dia foi lido. HTML: correio n.finish (de.mailDone = !0).
+        /// </summary>
+        public static void Finish(GameState s) => s.MailDone = true;
+
         /// <summary>Efeitos das cartas avulsas. HTML: NV.cartaLida.</summary>
         private static void ReadLetter(GameState s, string letterId)
         {

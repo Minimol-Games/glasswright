@@ -272,6 +272,10 @@ PrefabInstance:
       value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+      propertyPath: _screens.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: '_rooms.Array.data[0]'
       value: 
       objectReference: {fileID: 1001049251}
@@ -283,6 +287,10 @@ PrefabInstance:
       propertyPath: '_rooms.Array.data[2]'
       value: 
       objectReference: {fileID: 929306932}
+    - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+      propertyPath: '_screens.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1644668007}
     - target: {fileID: 8057415584524234089, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -328,6 +336,70 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+--- !u!1001 &1644668006
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1051485626346302920, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+--- !u!114 &1644668007 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3165251490735463902, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+  m_PrefabInstance: {fileID: 1644668006}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
 --- !u!1001 &2090021253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -404,3 +476,4 @@ SceneRoots:
   - {fileID: 2090021253}
   - {fileID: 929306931}
   - {fileID: 1378243396}
+  - {fileID: 1644668006}

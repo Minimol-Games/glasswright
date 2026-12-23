@@ -244,12 +244,17 @@ namespace Glasswright.App.House
 
             _house.SetHour(State.Hour);
             Navigation.RoomChanged += OnRoomChanged;
+            Navigation.ScreenOpened += OnScreenOpened;
             Navigation.Enter(_startRoom);
         }
 
         private void OnDestroy()
         {
-            if (Navigation != null) Navigation.RoomChanged -= OnRoomChanged;
+            if (Navigation != null)
+            {
+                Navigation.RoomChanged -= OnRoomChanged;
+                Navigation.ScreenOpened -= OnScreenOpened;
+            }
             if (_house == null) return;
             foreach (var room in _house.Rooms)
             foreach (var h in room.Hotspots)
@@ -277,6 +282,12 @@ namespace Glasswright.App.House
         {
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
+            if (Navigation.Screen != null)
+            {
+                // Numa tela 3D, Q/E não trocam de cômodo e Esc (B) volta ao cômodo (HTML: K0 só na cena "A"; tv).
+                if (Pressed(_back)) GoBack();
+                return;
+            }
             if (_house.Zoomed != null)
             {
                 // De perto, Q/E não trocam de cômodo e Esc (B) volta à vista do cômodo (HTML: K0 só no hub; em).
@@ -324,6 +335,40 @@ namespace Glasswright.App.House
             if (target != null) Navigation.Enter(target);
         }
 
+        private void OnScreenOpened(string id)
+        {
+            var screen = _house.ShowScreen(id);
+            // A cena da casa não recebe cliques enquanto a tela está aberta (HTML: ie.scene === "S").
+            _input.SetHotspots(Array.Empty<Hotspot>());
+            if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
+        }
+
+        /// <summary>
+        /// C11 · a mesa do correio abre com a pilha de cartas no canto; sem cartas, o correio do dia está lido e a tela
+        /// volta sozinha à loja. HTML: correio enter (Bt(0.45) → next ou finish) e n.finish (Bt(1.4, St.leave)).
+        /// </summary>
+        private void EnterMail(MailDeskView desk)
+        {
+            desk.ShowPile(MailDesk.PileSheets(State.Mail.Count, letterOut: false));
+            if (State.Mail.Count == 0) _ = FinishEmptyMail();
+        }
+
+        private async Awaitable FinishEmptyMail()
+        {
+            var token = destroyCancellationToken;
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(MailEnterDelay, token);
+                if (Navigation.Screen != ScreenIds.Mail || State.Mail.Count != 0) return;
+                MailFlow.Finish(State);
+                await Awaitable.WaitForSecondsAsync(MailLeaveDelay, token);
+                if (Navigation.Screen == ScreenIds.Mail) GoBack();
+            }
+            catch (OperationCanceledException)
+            {
+            }
+        }
+
         private void OnRoomChanged(string id)
         {
             var room = _house.Show(id);
@@ -351,6 +396,13 @@ namespace Glasswright.App.House
             if (door != null)
             {
                 Navigation.Enter(door.Target);
+                return;
+            }
+            // Estação "screen": abre a tela 3D por cima do cômodo (HTML: Pf → Ls(n.to, { push: n })).
+            var screen = h.GetComponent<ScreenStation>();
+            if (screen != null && _house.FindScreen(screen.Target) != null)
+            {
+                Navigation.OpenScreen(screen.Target);
                 return;
             }
             // O muro vazio fica desligado (HTML: off da estação muro).
@@ -458,6 +510,10 @@ namespace Glasswright.App.House
         private const string MareStation = "egua";
         private const string BoardStation = "quadro";
         private const string DrawingStation = "vidi";
+
+        // HTML: correio enter → Bt(0.45, next/finish); n.finish → Bt(1.4, St.leave).
+        internal const float MailEnterDelay = 0.45f;
+        internal const float MailLeaveDelay = 1.4f;
         private const string DispatchWallStation = "muro";
 
         /// <summary>A legenda de perto da placa (HTML: ge.st placa, caption).</summary>

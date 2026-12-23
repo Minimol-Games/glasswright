@@ -1,0 +1,2704 @@
+{
+  "id": "correio",
+  "code": "V03",
+  "name": "Correspondência",
+  "station": "cor",
+  "room": null,
+  "camDef": {
+    "ortho": 1.05,
+    "pos": [0,3,0],
+    "tgt": [0,0,0],
+    "up": [0,0,-1]
+  },
+  "camera": {
+    "type": "OrthographicCamera",
+    "position": [0,3,0],
+    "zoom": 1,
+    "near": 0.1,
+    "far": 40,
+    "left": -0.9333333333333333,
+    "right": 0.9333333333333333,
+    "top": 0.525,
+    "bottom": -0.525,
+    "quaternion": [-0.7071,0,0,0.7071]
+  },
+  "lights": [
+    {
+      "type": "HemisphereLight",
+      "path": "HemisphereLight",
+      "position": [0,1,0],
+      "color": "#e6ecf5",
+      "groundColor": "#7a7875",
+      "intensity": 0.858,
+      "distance": null,
+      "decay": null,
+      "angle": null,
+      "penumbra": null,
+      "castShadow": null,
+      "target": null
+    },
+    {
+      "type": "SpotLight",
+      "path": "SpotLight",
+      "position": [2.6,2.6,-1.9],
+      "color": "#fff2dc",
+      "groundColor": null,
+      "intensity": 2.97,
+      "distance": 0,
+      "decay": 0,
+      "angle": 0.4189,
+      "penumbra": 0,
+      "castShadow": true,
+      "target": [0,0,0]
+    },
+    {
+      "type": "PointLight",
+      "path": "PointLight",
+      "position": [-0.66,0.26,-0.17],
+      "color": "#ffa860",
+      "groundColor": null,
+      "intensity": 0.065,
+      "distance": 2.2,
+      "decay": 2,
+      "angle": null,
+      "penumbra": null,
+      "castShadow": null,
+      "target": null
+    }
+  ],
+  "meshes": [
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 2.6,
+        "height": 0.05,
+        "depth": 1.6,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#3b3027",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.75,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,-0.025,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-1.3,-0.05,-0.8],
+        "max": [1.3,0,0.8]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 1.02,
+        "height": 0.008,
+        "depth": 0.72,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#ffffff",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 1,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": true
+      },
+      "position": [0.03,0.004,0.01],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.48,0,-0.35],
+        "max": [0.54,0.008,0.37]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "ExtrudeGeometry"
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#5d3a1c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.48,0.02,-0.35],
+      "rotationYXZ": [1.5708,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.48,0.014,-0.35],
+        "max": [-0.35,0.02,-0.22]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "ExtrudeGeometry"
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#5d3a1c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.48,0.02,0.37],
+      "rotationYXZ": [1.5708,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.48,0.014,0.24],
+        "max": [-0.35,0.02,0.37]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "ExtrudeGeometry"
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#5d3a1c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.54,0.02,-0.35],
+      "rotationYXZ": [1.5708,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.41,0.014,-0.35],
+        "max": [0.54,0.02,-0.22]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "ExtrudeGeometry"
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#5d3a1c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.54,0.02,0.37],
+      "rotationYXZ": [1.5708,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.41,0.014,0.24],
+        "max": [0.54,0.02,0.37]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.085,
+        "radiusBottom": 0.095,
+        "height": 0.03,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#b89a5c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0.15,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.015,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.755,0,-0.265],
+        "max": [-0.565,0.03,-0.075]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.05,
+        "radiusBottom": 0.06,
+        "height": 0.16,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshBasicMaterial",
+        "name": null,
+        "color": "#dddad5",
+        "emissive": null,
+        "emissiveIntensity": null,
+        "roughness": null,
+        "metalness": null,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.11,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.72,0.03,-0.23],
+        "max": [-0.6,0.19,-0.11]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.025,
+        "radiusBottom": 0.05,
+        "height": 0.03,
+        "radialSegments": 16,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#b89a5c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0.15,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.2,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.71,0.185,-0.22],
+        "max": [-0.61,0.215,-0.12]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "TorusGeometry",
+        "radius": 0.055,
+        "tube": 0.009,
+        "radialSegments": 8,
+        "tubularSegments": 24,
+        "arc": 3.141592653589793,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.4,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.57,0.11,-0.17],
+      "rotationYXZ": [0,0,-1.5708],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.57,0.046,-0.179],
+        "max": [-0.506,0.174,-0.161]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.1,
+        "radiusBottom": 0.1,
+        "height": 0.006,
+        "radialSegments": 32,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.4,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.003,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.76,0,-0.27],
+        "max": [-0.56,0.006,-0.07]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "SphereGeometry",
+        "radius": 0.016,
+        "widthSegments": 24,
+        "heightSegments": 16,
+        "phiStart": 0,
+        "phiLength": 6.283185307179586,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshBasicMaterial",
+        "name": null,
+        "color": "#ffb84a",
+        "emissive": null,
+        "emissiveIntensity": null,
+        "roughness": null,
+        "metalness": null,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.115,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1.7,1],
+      "bounds": {
+        "min": [-0.676,0.0878,-0.186],
+        "max": [-0.644,0.1422,-0.154]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.05,
+        "height": 0.012,
+        "depth": 0.012,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.4,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.76,0.05,-0.17],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.785,0.044,-0.176],
+        "max": [-0.735,0.056,-0.164]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.085,
+        "radiusBottom": 0.085,
+        "height": 0.004,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#2b1c11",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.76,0.003,-0.38],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.675,0.001,-0.465],
+        "max": [0.845,0.005,-0.295]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.07,
+        "radiusBottom": 0.075,
+        "height": 0.07,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": true,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#1d2236",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.25,
+        "metalness": 0.1,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.76,0.04,-0.38],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.685,0.005,-0.455],
+        "max": [0.835,0.075,-0.305]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.034,
+        "radiusBottom": 0.034,
+        "height": 0.02,
+        "radialSegments": 24,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.35,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.76,0.082,-0.38],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.726,0.072,-0.414],
+        "max": [0.794,0.092,-0.346]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.022,
+        "radiusBottom": 0.022,
+        "height": 0.004,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#2b1c11",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.76,0.094,-0.38],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.738,0.092,-0.402],
+        "max": [0.782,0.096,-0.358]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.012,
+        "height": 0.012,
+        "depth": 0.2,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e6dcc4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.6,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.74,0.012,-0.18],
+      "rotationYXZ": [0,1.25,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.6432,0.006,-0.2172],
+        "max": [0.8368,0.018,-0.1428]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.014,
+        "height": 0.014,
+        "depth": 0.05,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.35,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.8539,0.012,-0.1422],
+      "rotationYXZ": [0,1.25,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.8279,0.005,-0.1567],
+        "max": [0.8798,0.019,-0.1276]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.062,
+        "radiusBottom": 0.062,
+        "height": 0.004,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#2b1c11",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.56,0.003,-0.35],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.498,0.001,-0.412],
+        "max": [0.622,0.005,-0.288]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.052,
+        "radiusBottom": 0.056,
+        "height": 0.012,
+        "radialSegments": 28,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.35,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.56,0.01,-0.35],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.504,0.004,-0.406],
+        "max": [0.616,0.016,-0.294]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.022,
+        "radiusBottom": 0.03,
+        "height": 0.05,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.35,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.56,0.04,-0.35],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.53,0.015,-0.38],
+        "max": [0.59,0.065,-0.32]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.032,
+        "radiusBottom": 0.022,
+        "height": 0.012,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#8a6420",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.5,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.56,0.07,-0.35],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.528,0.064,-0.382],
+        "max": [0.592,0.076,-0.318]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.034,
+        "radiusBottom": 0.034,
+        "height": 0.004,
+        "radialSegments": 24,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#a23b2a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.6,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.68,0.004,-0.33],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.646,0.002,-0.364],
+        "max": [0.714,0.006,-0.296]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.014,
+        "height": 0.014,
+        "depth": 0.12,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#a23b2a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.6,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.54,0.008,-0.21],
+      "rotationYXZ": [0,-0.5,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.5051,0.001,-0.266],
+        "max": [0.5749,0.015,-0.154]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.3,
+        "height": 0.03,
+        "depth": 0.4,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#6c4a3c",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.74,0.015,0.16],
+      "rotationYXZ": [0,-0.08,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.5745,0,-0.0513],
+        "max": [0.9055,0.03,0.3713]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.3,
+        "height": 0.004,
+        "depth": 0.4,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#7a574a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.7,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.74,0.032,0.16],
+      "rotationYXZ": [0,-0.08,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.5745,0.03,-0.0513],
+        "max": [0.9055,0.034,0.3713]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.035,
+        "height": 0.034,
+        "depth": 0.4,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#6b4423",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.8,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.6054,0.017,0.1492],
+      "rotationYXZ": [0,-0.08,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.572,0,-0.0515],
+        "max": [0.6389,0.034,0.35]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.17,
+        "height": 0.002,
+        "depth": 0.05,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0.7663,0.036,0.0819],
+      "rotationYXZ": [0,-0.08,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.6796,0.035,0.0501],
+        "max": [0.8531,0.037,0.1136]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.022,
+        "height": 0.005,
+        "depth": 0.2,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.4,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.14,0.03,0.04],
+      "rotationYXZ": [0,-1.5708,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.24,0.0275,0.029],
+        "max": [-0.04,0.0325,0.051]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.03,
+        "height": 0.016,
+        "depth": 0.1,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e6dcc4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.8,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.29,0.034,0.04],
+      "rotationYXZ": [0,-1.5708,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.34,0.026,0.025],
+        "max": [-0.24,0.042,0.055]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.032,
+        "height": 0.018,
+        "depth": 0.012,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a14a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.4,
+        "metalness": 0.4,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.24,0.034,0.04],
+      "rotationYXZ": [0,-1.5708,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.246,0.025,0.024],
+        "max": [-0.234,0.043,0.056]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "SphereGeometry",
+        "radius": 0.05,
+        "widthSegments": 24,
+        "heightSegments": 16,
+        "phiStart": 0,
+        "phiLength": 6.283185307179586,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e6dcc4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.75,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.05,0.02,0.035],
+      "rotationYXZ": [0,0,0],
+      "scale": [1.15,0.4,0.9],
+      "bounds": {
+        "min": [-0.0075,0,-0.01],
+        "max": [0.1075,0.04,0.08]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "SphereGeometry",
+        "radius": 0.02,
+        "widthSegments": 24,
+        "heightSegments": 16,
+        "phiStart": 0,
+        "phiLength": 6.283185307179586,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e6dcc4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.75,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.022,0.012],
+      "rotationYXZ": [0,0,0],
+      "scale": [1.7,0.5,0.75],
+      "bounds": {
+        "min": [-0.034,0.012,-0.003],
+        "max": [0.034,0.032,0.027]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "SphereGeometry",
+        "radius": 0.018,
+        "widthSegments": 24,
+        "heightSegments": 16,
+        "phiStart": 0,
+        "phiLength": 6.283185307179586,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e6dcc4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.75,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.012,0.022,-0.012],
+      "rotationYXZ": [0,0,0],
+      "scale": [1.5,0.5,0.75],
+      "bounds": {
+        "min": [-0.015,0.013,-0.0255],
+        "max": [0.039,0.031,0.0015]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.09,
+        "height": 0.03,
+        "depth": 0.11,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#d2c29a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.75,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.12,0.016,0.085],
+      "rotationYXZ": [0,-0.7,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0.0502,0.001,0.0139],
+        "max": [0.1898,0.031,0.1561]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.42,
+        "height": 0.002,
+        "depth": 0.18999999999999997,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.21,-0.001,-0.095],
+        "max": [0.21,0.001,0.095]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.42,
+        "height": 0.002,
+        "depth": 0.18999999999999997,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0.002,-0.19],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.21,0.001,-0.285],
+        "max": [0.21,0.003,-0.095]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.42,
+        "height": 0.002,
+        "depth": 0.18999999999999997,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0.003,0.19],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.21,0.002,0.095],
+        "max": [0.21,0.004,0.285]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.004,
+        "depth": 0.31,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.12,-0.002,-0.155],
+        "max": [0.12,0.002,0.155]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.39,
+        "height": 0.004,
+        "depth": 0.26,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.195,-0.002,-0.13],
+        "max": [0.195,0.002,0.13]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.3,
+        "height": 0.005,
+        "depth": 0.2,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e2dccf",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.016,0.03],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.15,0.0135,-0.07],
+        "max": [0.15,0.0185,0.13]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "ExtrudeGeometry"
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#cfc8b9",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 2,
+        "map": null
+      },
+      "position": [0,0.022,-0.07],
+      "rotationYXZ": [1.5708,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.15,0.02,-0.07],
+        "max": [0.15,0.022,0.035]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.024,
+        "radiusBottom": 0.026,
+        "height": 0.008,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#9a2a25",
+        "emissive": "#2a0210",
+        "emissiveIntensity": 1,
+        "roughness": 0.28,
+        "metalness": 0.12,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.026,0.03],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [0,0.022,0.004],
+        "max": [0.026,0.03,0.056]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": true,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.024,
+        "radiusBottom": 0.026,
+        "height": 0.008,
+        "radialSegments": 20,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 3.141592653589793,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#9a2a25",
+        "emissive": "#2a0210",
+        "emissiveIntensity": 1,
+        "roughness": 0.28,
+        "metalness": 0.12,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.026,0.03],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.026,0.022,0.004],
+        "max": [0,0.03,0.056]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.26,
+        "height": 0.012,
+        "depth": 0.17,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#bdb5a4",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.95,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.13,-0.006,-0.085],
+        "max": [0.13,0.006,0.085]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.265,
+        "height": 0.004,
+        "depth": 0.006,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a16a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.008,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.1325,0.006,-0.003],
+        "max": [0.1325,0.01,0.003]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.006,
+        "height": 0.004,
+        "depth": 0.175,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a16a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.008,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.003,0.006,-0.0875],
+        "max": [0.003,0.01,0.0875]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "SphereGeometry",
+        "radius": 0.011,
+        "widthSegments": 24,
+        "heightSegments": 16,
+        "phiStart": 0,
+        "phiLength": 6.283185307179586,
+        "thetaStart": 0,
+        "thetaLength": 3.141592653589793
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a16a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0.012,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.011,0.001,-0.011],
+        "max": [0.011,0.023,0.011]
+      }
+    },
+    {
+      "path": "Group/Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 1,
+        "height": 0.004,
+        "depth": 0.006,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#c9a16a",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0.0384,0.012,0.0235],
+      "rotationYXZ": [0,-0.55,0],
+      "scale": [0.09,1,1],
+      "bounds": {
+        "min": [-0.0016,0.01,-0.0026],
+        "max": [0.0783,0.014,0.0496]
+      }
+    },
+    {
+      "path": "Group/Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.004,
+        "depth": 0.15,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": [
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#ffffff",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": true
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        },
+        {
+          "type": "MeshStandardMaterial",
+          "name": null,
+          "color": "#d9d3c7",
+          "emissive": "#000000",
+          "emissiveIntensity": 1,
+          "roughness": 0.9,
+          "metalness": 0,
+          "opacity": 1,
+          "transparent": null,
+          "side": 0,
+          "map": null
+        }
+      ],
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.12,-0.002,-0.075],
+        "max": [0.12,0.002,0.075]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.006,
+        "depth": 0.16,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e2dccf",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.66,0.012,0.24],
+      "rotationYXZ": [0,-0.1,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.7874,0.009,0.1484],
+        "max": [-0.5326,0.015,0.3316]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.006,
+        "depth": 0.16,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#cfc8b9",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.652,0.021,0.228],
+      "rotationYXZ": [0,0.12,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.7807,0.018,0.1342],
+        "max": [-0.5233,0.024,0.3218]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.006,
+        "depth": 0.16,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#e2dccf",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.644,0.03,0.216],
+      "rotationYXZ": [0,-0.1,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.7714,0.027,0.1244],
+        "max": [-0.5166,0.033,0.3076]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "BoxGeometry",
+        "width": 0.24,
+        "height": 0.006,
+        "depth": 0.16,
+        "widthSegments": 1,
+        "heightSegments": 1,
+        "depthSegments": 1
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#cfc8b9",
+        "emissive": "#000000",
+        "emissiveIntensity": 1,
+        "roughness": 0.9,
+        "metalness": 0,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [-0.636,0.039,0.204],
+      "rotationYXZ": [0,0.12,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.7647,0.036,0.1102],
+        "max": [-0.5073,0.042,0.2978]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    },
+    {
+      "path": "Mesh",
+      "kind": "Mesh",
+      "visible": false,
+      "geometry": {
+        "type": "CylinderGeometry",
+        "radiusTop": 0.017,
+        "radiusBottom": 0.017,
+        "height": 0.004,
+        "radialSegments": 18,
+        "heightSegments": 1,
+        "openEnded": false,
+        "thetaStart": 0,
+        "thetaLength": 6.283185307179586
+      },
+      "material": {
+        "type": "MeshStandardMaterial",
+        "name": null,
+        "color": "#f2cf6e",
+        "emissive": "#5a4412",
+        "emissiveIntensity": 1,
+        "roughness": 0.35,
+        "metalness": 0.3,
+        "opacity": 1,
+        "transparent": null,
+        "side": 0,
+        "map": null
+      },
+      "position": [0,0,0],
+      "rotationYXZ": [0,0,0],
+      "scale": [1,1,1],
+      "bounds": {
+        "min": [-0.0167,-0.002,-0.017],
+        "max": [0.0167,0.002,0.017]
+      }
+    }
+  ]
+}

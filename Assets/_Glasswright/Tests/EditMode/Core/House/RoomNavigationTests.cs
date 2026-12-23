@@ -111,5 +111,59 @@ namespace Glasswright.Core.Tests.House
         {
             Assert.IsNull(new RoomNavigation(new GameState()).BackTarget);
         }
+
+        [Test]
+        public void OpenScreen_FromARoom_KeepsTheRoomAndRaisesScreenOpened()
+        {
+            var nav = Nav(new GameState(), RoomIds.Shop);
+            string seen = null;
+            nav.ScreenOpened += id => seen = id;
+
+            nav.OpenScreen(ScreenIds.Mail);
+
+            Assert.AreEqual(ScreenIds.Mail, nav.Screen);
+            Assert.AreEqual(ScreenIds.Mail, seen);
+            Assert.AreEqual(RoomIds.Shop, nav.Current);
+        }
+
+        [Test]
+        public void BackTarget_OnAScreen_IsTheRoomItWasOpenedFrom()
+        {
+            // HTML: tv → Ls(n.backTo || n.room || "frente"); a correspondência não tem room e volta à loja.
+            var nav = Nav(new GameState(), RoomIds.Shop);
+            nav.OpenScreen(ScreenIds.Mail);
+
+            Assert.AreEqual(RoomIds.Shop, nav.BackTarget);
+        }
+
+        [Test]
+        public void Enter_FromAScreen_ClosesTheScreen()
+        {
+            var nav = Nav(new GameState(), RoomIds.Shop);
+            nav.OpenScreen(ScreenIds.Mail);
+
+            nav.Enter(nav.BackTarget);
+
+            Assert.IsNull(nav.Screen);
+            Assert.IsNull(nav.BackTarget);
+        }
+
+        [Test]
+        public void Cycle_OnAScreen_IsNull()
+        {
+            // HTML: K0 só troca de cômodo na cena da casa (ie.scene === "A").
+            var s = new GameState();
+            s.VisitedRooms.Add(RoomIds.Workshop);
+            var nav = Nav(s, RoomIds.Shop);
+            nav.OpenScreen(ScreenIds.Mail);
+
+            Assert.IsNull(nav.Cycle(1));
+        }
+
+        [Test]
+        public void OpenScreen_BeforeEntering_Throws()
+        {
+            Assert.Throws<InvalidOperationException>(() => new RoomNavigation(new GameState()).OpenScreen(ScreenIds.Mail));
+        }
     }
 }
