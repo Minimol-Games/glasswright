@@ -134,8 +134,8 @@ namespace Glasswright.Core.Tests.House
         [Test]
         public void Keep_ABundleOnTheCentre_ReadsItAtOnce()
         {
-            // Por enquanto o barbante e o postal não têm gesto: guardar lê direto (desvio da fatia, C11).
-            var s = Game(new MailItem { Kind = MailKind.Postcard });
+            // Por enquanto o barbante não tem gesto: guardar lê direto (desvio da fatia, C11).
+            var s = Game(new MailItem { Kind = MailKind.Package });
             var desk = new MailDeskSession(s, C);
             desk.Next();
 
@@ -229,6 +229,35 @@ namespace Glasswright.Core.Tests.House
 
             Assert.AreEqual(MailKeptMessage.OrderAcceptedByPost, desk.LastMessage);
             Assert.AreEqual(0, desk.AdaGlassNoteDelay);
+        }
+
+        [Test]
+        public void Postcard_FlipsBeforeItIsKept_AndGoesToTheNotebook()
+        {
+            // HTML: rt "Virar o postal" (n.sub 1 → 2) e "Guardar o postal" → n.done1(f15494a7), de.bil "postal".
+            var s = Game(new MailItem { Kind = MailKind.Postcard });
+            var desk = new MailDeskSession(s, C);
+            desk.Next();
+            Assert.AreEqual(MailDeskObject.Postcard, desk.CurrentObject);
+
+            Assert.IsNull(desk.Keep(), "o postal se vira antes de guardar");
+            Assert.IsTrue(desk.Open());
+            Assert.AreEqual(MailDeskStep.Open, desk.Step);
+
+            Assert.IsNotNull(desk.Keep());
+            Assert.AreEqual(MailKeptMessage.PostcardInTheNotebook, desk.LastMessage);
+            Assert.IsTrue(s.Notes.Contains("postal"));
+            Assert.AreEqual(MailDeskStep.Done, desk.Step);
+        }
+
+        [TestCase(Glasswright.Core.Options.PlayStyle.Cozy, true)]
+        [TestCase(Glasswright.Core.Options.PlayStyle.Workshop, false)]
+        public void PostcardMentionsGifts_OnlyInTheCozyStyle(Glasswright.Core.Options.PlayStyle style, bool gifts)
+        {
+            // HTML: NV.ftue("postal.texto")(NV.X.f.s.presetBase === "aconchego").
+            var s = Game();
+            s.PlayStyle = style;
+            Assert.AreEqual(gifts, MailDesk.PostcardMentionsGifts(s));
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Glasswright.House
         [Tooltip("As folhas da pilha, de baixo para cima (HTML: n.pile, 4 folhas).")]
         [SerializeField] private GameObject[] _pile = new GameObject[0];
 
-        [Tooltip("A carta fechada no centro, com o lacre (HTML: l). Também leva o maço e o postal até eles terem objeto.")]
+        [Tooltip("A carta fechada no centro, com o lacre (HTML: l). Também leva o maço até ele ter objeto.")]
         [SerializeField] private Hotspot _letter;
 
         [Tooltip("A carta aberta na mesa (HTML: k, 0,42 × 0,57 m), com o papel desenhado.")]
@@ -55,6 +55,31 @@ namespace Glasswright.House
         [Tooltip("Meia altura vista na planta (HTML: camDef.ortho / 2 / zoom 3).")]
         [SerializeField] private float _planSize = 0.175f;
 
+        [Header("Postal (HTML: S, 0,24 × 0,15 m)")]
+        [Tooltip("O postal da Ada no centro: a frente para cima; virado (180° em x) mostra o verso.")]
+        [SerializeField] private Hotspot _postcard;
+
+        [Tooltip("Virar o postal (GWt a9b7b4b4).")]
+        [SerializeField] private LocalizedString _flipVerb;
+
+        [Tooltip("Guardar o postal (GWt edeb0d79).")]
+        [SerializeField] private LocalizedString _keepPostcardVerb;
+
+        [Tooltip("Pose da câmera para ler o verso (HTML: zoomRead \"postal\", pos (Ht.x, 3, Ht.z)).")]
+        [SerializeField] private Transform _postcardView;
+
+        [Tooltip("Meia altura vista no verso (HTML: camDef.ortho / 2 / zoom 3).")]
+        [SerializeField] private float _postcardSize = 0.175f;
+
+        public Hotspot Postcard => _postcard;
+
+        public Transform PostcardView => _postcardView;
+
+        public float PostcardSize => _postcardSize;
+
+        /// <summary>Se o postal está virado, com o verso para cima (HTML: n.sub 2).</summary>
+        public bool PostcardTurned { get; private set; }
+
         public Hotspot Plan => _plan;
 
         public Transform PlanView => _planView;
@@ -87,10 +112,22 @@ namespace Glasswright.House
 
         /// <summary>
         /// Mostra o item do centro: a carta fechada (pronta para abrir) ou a carta aberta, com o papel que vem junto
-        /// quando <paramref name="attachment"/> e a planta quando <paramref name="plan"/>; nada sem item.
+        /// quando <paramref name="attachment"/> e a planta quando <paramref name="plan"/>; nada sem item. O postal
+        /// (<paramref name="item"/>) aparece no lugar da carta.
         /// </summary>
-        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null, bool attachment = false, bool plan = false)
+        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null, bool attachment = false, bool plan = false,
+            MailDeskObject? item = null)
         {
+            // O postal tem objeto próprio: a frente até virar, o verso depois (HTML: rt "Virar o postal", n.sub 1 → 2).
+            var postcard = item == MailDeskObject.Postcard && step != MailDeskStep.Done;
+            if (_postcard != null)
+            {
+                _postcard.gameObject.SetActive(postcard);
+                PostcardTurned = postcard && step == MailDeskStep.Open;
+                _postcard.transform.localEulerAngles = new Vector3(PostcardTurned ? 180 : 0, 0, 0);
+                _postcard.SetVerb(PostcardTurned ? _keepPostcardVerb : _flipVerb);
+            }
+            if (postcard) step = MailDeskStep.Done; // com o postal, a carta, o papel e os anexos saem da mesa
             if (_paper != null && keep is { } k)
                 _paper.SetVerb(k switch
                 {

@@ -535,6 +535,22 @@ MonoBehaviour:
     m_Key: plan.ui.scale
     m_Metadata:
       m_Items: []
+  - m_Id: 53332286537728
+    m_Key: postal.text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921280
+    m_Key: postal.text.gifts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921281
+    m_Key: postal.text.tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921282
+    m_Key: postmark.ada
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

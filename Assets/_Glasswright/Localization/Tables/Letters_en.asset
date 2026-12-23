@@ -540,6 +540,22 @@ MonoBehaviour:
     m_Localized: Scale 1:10
     m_Metadata:
       m_Items: []
+  - m_Id: 53332286537728
+    m_Localized: "Paris, 4th April. The Sainte-Chapelle is even bluer than I remembered; I wept like a tourist. I\u2019ll wager Lucy has already turned up with tea and buns."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921280
+    m_Localized: The neighbours pay with what they have; keep the gifts in the showcase.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921281
+    m_Localized: 'On the left-hand shelf there are tools I never had the nerve to use. The shillings are yours: use them.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921282
+    m_Localized: "PARIS \xB7 D\xC9PART \xB7 {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

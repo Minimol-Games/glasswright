@@ -68,7 +68,7 @@ namespace Glasswright.Core.House
         /// <summary>Abre a carta do centro (o gesto da espátula). HTML: rt "Abrir a carta", prog.done → n.sub = 2.</summary>
         public bool Open()
         {
-            if (Step != MailDeskStep.Ready || CurrentObject != MailDeskObject.Letter) return false;
+            if (Step != MailDeskStep.Ready || !Opens(CurrentObject)) return false;
             Step = MailDeskStep.Open;
             return true;
         }
@@ -81,7 +81,7 @@ namespace Glasswright.Core.House
         public MailItem Keep()
         {
             var ready = Step == MailDeskStep.Open
-                || (Step == MailDeskStep.Ready && CurrentObject != MailDeskObject.Letter);
+                || (Step == MailDeskStep.Ready && !Opens(CurrentObject));
             if (!ready) return null;
             var head = _state.Mail[0];
             var message = MailDesk.KeptMessage(_state, _content, head);
@@ -93,5 +93,8 @@ namespace Glasswright.Core.House
             Next();
             return item;
         }
+
+        // A carta abre com a espátula e o postal se vira; o maço ainda não tem gesto (fatia do C11).
+        private static bool Opens(MailDeskObject? o) => o == MailDeskObject.Letter || o == MailDeskObject.Postcard;
     }
 }

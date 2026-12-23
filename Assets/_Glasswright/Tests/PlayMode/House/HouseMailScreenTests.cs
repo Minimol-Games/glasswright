@@ -351,5 +351,39 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.EndsWith("na manh\u00E3 seguinte.\u201D \u2014 A.", note);
             Assert.IsTrue(st.Glass.Seen.Contains(MailDesk.AdaGlassNoteSeen));
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_AdasPostcard_TurnsOverToTheBack_AndGoesToTheNotebook()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.Mail.Clear();
+            st.Mail.Add(new MailItem { Kind = MailKind.Postcard });
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.IsTrue(desk.Postcard.gameObject.activeSelf, "o postal no lugar da carta");
+            Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            Assert.IsFalse(desk.PostcardTurned);
+
+            // HTML: rt "Virar o postal" → n.sub 2 e Oe.caption(59e31744).
+            desk.Postcard.Activate();
+            yield return null;
+            Assert.IsTrue(desk.PostcardTurned);
+            Assert.AreEqual("Cart\u00E3o-postal: meio penny. Selo de Eduardo VII e carimbo de Paris.",
+                _boot.Reading.Active.Body.GetLocalizedString());
+            var paper = desk.Postcard.GetComponent<Glasswright.UI.House.PostcardPaperView>();
+            StringAssert.StartsWith("Paris, 4 de abril.", paper.Text);
+            StringAssert.EndsWith("gaste sem culpa.", paper.Text, "fora do Aconchego, a prateleira e os xelins");
+            Assert.AreEqual("PARIS|D\u00C9PART|AP 3 07", paper.PostmarkText);
+
+            desk.Postcard.Activate();
+            yield return null;
+            Assert.AreEqual("Postal da Ada guardado no <b>caderno</b>, aba <b>Cartas lidas</b>.",
+                _boot.Reading.Active.Body.GetLocalizedString());
+            Assert.IsTrue(st.Notes.Contains("postal"));
+            Assert.IsFalse(desk.Postcard.gameObject.activeSelf);
+        }
     }
 }

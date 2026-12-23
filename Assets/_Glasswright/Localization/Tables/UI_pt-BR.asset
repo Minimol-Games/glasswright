@@ -2801,6 +2801,30 @@ MonoBehaviour:
     m_Localized: "Vidro bom a gente escolhe contra a luz e compra antes de faltar. A Glass Co. fica a poucas ruas daqui, \xE9 s\xF3 sair pela porta da rua. O Sr. Tobin entrega tudo na manh\xE3 seguinte."
     m_Metadata:
       m_Items: []
+  - m_Id: 7608311327129600
+    m_Localized: Virar o postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792896
+    m_Localized: Guardar o postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792897
+    m_Localized: "Cart\xE3o-postal: meio penny. Selo de Eduardo VII e carimbo de Paris."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792898
+    m_Localized: Postal da Ada guardado no <b>caderno</b>, aba <b>Cartas lidas</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792899
+    m_Localized: Oficina de vitrais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792900
+    m_Localized: "Cart\xE3o-postal: meio penny."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -538,6 +538,22 @@ MonoBehaviour:
     m_Localized: Escala 1:10
     m_Metadata:
       m_Items: []
+  - m_Id: 53332286537728
+    m_Localized: "Par\xEDs, 4 de abril. La Sainte-Chapelle es todav\xEDa m\xE1s azul de lo que recordaba; llor\xE9 como una turista. Apuesto a que Lucy ya apareci\xF3 con t\xE9 y bollos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921280
+    m_Localized: Los vecinos pagan con lo que tienen; guarda los regalos en la vitrina.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921281
+    m_Localized: "Hay lugares libres en la repisa de herramientas, y el se\xF1or Hale tiene lo que falta. Los chelines son tuyos: g\xE1stalos sin culpa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 53332445921282
+    m_Localized: "PARIS \xB7 D\xC9PART \xB7 {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

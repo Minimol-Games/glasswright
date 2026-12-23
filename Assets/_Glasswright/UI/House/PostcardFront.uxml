@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/PostcardPaper.uss" />
+    <ui:VisualElement name="postal-frente" class="gw-postal" picking-mode="Ignore">
+        <ui:Label text="PARIS · SAINTE-CHAPELLE" class="gw-postal-legenda" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
