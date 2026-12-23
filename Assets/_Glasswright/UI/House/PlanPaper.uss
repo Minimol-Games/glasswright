@@ -1,0 +1,133 @@
+/* C11 · a planta azul das encomendas por correio, no canvas PC de 1200 × 800 do HTML (en(1200, 800)), desenhada
+   do gwPlantaSVG com o estilo da mesa do correio: texto #E9F0FF em Georgia (aqui Cormorant Garamond). O topo de cada
+   texto fica 0,8 × o corpo acima da linha de base do SVG. */
+.gw-planta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1200px;
+    height: 800px;
+    background-color: rgb(35, 74, 132);
+}
+
+.gw-planta-texto {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    color: rgb(233, 240, 255);
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+}
+
+/* HTML: .cab{font-size:34px;font-weight:700;letter-spacing:5px} em (60, 84). */
+.gw-planta-cab {
+    left: 60px;
+    top: 57px;
+    font-size: 34px;
+    letter-spacing: 5px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: .sub{font-size:26px;font-weight:600;letter-spacing:2px}. */
+.gw-planta-sub {
+    font-size: 26px;
+    letter-spacing: 2px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-planta-obra-titulo {
+    left: 60px;
+    top: 93px;
+}
+
+.gw-planta-caixilho {
+    left: 760px;
+    top: 139px;
+}
+
+/* HTML: .vao{font-size:24px;letter-spacing:3px;opacity:.6}. */
+.gw-planta-vao {
+    font-size: 24px;
+    letter-spacing: 3px;
+    opacity: 0.6;
+}
+
+/* HTML: .cota{font-size:32px;font-weight:600}, text-anchor middle (o código centra a caixa). */
+.gw-planta-cota {
+    width: 300px;
+    font-size: 32px;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+/* HTML: .rot{font-size:22px}. */
+.gw-planta-rot {
+    font-size: 22px;
+}
+
+.gw-planta-chumbo {
+    left: 962px;
+    top: 208px;
+}
+
+.gw-planta-vidro {
+    left: 962px;
+    top: 242px;
+}
+
+.gw-planta-moldura {
+    left: 770px;
+    top: 374px;
+}
+
+/* HTML: .mao{font-size:27px} em (760, 452 + i·38). */
+.gw-planta-mao {
+    left: 760px;
+    font-size: 27px;
+}
+
+.gw-planta-nota-1 {
+    top: 430px;
+}
+
+.gw-planta-nota-2 {
+    top: 468px;
+}
+
+/* HTML: o carimbo em translate(760 560): rótulos .rot-c{21px 700} em x = 12 e valores .val{21px} em x = 122, nas
+   linhas de base 29, 74, 119 (121 no desenhista, .mao-p 26px) e 164. */
+.gw-planta-rot-c {
+    left: 772px;
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-planta-val {
+    left: 882px;
+    font-size: 21px;
+}
+
+.gw-planta-mao-p {
+    left: 882px;
+    font-size: 26px;
+}
+
+.gw-planta-linha-1 {
+    top: 572px;
+}
+
+.gw-planta-linha-2 {
+    top: 617px;
+}
+
+.gw-planta-linha-3 {
+    top: 662px;
+}
+
+.gw-planta-mao-p.gw-planta-linha-3 {
+    top: 660px;
+}
+
+.gw-planta-linha-4 {
+    top: 707px;
+}

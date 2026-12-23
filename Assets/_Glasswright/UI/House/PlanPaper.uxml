@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/PlanPaper.uss" />
+    <ui:VisualElement name="planta" class="gw-planta" picking-mode="Ignore">
+        <ui:Label name="planta-cab" class="gw-planta-texto gw-planta-cab" picking-mode="Ignore" />
+        <ui:Label name="planta-obra-titulo" class="gw-planta-texto gw-planta-sub gw-planta-obra-titulo" picking-mode="Ignore" />
+        <ui:Label name="planta-vao" class="gw-planta-texto gw-planta-vao" picking-mode="Ignore" />
+        <ui:Label name="planta-largura" class="gw-planta-texto gw-planta-cota" picking-mode="Ignore" />
+        <ui:Label name="planta-altura" class="gw-planta-texto gw-planta-cota" picking-mode="Ignore" />
+        <ui:Label name="planta-caixilho" class="gw-planta-texto gw-planta-sub gw-planta-caixilho" picking-mode="Ignore" />
+        <ui:Label name="planta-chumbo" class="gw-planta-texto gw-planta-rot gw-planta-chumbo" picking-mode="Ignore" />
+        <ui:Label name="planta-vidro" class="gw-planta-texto gw-planta-rot gw-planta-vidro" picking-mode="Ignore" />
+        <ui:Label name="planta-moldura" class="gw-planta-texto gw-planta-rot gw-planta-moldura" picking-mode="Ignore" />
+        <ui:Label name="planta-nota-1" class="gw-planta-texto gw-planta-mao gw-planta-nota-1" picking-mode="Ignore" />
+        <ui:Label name="planta-nota-2" class="gw-planta-texto gw-planta-mao gw-planta-nota-2" picking-mode="Ignore" />
+        <ui:Label name="planta-rot-obra" class="gw-planta-texto gw-planta-rot-c gw-planta-linha-1" picking-mode="Ignore" />
+        <ui:Label name="planta-rot-local" class="gw-planta-texto gw-planta-rot-c gw-planta-linha-2" picking-mode="Ignore" />
+        <ui:Label name="planta-rot-des" class="gw-planta-texto gw-planta-rot-c gw-planta-linha-3" picking-mode="Ignore" />
+        <ui:Label name="planta-rot-data" class="gw-planta-texto gw-planta-rot-c gw-planta-linha-4" picking-mode="Ignore" />
+        <ui:Label name="planta-val-obra" class="gw-planta-texto gw-planta-val gw-planta-linha-1" picking-mode="Ignore" />
+        <ui:Label name="planta-val-local" class="gw-planta-texto gw-planta-val gw-planta-linha-2" picking-mode="Ignore" />
+        <ui:Label name="planta-val-des" class="gw-planta-texto gw-planta-mao-p gw-planta-linha-3" picking-mode="Ignore" />
+        <ui:Label name="planta-val-data" class="gw-planta-texto gw-planta-val gw-planta-linha-4" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

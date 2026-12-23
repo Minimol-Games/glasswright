@@ -418,6 +418,126 @@ MonoBehaviour:
     m_Localized: boceto para {0}
     m_Metadata:
       m_Items: []
+  - m_Id: 39486045978624
+    m_Localized: "Biblioteca \xB7 Escuela de Ni\xF1as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807744
+    m_Localized: Brackenford
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807745
+    m_Localized: J. Hollis, arquitecto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486171807746
+    m_Localized: Marzo de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196352
+    m_Localized: Arco de medio punto en piedra caliza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196353
+    m_Localized: "Entregar en la estaci\xF3n de Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196354
+    m_Localized: "Montante de la puerta \xB7 Hotel Belvedere"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196355
+    m_Localized: Lowhaven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196356
+    m_Localized: E. Marsh e Hijos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196357
+    m_Localized: Abril de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196358
+    m_Localized: Media luna sobre la puerta principal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196359
+    m_Localized: Vidrio martillado, como pide el gerente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196360
+    m_Localized: "\xD3culo de la linterna \xB7 Faro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196361
+    m_Localized: Porthwenna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196362
+    m_Localized: R. Pask, ing. del puerto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196363
+    m_Localized: Mayo de 1907
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196364
+    m_Localized: "\xD3culo de cara al mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196365
+    m_Localized: 'Sellar bien: salitre'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196366
+    m_Localized: Plano del encargo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196367
+    m_Localized: Vano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196368
+    m_Localized: Detalle del marco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196369
+    m_Localized: "Plomo en H \xB7 6 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196370
+    m_Localized: vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196371
+    m_Localized: marco de madera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196372
+    m_Localized: masilla de vidriero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196373
+    m_Localized: Obra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196374
+    m_Localized: Lugar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196375
+    m_Localized: "Dibuj\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196376
+    m_Localized: Fecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 39486180196377
+    m_Localized: Escala 1:10
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

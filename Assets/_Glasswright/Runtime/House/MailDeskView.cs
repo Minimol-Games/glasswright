@@ -43,6 +43,21 @@ namespace Glasswright.House
         [Tooltip("O papel que vem junto da carta de encomenda (HTML: attP), ao lado da carta aberta.")]
         [SerializeField] private GameObject _attachment;
 
+        [Tooltip("A planta azul das encomendas por correio (HTML: attL), com o verbo \"Ver a planta\".")]
+        [SerializeField] private Hotspot _plan;
+
+        [Tooltip("Pose da câmera para ver a planta (HTML: zoomRead \"planta\", pos (attL.x, 3, attL.z)).")]
+        [SerializeField] private Transform _planView;
+
+        [Tooltip("Meia altura vista na planta (HTML: camDef.ortho / 2 / zoom 3).")]
+        [SerializeField] private float _planSize = 0.175f;
+
+        public Hotspot Plan => _plan;
+
+        public Transform PlanView => _planView;
+
+        public float PlanSize => _planSize;
+
         /// <summary>Se o papel junto da carta está na mesa.</summary>
         public bool AttachmentShown => _attachment != null && _attachment.activeSelf;
 
@@ -66,9 +81,9 @@ namespace Glasswright.House
 
         /// <summary>
         /// Mostra o item do centro: a carta fechada (pronta para abrir) ou a carta aberta, com o papel que vem junto
-        /// quando <paramref name="attachment"/>; nada sem item.
+        /// quando <paramref name="attachment"/> e a planta quando <paramref name="plan"/>; nada sem item.
         /// </summary>
-        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null, bool attachment = false)
+        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null, bool attachment = false, bool plan = false)
         {
             if (_paper != null && keep is { } k)
                 _paper.SetVerb(k switch
@@ -81,6 +96,7 @@ namespace Glasswright.House
             if (_letter != null) _letter.gameObject.SetActive(step == MailDeskStep.Ready);
             if (_paper != null) _paper.gameObject.SetActive(step == MailDeskStep.Open);
             if (_attachment != null) _attachment.SetActive(step == MailDeskStep.Open && attachment);
+            if (_plan != null) _plan.gameObject.SetActive(step == MailDeskStep.Open && plan);
         }
     }
 }

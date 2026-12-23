@@ -223,6 +223,40 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator MailDesk_PostOrderLetter_ComesWithThePlan_SeeAndBack()
+        {
+            yield return LoadScene();
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.Order("E03"));
+            _boot.State.Orders["E03"] = OrderStage.Letter;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.IsFalse(desk.Plan.gameObject.activeSelf, "fechada, a carta não mostra a planta");
+            desk.Letter.Activate();
+            yield return null;
+            yield return null;
+
+            Assert.IsTrue(desk.Plan.gameObject.activeSelf, "a planta vem junto da carta por correio (HTML: n.att = attL)");
+            Assert.IsFalse(desk.AttachmentShown, "sem esboço nem bilhete na carta por correio");
+            var plan = desk.Plan.GetComponent<PlanPaperView>();
+            Assert.AreEqual("PLANTA DE ENCOMENDA|BIBLIOTECA · ESCOLA PARA MOÇAS|78 cm|99 cm|Arco pleno em pedra calcária|"
+                + "Entregar na estação de Brackenford|Biblioteca · Escola para Moças|Brackenford · Escala 1:10|"
+                + "J. Hollis, arquiteto|março de 1907", plan.Text, "HTML: gwPlantaSVG com gwTx(\"planta\", \"E03\")");
+            Assert.AreEqual("Ver a planta", desk.Plan.Verb.GetLocalizedString(), "HTML: GWt ed57e55f");
+
+            desk.Plan.Activate();
+            Assert.AreEqual("Voltar à carta", desk.Plan.Verb.GetLocalizedString(), "HTML: GWt a1e9297e");
+            Assert.AreEqual(MailDeskStep.Open, _boot.MailSession.Step, "ver a planta não guarda a carta");
+            desk.Plan.Activate();
+            Assert.AreEqual("Ver a planta", desk.Plan.Verb.GetLocalizedString());
+
+            desk.Paper.Activate();
+            Assert.IsFalse(desk.Plan.gameObject.activeSelf, "a planta sai da mesa com a carta");
+        }
+
+        [UnityTest]
         public IEnumerator MailDesk_HalesCardThenLucysThanks_ShowTheirTextsAndCaptions()
         {
             yield return LoadScene();

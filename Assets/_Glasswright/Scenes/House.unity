@@ -264,6 +264,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2659153368871318850, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+      propertyPath: _planPaper
+      value: 
+      objectReference: {fileID: 1644668010}
+    - target: {fileID: 2659153368871318850, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: _letterPaper
       value: 
       objectReference: {fileID: 1644668008}
@@ -430,6 +434,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b05ba1cb9e8e7294982ed096a31a026d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.House.AttachmentPaperView
+--- !u!114 &1644668010 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4443854709549585669, guid: 613e87a8df682e94a8b1f65bb824d8c5, type: 3}
+  m_PrefabInstance: {fileID: 1644668006}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03df6e496b54fda4fb34dbee664ea55f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.House.PlanPaperView
 --- !u!1001 &2090021253
 PrefabInstance:
   m_ObjectHideFlags: 0
