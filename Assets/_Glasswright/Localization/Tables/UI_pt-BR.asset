@@ -3045,6 +3045,22 @@ MonoBehaviour:
     m_Localized: "Caixote vazio. Os pain\xE9is v\xEAm para c\xE1 depois de montados na <b>mesa</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 7646932662910976
+    m_Localized: "Puxar o len\xE7ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209088
+    m_Localized: Ver o que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209089
+    m_Localized: Levar ao caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209090
+    m_Localized: Montar o vitral
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

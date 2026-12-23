@@ -1,0 +1,52 @@
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
+using NUnit.Framework;
+
+namespace Glasswright.Core.Tests.House
+{
+    /// <summary>C01–C03 · verbos das estações que mudam com o estado (HTML: GWverboCasa).</summary>
+    public sealed class StationVerbsTests
+    {
+        private static StationVerb For(GameState s, string room, string station) =>
+            StationVerbs.For(s, HtmlContent.Instance, room, station);
+
+        [Test]
+        public void For_CoveredStation_PullsTheSheet()
+        {
+            var s = new GameState();
+            s.Sheets["mesa"] = 1;
+            Assert.AreEqual(StationVerb.PullSheet, For(s, RoomIds.Workshop, "mesa"));
+            s.Sheets["mesa"] = 0;
+            Assert.AreNotEqual(StationVerb.PullSheet, For(s, RoomIds.Workshop, "mesa"));
+        }
+
+        [Test]
+        public void For_Table_FollowsTheOrderAndThePanels()
+        {
+            var s = new GameState();
+            Assert.AreEqual(StationVerb.SeeWhatsMissing, For(s, RoomIds.Workshop, "mesa"), "sem encomenda (GWbloqMesa)");
+            s.Accepted = true;
+            s.Measured = true;
+            Assert.AreEqual(StationVerb.BuildTheWindow, For(s, RoomIds.Workshop, "mesa"));
+            s.Built = true;
+            s.Panels = PanelsLocation.Table;
+            Assert.AreEqual(StationVerb.TakeToTheCrate, For(s, RoomIds.Workshop, "mesa"));
+            s.Panels = PanelsLocation.Crate;
+            Assert.AreEqual(StationVerb.SeeWhatsMissing, For(s, RoomIds.Workshop, "mesa"), "mesa livre");
+        }
+
+        [Test]
+        public void For_TableWithAGalleryBoard_KeepsItsOwnVerb()
+        {
+            Assert.AreEqual(StationVerb.Own, For(new GameState { ActiveBoard = new GalleryBoard() }, RoomIds.Workshop, "mesa"));
+        }
+
+        [TestCase(RoomIds.Workshop, "vidros")]
+        [TestCase(RoomIds.Shop, "lata")]
+        public void For_OtherStations_KeepTheirOwnVerb(string room, string station)
+        {
+            Assert.AreEqual(StationVerb.Own, For(new GameState(), room, station));
+        }
+    }
+}

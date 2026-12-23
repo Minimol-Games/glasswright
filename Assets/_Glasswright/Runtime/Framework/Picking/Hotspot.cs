@@ -28,10 +28,18 @@ namespace Glasswright.Framework.Picking
 
         public event Action<Hotspot> Activated;
 
+        /// <summary>O verbo mudou (o rótulo do foco acompanha).</summary>
+        public event Action<Hotspot> VerbChanged;
+
         public LocalizedString Verb => _verb;
 
         /// <summary>Troca o verbo (ex.: a carta aberta mostra "Aceitar a encomenda" ou "Guardar no quadro").</summary>
-        public void SetVerb(LocalizedString verb) => _verb = verb;
+        public void SetVerb(LocalizedString verb)
+        {
+            if (_verb == verb) return;
+            _verb = verb;
+            VerbChanged?.Invoke(this);
+        }
 
         public LocalizedString Text => _text;
 

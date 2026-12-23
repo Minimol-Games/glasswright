@@ -231,6 +231,10 @@ namespace Glasswright.App.House
             + "0a193a2f, 130f7dc5, 6a7e512f, 9a65dfef, dec5332a, b74bd37b. Os de {0} recebem o lugar da encomenda.")]
         [SerializeField] private LocalizedString[] _blockTexts = new LocalizedString[0];
 
+        [Tooltip("Um verbo por StationVerb, na ordem do enum a partir de PullSheet: e1a7a0e3, 88dfa79d, 1989a272, 71270b3b "
+            + "(HTML: GWverboCasa).")]
+        [SerializeField] private LocalizedString[] _verbTexts = new LocalizedString[0];
+
         [Tooltip("O lugar de cada encomenda presencial (HTML: NV.lugar): E01, E02, E05.")]
         [SerializeField] private MailNameText[] _placeNames = new MailNameText[0];
 
@@ -583,6 +587,7 @@ namespace Glasswright.App.House
 
         private void Update()
         {
+            SyncVerbs();
             SyncControls();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
@@ -1151,7 +1156,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1169,7 +1174,8 @@ namespace Glasswright.App.House
             var photo = zoomed != null ? zoomed.GetComponent<PhotoView>() : null;
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
-                Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept);
+                Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept,
+                zoomed == null ? _input.Focused?.Verb : null);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;
@@ -1240,6 +1246,36 @@ namespace Glasswright.App.House
             return block == StationBlock.NoNewMail
                 ? WeekendWording.Apply(text, LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day)
                 : text;
+        }
+
+        private readonly Dictionary<Hotspot, LocalizedString> _ownVerbs = new Dictionary<Hotspot, LocalizedString>();
+        private readonly Dictionary<Hotspot, StationVerb> _shownVerbs = new Dictionary<Hotspot, StationVerb>();
+
+        /// <summary>
+        /// Os verbos que mudam com o estado, nas estações do cômodo atual (HTML: GWverboCasa, lido a cada quadro): o
+        /// verbo próprio do prefab fica guardado para voltar a ele.
+        /// </summary>
+        private void SyncVerbs()
+        {
+            var room = _house != null ? _house.Current : null;
+            if (room == null || State == null) return;
+            var hotspots = room.Hotspots;
+            for (var i = 0; i < hotspots.Count; i++)
+            {
+                var h = hotspots[i];
+                if (h == null) continue;
+                var verb = StationVerbs.For(State, _content, room.Id, room.StationId(h));
+                if (!_shownVerbs.TryGetValue(h, out var shown))
+                {
+                    if (verb == StationVerb.Own) continue;
+                    _ownVerbs[h] = h.Verb;
+                    shown = StationVerb.Own;
+                }
+                if (verb == shown) continue;
+                _shownVerbs[h] = verb;
+                var index = (int)verb - 1;
+                h.SetVerb(verb == StationVerb.Own || index >= _verbTexts.Length ? _ownVerbs[h] : _verbTexts[index]);
+            }
         }
 
         private string PlaceName(string orderId)

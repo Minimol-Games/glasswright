@@ -3045,6 +3045,22 @@ MonoBehaviour:
     m_Localized: Crate empty. The panels come here once assembled on the <b>table</b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 7646932662910976
+    m_Localized: Pull off the sheet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209088
+    m_Localized: "See what\u2019s missing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209089
+    m_Localized: Take it to the crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7646932885209090
+    m_Localized: Assemble the window
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
