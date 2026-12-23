@@ -3345,6 +3345,70 @@ MonoBehaviour:
     m_Localized: tomorrow
     m_Metadata:
       m_Items: []
+  - m_Id: 7666172224765952
+    m_Localized: Today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172489007104
+    m_Localized: On its way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172489007105
+    m_Localized: Nothing on the way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978624
+    m_Localized: "On the table: {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978625
+    m_Localized: Free day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978626
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978627
+    m_Localized: "Early tomorrow \xB7 in your yard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978628
+    m_Localized: Early tomorrow, with the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978629
+    m_Localized: glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978630
+    m_Localized: parcel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978631
+    m_Localized: record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978632
+    m_Localized: postal order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978633
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978634
+    m_Localized: Arrives {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7666172509978635
+    m_Localized: from {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7669295089614848
+    m_Localized: ' Commission: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

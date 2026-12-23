@@ -20,6 +20,10 @@ namespace Glasswright.Core.House
             return false;
         }
 
+        /// <summary>A encomenda aberta, ou null (HTML: aberta = de.cur e não entregue).</summary>
+        public static string OpenOrder(GameState s) =>
+            s.CurrentOrder != null && s.Orders[s.CurrentOrder] != OrderStage.Delivered ? s.CurrentOrder : null;
+
         /// <summary>
         /// O que vem a caminho e ainda não chegou, na ordem do HTML: vidro, pacote, discos por dia, vales (NV.aCaminho,
         /// sem os itens com chegou).
@@ -53,7 +57,7 @@ namespace Glasswright.Core.House
         /// <summary>A previsão de virar a folha (HTML: NV.virarPrev).</summary>
         public static DayTurnPreview Preview(GameState s, IGameContent c)
         {
-            var open = s.CurrentOrder != null && s.Orders[s.CurrentOrder] != OrderStage.Delivered;
+            var open = OpenOrder(s) != null;
             var b = Beat(s, c);
             var next = s.Day + (b.Type == BeatType.Free ||
                                 b.Type == BeatType.Story && s.Orders[b.OrderId] == OrderStage.Delivered

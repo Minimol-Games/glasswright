@@ -59,7 +59,7 @@ namespace Glasswright.App.House
         [Tooltip("Data longa do calendário: {0} dia da semana, {1} dia, {2} mês (GWf 6b889531).")]
         [SerializeField] private LocalizedString _calendarDate;
 
-        [Tooltip("Linha da encomenda em produção, depois da data: {0} título (GWf 7564ef20).")]
+        [Tooltip("Linha da encomenda, depois da data: {0} título (cal.caption S-12, GWf c27670eb).")]
         [SerializeField] private LocalizedString _calendarOrder;
 
         [Tooltip("Vitrine: {0} a linha da vitrine (GWf e0391919).")]
@@ -255,6 +255,19 @@ namespace Glasswright.App.House
 
         [Tooltip("Os itens a caminho: vidro (a8244a66), pacote (31290564), disco · {0}, vale de {0} · {1} (0904cd4c), vale da Galeria Pembroke · {0} (61479903), amanhã.")]
         [SerializeField] private LocalizedString[] _arrivingTexts = new LocalizedString[0];
+
+        [Header("Painel do calendário (E12; HTML: NV.calPainel)")]
+        [Tooltip("Cabeçalhos e linhas: Hoje (ba008427), A caminho (8683f137), Nada a caminho. (c426f66b), Na mesa: {0} · {1} (2a46af81), Dia livre (a7929376), Virar a folha (56a87f5f), Fechar (7b2006fd).")]
+        [SerializeField] private LocalizedString[] _panelTexts = new LocalizedString[0];
+
+        [Tooltip("O selo de cada item a caminho, na ordem de ArrivingKind (no HTML, a chave em português: vidro, pacote, disco, vale).")]
+        [SerializeField] private LocalizedString[] _panelItemKinds = new LocalizedString[0];
+
+        [Tooltip("Conteúdo e quando: {0} de {1} (vidro), Amanhã cedo · no seu pátio (a768a972), Amanhã cedo, com o correio (a9964f70), Chega {0} (disco), de {0} (vale).")]
+        [SerializeField] private LocalizedString[] _panelItemTexts = new LocalizedString[0];
+
+        [Tooltip("As famílias da prancheta, na ordem az, rb, am, vd, cl: Azuis, Rubis, Âmbares, Verdes, Claros (GWL8TX estante.prancheta.familias).")]
+        [SerializeField] private LocalizedString[] _panelFamilies = new LocalizedString[0];
 
         [Tooltip("A etapa curta de cada NextStepKind, na ordem do enum (HTML: NV.proximoPasso().curto).")]
         [SerializeField] private LocalizedString[] _stepNames = new LocalizedString[0];
@@ -1023,10 +1036,146 @@ namespace Glasswright.App.House
             _confirmLayer = null;
         }
 
+        /// <summary>
+        /// O painel do calendário: Hoje (a data, a encomenda na mesa e a etapa, ou dia livre), A caminho (cada item com
+        /// o selo, o conteúdo e quando) e, se a folha já vira, a previsão com o botão da virada. HTML: NV.calPainel.
+        /// </summary>
+        internal void OpenCalendarPanel()
+        {
+            if (_confirm == null || _confirm.Shown || _dayCard == null || _dayCard.Shown) return;
+            var p = DayTurn.Unlocked(State) ? DayTurn.Preview(State, _content) : null;
+            var text = CalendarPanelText(p);
+            string ok = null;
+            Action onOk = null;
+            if (p != null)
+            {
+                ok = p.Kind switch
+                {
+                    DayTurnKind.Letters => TurnButton(2),
+                    DayTurnKind.Cart => TurnButton(3),
+                    _ => TurnButton(0),
+                };
+                onOk = p.Kind switch
+                {
+                    DayTurnKind.Letters => GoToTheMail,
+                    DayTurnKind.Cart => GoToTheCart,
+                    DayTurnKind.Nothing => ProposeDayTurnLater,
+                    _ => TurnDay,
+                };
+            }
+            _confirmLayer ??= Owner.Open(InputLayer.Confirm);
+            _confirm.Closed -= OnConfirmClosed;
+            _confirm.Closed += OnConfirmClosed;
+            _confirm.Show(text, ok, onOk, PanelText(6), null);
+        }
+
+        // HTML: "Virar a folha" com "nada" chama NV.proxDia, a confirmação de "nada", depois que o painel fecha.
+        private async void ProposeDayTurnLater()
+        {
+            try
+            {
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+                await Awaitable.NextFrameAsync(destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            ProposeDayTurn();
+        }
+
+        private string PanelText(int i) => i < _panelTexts.Length ? Text(_panelTexts[i]) : "";
+
+        // HTML: .calp .cph, versalete #8a6a3a; aqui maiúsculas na mesma cor.
+        private static string PanelHeader(string text) =>
+            "<color=#8A6A3A>" + text.ToUpper(LocalizationSettings.SelectedLocale?.Identifier.CultureInfo ??
+                                             System.Globalization.CultureInfo.InvariantCulture) + "</color>";
+
+        /// <summary>O texto do painel do calendário (HTML: NV.calPainel, html).</summary>
+        internal string CalendarPanelText(DayTurnPreview p)
+        {
+            var lines = new List<string> { PanelHeader(PanelText(0)) + " \u00B7 <b>" + LongDate(State.Day) + "</b>" };
+            var open = DayTurn.OpenOrder(State);
+            lines.Add(open != null ? Format(_panelTexts[3], OrderTitle(open) ?? open, StepName()) : PanelText(4));
+            lines.Add("");
+            lines.Add(PanelHeader(PanelText(1)));
+            var items = PanelItems();
+            if (items.Count == 0) lines.Add(PanelText(2));
+            else lines.AddRange(items);
+            if (p != null)
+            {
+                lines.Add("");
+                lines.Add(PanelHeader(PanelText(5)));
+                lines.Add(StripTurnQuestion(TurnMessageText(p, false)));
+            }
+            return string.Join("\n", lines);
+        }
+
+        // HTML: pv.msg.replace(/^Virar a folha\? /, ""): sem a pergunta (o HTML só tira em português).
+        private static string StripTurnQuestion(string text)
+        {
+            var i = text.IndexOf("? ", StringComparison.Ordinal);
+            return i >= 0 && i < 30 ? text.Substring(i + 2) : text;
+        }
+
+        // HTML: li de NV.aCaminho sem os que chegaram: <i>k</i> conteúdo · quando (primeira letra minúscula).
+        private List<string> PanelItems()
+        {
+            var culture = LocalizationSettings.SelectedLocale?.Identifier.CultureInfo ?? System.Globalization.CultureInfo.InvariantCulture;
+            var separator = culture.NumberFormat.NumberDecimalSeparator[0];
+            var lines = new List<string>();
+            var payments = new List<string>();
+            foreach (var q in DayTurn.Arriving(State, _content))
+            {
+                string content, when;
+                switch (q.Kind)
+                {
+                    case ArrivingKind.Glass:
+                        var parts = new List<string>();
+                        foreach (var f in State.Glass.Ordered.Families)
+                        {
+                            var fi = Array.IndexOf(GlassFlow.Families, f);
+                            var fam = fi >= 0 && fi < _panelFamilies.Length ? Text(_panelFamilies[fi]).ToLower(culture) : f;
+                            parts.Add(Format(_panelItemTexts[0], GlassRules.FormatSquareMeters(State.Glass.Ordered.Get(f), separator), fam));
+                        }
+                        content = string.Join(" \u00B7 ", parts);
+                        when = Text(_panelItemTexts[1]);
+                        break;
+                    case ArrivingKind.Package:
+                        content = string.Join(" \u00B7 ", Names(_toolNames, State.Package));
+                        when = Text(_panelItemTexts[2]);
+                        break;
+                    case ArrivingKind.Record:
+                        var ids = new List<string>();
+                        foreach (var r in State.OrderedRecords)
+                            if (!r.Mailed && r.ArrivalDay == q.Day) ids.Add(r.RecordId);
+                        content = string.Join(" \u00B7 ", Names(_recordNames, ids));
+                        when = Format(_panelItemTexts[3], ShortDate(q.Day));
+                        break;
+                    default:
+                        // HTML: um vale só, com todos os nomes ("Sra. Pembroke" para a galeria).
+                        payments.Add(q.Gallery ? "Sra. Pembroke" : ClientNames.First(OrderClient(q.OrderId)));
+                        continue;
+                }
+                lines.Add(PanelItem(q.Kind, content, when, culture));
+            }
+            if (payments.Count > 0)
+                lines.Add(PanelItem(ArrivingKind.Payment, Format(_panelItemTexts[4], string.Join(", ", payments)), Text(_panelItemTexts[2]), culture));
+            return lines;
+        }
+
+        private string PanelItem(ArrivingKind kind, string content, string when, System.Globalization.CultureInfo culture)
+        {
+            var k = (int)kind < _panelItemKinds.Length ? Text(_panelItemKinds[(int)kind]) : "";
+            // HTML: o quando do painel é GWt, sem o NV.fds da sexta.
+            if (when.Length > 0) when = char.ToLower(when[0], culture) + when.Substring(1);
+            return "\u2022 <i>" + k + "</i> " + content + " \u00B7 " + when;
+        }
+
         private string TurnButton(int i) => i < _turnButtons.Length ? Text(_turnButtons[i]) : "";
 
         /// <summary>A frase da confirmação com os itens, o "A caminho" e a nota da mesa (HTML: NV.virarPrev, msg).</summary>
-        internal string TurnMessageText(DayTurnPreview p)
+        internal string TurnMessageText(DayTurnPreview p, bool withLater = true)
         {
             var i = (int)p.Message;
             if (i >= _turnMessages.Length) return "";
@@ -1039,7 +1188,7 @@ namespace Glasswright.App.House
             };
             text = WeekendWording.Apply(text, Language, State.Day);
             if (p.Kind == DayTurnKind.Letters || p.Kind == DayTurnKind.Cart) return text;
-            if (p.Later.Count > 0) text += " " + Format(_turnLater, ArrivingList(p.Later)) + ".";
+            if (withLater && p.Later.Count > 0) text += " " + Format(_turnLater, ArrivingList(p.Later)) + ".";
             if (p.OnTheTable) text += Text(_turnTableNote);
             return text;
         }
@@ -1495,6 +1644,8 @@ namespace Glasswright.App.House
             if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
             if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
             if (Navigation.Current == RoomIds.Workshop && id == StoveStation) return Text(_actKettle);
+            if (Navigation.Current == RoomIds.Shop && id == CalendarStation && _confirm != null)
+                return DayTurn.Unlocked(State) ? TurnButton(0) : Text(_actLook);
             if (Navigation.Current == RoomIds.Shop && id == SignStation && _dayCard != null)
                 return Text(DayTurn.Unlocked(State) ? _actCloseDay : _actLook);
             return null;
@@ -1669,6 +1820,7 @@ namespace Glasswright.App.House
                 ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == SignStation) ProposeDayTurn();
+            else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == CalendarStation) OpenCalendarPanel();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
                 // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
@@ -1753,7 +1905,7 @@ namespace Glasswright.App.House
             return c.GlassComing ? text + _signGlassComing.GetLocalizedString() : text;
         }
 
-        /// <summary>A legenda de perto do calendário (HTML: ge.st cal, caption: data longa + encomenda em produção).</summary>
+        /// <summary>A legenda de perto do calendário (HTML: cal.caption (S-12): data longa, encomenda e o que vem a caminho).</summary>
         internal string CalendarCaptionText()
         {
             var c = ZoomCaptions.Calendar(State);
@@ -1767,12 +1919,20 @@ namespace Glasswright.App.House
             };
             var text = date.GetLocalizedString() + ".";
             var title = OrderTitle(c.OrderInProgress);
-            if (title == null) return text;
-            var order = new LocalizedString(_calendarOrder.TableReference, _calendarOrder.TableEntryReference)
+            if (title != null)
             {
-                Arguments = new object[] { title },
-            };
-            return text + order.GetLocalizedString();
+                var order = new LocalizedString(_calendarOrder.TableReference, _calendarOrder.TableEntryReference)
+                {
+                    Arguments = new object[] { title },
+                };
+                text += order.GetLocalizedString();
+            }
+            if (_panelTexts.Length < 3) return text;
+            // HTML: cal.caption (S-12), " A caminho: {itens}" ou " Nada a caminho.", com o q.txt de cada item.
+            var arriving = DayTurn.Arriving(State, _content);
+            return text + " " + (arriving.Count > 0
+                ? WeekendWording.Apply(Format(_turnLater, ArrivingList(arriving)), Language, State.Day)
+                : PanelText(2));
         }
 
         /// <summary>
