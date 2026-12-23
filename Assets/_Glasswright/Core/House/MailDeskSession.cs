@@ -36,6 +36,12 @@ namespace Glasswright.Core.House
         /// <summary>A legenda do último item guardado. HTML: o msg de n.done1.</summary>
         public MailKeptMessage LastMessage { get; private set; }
 
+        /// <summary>
+        /// Em quantos segundos o bilhete da Ada sobre o vidro aparece depois do último item guardado; 0 sem bilhete.
+        /// HTML: NV.vidAda("ada.vidroE03").
+        /// </summary>
+        public double AdaGlassNoteDelay { get; private set; }
+
         /// <summary>A encomenda do último item guardado (para o nome ou a cidade da legenda), ou null.</summary>
         public string LastOrderId { get; private set; }
 
@@ -82,6 +88,7 @@ namespace Glasswright.Core.House
             var item = MailFlow.ReadNext(_state, _content);
             LastMessage = message;
             LastOrderId = item.OrderId;
+            AdaGlassNoteDelay = MailDesk.TakeAdaGlassNote(_state, _content, item.OrderId, message);
             Step = MailDeskStep.Waiting;
             Next();
             return item;

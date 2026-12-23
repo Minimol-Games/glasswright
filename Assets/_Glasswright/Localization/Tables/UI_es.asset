@@ -2793,6 +2793,14 @@ MonoBehaviour:
     m_Localized: Volver a la carta
     m_Metadata:
       m_Items: []
+  - m_Id: 7602709079162880
+    m_Localized: "<i>Nota de Ada:</i> \u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7602709297266688
+    m_Localized: "El buen vidrio se elige a contraluz y se compra antes de que falte. La Glass Co. est\xE1 a pocas calles, solo hay que salir por la puerta de la calle. El se\xF1or Tobin lo trae todo a la ma\xF1ana siguiente."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

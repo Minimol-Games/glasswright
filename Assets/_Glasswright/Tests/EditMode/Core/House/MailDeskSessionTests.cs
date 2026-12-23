@@ -173,5 +173,62 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual("E01", desk.LastOrderId);
             Assert.AreEqual(OrderStage.Accepted, s.Orders["E01"]);
         }
+
+        private static MailDeskSession OpenOrderWhileE01IsInProgress(GameState s, string orderId)
+        {
+            s.Orders["E01"] = OrderStage.Accepted;
+            s.CurrentOrder = "E01";
+            s.Orders[orderId] = OrderStage.Letter;
+            var desk = new MailDeskSession(s, C);
+            desk.Next();
+            desk.Open();
+            return desk;
+        }
+
+        [Test]
+        public void Keep_E03GuardedTheFirstTime_BringsAdasGlassNoteOnce()
+        {
+            // HTML: tap de "Guardar" da enc com outra em curso: it.eid === "E03" && !de.vid.seen.e03 →
+            // seen.e03 = 1, Bt(4.5, NV.vidAda("ada.vidroE03")), e o vidAda espera mais 0,4 s.
+            var s = Game(MailItem.Order("E03"), MailItem.Order("E03"));
+            var desk = OpenOrderWhileE01IsInProgress(s, "E03");
+
+            desk.Keep();
+
+            Assert.AreEqual(4.9, desk.AdaGlassNoteDelay, 1e-9);
+            Assert.IsTrue(s.Glass.Seen.Contains("e03"));
+
+            desk.Open();
+            desk.Keep();
+            Assert.AreEqual(0, desk.AdaGlassNoteDelay, "só na primeira vez");
+        }
+
+        [Test]
+        public void Keep_AnotherOrderGuarded_HasNoAdaNote()
+        {
+            var s = Game(MailItem.Order("E02"));
+            var desk = OpenOrderWhileE01IsInProgress(s, "E02");
+
+            desk.Keep();
+
+            Assert.AreEqual(0, desk.AdaGlassNoteDelay);
+            Assert.IsFalse(s.Glass.Seen.Contains("e03"));
+        }
+
+        [Test]
+        public void Keep_E03Accepted_HasNoAdaNote()
+        {
+            // A E03 é por correio: o aceite usa a frase do NV.postal e não chama o NV.vidAvisoAceite.
+            var s = Game(MailItem.Order("E03"));
+            s.Orders["E03"] = OrderStage.Letter;
+            var desk = new MailDeskSession(s, C);
+            desk.Next();
+            desk.Open();
+
+            desk.Keep();
+
+            Assert.AreEqual(MailKeptMessage.OrderAcceptedByPost, desk.LastMessage);
+            Assert.AreEqual(0, desk.AdaGlassNoteDelay);
+        }
     }
 }

@@ -2793,6 +2793,14 @@ MonoBehaviour:
     m_Localized: Back to the letter
     m_Metadata:
       m_Items: []
+  - m_Id: 7602709079162880
+    m_Localized: "<i>A note from Ada:</i> \u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7602709297266688
+    m_Localized: Good glass you choose against the light, and buy before it runs out. The Glass Co. is a few streets from here, just out the front door. Mr Tobin brings everything the next morning.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
