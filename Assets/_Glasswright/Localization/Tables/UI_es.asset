@@ -2801,6 +2801,30 @@ MonoBehaviour:
     m_Localized: "El buen vidrio se elige a contraluz y se compra antes de que falte. La Glass Co. est\xE1 a pocas calles, solo hay que salir por la puerta de la calle. El se\xF1or Tobin lo trae todo a la ma\xF1ana siguiente."
     m_Metadata:
       m_Items: []
+  - m_Id: 7608311327129600
+    m_Localized: Dar vuelta la postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792896
+    m_Localized: Guardar la postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792897
+    m_Localized: "Postal: medio penique. Sello de Eduardo VII y matasellos de Par\xEDs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792898
+    m_Localized: "Postal de Ada guardada en el <b>cuaderno</b>, pesta\xF1a <b>Cartas le\xEDdas</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792899
+    m_Localized: Taller de vitrales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792900
+    m_Localized: 'Postal: medio penique.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

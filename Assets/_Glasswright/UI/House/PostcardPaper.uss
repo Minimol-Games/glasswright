@@ -1,0 +1,157 @@
+/* C11 · o postal da Ada na mesa do correio. HTML: drawPostal(e, 480, 300, back), desenhado em 960 × 600. A frente e o
+   verso são dois documentos; as formas (fachada, rosácea, linha do meio, rabiscos, selo e carimbo) saem do código. */
+.gw-postal {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 480px;
+    height: 300px;
+    background-color: rgb(239, 233, 220);
+}
+
+/* HTML: vn(e, t, i, "#ece6d8"). */
+.gw-postal--verso {
+    background-color: rgb(236, 230, 216);
+    color: rgb(60, 56, 51);
+}
+
+/* HTML: bold 22px Georgia #EFE9DC em (26, i − 26), linha de base. */
+.gw-postal-legenda {
+    position: absolute;
+    left: 26px;
+    top: 252px;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(239, 233, 220);
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: GWmao(19) (Caveat a 24,7 px) quebrado em t·0,58 − 44 (o wrapTxt), até 11 linhas a cada 23 px desde a linha de
+   base 44. O view quebra as linhas; cada linha tem o topo em 44 + 23·r − 20 (a subida da Caveat a 24,7 px). */
+.gw-postal-texto {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 480px;
+    height: 300px;
+}
+
+.gw-postal-linha {
+    position: absolute;
+    left: 22px;
+    margin: 0;
+    padding: 0;
+    font-size: 24.7px;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.gw-postal-linha--medida {
+    visibility: hidden;
+}
+
+/* HTML: "— A." em GWmao(24) (31,2 px) em (t·0,4, i − 22). */
+.gw-postal-assinatura {
+    position: absolute;
+    left: 192px;
+    top: 252px;
+    margin: 0;
+    padding: 0;
+    font-size: 31.2px;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+/* HTML: italic 18px Georgia em (t·0,58 + 22, 140) e (…, 230), linhas de base. */
+.gw-postal-endereco {
+    position: absolute;
+    left: 300px;
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-postal-endereco--oficina {
+    top: 124px;
+}
+
+.gw-postal-endereco--cidade {
+    top: 214px;
+}
+
+/* HTML: italic 15px #6A655E em (t·0,58 + 22, i − 22). */
+.gw-postal-porte {
+    position: absolute;
+    left: 300px;
+    top: 265px;
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    color: rgb(106, 101, 94);
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: GWselo(e, t − 84, 22, true, "ada", 1): selo de ½d #5F8A4A de 56 × 68, "½d" em bold 24px e "ED. VII" em
+   bold 8px. */
+.gw-postal-selo {
+    position: absolute;
+    left: 396px;
+    top: 22px;
+    width: 56px;
+    height: 68px;
+    background-color: rgb(95, 138, 74);
+}
+
+.gw-postal-selo-valor {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 16px;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    color: rgb(245, 236, 214);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-postal-selo-reino {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 49px;
+    margin: 0;
+    padding: 0;
+    font-size: 8px;
+    color: rgb(245, 236, 214);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: o carimbo em (x − 54, y + 36) = (342, 58), girado −0,12 rad, aros de raio 40 e 33 em rgba(70,46,40,.72) de
+   2,5 px, e três linhas em bold 11px com as linhas de base em −8, 6 e 20. */
+.gw-postal-carimbo {
+    position: absolute;
+    left: 302px;
+    top: 18px;
+    width: 80px;
+    height: 80px;
+    rotate: -6.875deg;
+    padding-top: 22.5px;
+}
+
+.gw-postal-carimbo-linha {
+    margin: 0;
+    padding: 0;
+    height: 14px;
+    font-size: 11px;
+    color: rgba(70, 46, 40, 0.72);
+    -unity-text-align: upper-center;
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}

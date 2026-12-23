@@ -204,6 +204,34 @@ namespace Glasswright.App.House
         [Tooltip("A planta azul das encomendas por correio, dentro da tela do correio (HTML: attL).")]
         [SerializeField] private PlanPaperView _planPaper;
 
+        [Tooltip("O postal da Ada, dentro da tela do correio (HTML: S, drawPostal).")]
+        [SerializeField] private PostcardPaperView _postcardPaper;
+
+        [Header("Postal da Ada (C11)")]
+        [Tooltip("O começo do texto do postal (Ftue.S postal.texto, a parte comum).")]
+        [SerializeField] private LocalizedString _postcardText;
+
+        [Tooltip("O fim do texto no jeito Aconchego: os presentes na vitrine (postal.texto com rel).")]
+        [SerializeField] private LocalizedString _postcardGifts;
+
+        [Tooltip("O fim do texto nos outros jeitos: a prateleira de ferramentas e os xelins (postal.texto sem rel).")]
+        [SerializeField] private LocalizedString _postcardTools;
+
+        [Tooltip("O endereço no verso: Oficina de vitrais (GWt e669f750).")]
+        [SerializeField] private LocalizedString _postcardWorkshop;
+
+        [Tooltip("O porte no pé do verso: Cartão-postal: meio penny. (GWt b4d75cc5).")]
+        [SerializeField] private LocalizedString _postcardPostage;
+
+        [Tooltip("O carimbo de Paris, com {0} a data (GWcarimbos.ada).")]
+        [SerializeField] private LocalizedString _postcardPostmark;
+
+        [Tooltip("Legenda ao virar o postal (GWt 59e31744).")]
+        [SerializeField] private LocalizedString _postcardTurned;
+
+        [Tooltip("Legenda ao guardar o postal (GWt f15494a7).")]
+        [SerializeField] private LocalizedString _postcardKept;
+
         [Tooltip("Os textos da planta de cada encomenda por correio (HTML: gwTx(\"planta\", eid)).")]
         [SerializeField] private PlanText[] _plans = new PlanText[0];
 
@@ -591,6 +619,15 @@ namespace Glasswright.App.House
                 if (desk.Open()) WriteLetter(desk.Current);
                 else KeepMail();
             }
+            else if (h == MailDeskView.Postcard && desk.Step == MailDeskStep.Ready)
+            {
+                // HTML: rt "Virar o postal": n.sub = 2 e Oe.caption(59e31744); o verso vai sozinho ao caderno em 25 s.
+                if (!desk.Open()) return;
+                WritePostcard();
+                ShowPlain(Text(_postcardTurned));
+                _ = KeepPostcardLater(desk, desk.Current);
+            }
+            else if (h == MailDeskView.Postcard && desk.Step == MailDeskStep.Open) KeepMail();
             else if (h == MailDeskView.Paper && desk.Step == MailDeskStep.Open)
             {
                 _planZoom = false;
@@ -612,6 +649,31 @@ namespace Glasswright.App.House
                 : KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
             if (!string.IsNullOrEmpty(text)) ShowPlain(text);
             if (MailSession.AdaGlassNoteDelay > 0) _ = AdaGlassNoteLater((float)MailSession.AdaGlassNoteDelay);
+        }
+
+        /// <summary>O verso do postal: o texto da Ada pelo jeito de jogar, o endereço e o carimbo de Paris. HTML: drawPostal(…, back).</summary>
+        private void WritePostcard()
+        {
+            if (_postcardPaper == null) return;
+            var end = MailDesk.PostcardMentionsGifts(State) ? _postcardGifts : _postcardTools;
+            _postcardPaper.Write(Text(_postcardText) + " " + Text(end), Text(_postcardWorkshop), Text(_postcardPostage),
+                Format(_postcardPostmark, MailDesk.PostmarkDate(State.Day)));
+        }
+
+        /// <summary>O verso parado vai sozinho para o caderno. HTML: T9 CART-03, Bt(25, () => n.GWguardar()).</summary>
+        private async Awaitable KeepPostcardLater(MailDeskSession desk, MailItem item)
+        {
+            try
+            {
+                await Awaitable.WaitForSecondsAsync((float)MailDesk.PostcardAutoKeep, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+            if (MailSession != desk || desk.Step != MailDeskStep.Open || desk.Current != item) return;
+            KeepMail();
+            SyncMail();
         }
 
         /// <summary>O bilhete da Ada sobre o vidro, na legenda, depois do aviso da carta. HTML: Bt(4.5) → NV.vidAda.</summary>
@@ -639,6 +701,7 @@ namespace Glasswright.App.House
             MailKeptMessage.OrderGuardedShortOfGlass =>
                 Format(_orderGuardedShortKept, GlassList(GlassFlow.Shortfall(State, _content, orderId))) + Text(_glassCoOnTheMap),
             MailKeptMessage.LetterInTheNotebook => Text(_letterKept),
+            MailKeptMessage.PostcardInTheNotebook => Text(_postcardKept),
             // A cidade das encomendas por correio; nas da cidade o HTML escreve "null" (NV.tx("cidade") vazio), o
             // porte põe o primeiro nome do cliente.
             MailKeptMessage.ThanksOnTheWall => Format(_thanksKept,
@@ -834,15 +897,18 @@ namespace Glasswright.App.House
             view.ShowPile(desk.PileSheets);
             var plan = desk.Step == MailDeskStep.Open && CurrentHasPlan(desk);
             if (!plan) _planZoom = false;
-            view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None, plan);
+            view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None, plan, desk.CurrentObject);
+            var postcard = desk.CurrentObject == MailDeskObject.Postcard;
             if (plan) view.Plan.SetVerb(_planZoom ? _backToLetterVerb : _seePlanVerb);
             var screen = _house.CurrentScreen;
             if (_planZoom && view.PlanView != null)
                 _house.CutScreenCamera(view.PlanView, view.PlanSize);
-            else if (desk.Step == MailDeskStep.Open && view.ReadView != null)
+            else if (postcard && view.PostcardTurned && view.PostcardView != null)
+                _house.CutScreenCamera(view.PostcardView, view.PostcardSize);
+            else if (desk.Step == MailDeskStep.Open && !postcard && view.ReadView != null)
                 _house.CutScreenCamera(view.ReadView, view.ReadSize);
             else if (screen != null) _house.CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
-            var target = desk.Step switch
+            var target = postcard && desk.Step != MailDeskStep.Done ? view.Postcard : desk.Step switch
             {
                 MailDeskStep.Ready => view.Letter,
                 MailDeskStep.Open => view.Paper,

@@ -3,7 +3,7 @@ namespace Glasswright.Core.House
     /// <summary>A legenda depois de guardar o item da mesa do correio. HTML: o msg do tap de "Ler e guardar" (n.done1).</summary>
     public enum MailKeptMessage
     {
-        /// <summary>Sem mensagem (o maço e o postal, por enquanto).</summary>
+        /// <summary>Sem mensagem (o maço, por enquanto).</summary>
         None,
 
         /// <summary>"A carta da Ada foi para o caderno." (GWt fd05aef8).</summary>
@@ -26,5 +26,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Agradecimento preso na parede de memórias (GWf dfe162bf, a cidade).</summary>
         ThanksOnTheWall,
+
+        /// <summary>"Postal da Ada guardado no caderno, aba Cartas lidas." (GWt f15494a7).</summary>
+        PostcardInTheNotebook,
     }
 }

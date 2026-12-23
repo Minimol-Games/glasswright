@@ -2801,6 +2801,30 @@ MonoBehaviour:
     m_Localized: Good glass you choose against the light, and buy before it runs out. The Glass Co. is a few streets from here, just out the front door. Mr Tobin brings everything the next morning.
     m_Metadata:
       m_Items: []
+  - m_Id: 7608311327129600
+    m_Localized: Turn the postcard over
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792896
+    m_Localized: Keep the postcard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792897
+    m_Localized: 'Postcard: halfpenny. Edward VII stamp and a Paris postmark.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792898
+    m_Localized: "Ada\u2019s postcard kept in the <b>notebook</b>, <b>Letters read</b> tab."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792899
+    m_Localized: Stained-glass workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7608311427792900
+    m_Localized: 'Postcard: halfpenny.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1321,6 +1321,79 @@ MonoBehaviour:
       m_LocalVariables: []
   _attachmentPaper: {fileID: 0}
   _planPaper: {fileID: 0}
+  _postcardPaper: {fileID: 0}
+  _postcardText:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 53332286537728
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardGifts:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 53332445921280
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardTools:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 53332445921281
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardWorkshop:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7608311427792899
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardPostage:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7608311427792900
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardPostmark:
+    m_TableReference:
+      m_TableCollectionName: GUID:cddd01191f74aa1479fc605d07bf49e6
+    m_TableEntryReference:
+      m_KeyId: 53332445921282
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardTurned:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7608311427792897
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _postcardKept:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7608311427792898
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _plans:
   - OrderId: E03
     Work:

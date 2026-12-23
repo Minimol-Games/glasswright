@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/PostcardPaper.uss" />
+    <ui:VisualElement name="postal-verso" class="gw-postal gw-postal--verso" picking-mode="Ignore">
+        <ui:VisualElement name="postal-texto" class="gw-postal-texto" picking-mode="Ignore">
+            <ui:Label name="postal-medida" class="gw-postal-linha gw-postal-linha--medida" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 24px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 47px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 70px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 93px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 116px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 139px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 162px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 185px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 208px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 231px;" picking-mode="Ignore" />
+            <ui:Label class="gw-postal-linha" style="top: 254px;" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label text="— A." class="gw-postal-assinatura" picking-mode="Ignore" />
+        <ui:Label name="postal-oficina" class="gw-postal-endereco gw-postal-endereco--oficina" picking-mode="Ignore" />
+        <ui:Label text="Merrowby-on-Sea" class="gw-postal-endereco gw-postal-endereco--cidade" picking-mode="Ignore" />
+        <ui:Label name="postal-porte" class="gw-postal-porte" picking-mode="Ignore" />
+        <ui:VisualElement name="postal-selo" class="gw-postal-selo" picking-mode="Ignore">
+            <ui:Label text="½d" class="gw-postal-selo-valor" picking-mode="Ignore" />
+            <ui:Label text="ED. VII" class="gw-postal-selo-reino" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="postal-carimbo" class="gw-postal-carimbo" picking-mode="Ignore">
+            <ui:Label name="postal-carimbo-lugar" class="gw-postal-carimbo-linha" picking-mode="Ignore" />
+            <ui:Label name="postal-carimbo-hora" class="gw-postal-carimbo-linha" picking-mode="Ignore" />
+            <ui:Label name="postal-carimbo-data" class="gw-postal-carimbo-linha" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

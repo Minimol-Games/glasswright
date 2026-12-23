@@ -3,6 +3,7 @@ using Glasswright.Core.Content;
 using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Unity.Mathematics;
 
@@ -55,6 +56,8 @@ namespace Glasswright.Core.House
                     return MailKeptMessage.LetterInTheNotebook;
                 case MailKind.Thanks:
                     return MailKeptMessage.ThanksOnTheWall;
+                case MailKind.Postcard:
+                    return MailKeptMessage.PostcardInTheNotebook;
                 case MailKind.Order:
                     if (OrderFlow.HasActiveOrder(s) && s.CurrentOrder != item.OrderId)
                         return GlassFlow.HasGlassFor(s, c, item.OrderId)
@@ -75,6 +78,18 @@ namespace Glasswright.Core.House
 
         /// <summary>A notícia de Bath fala da venda já feita. HTML: NV.carta("bath"), de.galN > 0.</summary>
         public static bool BathNewsSent(GameState s) => s.GalleryShipments > 0;
+
+        /// <summary>
+        /// Segundos que o verso do postal espera um gesto antes de ir sozinho para o caderno. HTML: T9 CART-03,
+        /// Bt(25, () => n.GWguardar()).
+        /// </summary>
+        public const double PostcardAutoKeep = 25;
+
+        /// <summary>
+        /// O fim do texto do postal: no jeito Aconchego a Ada fala dos presentes; nos outros, da prateleira de
+        /// ferramentas e dos xelins. HTML: NV.ftue("postal.texto")(NV.X.f.s.presetBase === "aconchego").
+        /// </summary>
+        public static bool PostcardMentionsGifts(GameState s) => s.PlayStyle == PlayStyle.Cozy;
 
         /// <summary>A encomenda que traz o bilhete da Ada sobre o vidro. HTML: "ada.vidroE03".</summary>
         public const string AdaGlassNoteOrder = "E03";
