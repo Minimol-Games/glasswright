@@ -3387,6 +3387,10 @@ MonoBehaviour:
     m_Key: c27670eb
     m_Metadata:
       m_Items: []
+  - m_Id: 7672406885695488
+    m_Key: hud.shillings
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

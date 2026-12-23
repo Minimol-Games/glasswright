@@ -1,0 +1,99 @@
+/* E10 · o canto do HUD da casa (HTML: #gwHud, right 1.3em, top 1.2em, gap .45em): a pílula da lata (#gwCoins, a
+   moeda e o saldo) colada à pílula da data (#gwDatePill, com o "·" latão-escuro na frente). Papel #F6EFDC → #EDE0C2
+   (aqui a cor de cima), borda #C9B386; DM Sans 600 e o número na fonte de exibição. Até aceitar a primeira encomenda
+   as duas somem (body.gwHudCedo). */
+.gw-status {
+    position: absolute;
+    right: 26px;
+    top: 24px;
+    flex-direction: row;
+    align-items: stretch;
+}
+
+.gw-status--cedo {
+    display: none;
+}
+
+.gw-status__pill {
+    flex-direction: row;
+    align-items: center;
+    min-height: 47px;
+    padding: 6px 19px;
+    background-color: rgb(246, 239, 220);
+    border-width: 1px;
+    border-color: rgb(201, 179, 134);
+    color: var(--gw-tinta);
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+}
+
+/* HTML: #gwCoins, raio 999px à esquerda, sem a borda direita, padding-right .5em. */
+.gw-status__coins {
+    border-top-left-radius: 999px;
+    border-bottom-left-radius: 999px;
+    border-right-width: 0;
+    padding-right: 10px;
+}
+
+/* HTML: .coin, .85em, #e6b24c com o aro de dentro #b9862c (desenhada no código). */
+.gw-status__coin {
+    width: 18px;
+    height: 18px;
+    margin-right: 8px;
+}
+
+/* HTML: #gwCoins b, 700 1.3em na fonte de exibição. */
+.gw-status__count {
+    margin: 0;
+    padding: 0;
+    font-size: 27px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: b:after " xelins", 600 .78em, tinta-2. */
+.gw-status__unit {
+    margin: 0 0 0 5px;
+    padding: 0;
+    font-size: 21px;
+    color: var(--gw-tinta-2);
+}
+
+/* HTML: #gwDatePill, raio 999px à direita, sem a borda esquerda, padding-left .2em, cursor de botão. */
+.gw-status__date {
+    border-top-right-radius: 999px;
+    border-bottom-right-radius: 999px;
+    border-left-width: 0;
+    padding-left: 4px;
+    margin: 0;
+}
+
+.gw-status__date:hover {
+    background-color: rgb(251, 244, 224);
+}
+
+.gw-status__dot {
+    margin: 0 11px 0 0;
+    padding: 0;
+    color: rgb(154, 116, 50);
+    -unity-font-style: bold;
+}
+
+.gw-status__date-text {
+    margin: 0;
+    padding: 0;
+}
+
+/* HTML: #gwDatePill.dobra:after, o cantinho dobrado (9px, #e9dcb8 sobre #8a6a3a) enquanto nada está pendente. */
+.gw-status__fold {
+    position: absolute;
+    right: -1px;
+    bottom: -1px;
+    width: 9px;
+    height: 9px;
+    display: none;
+}
+
+.gw-status__date--dobra .gw-status__fold {
+    display: flex;
+}
