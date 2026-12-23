@@ -48,7 +48,7 @@ namespace Glasswright.Core.House
         }
 
         // HTML: NV.vidMontados().length > 0, sem precisar do conteúdo para mapear encomenda → desenho.
-        private static bool AnyBuilt(GameState s)
+        internal static bool AnyBuilt(GameState s)
         {
             if (s.GalleryShownDesigns.Count > 0) return true;
             foreach (var e in s.Orders.Ids)

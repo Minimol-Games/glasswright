@@ -3009,6 +3009,42 @@ MonoBehaviour:
     m_Localized: Esquentar a chaleira
     m_Metadata:
       m_Items: []
+  - m_Id: 7642812119941120
+    m_Localized: "Nada a buscar l\xE1 fora por enquanto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656320
+    m_Localized: "Sem cartas novas hoje. O carteiro volta amanh\xE3 \xE0s nove."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656321
+    m_Localized: "Nenhuma encomenda aceita ainda. Abra a <b>correspond\xEAncia</b>, na loja."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656322
+    m_Localized: Falta medir a janela, na <b>{0}</b>. Saia pela porta da rua e escolha o lugar no mapa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656323
+    m_Localized: "Mesa livre. Os pain\xE9is j\xE1 sa\xEDram daqui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656324
+    m_Localized: Abre depois da primeira janela entregue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656325
+    m_Localized: "O caixote est\xE1 na carro\xE7a. A instala\xE7\xE3o \xE9 na <b>{0}</b>: saia pelo <b>port\xE3o da rua</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656326
+    m_Localized: Caixote vazio. A encomenda foi entregue.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7642812329656327
+    m_Localized: "Caixote vazio. Os pain\xE9is v\xEAm para c\xE1 depois de montados na <b>mesa</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
