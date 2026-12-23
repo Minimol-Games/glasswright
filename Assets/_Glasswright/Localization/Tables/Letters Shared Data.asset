@@ -575,6 +575,78 @@ MonoBehaviour:
     m_Key: recibo.E05
     m_Metadata:
       m_Items: []
+  - m_Id: 64370595758080
+    m_Key: ferramenta.L01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032768
+    m_Key: ferramenta.L02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032769
+    m_Key: ferramenta.L03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032770
+    m_Key: ferramenta.L04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032771
+    m_Key: ferramenta.L05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032772
+    m_Key: disco.oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032773
+    m_Key: disco.padaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032774
+    m_Key: disco.sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032775
+    m_Key: disco.biblioteca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032776
+    m_Key: disco.capela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421376
+    m_Key: disco.teatro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421377
+    m_Key: disco.farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421378
+    m_Key: disco.cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421379
+    m_Key: disco.coreto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421380
+    m_Key: disco.ninar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421381
+    m_Key: disco.polca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421382
+    m_Key: disco.noite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421383
+    m_Key: disco.tempestade
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

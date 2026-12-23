@@ -226,6 +226,34 @@ namespace Glasswright.App.House
         [Tooltip("O bilhete de cada cliente junto das moedas, com {0} o total (NV.RECIBO).")]
         [SerializeField] private OrderTitleText[] _receipts = new OrderTitleText[0];
 
+        [Header("Pacote da Glass Co. e disco (C11)")]
+        [Tooltip("O título do banner do pacote e do disco: Chegou o pacote (GWt c67db653).")]
+        [SerializeField] private LocalizedString _parcelTitle;
+
+        [Tooltip("{0} as ferramentas · da Merrowby Glass Co., para a prateleira da oficina (GWt a799410e).")]
+        [SerializeField] private LocalizedString _packageLine;
+
+        [Tooltip("A legenda do pacote, em itálico (GWt fda53e20).")]
+        [SerializeField] private LocalizedString _packageCaption;
+
+        [Tooltip("{0} o disco · do Anjo Escrevente… (GWt d5d1928a).")]
+        [SerializeField] private LocalizedString _recordOne;
+
+        [Tooltip("{0} os discos · do Anjo Escrevente… (GWt 54bb4089).")]
+        [SerializeField] private LocalizedString _recordMany;
+
+        [Tooltip("O bilhete da firma, em itálico e entre aspas (GWt 77cd211e).")]
+        [SerializeField] private LocalizedString _recordNote;
+
+        [Tooltip("O botão do pacote e do disco: Guardar (GWt a0b626d6).")]
+        [SerializeField] private LocalizedString _parcelKeep;
+
+        [Tooltip("O nome de cada ferramenta da Glass Co. (f2.loja[].nome).")]
+        [SerializeField] private MailNameText[] _toolNames = new MailNameText[0];
+
+        [Tooltip("O título de cada disco (NV.DISCOS[].titulo).")]
+        [SerializeField] private MailNameText[] _recordNames = new MailNameText[0];
+
         [Header("Postal da Ada (C11)")]
         [Tooltip("O começo do texto do postal (Ftue.S postal.texto, a parte comum).")]
         [SerializeField] private LocalizedString _postcardText;
@@ -630,8 +658,8 @@ namespace Glasswright.App.House
         }
 
         /// <summary>
-        /// Clique na mesa: a carta fechada abre, o postal se vira, o maço de pagamento abre o banner (o pacote e o disco
-        /// ainda são lidos direto) e a carta aberta é
+        /// Clique na mesa: a carta fechada abre, o postal se vira, o maço abre o banner (pagamento, pacote ou disco) e a
+        /// carta aberta é
         /// lida e guardada. HTML: correio rt "Abrir a carta" (prog hold/line da espátula) e o tap de "Ler e guardar".
         /// </summary>
         private void ActOnMail(Hotspot h)
@@ -645,10 +673,12 @@ namespace Glasswright.App.House
             }
             else if (h == MailDeskView.Bundle && desk.Step == MailDeskStep.Ready)
             {
-                // HTML: rt "Puxar o barbante": o pagamento abre o banner; o pacote e o disco são lidos direto.
-                var banner = MailDesk.PaymentBannerFor(State, desk.Current);
-                if (banner != null && desk.Open()) ShowPaymentBanner(desk, banner);
-                else KeepMail();
+                // HTML: rt "Puxar o barbante": o maço abre o banner do pagamento, do pacote ou do disco.
+                var item = desk.Current;
+                var banner = MailDesk.PaymentBannerFor(State, item);
+                if (!desk.Open()) KeepMail();
+                else if (banner != null) ShowPaymentBanner(desk, banner);
+                else ShowParcelBanner(desk, item);
             }
             else if (h == MailDeskView.Postcard && desk.Step == MailDeskStep.Ready)
             {
@@ -703,6 +733,48 @@ namespace Glasswright.App.House
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
             _banner.Show(Text(banner.GalleryVoucher ? _galleryVoucherTitle : _paymentTitle), string.Join("\n", receipts),
                 total, Text(_paymentKeep), () => KeepPayment(desk));
+        }
+
+        /// <summary>
+        /// O banner do pacote da Glass Co. ou do disco: "Chegou o pacote", o que veio e para onde vai, a legenda ou o
+        /// bilhete da firma em itálico, e "Guardar". HTML: done do barbante com pres (pkgL, GWL8discoDet).
+        /// </summary>
+        private void ShowParcelBanner(MailDeskSession desk, MailItem item)
+        {
+            if (_banner == null)
+            {
+                KeepPayment(desk);
+                return;
+            }
+            string text;
+            if (item.Kind == MailKind.Record)
+            {
+                var names = Names(_recordNames, item.RecordIds);
+                text = (names.Count > 1 ? Format(_recordMany, string.Join(", ", names)) : Format(_recordOne, names.Count > 0 ? names[0] : ""))
+                       + "\n<i>\u201C" + Text(_recordNote) + "\u201D</i>";
+            }
+            else
+            {
+                var names = Names(_toolNames, item.Package);
+                text = names.Count > 0 ? Format(_packageLine, string.Join(", ", names)) + "\n<i>" + Text(_packageCaption) + "</i>" : "";
+            }
+            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _banner.ShowText(Text(_parcelTitle), text, Text(_parcelKeep), () => KeepPayment(desk));
+        }
+
+        // HTML: NV.pkgNome / NV.discoNome: o nome pelo id, ou o próprio id.
+        private static List<string> Names(MailNameText[] table, List<string> ids)
+        {
+            var names = new List<string>();
+            if (ids == null) return names;
+            foreach (var id in ids)
+            {
+                var name = id;
+                foreach (var t in table)
+                    if (t.Id == id && t.Name != null && !t.Name.IsEmpty) name = t.Name.GetLocalizedString();
+                names.Add(name);
+            }
+            return names;
         }
 
         private void KeepPayment(MailDeskSession desk)

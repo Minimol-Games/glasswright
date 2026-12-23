@@ -7,7 +7,7 @@
             <ui:Label name="banner-recibo" class="gw-banner__recibo" enable-rich-text="true" picking-mode="Ignore" />
             <ui:VisualElement name="banner-valor" class="gw-banner__valor" picking-mode="Ignore">
                 <ui:VisualElement name="banner-moeda" class="gw-banner__moeda" picking-mode="Ignore" />
-                <ui:Label name="banner-total" class="gw-banner__total" picking-mode="Ignore" />
+                <ui:Label name="banner-total" class="gw-banner__total" enable-rich-text="true" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Button name="banner-botao" class="gw-banner__botao" />
         </ui:VisualElement>

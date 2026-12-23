@@ -2845,6 +2845,34 @@ MonoBehaviour:
     m_Localized: '{0} shillings{1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 7619349296611328
+    m_Localized: The parcel has arrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577792
+    m_Localized: Put away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577793
+    m_Localized: "{0} \xB7 from the Merrowby Glass Co., for the workshop shelf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577794
+    m_Localized: "Brown paper and string. The knot is Mr Hale\u2019s: one tug and it\u2019s undone."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577795
+    m_Localized: "{0} \xB7 from the Recording Angel, London, for the record box"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577796
+    m_Localized: "{0} \xB7 from the Recording Angel, London, for the record box"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349476966400
+    m_Localized: With the compliments of the house. A new needle for each side, and the record lasts a lifetime.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

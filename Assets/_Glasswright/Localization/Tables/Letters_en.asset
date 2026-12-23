@@ -580,6 +580,78 @@ MonoBehaviour:
     m_Localized: "Here are {0} shillings, from Sunday\u2019s collection. Every family gave what it could, and nobody was left out. Irene"
     m_Metadata:
       m_Items: []
+  - m_Id: 64370595758080
+    m_Localized: Piles by color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032768
+    m_Localized: Piles by shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032769
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032770
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032771
+    m_Localized: Soft cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032772
+    m_Localized: Morning at the Workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032773
+    m_Localized: "Seven O\u2019Clock Waltz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032774
+    m_Localized: The Morning Birds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032775
+    m_Localized: Nocturne in D
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032776
+    m_Localized: Evening Hymn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421376
+    m_Localized: Gala Overture
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421377
+    m_Localized: Barcarola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421378
+    m_Localized: Quayside Serenade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421379
+    m_Localized: Bandstand March
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421380
+    m_Localized: Lullaby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421381
+    m_Localized: Market Polka
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421382
+    m_Localized: Night Aria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421383
+    m_Localized: Storm in the Channel
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

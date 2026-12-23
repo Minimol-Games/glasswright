@@ -422,5 +422,64 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(0, st.Pending.Count);
             Assert.IsFalse(desk.Bundle.gameObject.activeSelf);
         }
+
+        [UnityTest]
+        public IEnumerator MailDesk_GlassCoPackage_PullsTheString_AndPutsTheToolOnTheShelf()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.Mail.Clear();
+            st.Mail.Add(new MailItem { Kind = MailKind.Package, Package = new System.Collections.Generic.List<string> { "L05", "L04" } });
+            st.PackagesMailed.Add("L05");
+            st.PackagesMailed.Add("L04");
+            var coins = st.Coins;
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            Assert.IsTrue(desk.Bundle.gameObject.activeSelf);
+
+            // HTML: done do barbante com pres: "Chegou o pacote", pkgL e "Guardar".
+            desk.Bundle.Activate();
+            yield return null;
+            var banner = _boot.Banner;
+            Assert.IsTrue(banner.Shown);
+            Assert.AreEqual("Chegou o pacote", banner.TitleText);
+            Assert.AreEqual("Pano macio, Lupa \u00B7 da Merrowby Glass Co., para a prateleira da oficina\n"
+                            + "<i>Papel pardo e barbante. O n\u00F3 \u00E9 do Sr. Hale: sai com um pux\u00E3o s\u00F3.</i>", banner.TotalText);
+            Assert.IsFalse(banner.CoinShown, "o pacote não traz moedas");
+            Assert.AreEqual("Guardar", banner.ButtonText);
+
+            banner.Press();
+            yield return null;
+            CollectionAssert.AreEqual(new[] { "L05", "L04" }, st.NewTools);
+            Assert.AreEqual(0, st.PackagesMailed.Count);
+            Assert.AreEqual(coins, st.Coins);
+            Assert.IsFalse(desk.Bundle.gameObject.activeSelf);
+        }
+
+        [UnityTest]
+        public IEnumerator MailDesk_Record_PullsTheString_AndShowsTheFirmsNote()
+        {
+            yield return LoadScene();
+            var st = _boot.State;
+            st.Mail.Clear();
+            st.Mail.Add(new MailItem { Kind = MailKind.Record, RecordIds = new System.Collections.Generic.List<string> { "padaria" } });
+
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
+            desk.Bundle.Activate();
+            yield return null;
+            var banner = _boot.Banner;
+            Assert.AreEqual("Chegou o pacote", banner.TitleText);
+            Assert.AreEqual("Valsa das Sete \u00B7 do Anjo Escrevente, de Londres, para a caixa de discos\n"
+                            + "<i>\u201CCom os cumprimentos da casa. Agulha nova a cada face, e o disco dura uma vida.\u201D</i>", banner.TotalText);
+
+            banner.Press();
+            yield return null;
+            Assert.IsFalse(banner.Shown);
+            Assert.AreEqual(0, st.Mail.Count);
+        }
     }
 }

@@ -578,6 +578,78 @@ MonoBehaviour:
     m_Localized: "Seguem {0} xelins, da coleta de domingo. Cada fam\xEDlia p\xF4s o que p\xF4de, e ningu\xE9m ficou de fora. Irene"
     m_Metadata:
       m_Items: []
+  - m_Id: 64370595758080
+    m_Localized: Montes pela cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032768
+    m_Localized: Montes pela forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032769
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032770
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032771
+    m_Localized: Pano macio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032772
+    m_Localized: "Manh\xE3 na Oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032773
+    m_Localized: Valsa das Sete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032774
+    m_Localized: "Os P\xE1ssaros da Manh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032775
+    m_Localized: "Noturno em R\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370688032776
+    m_Localized: Hino da Tarde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421376
+    m_Localized: Abertura de Gala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421377
+    m_Localized: Barcarola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421378
+    m_Localized: Serenata do Cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421379
+    m_Localized: Marcha do Coreto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421380
+    m_Localized: "Can\xE7\xE3o de Ninar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421381
+    m_Localized: Polca do Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421382
+    m_Localized: "\xC1ria da Noite"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 64370696421383
+    m_Localized: Tempestade no Canal
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds: []

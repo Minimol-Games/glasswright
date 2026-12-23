@@ -2845,6 +2845,34 @@ MonoBehaviour:
     m_Localized: '{0} xelins{1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 7619349296611328
+    m_Localized: Chegou o pacote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577792
+    m_Localized: Guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577793
+    m_Localized: "{0} \xB7 da Merrowby Glass Co., para a prateleira da oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577794
+    m_Localized: "Papel pardo e barbante. O n\xF3 \xE9 do Sr. Hale: sai com um pux\xE3o s\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577795
+    m_Localized: "{0} \xB7 do Anjo Escrevente, de Londres, para a caixa de discos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349468577796
+    m_Localized: "{0} \xB7 do Anjo Escrevente, de Londres, para a caixa de discos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7619349476966400
+    m_Localized: Com os cumprimentos da casa. Agulha nova a cada face, e o disco dura uma vida.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
