@@ -108,5 +108,21 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.AreEqual("Enter Desvirar o retrato", _boot.Controls.PillTexts[0]);
         }
+
+        [UnityTest]
+        public IEnumerator CloseUp_TheStove_HeatsTheKettle()
+        {
+            // HTML: forno act GWchaleira (o vapor e o balanço ficam com o Juice).
+            yield return LoadScene();
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            Station(RoomIds.Workshop, "forno").Activate();
+            yield return null;
+            CollectionAssert.AreEqual(new[] { "Enter Esquentar a chaleira", "Esc Voltar" }, _boot.Controls.PillTexts.ToArray());
+
+            _boot.Controls.ClickPill(0);
+            Assert.AreEqual("A \u00E1gua canta no fog\u00E3o. Um ch\u00E1, na caneca que a Ada deixou.",
+                _boot.Reading.Active?.Body.GetLocalizedString());
+        }
     }
 }

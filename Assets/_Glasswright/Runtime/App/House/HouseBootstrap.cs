@@ -259,6 +259,12 @@ namespace Glasswright.App.House
         [Tooltip("A ação da estante de vidro: \"Ver o registro da estante\" (NV.t6EstLabel, GWt 02bafc96).")]
         [SerializeField] private LocalizedString _actRack;
 
+        [Tooltip("A ação do fogão: \"Esquentar a chaleira\" (GWt 45a9eb45).")]
+        [SerializeField] private LocalizedString _actKettle;
+
+        [Tooltip("A chaleira no fogão: \"A água canta no fogão. …\" (GWchaleira, GWt df4be6d2).")]
+        [SerializeField] private LocalizedString _kettle;
+
         [Tooltip("O carinho no gato: \"Rrrrr… pequeno prazer, sem recompensa.\" (j_, GWt 62f19ffe).")]
         [SerializeField] private LocalizedString _catPet;
 
@@ -1196,6 +1202,7 @@ namespace Glasswright.App.House
             var id = ZoomStation(h);
             if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
             if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
+            if (Navigation.Current == RoomIds.Workshop && id == StoveStation) return Text(_actKettle);
             return null;
         }
 
@@ -1303,7 +1310,9 @@ namespace Glasswright.App.House
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
-            else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet)); // HTML: j_ (o rabo e o ronronar ficam com o Juice)
+            else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet));
+            else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == StoveStation)
+                ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
