@@ -1,0 +1,16 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/AttachmentPaper.uss" />
+    <ui:VisualElement name="anexo" class="gw-anexo" picking-mode="Ignore">
+        <ui:VisualElement name="anexo-davy" class="gw-anexo-davy" picking-mode="Ignore">
+            <ui:Label name="anexo-davy-1" class="gw-anexo-davy-linha gw-anexo-davy-linha--1" picking-mode="Ignore" />
+            <ui:Label name="anexo-davy-2" class="gw-anexo-davy-linha gw-anexo-davy-linha--2" picking-mode="Ignore" />
+            <ui:Label text="Davy" class="gw-anexo-davy-linha gw-anexo-davy-linha--4" picking-mode="Ignore" />
+            <ui:Label name="anexo-davy-legenda" class="gw-anexo-davy-legenda" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="anexo-esboco" class="gw-anexo-esboco" picking-mode="Ignore">
+            <ui:Label name="anexo-esboco-titulo" class="gw-anexo-esboco-texto" picking-mode="Ignore" />
+            <ui:Label name="anexo-esboco-largura" text="? cm" class="gw-anexo-esboco-texto" picking-mode="Ignore" />
+            <ui:Label name="anexo-esboco-altura" text="?" class="gw-anexo-esboco-texto" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

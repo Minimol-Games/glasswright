@@ -1,0 +1,89 @@
+/* C11 · o papel que vem junto da carta de encomenda, no canvas AC de 300 × 390 do HTML (en(300, 390)). */
+.gw-anexo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 390px;
+}
+
+/* HTML: drawDavy, papel #F4F0E2, pautas rgba(90,120,170,.35) a cada 34 px desde y = 60 (desenhadas no código),
+   letra de criança bold 30px #3B4A7A em x = 34 + (k % 2)·8, linhas de base em 90 + k·52. */
+.gw-anexo-davy {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(244, 240, 226);
+}
+
+.gw-anexo--davy .gw-anexo-davy {
+    display: flex;
+}
+
+.gw-anexo-davy-linha {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    font-size: 36px;
+    color: rgb(59, 74, 122);
+    white-space: nowrap;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
+
+.gw-anexo-davy-linha--1 {
+    left: 34px;
+    top: 58px;
+}
+
+.gw-anexo-davy-linha--2 {
+    left: 42px;
+    top: 110px;
+}
+
+.gw-anexo-davy-linha--4 {
+    left: 42px;
+    top: 214px;
+}
+
+/* HTML: "bilhete do Davy" em italic 20px #6A655E em (34, H − 26). */
+.gw-anexo-davy-legenda {
+    position: absolute;
+    left: 34px;
+    top: 345px;
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    color: rgb(106, 101, 94);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: drawSketch, papel #E6E0D2, a silhueta e as cotas desenhadas no código, textos bold 24px #A23B2A
+   centrados (o código põe cada um na sua linha de base). */
+.gw-anexo-esboco {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(230, 224, 210);
+}
+
+.gw-anexo--esboco .gw-anexo-esboco {
+    display: flex;
+}
+
+.gw-anexo-esboco-texto {
+    position: absolute;
+    width: 280px;
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    color: rgb(162, 59, 42);
+    white-space: nowrap;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}

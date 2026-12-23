@@ -124,5 +124,19 @@ namespace Glasswright.Core.House
             var month = d.Month switch { 4 => "AP", 5 => "MY", 6 => "JN", 7 => "JL", _ => "AP" };
             return month + " " + d.Day + " 07";
         }
+
+        // HTML: correio, it.eid === "E02" → drawDavy (a bola do Davy quebrou a janela dos Ellery).
+        private const string DavyOrder = "E02";
+
+        /// <summary>
+        /// O papel que vem junto da carta: o bilhete do Davy na dos Ellery, a planta nas encomendas por correio e o
+        /// esboço nas outras encomendas. HTML: correio, n.att (attP com drawDavy/drawSketch, attL com a planta).
+        /// </summary>
+        public static LetterAttachment Attachment(IGameContent c, MailKind kind, string orderId)
+        {
+            if (kind != MailKind.Order || orderId == null) return LetterAttachment.None;
+            if (orderId == DavyOrder) return LetterAttachment.DavyNote;
+            return c.IsCityOrder(orderId) ? LetterAttachment.Sketch : LetterAttachment.Plan;
+        }
     }
 }

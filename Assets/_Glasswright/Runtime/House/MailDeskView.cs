@@ -40,6 +40,12 @@ namespace Glasswright.House
         [Tooltip("Meia altura vista ao ler (HTML: camDef.ortho / 2 / zoom 1,62).")]
         [SerializeField] private float _readSize = 0.324f;
 
+        [Tooltip("O papel que vem junto da carta de encomenda (HTML: attP), ao lado da carta aberta.")]
+        [SerializeField] private GameObject _attachment;
+
+        /// <summary>Se o papel junto da carta está na mesa.</summary>
+        public bool AttachmentShown => _attachment != null && _attachment.activeSelf;
+
         public int VisibleSheets { get; private set; }
 
         public Hotspot Letter => _letter;
@@ -58,8 +64,11 @@ namespace Glasswright.House
                 if (_pile[i] != null) _pile[i].SetActive(i < VisibleSheets);
         }
 
-        /// <summary>Mostra o item do centro: a carta fechada (pronta para abrir) ou a carta aberta; nada sem item.</summary>
-        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null)
+        /// <summary>
+        /// Mostra o item do centro: a carta fechada (pronta para abrir) ou a carta aberta, com o papel que vem junto
+        /// quando <paramref name="attachment"/>; nada sem item.
+        /// </summary>
+        public void ShowCentre(MailDeskStep step, MailKeepAction? keep = null, bool attachment = false)
         {
             if (_paper != null && keep is { } k)
                 _paper.SetVerb(k switch
@@ -71,6 +80,7 @@ namespace Glasswright.House
                 });
             if (_letter != null) _letter.gameObject.SetActive(step == MailDeskStep.Ready);
             if (_paper != null) _paper.gameObject.SetActive(step == MailDeskStep.Open);
+            if (_attachment != null) _attachment.SetActive(step == MailDeskStep.Open && attachment);
         }
     }
 }
