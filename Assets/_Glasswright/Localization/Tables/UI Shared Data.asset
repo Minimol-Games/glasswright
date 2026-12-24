@@ -3667,6 +3667,54 @@ MonoBehaviour:
     m_Key: map.closed.first
     m_Metadata:
       m_Items: []
+  - m_Id: 7739333658181632
+    m_Key: map.label.pier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079168
+    m_Key: map.label.canal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079169
+    m_Key: map.label.quay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079170
+    m_Key: map.label.high
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079171
+    m_Key: map.label.market
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079172
+    m_Key: map.label.glaziers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079173
+    m_Key: map.label.oven
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273472
+    m_Key: map.label.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273473
+    m_Key: map.label.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273474
+    m_Key: map.label.north
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273475
+    m_Key: map.label.scale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273476
+    m_Key: map.label.saltmere
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

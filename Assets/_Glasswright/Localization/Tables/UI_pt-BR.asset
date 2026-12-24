@@ -3691,6 +3691,54 @@ MonoBehaviour:
     m_Localized: "S\xF3 abre a conta da oficina depois da primeira entrega. Primeiro, a janela da Lucy."
     m_Metadata:
       m_Items: []
+  - m_Id: 7739333658181632
+    m_Localized: "o p\xEDer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079168
+    m_Localized: C a n a l   d e   M e r r o w
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079169
+    m_Localized: Rua do Cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079170
+    m_Localized: Rua Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079171
+    m_Localized: "Pra\xE7a do Mercado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079172
+    m_Localized: Rua dos Vidreiros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079173
+    m_Localized: Travessa do Forno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273472
+    m_Localized: MERROWBY-ON-SEA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273473
+    m_Localized: "planta da cidade \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273474
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273475
+    m_Localized: 400 jardas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273476
+    m_Localized: "a Saltmere, 6 milhas \u2192"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

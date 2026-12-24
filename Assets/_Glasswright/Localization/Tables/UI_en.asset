@@ -3691,6 +3691,54 @@ MonoBehaviour:
     m_Localized: "The Glass Co. only opens the workshop\u2019s account after the first delivery. Lucy\u2019s window first."
     m_Metadata:
       m_Items: []
+  - m_Id: 7739333658181632
+    m_Localized: "o p\xEDer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079168
+    m_Localized: C a n a l   d e   M e r r o w
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079169
+    m_Localized: Quay Street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079170
+    m_Localized: High Street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079171
+    m_Localized: Market Square
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079172
+    m_Localized: "Glaziers\u2019 Row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079173
+    m_Localized: Oven Lane
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273472
+    m_Localized: MERROWBY-ON-SEA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273473
+    m_Localized: "town plan \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273474
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273475
+    m_Localized: 400 jardas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273476
+    m_Localized: "to Saltmere, 6 miles \u2192"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

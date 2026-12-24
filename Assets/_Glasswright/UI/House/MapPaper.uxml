@@ -1,0 +1,20 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/MapPaper.uss" />
+    <ui:VisualElement name="mapa" class="gw-mapa" picking-mode="Ignore">
+        <ui:VisualElement name="mapa-desenho" class="gw-mapa-desenho" picking-mode="Ignore" />
+        <ui:Label name="mapa-pier" class="gw-mapa-texto gw-mapa-pier" picking-mode="Ignore" />
+        <ui:Label name="mapa-canal" class="gw-mapa-texto gw-mapa-canal" picking-mode="Ignore" />
+        <ui:Label name="mapa-rua-cais" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--cais" picking-mode="Ignore" />
+        <ui:Label name="mapa-rua-alta" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--alta" picking-mode="Ignore" />
+        <ui:Label name="mapa-rua-mercado" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--mercado" picking-mode="Ignore" />
+        <ui:Label name="mapa-rua-vidreiros" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--vidreiros" picking-mode="Ignore" />
+        <ui:Label name="mapa-rua-forno" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--forno" picking-mode="Ignore" />
+        <ui:VisualElement name="mapa-titulo-caixa" class="gw-mapa-titulo-caixa" picking-mode="Ignore" />
+        <ui:Label name="mapa-titulo" class="gw-mapa-texto gw-mapa-titulo" picking-mode="Ignore" />
+        <ui:Label name="mapa-subtitulo" class="gw-mapa-texto gw-mapa-subtitulo" picking-mode="Ignore" />
+        <ui:Label name="mapa-norte" class="gw-mapa-texto gw-mapa-norte" picking-mode="Ignore" />
+        <ui:Label name="mapa-escala" class="gw-mapa-texto gw-mapa-escala" picking-mode="Ignore" />
+        <ui:Label name="mapa-saltmere" class="gw-mapa-texto gw-mapa-saltmere" picking-mode="Ignore" />
+        <ui:VisualElement name="mapa-moldura" class="gw-mapa-desenho" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
