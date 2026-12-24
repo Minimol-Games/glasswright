@@ -3831,6 +3831,22 @@ MonoBehaviour:
     m_Localized: "\u201CThe cat misses the sun too, poor thing. Now he sleeps facing the window, waiting.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7767066907934720
+    m_Localized: Look at the ball
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849280
+    m_Localized: "\u201CThat\u2019s Davy\u2019s ball. They\u2019re both being punished, the ball and him. But the apology was his own idea, you know?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849281
+    m_Localized: Look at the bell rope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849282
+    m_Localized: "\u201CThat\u2019s the bell rope. It only rings for the harvest festival, and a festival without light, let\u2019s be honest, is no festival.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

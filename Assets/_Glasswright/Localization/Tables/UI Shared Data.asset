@@ -3807,6 +3807,22 @@ MonoBehaviour:
     m_Key: visit.story.cozinha
     m_Metadata:
       m_Items: []
+  - m_Id: 7767066907934720
+    m_Key: visit.story.verb.sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849280
+    m_Key: visit.story.sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849281
+    m_Key: visit.story.verb.capela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849282
+    m_Key: visit.story.capela
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
