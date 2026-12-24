@@ -71,6 +71,13 @@ namespace Glasswright.UI.Hud
             _pause?.UnregisterCallback<ClickEvent>(OnPauseClick);
         }
 
+        /// <summary>Mostra ou esconde as pílulas (HTML: body.gwContempla #gwHud e #gwPauseBtn).</summary>
+        public void SetVisible(bool on)
+        {
+            var root = _document != null ? _document.rootVisualElement : null;
+            if (root != null) root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         /// <summary>O texto da pílula da Pausa.</summary>
         public void SetPauseText(string text)
         {

@@ -30,6 +30,13 @@ namespace Glasswright.House
         [Tooltip("A claridade que entra pela janela quebrada; some com o pano da instalação (HTML: H.sun).")]
         [SerializeField] private Light _windowLight;
 
+        [Tooltip("Opcional: para onde o objeto de história vai com a janela acesa, como o gato que acha a luz (HTML: H.react(1)).")]
+        [SerializeField] private Transform _storyInTheLight;
+
+        private Vector3 _storyHome;
+        private Quaternion _storyHomeRotation;
+        private bool _reacted;
+
         public string Id => _id;
         public float WorkLightIntensity => _workLightIntensity;
         public Vector2 WindowOrigin => _windowOrigin;
@@ -38,10 +45,36 @@ namespace Glasswright.House
         public Hotspot Story => _story;
 
         /// <summary>A janela quebrada, como na visita e na medição (HTML: H.mode "visita" e "medir").</summary>
-        public void OpenWindow() => SetWindow(true);
+        public void OpenWindow()
+        {
+            Settle();
+            SetWindow(true);
+        }
 
         /// <summary>O vão limpo, com o pano de obra atrás: nem as tábuas nem a claridade (HTML: H.mode "instal").</summary>
-        public void CoverWindow() => SetWindow(false);
+        public void CoverWindow()
+        {
+            Settle();
+            SetWindow(false);
+        }
+
+        /// <summary>O cômodo reage à luz: o gato já está no quadrado de sol (HTML: H.react(1), sem o caminho até lá).</summary>
+        public void ReactToTheLight()
+        {
+            if (_reacted || _story == null || _storyInTheLight == null) return;
+            var t = _story.transform;
+            (_storyHome, _storyHomeRotation, _reacted) = (t.localPosition, t.localRotation, true);
+            t.SetPositionAndRotation(_storyInTheLight.position, _storyInTheLight.rotation);
+        }
+
+        // HTML: H.react(0), ao entrar.
+        private void Settle()
+        {
+            if (!_reacted) return;
+            _reacted = false;
+            _story.transform.localPosition = _storyHome;
+            _story.transform.localRotation = _storyHomeRotation;
+        }
 
         private void SetWindow(bool broken)
         {

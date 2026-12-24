@@ -106,3 +106,29 @@
 .gw-banner__botao:focus {
     background-color: rgb(74, 106, 81);
 }
+
+/* HTML: #banner.side.sideL, um cartão de papel de 19em à direita, com o alto a 19em e a 12,5em da borda. */
+.gw-banner--lado {
+    left: auto;
+    right: 200px;
+    top: 304px;
+    width: 304px;
+    padding: 18px 16px 19px 16px;
+    translate: 0 0;
+    background-color: var(--gw-papel);
+    border-width: 1px;
+    border-bottom-width: 3px;
+    border-color: rgb(201, 179, 134);
+    border-radius: 10px;
+}
+
+.gw-banner--lado .gw-banner__titulo {
+    font-size: 27px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+}
+
+.gw-banner--lado .gw-banner__total {
+    max-width: 268px;
+    font-size: 18px;
+}

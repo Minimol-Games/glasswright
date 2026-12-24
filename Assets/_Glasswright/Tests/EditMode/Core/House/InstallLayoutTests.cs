@@ -37,6 +37,18 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
+        public void RevealCamera_StepsBack_AndLooksBelowTheWindow()
+        {
+            // HTML: cy = 1,05 + 0,36; pos (0,3; 1,56; 5,288) e tgt (−0,5; 0,6; 0), com lerp(−0,12) e −0,1.
+            var l = Of("E01", 1.05);
+            Assert.AreEqual(0.72, l.Height, 1e-9);
+            Assert.AreEqual(0.3 + 0.8 * 0.12, l.RevealCamera.x, 1e-9);
+            Assert.AreEqual(1.56 + 0.96 * 0.12 - 0.1, l.RevealCamera.y, 1e-9);
+            Assert.AreEqual(5.288 * 1.12, l.RevealCamera.z, 1e-9);
+            Assert.AreEqual(0.65, l.RevealTarget.y, 1e-9, "nunca abaixo de 0,6 mais 0,05");
+        }
+
+        [Test]
         public void CloseCamera_FramesTheWindow_WithAFloorOf24Degrees()
         {
             var l = Of("E01", 1.05);

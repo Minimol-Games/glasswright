@@ -4147,6 +4147,58 @@ MonoBehaviour:
     m_Localized: vedada
     m_Metadata:
       m_Items: []
+  - m_Id: 8020704603570176
+    m_Localized: Descobrir a janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953728
+    m_Localized: "Ver o cart\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953729
+    m_Localized: "\u201COlha s\xF3, o gato j\xE1 achou a luz! A cozinha inteira ficou colorida. Senta, que o ch\xE1 j\xE1 est\xE1 na mesa.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953730
+    m_Localized: "Davy: \u201CDesculpa pela bola, foi sem querer! Olha os passarinhos!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953731
+    m_Localized: "\u201CVoc\xEA achou que o sino tocou sozinho? N\xE3o tocou, n\xE3o: fui eu. N\xE3o resisti.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953732
+    m_Localized: "Olha a minha mesa, toda colorida! E o gato n\xE3o sai mais daquele quadrado de luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953733
+    m_Localized: "A m\xE3e disse que agora a bola mora l\xE1 no quintal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953734
+    m_Localized: Fique mais um pouco, para ouvir o sino. Hoje ele toca com luz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953735
+    m_Localized: "\u201CE esse vidro t\xE3o limpo! D\xE1 para ver o c\xE9u atr\xE1s da cor.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953736
+    m_Localized: "\u201CE esse vidro leitoso deixa a luz macia, como manh\xE3 de neblina.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953737
+    m_Localized: "\u201CE esse vidro batido! A cor fica funda, parece que mexe quando a gente anda.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953738
+    m_Localized: "A janela est\xE1 no lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953739
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

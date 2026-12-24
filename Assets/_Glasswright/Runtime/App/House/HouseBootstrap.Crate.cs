@@ -106,10 +106,7 @@ namespace Glasswright.App.House
                 TurnDay();
                 return;
             }
-            var lines = Text(_dispatchedPayment).Length > 0 && State.EconomyEnabled
-                ? WeekendWording.Apply(Format(_dispatchedPayment, ClientNames.First(OrderClient(order)), Text(_tomorrowWord)),
-                    LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day)
-                : "";
+            var lines = PaymentLine(order);
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
             _captions.ShowScreenHint("");
             _banner.ShowText(Text(_dispatchedTitle), Format(_dispatchedBody, lines), Text(_dispatchedHome), () =>
@@ -119,6 +116,13 @@ namespace Glasswright.App.House
                 TurnDay();
             });
         }
+
+        /// <summary>"Lucy manda os xelins amanhã, pelo correio." (HTML: GWentregaCorpo, 440b0c1f).</summary>
+        private string PaymentLine(string orderId) =>
+            Text(_dispatchedPayment).Length > 0 && State.EconomyEnabled
+                ? WeekendWording.Apply(Format(_dispatchedPayment, ClientNames.First(OrderClient(orderId)), Text(_tomorrowWord)),
+                    LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day)
+                : "";
 
         private string ShipText(string orderId)
         {
