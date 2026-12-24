@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -13,7 +12,7 @@ using UnityEngine.Localization;
 
 namespace Glasswright.App.House
 {
-    // C09 · medir a janela do cliente com a fita de linho: prender a ponta, puxar, soltar e ler, uma cota por vez, e
+    // C09 · medir a janela do cliente com a fita, a régua e o compasso: prender, puxar, soltar e ler, uma cota por vez, e
     // guardar a ficha (HTML: ln("medicao"); as regras em MeasureSession no Core).
     public sealed partial class HouseBootstrap
     {
@@ -21,11 +20,11 @@ namespace Glasswright.App.House
         [Tooltip("O nome de cada cota, na ordem do DimensionKind: largura, altura, nascente, flecha, raio (NV.cotas, nome).")]
         [SerializeField] private LocalizedString[] _measureNames = new LocalizedString[5];
 
-        [Tooltip("A dica de prender a fita, por cota: largura, altura, nascente (310c5301, 896efd29, b6b61175).")]
-        [SerializeField] private LocalizedString[] _measureAttachHints = new LocalizedString[3];
+        [Tooltip("A dica de prender o instrumento, por cota: largura, altura, nascente, flecha, raio (310c5301, 896efd29, b6b61175, 4117450f, 6c7655de).")]
+        [SerializeField] private LocalizedString[] _measureAttachHints = new LocalizedString[5];
 
-        [Tooltip("A dica de puxar a fita, por cota (c6cf58b9, 4450acf9, 64131c92).")]
-        [SerializeField] private LocalizedString[] _measurePullHints = new LocalizedString[3];
+        [Tooltip("A dica de puxar, por cota (c6cf58b9, 4450acf9, 64131c92, 07fccd26, bec3a898).")]
+        [SerializeField] private LocalizedString[] _measurePullHints = new LocalizedString[5];
 
         [Tooltip("eb6680b0: \"Medidas tiradas\"")]
         [SerializeField] private LocalizedString _measureDoneHint;
@@ -38,6 +37,33 @@ namespace Glasswright.App.House
 
         [Tooltip("91ea5100: \"Medir: {0}\"")]
         [SerializeField] private LocalizedString _measurePullVerb;
+
+        [Tooltip("0caa7736: \"Prender o pé da régua na corda\"")]
+        [SerializeField] private LocalizedString _measureAttachRuleVerb;
+
+        [Tooltip("6c3cfb37: \"Medir a flecha\"")]
+        [SerializeField] private LocalizedString _measureRiseVerb;
+
+        [Tooltip("d95612dc: \"Pousar a ponta seca na corda\"")]
+        [SerializeField] private LocalizedString _measureAttachCompassVerb;
+
+        [Tooltip("4440e3a4: \"Medir o raio\"")]
+        [SerializeField] private LocalizedString _measureRadiusVerb;
+
+        [Tooltip("f2f48a04: \"Segure e arraste a régua para cima.\"")]
+        [SerializeField] private LocalizedString _measureHoldRule;
+
+        [Tooltip("650cec95: \"Segure a ponta seca e corra pela corda.\"")]
+        [SerializeField] private LocalizedString _measureHoldCompass;
+
+        [Tooltip("63cc2171: \"Desdobre a régua até o vértice do arco e solte ali.\"")]
+        [SerializeField] private LocalizedString _measurePullToTop;
+
+        [Tooltip("28ba22ad: \"O giz ficou curto. Corra a ponta seca de novo, sem pressa.\"")]
+        [SerializeField] private LocalizedString _measureChalkShort;
+
+        [Tooltip("f417001a: \"O giz passou da pedra. Corra a ponta seca de novo, sem pressa.\"")]
+        [SerializeField] private LocalizedString _measureChalkPast;
 
         [Tooltip("5785afe8: \"Segure e puxe a fita.\"")]
         [SerializeField] private LocalizedString _measureHoldAndPull;
@@ -85,10 +111,7 @@ namespace Glasswright.App.House
 
         private WindowShape OrderShape() => _content.StainedGlassShape(_content.OrderStainedGlass(State.CurrentOrder));
 
-        // A régua e o compasso ainda não existem no porte: por ora só abrem as janelas que se medem com a fita.
-        private bool CanMeasureWindow() =>
-            VisitView != null && VisitView.GetComponent<MeasureView>() != null &&
-            (MeasureAuto || WindowDimensions.Of(OrderShape()).All(d => d.Tool == MeasuringTool.Tape));
+        private bool CanMeasureWindow() => VisitView != null && VisitView.GetComponent<MeasureView>() != null;
 
         // HTML: enter da medição.
         private void EnterMeasure(MeasureView view)
@@ -97,7 +120,7 @@ namespace Glasswright.App.House
             var shape = OrderShape();
             Measuring = new MeasureSession(State, shape);
             var o = VisitRoom.WindowOrigin;
-            view.Show(new MeasureLayout(shape, new double2(o.x, o.y)));
+            view.Show(new MeasureLayout(shape, new double2(o.x, o.y)), VisitRoom.WorkLightIntensity);
             _house.CutScreenPerspective(view.CameraAnchor, view.FieldOfView);
             CloseMeasureCaption();
             _measureAutoAt = MeasureAuto ? Time.realtimeSinceStartupAsDouble + MeasureAutoDelay : double.PositiveInfinity;
@@ -110,21 +133,37 @@ namespace Glasswright.App.House
             var m = Measuring;
             var view = MeasureView;
             var auto = MeasureAuto && m.Step == 0;
-            var target = m.Done ? view.KeepSpot : auto ? view.AutoSpot : view.TapeSpot;
+            var instrument = view.Spot(m.Current.Tool);
+            var target = m.Done ? view.KeepSpot : auto ? view.AutoSpot : instrument;
             view.KeepSpot.gameObject.SetActive(m.Done);
             view.AutoSpot.gameObject.SetActive(!m.Done && auto);
-            view.Tape.gameObject.SetActive(!m.Done && !auto && m.Current.Tool == MeasuringTool.Tape);
-            if (target == view.TapeSpot)
+            if (target == instrument)
             {
-                view.SetTape(m.Current.Kind, m.Position, 0);
-                target.SetVerb(m.Attached
-                    ? WithArgument(_measurePullVerb, Text(_measureNames[(int)m.Current.Kind]).ToLower(CurrentCulture()))
-                    : _measureAttachVerb);
+                view.SetInstrument(m, 0);
+                target.SetVerb(MeasureVerb());
             }
+            else view.HideInstruments();
             _input.SetHotspots(new List<Hotspot> { target });
-            if (target == view.TapeSpot && m.Attached) _input.SetGesture(new MeasureGesture(m, view, OnMeasureReleased));
+            if (target == instrument && m.Attached) _input.SetGesture(new MeasureGesture(m, view, OnMeasureReleased));
             _input.Focus(target);
             _captions.ShowScreenHint(MeasureHint(auto));
+        }
+
+        // HTML: os verbos de prender e medir, por instrumento.
+        private LocalizedString MeasureVerb()
+        {
+            var m = Measuring;
+            switch (m.Current.Tool)
+            {
+                case MeasuringTool.FoldingRule:
+                    return m.Attached ? _measureRiseVerb : _measureAttachRuleVerb;
+                case MeasuringTool.BeamCompass:
+                    return m.Attached ? _measureRadiusVerb : _measureAttachCompassVerb;
+                default:
+                    return m.Attached
+                        ? WithArgument(_measurePullVerb, Text(_measureNames[(int)m.Current.Kind]).ToLower(CurrentCulture()))
+                        : _measureAttachVerb;
+            }
         }
 
         private static System.Globalization.CultureInfo CurrentCulture() =>
@@ -142,8 +181,7 @@ namespace Glasswright.App.House
             if (auto) return Text(_measureAutoHint);
             var kind = (int)m.Current.Kind;
             var hints = m.Attached ? _measurePullHints : _measureAttachHints;
-            var text = kind < hints.Length ? Text(hints[kind]) : "";
-            return $"{m.Step + 1}/{m.Dimensions.Count} \u00B7 {Text(_measureNames[kind])}: {text}";
+            return $"{m.Step + 1}/{m.Dimensions.Count} \u00B7 {Text(_measureNames[kind])}: {Text(hints[kind])}";
         }
 
         private void ActOnMeasure(Hotspot h)
@@ -152,7 +190,7 @@ namespace Glasswright.App.House
             if (m == null || MeasureView == null) return;
             if (h == MeasureView.KeepSpot) KeepMeasures();
             else if (h == MeasureView.AutoSpot) MeasureByTheHouse();
-            else if (h == MeasureView.TapeSpot && !m.Attached)
+            else if (!m.Done && h == MeasureView.Spot(m.Current.Tool) && !m.Attached)
             {
                 // HTML: prender → n.GWpreso, Oe.caption("").
                 m.Attach();
@@ -164,17 +202,23 @@ namespace Glasswright.App.House
         // HTML: GWrel e GWres.
         private void OnMeasureReleased(MeasureResult r)
         {
+            // A leitura "longe" e as dicas ficam na mesma cota: o instrumento é o que se soltou.
+            var tool = Measuring.Current.Tool;
             SyncMeasure();
             switch (r.Outcome)
             {
                 case MeasureOutcome.HoldAndPull:
-                    ShowMeasureCaption(_measureHoldAndPull, false);
+                    ShowMeasureCaption(tool == MeasuringTool.FoldingRule ? _measureHoldRule
+                        : tool == MeasuringTool.BeamCompass ? _measureHoldCompass : _measureHoldAndPull, false);
                     break;
                 case MeasureOutcome.PullFurther:
-                    ShowMeasureCaption(Measuring.Current.Kind == DimensionKind.Spring ? _measurePullToSpring : _measurePullFurther, false);
+                    ShowMeasureCaption(Measuring.Current.Kind == DimensionKind.Spring ? _measurePullToSpring
+                        : Measuring.Current.Kind == DimensionKind.Rise ? _measurePullToTop : _measurePullFurther, false);
                     break;
                 default:
-                    if (r.Grade == MeasureGrade.Far) ShowMeasureCaption(r.Short ? _measureShort : _measurePast, false);
+                    if (r.Grade == MeasureGrade.Far && tool == MeasuringTool.BeamCompass)
+                        ShowMeasureCaption(r.Short ? _measureChalkShort : _measureChalkPast, false);
+                    else if (r.Grade == MeasureGrade.Far) ShowMeasureCaption(r.Short ? _measureShort : _measurePast, false);
                     else
                         ShowMeasureCaption(r.Grade == MeasureGrade.Exact ? _measureExact
                             : r.Grade == MeasureGrade.Good ? _measureGood : _measureFair, true);

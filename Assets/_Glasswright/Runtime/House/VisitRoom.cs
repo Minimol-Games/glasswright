@@ -24,7 +24,11 @@ namespace Glasswright.House
         [Tooltip("O centro do vão em x e a altura do peitoril, em metros (HTML: H.win.cx, sill).")]
         [SerializeField] private Vector2 _windowOrigin = new Vector2(-0.55f, 1.05f);
 
+        [Tooltip("A luz de trabalho da medição (HTML: H.work 2,2, ou 2,2 · 1,2 na cozinha; dividida por pi na URP).")]
+        [SerializeField] private float _workLightIntensity = 0.7f;
+
         public string Id => _id;
+        public float WorkLightIntensity => _workLightIntensity;
         public Vector2 WindowOrigin => _windowOrigin;
         public Transform CameraAnchor => _cameraAnchor;
         public Hotspot Window => _window;

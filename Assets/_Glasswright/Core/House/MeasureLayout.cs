@@ -41,6 +41,20 @@ namespace Glasswright.Core.House
         public double CameraFieldOfView =>
             math.max(16, math.degrees(2 * math.atan((math.max(Height, Width * 9 / 16) + 0.75) / 2 / 6.6)));
 
+        /// <summary>
+        /// Um ponto do risco de giz do compasso: de <paramref name="t"/> 0, na nascente, a 1, no meio do vão. Com o raio
+        /// certo ele deita na pedra (HTML: setComp, o RingGeometry de th0 a π, e o espelhado).
+        /// </summary>
+        public double2 ChalkArc(double radiusCm, double t, bool mirrored)
+        {
+            var r = radiusCm / 100;
+            var center = _origin.x - Width / 2 + r;
+            var end = math.acos(math.clamp((_origin.x - center) / r, -1.0, 1.0));
+            var angle = math.lerp(math.PI_DBL, end, t);
+            var x = center + r * math.cos(angle);
+            return new double2(mirrored ? 2 * _origin.x - x : x, SpringY + r * math.sin(angle));
+        }
+
         /// <summary>De onde o instrumento é preso até a medida certa (o raio: o curso inteiro do compasso).</summary>
         public (double2 Start, double2 End) Line(DimensionKind kind)
         {
