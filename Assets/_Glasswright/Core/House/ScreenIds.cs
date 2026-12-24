@@ -17,5 +17,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Medir a janela (V05), aberta pela janela quebrada da visita.</summary>
         public const string Measure = "medicao";
+
+        /// <summary>Instalação e revelação (V07), aberta pelo alfinete do cliente com o caixote na carroça.</summary>
+        public const string Install = "instal";
     }
 }
