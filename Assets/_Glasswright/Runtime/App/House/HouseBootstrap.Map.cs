@@ -101,13 +101,21 @@ namespace Glasswright.App.House
                     break;
                 case MapTap.Visit:
                     // HTML: rt do cliente → St.go("visita").
-                    if (_house.FindScreen(ScreenIds.Visit) != null) Navigation.OpenScreen(ScreenIds.Visit);
+                    if (_house.FindScreen(ScreenIds.Visit) != null) TravelTo(ScreenIds.Visit);
                     break;
                 case MapTap.Install:
                     // HTML: St.go("instal"), com o caixote na carroça.
-                    if (_house.FindScreen(ScreenIds.Visit)?.GetComponent<InstallView>() != null) Navigation.OpenScreen(ScreenIds.Install);
+                    if (_house.FindScreen(ScreenIds.Visit)?.GetComponent<InstallView>() != null) TravelTo(ScreenIds.Install);
                     break;
             }
+        }
+
+        // HTML: St.hour() === 0 && ((de.hour = 1), St.setHour(1, !0)): quem sai de manhã chega à tarde.
+        private void TravelTo(string screen)
+        {
+            State.Hour = HouseHour.AfterTrip(State.Hour);
+            _house.SetHour(State.Hour);
+            Navigation.OpenScreen(screen);
         }
 
         private string ShortClosedReason() =>

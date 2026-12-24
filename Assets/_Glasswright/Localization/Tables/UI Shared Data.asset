@@ -4123,6 +4123,58 @@ MonoBehaviour:
     m_Key: putty.seal.sealed
     m_Metadata:
       m_Items: []
+  - m_Id: 8020704603570176
+    m_Key: install.verb.uncover
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953728
+    m_Key: install.verb.card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953729
+    m_Key: install.end.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953730
+    m_Key: install.end.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953731
+    m_Key: install.end.E05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953732
+    m_Key: install.bye.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953733
+    m_Key: install.bye.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953734
+    m_Key: install.bye.E05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953735
+    m_Key: install.sheet.clear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953736
+    m_Key: install.sheet.milky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953737
+    m_Key: install.sheet.hammered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953738
+    m_Key: install.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953739
+    m_Key: install.done.button
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -59,7 +59,11 @@ namespace Glasswright.UI.Hud
         {
             var root = _document != null ? _document.rootVisualElement : null;
             if (root != null) root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            Visible = on;
         }
+
+        /// <summary>O HUD deste documento está à vista.</summary>
+        public bool Visible { get; private set; } = true;
 
         public void SetVerbDimmed(bool dimmed) => _verb?.EnableInClassList(DimClass, dimmed);
 

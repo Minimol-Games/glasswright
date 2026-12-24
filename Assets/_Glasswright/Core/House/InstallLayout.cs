@@ -59,5 +59,20 @@ namespace Glasswright.Core.House
         /// <summary>O campo de visão vertical dela, em graus (HTML: max(24, 2·atan((big + 1,1)/2/4))).</summary>
         public double CloseFieldOfView =>
             math.max(24, math.degrees(2 * math.atan((math.max(Height, Width * 9 / 16) + 1.1) / 2 / 4)));
+
+        /// <summary>
+        /// A câmera da revelação, já no fim do recuo: a janela no terço de cima e a mancha de cor no chão.
+        /// HTML: H.REVEAL.pos.lerp(H.REVEAL.tgt, −0,12) menos 0,1 em y (n.GWrevFim).
+        /// </summary>
+        public double3 RevealCamera =>
+            math.lerp(new double3(_origin.x + 0.85, Center.y + 0.15, 5 + Height * 0.4), RevealFocus, -0.12) - new double3(0, 0.1, 0);
+
+        /// <summary>Para onde ela olha (HTML: H.REVEAL.tgt mais 0,05 em y).</summary>
+        public double3 RevealTarget => RevealFocus + new double3(0, 0.05, 0);
+
+        /// <summary>O campo de visão vertical dela, em graus (HTML: H.REVEAL.fov).</summary>
+        public const double RevealFieldOfView = 50;
+
+        private double3 RevealFocus => new double3(_origin.x + 0.05, math.max(0.6, Center.y - Height * 0.55 - 0.45), 0);
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Core.House;
+using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using Glasswright.House;
@@ -13,7 +14,7 @@ using UnityEngine.Localization;
 namespace Glasswright.App.House
 {
     // C10 · instalar o vitral no cômodo do cliente (HTML: ln("instal"); as regras em InstallSession no Core). Por ora, a
-    // chegada, os painéis no vão e a massa; o pano e a entrega vêm nas próximas fatias.
+    // chegada, os painéis no vão, a massa, o pano que cai e a entrega; o retrato do cliente vem com os personagens.
     public sealed partial class HouseBootstrap
     {
         [Header("Instalação (C10)")]
@@ -60,6 +61,33 @@ namespace Glasswright.App.House
         [Tooltip("Os selos, na ordem de PuttyGrade: \"vedada\", 5834f72c \"bem vedada\" e c5090a42 \"massa de uma passada\"")]
         [SerializeField] private LocalizedString[] _puttySeals = new LocalizedString[3];
 
+        [Header("Revelação e entrega (C10)")]
+        [Tooltip("554de5d4: \"Descobrir a janela\"")]
+        [SerializeField] private LocalizedString _uncoverVerb;
+
+        [Tooltip("15bfec71: \"Ver o cartão\"")]
+        [SerializeField] private LocalizedString _seeCardVerb;
+
+        [Tooltip("A fala de cada cliente com a janela acesa: a da entrega e a de despedida (HTML: VIS[eid].fim e NV.FALAS.cli[eid]).")]
+        [SerializeField] private VisitLines[] _deliveryLines = new VisitLines[0];
+
+        [Tooltip("O comentário sobre o vidro limpo, leitoso ou batido (15542485, 59ad1ef1, fffe292e)")]
+        [SerializeField] private LocalizedString[] _sheetRemarks = new LocalizedString[3];
+
+        [Tooltip("53a5e96e: \"A janela está no lugar\"")]
+        [SerializeField] private LocalizedString _deliveredTitle;
+
+        [Tooltip("b8cb6f8b: \"Continuar\"")]
+        [SerializeField] private LocalizedString _deliveredButton;
+
+        // HTML: Bt(1.5, n.GWpanoCai) depois da massa e Bt(1.2, …) quando a casa instala.
+        private const double ClothAfterPutty = 1.5;
+        private const double ClothAfterHouse = 1.2;
+
+        // HTML: Bt(6, GWshowCard), o respiro contra a luz, e Bt(1, Oe.say).
+        private const double ContemplationSeconds = 6;
+        private const double ClientSpeaksAfter = 1;
+
         // HTML: GWJUICE.seloTela, ms = 3400.
         private const float SealSeconds = 3.4f;
 
@@ -77,6 +105,10 @@ namespace Glasswright.App.House
         private double _installAutoAt = double.PositiveInfinity;
         private double _nextPanelAt = double.PositiveInfinity;
         private double _puttyAutoAt = double.PositiveInfinity;
+        private double _clothFallsAt = double.PositiveInfinity;
+        private double _cardAt = double.PositiveInfinity;
+        private double _clientSpeaksAt = double.PositiveInfinity;
+        private bool _hudHidden;
         private PuttyGesture _puttyGesture;
         private int _puttyPercent;
 
@@ -104,7 +136,7 @@ namespace Glasswright.App.House
             var glass = OrderGlass();
             var outline = PuttyOutline.Of(glass.Silhouette, new double2(glass.Width, glass.Height), layout);
             view.Show(layout, RenderInstallArt(glass), outline, Installing.Bead, VisitRoom.WorkLightIntensity);
-            _nextPanelAt = _puttyAutoAt = double.PositiveInfinity;
+            _nextPanelAt = _puttyAutoAt = _clothFallsAt = _cardAt = _clientSpeaksAt = double.PositiveInfinity;
             _installAutoAt = Installing.HouseInstalls ? Time.realtimeSinceStartupAsDouble + InstallAutoDelay : double.PositiveInfinity;
             SyncInstall();
             var line = ArrivalLine(orderId);
@@ -164,8 +196,17 @@ namespace Glasswright.App.House
                 _input.Focus(spot);
             }
             else if (putty) StartPutty();
+            else if (Installing.Step == InstallStep.Cloth) Offer(InstallView.ClothSpot, _uncoverVerb);
+            else if (Installing.Step == InstallStep.Done) Offer(InstallView.AnywhereSpot, _dispatchedHome);
             else _input.SetHotspots(Array.Empty<Hotspot>());
             ShowInstallHint();
+        }
+
+        private void Offer(Hotspot spot, LocalizedString verb)
+        {
+            spot.SetVerb(verb);
+            _input.SetHotspots(new List<Hotspot> { spot });
+            _input.Focus(spot);
         }
 
         private void ShowInstallHint()
@@ -215,6 +256,7 @@ namespace Glasswright.App.House
             _puttyAutoAt = double.PositiveInfinity;
             var grade = Installing.FinishPutty();
             InstallView.Bead.Refresh(Installing.Bead);
+            _clothFallsAt = Time.realtimeSinceStartupAsDouble + ClothAfterPutty;
             SyncInstall();
             if (grade is { } g) _captions.ShowSeal(Text(_puttySeals[(int)g]), SealSeconds);
         }
@@ -233,6 +275,17 @@ namespace Glasswright.App.House
             {
                 if (Installing.HousePutties) PuttyByTheHouse();
                 else if (_puttyGesture != null && !_puttyGesture.TouchedEdge) ShowPuttyTapHint();
+                return;
+            }
+            if (h == InstallView.ClothSpot)
+            {
+                UncoverWindow();
+                return;
+            }
+            if (h == InstallView.AnywhereSpot)
+            {
+                if (Installing.Step == InstallStep.Done) TurnDay(); // HTML: NV.goHomeNextDay
+                else ShowDelivery();
                 return;
             }
             if (h != InstallView.PanelSpot || Installing.PanelsPlaced > 0) return;
@@ -261,8 +314,91 @@ namespace Glasswright.App.House
             for (var i = 0; i < Installing.PanelCount; i++) InstallView.Place(i);
             InstallView.SetWorkLight(1);
             InstallView.Bead.Refresh(Installing.Bead);
+            _clothFallsAt = Time.realtimeSinceStartupAsDouble + ClothAfterHouse;
             SyncInstall();
             Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _installQuick }, Time.realtimeSinceStartupAsDouble);
+        }
+
+        // HTML: n.GWpanoCai → n.GWrevFim: a janela acesa, sem HUD nem cartão, e a encomenda entregue.
+        private void UncoverWindow()
+        {
+            _clothFallsAt = double.PositiveInfinity;
+            if (!Installing.Reveal()) return;
+            var now = Time.realtimeSinceStartupAsDouble;
+            if (Reading.Active != null) Reading.Close(now); // HTML: body.gwContempla esconde a legenda
+            _captions.HideSeal();
+            InstallView.Uncover(State.Hour);
+            VisitRoom.ReactToTheLight();
+            _house.CutScreenPerspective(InstallView.RevealCamera, (float)InstallLayout.RevealFieldOfView);
+            SetInstallHud(false);
+            _cardAt = now + ContemplationSeconds;
+            _captions.ShowScreenHint("");
+            Offer(InstallView.AnywhereSpot, _seeCardVerb);
+        }
+
+        private void SetInstallHud(bool on)
+        {
+            _hudHidden = !on;
+            _captions.SetVisible(on);
+            if (_status != null) _status.SetVisible(on);
+        }
+
+        // HTML: GWshowCard, sem o retrato grande do cliente (Fase 6): 1 s calado e então a fala.
+        private void ShowDelivery()
+        {
+            if (double.IsPositiveInfinity(_cardAt)) return;
+            _cardAt = double.PositiveInfinity;
+            SetInstallHud(true);
+            _input.SetHotspots(Array.Empty<Hotspot>());
+            _clientSpeaksAt = Time.realtimeSinceStartupAsDouble + ClientSpeaksAfter;
+        }
+
+        // HTML: Oe.say(GW10folhaFala(fim, eid)) → Oe.say(NV.FALAS.cli[eid]) → o cartão.
+        private void SayDelivery(int line)
+        {
+            var session = Installing;
+            var lines = Array.Find(_deliveryLines, v => v != null && v.OrderId == session.OrderId)?.Lines;
+            if (lines == null || line >= lines.Length)
+            {
+                ShowDeliveryCard();
+                return;
+            }
+            var body = lines[line];
+            if (line == 0 && State.BenchOrders.TryGetValue(session.OrderId, out var record) && SheetRemark.For(record.Sheets) is { } sheet)
+                body = new LocalizedString(_plainText.TableReference, _plainText.TableEntryReference)
+                {
+                    Arguments = new object[] { Text(lines[0]) + " " + Text(_sheetRemarks[sheet]) },
+                };
+            Reading.Open(new ReadingText
+            {
+                Kind = ReadingKind.Dialogue,
+                Body = body,
+                Last = line == lines.Length - 1,
+                OnAdvance = () =>
+                {
+                    if (Installing == session && Navigation.Screen == ScreenIds.Install) SayDelivery(line + 1);
+                },
+            }, Time.realtimeSinceStartupAsDouble);
+        }
+
+        // HTML: Oe.banner(53a5e96e, GWentregaCorpo(res, eid), b8cb6f8b, …, "sideL") e, ao fechar, n.step = 99.
+        private void ShowDeliveryCard()
+        {
+            if (_banner == null)
+            {
+                CloseDeliveryCard();
+                return;
+            }
+            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _banner.ShowCard(Text(_deliveredTitle), PaymentLine(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard);
+        }
+
+        private void CloseDeliveryCard()
+        {
+            _bannerLayer?.Dispose();
+            _bannerLayer = null;
+            Installing.CloseCard();
+            SyncInstall();
         }
 
         private void UpdateInstall()
@@ -271,6 +407,7 @@ namespace Glasswright.App.House
             {
                 if (InstallView == null || !InstallView.Shown) return;
                 InstallView.Hide();
+                if (_hudHidden) SetInstallHud(true);
                 _captions.HideSeal();
                 ReleaseInstallArt();
                 return;
@@ -278,6 +415,13 @@ namespace Glasswright.App.House
             var now = Time.realtimeSinceStartupAsDouble;
             if (now >= _nextPanelAt) PlaceNextPanel();
             if (now >= _puttyAutoAt && Owner.Top == null) PuttyByTheHouse();
+            if (now >= _clothFallsAt && Owner.Top == null) UncoverWindow();
+            if (now >= _cardAt) ShowDelivery();
+            if (now >= _clientSpeaksAt)
+            {
+                _clientSpeaksAt = double.PositiveInfinity;
+                SayDelivery(0);
+            }
             if (now >= _installAutoAt && Owner.Top == null) ActOnInstall(InstallView.PanelSpot);
         }
     }

@@ -4145,6 +4145,58 @@ MonoBehaviour:
     m_Localized: sellada
     m_Metadata:
       m_Items: []
+  - m_Id: 8020704603570176
+    m_Localized: Descubrir la ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953728
+    m_Localized: Ver la tarjeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953729
+    m_Localized: "\u201C\xA1Mira, el gato ya encontr\xF3 la luz! Toda la cocina qued\xF3 de colores. Si\xE9ntate, que el t\xE9 ya est\xE1 en la mesa.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953730
+    m_Localized: "Davy: \u201C\xA1Perd\xF3n por la pelota, no fue a prop\xF3sito! \xA1Mira los pajaritos!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953731
+    m_Localized: "\u201C\xBFCre\xEDste que la campana son\xF3 sola? No, no: fui yo. No me pude resistir.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953732
+    m_Localized: "\xA1Mira mi mesa, toda de colores! Y el gato ya no sale de ese cuadrado de luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953733
+    m_Localized: "Mam\xE1 dice que ahora la pelota vive en el patio de atr\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953734
+    m_Localized: "Qu\xE9date un poco m\xE1s, para o\xEDr la campana. Hoy suena con luz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953735
+    m_Localized: "\u201C\xA1Y qu\xE9 vidrio tan limpio! Se ve el cielo detr\xE1s del color.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953736
+    m_Localized: "\u201CY este vidrio lechoso vuelve la luz suave, como una ma\xF1ana de niebla.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953737
+    m_Localized: "\u201C\xA1Y este vidrio martillado! El color se vuelve hondo, parece moverse cuando una pasa.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953738
+    m_Localized: "La ventana est\xE1 en su lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953739
+    m_Localized: Continuar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

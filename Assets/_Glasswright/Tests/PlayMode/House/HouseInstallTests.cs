@@ -68,6 +68,14 @@ namespace Glasswright.PlayMode.Tests.House
             for (var i = 0; i < 3 && _boot.Reading.Active != null; i++) _boot.Reading.Advance(clock += 5);
         }
 
+        // Clica até a fala à vista dar lugar à próxima.
+        private void NextLine()
+        {
+            var line = _boot.Reading.Active;
+            var clock = Time.realtimeSinceStartupAsDouble;
+            for (var i = 0; i < 3 && line != null && _boot.Reading.Active == line; i++) _boot.Reading.Advance(clock += 5);
+        }
+
         private IEnumerator WaitForStep(InstallStep step)
         {
             var until = Time.realtimeSinceStartupAsDouble + 5;
@@ -202,6 +210,98 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("A casa passa a massa", _boot.Input.Focused.Verb.GetLocalizedString(), "3eee25cc");
             yield return WaitForStep(InstallStep.Cloth);
             Assert.AreEqual("A massa foi passada em volta do vidro.", Caption, "HTML: NV.etapaDiz(\"massa\") (e6b367ec)");
+        }
+
+        private IEnumerator ReachTheReveal(string orderId)
+        {
+            yield return Arrive(orderId, "automatica");
+            CloseLine();
+            yield return WaitForStep(InstallStep.Revealed);
+            yield return null;
+        }
+
+        private static BannerView Banner => Object.FindAnyObjectByType<BannerView>();
+
+        [UnityTest]
+        public IEnumerator TheClothFalls_ByItself_AndTheOrderIsDelivered()
+        {
+            yield return ReachThePutty("automatica");
+            yield return WaitForStep(InstallStep.Cloth);
+            var view = _boot.InstallView;
+            Assert.IsTrue(view.Covered);
+            Assert.AreEqual("Descobrir a janela", _boot.Input.Focused.Verb.GetLocalizedString(), "554de5d4");
+            var at = Time.realtimeSinceStartupAsDouble;
+            yield return WaitForStep(InstallStep.Revealed);
+            Assert.AreEqual(1.5, Time.realtimeSinceStartupAsDouble - at, 0.25, "HTML: Bt(1.5, n.GWpanoCai)");
+            Assert.IsFalse(view.Covered);
+            Assert.IsTrue(view.Reveal.Shown, "o sol entra pela janela");
+            Assert.AreEqual(OrderStage.Delivered, _boot.State.Orders["E01"], "HTML: NV.deliver");
+            Assert.AreEqual(PanelsLocation.Installed, _boot.State.Panels);
+            Assert.IsFalse(Hud.Visible, "HTML: body.gwContempla");
+            _boot.GoBack();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Install, _boot.Navigation.Screen, "não se sai no meio da revelação");
+        }
+
+        [UnityTest]
+        public IEnumerator ATap_UncoversTheWindow_RightAway()
+        {
+            yield return ReachThePutty("automatica");
+            yield return WaitForStep(InstallStep.Cloth);
+            _boot.Input.Focused.Activate();
+            Assert.AreEqual(InstallStep.Revealed, _boot.Installing.Step);
+        }
+
+        [UnityTest]
+        public IEnumerator Reveal_TheCatGoesToTheLight()
+        {
+            yield return ReachTheReveal("E01");
+            var cat = _boot.VisitRoom.Story.transform.localPosition;
+            Assert.AreEqual(-0.2f, cat.x, 1e-3f, "HTML: r.cx + 0,35");
+            Assert.AreEqual(1.1f, cat.z, 1e-3f, "HTML: i + 1,9");
+        }
+
+        [UnityTest]
+        public IEnumerator Reveal_SixSecondsOfLight_ThenTheClientSpeaks()
+        {
+            yield return ReachTheReveal("E05");
+            var at = Time.realtimeSinceStartupAsDouble;
+            while (_boot.Reading.Active == null && Time.realtimeSinceStartupAsDouble - at < 9) yield return null;
+            Assert.AreEqual(7, Time.realtimeSinceStartupAsDouble - at, 0.4, "HTML: Bt(6, GWshowCard) e Bt(1, Oe.say)");
+            StringAssert.StartsWith("“Você achou que o sino tocou sozinho?", Caption, "de2c813d");
+        }
+
+        [UnityTest]
+        public IEnumerator Delivery_LinesThenTheCard_ThenHomeToANewDay()
+        {
+            yield return Arrive("E01", "automatica");
+            var bench = new BenchOrderRecord();
+            bench.Sheets[Glasswright.Core.Bench.Cuts.ColorFamily.Blues] = 1;
+            _boot.State.BenchOrders["E01"] = bench;
+            CloseLine();
+            yield return WaitForStep(InstallStep.Revealed);
+            yield return null;
+            Assert.AreEqual("Ver o cartão", _boot.Input.Focused.Verb.GetLocalizedString(), "15bfec71");
+            _boot.Input.Focused.Activate();
+            Assert.IsTrue(Hud.Visible);
+            yield return new WaitForSecondsRealtime(1.2f);
+            StringAssert.StartsWith("“Olha só, o gato já achou a luz!", Caption, "HTML: VIS.E01.fim");
+            StringAssert.EndsWith("“E esse vidro leitoso deixa a luz macia, como manhã de neblina.”", Caption, "HTML: GW10folhaFala");
+            NextLine();
+            StringAssert.StartsWith("Olha a minha mesa, toda colorida!", Caption, "HTML: NV.FALAS.cli.E01");
+            NextLine();
+            yield return null;
+            Assert.IsTrue(Banner.Shown);
+            Assert.AreEqual("A janela está no lugar", Banner.TitleText, "53a5e96e");
+            Assert.AreEqual("<span>Lucy manda os xelins amanhã, pelo correio.</span>".Replace("<span>", "").Replace("</span>", ""),
+                Banner.TotalText.Replace("<span>", "").Replace("</span>", ""), "HTML: GWentregaCorpo");
+            Banner.Press();
+            yield return null;
+            Assert.AreEqual(InstallStep.Done, _boot.Installing.Step);
+            Assert.AreEqual("Voltar para casa", _boot.Input.Focused.Verb.GetLocalizedString(), "d1eb05ab");
+            var day = _boot.State.Day;
+            _boot.Input.Focused.Activate();
+            Assert.AreEqual(day + 1, _boot.State.Day, "HTML: NV.goHomeNextDay");
         }
 
         [UnityTest]

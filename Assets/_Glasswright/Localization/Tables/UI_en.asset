@@ -4147,6 +4147,58 @@ MonoBehaviour:
     m_Localized: sealed
     m_Metadata:
       m_Items: []
+  - m_Id: 8020704603570176
+    m_Localized: Uncover the window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953728
+    m_Localized: See the card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953729
+    m_Localized: "\u201CLook, the cat\u2019s already found the light! The whole kitchen is in colour. Sit down, the tea\u2019s on the table.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953730
+    m_Localized: "Davy: \u201CSorry about the ball, I didn\u2019t mean it! Look at the birds!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953731
+    m_Localized: "\u201CDid you think the bell rang on its own? It didn\u2019t. It was me. I couldn\u2019t help it.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953732
+    m_Localized: "Look at my table, all in colours! And the cat won\u2019t leave that square of light."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953733
+    m_Localized: Mum says the ball lives out in the garden now.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953734
+    m_Localized: Stay a little longer, to hear the bell. Today it rings with light.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953735
+    m_Localized: "\u201CAnd such clear glass! You can see the sky behind the colour.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953736
+    m_Localized: "\u201CAnd this milky glass makes the light soft, like a foggy morning.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953737
+    m_Localized: "\u201CAnd this hammered glass! The colour goes deep, it seems to move when you walk past.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953738
+    m_Localized: The window is in place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8020704762953739
+    m_Localized: Continue
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

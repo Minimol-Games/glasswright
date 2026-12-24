@@ -53,11 +53,35 @@ namespace Glasswright.House
         [Tooltip("A faca, filha do cordão.")]
         [SerializeField] private PuttyKnifeView _knife;
 
+        [Tooltip("\"Descobrir a janela\", do tamanho do pano (HTML: o rt de H.curtainCloth).")]
+        [SerializeField] private Hotspot _clothSpot;
+
+        [Tooltip("A caixa do clique do pano.")]
+        [SerializeField] private BoxCollider _clothBox;
+
+        [Tooltip("Qualquer lugar da tela: \"Ver o cartão\" e \"Voltar para casa\" (HTML: anywhere).")]
+        [SerializeField] private Hotspot _anywhereSpot;
+
+        [Tooltip("A câmera da revelação (HTML: H.REVEAL).")]
+        [SerializeField] private Transform _revealCamera;
+
+        [Tooltip("A luz da janela descoberta.")]
+        [SerializeField] private WindowRevealView _reveal;
+
         private InstallLayout _layout;
+        private Texture _art;
         private float _workIntensity;
 
         public Hotspot PanelSpot => _panelSpot;
         public Hotspot PuttySpot => _puttySpot;
+        public Hotspot ClothSpot => _clothSpot;
+        public Hotspot AnywhereSpot => _anywhereSpot;
+        public Transform RevealCamera => _revealCamera;
+        public WindowRevealView Reveal => _reveal;
+
+        /// <summary>O pano ainda está atrás do vão.</summary>
+        public bool Covered => _cloth.gameObject.activeSelf;
+
         public PuttyBeadView Bead => _bead;
         public PuttyKnifeView Knife => _knife;
 
@@ -87,7 +111,10 @@ namespace Glasswright.House
         public void Show(InstallLayout layout, Texture art, PuttyOutline outline, PuttyBead bead, float workLight)
         {
             _layout = layout;
+            _art = art;
             _root.SetActive(true);
+            _reveal.Hide();
+            _cloth.gameObject.SetActive(true);
             for (var i = 0; i < _panels.Length; i++)
             {
                 var used = i < layout.PanelCount;
@@ -116,6 +143,10 @@ namespace Glasswright.House
             // HTML: H.frame, a moldura com o vão no meio; 7 cm à frente, para a mão pegar também o vidro.
             _puttySpot.transform.localPosition = Local(new double3(layout.Center, 0.07));
             _puttyBox.size = new Vector3((float)layout.Width + 0.24f, (float)layout.Height + 0.24f, 0.02f);
+            _clothSpot.transform.localPosition = Local(new double3(layout.Center, 0.09));
+            _clothBox.size = new Vector3((float)layout.Width + 0.1f, (float)layout.Height + 0.1f, 0.02f);
+            _revealCamera.localPosition = Local(layout.RevealCamera);
+            _revealCamera.localRotation = Quaternion.LookRotation(Local(layout.RevealTarget) - _revealCamera.localPosition);
             _closeCamera.localPosition = Local(layout.CloseCamera);
             _closeCamera.localRotation = Quaternion.LookRotation(Local(new double3(layout.Center, 0)) - _closeCamera.localPosition);
             // HTML: H.work em (cx + 0,7; sill + 0,6·h; a 1,7 m da parede).
@@ -134,7 +165,23 @@ namespace Glasswright.House
         /// <summary>A luz de trabalho, de 0 a 1: 0,3 ao chegar e 1 com os painéis no vão (HTML: H.workK).</summary>
         public void SetWorkLight(float amount) => _workLight.intensity = _workIntensity * amount;
 
-        public void Hide() => _root.SetActive(false);
+        /// <summary>
+        /// O pano sai e a janela acende: o sol, o halo, o feixe e o brilho do vidro, sem a queda nem a luz que cresce
+        /// (decisão 6). HTML: n.GWpanoCai, com H.reveal = 1 e H.workK = 0.
+        /// </summary>
+        public void Uncover(int hour)
+        {
+            _cloth.gameObject.SetActive(false);
+            SetWorkLight(0);
+            _reveal.Show(_layout, _art, hour);
+            for (var i = 0; i < _layout.PanelCount; i++) _panels[i].SetBrightness(_reveal.PaneBrightness);
+        }
+
+        public void Hide()
+        {
+            _reveal.Hide();
+            _root.SetActive(false);
+        }
 
         private Vector3 Local(double3 p) => new Vector3((float)p.x, (float)p.y, _wallZ - (float)p.z);
     }

@@ -861,6 +861,8 @@ namespace Glasswright.App.House
         internal void GoBack()
         {
             // HTML: tv → Ls(n.backTo): a visita volta ao mapa, as outras telas ao cômodo.
+            // HTML: body.gwContempla e o cartão da entrega: não se sai no meio da revelação.
+            if (Navigation.Screen == ScreenIds.Install && Installing?.Step == InstallStep.Revealed) return;
             var screen = Navigation.BackScreen;
             if (screen != null)
             {

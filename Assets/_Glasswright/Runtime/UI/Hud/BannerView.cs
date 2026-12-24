@@ -14,6 +14,7 @@ namespace Glasswright.UI.Hud
     {
         private const string HiddenClass = "gw-banner-tela--oculto";
         private const string EmptyReceiptClass = "gw-banner__recibo--vazio";
+        private const string SideClass = "gw-banner--lado";
         private const string NoCoinClass = "gw-banner__moeda--oculta";
 
         // HTML: #banner, o papel #F1E6CC e o fio #B88A3A, sumindo nas pontas (0 → 14% → 86% → 100%).
@@ -26,6 +27,7 @@ namespace Glasswright.UI.Hud
         [SerializeField] private UIDocument _document;
 
         private VisualElement _screen;
+        private VisualElement _banner;
         private Label _title;
         private Label _receipt;
         private Label _total;
@@ -51,8 +53,8 @@ namespace Glasswright.UI.Hud
             _receipt = root.Q<Label>("banner-recibo");
             _total = root.Q<Label>("banner-total");
             _button = root.Q<Button>("banner-botao");
-            var banner = root.Q("banner");
-            if (banner != null) banner.generateVisualContent += DrawStrip;
+            _banner = root.Q("banner");
+            if (_banner != null) _banner.generateVisualContent += DrawStrip;
             _coin = root.Q("banner-moeda");
             if (_coin != null) _coin.generateVisualContent += DrawCoin;
             if (_button != null) _button.clicked += Press;
@@ -65,18 +67,26 @@ namespace Glasswright.UI.Hud
 
         /// <summary>Mostra o banner; o botão chama <paramref name="onButton"/> uma vez e fecha.</summary>
         public void Show(string title, string receipt, string total, string button, Action onButton) =>
-            Show(title, receipt, total, button, onButton, true);
+            Show(title, receipt, total, button, onButton, true, false);
 
         /// <summary>O banner sem moeda nem bilhete: só o título, um texto e o botão (o pacote e o disco).</summary>
         public void ShowText(string title, string text, string button, Action onButton) =>
-            Show(title, null, text, button, onButton, false);
+            Show(title, null, text, button, onButton, false, false);
+
+        /// <summary>O banner como um cartão de papel à direita, sem cobrir a janela (HTML: Oe.banner(…, "sideL")).</summary>
+        public void ShowCard(string title, string text, string button, Action onButton) =>
+            Show(title, null, text, button, onButton, false, true);
+
+        /// <summary>O banner é o cartão ao lado, e não a faixa.</summary>
+        public bool IsCard => _banner != null && _banner.ClassListContains(SideClass);
 
         /// <summary>O texto abaixo do título: o total com a moeda ou o texto do pacote (para os testes).</summary>
         public bool CoinShown => _coin != null && !_coin.ClassListContains(NoCoinClass);
 
-        private void Show(string title, string receipt, string total, string button, Action onButton, bool coin)
+        private void Show(string title, string receipt, string total, string button, Action onButton, bool coin, bool card)
         {
             if (_screen == null) OnEnable();
+            _banner?.EnableInClassList(SideClass, card);
             _title.text = title ?? "";
             _receipt.text = receipt ?? "";
             _receipt.EnableInClassList(EmptyReceiptClass, string.IsNullOrEmpty(receipt));
@@ -117,6 +127,7 @@ namespace Glasswright.UI.Hud
         // HTML: background linear-gradient(90deg, transparent, #F1E6CC 14%, #F1E6CC 86%, transparent) e os fios de 1px.
         private static void DrawStrip(MeshGenerationContext ctx)
         {
+            if (ctx.visualElement.ClassListContains(SideClass)) return;
             var full = new Rect(0, 0, ctx.visualElement.layout.width, ctx.visualElement.layout.height);
             if (full.width <= 0 || full.height <= 0) return;
             Fade(ctx, full, Paper);
