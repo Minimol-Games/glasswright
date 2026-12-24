@@ -3517,6 +3517,78 @@ MonoBehaviour:
     m_Localized: "\u2191 Levantarse de la mesa"
     m_Metadata:
       m_Items: []
+  - m_Id: 7710073048432640
+    m_Localized: Paneles en la paja, tapa clavada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625088
+    m_Localized: Embalar todo de una vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625089
+    m_Localized: Cargar en el carro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625090
+    m_Localized: "Despachar con el se\xF1or Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625091
+    m_Localized: "\u201C\xBF{0} para {1}? {2}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625092
+    m_Localized: Van de pie y bien atados, no se preocupe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625093
+    m_Localized: Va de pie y bien atado, no se preocupe.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819392
+    m_Localized: "\u201C\xA1Listo, ya est\xE1 en el carro! El vitral viene conmigo para la instalaci\xF3n, all\xE1 en <b>{0}</b>. Sal por el <b>port\xF3n de la calle</b>, que te espero all\xED.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819393
+    m_Localized: un panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819394
+    m_Localized: dos paneles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819395
+    m_Localized: tres paneles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819396
+    m_Localized: Volver al patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819397
+    m_Localized: "La marea est\xE1 baja, hasta se oyen las campanas de las boyas. Vamos despacio, que la yegua no tiene prisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819398
+    m_Localized: Ese viento es del suroeste. Huele a lluvia, pero no llega hasta la noche.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819399
+    m_Localized: No hagas caso a la niebla, que antes de las diez se levanta. Y la yegua se sabe esta cuesta de memoria.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819400
+    m_Localized: "Marea alta en el muelle. Los barcos salieron tempranito, y eso es buena se\xF1al."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819401
+    m_Localized: "El sol de abril no calienta a nadie, pero adorna el camino. Sujeta bien ese caj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819402
+    m_Localized: "Llovi\xF3 de madrugada, \xBFves? El camino qued\xF3 blando, y el vidrio lo agradece."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1913,6 +1913,7 @@ namespace Glasswright.App.House
                 return;
             }
             if (TryOpenBench(h)) return;
+            if (TryCrate(h)) return;
             var door = h.GetComponent<RoomDoor>();
             if (door != null)
             {
