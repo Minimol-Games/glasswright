@@ -86,5 +86,24 @@ namespace Glasswright.Core.Tests.House
             TownMap.Remember(s, "estacao");
             Assert.AreEqual(TownMap.Home, TownMap.FocusOnOpen(s, C), "fora do Sf");
         }
+
+        [Test]
+        public void TagLine_FollowsTheOrderAndTheGlassCo()
+        {
+            var s = Accepted("E01");
+            Assert.AreEqual(MapTagLine.GoHome, TownMap.TagLine(s, C, TownMap.Home));
+            Assert.AreEqual(MapTagLine.Closed, TownMap.TagLine(s, C, TownMap.GlassCo), "afebf802: antes da 1ª entrega");
+            Assert.AreEqual(MapTagLine.Visit, TownMap.TagLine(s, C, "E01"), "eeacc3b9");
+            Assert.AreEqual(MapTagLine.LetterInTheMail, TownMap.TagLine(s, C, "E02"), "32eee359");
+            ProductionFlow.Measure(s);
+            Assert.AreEqual(MapTagLine.InProduction, TownMap.TagLine(s, C, "E01"), "49d9c197");
+            ProductionFlow.CompleteOnBench(s);
+            ProductionFlow.CarryToYard(s);
+            ProductionFlow.Pack(s);
+            ProductionFlow.LoadCart(s);
+            Assert.AreEqual(MapTagLine.Installation, TownMap.TagLine(s, C, "E01"));
+            ProductionFlow.Install(s, C);
+            Assert.AreEqual(MapTagLine.Delivered, TownMap.TagLine(s, C, "E01"));
+        }
     }
 }

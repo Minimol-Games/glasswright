@@ -3743,6 +3743,38 @@ MonoBehaviour:
     m_Localized: GLASS CO.
     m_Metadata:
       m_Items: []
+  - m_Id: 7750561705132032
+    m_Localized: go back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630848
+    m_Localized: glass and tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630849
+    m_Localized: closed for now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630850
+    m_Localized: entregue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630851
+    m_Localized: letter in the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630852
+    m_Localized: "instala\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630853
+    m_Localized: "measured \xB7 window in progress"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630854
+    m_Localized: visit and measuring
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

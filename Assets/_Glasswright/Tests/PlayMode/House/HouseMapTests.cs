@@ -70,6 +70,13 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(1500, paper.Texture.width);
             Assert.AreEqual("Rua do Cais", paper.LabelText("mapa-rua-cais"), "HTML: 932bf596");
             Assert.AreEqual("planta da cidade · 1907", paper.LabelText("mapa-subtitulo"), "HTML: 5536525c");
+            var tag = map.Pin("E01").GetComponentInChildren<Glasswright.UI.House.MapTagView>();
+            Assert.AreEqual("Padaria da Lucy", tag.NameText, "HTML: z_ nome");
+            Assert.AreEqual("visita e medição", tag.LineText, "HTML: k_ eeacc3b9");
+            Assert.IsTrue(tag.Lit, "destino pendente: fundo creme");
+            var home = map.Pin("casa").GetComponentInChildren<Glasswright.UI.House.MapTagView>();
+            Assert.AreEqual("voltar para casa", home.LineText, "HTML: e8c0bcb1");
+            Assert.IsFalse(home.Lit);
 
             _boot.TapMapPin("forn");
             yield return null;

@@ -1,0 +1,47 @@
+/* C12 · a etiqueta de um alfinete do mapa, canvas de 330 × 86 (HTML: z_). Georgia → Cormorant Garamond; o topo do
+   rótulo fica a ~0,8 corpo acima da linha de base do fillText. */
+.gw-mapa-etiqueta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 330px;
+    height: 86px;
+    background-color: rgb(221, 213, 193);
+    border-width: 4px;
+    border-color: rgb(74, 68, 58);
+}
+
+/* HTML: s (destino pendente) → fundo #F6EFDC. */
+.gw-mapa-etiqueta--acesa {
+    background-color: rgb(246, 239, 220);
+}
+
+.gw-mapa-etiqueta-nome,
+.gw-mapa-etiqueta-linha {
+    position: absolute;
+    left: 10px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-font-definition: initial;
+}
+
+/* HTML: bold 30px, Ps, fillText(nome, 14, 38). */
+.gw-mapa-etiqueta-nome {
+    top: 10px;
+    font-size: 30px;
+    color: rgb(74, 68, 58);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: italic 27px, #5A4630 (#8A5A00 com s), fillText(…, 14, 70). */
+.gw-mapa-etiqueta-linha {
+    top: 44px;
+    font-size: 27px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-mapa-etiqueta--acesa .gw-mapa-etiqueta-linha {
+    color: rgb(138, 90, 0);
+}
