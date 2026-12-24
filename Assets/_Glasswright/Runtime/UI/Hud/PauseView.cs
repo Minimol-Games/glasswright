@@ -8,14 +8,23 @@ namespace Glasswright.UI.Hud
     /// <summary>
     /// E11 · a pausa da casa: o cartão de papel com o título, a linha do saldo, do nome na cidade e da data, os botões
     /// (Continuar, Caderno, Arrumar a oficina, Controles), o "Sair é seguro" e a ajuda das teclas, que o Controles abre
-    /// e fecha. O foco começa no primeiro botão; as setas (e o Tab) trocam o foco em roda; Enter, Espaço e A apertam;
-    /// Esc e B fecham. HTML: #gwPause, NV.pause, os ouvintes de clique e de tecla do #gwPause.
+    /// e fecha. Na bancada o Caderno some e entra o "Levantar da mesa" (HTML: #gwPause.bench, .gwB e .gwC). O foco
+    /// começa no primeiro botão; as setas (e o Tab) trocam o foco em roda pelos botões à vista; Enter, Espaço e A
+    /// apertam; Esc e B fecham. HTML: #gwPause, NV.pause, os ouvintes de clique e de tecla do #gwPause.
     /// </summary>
     public sealed class PauseView : MonoBehaviour
     {
         private const string HiddenClass = "gw-pausa--oculta";
         private const string FocusClass = "gw-pausa__botao--foco";
         private const string HelpOnClass = "gw-pausa__ajuda--on";
+        private const string ButtonHiddenClass = "gw-pausa__botao--oculto";
+
+        // Os índices dos botões, na ordem do HTML ajustada ao porte.
+        private const int ContinueButton = 0;
+        private const int NotebookButton = 1;
+        private const int TidyButton = 2;
+        private const int ControlsButton = 3;
+        private const int LeaveButton = 4;
 
         // HTML: .coin, var(--gw-latao) com o aro de dentro var(--gw-latao-escuro).
         private static readonly Color Coin = new Color(226 / 255f, 184 / 255f, 102 / 255f);
@@ -46,6 +55,10 @@ namespace Glasswright.UI.Hud
         internal int FocusIndex => _index;
         internal string ButtonText(int i) => _buttons[i].text;
         internal int ButtonCount => _buttons.Length;
+        /// <summary>A pausa aberta na bancada.</summary>
+        internal bool BenchMode { get; private set; }
+
+        internal bool ButtonShown(int i) => !_buttons[i].ClassListContains(ButtonHiddenClass);
 
         private void OnEnable()
         {
@@ -59,7 +72,7 @@ namespace Glasswright.UI.Hud
             _buttons = new[]
             {
                 root.Q<Button>("pausa-continuar"), root.Q<Button>("pausa-caderno"),
-                root.Q<Button>("pausa-arrumar"), root.Q<Button>("pausa-controles"),
+                root.Q<Button>("pausa-arrumar"), root.Q<Button>("pausa-controles"), root.Q<Button>("pausa-levantar"),
             };
             for (var i = 0; i < _buttons.Length; i++)
             {
@@ -70,7 +83,7 @@ namespace Glasswright.UI.Hud
             if (coin != null) coin.generateVisualContent += DrawCoin;
         }
 
-        /// <summary>Os textos fixos: o título, os quatro botões, o "Sair é seguro" e a ajuda das teclas.</summary>
+        /// <summary>Os textos fixos: o título, os cinco botões, o "Sair é seguro" e a ajuda das teclas.</summary>
         public void SetTexts(string title, string[] buttons, string safe, string help)
         {
             if (_screen == null) OnEnable();
@@ -80,11 +93,17 @@ namespace Glasswright.UI.Hud
             _help.text = help ?? "";
         }
 
-        /// <summary>Abre a pausa com a linha de estado; a ajuda fecha e o foco vai ao "Continuar" (HTML: NV.pause(!0)).</summary>
-        public void Show(string meta, Action<PauseChoice> onChoice)
+        /// <summary>
+        /// Abre a pausa com a linha de estado; a ajuda fecha e o foco vai ao "Continuar" (HTML: NV.pause(!0)). Com
+        /// <paramref name="bench"/>, os botões da bancada (HTML: p.classList.toggle("bench", GW.mode === "bench")).
+        /// </summary>
+        public void Show(string meta, Action<PauseChoice> onChoice, bool bench = false)
         {
             if (_screen == null) OnEnable();
             _meta.text = meta ?? "";
+            BenchMode = bench;
+            _buttons[NotebookButton].EnableInClassList(ButtonHiddenClass, bench);
+            _buttons[LeaveButton].EnableInClassList(ButtonHiddenClass, !bench);
             _onChoice = onChoice;
             _help.RemoveFromClassList(HelpOnClass);
             _index = 0;
@@ -107,12 +126,14 @@ namespace Glasswright.UI.Hud
             if (!Shown) return;
             _index = i;
             ShowFocus();
+            if (!ButtonShown(i)) return;
             switch (i)
             {
-                case 0: Close(PauseChoice.Continue); break;
-                case 1: Close(PauseChoice.Notebook); break;
-                case 2: Close(PauseChoice.Tidy); break;
-                default: _help.ToggleInClassList(HelpOnClass); break; // HTML: ajuda, #gwHelp.classList.toggle("on")
+                case ContinueButton: Close(PauseChoice.Continue); break;
+                case NotebookButton: Close(PauseChoice.Notebook); break;
+                case TidyButton: Close(PauseChoice.Tidy); break;
+                case LeaveButton: Close(PauseChoice.LeaveTable); break;
+                case ControlsButton: _help.ToggleInClassList(HelpOnClass); break; // HTML: ajuda, #gwHelp.toggle("on")
             }
         }
 
@@ -126,7 +147,8 @@ namespace Glasswright.UI.Hud
         internal void MoveFocus(int direction)
         {
             if (!Shown) return;
-            _index = (_index + direction + _buttons.Length) % _buttons.Length;
+            do _index = (_index + direction + _buttons.Length) % _buttons.Length;
+            while (!ButtonShown(_index));
             ShowFocus();
         }
 

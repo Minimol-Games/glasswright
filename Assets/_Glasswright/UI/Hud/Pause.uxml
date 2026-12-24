@@ -12,6 +12,7 @@
             <ui:Button name="pausa-caderno" class="gw-pausa__botao" focusable="false" />
             <ui:Button name="pausa-arrumar" class="gw-pausa__botao" focusable="false" />
             <ui:Button name="pausa-controles" class="gw-pausa__botao" focusable="false" />
+            <ui:Button name="pausa-levantar" class="gw-pausa__botao gw-pausa__botao--oculto" focusable="false" />
             <ui:Label name="pausa-seguro" class="gw-pausa__seguro" picking-mode="Ignore" />
             <ui:Label name="pausa-ajuda" class="gw-pausa__ajuda" enable-rich-text="true" picking-mode="Ignore" />
         </ui:VisualElement>

@@ -11,5 +11,8 @@ namespace Glasswright.UI.Hud
 
         /// <summary>"Algo travou? Arrumar a oficina" (data-p="arrumar").</summary>
         Tidy,
+
+        /// <summary>"Levantar da mesa", só na bancada (data-p="levantar").</summary>
+        LeaveTable,
     }
 }

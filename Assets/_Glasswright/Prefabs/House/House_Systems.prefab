@@ -322,6 +322,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe8d99bec3592534c8dcd45061a79c0a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.App::Glasswright.App.House.HouseBootstrap
+  _benchScene: Bench
   _house: {fileID: 7479675143975735664}
   _input: {fileID: 7885711365874811643}
   _captions: {fileID: 8188272940970459970}
@@ -1863,6 +1864,14 @@ MonoBehaviour:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
       m_KeyId: 7677841562828804
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7682841793953792
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

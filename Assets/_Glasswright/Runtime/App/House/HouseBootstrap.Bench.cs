@@ -1,0 +1,148 @@
+using System;
+using Glasswright.Bench.Table;
+using Glasswright.Core.Flow;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Framework.Input;
+using Glasswright.Framework.Picking;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
+
+namespace Glasswright.App.House
+{
+    /// <summary>
+    /// A bancada aberta pela mesa da oficina: a cena da bancada entra por cima da casa, a câmera e o HUD da casa somem, a
+    /// mesa abre a encomenda corrente e "Levantar da mesa" (na pausa) volta à oficina. HTML: GW.station (mesa),
+    /// GW.benchFromHouse, GW.openBench, GW.closeBench(!1), GW.benchPause.
+    /// </summary>
+    public sealed partial class HouseBootstrap
+    {
+        private const string TableStation = "mesa";
+
+        [Header("Bancada (C13, D01; HTML: GW.openBench)")]
+        [Tooltip("A cena da bancada, carregada por cima da casa (precisa estar na lista de cenas do build).")]
+        [SerializeField] private string _benchScene = "Bench";
+
+        private IDisposable _benchLayer;
+        private Scene _benchSceneLoaded;
+        private bool _benchOpening;
+
+        /// <summary>A bancada está aberta (HTML: GW.mode === "bench").</summary>
+        internal bool BenchOpen { get; private set; }
+
+        /// <summary>A mesa da bancada aberta, ou null.</summary>
+        internal TablePiecesPreview Bench { get; private set; }
+
+        /// <summary>A encomenda da mesa aberta (HTML: GW.allow).</summary>
+        internal string BenchOrder { get; private set; }
+
+        // HTML: GW.station(n), a mesa vai direto à bancada com a encomenda corrente e os painéis ainda por montar.
+        private bool TryOpenBench(Hotspot h)
+        {
+            if (Navigation.Current != RoomIds.Workshop || _house.Current.StationId(h) != TableStation) return false;
+            if (State.Panels != PanelsLocation.None || State.CurrentOrder == null) return false;
+            OpenBench();
+            return true;
+        }
+
+        /// <summary>
+        /// Abre a bancada na encomenda corrente: carrega a cena da bancada por cima, desliga a câmera e o HUD da casa e
+        /// abre a mesa com o que o Core calcula (HTML: GW.benchFromHouse → GW.openBench → L.ir("T06", { enc })). A
+        /// descida da câmera até a mesa e o fundido ficam com os tweens (decisão 6).
+        /// </summary>
+        internal async void OpenBench()
+        {
+            var id = State.CurrentOrder;
+            if (id == null || BenchOpen || _benchOpening) return;
+            _benchOpening = true;
+            _benchLayer ??= Owner.Open(InputLayer.Bench);
+            Unzoom();
+            try
+            {
+                await SceneManager.LoadSceneAsync(_benchScene, LoadSceneMode.Additive);
+            }
+            catch (Exception e)
+            {
+                Debug.LogException(e);
+            }
+            _benchOpening = false;
+            _benchSceneLoaded = SceneManager.GetSceneByName(_benchScene);
+            Bench = FindBench(_benchSceneLoaded);
+            if (Bench == null)
+            {
+                Debug.LogError($"A cena {_benchScene} não tem a mesa da bancada.");
+                CloseBench();
+                return;
+            }
+            BenchOpen = true;
+            BenchOrder = id;
+            _house.SetCameraActive(false);
+            SetHouseHudVisible(false);
+            var o = BenchOpeningFlow.Open(State, _content, id);
+            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
+                State.BenchOrders[id]);
+        }
+
+        // A mesa fica num objeto da raiz da cena da bancada (a instância do prefab Bench_Session).
+        private static TablePiecesPreview FindBench(Scene scene)
+        {
+            if (!scene.IsValid() || !scene.isLoaded) return null;
+            foreach (var root in scene.GetRootGameObjects())
+                if (root.TryGetComponent<TablePiecesPreview>(out var bench)) return bench;
+            return null;
+        }
+
+        /// <summary>
+        /// Levanta da mesa sem acabar: a cena da bancada sai, a casa volta na oficina com a câmera e o HUD (HTML:
+        /// GW.closeBench(!1)). O que a mesa guardou no registro da encomenda fica no estado.
+        /// </summary>
+        internal async void CloseBench()
+        {
+            BenchOpen = false;
+            Bench = null;
+            BenchOrder = null;
+            _house.SetCameraActive(true);
+            SetHouseHudVisible(true);
+            if (Navigation.Current != RoomIds.Workshop) Navigation.Enter(RoomIds.Workshop);
+            _benchLayer?.Dispose();
+            _benchLayer = null;
+            if (_benchSceneLoaded.IsValid() && _benchSceneLoaded.isLoaded)
+            {
+                var scene = _benchSceneLoaded;
+                _benchSceneLoaded = default;
+                try
+                {
+                    await SceneManager.UnloadSceneAsync(scene);
+                }
+                catch (Exception e)
+                {
+                    Debug.LogException(e);
+                }
+            }
+        }
+
+        // HTML: GW.benchPause, Esc (ou Start) na bancada abre a pausa da casa com o "Levantar da mesa".
+        private void UpdateBench()
+        {
+            if (_pause == null || _pause.Shown) return;
+            if (Pressed(_back) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false))
+                OpenBenchPause();
+        }
+
+        private void OpenBenchPause()
+        {
+            if (_pauseLayer != null) return;
+            _pause.SetTexts(Text(_pauseTitle), Array.ConvertAll(_pauseButtons, Text), Text(_pauseSafe), Text(_pauseHelp));
+            _pauseLayer = Owner.Open(InputLayer.Pause);
+            _pause.Closed += OnPauseClosed;
+            _pause.Show(PauseMetaText(), OnPauseChoice, true);
+        }
+
+        // HTML: body.gwBenchVeu e a bancada por cima escondem o HUD da casa.
+        private void SetHouseHudVisible(bool on)
+        {
+            _captions?.SetVisible(on);
+        }
+    }
+}

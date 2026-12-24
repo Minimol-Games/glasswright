@@ -51,6 +51,13 @@ namespace Glasswright.UI.Hud
         private const string DimClass = "gw-verb--dim";
 
         /// <summary>Apaga o rótulo do foco: a estação só responde com legenda (HTML: #label.gwDim, GWbloqMesa).</summary>
+        /// <summary>Mostra ou esconde todo o HUD deste documento (HTML: body.gwBenchVeu e a bancada por cima).</summary>
+        public void SetVisible(bool on)
+        {
+            var root = _document != null ? _document.rootVisualElement : null;
+            if (root != null) root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
         public void SetVerbDimmed(bool dimmed) => _verb?.EnableInClassList(DimClass, dimmed);
 
         /// <summary>A dica no alto da tela que está à vista, ou null (para os testes).</summary>
