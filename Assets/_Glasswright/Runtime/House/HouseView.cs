@@ -160,13 +160,19 @@ namespace Glasswright.House
             if (screen.FieldOfView > 0)
             {
                 // HTML: a visita usa a câmera em perspectiva do cômodo do cliente (H.CAM.front).
-                _camera.transform.SetPositionAndRotation(screen.CameraAnchor.position, screen.CameraAnchor.rotation);
-                _camera.orthographic = false;
-                _camera.fieldOfView = screen.FieldOfView;
+                CutScreenPerspective(screen.CameraAnchor, screen.FieldOfView);
             }
             else CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
             screen.ApplyAmbient();
             return screen;
+        }
+
+        /// <summary>Corta a câmera em perspectiva da tela para outra pose (o cômodo do cliente com outro peitoril).</summary>
+        public void CutScreenPerspective(Transform anchor, float fieldOfView)
+        {
+            _camera.transform.SetPositionAndRotation(anchor.position, anchor.rotation);
+            _camera.orthographic = false;
+            _camera.fieldOfView = fieldOfView;
         }
 
         /// <summary>

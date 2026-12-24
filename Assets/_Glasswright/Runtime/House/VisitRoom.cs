@@ -18,7 +18,11 @@ namespace Glasswright.House
         [Tooltip("O objeto de história, com o verbo e a fala do cliente no hotspot (HTML: H.story, storyVerb, storyLine).")]
         [SerializeField] private Hotspot _story;
 
+        [Tooltip("Opcional: a câmera do cômodo, quando o peitoril muda o enquadramento (HTML: H.CAM.front com cy).")]
+        [SerializeField] private Transform _cameraAnchor;
+
         public string Id => _id;
+        public Transform CameraAnchor => _cameraAnchor;
         public Hotspot Window => _window;
         public Hotspot Story => _story;
     }
