@@ -165,5 +165,17 @@ namespace Glasswright.Core.Tests.House
         {
             Assert.Throws<InvalidOperationException>(() => new RoomNavigation(new GameState()).OpenScreen(ScreenIds.Mail));
         }
+
+        [Test]
+        public void BackScreen_OnTheVisit_IsTheMap()
+        {
+            // HTML: ln("visita", { backTo: "mapa" }); o mapa e o correio voltam ao cômodo.
+            var nav = Nav(new GameState(), RoomIds.Shop);
+            nav.OpenScreen(ScreenIds.Map);
+            Assert.IsNull(nav.BackScreen);
+            nav.OpenScreen(ScreenIds.Visit);
+            Assert.AreEqual(ScreenIds.Map, nav.BackScreen);
+            Assert.AreEqual(RoomIds.Shop, nav.Current, "a casa continua no cômodo de onde o mapa abriu");
+        }
     }
 }

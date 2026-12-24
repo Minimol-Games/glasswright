@@ -99,7 +99,11 @@ namespace Glasswright.App.House
                 case MapTap.BuildFirst:
                     ShowPlain(Text(_mapBuildFirst));
                     break;
-                // Visita e instalação (C08, C10) vêm com as telas delas.
+                case MapTap.Visit:
+                    // HTML: rt do cliente → St.go("visita").
+                    if (_house.FindScreen(ScreenIds.Visit) != null) Navigation.OpenScreen(ScreenIds.Visit);
+                    break;
+                // A instalação (C10) vem com a tela dela.
             }
         }
 

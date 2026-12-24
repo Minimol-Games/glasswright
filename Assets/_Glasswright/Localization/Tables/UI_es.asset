@@ -3773,6 +3773,62 @@ MonoBehaviour:
     m_Localized: "visita y medici\xF3n"
     m_Metadata:
       m_Items: []
+  - m_Id: 7758318168604672
+    m_Localized: "\u201C\xA1Qu\xE9 bien que viniste! El viento de ayer se llev\xF3 mi ventana, y ahora la harina vuela por toda la cocina.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602816
+    m_Localized: "\u201CY por la ma\xF1ana la luz entra sin ning\xFAn color, blanca de harina. Una cocina de panader\xEDa necesita color, \xBFno te parece?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602817
+    m_Localized: "\u201CMide todo lo que quieras, est\xE1s en tu casa. La tetera ya est\xE1 en el fuego.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602818
+    m_Localized: "\u201CPasa, por favor, y no mires el desorden. Fue la pelota de Davy. Ya pidi\xF3 disculpas, y por escrito, que yo insist\xED.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602819
+    m_Localized: "\u201CGuard\xE9 los vidrios que quedaron, pero la pintura cay\xF3 en todo. \xBFSe podr\xE1 salvar alguno?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602820
+    m_Localized: "\u201CLucy, la de la panader\xEDa, anda diciendo a todo el mundo que haces milagros con el vidrio.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602821
+    m_Localized: "\u201CQu\xE9 bien que viniste. Desde el invierno, nuestra capilla reza a oscuras.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602822
+    m_Localized: "\u201CEl pueblo junt\xF3 lo que pudo para pagar. Cada familia dio un poco, hasta las que no vienen los domingos.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602823
+    m_Localized: "\u201CSi la luz volviera antes de la fiesta de la cosecha, ya estar\xEDamos contentos. Yo, m\xE1s que nadie.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602824
+    m_Localized: "{0} cont\xF3 lo que quiere. Falta medir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602825
+    m_Localized: Medir la ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602826
+    m_Localized: Haz clic en la ventana para tomar las medidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602827
+    m_Localized: Mirar al gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602828
+    m_Localized: "\u201CEl gato tambi\xE9n extra\xF1a el sol, pobrecito. Ahora duerme mirando a la ventana, esperando.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

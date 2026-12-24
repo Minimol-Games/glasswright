@@ -6,8 +6,8 @@ using UnityEngine.Rendering;
 namespace Glasswright.House
 {
     /// <summary>
-    /// Uma tela 3D da casa (correspondência, mapa…): um cenário próprio com câmera ortográfica vista de cima e luz
-    /// própria, mostrado no lugar do cômodo. HTML: ln(id, { camDef: { ortho, pos, tgt, up }, build }).
+    /// Uma tela 3D da casa (correspondência, mapa…): um cenário próprio com câmera própria (ortográfica vista de cima,
+    /// ou em perspectiva, como a visita) e luz própria, mostrado no lugar do cômodo. HTML: ln(id, { camDef: { ortho, pos, tgt, up }, build }).
     /// </summary>
     public sealed class HouseScreen : MonoBehaviour
     {
@@ -19,6 +19,9 @@ namespace Glasswright.House
 
         [Tooltip("Metade da altura vista, em metros (HTML: camDef.ortho / 2).")]
         [SerializeField] private float _orthographicSize = 0.525f;
+
+        [Tooltip("Campo de visão vertical da câmera em perspectiva; 0 é a câmera ortográfica (HTML: camDef.fov, como a visita).")]
+        [SerializeField] private float _fieldOfView;
 
         [Tooltip("Luz hemisférica da tela: cor do céu × intensidade (HTML: HemisphereLight).")]
         [SerializeField] private Color _ambientSky = Color.white;
@@ -36,6 +39,9 @@ namespace Glasswright.House
         public Transform CameraAnchor => _cameraAnchor != null ? _cameraAnchor : transform;
 
         public float OrthographicSize => _orthographicSize;
+
+        /// <summary>Campo de visão da câmera em perspectiva; 0 quando a tela é vista de cima, ortográfica.</summary>
+        public float FieldOfView => _fieldOfView;
 
         /// <summary>Põe a luz ambiente da tela (trilight, como os cômodos).</summary>
         public void ApplyAmbient()

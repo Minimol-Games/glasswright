@@ -21,6 +21,12 @@ namespace Glasswright.Core.House
             { RoomIds.Yard, RoomIds.Workshop },
         };
 
+        // HTML: backTo das telas que voltam a outra tela.
+        private static readonly Dictionary<string, string> ScreenBackTo = new Dictionary<string, string>
+        {
+            { ScreenIds.Visit, ScreenIds.Map },
+        };
+
         private readonly GameState _state;
 
         public RoomNavigation(GameState state)
@@ -41,6 +47,12 @@ namespace Glasswright.Core.House
         public string BackTarget =>
             Screen != null ? Current :
             Current != null && Behind.TryGetValue(Current, out var r) ? r : null;
+
+        /// <summary>
+        /// A tela para onde Esc leva quando a tela aberta volta a outra tela, e não ao cômodo (HTML: n.backTo, como a
+        /// visita → mapa); null quando volta ao cômodo.
+        /// </summary>
+        public string BackScreen => Screen != null && ScreenBackTo.TryGetValue(Screen, out var back) ? back : null;
 
         /// <summary>Avisa a apresentação de que o cômodo mudou (troca por corte de câmera).</summary>
         public event Action<string> RoomChanged;

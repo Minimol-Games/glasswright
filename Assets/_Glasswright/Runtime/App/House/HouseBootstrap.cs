@@ -857,6 +857,13 @@ namespace Glasswright.App.House
         // Na loja, Esc é a pausa (E11), que ainda não existe.
         internal void GoBack()
         {
+            // HTML: tv → Ls(n.backTo): a visita volta ao mapa, as outras telas ao cômodo.
+            var screen = Navigation.BackScreen;
+            if (screen != null)
+            {
+                Navigation.OpenScreen(screen);
+                return;
+            }
             var target = Navigation.BackTarget;
             if (target != null) Navigation.Enter(target);
         }
@@ -868,6 +875,7 @@ namespace Glasswright.App.House
             _input.SetHotspots(Array.Empty<Hotspot>());
             if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
             else if (id == ScreenIds.Map && screen.GetComponent<TownMapView>() is { } map) EnterMap(map);
+            else if (id == ScreenIds.Visit && screen.GetComponent<ClientVisitView>() is { } visit) EnterVisit(visit);
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
@@ -1902,6 +1910,11 @@ namespace Glasswright.App.House
             if (Navigation.Screen == ScreenIds.Map)
             {
                 ActOnMap(h);
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Visit)
+            {
+                ActOnVisit(h);
                 return;
             }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).
