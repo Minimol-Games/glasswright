@@ -176,6 +176,8 @@ namespace Glasswright.Core.Tests.House
             nav.OpenScreen(ScreenIds.Visit);
             Assert.AreEqual(ScreenIds.Map, nav.BackScreen);
             Assert.AreEqual(RoomIds.Shop, nav.Current, "a casa continua no cômodo de onde o mapa abriu");
+            nav.OpenScreen(ScreenIds.Install);
+            Assert.AreEqual(ScreenIds.Map, nav.BackScreen, "HTML: instal, n.backTo = \"mapa\"");
         }
     }
 }

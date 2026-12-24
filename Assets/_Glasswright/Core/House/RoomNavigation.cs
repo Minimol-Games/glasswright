@@ -26,6 +26,7 @@ namespace Glasswright.Core.House
         {
             { ScreenIds.Visit, ScreenIds.Map },
             { ScreenIds.Measure, ScreenIds.Visit },
+            { ScreenIds.Install, ScreenIds.Map },
         };
 
         private readonly GameState _state;

@@ -62,8 +62,8 @@ namespace Glasswright.Core.House
             else Line++;
         }
 
-        // HTML: NV.cidade.
-        private static string RoomOf(string orderId) => orderId switch
+        /// <summary>O cômodo do cliente de uma encomenda (HTML: NV.cidade).</summary>
+        public static string RoomOf(string orderId) => orderId switch
         {
             "E02" => "sala",
             "E05" => "capela",

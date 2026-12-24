@@ -23,7 +23,9 @@ namespace Glasswright.House
                 if (r == null) continue;
                 var on = r.Id == id;
                 r.gameObject.SetActive(on);
-                if (on) shown = r;
+                if (!on) continue;
+                r.OpenWindow();
+                shown = r;
             }
             return shown;
         }

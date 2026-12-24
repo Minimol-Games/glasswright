@@ -4077,6 +4077,42 @@ MonoBehaviour:
     m_Localized: "VENTANA \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 8008373748269056
+    m_Localized: "\u201C\xBFViene en dos piezas? \xA1Habr\xEDa jurado que ven\xEDa entera! Mira, tu gato lleg\xF3 antes que t\xFA y ya eligi\xF3 su silla.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041216
+    m_Localized: "\u201CLos ni\xF1os no se apartan de la ventana desde temprano. \xA1Davy, cuidado con los dedos, hijo!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041217
+    m_Localized: "\u201CSubi\xF3 la cuesta en carro, muy despacio, como un santo en procesi\xF3n.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041218
+    m_Localized: Encajar los paneles y fijarlos de una vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041219
+    m_Localized: Encajar los paneles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041220
+    m_Localized: Encajar el panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041221
+    m_Localized: Encajar los paneles, de abajo arriba
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041222
+    m_Localized: "El panel entero: apoyar en el alf\xE9izar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041223
+    m_Localized: "El panel qued\xF3 asentado en el vano."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

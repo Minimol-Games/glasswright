@@ -4079,6 +4079,42 @@ MonoBehaviour:
     m_Localized: "WINDOW \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 8008373748269056
+    m_Localized: "\u201CIt comes in two pieces? I\u2019d have sworn it came whole! Look, your cat got here before you and has already picked his chair.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041216
+    m_Localized: "\u201CThe children haven\u2019t left the window since morning. Davy, mind your fingers, love!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041217
+    m_Localized: "\u201CIt came up the hill by cart, ever so slowly, like a saint in procession.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041218
+    m_Localized: Fit the panels and fix them in one go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041219
+    m_Localized: Fit the panels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041220
+    m_Localized: Fit the panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041221
+    m_Localized: Fit the panels, bottom to top
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041222
+    m_Localized: 'The whole panel: rest on the sill'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041223
+    m_Localized: The panel was set in the opening.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

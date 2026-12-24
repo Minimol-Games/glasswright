@@ -27,11 +27,26 @@ namespace Glasswright.House
         [Tooltip("A luz de trabalho da medição (HTML: H.work 2,2, ou 2,2 · 1,2 na cozinha; dividida por pi na URP).")]
         [SerializeField] private float _workLightIntensity = 0.7f;
 
+        [Tooltip("A claridade que entra pela janela quebrada; some com o pano da instalação (HTML: H.sun).")]
+        [SerializeField] private Light _windowLight;
+
         public string Id => _id;
         public float WorkLightIntensity => _workLightIntensity;
         public Vector2 WindowOrigin => _windowOrigin;
         public Transform CameraAnchor => _cameraAnchor;
         public Hotspot Window => _window;
         public Hotspot Story => _story;
+
+        /// <summary>A janela quebrada, como na visita e na medição (HTML: H.mode "visita" e "medir").</summary>
+        public void OpenWindow() => SetWindow(true);
+
+        /// <summary>O vão limpo, com o pano de obra atrás: nem as tábuas nem a claridade (HTML: H.mode "instal").</summary>
+        public void CoverWindow() => SetWindow(false);
+
+        private void SetWindow(bool broken)
+        {
+            if (_window != null) _window.gameObject.SetActive(broken);
+            if (_windowLight != null) _windowLight.enabled = broken;
+        }
     }
 }
