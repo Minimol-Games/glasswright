@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/House/MeasureCard.uss" />
+    <ui:VisualElement name="ficha" class="gw-ficha gw-ficha--oculta" picking-mode="Ignore">
+        <ui:Label name="ficha-titulo" class="gw-ficha__titulo" picking-mode="Ignore" />
+        <ui:VisualElement name="ficha-desenho" class="gw-ficha__desenho" picking-mode="Ignore">
+            <ui:VisualElement name="ficha-canvas" class="gw-ficha__canvas" picking-mode="Ignore">
+                <ui:Label name="ficha-nascente" class="gw-ficha__nascente" picking-mode="Ignore" />
+                <ui:Label name="ficha-cota-1" class="gw-ficha__cota" picking-mode="Ignore" />
+                <ui:Label name="ficha-cota-2" class="gw-ficha__cota" picking-mode="Ignore" />
+                <ui:Label name="ficha-cota-3" class="gw-ficha__cota" picking-mode="Ignore" />
+                <ui:Label name="ficha-cota-4" class="gw-ficha__cota" picking-mode="Ignore" />
+                <ui:Label name="ficha-precisao-1" class="gw-ficha__precisao" picking-mode="Ignore" />
+                <ui:Label name="ficha-precisao-2" class="gw-ficha__precisao" picking-mode="Ignore" />
+                <ui:Label name="ficha-precisao-3" class="gw-ficha__precisao" picking-mode="Ignore" />
+                <ui:Label name="ficha-precisao-4" class="gw-ficha__precisao" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="ficha-soma-linha" class="gw-ficha__soma" picking-mode="Ignore">
+            <ui:Label name="ficha-soma" class="gw-ficha__soma-texto" picking-mode="Ignore" />
+            <ui:Label name="ficha-arco" class="gw-ficha__arco" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="ficha-rodape" class="gw-ficha__rodape" picking-mode="Ignore" />
+        <ui:Label name="ficha-selo" class="gw-ficha__selo" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

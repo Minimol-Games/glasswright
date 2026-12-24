@@ -35,6 +35,15 @@ namespace Glasswright.Core.Windows
             return list;
         }
 
+        /// <summary>O raio do arco em cm, como a ficha o escreve; 0 sem arco (HTML: NV.arcoNome).</summary>
+        public static int ArchRadius(WindowShape shape)
+        {
+            if (shape.SpringY <= 0) return 0;
+            if (shape.Shape == "lanceta") return Of(shape)[3].Real;
+            double w = WindowSize.Of(shape).Width, f = JsRound(shape.SpringY * 0.15);
+            return JsRound((w * w / 4 + f * f) / (2 * f));
+        }
+
         private static int JsRound(double x) => (int)math.floor(x + 0.5);
     }
 }

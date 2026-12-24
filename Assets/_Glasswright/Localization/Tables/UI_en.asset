@@ -4039,6 +4039,46 @@ MonoBehaviour:
     m_Localized: the chalk lies on the stone
     m_Metadata:
       m_Items: []
+  - m_Id: 7998308848926720
+    m_Localized: '{0} + {1} = {2} high'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670400
+    m_Localized: "{0} Keep the card \xB7 it goes to the notebook and the workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670401
+    m_Localized: No hurry. You can check it again.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670402
+    m_Localized: "{0} \xB7 exact measurement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670403
+    m_Localized: "{0} \xB7 good measurement"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670404
+    m_Localized: good measurement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670405
+    m_Localized: round arch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670406
+    m_Localized: "segmental arch \xB7 radius {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670407
+    m_Localized: "pointed arch \xB7 radius {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670408
+    m_Localized: "WINDOW \xB7 {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

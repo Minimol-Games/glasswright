@@ -318,6 +318,56 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsFalse(lens.Shown);
         }
 
+        private void ReadAt(double centimeters)
+        {
+            // Solta pela sessão, com o aviso da casa, sem depender do pixel do mouse.
+            var m = _boot.Measuring;
+            m.Attach();
+            m.Pull(m.PositionOf(centimeters));
+            _boot.OnMeasureReleased(m.Release(500, false));
+        }
+
+        [UnityTest]
+        public IEnumerator Card_FillsInAsYouMeasure_WithTheSeals()
+        {
+            yield return Open();
+            var card = Object.FindAnyObjectByType<MeasureCardView>();
+            Assert.IsTrue(card.Shown);
+            Assert.AreEqual("JANELA · PADARIA DA LUCY", card.TitleText);
+            Assert.AreEqual("?", card.ValueText(0));
+            Assert.AreEqual("Sem pressa. Dá para conferir de novo.", card.FooterText, "b01fc4e7");
+
+            ReadAt(89.2);
+            Assert.AreEqual("89,2", card.ValueText(0), "HTML: o número lido entra a lápis");
+            Assert.AreEqual("", card.SealText);
+            yield return new WaitForSecondsRealtime(0.7f);
+            Assert.AreEqual("90 cm", card.ValueText(0), "e o certo a tinta por cima");
+            Assert.AreEqual("±1%", card.PrecisionText(0));
+            Assert.AreEqual("±1% · BOA MEDIDA", card.SealText, "4ff4254e");
+
+            ReadAt(72);
+            Assert.AreEqual("72 cm", card.ValueText(1));
+            Assert.AreEqual("· ±0,5%", card.PrecisionText(1));
+            Assert.AreEqual("±0,5% · MEDIDA JUSTA", card.SealText, "632108e0");
+            Assert.AreEqual("", card.SumText, "sem arco não há soma");
+            StringAssert.EndsWith("Guardar a ficha · vai para o caderno e para a oficina", card.FooterText);
+            _boot.MeasureView.KeepSpot.Activate();
+            yield return null;
+            yield return null;
+            Assert.IsFalse(card.Shown);
+        }
+
+        [UnityTest]
+        public IEnumerator Card_PointedArch_AddsUpTheHeight_AndNamesTheArch()
+        {
+            yield return Open("E05");
+            var card = Object.FindAnyObjectByType<MeasureCardView>();
+            var dims = _boot.Measuring.Dimensions;
+            foreach (var d in dims) ReadAt(d.Real);
+            Assert.AreEqual($"{dims[1].Real} + {dims[2].Real} = {dims[1].Real + dims[2].Real} de altura|ogiva · raio 57", card.SumText);
+            Assert.AreEqual("±1 CM · MEDIDA JUSTA", card.SealText, "o compasso lê em cm");
+        }
+
         [UnityTest]
         public IEnumerator Back_GoesToTheVisit_AndTheTapeLeavesTheWindow()
         {
