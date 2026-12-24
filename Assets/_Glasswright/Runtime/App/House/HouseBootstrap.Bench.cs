@@ -32,6 +32,12 @@ namespace Glasswright.App.House
         [Tooltip("\"1 painel\" e \"{0} painéis\" (HTML: NV.painelTxt, 2887b95f).")]
         [SerializeField] private LocalizedString[] _panelCount = new LocalizedString[2];
 
+        [Tooltip("A confirmação do Recomeçar vitral: a pergunta, o Recomeçar e o Cancelar (HTML: #gwPauseConf).")]
+        [SerializeField] private LocalizedString[] _pauseRestart = new LocalizedString[3];
+
+        [Tooltip("As peças da linha da pausa na bancada, \"{0} de {1}\" (HTML: B-17, bc.done de bc.n).")]
+        [SerializeField] private LocalizedString _benchPieces;
+
         private IDisposable _benchLayer;
         private Scene _benchSceneLoaded;
         private bool _benchOpening;
@@ -154,6 +160,34 @@ namespace Glasswright.App.House
         internal string PanelCountText(int n) =>
             n > 1 ? Format(_panelCount[1], n) : Text(_panelCount[0]);
 
+        /// <summary>
+        /// Recomeça o vitral da mesa aberta: a sementeMesa é sorteada de novo, a sujeira limpa continua limpa e a mesa
+        /// abre do zero (HTML: GW.benchRestart → inst.recomecar → za: F.sementeMesa = e5(), L.ir("T06", { enc, novo,
+        /// sujeiraMantida })).
+        /// </summary>
+        internal void RestartBench()
+        {
+            if (!BenchOpen || Bench == null) return;
+            var id = BenchOrder;
+            var kept = Bench.Table?.CurrentDirt();
+            BenchOpeningFlow.Restart(State, id);
+            var o = BenchOpeningFlow.Open(State, _content, id, null, kept);
+            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
+                State.BenchOrders[id]);
+        }
+
+        // HTML: B-17, na bancada a linha de estado mostra o título da encomenda, as peças encaixadas e a data curta.
+        private string BenchPauseMeta()
+        {
+            var title = OrderTitle(BenchOrder);
+            if (string.IsNullOrEmpty(title)) return null;
+            var table = Bench != null ? Bench.Table : null;
+            var done = 0;
+            if (table != null) foreach (var p in table.Pieces) if (p.Placed) done++;
+            var pieces = table != null ? " \u00B7 " + Format(_benchPieces, done, table.Pieces.Count) : "";
+            return title + pieces + " <color=#9A7432><b>\u00B7</b></color> " + ShortDate(State.Day);
+        }
+
         // HTML: GW.benchPause, Esc (ou Start) na bancada abre a pausa da casa com o "Levantar da mesa".
         private void UpdateBench()
         {
@@ -166,6 +200,8 @@ namespace Glasswright.App.House
         {
             if (_pauseLayer != null) return;
             _pause.SetTexts(Text(_pauseTitle), Array.ConvertAll(_pauseButtons, Text), Text(_pauseSafe), Text(_pauseHelp));
+            if (_pauseRestart.Length >= 3)
+                _pause.SetRestartTexts(Text(_pauseRestart[0]), Text(_pauseRestart[1]), Text(_pauseRestart[2]));
             _pauseLayer = Owner.Open(InputLayer.Pause);
             _pause.Closed += OnPauseClosed;
             _pause.Show(PauseMetaText(), OnPauseChoice, true);

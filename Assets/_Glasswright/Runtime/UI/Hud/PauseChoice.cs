@@ -14,5 +14,8 @@ namespace Glasswright.UI.Hud
 
         /// <summary>"Levantar da mesa", só na bancada (data-p="levantar").</summary>
         LeaveTable,
+
+        /// <summary>"Recomeçar vitral" confirmado, só na bancada (data-p="rec-sim").</summary>
+        Restart,
     }
 }

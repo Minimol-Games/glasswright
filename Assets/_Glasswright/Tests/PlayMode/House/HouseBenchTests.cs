@@ -130,5 +130,57 @@ namespace Glasswright.PlayMode.Tests.House
             for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
             Assert.IsFalse(SceneManager.GetSceneByName("Bench").isLoaded);
         }
+
+        [UnityTest]
+        public IEnumerator BenchPause_RestartsTheWindow_AfterConfirming()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var table = _boot.Bench.Table;
+            var seed = s.BenchOrders["E01"].TableSeed;
+
+            yield return Tap(_keyboard.escapeKey);
+            var pause = _boot.Pause;
+            Assert.IsTrue(pause.ButtonShown(5), "HTML: .gwB na bancada");
+            Assert.AreEqual("Recomeçar vitral", pause.ButtonText(5));
+            StringAssert.Contains(" de " + table.Pieces.Count, pause.MetaText, "HTML: B-17, bc.done de bc.n");
+
+            pause.Press(5);
+            Assert.IsTrue(pause.ConfirmShown, "HTML: #gwPause.conf");
+            Assert.AreEqual("Recomeçar o vitral? As peças voltam para a bandeja e a montagem começa do zero.",
+                pause.ConfirmText);
+            Assert.AreEqual("Cancelar", pause.ConfirmButtonText(1));
+            pause.PressConfirm(false);
+            Assert.IsFalse(pause.ConfirmShown, "rec-nao");
+            Assert.IsTrue(pause.Shown);
+
+            pause.Press(5);
+            pause.PressConfirm(true);
+            Assert.IsFalse(pause.Shown);
+            Assert.IsTrue(_boot.BenchOpen, "recomeçar não sai da mesa");
+            Assert.AreNotSame(table, _boot.Bench.Table, "a mesa abre do zero");
+            Assert.AreNotEqual(seed, s.BenchOrders["E01"].TableSeed, "HTML: F.sementeMesa = e5()");
+        }
+
+        [UnityTest]
+        public IEnumerator HousePause_HidesTheBenchButtons()
+        {
+            yield return LoadScene();
+            yield return Tap(_keyboard.escapeKey);
+            Assert.IsTrue(_boot.Pause.Shown);
+            Assert.IsFalse(_boot.Pause.ButtonShown(5));
+            Assert.IsFalse(_boot.Pause.ButtonShown(4));
+        }
     }
 }

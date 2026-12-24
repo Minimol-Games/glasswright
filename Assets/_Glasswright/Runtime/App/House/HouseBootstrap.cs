@@ -733,6 +733,7 @@ namespace Glasswright.App.House
         // pelo "·" latão-escuro do .meta>span+span:before.
         internal string PauseMetaText()
         {
+            if (BenchOpen && BenchPauseMeta() is { } bench) return bench;
             const string dot = " <color=#9A7432><b>\u00B7</b></color> ";
             var parts = new List<string> { Format(_pauseMeta[0], State.Coins) };
             if (State.GlassMode != GlassMode.Relax && _titleNames.Length > 0)
@@ -750,6 +751,9 @@ namespace Glasswright.App.House
             {
                 case PauseChoice.Notebook:
                     GoToTheNotebook(); // HTML: St.go("caderno")
+                    break;
+                case PauseChoice.Restart:
+                    RestartBench(); // HTML: rec-sim → GW.benchRestart
                     break;
                 case PauseChoice.LeaveTable:
                     CloseBench(); // HTML: GW.closeBench(!1)
