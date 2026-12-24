@@ -3471,6 +3471,26 @@ MonoBehaviour:
     m_Key: 2887b95f
     m_Metadata:
       m_Items: []
+  - m_Id: 7692430539128832
+    m_Key: pause.restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810496
+    m_Key: pause.restart.question
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810497
+    m_Key: pause.restart.yes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810498
+    m_Key: pause.restart.no
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810499
+    m_Key: pause.bench.pieces
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

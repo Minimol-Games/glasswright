@@ -120,3 +120,33 @@
 .gw-pausa__ajuda--on {
     display: flex;
 }
+
+/* HTML: #gwPause .gwConf com o tema de papel (borda #C9B386, fundo rgba(255,248,226,.6), texto em tinta); só com
+   #gwPause.conf, que esconde os botões da caixa. */
+.gw-pausa__conf {
+    display: none;
+    margin-top: 10px;
+    padding: 13px 16px;
+    border-width: 1px;
+    border-color: rgb(201, 179, 134);
+    border-radius: 10px;
+    background-color: rgba(255, 248, 226, 0.6);
+}
+
+.gw-pausa__conf-texto {
+    margin: 0 0 8px 0;
+    color: var(--gw-tinta);
+    white-space: normal;
+    max-width: 480px;
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-pausa--conf .gw-pausa__conf {
+    display: flex;
+}
+
+.gw-pausa--conf > .gw-pausa__botao {
+    display: none;
+}
+

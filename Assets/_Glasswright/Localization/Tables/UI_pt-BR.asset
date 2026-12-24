@@ -3493,6 +3493,26 @@ MonoBehaviour:
     m_Localized: "{0} pain\xE9is"
     m_Metadata:
       m_Items: []
+  - m_Id: 7692430539128832
+    m_Localized: "Recome\xE7ar vitral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810496
+    m_Localized: "Recome\xE7ar o vitral? As pe\xE7as voltam para a bandeja e a montagem come\xE7a do zero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810497
+    m_Localized: "Recome\xE7ar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810498
+    m_Localized: Cancelar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810499
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

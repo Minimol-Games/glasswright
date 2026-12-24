@@ -3493,6 +3493,26 @@ MonoBehaviour:
     m_Localized: '{0} panels'
     m_Metadata:
       m_Items: []
+  - m_Id: 7692430539128832
+    m_Localized: Restart window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810496
+    m_Localized: Restart the window? The pieces go back to the tray and the assembly starts from scratch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810497
+    m_Localized: Restart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810498
+    m_Localized: Cancel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7692430920810499
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
