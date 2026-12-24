@@ -42,6 +42,21 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(StationVerb.Own, For(new GameState { ActiveBoard = new GalleryBoard() }, RoomIds.Workshop, "mesa"));
         }
 
+        [Test]
+        public void For_YardCrate_FollowsTheExpedition()
+        {
+            // HTML: ln("expedicao") "Embalar tudo de uma vez" (step 0) e hLoad, com o verbo pela carta (de.kind).
+            var s = new GameState { CurrentOrder = "E01", Panels = PanelsLocation.Yard };
+            Assert.AreEqual(StationVerb.PackEverything, For(s, RoomIds.Yard, "caixote"));
+            s.Panels = PanelsLocation.Crate;
+            Assert.AreEqual(StationVerb.LoadTheCart, For(s, RoomIds.Yard, "caixote"));
+            s.CurrentOrder = "E03";
+            Assert.AreEqual(StationVerb.SendWithTobin, For(s, RoomIds.Yard, "caixote"), "encomenda por carta");
+            s.Panels = PanelsLocation.Cart;
+            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "caixote"), "o caixote já saiu do chão");
+            Assert.AreEqual(StationVerb.Own, For(new GameState { Panels = PanelsLocation.Yard }, RoomIds.Yard, "caixote"), "sem encomenda");
+        }
+
         [TestCase(RoomIds.Workshop, "vidros")]
         [TestCase(RoomIds.Shop, "lata")]
         public void For_OtherStations_KeepTheirOwnVerb(string room, string station)
