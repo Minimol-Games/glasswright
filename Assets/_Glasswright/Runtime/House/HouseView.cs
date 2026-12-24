@@ -157,7 +157,14 @@ namespace Glasswright.House
             Zoomed = null;
             ShowMarker(null);
             SetScreen(screen);
-            CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
+            if (screen.FieldOfView > 0)
+            {
+                // HTML: a visita usa a câmera em perspectiva do cômodo do cliente (H.CAM.front).
+                _camera.transform.SetPositionAndRotation(screen.CameraAnchor.position, screen.CameraAnchor.rotation);
+                _camera.orthographic = false;
+                _camera.fieldOfView = screen.FieldOfView;
+            }
+            else CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
             screen.ApplyAmbient();
             return screen;
         }

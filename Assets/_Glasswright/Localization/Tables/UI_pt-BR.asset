@@ -3775,6 +3775,62 @@ MonoBehaviour:
     m_Localized: "visita e medi\xE7\xE3o"
     m_Metadata:
       m_Items: []
+  - m_Id: 7758318168604672
+    m_Localized: "\u201CQue bom que voc\xEA veio! O vento de ontem levou a minha janela, e agora a farinha voa pela cozinha inteira.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602816
+    m_Localized: "\u201CE de manh\xE3 a luz entra sem cor nenhuma, branca de farinha. Cozinha de padaria precisa de cor, n\xE3o acha?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602817
+    m_Localized: "\u201CPode medir \xE0 vontade, a cozinha \xE9 sua. A chaleira j\xE1 est\xE1 no fogo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602818
+    m_Localized: "\u201CEntre, por favor, e n\xE3o repare na bagun\xE7a. Foi a bola do Davy. Ele j\xE1 pediu desculpas, e por escrito, que eu fiz quest\xE3o.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602819
+    m_Localized: "\u201CEu guardei os vidros que sobraram, mas a tinta pegou em tudo. Ser\xE1 que d\xE1 para salvar algum?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602820
+    m_Localized: "\u201CA Lucy, da padaria, anda dizendo para todo mundo que voc\xEA faz milagre com vidro.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602821
+    m_Localized: "\u201CQue bom que voc\xEA veio. Desde o inverno, a nossa capela reza no escuro.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602822
+    m_Localized: "\u201CA cidade juntou o que p\xF4de para pagar. Cada fam\xEDlia deu um pouco, at\xE9 as que n\xE3o aparecem aos domingos.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602823
+    m_Localized: "\u201CSe a luz voltasse antes da festa da colheita, n\xF3s j\xE1 fic\xE1vamos contentes. Eu, mais que todos.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602824
+    m_Localized: '{0} contou o que quer. Falta medir.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602825
+    m_Localized: Medir a janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602826
+    m_Localized: Clique na janela para tirar as medidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602827
+    m_Localized: Olhar o gato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602828
+    m_Localized: "\u201CO gato tamb\xE9m sente falta do sol, coitado. Agora ele dorme de cara para a janela, esperando.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

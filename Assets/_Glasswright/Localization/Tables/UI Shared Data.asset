@@ -3751,6 +3751,62 @@ MonoBehaviour:
     m_Key: map.tag.visit
     m_Metadata:
       m_Items: []
+  - m_Id: 7758318168604672
+    m_Key: visit.line.E01.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602816
+    m_Key: visit.line.E01.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602817
+    m_Key: visit.line.E01.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602818
+    m_Key: visit.line.E02.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602819
+    m_Key: visit.line.E02.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602820
+    m_Key: visit.line.E02.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602821
+    m_Key: visit.line.E05.0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602822
+    m_Key: visit.line.E05.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602823
+    m_Key: visit.line.E05.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602824
+    m_Key: visit.quick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602825
+    m_Key: visit.measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602826
+    m_Key: visit.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602827
+    m_Key: visit.story.verb.cozinha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602828
+    m_Key: visit.story.cozinha
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

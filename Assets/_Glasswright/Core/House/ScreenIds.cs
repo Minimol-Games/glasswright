@@ -11,5 +11,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Mapa de Merrowby (V22), aberto pela porta da rua e pelo portão do pátio.</summary>
         public const string Map = "mapa";
+
+        /// <summary>Visita ao cliente (V04), aberta pelo alfinete do cliente no mapa.</summary>
+        public const string Visit = "visita";
     }
 }

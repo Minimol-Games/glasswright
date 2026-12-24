@@ -3775,6 +3775,62 @@ MonoBehaviour:
     m_Localized: visit and measuring
     m_Metadata:
       m_Items: []
+  - m_Id: 7758318168604672
+    m_Localized: "\u201CI\u2019m so glad you came! Yesterday\u2019s wind took my window, and now the flour flies all over the kitchen.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602816
+    m_Localized: "\u201CAnd in the morning the light comes in with no colour at all, white as flour. A bakery kitchen needs colour, don\u2019t you think?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602817
+    m_Localized: "\u201CMeasure all you like, make yourself at home. The kettle\u2019s already on.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602818
+    m_Localized: "\u201CCome in, please, and excuse the mess. It was Davy\u2019s ball. He\u2019s already apologised, in writing, I made sure of it.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602819
+    m_Localized: "\u201CI kept the pieces of glass that were left, but the paint got on everything. Can any of it be saved?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602820
+    m_Localized: "\u201CLucy, from the bakery, is telling everyone you work miracles with glass.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602821
+    m_Localized: "\u201CI\u2019m glad you came. Since winter, our chapel has been praying in the dark.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602822
+    m_Localized: "\u201CThe town put together what it could to pay. Every family gave a little, even the ones who don\u2019t come on Sundays.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602823
+    m_Localized: "\u201CIf the light came back before the harvest festival, we\u2019d be happy. Me most of all.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602824
+    m_Localized: '{0} told you what they want. Still to measure.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602825
+    m_Localized: Measure the window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602826
+    m_Localized: Click the window to take the measurements
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602827
+    m_Localized: Look at the cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7758319053602828
+    m_Localized: "\u201CThe cat misses the sun too, poor thing. Now he sleeps facing the window, waiting.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

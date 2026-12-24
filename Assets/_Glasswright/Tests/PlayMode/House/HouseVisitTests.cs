@@ -1,0 +1,116 @@
+using System.Collections;
+using Glasswright.App.House;
+using Glasswright.Core.Flow;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Glasswright.PlayMode.Tests.House
+{
+    /// <summary>
+    /// C08 · a visita ao cliente: o alfinete da Lucy no mapa abre a cozinha, as três falas passam uma por clique e
+    /// depois a janela e o gato respondem; Esc volta ao mapa (HTML: ln("visita"), backTo "mapa").
+    /// </summary>
+    public sealed class HouseVisitTests : InputTestFixture
+    {
+        private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
+
+        private HouseBootstrap _boot;
+        private double _clock;
+
+        public override void Setup()
+        {
+            base.Setup();
+            InputSystem.AddDevice<Keyboard>();
+            InputSystem.AddDevice<Mouse>();
+        }
+
+        private IEnumerator LoadScene()
+        {
+#if UNITY_EDITOR
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            _boot = Object.FindAnyObjectByType<HouseBootstrap>();
+            Assert.IsNotNull(_boot, "cena da casa sem o bootstrap");
+            _clock = Time.realtimeSinceStartupAsDouble;
+            yield return null;
+        }
+
+        private string Caption => _boot.Reading.Active?.Body.GetLocalizedString();
+
+        // O clique que fecha a fala (o 1º completa a digitação, se houver).
+        private void Next()
+        {
+            var before = _boot.Reading.Active;
+            for (var i = 0; i < 3 && _boot.Reading.Active == before; i++)
+                _boot.Reading.Advance(_clock += 5);
+        }
+
+        private IEnumerator OpenLucysVisit()
+        {
+            yield return LoadScene();
+            yield return OpenLucysVisitKeepingOptions();
+        }
+
+        [UnityTest]
+        public IEnumerator LucysPin_OpensTheKitchen_AndTheLinesComeOneByOne()
+        {
+            yield return OpenLucysVisit();
+            Assert.AreEqual(ScreenIds.Visit, _boot.Navigation.Screen, "HTML: rt E01 → St.go(\"visita\")");
+            Assert.AreEqual("cozinha", _boot.VisitRoom.Id, "HTML: NV.cidade.E01");
+            StringAssert.StartsWith("“Que bom que você veio!", Caption, "HTML: VIS.E01.ante[0] (8ae1924f)");
+            Assert.IsFalse(_boot.Visit.CanMeasure, "a janela só depois da última fala");
+            Next();
+            StringAssert.StartsWith("“E de manhã a luz entra sem cor", Caption, "833e101c");
+            Next();
+            StringAssert.StartsWith("“Pode medir à vontade", Caption, "6ff9e240");
+            Next();
+            Assert.IsTrue(_boot.Visit.CanMeasure, "HTML: n.GWfim");
+            Assert.AreSame(_boot.VisitRoom.Window, _boot.Input.Focused, "a janela em foco");
+            Assert.AreEqual("Medir a janela", _boot.VisitRoom.Window.Verb.GetLocalizedString(), "c59fce9c");
+            Assert.AreEqual("Olhar o gato", _boot.VisitRoom.Story.Verb.GetLocalizedString(), "e47ccb38");
+            _boot.VisitRoom.Story.Activate();
+            yield return null;
+            StringAssert.StartsWith("“O gato também sente falta do sol", Caption, "HTML: H.storyLine (dc4c6718)");
+        }
+
+        [UnityTest]
+        public IEnumerator TheHouseTalks_OneSummaryLine_ThenBackToTheMap()
+        {
+            yield return LoadScene();
+            _boot.State.Options[CraftFlow.OptionId(CraftStage.Visit)] = "automatica";
+            yield return OpenLucysVisitKeepingOptions();
+            Assert.AreEqual("Lucy contou o que quer. Falta medir.", Caption, "HTML: NV.etapaLinha(\"vis\") (cfe4bbec)");
+            Next();
+            Assert.IsTrue(_boot.Visit.CanMeasure);
+            _boot.GoBack();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: backTo \"mapa\"");
+        }
+
+        // Sem recarregar a cena, para a opção de Ofício ficar.
+        private IEnumerator OpenLucysVisitKeepingOptions()
+        {
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = "E01";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Accepted;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            _boot.MapView.Pin("E01").Hotspot.Activate();
+            yield return null;
+        }
+    }
+}

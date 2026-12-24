@@ -174,7 +174,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4040949372178692275, guid: 694e3d6d13b442f42a47106cb4526c18, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 929306934}
   m_SourcePrefab: {fileID: 100100000, guid: 694e3d6d13b442f42a47106cb4526c18, type: 3}
 --- !u!114 &929306932 stripped
 MonoBehaviour:
@@ -187,6 +190,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70772d575f41835449864b6f2b235aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.Room
+--- !u!1 &929306933 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4040949372178692275, guid: 694e3d6d13b442f42a47106cb4526c18, type: 3}
+  m_PrefabInstance: {fileID: 929306931}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &929306934
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929306933}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1001049250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -242,7 +279,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1437491578850663139, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1001049259}
+    - targetCorrespondingSourceObject: {fileID: 3085622533597118511, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1001049258}
+    - targetCorrespondingSourceObject: {fileID: 63287134673950461, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1001049257}
+    - targetCorrespondingSourceObject: {fileID: 1072339769155618249, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1001049256}
   m_SourcePrefab: {fileID: 100100000, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
 --- !u!114 &1001049251 stripped
 MonoBehaviour:
@@ -255,6 +304,142 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70772d575f41835449864b6f2b235aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.Room
+--- !u!1 &1001049252 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1072339769155618249, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+  m_PrefabInstance: {fileID: 1001049250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1001049253 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 63287134673950461, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+  m_PrefabInstance: {fileID: 1001049250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1001049254 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3085622533597118511, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+  m_PrefabInstance: {fileID: 1001049250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1001049255 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1437491578850663139, guid: c0c5afd2eaaad764dbd29fb5066724d7, type: 3}
+  m_PrefabInstance: {fileID: 1001049250}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1001049256
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001049252}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!114 &1001049257
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001049253}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!114 &1001049258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001049254}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!114 &1001049259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1001049255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1322658083
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -310,7 +495,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4694635515445126503, guid: 0ad28b599ab20c240824821923bf8fd2, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1322658086}
   m_SourcePrefab: {fileID: 100100000, guid: 0ad28b599ab20c240824821923bf8fd2, type: 3}
 --- !u!114 &1322658084 stripped
 MonoBehaviour:
@@ -323,6 +511,40 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
+--- !u!1 &1322658085 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4694635515445126503, guid: 0ad28b599ab20c240824821923bf8fd2, type: 3}
+  m_PrefabInstance: {fileID: 1322658083}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1322658086
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1322658085}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1001 &1378243396
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -357,7 +579,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: _screens.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: '_rooms.Array.data[0]'
@@ -379,6 +601,10 @@ PrefabInstance:
       propertyPath: '_screens.Array.data[1]'
       value: 
       objectReference: {fileID: 1322658084}
+    - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+      propertyPath: '_screens.Array.data[2]'
+      value: 
+      objectReference: {fileID: 2087823480}
     - target: {fileID: 8057415584524234089, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -532,6 +758,74 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 942dd2c398ffd6d48baac3a457bfa959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.House.PostcardPaperView
+--- !u!1001 &2087823479
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 268423641704787166, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_Name
+      value: Screen_Visit
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+--- !u!114 &2087823480 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9073474161516650578, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+  m_PrefabInstance: {fileID: 2087823479}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
 --- !u!1001 &2090021253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -587,7 +881,16 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2898578288846104582, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090021260}
+    - targetCorrespondingSourceObject: {fileID: 9018234317324188784, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090021259}
+    - targetCorrespondingSourceObject: {fileID: 3396003298116528655, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2090021258}
   m_SourcePrefab: {fileID: 100100000, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
 --- !u!114 &2090021254 stripped
 MonoBehaviour:
@@ -600,6 +903,108 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70772d575f41835449864b6f2b235aec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.Room
+--- !u!1 &2090021255 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3396003298116528655, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+  m_PrefabInstance: {fileID: 2090021253}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2090021256 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9018234317324188784, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+  m_PrefabInstance: {fileID: 2090021253}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2090021257 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2898578288846104582, guid: 61e7c1fec9ab8134cb66930461f8219b, type: 3}
+  m_PrefabInstance: {fileID: 2090021253}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2090021258
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090021255}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!114 &2090021259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090021256}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
+--- !u!114 &2090021260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090021257}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -610,3 +1015,4 @@ SceneRoots:
   - {fileID: 1378243396}
   - {fileID: 1644668006}
   - {fileID: 1322658083}
+  - {fileID: 2087823479}
