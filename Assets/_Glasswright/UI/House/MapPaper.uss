@@ -132,3 +132,14 @@
     font-size: 21px;
     color: rgb(90, 70, 48);
 }
+
+/* HTML: T("GLASS CO.", 0, −68, 11, #F6EFDC) no letreiro da Glass Co., 700 11 px × 1,32, centrado. */
+.gw-mapa-glassco {
+    left: 1025.8px;
+    top: 164.6px;
+    width: 158.4px;
+    font-size: 14.5px;
+    color: rgb(246, 239, 220);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    -unity-text-align: upper-center;
+}

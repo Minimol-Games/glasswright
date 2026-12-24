@@ -3739,6 +3739,10 @@ MonoBehaviour:
     m_Localized: "to Saltmere, 6 miles \u2192"
     m_Metadata:
       m_Items: []
+  - m_Id: 7744819132530688
+    m_Localized: GLASS CO.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

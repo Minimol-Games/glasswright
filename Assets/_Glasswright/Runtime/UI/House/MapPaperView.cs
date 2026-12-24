@@ -159,6 +159,9 @@ namespace Glasswright.UI.House
             Circle(p, sq, 36, StreetFill, StreetEdge, 3);
             Circle(p, sq, 14, Water, Ink, 2);
             Circle(p, sq, 4, Ink, Color.clear, 0);
+            // Casas-chave (HTML: GWcasa ao lado de cada alfinete).
+            foreach (var k in TownMapPlan.KeyHouseSites)
+                MapKeyHouseArt.Draw(p, k.Kind, new Vector2((float)k.X, (float)k.Y), (float)TownMapPlan.KeyHouseScale);
             // Rosa dos ventos e escala.
             var rose = new Vector2(e - 110, 104);
             p.BeginPath();
