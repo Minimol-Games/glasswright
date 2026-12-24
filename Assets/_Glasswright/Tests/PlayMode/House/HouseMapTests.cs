@@ -65,6 +65,11 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(map.Pin("E01").Lit, "halo do destino pendente");
             Assert.IsFalse(map.Pin("E02").gameObject.activeSelf, "sem carta aceita, sem alfinete");
             Assert.AreEqual("Ir à Padaria da Lucy", map.Pin("E01").Hotspot.Verb.GetLocalizedString());
+            var paper = map.GetComponentInChildren<Glasswright.UI.House.MapPaperView>();
+            Assert.IsNotNull(paper.Texture, "HTML: ft(1500, 920, cw) na folha do mapa");
+            Assert.AreEqual(1500, paper.Texture.width);
+            Assert.AreEqual("Rua do Cais", paper.LabelText("mapa-rua-cais"), "HTML: 932bf596");
+            Assert.AreEqual("planta da cidade · 1907", paper.LabelText("mapa-subtitulo"), "HTML: 5536525c");
 
             _boot.TapMapPin("forn");
             yield return null;

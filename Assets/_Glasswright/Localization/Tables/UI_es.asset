@@ -3689,6 +3689,54 @@ MonoBehaviour:
     m_Localized: "La Glass Co. solo abre la cuenta del taller despu\xE9s de la primera entrega. Primero, la ventana de Lucy."
     m_Metadata:
       m_Items: []
+  - m_Id: 7739333658181632
+    m_Localized: "o p\xEDer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079168
+    m_Localized: C a n a l   d e   M e r r o w
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079169
+    m_Localized: Calle del Muelle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079170
+    m_Localized: Calle Alta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079171
+    m_Localized: Plaza del Mercado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079172
+    m_Localized: Calle de los Vidrieros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335059079173
+    m_Localized: "Callej\xF3n del Horno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273472
+    m_Localized: MERROWBY-ON-SEA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273473
+    m_Localized: "plano de la ciudad \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273474
+    m_Localized: N
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273475
+    m_Localized: 400 jardas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7739335063273476
+    m_Localized: "a Saltmere, 6 millas \u2192"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

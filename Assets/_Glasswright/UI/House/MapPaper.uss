@@ -1,0 +1,134 @@
+/* C12 · a planta de Merrowby no canvas de 1500 × 920 (HTML: cw). Georgia → Cormorant Garamond, como no resto do
+   porte. O desenho (papel, canal, casas, ruas, rosa dos ventos, moldura) é do MapPaperView; aqui só os textos, com o
+   topo do rótulo posto a ~0,8 corpo acima da linha de base do fillText. */
+.gw-mapa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1500px;
+    height: 920px;
+    background-color: rgb(236, 220, 182);
+}
+
+.gw-mapa-desenho {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-mapa-texto {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    -unity-font-definition: initial;
+    white-space: nowrap;
+}
+
+/* HTML: italic 22px, #6f8f8a, fillText("o píer", i(.23), s(.42)). */
+.gw-mapa-pier {
+    left: 980px;
+    top: 862px;
+    font-size: 22px;
+    color: rgb(111, 143, 138);
+}
+
+/* HTML: italic 30px, fillText("C a n a l …", i(−.42), s(.41)). */
+.gw-mapa-canal {
+    left: 330px;
+    top: 846px;
+    font-size: 30px;
+    color: rgb(111, 143, 138);
+}
+
+/* HTML: nomes de rua em #5A4630 22px com halo de papel (strokeText 5 px #ECDCB6); o contorno e a sombra do UI Toolkit lavam a letra fina, então o halo fica de fora. */
+.gw-mapa-rua {
+    font-size: 22px;
+    color: rgb(90, 70, 48);
+}
+
+/* i(−.28), s(.2) − 16 */
+.gw-mapa-rua--cais {
+    left: 470px;
+    top: 626px;
+}
+
+/* i(−.68), s(−.07) − 16 */
+.gw-mapa-rua--alta {
+    left: 70px;
+    top: 356px;
+}
+
+/* i(.2) − 66, s(−.1) − 46 */
+.gw-mapa-rua--mercado {
+    left: 884px;
+    top: 296px;
+}
+
+/* i(.26), s(−.34) − 16 */
+.gw-mapa-rua--vidreiros {
+    left: 1010px;
+    top: 86px;
+}
+
+/* translate(i(−.4) − 14, s(.14)), rotate(−90°): o texto sobe a partir do ponto. */
+.gw-mapa-rua--forno {
+    left: 318px;
+    top: 600px;
+    transform-origin: left top;
+    rotate: -90deg;
+}
+
+/* HTML: fillRect(30, 28, 560, 90) rgba(236,220,182,.94). */
+.gw-mapa-titulo-caixa {
+    position: absolute;
+    left: 30px;
+    top: 28px;
+    width: 560px;
+    height: 90px;
+    background-color: rgba(236, 220, 182, 0.94);
+}
+
+/* HTML: bold 44px #3A2A1C em (46, 66). */
+.gw-mapa-titulo {
+    left: 46px;
+    top: 30px;
+    font-size: 44px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: italic 24px #5A4630 em (48, 98). */
+.gw-mapa-subtitulo {
+    left: 48px;
+    top: 78px;
+    font-size: 24px;
+    color: rgb(90, 70, 48);
+}
+
+/* HTML: bold 24px Ps em (h − 9, f − 68), h = e − 110, f = 104. */
+.gw-mapa-norte {
+    left: 1381px;
+    top: 16px;
+    font-size: 24px;
+    color: rgb(74, 68, 58);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: italic 20px Ps em (46, t − 26). */
+.gw-mapa-escala {
+    left: 46px;
+    top: 878px;
+    font-size: 20px;
+    color: rgb(74, 68, 58);
+}
+
+/* HTML: italic 21px #5A4630 em (i(.42), s(.2) + 40). */
+.gw-mapa-saltmere {
+    left: 1170px;
+    top: 683px;
+    font-size: 21px;
+    color: rgb(90, 70, 48);
+}
