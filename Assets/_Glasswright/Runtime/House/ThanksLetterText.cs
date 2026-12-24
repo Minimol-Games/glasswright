@@ -1,4 +1,5 @@
 using System;
+using Glasswright.Core.House;
 using UnityEngine;
 using UnityEngine.Localization;
 
@@ -20,5 +21,8 @@ namespace Glasswright.House
 
         [Tooltip("O tempo explicado (\"Escrito de manhã cedo, entregue em mãos.\").")]
         public LocalizedString Time;
+
+        [Tooltip("O papel da carta na parede de memórias (HTML: agradece[eid].papel).")]
+        public ThanksPaper Paper;
     }
 }

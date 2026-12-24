@@ -1,0 +1,157 @@
+using System.Collections.Generic;
+using Glasswright.Bench.Rendering;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Framework.Picking;
+using Glasswright.UI.House;
+using Unity.Mathematics;
+using UnityEngine;
+using UnityEngine.Experimental.Rendering;
+using UnityEngine.Localization;
+
+namespace Glasswright.App.House
+{
+    // C16 · a parede de memórias: as fotos sépia reabrem a janela em cor, e as cartas são relidas (HTML: ln("memorias")).
+    public sealed partial class HouseBootstrap
+    {
+        [Header("Parede de memórias (C16)")]
+        [Tooltip("aa94ae4e: \"Lembrar em cor\"")]
+        [SerializeField] private LocalizedString _memoryPhotoVerb;
+
+        [Tooltip("ce719c84: \"Ler a carta\"")]
+        [SerializeField] private LocalizedString _memoryLetterVerb;
+
+        [Tooltip("f8529e0d: \"Voltar às memórias\"")]
+        [SerializeField] private LocalizedString _memoryBackVerb;
+
+        [Tooltip("be4fed0a: \"{0} · abril de 1907\"")]
+        [SerializeField] private LocalizedString _memoryPhotoCaption;
+
+        [Tooltip("efc76b10: \"ainda por chegar\"")]
+        [SerializeField] private LocalizedString _memoryToCome;
+
+        [Tooltip("d1a201a6: \"{0} · ainda por chegar\"")]
+        [SerializeField] private LocalizedString _memoryPlaceToCome;
+
+        [Tooltip("be946fce: \"A foto é sépia · a lembrança tem cor\"")]
+        [SerializeField] private LocalizedString _memoryHint;
+
+        [Tooltip("9c24923b: \"Parede vazia, por enquanto · …\"")]
+        [SerializeField] private LocalizedString _memoryEmptyHint;
+
+        [Tooltip("A fala do cliente ao reabrir a janela (HTML: VIS[eid].mem).")]
+        [SerializeField] private VisitLines[] _memoryLines = new VisitLines[0];
+
+        [Tooltip("Passa a arte do vitral para sépia (HTML: o filter do memPhoto).")]
+        [SerializeField] private Material _sepiaPhoto;
+
+        // O lado maior da arte na foto, em pixels: a foto tem no máximo 187 × 157 px de janela, vista a 1,5×.
+        private const double PhotoArtSide = 512;
+
+        private readonly Dictionary<string, RenderTexture> _photoArt = new Dictionary<string, RenderTexture>();
+
+        // A encomenda da memória que a próxima instalação abre (HTML: St.go("instal", { memoria: true })).
+        private string _memoryOrder;
+
+        internal MemoryWallPaperView MemoryWallView { get; private set; }
+
+        // HTML: enter e n.refresh.
+        private void EnterMemories(MemoryWallPaperView view)
+        {
+            MemoryWallView = view;
+            var spots = _house.CurrentScreen.Hotspots;
+            var shown = new List<Hotspot>();
+            for (var k = 0; k < MemoryWall.SlotCount; k++)
+            {
+                var item = MemoryWall.ItemAt(State, k);
+                if (item == null)
+                {
+                    var expected = MemoryWall.ExpectedOrder(State, _content, k);
+                    view.ShowEmpty(k, expected != null ? Format(_memoryPlaceToCome, WallPlace(expected)) : Text(_memoryToCome));
+                    continue;
+                }
+                if (item.IsPhoto)
+                    view.ShowPhoto(k, VisitSession.RoomOf(item.OrderId), PhotoArt(item.OrderId), Format(_memoryPhotoCaption, WallPlace(item.OrderId)));
+                else
+                {
+                    var t = System.Array.Find(_thanksLetters, x => x.OrderId == item.OrderId);
+                    view.ShowLetter(k, PlaceOf(item.OrderId), Text(t.Body), Text(t.Signature), t.Paper);
+                }
+                spots[k].SetVerb(item.IsPhoto ? _memoryPhotoVerb : _memoryLetterVerb);
+                shown.Add(spots[k]);
+            }
+            _input.SetHotspots(shown);
+            var latest = MemoryWall.LatestSlot(State);
+            if (latest >= 0) _input.Focus(spots[latest]);
+            _captions.ShowScreenHint(Text(State.Wall.Count > 0 ? _memoryHint : _memoryEmptyHint));
+        }
+
+        // HTML: NV.lugar(eid), o nome do lugar na cidade ou a cidade da carta.
+        private string WallPlace(string orderId) => _content.IsCityOrder(orderId) ? PlaceName(orderId) : PlaceOf(orderId);
+
+        // HTML: o tap de cada vaga.
+        private void ActOnMemories(Hotspot h)
+        {
+            var spots = _house.CurrentScreen.Hotspots;
+            for (var k = 0; k < MemoryWall.SlotCount; k++)
+            {
+                if (spots[k] != h || MemoryWall.ItemAt(State, k) is not { } item) continue;
+                if (item.IsPhoto) OpenMemory(item.OrderId);
+                else
+                {
+                    var t = System.Array.Find(_thanksLetters, x => x.OrderId == item.OrderId);
+                    ShowPlain("<i>\u201C" + Text(t.Body) + "\u201D</i> \u2014 " + Text(t.Signature));
+                }
+                return;
+            }
+        }
+
+        // HTML: NV.memory(eid) → St.go("instal", { memoria: true }).
+        private void OpenMemory(string orderId)
+        {
+            _memoryOrder = orderId;
+            Navigation.OpenScreen(ScreenIds.Install, ScreenIds.Memories);
+        }
+
+        // HTML: enter da instalação com n.mem: os painéis no vão, a janela já acesa e a fala da lembrança.
+        private void ShowMemory()
+        {
+            for (var i = 0; i < Installing.PanelCount; i++) InstallView.Place(i);
+            LightTheWindow();
+            VisitRoom.ReactToTheLight();
+            _house.CutScreenPerspective(InstallView.RevealCamera, (float)InstallLayout.RevealFieldOfView);
+        }
+
+        // HTML: memPhoto, GW.art(v) com o filter de foto antiga.
+        private RenderTexture PhotoArt(string orderId)
+        {
+            if (_photoArt.TryGetValue(orderId, out var done)) return done;
+            if (_windowArtStyle == null || _sepiaPhoto == null) return null;
+            var glass = OrderGlass(orderId);
+            _installArtRenderer ??= new WindowArtRenderer(_windowArtStyle);
+            var art = _installArtRenderer.Render(glass, PhotoArtSide / math.max(glass.Width, glass.Height), true);
+            var photo = new RenderTexture(art.width, art.height, GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None)
+            {
+                name = "MemoryPhoto_" + orderId,
+                useMipMap = true,
+                autoGenerateMips = true,
+                filterMode = FilterMode.Trilinear,
+            };
+            Graphics.Blit(art, photo, _sepiaPhoto);
+            art.Release();
+            Destroy(art);
+            _photoArt[orderId] = photo;
+            return photo;
+        }
+
+        private void DisposeMemories()
+        {
+            foreach (var photo in _photoArt.Values)
+            {
+                photo.Release();
+                Destroy(photo);
+            }
+            _photoArt.Clear();
+        }
+    }
+}

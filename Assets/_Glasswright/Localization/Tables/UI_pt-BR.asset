@@ -4207,6 +4207,50 @@ MonoBehaviour:
     m_Localized: Hora do dia
     m_Metadata:
       m_Items: []
+  - m_Id: 8036011011375104
+    m_Localized: Lembrar em cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256128
+    m_Localized: Ler a carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256129
+    m_Localized: "Voltar \xE0s mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256130
+    m_Localized: "{0} \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256131
+    m_Localized: ainda por chegar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256132
+    m_Localized: "{0} \xB7 ainda por chegar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256133
+    m_Localized: "A foto \xE9 s\xE9pia \xB7 a lembran\xE7a tem cor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450432
+    m_Localized: "Parede vazia, por enquanto \xB7 cada janela entregue deixa uma lembran\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450433
+    m_Localized: "\u201CToda manh\xE3 ela acende o ch\xE3o da minha cozinha, e eu j\xE1 come\xE7o o dia sorrindo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450434
+    m_Localized: "\u201CAs crian\xE7as contam os passarinhos toda manh\xE3, antes mesmo do ch\xE1.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450435
+    m_Localized: "\u201CNo dia da festa, a luz chegou at\xE9 o altar, e ningu\xE9m quis ir embora.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

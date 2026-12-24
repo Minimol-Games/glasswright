@@ -1,0 +1,286 @@
+/* C16 · os papéis da parede de memórias: seis vagas de 520 × 420 (o canvas de cada uma no HTML, ft(520, 420)) numa
+   textura só de 3 × 2. HTML: memPhoto, memLetter e GWdashDraw. */
+.gw-memorias {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1560px;
+    height: 840px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.gw-memorias-vaga, .gw-memoria {
+    width: 520px;
+    height: 420px;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.gw-memoria-foto, .gw-memoria-carta, .gw-memoria-vaga {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.gw-memoria--foto .gw-memoria-foto,
+.gw-memoria--carta .gw-memoria-carta,
+.gw-memoria--vaga .gw-memoria-vaga {
+    display: flex;
+}
+
+/* HTML: memPhoto, papel #EBE4D3 com margem r = 4,5% de W; a cena tem a = H − 20% − r de altura. */
+.gw-memoria-foto {
+    width: 520px;
+    height: 420px;
+    background-color: rgb(235, 228, 211);
+}
+
+.gw-memoria-parede {
+    position: absolute;
+    left: 23px;
+    top: 23px;
+    width: 474px;
+    height: 313px;
+    background-color: rgb(196, 184, 162);
+}
+
+.gw-memoria--capela .gw-memoria-parede {
+    background-color: rgb(189, 178, 160);
+}
+
+.gw-memoria--sala .gw-memoria-parede {
+    background-color: rgb(185, 176, 156);
+}
+
+.gw-memoria-chao {
+    position: absolute;
+    left: 23px;
+    top: 248.4px;
+    width: 474px;
+    height: 87.6px;
+    background-color: rgb(125, 114, 98);
+}
+
+/* O código põe a arte e o peitoril: 36% de W ou 50% de a, com o centro em 42% de W e o pé em 62% de a. */
+.gw-memoria-arte {
+    position: absolute;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.gw-memoria-peitoril {
+    position: absolute;
+    height: 6px;
+    background-color: rgb(91, 81, 68);
+}
+
+.gw-memoria-cabeca {
+    position: absolute;
+    left: 366.6px;
+    top: 136.3px;
+    width: 36.4px;
+    height: 36.4px;
+    background-color: rgb(79, 70, 59);
+    border-radius: 50%;
+}
+
+.gw-memoria-corpo {
+    position: absolute;
+    left: 371.8px;
+    top: 167px;
+    width: 26px;
+    height: 93.9px;
+    background-color: rgb(79, 70, 59);
+}
+
+/* O gato só na cozinha e as crianças só na sala. */
+.gw-memoria-gato {
+    position: absolute;
+    left: 202.8px;
+    top: 281.8px;
+    width: 52px;
+    height: 20.8px;
+    background-color: rgb(107, 96, 79);
+    border-radius: 50%;
+    display: none;
+}
+
+.gw-memoria-crianca--1 {
+    position: absolute;
+    left: 274.6px;
+    top: 199.4px;
+    width: 22.9px;
+    height: 22.9px;
+    background-color: rgb(79, 70, 59);
+}
+
+.gw-memoria-crianca-corpo--1 {
+    position: absolute;
+    left: 278.2px;
+    top: 217.1px;
+    width: 15.6px;
+    height: 56.3px;
+    background-color: rgb(79, 70, 59);
+}
+
+.gw-memoria-crianca--2 {
+    position: absolute;
+    left: 311px;
+    top: 199.4px;
+    width: 22.9px;
+    height: 22.9px;
+    background-color: rgb(79, 70, 59);
+}
+
+.gw-memoria-crianca-corpo--2 {
+    position: absolute;
+    left: 314.6px;
+    top: 217.1px;
+    width: 15.6px;
+    height: 56.3px;
+    background-color: rgb(79, 70, 59);
+}
+
+.gw-memoria-crianca {
+    border-radius: 50%;
+}
+
+.gw-memoria-crianca, .gw-memoria-crianca-corpo {
+    display: none;
+}
+
+.gw-memoria--cozinha .gw-memoria-gato,
+.gw-memoria--sala .gw-memoria-crianca,
+.gw-memoria--sala .gw-memoria-crianca-corpo {
+    display: flex;
+}
+
+.gw-memoria-veu {
+    position: absolute;
+    left: 23px;
+    top: 23px;
+    width: 474px;
+    height: 313px;
+    background-color: rgba(255, 248, 230, 0.12);
+}
+
+/* HTML: italic 7,5% de H, linha de base em H − 7%. */
+.gw-memoria-legenda {
+    position: absolute;
+    left: 0px;
+    top: 360px;
+    width: 520px;
+    margin: 0;
+    padding: 0;
+    font-size: 34px;
+    color: rgb(74, 68, 58);
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    white-space: nowrap;
+}
+
+/* HTML: memLetter, papel #ECE6D8 (pautado #EEF0E6, maresia #E4E8E6), tinta #3C3833, corpo em 11 linhas de 26 px. */
+.gw-memoria-carta {
+    width: 520px;
+    height: 420px;
+    background-color: rgb(236, 230, 216);
+}
+
+.gw-memoria--pautado .gw-memoria-carta {
+    background-color: rgb(238, 240, 230);
+}
+
+.gw-memoria--maresia .gw-memoria-carta {
+    background-color: rgb(228, 232, 230);
+}
+
+.gw-memoria-cidade {
+    position: absolute;
+    left: 30px;
+    top: 24px;
+    width: 370px;
+    margin: 0;
+    padding: 0;
+    font-size: 28px;
+    color: rgb(60, 56, 51);
+    -unity-text-align: upper-left;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-memoria-texto {
+    position: absolute;
+    left: 30px;
+    top: 90px;
+    width: 460px;
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    color: rgb(60, 56, 51);
+    -unity-text-align: upper-left;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    height: 270px;
+    overflow: hidden;
+    white-space: normal;
+}
+
+.gw-memoria-assinatura {
+    position: absolute;
+    left: 30px;
+    top: 364px;
+    width: 460px;
+    margin: 0;
+    padding: 0;
+    font-size: 28px;
+    color: rgb(60, 56, 51);
+    -unity-text-align: upper-right;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    white-space: nowrap;
+}
+
+/* O nome da cidade a 9,5 px, e não 13, para caber no anel.
+   HTML: arco de raio 36 em (W − 70, 56), traço de 3 px rgba(47,79,168,.55); a cidade em 11 letras e 1907. */
+.gw-memoria-carimbo {
+    position: absolute;
+    left: 412.5px;
+    top: 18.5px;
+    width: 75px;
+    height: 75px;
+    border-width: 3px;
+    border-color: rgba(47, 79, 168, 0.55);
+    border-radius: 50%;
+    justify-content: center;
+    align-items: center;
+}
+
+.gw-memoria-carimbo-texto {
+    margin: 0;
+    padding: 0;
+    font-size: 9.5px;
+    color: rgba(47, 79, 168, 0.7);
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: GWdashDraw no canvas de 300 × 250; o tracejado é desenhado no código. */
+.gw-memoria-vaga {
+    width: 300px;
+    height: 250px;
+    background-color: rgba(60, 54, 46, 0.16);
+    justify-content: center;
+    align-items: center;
+}
+
+.gw-memoria-vaga-rotulo {
+    max-width: 260px;
+    min-height: 44px;
+    margin: 0;
+    padding: 4px 14px;
+    font-size: 28px;
+    color: rgb(107, 90, 68);
+    background-color: rgba(236, 226, 202, 0.92);
+    white-space: normal;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}

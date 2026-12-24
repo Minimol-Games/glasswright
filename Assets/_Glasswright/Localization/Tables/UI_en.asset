@@ -4207,6 +4207,50 @@ MonoBehaviour:
     m_Localized: Time of day
     m_Metadata:
       m_Items: []
+  - m_Id: 8036011011375104
+    m_Localized: Remember in colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256128
+    m_Localized: Read the letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256129
+    m_Localized: Back to the memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256130
+    m_Localized: "{0} \xB7 April 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256131
+    m_Localized: still to come
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256132
+    m_Localized: "{0} \xB7 still to come"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256133
+    m_Localized: "The photo is sepia \xB7 the memory is in colour"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450432
+    m_Localized: "Empty wall, for now \xB7 each window delivered leaves a keepsake"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450433
+    m_Localized: "\u201CEvery morning it lights up my kitchen floor, and I start the day smiling.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450434
+    m_Localized: "\u201CThe children count the birds every morning, even before tea.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450435
+    m_Localized: "\u201COn the day of the festival, the light reached the altar, and nobody wanted to leave.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

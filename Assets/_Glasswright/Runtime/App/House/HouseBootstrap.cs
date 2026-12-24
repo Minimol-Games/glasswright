@@ -661,6 +661,7 @@ namespace Glasswright.App.House
         private void OnDestroy()
         {
             DisposeInstall();
+            DisposeMemories();
             if (_status != null)
             {
                 _status.DateClicked -= OnDateClicked;
@@ -890,6 +891,7 @@ namespace Glasswright.App.House
             else if (id == ScreenIds.Measure && screen.GetComponent<MeasureView>() is { } measure) EnterMeasure(measure);
             else if (id == ScreenIds.Install && screen.GetComponent<InstallView>() is { } install)
                 EnterInstall(install, screen.GetComponent<ClientVisitView>());
+            else if (id == ScreenIds.Memories && screen.GetComponentInChildren<MemoryWallPaperView>(true) is { } wall) EnterMemories(wall);
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
@@ -1940,6 +1942,11 @@ namespace Glasswright.App.House
             if (Navigation.Screen == ScreenIds.Install)
             {
                 ActOnInstall(h);
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Memories)
+            {
+                ActOnMemories(h);
                 return;
             }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).

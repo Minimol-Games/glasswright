@@ -4183,6 +4183,50 @@ MonoBehaviour:
     m_Key: install.pill.hour
     m_Metadata:
       m_Items: []
+  - m_Id: 8036011011375104
+    m_Key: memories.verb.photo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256128
+    m_Key: memories.verb.letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256129
+    m_Key: memories.verb.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256130
+    m_Key: memories.photo.caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256131
+    m_Key: memories.toCome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256132
+    m_Key: memories.toCome.place
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256133
+    m_Key: memories.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450432
+    m_Key: memories.hint.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450433
+    m_Key: memories.line.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450434
+    m_Key: memories.line.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450435
+    m_Key: memories.line.E05
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

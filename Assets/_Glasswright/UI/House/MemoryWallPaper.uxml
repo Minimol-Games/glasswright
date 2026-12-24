@@ -1,0 +1,12 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/MemoryWallPaper.uss" />
+    <ui:Template name="MemorySlot" src="project://database/Assets/_Glasswright/UI/House/MemorySlot.uxml" />
+    <ui:VisualElement name="memorias" class="gw-memorias" picking-mode="Ignore">
+        <ui:Instance template="MemorySlot" name="vaga-0" class="gw-memorias-vaga" />
+        <ui:Instance template="MemorySlot" name="vaga-1" class="gw-memorias-vaga" />
+        <ui:Instance template="MemorySlot" name="vaga-2" class="gw-memorias-vaga" />
+        <ui:Instance template="MemorySlot" name="vaga-3" class="gw-memorias-vaga" />
+        <ui:Instance template="MemorySlot" name="vaga-4" class="gw-memorias-vaga" />
+        <ui:Instance template="MemorySlot" name="vaga-5" class="gw-memorias-vaga" />
+    </ui:VisualElement>
+</ui:UXML>

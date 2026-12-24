@@ -20,5 +20,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Instalação e revelação (V07), aberta pelo alfinete do cliente com o caixote na carroça.</summary>
         public const string Install = "instal";
+
+        /// <summary>Parede de memórias (V13), aberta pela estação "mem" da loja.</summary>
+        public const string Memories = "memorias";
     }
 }

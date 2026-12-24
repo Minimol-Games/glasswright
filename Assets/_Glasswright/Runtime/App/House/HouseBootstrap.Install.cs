@@ -146,8 +146,10 @@ namespace Glasswright.App.House
         {
             if (view.GetComponent<MeasureView>() is { } measure) measure.Hide();
             InstallView = view;
-            var orderId = State.CurrentOrder;
-            Installing = new InstallSession(State, _content, orderId);
+            var memory = _memoryOrder != null;
+            var orderId = _memoryOrder ?? State.CurrentOrder;
+            _memoryOrder = null;
+            Installing = new InstallSession(State, _content, orderId, memory);
             VisitRoom = rooms.Show(VisitSession.RoomOf(orderId));
             VisitRoom.CoverWindow();
             if (view.GetComponent<HouseScreen>() is { } screen)
@@ -156,27 +158,28 @@ namespace Glasswright.App.House
                 if (VisitRoom.CameraAnchor != null) _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
             }
             var o = VisitRoom.WindowOrigin;
-            var layout = new InstallLayout(OrderShape(), new double2(o.x, o.y));
-            var glass = OrderGlass();
+            var layout = new InstallLayout(_content.StainedGlassShape(_content.OrderStainedGlass(orderId)), new double2(o.x, o.y));
+            var glass = OrderGlass(orderId);
             var outline = PuttyOutline.Of(glass.Silhouette, new double2(glass.Width, glass.Height), layout);
             view.Show(layout, RenderInstallArt(glass), outline, Installing.Bead, VisitRoom.WorkLightIntensity);
             _nextPanelAt = _puttyAutoAt = _clothFallsAt = _cardAt = _clientSpeaksAt = double.PositiveInfinity;
-            _installAutoAt = Installing.HouseInstalls ? Time.realtimeSinceStartupAsDouble + InstallAutoDelay : double.PositiveInfinity;
+            _installAutoAt = Installing.HouseInstalls && !memory ? Time.realtimeSinceStartupAsDouble + InstallAutoDelay : double.PositiveInfinity;
+            if (memory) ShowMemory();
             SyncInstall();
-            var line = ArrivalLine(orderId);
+            var line = LineOf(memory ? _memoryLines : _installArrival, orderId);
             if (line != null)
                 Reading.Open(new ReadingText { Kind = ReadingKind.Dialogue, Body = line, Last = true }, Time.realtimeSinceStartupAsDouble);
         }
 
-        private LocalizedString ArrivalLine(string orderId)
+        private static LocalizedString LineOf(VisitLines[] lines, string orderId)
         {
-            foreach (var v in _installArrival)
+            foreach (var v in lines)
                 if (v != null && v.OrderId == orderId && v.Lines.Length > 0) return v.Lines[0];
             return null;
         }
 
-        private StainedGlass OrderGlass() =>
-            _stainedGlassCatalog.Get(_content.OrderStainedGlass(State.CurrentOrder).ToUpperInvariant());
+        private StainedGlass OrderGlass(string orderId) =>
+            _stainedGlassCatalog.Get(_content.OrderStainedGlass(orderId).ToUpperInvariant());
 
         // HTML: GW.art(v), a arte acesa com k = min(1,6; 1000 / maior lado).
         private RenderTexture RenderInstallArt(StainedGlass glass)
@@ -221,7 +224,8 @@ namespace Glasswright.App.House
             }
             else if (putty) StartPutty();
             else if (Installing.Step == InstallStep.Cloth) Offer(InstallView.ClothSpot, _uncoverVerb);
-            else if (Installing.Step == InstallStep.Done) Offer(InstallView.AnywhereSpot, _dispatchedHome);
+            else if (Installing.Step == InstallStep.Done)
+                Offer(InstallView.AnywhereSpot, Installing.IsMemory ? _memoryBackVerb : _dispatchedHome);
             else _input.SetHotspots(Array.Empty<Hotspot>());
             ShowInstallHint();
         }
@@ -308,7 +312,8 @@ namespace Glasswright.App.House
             }
             if (h == InstallView.AnywhereSpot)
             {
-                if (Installing.Step == InstallStep.Done) TurnDay(); // HTML: NV.goHomeNextDay
+                if (Installing.IsMemory) Navigation.OpenScreen(ScreenIds.Memories);
+                else if (Installing.Step == InstallStep.Done) TurnDay(); // HTML: NV.goHomeNextDay
                 else ShowDelivery();
                 return;
             }

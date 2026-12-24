@@ -119,6 +119,78 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1001 &816712011
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 866451127806182178, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_Name
+      value: Screen_Memories
+      objectReference: {fileID: 0}
+    - target: {fileID: 866451127806182178, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 120
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2083341852707786239, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+--- !u!114 &816712012 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6651090946319229049, guid: 575a7c7ac344c824a83032433d84130d, type: 3}
+  m_PrefabInstance: {fileID: 816712011}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
 --- !u!1001 &929306931
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -647,7 +719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: _screens.Array.size
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: '_rooms.Array.data[0]'
@@ -673,6 +745,10 @@ PrefabInstance:
       propertyPath: '_screens.Array.data[2]'
       value: 
       objectReference: {fileID: 996735443}
+    - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
+      propertyPath: '_screens.Array.data[3]'
+      value: 
+      objectReference: {fileID: 816712012}
     - target: {fileID: 8057415584524234089, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -1016,3 +1092,4 @@ SceneRoots:
   - {fileID: 1644668006}
   - {fileID: 1322658083}
   - {fileID: 996735442}
+  - {fileID: 816712011}
