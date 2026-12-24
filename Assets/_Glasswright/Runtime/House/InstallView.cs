@@ -41,10 +41,29 @@ namespace Glasswright.House
         [Tooltip("O z local da face da parede; a distância à frente dela vai para −z.")]
         [SerializeField] private float _wallZ = 3;
 
+        [Tooltip("\"Massa no caixilho\", do tamanho da janela (HTML: o rt de H.frame).")]
+        [SerializeField] private Hotspot _puttySpot;
+
+        [Tooltip("A caixa do clique da massa.")]
+        [SerializeField] private BoxCollider _puttyBox;
+
+        [Tooltip("O cordão de massa, 7,5 cm à frente da parede.")]
+        [SerializeField] private PuttyBeadView _bead;
+
+        [Tooltip("A faca, filha do cordão.")]
+        [SerializeField] private PuttyKnifeView _knife;
+
         private InstallLayout _layout;
         private float _workIntensity;
 
         public Hotspot PanelSpot => _panelSpot;
+        public Hotspot PuttySpot => _puttySpot;
+        public PuttyBeadView Bead => _bead;
+        public PuttyKnifeView Knife => _knife;
+
+        /// <summary>O contorno por onde a massa corre.</summary>
+        public PuttyOutline Outline { get; private set; }
+
         public Transform CloseCamera => _closeCamera;
         public float CloseFieldOfView => (float)_layout.CloseFieldOfView;
         public bool Shown => _root.activeSelf;
@@ -52,11 +71,20 @@ namespace Glasswright.House
         /// <summary>O painel <paramref name="index"/>, de baixo para cima.</summary>
         public Transform Panel(int index) => _panels[index].transform;
 
+        /// <summary>O centro de um anel do cordão na cena.</summary>
+        public Vector3 PuttyPoint(int ring)
+        {
+            var p = Outline.Point(ring);
+            return _bead.transform.TransformPoint(new Vector3((float)p.x, (float)p.y, 0));
+        }
+
         /// <summary>Liga a instalação, com todos os painéis encostados na parede.</summary>
         /// <param name="layout">Onde cada coisa fica.</param>
         /// <param name="art">A arte acesa do vitral da encomenda.</param>
+        /// <param name="outline">O contorno da massa.</param>
+        /// <param name="bead">A massa que já está no contorno.</param>
         /// <param name="workLight">A intensidade da luz de trabalho do cômodo na medição.</param>
-        public void Show(InstallLayout layout, Texture art, float workLight)
+        public void Show(InstallLayout layout, Texture art, PuttyOutline outline, PuttyBead bead, float workLight)
         {
             _layout = layout;
             _root.SetActive(true);
@@ -81,6 +109,13 @@ namespace Glasswright.House
             }
             _cloth.localPosition = Local(layout.ClothTop);
             _cloth.localScale = new Vector3((float)layout.Width + 0.1f, (float)layout.Height + 0.1f, 1);
+            Outline = outline;
+            _bead.Show(outline, bead);
+            _bead.SetGapVisible(false);
+            _knife.Hide();
+            // HTML: H.frame, a moldura com o vão no meio; 7 cm à frente, para a mão pegar também o vidro.
+            _puttySpot.transform.localPosition = Local(new double3(layout.Center, 0.07));
+            _puttyBox.size = new Vector3((float)layout.Width + 0.24f, (float)layout.Height + 0.24f, 0.02f);
             _closeCamera.localPosition = Local(layout.CloseCamera);
             _closeCamera.localRotation = Quaternion.LookRotation(Local(new double3(layout.Center, 0)) - _closeCamera.localPosition);
             // HTML: H.work em (cx + 0,7; sill + 0,6·h; a 1,7 m da parede).

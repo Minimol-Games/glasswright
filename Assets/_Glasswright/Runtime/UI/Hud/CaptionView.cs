@@ -4,6 +4,7 @@ using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 using UnityEngine.UIElements;
 
 namespace Glasswright.UI.Hud
@@ -34,6 +35,8 @@ namespace Glasswright.UI.Hud
         private Label _hint;
         private Label _verb;
         private Label _screenHint;
+        private Label _seal;
+        private double _sealUntil;
         private ReadingText _shown;
         private LocalizedString _shownBody;
         private LocalizedString _shownVerb;
@@ -72,6 +75,27 @@ namespace Glasswright.UI.Hud
             _screenHint.style.display = string.IsNullOrEmpty(text) ? DisplayStyle.None : DisplayStyle.Flex;
         }
 
+        /// <summary>O selo carimbado na tela que está à vista, ou null (para os testes).</summary>
+        internal string CurrentSeal => _seal != null && _seal.style.display != DisplayStyle.None ? _seal.text : null;
+
+        /// <summary>
+        /// Carimba um elogio curto à direita, no alto, por alguns segundos; é só enfeite (HTML: GWJUICE.seloTela).
+        /// </summary>
+        public void ShowSeal(string text, float seconds)
+        {
+            if (_seal == null) return;
+            // HTML: .gwSelo, text-transform uppercase, na língua do jogo.
+            var locale = LocalizationSettings.SelectedLocale;
+            _seal.text = locale != null ? text.ToUpper(locale.Identifier.CultureInfo) : text.ToUpperInvariant();
+            _seal.style.display = DisplayStyle.Flex;
+            _sealUntil = Time.realtimeSinceStartupAsDouble + seconds;
+        }
+
+        public void HideSeal()
+        {
+            if (_seal != null) _seal.style.display = DisplayStyle.None;
+        }
+
         public void Init(ReadingAdvance reading, SceneInputDriver input)
         {
             _reading = reading ?? throw new ArgumentNullException(nameof(reading));
@@ -88,6 +112,8 @@ namespace Glasswright.UI.Hud
             _verb = root.Q<Label>("verb");
             _screenHint = root.Q<Label>("screen-hint");
             ShowScreenHint("");
+            _seal = root.Q<Label>("seal");
+            HideSeal();
             Watch(_hintClick, ReadingHint.Click);
             Watch(_hintEnter, ReadingHint.Enter);
             Watch(_hintButtonA, ReadingHint.ButtonA);
@@ -115,6 +141,7 @@ namespace Glasswright.UI.Hud
 
         private void Update()
         {
+            if (CurrentSeal != null && Time.realtimeSinceStartupAsDouble >= _sealUntil) HideSeal();
             if (_reading == null) return;
             if (_reading.Active != _shown) Show(_reading.Active);
             if (_shown == null) return;

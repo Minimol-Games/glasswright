@@ -93,6 +93,14 @@ namespace Glasswright.Core.House
         public bool PuttyIsEnough =>
             Step == InstallStep.Putty && (Knife.Held >= 1 || Bead.Coverage >= EnoughCoverage);
 
+        /// <summary>"A casa passa a massa": a volta inteira de uma vez, sem a faca correr (HTML: n.GWmAuto).</summary>
+        public bool PuttyByTheHouse()
+        {
+            if (Step != InstallStep.Putty || !HousePutties) return false;
+            Bead.Deposit(0, 1, 1, 0.25);
+            return true;
+        }
+
         /// <summary>
         /// Fecha a massa: ela assenta e o pano pode cair. Devolve o selo da mão, ou null fora da hora e quando a casa
         /// instala. HTML: n.GWmFim.

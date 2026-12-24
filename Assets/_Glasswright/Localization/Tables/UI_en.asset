@@ -4115,6 +4115,38 @@ MonoBehaviour:
     m_Localized: The panel was set in the opening.
     m_Metadata:
       m_Items: []
+  - m_Id: 8014181718458368
+    m_Localized: Putty in the frame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093184
+    m_Localized: The house does the putty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093185
+    m_Localized: "2/3 \xB7 Putty: run the knife around the frame, no hurry \xB7 {0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093186
+    m_Localized: Hold and run the knife along the edge of the glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093187
+    m_Localized: The putty was run around the glass.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093188
+    m_Localized: well sealed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093189
+    m_Localized: putty in one pass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093190
+    m_Localized: sealed
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

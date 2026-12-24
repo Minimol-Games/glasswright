@@ -4113,6 +4113,38 @@ MonoBehaviour:
     m_Localized: "El panel qued\xF3 asentado en el vano."
     m_Metadata:
       m_Items: []
+  - m_Id: 8014181718458368
+    m_Localized: Masilla en el marco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093184
+    m_Localized: La casa pone la masilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093185
+    m_Localized: "2/3 \xB7 Masilla: pasa el cuchillo por el marco, sin prisa \xB7 {0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093186
+    m_Localized: "Mant\xE9n pulsado y pasa el cuchillo por el borde del vidrio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093187
+    m_Localized: "La masilla qued\xF3 pasada alrededor del vidrio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093188
+    m_Localized: bien sellada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093189
+    m_Localized: masilla de una pasada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093190
+    m_Localized: sellada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

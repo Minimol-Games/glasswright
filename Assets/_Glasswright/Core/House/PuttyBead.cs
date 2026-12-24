@@ -32,6 +32,20 @@ namespace Glasswright.Core.House
         /// <summary>O quanto o cordão sai da pedra: 0,8 fresco, 0,66 assentado (HTML: H.pFlat).</summary>
         public double Height { get; private set; } = 0.8;
 
+        /// <summary>O raio do cordão no anel, em metros, com os caroços da massa fresca (HTML: rad, em H.puttySync).</summary>
+        public double Radius(int ring)
+        {
+            var a = _amount[ring];
+            return a > 0.004 ? 0.022 * math.max(0, a + _roughness[ring] * 0.3 * Noise(ring) * math.min(1, a * 3)) : 0;
+        }
+
+        /// <summary>O raio da fresta de luz que a massa ainda não fechou, em metros (HTML: fr, em H.puttySync).</summary>
+        public double Gap(int ring)
+        {
+            var t = math.saturate(_amount[ring] / SealedAmount);
+            return 0.036 * (1 - t * t * (3 - 2 * t));
+        }
+
         /// <summary>Quanto do contorno está vedado, de 0 a 1 (HTML: H.puttyCov).</summary>
         public double Coverage => Average(SealedAmount);
 
@@ -94,6 +108,10 @@ namespace Glasswright.Core.House
             Array.Clear(_roughness, 0, Rings);
             Height = 0.66;
         }
+
+        // HTML: nz, o relevo fixo dos caroços ao longo do contorno.
+        private static double Noise(int q) =>
+            math.sin(q * 1.7) * 0.5 + math.sin(q * 0.61 + 1.3) * 0.35 + math.sin(q * 3.9 + 0.4) * 0.15;
 
         private double Average(double full)
         {

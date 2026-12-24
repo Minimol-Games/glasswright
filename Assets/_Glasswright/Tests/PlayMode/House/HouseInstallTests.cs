@@ -3,6 +3,7 @@ using Glasswright.App.House;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.UI.Hud;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -21,15 +22,17 @@ namespace Glasswright.PlayMode.Tests.House
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
 
         private HouseBootstrap _boot;
+        private Keyboard _keyboard;
+        private Mouse _mouse;
 
         public override void Setup()
         {
             base.Setup();
-            InputSystem.AddDevice<Keyboard>();
-            InputSystem.AddDevice<Mouse>();
+            _keyboard = InputSystem.AddDevice<Keyboard>();
+            _mouse = InputSystem.AddDevice<Mouse>();
         }
 
-        private IEnumerator Arrive(string orderId, string installOption = null)
+        private IEnumerator Arrive(string orderId, string installOption = null, string puttyOption = null)
         {
 #if UNITY_EDITOR
             yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
@@ -50,6 +53,7 @@ namespace Glasswright.PlayMode.Tests.House
             s.Panels = PanelsLocation.Cart;
             s.Orders[orderId] = OrderStage.Built;
             if (installOption != null) s.Options[CraftFlow.OptionId(CraftStage.Install)] = installOption;
+            if (puttyOption != null) s.Options[CraftFlow.OptionId(CraftStage.Putty)] = puttyOption;
             _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
             yield return null;
             _boot.MapView.Pin(orderId).Hotspot.Activate();
@@ -107,6 +111,97 @@ namespace Glasswright.PlayMode.Tests.House
             CloseLine();
             yield return WaitForStep(InstallStep.Cloth);
             Assert.AreEqual("O painel foi assentado no vão.", Caption, "HTML: NV.etapaDiz(\"inst\") (2d2e8cc4)");
+        }
+
+        private IEnumerator ReachThePutty(string puttyOption = null)
+        {
+            yield return Arrive("E01", puttyOption: puttyOption);
+            CloseLine();
+            _boot.InstallView.PanelSpot.Activate();
+            yield return WaitForStep(InstallStep.Putty);
+            yield return null;
+        }
+
+        private CaptionView Hud => Object.FindAnyObjectByType<CaptionView>();
+
+        // O contorno na tela, numa fração da volta, mais para fora ou para dentro da janela.
+        private Vector2 OnTheEdge(double turns, float towardCenter = 0)
+        {
+            var view = _boot.InstallView;
+            var p = Camera.main.WorldToScreenPoint(view.PuttyPoint(PuttyOutline.RingAt(turns)));
+            var c = Camera.main.WorldToScreenPoint(view.PuttySpot.transform.position);
+            return Vector2.Lerp(p, c, towardCenter);
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_AroundTheFrame_LaysThePutty_AndStampsTheSeal()
+        {
+            yield return ReachThePutty();
+            Assert.AreEqual("2/3 · Massa: corra a faca pelo caixilho, sem pressa · 0%", Hud.CurrentScreenHint, "83be82a3");
+            Move(_mouse.position, OnTheEdge(0.1));
+            yield return null;
+            Assert.IsTrue(_boot.InstallView.Knife.Shown, "HTML: a faca mostra onde vai pegar");
+            Assert.AreEqual(0, _boot.Installing.Bead.Coverage, "sem apertar não entra massa");
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(_boot.Installing.Knife.Attached);
+
+            var start = Time.realtimeSinceStartupAsDouble;
+            var halfway = false;
+            while (_boot.Installing.Step == InstallStep.Putty && Time.realtimeSinceStartupAsDouble - start < 8)
+            {
+                Move(_mouse.position, OnTheEdge(0.1 + (Time.realtimeSinceStartupAsDouble - start) * 0.35, 0.05f));
+                yield return null;
+                if (halfway || _boot.Installing.Bead.Coverage < 0.5) continue;
+                halfway = true;
+                StringAssert.IsMatch("· 5\\d%$", Hud.CurrentScreenHint);
+            }
+            Assert.IsTrue(halfway);
+            Assert.AreEqual(InstallStep.Cloth, _boot.Installing.Step, "HTML: n.GWcov >= 0.97");
+            Assert.IsFalse(_boot.InstallView.Knife.Shown);
+            Assert.AreEqual("MASSA DE UMA PASSADA", Hud.CurrentSeal, "c5090a42");
+            Release(_mouse.leftButton);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator Mouse_FarFromTheEdge_ATapTellsTheGesture()
+        {
+            yield return ReachThePutty();
+            Move(_mouse.position, OnTheEdge(0.1, 1));
+            yield return null;
+            Assert.IsFalse(_boot.InstallView.Knife.Shown, "no meio do vidro a faca não aparece");
+            Press(_mouse.leftButton);
+            yield return null;
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.AreEqual(0, _boot.Installing.Bead.Coverage);
+            Assert.AreEqual("Segure e corra a faca pela borda do vidro", Hud.CurrentScreenHint, "03ffb51e");
+        }
+
+        [UnityTest]
+        public IEnumerator Key_Held_StopsAtEachQuarter()
+        {
+            yield return ReachThePutty();
+            Assert.AreEqual("Massa no caixilho", _boot.Input.Focused.Verb.GetLocalizedString(), "de9c500c");
+            for (var quarter = 1; quarter <= 4; quarter++)
+            {
+                Press(_keyboard.enterKey);
+                yield return new WaitForSecondsRealtime(0.6f);
+                if (quarter < 4) Assert.AreEqual(0.25 * quarter, _boot.Installing.Knife.Held, 1e-6, "HTML: n.GWkcap");
+                Release(_keyboard.enterKey);
+                yield return null;
+            }
+            Assert.AreEqual(InstallStep.Cloth, _boot.Installing.Step);
+        }
+
+        [UnityTest]
+        public IEnumerator TheHousePutties_ByItself()
+        {
+            yield return ReachThePutty("automatica");
+            Assert.AreEqual("A casa passa a massa", _boot.Input.Focused.Verb.GetLocalizedString(), "3eee25cc");
+            yield return WaitForStep(InstallStep.Cloth);
+            Assert.AreEqual("A massa foi passada em volta do vidro.", Caption, "HTML: NV.etapaDiz(\"massa\") (e6b367ec)");
         }
 
         [UnityTest]
