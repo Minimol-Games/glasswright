@@ -3517,6 +3517,78 @@ MonoBehaviour:
     m_Localized: "\u2191 Leave the table"
     m_Metadata:
       m_Items: []
+  - m_Id: 7710073048432640
+    m_Localized: Panels in the straw, lid nailed.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625088
+    m_Localized: Pack everything at once
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625089
+    m_Localized: Load it onto the wagon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625090
+    m_Localized: Send it with Mr Tobin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625091
+    m_Localized: "\u201C{0} for {1}? {2}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625092
+    m_Localized: "They travel upright and well tied, don\u2019t worry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625093
+    m_Localized: "It travels upright and well tied, don\u2019t worry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819392
+    m_Localized: "\u201CThere, it\u2019s on the wagon! The window comes with me for the fitting, over at <b>{0}</b>. Go through the <b>street gate</b>, I\u2019ll wait for you there.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819393
+    m_Localized: one panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819394
+    m_Localized: two panels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819395
+    m_Localized: three panels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819396
+    m_Localized: Back to the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819397
+    m_Localized: "Tide\u2019s low, you can even hear the bells on the buoys. Let\u2019s go slow, the mare\u2019s in no hurry."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819398
+    m_Localized: "That wind\u2019s from the south-west. Smells like rain, but it won\u2019t come till night."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819399
+    m_Localized: Never mind the fog, it lifts before ten. And the mare knows this hill by heart.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819400
+    m_Localized: "High tide down at the quay. The boats went out early, and that\u2019s a good sign."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819401
+    m_Localized: "April sun won\u2019t warm anybody, but it dresses up the road. Hold that crate tight."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819402
+    m_Localized: "Rained before dawn, see? The road\u2019s gone soft, and the glass is grateful."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

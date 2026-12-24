@@ -3517,6 +3517,78 @@ MonoBehaviour:
     m_Localized: "\u2191 Levantar da mesa"
     m_Metadata:
       m_Items: []
+  - m_Id: 7710073048432640
+    m_Localized: "Pain\xE9is na palha, tampa pregada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625088
+    m_Localized: Embalar tudo de uma vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625089
+    m_Localized: "Carregar na carro\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625090
+    m_Localized: Despachar com o Sr. Tobin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625091
+    m_Localized: "\u201C{0} para a {1}? {2}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625092
+    m_Localized: "Eles v\xE3o em p\xE9 e bem amarrados, n\xE3o se preocupe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073937625093
+    m_Localized: "Ele vai em p\xE9 e bem amarrado, n\xE3o se preocupe."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819392
+    m_Localized: "\u201CPronto, t\xE1 na carro\xE7a! O vitral vai comigo para a instala\xE7\xE3o, l\xE1 na <b>{0}</b>. Pode ir pelo <b>port\xE3o da rua</b>, que eu te espero l\xE1.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819393
+    m_Localized: um painel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819394
+    m_Localized: "dois pain\xE9is"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819395
+    m_Localized: "tr\xEAs pain\xE9is"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819396
+    m_Localized: "Voltar ao p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819397
+    m_Localized: "A mar\xE9 t\xE1 baixa, d\xE1 at\xE9 pra ouvir os sinos das boias. Vamos devagar, que a \xE9gua n\xE3o tem pressa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819398
+    m_Localized: "Esse vento \xE9 de sudoeste. T\xE1 cheirando a chuva, mas ela s\xF3 chega de noite."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819399
+    m_Localized: "N\xE3o ligue pra neblina, que antes das dez ela levanta. E a \xE9gua conhece essa ladeira de cor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819400
+    m_Localized: "A mar\xE9 t\xE1 cheia l\xE1 no cais. Os barcos sa\xEDram cedinho, e isso \xE9 bom sinal."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819401
+    m_Localized: "Sol de abril n\xE3o esquenta ningu\xE9m, mas enfeita o caminho. Segure firme o caixote a\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7710073941819402
+    m_Localized: Choveu de madrugada, viu? A estrada ficou macia, e o vidro agradece.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
