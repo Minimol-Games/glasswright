@@ -1,0 +1,75 @@
+using Glasswright.Core.Flow;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using Glasswright.Core.Tests.Support;
+using NUnit.Framework;
+
+namespace Glasswright.Core.Tests.House
+{
+    /// <summary>
+    /// C12 · as regras do mapa de Merrowby: alfinetes dos clientes da cidade, o que o clique em cada um faz e onde o mapa
+    /// abre. HTML: ln("mapa") refreshPins, os rt de E01/E02/E05, "forn" e "casa", e o enter (foco da lupa).
+    /// </summary>
+    public sealed class TownMapTests
+    {
+        private static HtmlContent C => HtmlContent.Instance;
+
+        private static GameState Accepted(string orderId)
+        {
+            var s = NewGameFactory.Create(C);
+            s.Mail.Clear();
+            OrderFlow.Arrive(s, C, orderId);
+            MailFlow.ReadNext(s, C);
+            return s;
+        }
+
+        [Test]
+        public void ClientPin_ShowsOnlyAfterTheLetterIsAccepted()
+        {
+            var s = NewGameFactory.Create(C);
+            Assert.IsFalse(TownMap.ClientPinShown(s, "E01"), "sem carta");
+            s.Orders["E01"] = OrderStage.Letter;
+            Assert.IsFalse(TownMap.ClientPinShown(s, "E01"), "HTML: de.o[id] !== \"carta\"");
+            s.Orders["E01"] = OrderStage.Accepted;
+            Assert.IsTrue(TownMap.ClientPinShown(s, "E01"));
+        }
+
+        [Test]
+        public void ClientPin_LightsWhenTheOrderNeedsTheTown()
+        {
+            var s = Accepted("E01");
+            Assert.IsTrue(TownMap.ClientPinLit(s, "E01"), "visita pendente (Ch)");
+            Assert.IsFalse(TownMap.ClientPinLit(s, "E02"));
+            ProductionFlow.Measure(s);
+            Assert.IsFalse(TownMap.ClientPinLit(s, "E01"), "medida e sem caixote na carroça");
+        }
+
+        [Test]
+        public void TapClient_FollowsTheOrder()
+        {
+            var s = Accepted("E01");
+            Assert.AreEqual(MapTap.Visit, TownMap.TapClient(s, "E01"));
+            Assert.AreEqual(MapTap.NothingHere, TownMap.TapClient(s, "E02"), "eea2d9e6");
+            ProductionFlow.Measure(s);
+            Assert.AreEqual(MapTap.BuildFirst, TownMap.TapClient(s, "E01"), "aab965b3");
+            ProductionFlow.CompleteOnBench(s);
+            ProductionFlow.CarryToYard(s);
+            ProductionFlow.Pack(s);
+            ProductionFlow.LoadCart(s);
+            Assert.AreEqual(MapTap.Install, TownMap.TapClient(s, "E01"));
+            ProductionFlow.Install(s, C);
+            Assert.AreEqual(MapTap.Memories, TownMap.TapClient(s, "E01"), "c6b38b50: instalada");
+            s.Orders["E02"] = OrderStage.Delivered;
+            Assert.AreEqual(MapTap.Memories, TownMap.TapClient(s, "E02"), "entregue");
+        }
+
+        [Test]
+        public void FocusOnOpen_PrefersThePendingClient()
+        {
+            var s = Accepted("E01");
+            Assert.AreEqual("E01", TownMap.FocusOnOpen(s, C));
+            ProductionFlow.Measure(s);
+            Assert.AreEqual(TownMap.Home, TownMap.FocusOnOpen(s, C), "nada pendente na cidade");
+        }
+    }
+}
