@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/BenchBack.uss" />
+    <ui:VisualElement name="levantar-tela" class="gw-levantar-tela" picking-mode="Ignore">
+        <ui:Button name="levantar" class="gw-levantar gw-levantar--oculto" focusable="false" />
+    </ui:VisualElement>
+</ui:UXML>

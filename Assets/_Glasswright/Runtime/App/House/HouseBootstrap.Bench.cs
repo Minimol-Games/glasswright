@@ -6,6 +6,7 @@ using Glasswright.Core.State;
 using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
+using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
@@ -37,6 +38,11 @@ namespace Glasswright.App.House
 
         [Tooltip("As peças da linha da pausa na bancada, \"{0} de {1}\" (HTML: B-17, bc.done de bc.n).")]
         [SerializeField] private LocalizedString _benchPieces;
+
+        [Tooltip("O botão \"↑ Levantar da mesa\" no canto da bancada (HTML: #gwBenchBack).")]
+        [SerializeField] private BenchBackView _benchBack;
+
+        [SerializeField] private LocalizedString _benchBackText;
 
         private IDisposable _benchLayer;
         private Scene _benchSceneLoaded;
@@ -92,6 +98,11 @@ namespace Glasswright.App.House
             BenchOpen = true;
             BenchOrder = id;
             Bench.OrderFinished += OnBenchOrderFinished;
+            if (_benchBack != null)
+            {
+                _benchBack.Clicked += OnBenchBackClicked;
+                _benchBack.Show(true, Text(_benchBackText));
+            }
             _house.SetCameraActive(false);
             SetHouseHudVisible(false);
             var o = BenchOpeningFlow.Open(State, _content, id);
@@ -115,6 +126,11 @@ namespace Glasswright.App.House
         internal async void CloseBench()
         {
             if (Bench != null) Bench.OrderFinished -= OnBenchOrderFinished;
+            if (_benchBack != null)
+            {
+                _benchBack.Clicked -= OnBenchBackClicked;
+                _benchBack.Show(false);
+            }
             BenchOpen = false;
             Bench = null;
             BenchOrder = null;
@@ -139,6 +155,13 @@ namespace Glasswright.App.House
         }
 
         private void OnBenchOrderFinished() => FinishBench();
+
+        // HTML: #gwBenchBack → GW.closeBench(!1); com a pausa aberta o véu dela cobre o botão.
+        private void OnBenchBackClicked()
+        {
+            if (_pause != null && _pause.Shown) return;
+            CloseBench();
+        }
 
         /// <summary>
         /// A bancada acabou o vitral da encomenda: ele fica montado, os painéis na mesa, a casa volta à oficina e a

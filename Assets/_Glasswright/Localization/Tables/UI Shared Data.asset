@@ -3491,6 +3491,10 @@ MonoBehaviour:
     m_Key: pause.bench.pieces
     m_Metadata:
       m_Items: []
+  - m_Id: 7697868953387008
+    m_Key: bench.back
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
