@@ -3589,6 +3589,48 @@ MonoBehaviour:
     m_Localized: "Rained before dawn, see? The road\u2019s gone soft, and the glass is grateful."
     m_Metadata:
       m_Items: []
+  - m_Id: 7714928886448128
+    m_Localized: "\u201CTo {0}? {1} Standing up and well wedged, it\u2019ll arrive in one piece. Leave it with me.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736128
+    m_Localized: "\u201C{0} Leave it with me, I\u2019ll look after it like my own child.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736129
+    m_Localized: Sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736130
+    m_Localized: 'The crate is on its way. The answer comes by post.
+
+      {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736131
+    m_Localized: '{0} sends the shillings {1}, by post.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736132
+    m_Localized: Back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736133
+    m_Localized: On the 4 o'clock train to Brackenford.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736134
+    m_Localized: On the morning train to Lowhaven.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736135
+    m_Localized: On the mail boat to Porthwenna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736136
+    m_Localized: tomorrow
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -3589,6 +3589,46 @@ MonoBehaviour:
     m_Localized: "Llovi\xF3 de madrugada, \xBFves? El camino qued\xF3 blando, y el vidrio lo agradece."
     m_Metadata:
       m_Items: []
+  - m_Id: 7714928886448128
+    m_Localized: "\u201C\xBFA {0}? {1} Si va de pie y bien calzado, llega entero. D\xE9jelo conmigo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736128
+    m_Localized: "\u201C{0} D\xE9jelo conmigo, que lo cuido como a un hijo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736129
+    m_Localized: Despachado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736130
+    m_Localized: "El caj\xF3n ya sali\xF3. La respuesta llega por correo.\n{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736131
+    m_Localized: '{0} manda los chelines {1}, por correo.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736132
+    m_Localized: Volver a casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736133
+    m_Localized: En el tren de las 4 a Brackenford.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736134
+    m_Localized: "En el tren de la ma\xF1ana a Lowhaven."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736135
+    m_Localized: En el barco del correo a Porthwenna.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736136
+    m_Localized: "ma\xF1ana"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

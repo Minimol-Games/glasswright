@@ -1,9 +1,15 @@
+using System;
+using Glasswright.Core.Calendar;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Windows;
+using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
+using Glasswright.Framework.Reading;
+using Glasswright.House;
 using UnityEngine;
 using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 namespace Glasswright.App.House
 {
@@ -33,6 +39,27 @@ namespace Glasswright.App.House
         [Tooltip("O caixote na carroça da encomenda presencial: {0} lugar (GWt e59be300).")]
         [SerializeField] private LocalizedString _crateLoadedCity;
 
+        [Tooltip("A fala do Sr. Tobin na encomenda por carta: {0} cidade, {1} envio (GWt 825d7a52).")]
+        [SerializeField] private LocalizedString _crateTobinLetter;
+
+        [Tooltip("O caixote na carroça da encomenda por carta: {0} envio (GWt abf1d06e).")]
+        [SerializeField] private LocalizedString _crateLoadedLetter;
+
+        [Tooltip("Como vai o caixote de cada encomenda por carta (HTML: NV.tx(\"envio\", eid)).")]
+        [SerializeField] private OrderShipText[] _orderShips = new OrderShipText[0];
+
+        [Tooltip("O banner do despacho: título, corpo com {0}, linha do pagamento ({0} nome, {1} amanhã) e o botão (GWt 9196fcb5, 5b2bb656, 440b0c1f, d1eb05ab).")]
+        [SerializeField] private LocalizedString _dispatchedTitle;
+
+        [SerializeField] private LocalizedString _dispatchedBody;
+
+        [SerializeField] private LocalizedString _dispatchedPayment;
+
+        [SerializeField] private LocalizedString _dispatchedHome;
+
+        [Tooltip("\"amanhã\", que vira \"na segunda\" na sexta (HTML: NV.fds).")]
+        [SerializeField] private LocalizedString _tomorrowWord;
+
         private const string CrateYardStation = "caixote";
 
         // HTML: Pf da estação caixote → Ls("expedicao"); a casa toca "Embalar tudo" e o jogador carrega a carroça.
@@ -45,23 +72,75 @@ namespace Glasswright.App.House
             if (crate.PackAll()) ShowPlain(Text(_cratePacked) + "<br>" + TobinLine());
             else if (crate.Load())
             {
-                // A encomenda por carta (Sr. Tobin sai com o caixote, NV.depart) vem com a próxima parte.
                 if (!crate.IsLetter) ShowPlain(Format(_crateLoadedCity, PlaceName(State.CurrentOrder)));
+                else SayThenDispatch(crate);
             }
             else return false;
             RefreshMarker();
             return true;
         }
 
+        // HTML: Oe.say(GWf("abf1d06e", [envio]), …, () => NV.depart(n, t, eid)): a fala fica até o jogador a dispensar.
+        private void SayThenDispatch(CrateSession crate)
+        {
+            var body = new LocalizedString(_plainText.TableReference, _plainText.TableEntryReference)
+            {
+                Arguments = new object[] { Format(_crateLoadedLetter, ShipText(State.CurrentOrder)) },
+            };
+            Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = true, Body = body, OnAdvance = () => Dispatch(crate) },
+                Time.realtimeSinceStartupAsDouble);
+        }
+
+        /// <summary>
+        /// O Sr. Tobin sai com o caixote: a encomenda é entregue e o banner "Despachado" diz que o pagamento vem pelo
+        /// correio; "Voltar para casa" vira o dia. HTML: NV.depart (a carroça sai em 3,2 s, sem o tween: decisão 6) →
+        /// NV.deliver, Oe.banner(9196fcb5, GWentregaCorpo) → NV.goHomeNextDay.
+        /// </summary>
+        private void Dispatch(CrateSession crate)
+        {
+            var order = State.CurrentOrder;
+            if (crate.Dispatch() == null) return;
+            RefreshMarker();
+            if (_banner == null)
+            {
+                TurnDay();
+                return;
+            }
+            var lines = Text(_dispatchedPayment).Length > 0 && State.EconomyEnabled
+                ? WeekendWording.Apply(Format(_dispatchedPayment, ClientNames.First(OrderClient(order)), Text(_tomorrowWord)),
+                    LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day)
+                : "";
+            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _captions.ShowScreenHint("");
+            _banner.ShowText(Text(_dispatchedTitle), Format(_dispatchedBody, lines), Text(_dispatchedHome), () =>
+            {
+                _bannerLayer?.Dispose();
+                _bannerLayer = null;
+                TurnDay();
+            });
+        }
+
+        private string ShipText(string orderId)
+        {
+            var p = Array.Find(_orderShips, x => x.OrderId == orderId);
+            return p.Text == null || p.Text.IsEmpty ? "" : p.Text.GetLocalizedString();
+        }
+
         // HTML: NV.tobinLine = NV.tobinBase() + "<br>“" + NV.FALAS.cam[(dia − 1) % n] + "”".
         private string TobinLine()
         {
+            if (new CrateSession(State, _content).IsLetter)
+                return Format(_crateTobinLetter, PlaceOf(State.CurrentOrder), ShipText(State.CurrentOrder)) + Remark();
             var n = WindowPanels.Count(_content.StainedGlassShape(_content.OrderStainedGlass(State.CurrentOrder)).Height);
             var words = n >= 1 && n <= _panelWords.Length ? Text(_panelWords[n - 1]) : PanelCountText(n);
             if (words.Length > 0) words = char.ToUpper(words[0]) + words.Substring(1);
             var line = Format(_crateTobinCity, words, PlaceName(State.CurrentOrder), Text(_crateTobinUpright[n > 1 ? 0 : 1]));
-            if (_tobinRemarks.Length == 0) return line;
-            return line + "<br>\u201C" + Text(_tobinRemarks[CrateSession.TobinRemark(State.Day, _tobinRemarks.Length)]) + "\u201D";
+            return line + Remark();
         }
+
+        // HTML: "<br>“" + NV.FALAS.cam[(NV.dia() - 1) % n] + "”".
+        private string Remark() => _tobinRemarks.Length == 0
+            ? ""
+            : "<br>\u201C" + Text(_tobinRemarks[CrateSession.TobinRemark(State.Day, _tobinRemarks.Length)]) + "\u201D";
     }
 }
