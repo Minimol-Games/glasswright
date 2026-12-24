@@ -1,0 +1,108 @@
+using System.Collections;
+using Glasswright.App.House;
+using Glasswright.Core.Flow;
+using Glasswright.Core.House;
+using Glasswright.Core.State;
+using NUnit.Framework;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.Localization.Settings;
+using UnityEngine.SceneManagement;
+using UnityEngine.TestTools;
+
+namespace Glasswright.PlayMode.Tests.House
+{
+    /// <summary>
+    /// C12 · o mapa de Merrowby: a porta da rua abre a mesa do mapa com o destino pendente em foco, os alfinetes seguem
+    /// as encomendas e o clique dá a legenda de cada destino (HTML: ln("mapa"), refreshPins, enter e os rt).
+    /// </summary>
+    public sealed class HouseMapTests : InputTestFixture
+    {
+        private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
+
+        private HouseBootstrap _boot;
+
+        public override void Setup()
+        {
+            base.Setup();
+            InputSystem.AddDevice<Keyboard>();
+            InputSystem.AddDevice<Mouse>();
+        }
+
+        private IEnumerator LoadScene()
+        {
+#if UNITY_EDITOR
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+            _boot = Object.FindAnyObjectByType<HouseBootstrap>();
+            Assert.IsNotNull(_boot, "cena da casa sem o bootstrap");
+            yield return null;
+        }
+
+        private string Caption => _boot.Reading.Active?.Body.GetLocalizedString();
+
+        [UnityTest]
+        public IEnumerator StreetDoor_OpensTheMap_WithThePendingClientInFocus()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = "E01";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Accepted;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: porta → mapa");
+            var map = _boot.MapView;
+            Assert.IsNotNull(map);
+            Assert.AreSame(map.Pin("E01").Hotspot, _boot.Input.Focused, "HTML: enter, a lupa no cliente pendente (Ch)");
+            Assert.IsTrue(map.Pin("E01").Lit, "halo do destino pendente");
+            Assert.IsFalse(map.Pin("E02").gameObject.activeSelf, "sem carta aceita, sem alfinete");
+            Assert.AreEqual("Ir à Padaria da Lucy", map.Pin("E01").Hotspot.Verb.GetLocalizedString());
+
+            _boot.TapMapPin("forn");
+            yield return null;
+            Assert.AreEqual("<b>Merrowby Glass Co. fechada por ora.</b> Só abre a conta da oficina depois da primeira entrega. Primeiro, a janela da Lucy.",
+                Caption, "HTML: 10526889 com NV.lojaMotivo encurtado");
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+
+            s.Measured = true;
+            _boot.TapMapPin("E01");
+            yield return null;
+            StringAssert.StartsWith("Janela medida.", Caption, "HTML: aab965b3");
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+
+            _boot.TapMapPin("casa");
+            yield return null;
+            Assert.IsNull(_boot.Navigation.Screen, "HTML: Voltar para casa (St.leave)");
+            Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator Gate_OpensTheMap_DeliveredClientPointsToTheMemories()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 4;
+            s.Orders["E01"] = OrderStage.Delivered;
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            _boot.House.Find(RoomIds.Yard).Station("portao").Activate();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: portão → mapa");
+            Assert.AreSame(_boot.MapView.Pin(TownMap.Home).Hotspot, _boot.Input.Focused, "nada pendente: a lupa na oficina");
+
+            _boot.TapMapPin("E01");
+            yield return null;
+            Assert.AreEqual("Padaria da Lucy · <b>entregue</b>. A lembrança está na parede de memórias.", Caption, "HTML: c6b38b50");
+        }
+    }
+}

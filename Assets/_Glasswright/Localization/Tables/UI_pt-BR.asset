@@ -3631,6 +3631,66 @@ MonoBehaviour:
     m_Localized: "amanh\xE3"
     m_Metadata:
       m_Items: []
+  - m_Id: 7727621945065472
+    m_Localized: Oficina Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361728
+    m_Localized: Padaria da Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361729
+    m_Localized: Casa dos Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361730
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361731
+    m_Localized: Capela de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361732
+    m_Localized: "Ir \xE0 Padaria da Lucy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361733
+    m_Localized: "Ir \xE0 casa dos Ellery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361734
+    m_Localized: "Ir \xE0 Capela de Merrowby"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361735
+    m_Localized: "Ir \xE0 Merrowby Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361736
+    m_Localized: Voltar para casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361737
+    m_Localized: "{0} \xB7 <b>entregue</b>. A lembran\xE7a est\xE1 na parede de mem\xF3rias."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361738
+    m_Localized: "{0} \xB7 nada para fazer aqui por enquanto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361739
+    m_Localized: "Janela medida. Agora monte o vitral na <b>mesa</b> e embale no <b>caixote</b>. A instala\xE7\xE3o vem depois."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361740
+    m_Localized: <b>Merrowby Glass Co. fechada por ora.</b> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361741
+    m_Localized: "S\xF3 abre a conta da oficina depois da primeira entrega. Primeiro, a janela da Lucy."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

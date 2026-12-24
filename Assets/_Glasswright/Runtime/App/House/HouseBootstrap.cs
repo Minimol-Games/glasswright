@@ -867,6 +867,7 @@ namespace Glasswright.App.House
             // A cena da casa não recebe cliques enquanto a tela está aberta (HTML: ie.scene === "S").
             _input.SetHotspots(Array.Empty<Hotspot>());
             if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
+            else if (id == ScreenIds.Map && screen.GetComponent<TownMapView>() is { } map) EnterMap(map);
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
@@ -1896,6 +1897,11 @@ namespace Glasswright.App.House
             if (Navigation.Screen == ScreenIds.Mail)
             {
                 ActOnMail(h);
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Map)
+            {
+                ActOnMap(h);
                 return;
             }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).

@@ -8,5 +8,8 @@ namespace Glasswright.Core.House
     {
         /// <summary>Correspondência (V03), aberta pela estação "cor" da loja.</summary>
         public const string Mail = "correio";
+
+        /// <summary>Mapa de Merrowby (V22), aberto pela porta da rua e pelo portão do pátio.</summary>
+        public const string Map = "mapa";
     }
 }

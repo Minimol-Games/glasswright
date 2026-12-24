@@ -3607,6 +3607,66 @@ MonoBehaviour:
     m_Key: day.tomorrow
     m_Metadata:
       m_Items: []
+  - m_Id: 7727621945065472
+    m_Key: map.name.casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361728
+    m_Key: map.name.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361729
+    m_Key: map.name.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361730
+    m_Key: map.name.forn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361731
+    m_Key: map.name.E05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361732
+    m_Key: map.go.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361733
+    m_Key: map.go.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361734
+    m_Key: map.go.E05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361735
+    m_Key: map.go.forn
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361736
+    m_Key: map.home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361737
+    m_Key: map.delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361738
+    m_Key: map.nothing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361739
+    m_Key: map.build.first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361740
+    m_Key: map.glassco.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361741
+    m_Key: map.closed.first
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
