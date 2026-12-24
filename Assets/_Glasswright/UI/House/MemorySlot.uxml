@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="memoria" class="gw-memoria" picking-mode="Ignore">
+        <ui:VisualElement name="memoria-foto" class="gw-memoria-foto" picking-mode="Ignore">
+            <ui:VisualElement class="gw-memoria-parede" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-chao" picking-mode="Ignore" />
+            <ui:VisualElement name="memoria-arte" class="gw-memoria-arte" picking-mode="Ignore" />
+            <ui:VisualElement name="memoria-peitoril" class="gw-memoria-peitoril" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-cabeca" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-corpo" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-gato" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-crianca gw-memoria-crianca--1" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-crianca-corpo gw-memoria-crianca-corpo--1" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-crianca gw-memoria-crianca--2" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-crianca-corpo gw-memoria-crianca-corpo--2" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-veu" picking-mode="Ignore" />
+            <ui:Label name="memoria-legenda" class="gw-memoria-legenda" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="memoria-carta" class="gw-memoria-carta" picking-mode="Ignore">
+            <ui:Label name="memoria-cidade" class="gw-memoria-cidade" picking-mode="Ignore" />
+            <ui:Label name="memoria-corpo" class="gw-memoria-texto" picking-mode="Ignore" />
+            <ui:Label name="memoria-assinatura" class="gw-memoria-assinatura" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-memoria-carimbo" picking-mode="Ignore">
+                <ui:Label name="memoria-carimbo-cidade" class="gw-memoria-carimbo-texto" picking-mode="Ignore" />
+                <ui:Label text="1907" class="gw-memoria-carimbo-texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="memoria-vaga" class="gw-memoria-vaga" picking-mode="Ignore">
+            <ui:Label name="memoria-vaga-rotulo" class="gw-memoria-vaga-rotulo" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

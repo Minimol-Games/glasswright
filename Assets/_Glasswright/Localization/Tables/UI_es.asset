@@ -4205,6 +4205,50 @@ MonoBehaviour:
     m_Localized: "Hora del d\xEDa"
     m_Metadata:
       m_Items: []
+  - m_Id: 8036011011375104
+    m_Localized: Recordar en color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256128
+    m_Localized: Leer la carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256129
+    m_Localized: Volver a los recuerdos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256130
+    m_Localized: "{0} \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256131
+    m_Localized: por llegar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256132
+    m_Localized: "{0} \xB7 todav\xEDa por llegar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011246256133
+    m_Localized: "La foto es sepia \xB7 el recuerdo tiene color"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450432
+    m_Localized: "Pared vac\xEDa, por ahora \xB7 cada ventana entregada deja un recuerdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450433
+    m_Localized: "\u201CCada ma\xF1ana enciende el suelo de mi cocina, y empiezo el d\xEDa sonriendo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450434
+    m_Localized: "\u201CLos ni\xF1os cuentan los pajaritos cada ma\xF1ana, antes incluso del t\xE9.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8036011250450435
+    m_Localized: "\u201CEl d\xEDa de la fiesta, la luz lleg\xF3 hasta el altar, y nadie se quer\xEDa ir.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -30,6 +30,7 @@ namespace Glasswright.Core.House
         };
 
         private readonly GameState _state;
+        private string _backTo;
 
         public RoomNavigation(GameState state)
         {
@@ -54,7 +55,9 @@ namespace Glasswright.Core.House
         /// A tela para onde Esc leva quando a tela aberta volta a outra tela, e não ao cômodo (HTML: n.backTo, como a
         /// visita → mapa); null quando volta ao cômodo.
         /// </summary>
-        public string BackScreen => Screen != null && ScreenBackTo.TryGetValue(Screen, out var back) ? back : null;
+        public string BackScreen =>
+            Screen == null ? null :
+            _backTo ?? (ScreenBackTo.TryGetValue(Screen, out var back) ? back : null);
 
         /// <summary>Avisa a apresentação de que o cômodo mudou (troca por corte de câmera).</summary>
         public event Action<string> RoomChanged;
@@ -69,6 +72,7 @@ namespace Glasswright.Core.House
             _state.VisitedRooms.Add(room);
             Current = room;
             Screen = null;
+            _backTo = null;
             RoomChanged?.Invoke(room);
         }
 
@@ -94,10 +98,16 @@ namespace Glasswright.Core.House
         /// Abre uma tela 3D por cima do cômodo atual (estação "screen"); o cômodo continua o atual, para Esc voltar a
         /// ele. HTML: Pf → Ls(n.to, { push: n }).
         /// </summary>
-        public void OpenScreen(string screen)
+        /// <param name="screen">A tela.</param>
+        /// <param name="backTo">
+        /// A tela para onde Esc volta desta vez, se não for a de sempre: a instalação aberta como memória volta à parede
+        /// (HTML: n.backTo = n.mem ? "memorias" : "mapa").
+        /// </param>
+        public void OpenScreen(string screen, string backTo = null)
         {
             if (Current == null) throw new InvalidOperationException("Abrir uma tela pede um cômodo atual.");
             Screen = screen ?? throw new ArgumentNullException(nameof(screen));
+            _backTo = backTo;
             ScreenOpened?.Invoke(screen);
         }
 

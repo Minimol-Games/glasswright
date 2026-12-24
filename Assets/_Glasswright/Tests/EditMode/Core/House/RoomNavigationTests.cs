@@ -179,5 +179,18 @@ namespace Glasswright.Core.Tests.House
             nav.OpenScreen(ScreenIds.Install);
             Assert.AreEqual(ScreenIds.Map, nav.BackScreen, "HTML: instal, n.backTo = \"mapa\"");
         }
+
+        [Test]
+        public void BackScreen_OnAMemory_IsTheWall_OnlyThatTime()
+        {
+            // HTML: n.backTo = n.mem ? "memorias" : "mapa"; a parede volta ao cômodo.
+            var nav = Nav(new GameState(), RoomIds.Shop);
+            nav.OpenScreen(ScreenIds.Memories);
+            Assert.IsNull(nav.BackScreen);
+            nav.OpenScreen(ScreenIds.Install, ScreenIds.Memories);
+            Assert.AreEqual(ScreenIds.Memories, nav.BackScreen);
+            nav.OpenScreen(ScreenIds.Install);
+            Assert.AreEqual(ScreenIds.Map, nav.BackScreen);
+        }
     }
 }

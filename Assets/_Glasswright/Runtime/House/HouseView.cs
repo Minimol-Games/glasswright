@@ -163,7 +163,12 @@ namespace Glasswright.House
                 CutScreenPerspective(screen.CameraAnchor, screen.FieldOfView);
             }
             else CutScreenCamera(screen.CameraAnchor, screen.OrthographicSize);
-            screen.ApplyAmbient();
+            if (screen.Lighting != null)
+            {
+                screen.Lighting.Apply(Hour);
+                screen.Lighting.ApplyAmbient();
+            }
+            else screen.ApplyAmbient();
             return screen;
         }
 

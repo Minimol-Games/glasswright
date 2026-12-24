@@ -32,7 +32,12 @@ namespace Glasswright.House
         [Tooltip("O que se clica na tela (a carta no centro, o papel aberto…).")]
         [SerializeField] private Hotspot[] _hotspots = new Hotspot[0];
 
+        [Tooltip("A luz da tela nas três horas do dia, se ela muda com a hora (HTML: n.applyHour); vazia usa o ambiente acima.")]
+        [SerializeField] private RoomHourLighting _lighting;
+
         public string Id => _id;
+
+        public RoomHourLighting Lighting => _lighting;
 
         public IReadOnlyList<Hotspot> Hotspots => _hotspots;
 
