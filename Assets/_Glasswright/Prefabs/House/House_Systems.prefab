@@ -1095,6 +1095,27 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _skip: {fileID: -1009410431763332188, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _previousHour: {fileID: -6684598000134569424, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _nextHour: {fileID: -6557379461459649097, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _pillSkip:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8027375321120768
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _pillHour:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8027375442755584
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _mapNames:
   - Id: casa
     Name:

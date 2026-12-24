@@ -33,6 +33,10 @@ namespace Glasswright.House
         [Tooltip("Opcional: para onde o objeto de história vai com a janela acesa, como o gato que acha a luz (HTML: H.react(1)).")]
         [SerializeField] private Transform _storyInTheLight;
 
+        [Tooltip("O fogo do cômodo: forno, lareira ou velas (HTML: H.ovenL).")]
+        [SerializeField] private Light _fire;
+
+        private float _fireIntensity = -1;
         private Vector3 _storyHome;
         private Quaternion _storyHomeRotation;
         private bool _reacted;
@@ -67,9 +71,18 @@ namespace Glasswright.House
             t.SetPositionAndRotation(_storyInTheLight.position, _storyInTheLight.rotation);
         }
 
+        /// <summary>O fogo mais forte ou mais fraco, em relação ao da visita (HTML: H.ovenL.intensity = n.oven).</summary>
+        public void SetFire(float amount)
+        {
+            if (_fire == null) return;
+            if (_fireIntensity < 0) _fireIntensity = _fire.intensity;
+            _fire.intensity = _fireIntensity * amount;
+        }
+
         // HTML: H.react(0), ao entrar.
         private void Settle()
         {
+            SetFire(1);
             if (!_reacted) return;
             _reacted = false;
             _story.transform.localPosition = _storyHome;

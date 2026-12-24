@@ -2,6 +2,7 @@ using System.Collections;
 using Glasswright.App.House;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.UI.Hud;
 using NUnit.Framework;
@@ -302,6 +303,65 @@ namespace Glasswright.PlayMode.Tests.House
             var day = _boot.State.Day;
             _boot.Input.Focused.Activate();
             Assert.AreEqual(day + 1, _boot.State.Day, "HTML: NV.goHomeNextDay");
+        }
+
+        [UnityTest]
+        public IEnumerator Cozy_SkipsToTheCloth_AndWaitsForTheClick()
+        {
+            yield return Arrive("E05");
+            CloseLine();
+            yield return null;
+            Press(_keyboard.sKey);
+            yield return null;
+            Release(_keyboard.sKey);
+            Assert.AreEqual(InstallStep.Panels, _boot.Installing.Step, "só no Aconchego (HTML: GWinstalPular)");
+            Assert.IsEmpty(_boot.Controls.PillTexts);
+
+            _boot.State.PlayStyle = PlayStyle.Cozy;
+            yield return null;
+            Assert.AreEqual("S Pular", _boot.Controls.PillTexts[0], "c7284bd1");
+            Press(_keyboard.sKey);
+            yield return null;
+            Release(_keyboard.sKey);
+            Assert.AreEqual(InstallStep.Cloth, _boot.Installing.Step);
+            Assert.AreEqual(_boot.Installing.PanelCount, _boot.Installing.PanelsPlaced);
+            for (var i = 0; i < _boot.Installing.PanelCount; i++)
+                Assert.AreEqual(-0.55f, _boot.InstallView.Panel(i).localPosition.x, 1e-3f, "painel " + i + " no vão");
+            yield return new WaitForSecondsRealtime(1.8f);
+            Assert.AreEqual(InstallStep.Cloth, _boot.Installing.Step, "HTML: a tecla S não marca a queda do pano");
+        }
+
+        [UnityTest]
+        public IEnumerator Arrows_ChangeTheHour_WithTheWindowLit()
+        {
+            yield return ReachTheReveal("E01");
+            Assert.AreEqual(HouseHour.Afternoon, _boot.State.Hour, "quem sai de manhã chega à tarde");
+            Assert.IsEmpty(_boot.Controls.PillTexts, "a contemplação não tem pílulas");
+            var afternoon = _boot.InstallView.Reveal.Sun.intensity;
+            Press(_keyboard.rightArrowKey);
+            yield return null;
+            Release(_keyboard.rightArrowKey);
+            yield return null;
+            Assert.AreEqual(HouseHour.Night, _boot.State.Hour, "HTML: St.setHour(St.hour() + 1)");
+            Assert.Less(_boot.InstallView.Reveal.Sun.intensity, afternoon * 0.5f);
+            Press(_keyboard.leftArrowKey);
+            yield return null;
+            Release(_keyboard.leftArrowKey);
+            yield return null;
+            Assert.AreEqual(HouseHour.Afternoon, _boot.State.Hour);
+            _boot.Input.Focused.Activate();
+            yield return null;
+            Assert.AreEqual("← → Hora do dia", _boot.Controls.PillTexts[0], "78417146");
+        }
+
+        [UnityTest]
+        public IEnumerator SecondInstallation_KeepsAdasNoteForLater()
+        {
+            yield return Arrive("E01", "automatica");
+            _boot.State.StageRepeats[CraftStage.Install.ToString()] = 1;
+            CloseLine();
+            yield return WaitForStep(InstallStep.Revealed);
+            Assert.IsFalse(_boot.State.CraftNoteShown, "sem as Opções (E11) o bilhete não se perde");
         }
 
         [UnityTest]

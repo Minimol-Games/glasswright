@@ -2833,6 +2833,7 @@ MonoBehaviour:
   _workLightIntensity: 0.84
   _windowLight: {fileID: 5346381459423976267}
   _storyInTheLight: {fileID: 8774972479504813007}
+  _fire: {fileID: 4929603000901949769}
 --- !u!1 &1080581226352801291
 GameObject:
   m_ObjectHideFlags: 0
@@ -7375,6 +7376,10 @@ MonoBehaviour:
   - 0.02
   - 0.02
   - 0
+  _fire:
+  - 0.83
+  - 1
+  - 4
   _wallZ: 3
 --- !u!1 &3149427558227627050
 GameObject:
@@ -15999,6 +16004,7 @@ MonoBehaviour:
   _workLightIntensity: 0.7
   _windowLight: {fileID: 3764825686986540490}
   _storyInTheLight: {fileID: 0}
+  _fire: {fileID: 353196753650336624}
 --- !u!1 &6220267501305399765
 GameObject:
   m_ObjectHideFlags: 0
@@ -18138,6 +18144,7 @@ MonoBehaviour:
   _workLightIntensity: 0.7
   _windowLight: {fileID: 2889271163512286197}
   _storyInTheLight: {fileID: 0}
+  _fire: {fileID: 3222910292724656465}
 --- !u!1 &7140930232506100520
 GameObject:
   m_ObjectHideFlags: 0

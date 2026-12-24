@@ -52,6 +52,9 @@ namespace Glasswright.House
         [Tooltip("A opacidade do feixe, por hora (HTML: 0,04 e 0 à noite; metade aqui, onde a soma aparece mais).")]
         [SerializeField] private float[] _beamOpacity = { 0.02f, 0.02f, 0f };
 
+        [Tooltip("O fogo do cômodo por hora, em relação ao da visita (HTML: oven 0,5, 0,6 e 5, sobre 0,6).")]
+        [SerializeField] private float[] _fire = { 0.83f, 1f, 4f };
+
         [Tooltip("O z local da face da parede.")]
         [SerializeField] private float _wallZ = 3;
 
@@ -66,6 +69,9 @@ namespace Glasswright.House
 
         /// <summary>Quanto o vidro brilha na hora mostrada.</summary>
         public float PaneBrightness => _pane[_lighting.Hour < 0 ? 0 : _lighting.Hour];
+
+        /// <summary>Quanto o fogo do cômodo brilha na hora mostrada, em relação ao da visita.</summary>
+        public float FireBrightness => _fire[_lighting.Hour < 0 ? 0 : _lighting.Hour];
 
         /// <summary>Acende a janela na hora do dia, com a arte projetada pelo sol.</summary>
         public void Show(InstallLayout layout, Texture art, int hour)

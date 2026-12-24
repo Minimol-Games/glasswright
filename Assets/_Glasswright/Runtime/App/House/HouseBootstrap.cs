@@ -695,6 +695,9 @@ namespace Glasswright.App.House
             yield return _prevRoom;
             yield return _nextRoom;
             yield return _back;
+            yield return _skip;
+            yield return _previousHour;
+            yield return _nextHour;
         }
 
         private (int coins, int day, bool folded, bool early, Locale locale) _statusKey = (-1, -1, false, false, null);
@@ -810,6 +813,7 @@ namespace Glasswright.App.House
             {
                 // Numa tela 3D, Q/E não trocam de cômodo e Esc (B) volta ao cômodo (HTML: K0 só na cena "A"; tv).
                 if (Pressed(_back)) GoBack();
+                else if (Navigation.Screen == ScreenIds.Install) UpdateInstallKeys();
                 return;
             }
             if (_house.Zoomed != null)
@@ -1752,7 +1756,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1761,7 +1765,7 @@ namespace Glasswright.App.House
         /// <summary>
         /// As pílulas de controle e o botão de voltar, refeitos só quando o que mostram muda (HTML: If). No cômodo: A com o
         /// verbo da estação em foco, LB/RB com mais de um cômodo visitado e B com o cômodo anterior; de perto: A com a ação
-        /// (ou o carinho) e B para voltar. Nas telas 3D somem (If só na cena "A").
+        /// (ou o carinho) e B para voltar. Nas telas 3D somem, menos as da própria tela (HTML: pills).
         /// </summary>
         private void SyncControls()
         {
@@ -1771,7 +1775,7 @@ namespace Glasswright.App.House
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept,
-                zoomed == null ? _input.Focused?.Verb : null);
+                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill());
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;
@@ -1779,6 +1783,7 @@ namespace Glasswright.App.House
             if (Navigation.Screen != null)
             {
                 _controls.Hide();
+                if (AddInstallPill(_pills, key.Item10)) _controls.Show(_pills, pad);
                 return;
             }
             var backTarget = Navigation.BackTarget;
