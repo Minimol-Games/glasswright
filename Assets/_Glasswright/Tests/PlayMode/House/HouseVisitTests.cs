@@ -129,6 +129,40 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.StartsWith("“Essa é a bola do Davy", Caption, "HTML: H.storyLine (44cbcfc8)");
         }
 
+        [UnityTest]
+        public IEnumerator IrenesPin_OpensTheChapel_WithItsOwnCameraAndTheBellRope()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 5;
+            s.CurrentOrder = "E05";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Delivered;
+            s.Orders["E02"] = OrderStage.Delivered;
+            s.Orders["E05"] = OrderStage.Accepted;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            _boot.MapView.Pin("E05").Hotspot.Activate();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Visit, _boot.Navigation.Screen);
+            Assert.AreEqual("capela", _boot.VisitRoom.Id, "HTML: NV.cidade.E05");
+            StringAssert.StartsWith("“Que bom que você veio. Desde o inverno", Caption, "HTML: VIS.E05.ante[0]");
+            var cam = Camera.main.transform;
+            Assert.AreEqual(_boot.VisitRoom.CameraAnchor.position.y, cam.position.y, 1e-4,
+                "HTML: H.CAM.front sobe com o centro da janela alta da capela");
+            Next();
+            Next();
+            Next();
+            Assert.IsTrue(_boot.Visit.CanMeasure);
+            Assert.AreEqual("Olhar a corda do sino", _boot.VisitRoom.Story.Verb.GetLocalizedString(), "f2f23779");
+            _boot.VisitRoom.Story.Activate();
+            yield return null;
+            StringAssert.StartsWith("“Essa é a corda do sino", Caption, "HTML: H.storyLine (191bb66b)");
+        }
+
         // Sem recarregar a cena, para a opção de Ofício ficar.
         private IEnumerator OpenLucysVisitKeepingOptions()
         {

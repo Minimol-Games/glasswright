@@ -33,6 +33,9 @@ namespace Glasswright.App.House
             VisitView = view;
             Visit = new VisitSession(State, State.CurrentOrder);
             VisitRoom = view.Show(Visit.Room);
+            // HTML: H.CAM.front sobe com o centro da janela (cy); a capela tem o peitoril mais alto.
+            if (VisitRoom != null && VisitRoom.CameraAnchor != null && view.GetComponent<HouseScreen>() is { } screen)
+                _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
             Visit.Start();
             SyncVisitHotspots();
             SayVisitLine();
