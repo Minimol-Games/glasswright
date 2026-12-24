@@ -47,6 +47,9 @@ namespace Glasswright.Bench.Table
         [SerializeField] private StainedGlassCatalog _catalog;
         [SerializeField] private FigureCatalog _figures;
 
+        [Tooltip("Abre a mesa do Inspector ao começar (a cena de teste); a bancada do jogo espera o OpenOrder.")]
+        [SerializeField] private bool _showOnStart = true;
+
         [Tooltip("Id do vitral no HTML: V01–V10, B01, B02.")]
         [SerializeField] private string _windowId = "V04";
 
@@ -482,7 +485,43 @@ namespace Glasswright.Bench.Table
             }
         }
 
-        private void Start() => Show();
+        private void Start()
+        {
+            if (_showOnStart) Show();
+        }
+
+        // HTML: t5(corte, tamanho, escala); a escala curta da encomenda (E.escalaCurta).
+        private bool _shortScale;
+
+        /// <summary>
+        /// Abre a mesa da encomenda com o que a casa calculou (HTML: L.ir("T06", { enc }) → new C7 com as opções da mesa e
+        /// do ofício): o vitral, o corte, o tamanho, as sementes, a sujeira, as opções da mesa e o acesso às ferramentas.
+        /// <paramref name="record"/> é o registro da encomenda no estado do jogo (as folhas e o cortado do D02).
+        /// </summary>
+        public void OpenOrder(string stainedGlass, string cut, int size, bool shortScale, TableSetup setup,
+            BenchToolOptions tools, BenchOrderRecord record)
+        {
+            _windowId = stainedGlass.ToUpperInvariant();
+            _cut = CutKinds.FromHtmlId(cut);
+            _size = size;
+            _shortScale = shortScale;
+            _seed = unchecked((int)setup.Seed);
+            _orderSeed = unchecked((int)setup.PieceSeed);
+            _partial = setup.PartialPercent;
+            _dirtyPieces = setup.DirtyCount;
+            _dirtKind = setup.DirtKind;
+            _rotation = setup.Rotation;
+            _flips = setup.Flips;
+            _clusters = setup.Clusters;
+            _snap = setup.Snap;
+            _reference = setup.Reference;
+            _locatorAccess = tools.Locator;
+            _magnifierAccess = tools.Magnifier;
+            _pileHelpAccess = tools.PileHelp;
+            _cozyPreset = tools.Cozy;
+            Record = record ?? new BenchOrderRecord();
+            Show();
+        }
 
         private void OnEnable()
         {
@@ -1201,7 +1240,7 @@ namespace Glasswright.Bench.Table
             PolishDone = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
-            var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, false) ?? _size;
+            var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, _shortScale) ?? _size;
             var cut = CutGenerator.Generate(glass, _cut, size,
                 _figuresOn && _figures != null ? _figures.Set : null);
             _benchCut = cut;

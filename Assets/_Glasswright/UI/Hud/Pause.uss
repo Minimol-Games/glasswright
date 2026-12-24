@@ -73,6 +73,11 @@
     -unity-font-style: bold;
 }
 
+/* HTML: .gwB fora da bancada e .gwC na bancada. */
+.gw-pausa__botao--oculto {
+    display: none;
+}
+
 /* HTML: [data-p=cont], latão-chapa com a borda latão-escuro. */
 .gw-pausa__botao--continuar {
     background-color: rgb(226, 184, 102);

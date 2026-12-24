@@ -25,6 +25,18 @@ namespace Glasswright.House
         [Tooltip("As telas 3D da casa (instâncias dos prefabs Screen_*), ligadas na cena.")]
         [SerializeField] private HouseScreen[] _screens = new HouseScreen[0];
 
+        /// <summary>
+        /// Liga ou desliga a câmera da casa (e o que está no objeto dela, como o AudioListener): a bancada traz a câmera
+        /// dela por cima (HTML: GW.show("bench") cobre o palco da casa).
+        /// </summary>
+        public bool CameraActive => _camera != null && _camera.gameObject.activeSelf;
+
+        /// <summary>Liga ou desliga a câmera da casa (ver <see cref="CameraActive"/>).</summary>
+        public void SetCameraActive(bool on)
+        {
+            if (_camera != null) _camera.gameObject.SetActive(on);
+        }
+
         public IReadOnlyList<Room> Rooms => _rooms;
 
         public IReadOnlyList<HouseScreen> Screens => _screens;

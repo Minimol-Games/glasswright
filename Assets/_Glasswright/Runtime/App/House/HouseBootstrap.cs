@@ -27,7 +27,7 @@ namespace Glasswright.App.House
     /// As telas das estações ainda não existem: ativar uma estação que não é porta não faz nada.
     /// HTML: K0 (L25883), em (L25869), teclado da casa (L26310).
     /// </summary>
-    public sealed class HouseBootstrap : MonoBehaviour
+    public sealed partial class HouseBootstrap : MonoBehaviour
     {
         [SerializeField] private HouseView _house;
         [SerializeField] private SceneInputDriver _input;
@@ -726,7 +726,7 @@ namespace Glasswright.App.House
             _pause.SetTexts(Text(_pauseTitle), Array.ConvertAll(_pauseButtons, Text), Text(_pauseSafe), Text(_pauseHelp));
             _pauseLayer ??= Owner.Open(InputLayer.Pause);
             _pause.Closed += OnPauseClosed;
-            _pause.Show(PauseMetaText(), OnPauseChoice);
+            _pause.Show(PauseMetaText(), OnPauseChoice, BenchOpen);
         }
 
         // HTML: GWf 19083f42 com o saldo, o "Nome na cidade" (vazio no Aconchego, NV.relax) e a data curta, separados
@@ -750,6 +750,9 @@ namespace Glasswright.App.House
             {
                 case PauseChoice.Notebook:
                     GoToTheNotebook(); // HTML: St.go("caderno")
+                    break;
+                case PauseChoice.LeaveTable:
+                    CloseBench(); // HTML: GW.closeBench(!1)
                     break;
                 case PauseChoice.Tidy:
                     // HTML: NV.arruma("pausa") e a legenda a1ed607e.
@@ -784,6 +787,11 @@ namespace Glasswright.App.House
 
         private void Update()
         {
+            if (BenchOpen)
+            {
+                UpdateBench();
+                return;
+            }
             SyncVerbs();
             SyncControls();
             SyncStatus();
@@ -1898,6 +1906,7 @@ namespace Glasswright.App.House
                 ShowPlain(BlockText(block));
                 return;
             }
+            if (TryOpenBench(h)) return;
             var door = h.GetComponent<RoomDoor>();
             if (door != null)
             {

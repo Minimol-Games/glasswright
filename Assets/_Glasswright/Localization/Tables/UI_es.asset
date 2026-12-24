@@ -3477,6 +3477,10 @@ MonoBehaviour:
     m_Localized: Maestro de la catedral
     m_Metadata:
       m_Items: []
+  - m_Id: 7682841793953792
+    m_Localized: Levantarse de la mesa
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
