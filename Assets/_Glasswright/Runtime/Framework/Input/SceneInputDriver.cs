@@ -24,6 +24,9 @@ namespace Glasswright.Framework.Input
         [SerializeField] private InputActionReference _navigate;
         [SerializeField] private InputActionReference _submit;
 
+        [Tooltip("Modo fino do arrasto: Shift ou o botão direito (HTML: GWfino).")]
+        [SerializeField] private InputActionReference _fine;
+
         [Tooltip("UI por cima da cena: o ponteiro sobre um elemento clicável dela não está na cena.")]
         [SerializeField] private UIDocument[] _overlays = Array.Empty<UIDocument>();
 
@@ -42,6 +45,12 @@ namespace Glasswright.Framework.Input
         private IDisposable _dialogueLayer;
         private Vector2 _lastPointer;
         private bool _navigateHeld;
+
+        // O gesto contínuo (A07): arrastando com o ponteiro ou segurando a tecla.
+        private const double NudgeDelay = 0.5, NudgeInterval = 1 / 30.0;
+        private ISceneGesture _gesture;
+        private bool _dragging, _holding, _adjusted;
+        private double _gestureStart, _nextNudge, _dragAlong, _dragOffset;
 
         /// <summary>O hotspot com o foco (mouse em cima ou setas), ou null.</summary>
         public Hotspot Focused { get; private set; }
@@ -63,11 +72,26 @@ namespace Glasswright.Framework.Input
         /// </summary>
         public void SetOffRule(Func<Hotspot, bool> isOff) => _isOff = isOff;
 
-        private bool IsOn(Hotspot h) => h != null && (_isOff == null || !_isOff(h));
+        // Fora da lista atual a estação não existe para o input (HTML: lr(n), só os alvos com on()).
+        private bool IsOn(Hotspot h) => h != null && IndexOf(h) >= 0 && (_isOff == null || !_isOff(h));
+
+        /// <summary>
+        /// O gesto contínuo da estação <see cref="ISceneGesture.Handle"/>, no lugar do clique dela; null tira. Trocar os
+        /// hotspots também o tira.
+        /// </summary>
+        public void SetGesture(ISceneGesture gesture)
+        {
+            _gesture = gesture;
+            _dragging = _holding = false;
+        }
+
+        /// <summary>O jogador está segurando ou arrastando o gesto.</summary>
+        public bool GestureActive => _dragging || _holding;
 
         public void SetHotspots(IReadOnlyList<Hotspot> hotspots)
         {
             SetFocus(null);
+            SetGesture(null);
             _hotspots = hotspots ?? Array.Empty<Hotspot>();
             foreach (var h in _hotspots) h.SetFocused(false);
         }
@@ -88,6 +112,7 @@ namespace Glasswright.Framework.Input
             yield return _click;
             yield return _navigate;
             yield return _submit;
+            yield return _fine;
         }
 
         private void Update()
@@ -98,7 +123,8 @@ namespace Glasswright.Framework.Input
             SyncDialogueLayer();
 
             HandlePointer(now);
-            HandleNavigate();
+            if (_dragging || _holding) HandleNudge(now);
+            else HandleNavigate();
             HandleSubmit(now);
             SyncDialogueLayer();
         }
@@ -127,6 +153,19 @@ namespace Glasswright.Framework.Input
                 var via = click.activeControl?.device is Touchscreen ? InputVia.Touch : InputVia.Mouse;
                 _reading.PointerDown(via, now);
                 _owner.PointerDown(onScene, pos);
+                if (_gesture != null && !_holding && _owner.SceneAccepts(onScene) && Pick(pos) == _gesture.Handle) BeginDrag(pos, now);
+            }
+            if (_dragging)
+            {
+                if (click.WasReleasedThisFrame())
+                {
+                    // Soltar o arrasto não é um clique na cena (HTML: n.GWsup); a legenda aberta sai com ele.
+                    _reading.Click(now);
+                    EndGesture(now);
+                }
+                else Drag(pos);
+                _lastPointer = pos;
+                return;
             }
             if (click.IsPressed()) _owner.PointerMove(pos, true);
             if (click.WasReleasedThisFrame())
@@ -177,13 +216,78 @@ namespace Glasswright.Framework.Input
             if (next >= 0) SetFocus(_onHotspots[next]);
         }
 
+        private void BeginDrag(Vector2 pos, double now)
+        {
+            SetFocus(_gesture.Handle);
+            _dragging = true;
+            _adjusted = false;
+            _gestureStart = now;
+            GestureLine(out var a, out var b);
+            _dragAlong = LineDrag.Along(a, b, pos);
+            _dragOffset = LineDrag.Offset(a, b, pos);
+        }
+
+        // HTML: T_ com prog.free, o arrasto relativo nos dois sentidos, com ganho.
+        private void Drag(Vector2 pos)
+        {
+            GestureLine(out var a, out var b);
+            var along = LineDrag.Along(a, b, pos);
+            if (along == _dragAlong && pos == _lastPointer) return;
+            var fine = _fine != null && _fine.action.IsPressed();
+            var next = _gesture.Position + (along - _dragAlong) * _gesture.Gain(false, fine);
+            _dragAlong = along;
+            var px = 1080.0 / Mathf.Max(1, Screen.height);
+            _gesture.Move(next, (LineDrag.Offset(a, b, pos) - _dragOffset) * px, Vector2.Distance(a, b) * px);
+        }
+
+        private void GestureLine(out Vector2 a, out Vector2 b)
+        {
+            a = _camera.WorldToScreenPoint(_gesture.LineStart);
+            b = _camera.WorldToScreenPoint(_gesture.LineEnd);
+        }
+
+        private void EndGesture(double now)
+        {
+            var gesture = _gesture;
+            _dragging = _holding = false;
+            gesture?.Release((now - _gestureStart) * 1000, _adjusted);
+        }
+
+        // As setas ajustam enquanto se segura, com repetição (HTML: n.key com o keydown repetido).
+        private void HandleNudge(double now)
+        {
+            var v = _navigate != null ? _navigate.action.ReadValue<Vector2>() : Vector2.zero;
+            var held = v.magnitude >= _navigateThreshold;
+            var step = held && !_navigateHeld;
+            _navigateHeld = held;
+            if (!held || (!step && now < _nextNudge)) return;
+            _nextNudge = now + (step ? NudgeDelay : NudgeInterval);
+            _adjusted = true;
+            _gesture.Nudge((Mathf.Abs(v.x) >= Mathf.Abs(v.y) ? v.x : v.y) > 0 ? 1 : -1);
+        }
+
         private void HandleSubmit(double now)
         {
+            if (_holding)
+            {
+                if (_submit.action.WasReleasedThisFrame() || !_submit.action.IsPressed()) EndGesture(now);
+                else
+                    _gesture.Move(_gesture.Position + Time.unscaledDeltaTime / _gesture.HoldSeconds * _gesture.Gain(true, false), 0, 0);
+                return;
+            }
             if (_submit == null || !_submit.action.WasPressedThisFrame()) return;
             var via = _submit.action.activeControl?.device is Gamepad ? InputVia.Gamepad : InputVia.Keyboard;
             if (_reading.Key(via, now, repeat: false)) return;
             SyncDialogueLayer();
-            if (_owner.Top == null && Focused != null) Focused.Activate();
+            if (_owner.Top != null || Focused == null || _dragging) return;
+            if (_gesture != null && Focused == _gesture.Handle)
+            {
+                _holding = true;
+                _adjusted = false;
+                _gestureStart = now;
+                return;
+            }
+            Focused.Activate();
         }
 
         /// <summary>Leva o foco a uma estação (para os testes).</summary>

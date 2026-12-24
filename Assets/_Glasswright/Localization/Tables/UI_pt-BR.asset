@@ -3847,6 +3847,110 @@ MonoBehaviour:
     m_Localized: "\u201CEssa \xE9 a corda do sino. Ele s\xF3 toca na festa da colheita, e festa sem luz, convenhamos, n\xE3o \xE9 festa.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7982308778737664
+    m_Localized: Largura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344000
+    m_Localized: Altura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344001
+    m_Localized: "Altura at\xE9 a nascente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538304
+    m_Localized: Flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538305
+    m_Localized: Raio do arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538306
+    m_Localized: prenda a ponta da fita no canto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538307
+    m_Localized: prenda a ponta da fita embaixo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538308
+    m_Localized: "prenda a ponta da fita no peitoril, junto \xE0 ombreira"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538309
+    m_Localized: "segure e puxe a fita at\xE9 o canto da madeira; solte ali. Teclado: segure Enter, \u2190 \u2192 ajustam 1 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538310
+    m_Localized: "puxe a fita at\xE9 em cima e solte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538311
+    m_Localized: "puxe a fita at\xE9 a imposta, onde a pedra deixa de ser reta, e solte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538312
+    m_Localized: Medidas tiradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538313
+    m_Localized: "A casa mede por voc\xEA (Op\xE7\xF5es \u203A Jogabilidade)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538314
+    m_Localized: Prender a ponta da fita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538315
+    m_Localized: 'Medir: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538316
+    m_Localized: Anotar as medidas (a casa faz)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538317
+    m_Localized: Guardar a ficha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538318
+    m_Localized: Segure e puxe a fita.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538319
+    m_Localized: "Puxe a fita at\xE9 o canto da madeira e solte ali."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538320
+    m_Localized: "Puxe a fita at\xE9 a imposta e solte ali."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538321
+    m_Localized: "Faltou um pouco. Me\xE7a de novo, sem pressa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538322
+    m_Localized: "Passou um pouco. Me\xE7a de novo, sem pressa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538323
+    m_Localized: Bem no canto. A Ada ia gostar dessa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538324
+    m_Localized: "O l\xE1pis errou um pouco. A Ada conferia duas vezes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538325
+    m_Localized: Boa o bastante. A Ada conferia duas vezes.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538326
+    m_Localized: 'Medida anotada: {0}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

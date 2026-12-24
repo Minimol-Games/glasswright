@@ -3845,6 +3845,110 @@ MonoBehaviour:
     m_Localized: "\u201CEsa es la cuerda de la campana. Solo suena en la fiesta de la cosecha, y una fiesta sin luz, seamos sinceros, no es fiesta.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7982308778737664
+    m_Localized: Ancho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344000
+    m_Localized: Alto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344001
+    m_Localized: Altura hasta el arranque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538304
+    m_Localized: Flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538305
+    m_Localized: Radio del arco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538306
+    m_Localized: fija la punta de la cinta en la esquina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538307
+    m_Localized: fija la punta de la cinta abajo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538308
+    m_Localized: "fija la punta de la cinta en el alf\xE9izar, junto a la jamba"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538309
+    m_Localized: "mant\xE9n y tira de la cinta hasta la esquina de la madera; suelta ah\xED. Teclado: mant\xE9n Enter, \u2190 \u2192 ajustan 1 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538310
+    m_Localized: tira de la cinta hasta arriba y suelta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538311
+    m_Localized: tira de la cinta hasta la imposta, donde la piedra deja de ser recta, y suelta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538312
+    m_Localized: Medidas tomadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538313
+    m_Localized: "La casa mide por ti (Opciones \u203A Jugabilidad)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538314
+    m_Localized: Fijar la punta de la cinta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538315
+    m_Localized: 'Medir: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538316
+    m_Localized: Anotar las medidas (lo hace la casa)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538317
+    m_Localized: Guardar la ficha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538318
+    m_Localized: "Mant\xE9n pulsado y tira de la cinta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538319
+    m_Localized: "Tira de la cinta hasta la esquina de la madera y su\xE9ltala ah\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538320
+    m_Localized: "Tira de la cinta hasta la imposta y su\xE9ltala ah\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538321
+    m_Localized: "Falt\xF3 un poco. Mide otra vez, sin prisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538322
+    m_Localized: "Se pas\xF3 un poco. Mide otra vez, sin prisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538323
+    m_Localized: "Justo en la esquina. A Ada le habr\xEDa gustado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538324
+    m_Localized: "El l\xE1piz se desvi\xF3 un poco. Ada revisaba dos veces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538325
+    m_Localized: Bastante bien. Ada revisaba dos veces.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538326
+    m_Localized: 'Medida anotada: {0}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
