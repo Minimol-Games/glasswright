@@ -49,5 +49,17 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(1500, TownMapPlan.X(0.75), Eps);
             Assert.AreEqual(460, TownMapPlan.Y(0), Eps);
         }
+
+        [Test]
+        public void KeyHouseSites_SitBesideThePins()
+        {
+            var sites = TownMapPlan.KeyHouseSites;
+            Assert.AreEqual(5, sites.Length);
+            Assert.AreEqual("ofi", sites[0].Kind);
+            Assert.AreEqual(265, sites[0].X, Eps, "i(−0,4 − 0,085)");
+            Assert.AreEqual(358, sites[0].Y, Eps, "s(−0,1 − 0,002)");
+            Assert.AreEqual("glass", sites[3].Kind);
+            Assert.AreEqual(1105, sites[3].X, Eps, "i(0,46 − 0,105)");
+        }
     }
 }

@@ -38,6 +38,22 @@ namespace Glasswright.Core.House
             new double2(0.62 - 0.075, 0.2 - 0.02 - 0.05),
         };
 
+        /// <summary>A escala do desenho das casas-chave (HTML: GWcasa(n, …, 1.32)).</summary>
+        public const double KeyHouseScale = 1.32;
+
+        /// <summary>
+        /// As casas-chave, na ordem do Sf, com a base em pixels: x = i(Sf.x + dx), y = s(Sf.z + dz) (HTML: cw, laço
+        /// "casas-chave" com GWCASAS).
+        /// </summary>
+        public static readonly MapKeyHouse[] KeyHouseSites =
+        {
+            new MapKeyHouse(TownMap.Home, "ofi", X(-0.4 - 0.085), Y(-0.1 - 0.002)),
+            new MapKeyHouse("E01", "pad", X(0.1 - 0.075), Y(0.14 + 0.008)),
+            new MapKeyHouse("E02", "davy", X(-0.18 - 0.07), Y(-0.3 + 0.135)),
+            new MapKeyHouse(TownMap.GlassCo, "glass", X(0.46 - 0.105), Y(-0.2 + 0.006)),
+            new MapKeyHouse("E05", "cap", X(0.62 - 0.075), Y(0.2 - 0.02)),
+        };
+
         /// <summary>x do mapa → pixel do canvas (HTML: i).</summary>
         public static double X(double u) => (u / MapWidth + 0.5) * CanvasWidth;
 

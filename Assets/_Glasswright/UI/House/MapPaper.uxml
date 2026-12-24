@@ -9,6 +9,7 @@
         <ui:Label name="mapa-rua-mercado" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--mercado" picking-mode="Ignore" />
         <ui:Label name="mapa-rua-vidreiros" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--vidreiros" picking-mode="Ignore" />
         <ui:Label name="mapa-rua-forno" class="gw-mapa-texto gw-mapa-rua gw-mapa-rua--forno" picking-mode="Ignore" />
+        <ui:Label name="mapa-glassco" class="gw-mapa-texto gw-mapa-glassco" picking-mode="Ignore" />
         <ui:VisualElement name="mapa-titulo-caixa" class="gw-mapa-titulo-caixa" picking-mode="Ignore" />
         <ui:Label name="mapa-titulo" class="gw-mapa-texto gw-mapa-titulo" picking-mode="Ignore" />
         <ui:Label name="mapa-subtitulo" class="gw-mapa-texto gw-mapa-subtitulo" picking-mode="Ignore" />
