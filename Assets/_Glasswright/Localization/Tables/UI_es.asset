@@ -3481,6 +3481,18 @@ MonoBehaviour:
     m_Localized: Levantarse de la mesa
     m_Metadata:
       m_Items: []
+  - m_Id: 7687960191205376
+    m_Localized: "<b>Vitral montado.</b> {0} sobre el cart\xF3n. Ahora, el <b>caj\xF3n</b>, en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915520
+    m_Localized: 1 panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915521
+    m_Localized: '{0} paneles'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

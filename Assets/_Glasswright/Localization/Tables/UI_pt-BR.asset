@@ -3481,6 +3481,18 @@ MonoBehaviour:
     m_Localized: Levantar da mesa
     m_Metadata:
       m_Items: []
+  - m_Id: 7687960191205376
+    m_Localized: "<b>Vitral montado.</b> {0} sobre o cart\xE3o. Agora, o <b>caixote</b>, no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915520
+    m_Localized: 1 painel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915521
+    m_Localized: "{0} pain\xE9is"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -493,6 +493,19 @@ namespace Glasswright.Bench.Table
         // HTML: t5(corte, tamanho, escala); a escala curta da encomenda (E.escalaCurta).
         private bool _shortScale;
 
+        // A mesa foi aberta pela casa para uma encomenda (HTML: T06 com enc); o fim avisa a casa e não abre o painel.
+        private bool _orderTable;
+        private bool _orderFinished;
+
+        /// <summary>
+        /// A mesa da encomenda acabou: 650 ms depois do polimento a bancada devolve o vitral à casa (HTML: cs → be(o) →
+        /// __gwHook.benchDone). Só na mesa aberta por <see cref="OpenOrder"/>; a mesa livre abre o painel do fim.
+        /// </summary>
+        public event System.Action OrderFinished;
+
+        /// <summary>A mesa foi aberta para uma encomenda (<see cref="OpenOrder"/>).</summary>
+        public bool OrderTable => _orderTable;
+
         /// <summary>
         /// Abre a mesa da encomenda com o que a casa calculou (HTML: L.ir("T06", { enc }) → new C7 com as opções da mesa e
         /// do ofício): o vitral, o corte, o tamanho, as sementes, a sujeira, as opções da mesa e o acesso às ferramentas.
@@ -520,6 +533,7 @@ namespace Glasswright.Bench.Table
             _pileHelpAccess = tools.PileHelp;
             _cozyPreset = tools.Cozy;
             Record = record ?? new BenchOrderRecord();
+            _orderTable = true;
             Show();
         }
 
@@ -1238,6 +1252,7 @@ namespace Glasswright.Bench.Table
             (_secretView as IBenchSecret)?.ShowNotes(_papers.Shown);
             EndPolish();
             PolishDone = false;
+            _orderFinished = false;
             if (_surface.SolderLayer != null) _surface.SolderLayer.Solder = null;
             // HTML: t5(corte, tamanho, escala); o chumbo não tem tabela, cada célula é uma peça.
             var size = BenchSizeRules.TableSize(_cut.HtmlId(), _size, _shortScale) ?? _size;
@@ -1854,10 +1869,18 @@ namespace Glasswright.Bench.Table
             }
             // HTML: cs, 650 ms depois do polimento: ua, o painel do fim (ds registra o tempo); com ele aberto a mesa não
             // recebe a entrada (HTML: if (a2) return).
-            if (PolishDone && EndSummary == null && _endIn < 0) _endIn = TableEndSummary.Delay;
+            if (PolishDone && EndSummary == null && !_orderFinished && _endIn < 0) _endIn = TableEndSummary.Delay;
             if (_endIn < 0) return;
             _endIn -= Time.unscaledDeltaTime;
             if (_endIn >= 0) return;
+            if (_orderTable)
+            {
+                // HTML: ua/ds só na mesa livre; a encomenda vai a be(o), sem painel do fim nem recorde.
+                _orderFinished = true;
+                SetBenchInput(false);
+                OrderFinished?.Invoke();
+                return;
+            }
             EndSummary = TableEndSummary.Register(IntroState, _glass.Id, _cut.HtmlId(), _table.Pieces.Count, _timer);
             if (!(_endPanel is IBenchEndPanel panel)) return;
             panel.Show(EndSummary);

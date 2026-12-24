@@ -3,10 +3,12 @@ using Glasswright.Bench.Table;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
 using UnityEngine.SceneManagement;
 
 namespace Glasswright.App.House
@@ -23,6 +25,12 @@ namespace Glasswright.App.House
         [Header("Bancada (C13, D01; HTML: GW.openBench)")]
         [Tooltip("A cena da bancada, carregada por cima da casa (precisa estar na lista de cenas do build).")]
         [SerializeField] private string _benchScene = "Bench";
+
+        [Tooltip("A legenda do vitral montado (HTML: 6ded2262, {0} = NV.painelTxt()).")]
+        [SerializeField] private LocalizedString _benchBuilt;
+
+        [Tooltip("\"1 painel\" e \"{0} painéis\" (HTML: NV.painelTxt, 2887b95f).")]
+        [SerializeField] private LocalizedString[] _panelCount = new LocalizedString[2];
 
         private IDisposable _benchLayer;
         private Scene _benchSceneLoaded;
@@ -77,6 +85,7 @@ namespace Glasswright.App.House
             }
             BenchOpen = true;
             BenchOrder = id;
+            Bench.OrderFinished += OnBenchOrderFinished;
             _house.SetCameraActive(false);
             SetHouseHudVisible(false);
             var o = BenchOpeningFlow.Open(State, _content, id);
@@ -99,6 +108,7 @@ namespace Glasswright.App.House
         /// </summary>
         internal async void CloseBench()
         {
+            if (Bench != null) Bench.OrderFinished -= OnBenchOrderFinished;
             BenchOpen = false;
             Bench = null;
             BenchOrder = null;
@@ -121,6 +131,28 @@ namespace Glasswright.App.House
                 }
             }
         }
+
+        private void OnBenchOrderFinished() => FinishBench();
+
+        /// <summary>
+        /// A bancada acabou o vitral da encomenda: ele fica montado, os painéis na mesa, a casa volta à oficina e a
+        /// legenda manda ao caixote (HTML: GW.benchDone → GW.closeBench(!0) → NV.benchFinished). A subida da câmera, o
+        /// som A04 e o destaque do cavalete ficam com os tweens e o áudio (decisão 6).
+        /// </summary>
+        internal void FinishBench()
+        {
+            if (!BenchOpen) return;
+            ProductionFlow.CompleteOnBench(State);
+            CloseBench();
+            ProductionFlow.PullSheet(State, "cav"); // HTML: v7 BUG-1, o cavalete não fica sob o lençol
+            SyncSheets();
+            ShowPlain(Format(_benchBuilt, PanelCountText(WindowPanels.Count(
+                _content.StainedGlassShape(_content.OrderStainedGlass(State.CurrentOrder)).Height))));
+        }
+
+        // HTML: NV.painelTxt, "1 painel" ou "{0} painéis".
+        internal string PanelCountText(int n) =>
+            n > 1 ? Format(_panelCount[1], n) : Text(_panelCount[0]);
 
         // HTML: GW.benchPause, Esc (ou Start) na bancada abre a pausa da casa com o "Levantar da mesa".
         private void UpdateBench()
