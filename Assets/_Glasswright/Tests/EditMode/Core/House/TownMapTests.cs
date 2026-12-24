@@ -71,5 +71,20 @@ namespace Glasswright.Core.Tests.House
             ProductionFlow.Measure(s);
             Assert.AreEqual(TownMap.Home, TownMap.FocusOnOpen(s, C), "nada pendente na cidade");
         }
+
+        [Test]
+        public void FocusOnOpen_FallsBackToTheLastDestination()
+        {
+            var s = NewGameFactory.Create(C);
+            s.Mail.Clear();
+            TownMap.Remember(s, "E02");
+            Assert.AreEqual("E02", TownMap.FocusOnOpen(s, C), "HTML: de.lastDest");
+            TownMap.Remember(s, TownMap.GlassCo);
+            Assert.AreEqual(TownMap.Home, TownMap.FocusOnOpen(s, C), "Glass Co. fechada: não");
+            s.Orders["E01"] = OrderStage.Delivered;
+            Assert.AreEqual(TownMap.GlassCo, TownMap.FocusOnOpen(s, C), "Glass Co. aberta (NV.fornAberto)");
+            TownMap.Remember(s, "estacao");
+            Assert.AreEqual(TownMap.Home, TownMap.FocusOnOpen(s, C), "fora do Sf");
+        }
     }
 }

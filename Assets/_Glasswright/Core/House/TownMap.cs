@@ -41,13 +41,23 @@ namespace Glasswright.Core.House
             !StationBlocks.NeedsTheTown(s) && GlassCoFlow.HasGuardedLetterShortOfGlass(s, c);
 
         /// <summary>
-        /// Onde a lupa abre: o cliente pendente, a Glass Co. quando ela é a prioridade, senão a oficina. HTML: enter (o
-        /// último destino, de.lastDest, ainda não vai para o save).
+        /// Onde a lupa abre: o cliente pendente; senão o último destino (a Glass Co. só aberta); senão a oficina. A Glass
+        /// Co. vence tudo quando é a prioridade. HTML: enter (Ch, de.lastDest, NV.fornAberto, NV.fornGuard).
         /// </summary>
         public static string FocusOnOpen(GameState s, IGameContent c)
         {
             if (GlassCoFirst(s, c)) return GlassCo;
-            return StationBlocks.NeedsTheTown(s) ? s.CurrentOrder : Home;
+            if (StationBlocks.NeedsTheTown(s)) return s.CurrentOrder;
+            var last = s.LastDestination;
+            if (IsDestination(last) && (last != GlassCo || GlassCoFlow.IsOpen(s, c))) return last;
+            return Home;
         }
+
+        /// <summary>Guarda o destino escolhido no mapa (HTML: de.lastDest = id, nas memórias e na ida à Glass Co.).</summary>
+        public static void Remember(GameState s, string destination) => s.LastDestination = destination;
+
+        // HTML: Sf.some((q) => q.id === de.lastDest).
+        private static bool IsDestination(string id) =>
+            id == Home || id == GlassCo || id == "E01" || id == "E02" || id == "E05";
     }
 }

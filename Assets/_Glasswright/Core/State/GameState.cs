@@ -116,6 +116,9 @@ namespace Glasswright.Core.State
         /// <summary>Encomenda presencial ("cidade") ou por carta ("carta") (de.kind).</summary>
         public OrderKind CurrentKind { get; set; }
 
+        /// <summary>O último destino escolhido no mapa, onde a lupa abre da próxima vez (de.lastDest; null = a oficina).</summary>
+        public string LastDestination { get; set; }
+
         /// <summary>Progresso da encomenda em produção (de.accepted/measured/built/lit/shipped/installed).</summary>
         public bool Accepted { get; set; }
         public bool Measured { get; set; }
