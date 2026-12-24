@@ -103,6 +103,14 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.TapMapPin("E01");
             yield return null;
             Assert.AreEqual("Padaria da Lucy · <b>entregue</b>. A lembrança está na parede de memórias.", Caption, "HTML: c6b38b50");
+            Assert.AreEqual("E01", s.LastDestination, "HTML: de.lastDest = id");
+
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+            _boot.TapMapPin(TownMap.Home);
+            yield return null;
+            _boot.House.Find(RoomIds.Yard).Station("portao").Activate();
+            yield return null;
+            Assert.AreSame(_boot.MapView.Pin("E01").Hotspot, _boot.Input.Focused, "a lupa volta ao último destino");
         }
     }
 }

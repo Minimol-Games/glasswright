@@ -69,13 +69,19 @@ namespace Glasswright.App.House
             }
             if (pin.Id == TownMap.GlassCo)
             {
-                // A tela da Glass Co. (E02) ainda não existe: só a legenda de fechada (GLASS-2).
-                if (!GlassCoFlow.IsOpen(State, _content)) ShowPlain(Format(_mapGlassCoClosed, ShortClosedReason()));
+                if (!GlassCoFlow.IsOpen(State, _content))
+                {
+                    ShowPlain(Format(_mapGlassCoClosed, ShortClosedReason()));
+                    return;
+                }
+                // A tela da Glass Co. (E02) ainda não existe: o destino fica guardado, sem a ida.
+                TownMap.Remember(State, TownMap.GlassCo);
                 return;
             }
             switch (TownMap.TapClient(State, pin.Id))
             {
                 case MapTap.Memories:
+                    TownMap.Remember(State, pin.Id);
                     ShowPlain(Format(_mapDelivered, MapName(pin.Id)));
                     break;
                 case MapTap.NothingHere:
