@@ -95,5 +95,40 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsNull(_boot.Owner.Top, "a casa volta a responder");
         }
+    
+        [UnityTest]
+        public IEnumerator FinishedOrder_IsBuilt_AndTheHouseSendsItToTheCrate()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Sheets["cav"] = 1;
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            var level = s.ToolLevel;
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            Assert.IsTrue(_boot.BenchOpen);
+
+            _boot.FinishBench(); // HTML: __gwHook.benchDone(e), 650 ms depois do polimento
+            Assert.IsFalse(_boot.BenchOpen);
+            Assert.IsTrue(s.Built);
+            Assert.AreEqual(PanelsLocation.Table, s.Panels);
+            Assert.AreEqual(OrderStage.Built, s.Orders["E01"]);
+            Assert.AreEqual(level + 1, s.ToolLevel, "de.ferrNiv++");
+            Assert.AreEqual(0, s.Sheets["cav"], "v7 BUG-1");
+            Assert.AreEqual(RoomIds.Workshop, _boot.Navigation.Current);
+            var panels = _boot.PanelCountText(Glasswright.Core.Windows.WindowPanels.Count(
+                _boot.Content.StainedGlassShape("V01").Height));
+            StringAssert.StartsWith("<b>Vitral montado.</b> " + panels + " sobre o cartão.", _boot.Reading.Active?.Body.GetLocalizedString());
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
+            Assert.IsFalse(SceneManager.GetSceneByName("Bench").isLoaded);
+        }
     }
 }

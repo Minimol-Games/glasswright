@@ -3481,6 +3481,18 @@ MonoBehaviour:
     m_Localized: Leave the table
     m_Metadata:
       m_Items: []
+  - m_Id: 7687960191205376
+    m_Localized: <b>Window assembled.</b> {0} on the cartoon. Now, the <b>crate</b>, in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915520
+    m_Localized: 1 panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7687960551915521
+    m_Localized: '{0} panels'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
