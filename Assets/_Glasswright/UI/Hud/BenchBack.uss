@@ -1,0 +1,36 @@
+/* C13 · HTML: #gwBenchBack, a pílula de latão no canto de baixo à direita da bancada (right/bottom 1.1em, padding
+   .45em 1em, raio 2em, Georgia 600 1.02em → Cormorant Garamond 600; 1em ≈ 19,6 px a 1600). O gradiente #e9cf8c →
+   #c79b4a fica na cor de cima (o USS não tem gradiente); no foco/hover, #f6e2a8. */
+.gw-levantar-tela {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-levantar {
+    position: absolute;
+    right: 22px;
+    bottom: 22px;
+    margin: 0;
+    padding: 9px 20px;
+    border-width: 1px;
+    border-color: rgb(138, 100, 39);
+    border-radius: 40px;
+    background-color: rgb(233, 207, 140);
+    color: rgb(43, 29, 14);
+    font-size: 20px;
+    letter-spacing: 0.4px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+    -unity-font-style: bold;
+}
+
+.gw-levantar:hover {
+    background-color: rgb(246, 226, 168);
+    color: rgb(29, 20, 8);
+}
+
+.gw-levantar--oculto {
+    display: none;
+}

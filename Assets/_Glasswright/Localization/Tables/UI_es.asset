@@ -3513,6 +3513,10 @@ MonoBehaviour:
     m_Localized: '{0} de {1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 7697868953387008
+    m_Localized: "\u2191 Levantarse de la mesa"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

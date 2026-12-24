@@ -621,6 +621,8 @@ namespace Glasswright.App.House
         /// <summary>A legenda, o verbo e a dica no alto da tela (para os testes).</summary>
         internal CaptionView Captions => _captions;
 
+        internal BenchBackView BenchBack => _benchBack;
+
         internal ReadingAdvance Reading { get; private set; }
 
         internal HouseView House => _house;

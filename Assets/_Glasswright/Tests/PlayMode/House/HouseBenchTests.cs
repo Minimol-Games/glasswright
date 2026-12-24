@@ -182,5 +182,33 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsFalse(_boot.Pause.ButtonShown(5));
             Assert.IsFalse(_boot.Pause.ButtonShown(4));
         }
+
+        [UnityTest]
+        public IEnumerator CornerButton_LeavesTheTable()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            var back = _boot.BenchBack;
+            Assert.IsFalse(back.Shown, "só com #gwHost.bench");
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            Assert.IsTrue(back.Shown);
+            Assert.AreEqual("\u2191 Levantar da mesa", back.Text);
+
+            back.Click();
+            Assert.IsFalse(_boot.BenchOpen, "HTML: GW.closeBench(!1)");
+            Assert.IsFalse(back.Shown);
+            Assert.AreEqual(PanelsLocation.None, s.Panels);
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
+        }
     }
 }
