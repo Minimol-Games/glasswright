@@ -1,5 +1,7 @@
 using System.Collections.Generic;
+using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using Glasswright.House;
@@ -37,7 +39,8 @@ namespace Glasswright.App.House
             // HTML: H.CAM.front sobe com o centro da janela (cy); a capela tem o peitoril mais alto.
             if (VisitRoom != null && VisitRoom.CameraAnchor != null && view.GetComponent<HouseScreen>() is { } screen)
                 _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
-            Visit.Start();
+            // O bilhete da Ada (B16) espera as Opções (E11).
+            if (Visit.Start()) CraftFlow.NoteDeferred(State, CraftStage.Visit);
             SyncVisitHotspots();
             SayVisitLine();
         }

@@ -2,13 +2,17 @@ using System;
 using System.Collections.Generic;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.State;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using Glasswright.House;
+using Glasswright.UI.Hud;
 using Unity.Mathematics;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Localization;
 
 namespace Glasswright.App.House
@@ -87,6 +91,26 @@ namespace Glasswright.App.House
         // HTML: Bt(6, GWshowCard), o respiro contra a luz, e Bt(1, Oe.say).
         private const double ContemplationSeconds = 6;
         private const double ClientSpeaksAfter = 1;
+
+        [Header("Atalhos (C10)")]
+        [Tooltip("S: pula os painéis e a massa no jeito Aconchego (HTML: GWinstalPular)")]
+        [SerializeField] private InputActionReference _skip;
+
+        [Tooltip("← e →: a hora do dia com a janela acesa (HTML: St.setHour)")]
+        [SerializeField] private InputActionReference _previousHour;
+
+        [SerializeField] private InputActionReference _nextHour;
+
+        [Tooltip("c7284bd1: \"Pular\"")]
+        [SerializeField] private LocalizedString _pillSkip;
+
+        [Tooltip("78417146: \"Hora do dia\"")]
+        [SerializeField] private LocalizedString _pillHour;
+
+        private static readonly string[] KeySkip = { "S" };
+        private static readonly string[] KeysHour = { "←", "→" };
+
+        private enum InstallPill { None, Skip, Hour }
 
         // HTML: GWJUICE.seloTela, ms = 3400.
         private const float SealSeconds = 3.4f;
@@ -311,11 +335,8 @@ namespace Glasswright.App.House
         {
             _installAutoAt = double.PositiveInfinity;
             if (!Installing.FinishAll()) return;
-            for (var i = 0; i < Installing.PanelCount; i++) InstallView.Place(i);
-            InstallView.SetWorkLight(1);
-            InstallView.Bead.Refresh(Installing.Bead);
             _clothFallsAt = Time.realtimeSinceStartupAsDouble + ClothAfterHouse;
-            SyncInstall();
+            ShowInstalled();
             Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _installQuick }, Time.realtimeSinceStartupAsDouble);
         }
 
@@ -327,13 +348,70 @@ namespace Glasswright.App.House
             var now = Time.realtimeSinceStartupAsDouble;
             if (Reading.Active != null) Reading.Close(now); // HTML: body.gwContempla esconde a legenda
             _captions.HideSeal();
-            InstallView.Uncover(State.Hour);
+            // O bilhete da Ada abre as Opções (E11), que ainda não existem: fica para a próxima vez. No HTML ele também
+            // não sai aqui, porque 4 s depois a tela da instalação ainda está aberta.
+            if (Installing.AskForNote) CraftFlow.NoteDeferred(State, CraftStage.Install);
+            LightTheWindow();
             VisitRoom.ReactToTheLight();
             _house.CutScreenPerspective(InstallView.RevealCamera, (float)InstallLayout.RevealFieldOfView);
             SetInstallHud(false);
             _cardAt = now + ContemplationSeconds;
             _captions.ShowScreenHint("");
             Offer(InstallView.AnywhereSpot, _seeCardVerb);
+        }
+
+        private void LightTheWindow()
+        {
+            InstallView.Uncover(State.Hour);
+            VisitRoom.SetFire(InstallView.Reveal.FireBrightness);
+        }
+
+        // HTML: pills(n); as da revelação somem com o HUD na contemplação.
+        private InstallPill CurrentInstallPill()
+        {
+            if (Navigation.Screen != ScreenIds.Install || Installing == null || _hudHidden) return InstallPill.None;
+            return Installing.CanSkip ? InstallPill.Skip
+                : Installing.Step >= InstallStep.Revealed ? InstallPill.Hour : InstallPill.None;
+        }
+
+        private bool AddInstallPill(List<HudPill> pills, InstallPill pill)
+        {
+            if (pill == InstallPill.Skip) pills.Add(new HudPill(KeySkip, Text(_pillSkip), SkipInstall));
+            else if (pill == InstallPill.Hour) pills.Add(new HudPill(KeysHour, Text(_pillHour), null));
+            return pill != InstallPill.None;
+        }
+
+        // HTML: key(n, e) da instalação.
+        private void UpdateInstallKeys()
+        {
+            if (Installing == null) return;
+            if (Pressed(_skip)) SkipInstall();
+            else if (Installing.Step >= InstallStep.Revealed)
+            {
+                var step = Pressed(_previousHour) ? -1 : Pressed(_nextHour) ? 1 : 0;
+                if (step == 0) return;
+                State.Hour = HouseHour.Wrap(State.Hour + step);
+                _house.SetHour(State.Hour);
+                LightTheWindow();
+            }
+        }
+
+        // HTML: RITMO-06, "Pular" leva direto ao pano, que espera o clique.
+        private void SkipInstall()
+        {
+            if (Owner.Top != null || !Installing.CanSkip || !Installing.FinishAll()) return;
+            _nextPanelAt = _puttyAutoAt = _installAutoAt = double.PositiveInfinity;
+            ShowInstalled();
+        }
+
+        // Os painéis no vão, a massa pronta e a câmera de perto.
+        private void ShowInstalled()
+        {
+            _house.CutScreenPerspective(InstallView.CloseCamera, InstallView.CloseFieldOfView);
+            for (var i = 0; i < Installing.PanelCount; i++) InstallView.Place(i);
+            InstallView.SetWorkLight(1);
+            InstallView.Bead.Refresh(Installing.Bead);
+            SyncInstall();
         }
 
         private void SetInstallHud(bool on)
