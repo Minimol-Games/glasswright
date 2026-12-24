@@ -17,5 +17,14 @@ namespace Glasswright.Core.House
 
         /// <summary>Mesa livre para a bancada: "Montar o vitral" (71270b3b).</summary>
         BuildTheWindow,
+
+        /// <summary>Painéis no cavalete do pátio: "Embalar tudo de uma vez" (bca6f37c).</summary>
+        PackEverything,
+
+        /// <summary>Caixote fechado da encomenda presencial: "Carregar na carroça" (b01a9eda).</summary>
+        LoadTheCart,
+
+        /// <summary>Caixote fechado da encomenda por carta: "Despachar com o Sr. Tobin" (fc478ab8).</summary>
+        SendWithTobin,
     }
 }

@@ -62,10 +62,14 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Navigation.Enter(RoomIds.Yard);
             yield return null;
             var crate = _boot.House.Find(RoomIds.Yard).Station("caixote");
+            yield return null;
+            Assert.AreEqual("Embalar tudo de uma vez", crate.Verb.GetLocalizedString());
 
             crate.Activate();
             yield return null;
+            yield return null;
             Assert.AreEqual(PanelsLocation.Crate, s.Panels, "HTML: Embalar tudo de uma vez");
+            Assert.AreEqual("Carregar na carroça", crate.Verb.GetLocalizedString(), "HTML: hLoad");
             StringAssert.Contains("Painéis na palha, tampa pregada.", Caption);
             StringAssert.Contains("“Dois painéis para a Padaria da Lucy? Eles vão em pé e bem amarrados", Caption, "HTML: NV.tobinBase");
             StringAssert.Contains("Esse vento é de sudoeste.", Caption, "HTML: NV.FALAS.cam[(dia − 1) % 6]");
