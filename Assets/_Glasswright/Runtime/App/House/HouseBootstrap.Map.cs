@@ -103,7 +103,10 @@ namespace Glasswright.App.House
                     // HTML: rt do cliente → St.go("visita").
                     if (_house.FindScreen(ScreenIds.Visit) != null) Navigation.OpenScreen(ScreenIds.Visit);
                     break;
-                // A instalação (C10) vem com a tela dela.
+                case MapTap.Install:
+                    // HTML: St.go("instal"), com o caixote na carroça.
+                    if (_house.FindScreen(ScreenIds.Visit)?.GetComponent<InstallView>() != null) Navigation.OpenScreen(ScreenIds.Install);
+                    break;
             }
         }
 

@@ -43,13 +43,13 @@ namespace Glasswright.House
         /// <summary>Campo de visão da câmera em perspectiva; 0 quando a tela é vista de cima, ortográfica.</summary>
         public float FieldOfView => _fieldOfView;
 
-        /// <summary>Põe a luz ambiente da tela (trilight, como os cômodos).</summary>
-        public void ApplyAmbient()
+        /// <summary>Põe a luz ambiente da tela (trilight, como os cômodos), mais fraca ou mais forte que a dela.</summary>
+        public void ApplyAmbient(float strength = 1)
         {
             RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = _ambientSky;
-            RenderSettings.ambientGroundColor = _ambientGround;
-            RenderSettings.ambientEquatorColor = Color.Lerp(_ambientSky, _ambientGround, 0.5f);
+            RenderSettings.ambientSkyColor = _ambientSky * strength;
+            RenderSettings.ambientGroundColor = _ambientGround * strength;
+            RenderSettings.ambientEquatorColor = Color.Lerp(_ambientSky, _ambientGround, 0.5f) * strength;
         }
     }
 }

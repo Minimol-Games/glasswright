@@ -4079,6 +4079,42 @@ MonoBehaviour:
     m_Localized: "JANELA \xB7 {0}"
     m_Metadata:
       m_Items: []
+  - m_Id: 8008373748269056
+    m_Localized: "\u201CEla vem em dois peda\xE7os? Eu jurava que vinha inteira! Olhe, o seu gato chegou antes de voc\xEA e j\xE1 escolheu a cadeira dele.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041216
+    m_Localized: "\u201CAs crian\xE7as n\xE3o saem de perto da janela desde cedo. Davy, cuidado com os dedos, meu filho!\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041217
+    m_Localized: "\u201CEle veio ladeira acima de carro\xE7a, bem devagar, como um santo em prociss\xE3o.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041218
+    m_Localized: "Encaixar os pain\xE9is e firmar de uma vez"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041219
+    m_Localized: "Encaixar os pain\xE9is"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041220
+    m_Localized: Encaixar o painel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041221
+    m_Localized: "Encaixar os pain\xE9is, de baixo para cima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041222
+    m_Localized: 'O painel inteiro: apoiar no peitoril'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041223
+    m_Localized: "O painel foi assentado no v\xE3o."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

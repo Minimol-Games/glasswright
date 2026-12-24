@@ -4055,6 +4055,42 @@ MonoBehaviour:
     m_Key: measure.card.title
     m_Metadata:
       m_Items: []
+  - m_Id: 8008373748269056
+    m_Key: install.arrival.E01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041216
+    m_Key: install.arrival.E02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041217
+    m_Key: install.arrival.E05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041218
+    m_Key: install.verb.all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041219
+    m_Key: install.verb.panels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041220
+    m_Key: install.verb.panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041221
+    m_Key: install.hint.panels
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041222
+    m_Key: install.hint.panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8008373916041223
+    m_Key: install.quick
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
