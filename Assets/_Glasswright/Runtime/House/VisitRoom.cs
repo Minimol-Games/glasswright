@@ -21,7 +21,11 @@ namespace Glasswright.House
         [Tooltip("Opcional: a câmera do cômodo, quando o peitoril muda o enquadramento (HTML: H.CAM.front com cy).")]
         [SerializeField] private Transform _cameraAnchor;
 
+        [Tooltip("O centro do vão em x e a altura do peitoril, em metros (HTML: H.win.cx, sill).")]
+        [SerializeField] private Vector2 _windowOrigin = new Vector2(-0.55f, 1.05f);
+
         public string Id => _id;
+        public Vector2 WindowOrigin => _windowOrigin;
         public Transform CameraAnchor => _cameraAnchor;
         public Hotspot Window => _window;
         public Hotspot Story => _story;

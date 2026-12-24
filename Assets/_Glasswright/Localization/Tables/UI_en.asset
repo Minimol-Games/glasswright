@@ -3847,6 +3847,110 @@ MonoBehaviour:
     m_Localized: "\u201CThat\u2019s the bell rope. It only rings for the harvest festival, and a festival without light, let\u2019s be honest, is no festival.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7982308778737664
+    m_Localized: Width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344000
+    m_Localized: Height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344001
+    m_Localized: Height to the springing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538304
+    m_Localized: Rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538305
+    m_Localized: Arch radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538306
+    m_Localized: pin the end of the tape in the corner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538307
+    m_Localized: pin the end of the tape at the bottom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538308
+    m_Localized: pin the end of the tape on the sill, by the jamb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538309
+    m_Localized: "hold and pull the tape to the corner of the frame; let go there. Keyboard: hold Enter, \u2190 \u2192 adjust by 1 mm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538310
+    m_Localized: pull the tape to the top and let go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538311
+    m_Localized: pull the tape up to the impost, where the stone stops being straight, and let go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538312
+    m_Localized: Measurements taken
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538313
+    m_Localized: "The house measures for you (Options \u203A Gameplay)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538314
+    m_Localized: Pin the end of the tape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538315
+    m_Localized: 'Measure: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538316
+    m_Localized: Note the measurements (the house does it)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538317
+    m_Localized: Keep the card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538318
+    m_Localized: Hold and pull the tape.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538319
+    m_Localized: Pull the tape to the corner of the frame and let go there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538320
+    m_Localized: Pull the tape up to the impost and let go there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538321
+    m_Localized: A little short. Measure again, no hurry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538322
+    m_Localized: A little over. Measure again, no hurry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538323
+    m_Localized: Right in the corner. Ada would like that one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538324
+    m_Localized: The pencil slipped a little. Ada always checked twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538325
+    m_Localized: Good enough. Ada always checked twice.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538326
+    m_Localized: 'Measurement noted: {0}.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

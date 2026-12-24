@@ -3823,6 +3823,110 @@ MonoBehaviour:
     m_Key: visit.story.capela
     m_Metadata:
       m_Items: []
+  - m_Id: 7982308778737664
+    m_Key: measure.name.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344000
+    m_Key: measure.name.height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308921344001
+    m_Key: measure.name.spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538304
+    m_Key: measure.name.rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538305
+    m_Key: measure.name.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538306
+    m_Key: measure.hint.attach.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538307
+    m_Key: measure.hint.attach.height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538308
+    m_Key: measure.hint.attach.spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538309
+    m_Key: measure.hint.pull.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538310
+    m_Key: measure.hint.pull.height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538311
+    m_Key: measure.hint.pull.spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538312
+    m_Key: measure.hint.done
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538313
+    m_Key: measure.hint.auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538314
+    m_Key: measure.verb.attachTape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538315
+    m_Key: measure.verb.pull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538316
+    m_Key: measure.verb.auto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538317
+    m_Key: measure.verb.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538318
+    m_Key: measure.holdAndPull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538319
+    m_Key: measure.pullFurther
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538320
+    m_Key: measure.pullToSpring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538321
+    m_Key: measure.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538322
+    m_Key: measure.past
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538323
+    m_Key: measure.exact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538324
+    m_Key: measure.good
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538325
+    m_Key: measure.fair
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7982308925538326
+    m_Key: measure.noted
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

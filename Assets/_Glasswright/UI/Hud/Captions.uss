@@ -18,8 +18,12 @@
     background-color: rgba(43, 28, 17, 0.92);
     border-color: rgba(226, 184, 102, 0.45);
     border-width: 1px;
-    border-radius: 999px;
+    border-radius: 20px;
     padding: 8px 19px;
+    /* A dica centralizada não entra por baixo das pílulas do canto: a longa quebra a linha. */
+    max-width: 960px;
+    white-space: normal;
+    -unity-text-align: middle-center;
 }
 
 .gw-verb {

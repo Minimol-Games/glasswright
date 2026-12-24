@@ -801,6 +801,7 @@ namespace Glasswright.App.House
             SyncVerbs();
             SyncControls();
             SyncStatus();
+            UpdateMeasure();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
@@ -870,12 +871,15 @@ namespace Glasswright.App.House
 
         private void OnScreenOpened(string id)
         {
-            var screen = _house.ShowScreen(id);
+            // HTML: a medição usa a cena da visita (scene: H.scene), com outra câmera.
+            var screen = _house.ShowScreen(id == ScreenIds.Measure ? ScreenIds.Visit : id);
+            _captions.ShowScreenHint("");
             // A cena da casa não recebe cliques enquanto a tela está aberta (HTML: ie.scene === "S").
             _input.SetHotspots(Array.Empty<Hotspot>());
             if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
             else if (id == ScreenIds.Map && screen.GetComponent<TownMapView>() is { } map) EnterMap(map);
             else if (id == ScreenIds.Visit && screen.GetComponent<ClientVisitView>() is { } visit) EnterVisit(visit);
+            else if (id == ScreenIds.Measure && screen.GetComponent<MeasureView>() is { } measure) EnterMeasure(measure);
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
@@ -1915,6 +1919,11 @@ namespace Glasswright.App.House
             if (Navigation.Screen == ScreenIds.Visit)
             {
                 ActOnVisit(h);
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Measure)
+            {
+                ActOnMeasure(h);
                 return;
             }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).

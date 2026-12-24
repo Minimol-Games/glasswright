@@ -31,6 +31,7 @@ namespace Glasswright.App.House
         private void EnterVisit(ClientVisitView view)
         {
             VisitView = view;
+            if (view.GetComponent<MeasureView>() is { } measure) measure.Hide();
             Visit = new VisitSession(State, State.CurrentOrder);
             VisitRoom = view.Show(Visit.Room);
             // HTML: H.CAM.front sobe com o centro da janela (cy); a capela tem o peitoril mais alto.
@@ -98,7 +99,8 @@ namespace Glasswright.App.House
                     Time.realtimeSinceStartupAsDouble);
                 return;
             }
-            // HTML: "Medir a janela" → St.go("medicao"): a tela da medição (C09) ainda não existe.
+            // HTML: "Medir a janela" → St.go("medicao").
+            if (h == VisitRoom.Window && CanMeasureWindow()) Navigation.OpenScreen(ScreenIds.Measure);
         }
     }
 }

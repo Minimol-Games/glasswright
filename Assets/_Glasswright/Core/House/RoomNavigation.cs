@@ -25,6 +25,7 @@ namespace Glasswright.Core.House
         private static readonly Dictionary<string, string> ScreenBackTo = new Dictionary<string, string>
         {
             { ScreenIds.Visit, ScreenIds.Map },
+            { ScreenIds.Measure, ScreenIds.Visit },
         };
 
         private readonly GameState _state;

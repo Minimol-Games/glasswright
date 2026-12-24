@@ -14,5 +14,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Visita ao cliente (V04), aberta pelo alfinete do cliente no mapa.</summary>
         public const string Visit = "visita";
+
+        /// <summary>Medir a janela (V05), aberta pela janela quebrada da visita.</summary>
+        public const string Measure = "medicao";
     }
 }
