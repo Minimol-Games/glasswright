@@ -4015,6 +4015,46 @@ MonoBehaviour:
     m_Key: measure.lens.onStone
     m_Metadata:
       m_Items: []
+  - m_Id: 7998308848926720
+    m_Key: e1b507ec
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670400
+    m_Key: 9da142ac
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670401
+    m_Key: b01fc4e7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670402
+    m_Key: 632108e0
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670403
+    m_Key: 4ff4254e
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670404
+    m_Key: debb1b96
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670405
+    m_Key: 4fd7e574
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670406
+    m_Key: 4a8a1ac9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670407
+    m_Key: ad8d975b
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670408
+    m_Key: measure.card.title
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

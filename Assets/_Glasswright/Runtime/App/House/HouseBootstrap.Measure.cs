@@ -21,6 +21,9 @@ namespace Glasswright.App.House
         [Tooltip("A lupa à esquerda, com a leitura de perto (HTML: #lupa).")]
         [SerializeField] private MeasureLensView _measureLens;
 
+        [Tooltip("A ficha à direita, com o croqui e o carimbo (HTML: #ficha).")]
+        [SerializeField] private MeasureCardView _measureCard;
+
         [Tooltip("O nome de cada cota, na ordem do DimensionKind: largura, altura, nascente, flecha, raio (NV.cotas, nome).")]
         [SerializeField] private LocalizedString[] _measureNames = new LocalizedString[5];
 
@@ -102,6 +105,12 @@ namespace Glasswright.App.House
         // HTML: GWcapT, a legenda curta da leitura sai sozinha em 3,2 s.
         private const double MeasureCaptionSeconds = 3.2;
 
+        // HTML: Bt(0.55, …), o número lido fica a lápis antes de o certo entrar a tinta.
+        private const double MeasurePencilSeconds = 0.55;
+
+        private double _measureInkAt = double.PositiveInfinity;
+        private DimensionKind _measureInkKind;
+        private MeasureGrade _measureInkGrade;
         private double _measureAutoAt = double.PositiveInfinity;
         private double _measureCaptionUntil = double.PositiveInfinity;
         private ReadingText _measureCaption;
@@ -128,7 +137,33 @@ namespace Glasswright.App.House
             _house.CutScreenPerspective(view.CameraAnchor, view.FieldOfView);
             CloseMeasureCaption();
             _measureAutoAt = MeasureAuto ? Time.realtimeSinceStartupAsDouble + MeasureAutoDelay : double.PositiveInfinity;
+            _measureInkAt = double.PositiveInfinity;
+            if (_measureCard != null)
+                _measureCard.Open(Measuring, shape, new DimensionSketch(shape, OrderSilhouette()), PlaceName(State.CurrentOrder), MeasureKeepGlyph());
             SyncMeasure();
+        }
+
+        private IReadOnlyList<double2> OrderSilhouette() => _stainedGlassCatalog == null
+            ? null
+            : _stainedGlassCatalog.Get(_content.OrderStainedGlass(State.CurrentOrder).ToUpperInvariant()).Silhouette;
+
+        private string MeasureKeepGlyph() => Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard);
+
+        // HTML: GWres. A leitura justa entra direto a tinta; a boa e a aceita passam pelo lápis.
+        private void WriteOnMeasureCard(DimensionKind kind, MeasureResult r)
+        {
+            if (_measureCard == null || r.Outcome != MeasureOutcome.Read || r.Grade == MeasureGrade.Far) return;
+            _measureInkAt = double.PositiveInfinity;
+            _measureCard.Refresh(MeasureKeepGlyph());
+            if (r.Grade == MeasureGrade.Exact)
+            {
+                _measureCard.ShowSeal(kind, r.Grade);
+                return;
+            }
+            _measureCard.ShowPencil(kind, r.Reading);
+            _measureInkAt = Time.realtimeSinceStartupAsDouble + MeasurePencilSeconds;
+            _measureInkKind = kind;
+            _measureInkGrade = r.Grade;
         }
 
         /// <summary>Põe a cena como a sessão diz: o instrumento, o que se clica, o gesto e a dica (HTML: n.place, hint).</summary>
@@ -207,9 +242,12 @@ namespace Glasswright.App.House
         }
 
         // HTML: GWrel e GWres.
-        private void OnMeasureReleased(MeasureResult r)
+        internal void OnMeasureReleased(MeasureResult r)
         {
             // A leitura "longe" e as dicas ficam na mesma cota: o instrumento é o que se soltou.
+            // A leitura que valeu é a da cota anterior, porque a sessão já passou à próxima.
+            if (r.Outcome == MeasureOutcome.Read && r.Grade != MeasureGrade.Far)
+                WriteOnMeasureCard(Measuring.Dimensions[Measuring.Step - 1].Kind, r);
             var tool = Measuring.Current.Tool;
             SyncMeasure();
             switch (r.Outcome)
@@ -238,6 +276,7 @@ namespace Glasswright.App.House
         {
             _measureAutoAt = double.PositiveInfinity;
             Measuring.MeasureAll();
+            if (_measureCard != null) _measureCard.Refresh(MeasureKeepGlyph());
             SyncMeasure();
             ShowMeasureCaption(WithArgument(_measureNoted, SizeText(WindowSize.Of(OrderShape()))), false);
         }
@@ -274,10 +313,17 @@ namespace Glasswright.App.House
             if (Navigation == null || Navigation.Screen != ScreenIds.Measure)
             {
                 if (_measureLens != null && _measureLens.Shown) _measureLens.Hide();
+                if (_measureCard != null && _measureCard.Shown) _measureCard.Hide();
                 return;
             }
             var now = Time.realtimeSinceStartupAsDouble;
             if (now >= _measureCaptionUntil) CloseMeasureCaption();
+            if (now >= _measureInkAt)
+            {
+                _measureInkAt = double.PositiveInfinity;
+                _measureCard.Refresh(MeasureKeepGlyph());
+                _measureCard.ShowSeal(_measureInkKind, _measureInkGrade);
+            }
             if (now >= _measureAutoAt && Owner.Top == null) MeasureByTheHouse();
         }
     }

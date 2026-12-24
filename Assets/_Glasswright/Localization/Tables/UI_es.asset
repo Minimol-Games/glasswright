@@ -4037,6 +4037,46 @@ MonoBehaviour:
     m_Localized: la tiza se apoya en la piedra
     m_Metadata:
       m_Items: []
+  - m_Id: 7998308848926720
+    m_Localized: '{0} + {1} = {2} de alto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670400
+    m_Localized: "{0} Guardar la ficha \xB7 va al cuaderno y al taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670401
+    m_Localized: Sin prisa. Se puede revisar otra vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670402
+    m_Localized: "{0} \xB7 medida justa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670403
+    m_Localized: "{0} \xB7 buena medida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670404
+    m_Localized: buena medida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670405
+    m_Localized: arco de medio punto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670406
+    m_Localized: "arco rebajado \xB7 radio {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670407
+    m_Localized: "ojiva \xB7 radio {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670408
+    m_Localized: "VENTANA \xB7 {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

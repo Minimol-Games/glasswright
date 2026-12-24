@@ -184,6 +184,10 @@ namespace Glasswright.Core.House
             return true;
         }
 
+        /// <summary>O grau de uma cota já lida; nulo sem medir, ou medida pela casa (HTML: n.GWg[k]).</summary>
+        public MeasureGrade? GradeFor(DimensionKind kind) =>
+            _grades.TryGetValue(KeyOf(kind), out var grade) ? grade : (MeasureGrade?)null;
+
         /// <summary>A chave da cota no estado (HTML: k).</summary>
         public static string KeyOf(DimensionKind kind) => kind switch
         {

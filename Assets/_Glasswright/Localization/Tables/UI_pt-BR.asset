@@ -4039,6 +4039,46 @@ MonoBehaviour:
     m_Localized: o giz deita na pedra
     m_Metadata:
       m_Items: []
+  - m_Id: 7998308848926720
+    m_Localized: '{0} + {1} = {2} de altura'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670400
+    m_Localized: "{0} Guardar a ficha \xB7 vai para o caderno e para a oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670401
+    m_Localized: "Sem pressa. D\xE1 para conferir de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670402
+    m_Localized: "{0} \xB7 medida justa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670403
+    m_Localized: "{0} \xB7 boa medida"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670404
+    m_Localized: boa medida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670405
+    m_Localized: arco pleno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670406
+    m_Localized: "arco abatido \xB7 raio {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670407
+    m_Localized: "ogiva \xB7 raio {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7998309037670408
+    m_Localized: "JANELA \xB7 {0}"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
