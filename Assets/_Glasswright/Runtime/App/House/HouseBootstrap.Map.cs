@@ -1,0 +1,110 @@
+using System.Collections.Generic;
+using Glasswright.Core.Flow;
+using Glasswright.Core.House;
+using Glasswright.Framework.Picking;
+using Glasswright.House;
+using UnityEngine;
+using UnityEngine.Localization;
+
+namespace Glasswright.App.House
+{
+    // C12 · o mapa de Merrowby: alfinetes, foco ao abrir e o clique em cada destino (HTML: ln("mapa"), TownMap no Core).
+    public sealed partial class HouseBootstrap
+    {
+        [Header("Mapa de Merrowby (C12)")]
+        [Tooltip("Nome de cada destino do mapa, para as legendas (HTML: Sf[].nome).")]
+        [SerializeField] private MapPlaceName[] _mapNames = new MapPlaceName[0];
+
+        [Tooltip("c6b38b50: \"{0} · entregue. A lembrança está na parede de memórias.\"")]
+        [SerializeField] private LocalizedString _mapDelivered;
+
+        [Tooltip("eea2d9e6: \"{0} · nada para fazer aqui por enquanto.\"")]
+        [SerializeField] private LocalizedString _mapNothingHere;
+
+        [Tooltip("aab965b3: \"Janela medida. Agora monte o vitral na mesa e embale no caixote…\"")]
+        [SerializeField] private LocalizedString _mapBuildFirst;
+
+        [Tooltip("10526889: \"Merrowby Glass Co. fechada por ora. {0}\" (com o motivo, NV.lojaMotivo).")]
+        [SerializeField] private LocalizedString _mapGlassCoClosed;
+
+        [Tooltip("90aae023 como o mapa mostra (HTML: replace(/^A Glass Co. só/, \"Só\")): \"Só abre a conta da oficina…\" em PT; em EN/ES o texto inteiro.")]
+        [SerializeField] private LocalizedString _mapClosedFirstDelivery;
+
+        /// <summary>A mesa do mapa aberta (null fora da tela).</summary>
+        internal TownMapView MapView { get; private set; }
+
+        // HTML: enter → refreshPins e a lupa no destino em foco.
+        private void EnterMap(TownMapView view)
+        {
+            MapView = view;
+            var hotspots = new List<Hotspot>();
+            foreach (var pin in view.Pins)
+            {
+                if (pin == null) continue;
+                var client = pin.Id != TownMap.Home && pin.Id != TownMap.GlassCo;
+                var shown = !client || TownMap.ClientPinShown(State, pin.Id);
+                pin.Show(shown);
+                pin.Light(client ? TownMap.ClientPinLit(State, pin.Id)
+                    : pin.Id == TownMap.GlassCo && TownMap.GlassCoFirst(State, _content));
+                if (shown && pin.Hotspot != null) hotspots.Add(pin.Hotspot);
+            }
+            _input.SetHotspots(hotspots);
+            var focus = view.Pin(TownMap.FocusOnOpen(State, _content));
+            if (focus != null && focus.Hotspot != null) _input.Focus(focus.Hotspot);
+        }
+
+        // HTML: o tap de cada rt do mapa.
+        private void ActOnMap(Hotspot h)
+        {
+            var view = MapView;
+            if (view == null) return;
+            MapPin pin = null;
+            foreach (var p in view.Pins)
+                if (p != null && p.Hotspot == h) pin = p;
+            if (pin == null) return;
+            if (pin.Id == TownMap.Home)
+            {
+                GoBack();
+                return;
+            }
+            if (pin.Id == TownMap.GlassCo)
+            {
+                // A tela da Glass Co. (E02) ainda não existe: só a legenda de fechada (GLASS-2).
+                if (!GlassCoFlow.IsOpen(State, _content)) ShowPlain(Format(_mapGlassCoClosed, ShortClosedReason()));
+                return;
+            }
+            switch (TownMap.TapClient(State, pin.Id))
+            {
+                case MapTap.Memories:
+                    ShowPlain(Format(_mapDelivered, MapName(pin.Id)));
+                    break;
+                case MapTap.NothingHere:
+                    ShowPlain(Format(_mapNothingHere, MapName(pin.Id)));
+                    break;
+                case MapTap.BuildFirst:
+                    ShowPlain(Text(_mapBuildFirst));
+                    break;
+                // Visita e instalação (C08, C10) vêm com as telas delas.
+            }
+        }
+
+        private string ShortClosedReason() =>
+            GlassCoFlow.ClosedReason(State, _content) == GlassCoClosedReason.AfterTheFirstDelivery
+                ? Text(_mapClosedFirstDelivery)
+                : GlassCoClosedText();
+
+        private string MapName(string id)
+        {
+            foreach (var n in _mapNames)
+                if (n.Id == id) return Text(n.Name);
+            return "";
+        }
+
+        /// <summary>Clica no alfinete do destino (testes).</summary>
+        internal void TapMapPin(string id)
+        {
+            var pin = MapView != null ? MapView.Pin(id) : null;
+            if (pin != null && pin.Hotspot != null) ActOnMap(pin.Hotspot);
+        }
+    }
+}

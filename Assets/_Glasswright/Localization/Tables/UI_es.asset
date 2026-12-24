@@ -3629,6 +3629,66 @@ MonoBehaviour:
     m_Localized: "ma\xF1ana"
     m_Metadata:
       m_Items: []
+  - m_Id: 7727621945065472
+    m_Localized: Taller Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361728
+    m_Localized: "Panader\xEDa de Lucy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361729
+    m_Localized: Casa de los Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361730
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361731
+    m_Localized: Capilla de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361732
+    m_Localized: "Ir a la Panader\xEDa de Lucy"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361733
+    m_Localized: Ir a la casa de los Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361734
+    m_Localized: Ir a la Capilla de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361735
+    m_Localized: Ir a la Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361736
+    m_Localized: Volver a casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361737
+    m_Localized: "{0} \xB7 <b>entregado</b>. El recuerdo est\xE1 en la pared de recuerdos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361738
+    m_Localized: "{0} \xB7 nada que hacer aqu\xED por ahora."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361739
+    m_Localized: "Ventana medida. Ahora monta el vitral en la <b>mesa</b> y emb\xE1lalo en el <b>caj\xF3n</b>. La instalaci\xF3n viene despu\xE9s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361740
+    m_Localized: <b>Merrowby Glass Co. cerrada por ahora.</b> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361741
+    m_Localized: "La Glass Co. solo abre la cuenta del taller despu\xE9s de la primera entrega. Primero, la ventana de Lucy."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

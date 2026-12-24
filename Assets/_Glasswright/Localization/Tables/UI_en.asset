@@ -3631,6 +3631,66 @@ MonoBehaviour:
     m_Localized: tomorrow
     m_Metadata:
       m_Items: []
+  - m_Id: 7727621945065472
+    m_Localized: Penrose Workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361728
+    m_Localized: "Lucy\u2019s Bakery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361729
+    m_Localized: "The Ellerys\u2019 house"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361730
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361731
+    m_Localized: Merrowby Chapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361732
+    m_Localized: "Go to Lucy\u2019s Bakery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361733
+    m_Localized: "Go to the Ellerys\u2019 house"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361734
+    m_Localized: Go to Merrowby Chapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361735
+    m_Localized: Go to the Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361736
+    m_Localized: Back home
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361737
+    m_Localized: "{0} \xB7 <b>delivered</b>. The keepsake is on the wall of memories."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361738
+    m_Localized: "{0} \xB7 nothing to do here for now."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361739
+    m_Localized: Window measured. Now assemble the window on the <b>table</b> and pack it in the <b>crate</b>. Fitting comes after.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361740
+    m_Localized: <b>Merrowby Glass Co. closed for now.</b> {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7727623052361741
+    m_Localized: "The Glass Co. only opens the workshop\u2019s account after the first delivery. Lucy\u2019s window first."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
