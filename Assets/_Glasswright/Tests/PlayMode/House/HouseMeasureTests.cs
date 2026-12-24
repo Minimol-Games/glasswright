@@ -4,6 +4,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Windows;
+using Glasswright.UI.House;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -289,6 +290,32 @@ namespace Glasswright.PlayMode.Tests.House
             yield return new WaitForSecondsRealtime(1.1f);
             Assert.IsTrue(_boot.Measuring.Done);
             Assert.AreEqual("Medida anotada: 90 × 72 cm.", Caption, "3b1fe73c");
+        }
+
+        [UnityTest]
+        public IEnumerator Lens_FollowsTheHand_AndLeavesWithTheScreen()
+        {
+            yield return Open();
+            var lens = Object.FindAnyObjectByType<MeasureLensView>();
+            Assert.IsTrue(lens.Shown, "HTML: n.place → B0(0)");
+            Assert.AreEqual("0 cm", lens.ValueText);
+            Assert.AreEqual("largura", lens.NameText);
+            _boot.MeasureView.TapeSpot.Activate();
+            Move(_mouse.position, OnTheLine(0.02));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Move(_mouse.position, OnTheLine(0.72));
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.AreEqual(_boot.Measuring.Reading.ToString("0") + " cm", lens.ValueText);
+            Assert.AreEqual("", lens.MissText);
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.AreEqual("faltou ›", lens.MissText, "HTML: o risco de lápis da tentativa anterior");
+            _boot.GoBack();
+            yield return null;
+            yield return null;
+            Assert.IsFalse(lens.Shown);
         }
 
         [UnityTest]

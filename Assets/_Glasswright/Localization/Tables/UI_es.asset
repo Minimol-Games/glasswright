@@ -4001,6 +4001,42 @@ MonoBehaviour:
     m_Localized: "La tiza se pas\xF3 de la piedra. Pasa el comp\xE1s otra vez, sin prisa."
     m_Metadata:
       m_Items: []
+  - m_Id: 7993075611631616
+    m_Localized: anchura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237952
+    m_Localized: altura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237953
+    m_Localized: arranque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237954
+    m_Localized: flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237955
+    m_Localized: radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237956
+    m_Localized: "falt\xF3 \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237957
+    m_Localized: "\u2039 se pas\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237958
+    m_Localized: cinta torcida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237959
+    m_Localized: la tiza se apoya en la piedra
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

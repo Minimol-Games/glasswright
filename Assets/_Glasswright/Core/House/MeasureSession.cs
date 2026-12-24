@@ -56,6 +56,9 @@ namespace Glasswright.Core.House
         /// <summary>As leituras já feitas da cota da vez (HTML: n.tries[d]).</summary>
         public int Tries => _tries;
 
+        /// <summary>Onde a mão soltou longe demais na cota da vez, em cm (HTML: n.GWrisco[d].lido).</summary>
+        public double? LastMiss { get; private set; }
+
         /// <summary>A marca encosta na aresta, ou o giz deita na pedra (HTML: tocou, coin).</summary>
         public bool Touching => !Bent && math.abs(Reading - Current.Real) <= ExactTolerance(Current);
 
@@ -148,6 +151,7 @@ namespace Glasswright.Core.House
             var grade = GradeOf(d, math.abs(reading - d.Real), _tries);
             if (grade == MeasureGrade.Far)
             {
+                LastMiss = reading;
                 // O instrumento continua preso e recua um pouco: 10 cm, ou 3 cm no compasso.
                 Pull(Position - (IsCompass ? 3 : 10) / Unit);
             }
@@ -194,10 +198,12 @@ namespace Glasswright.Core.House
         {
             Step++;
             _tries = 0;
+            LastMiss = null;
             Attached = false;
             Bent = false;
-            Position = 0;
-            Reading = ReadingAt(0);
+            // Depois da última, o instrumento fica na medida certa até guardar a ficha (HTML: last ? … : n.place()).
+            Position = Done ? TargetPosition : 0;
+            Reading = ReadingAt(Position);
         }
 
         private static MeasureGrade GradeOf(WindowDimension d, double error, int tries)

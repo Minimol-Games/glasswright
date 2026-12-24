@@ -1,0 +1,17 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/House/MeasureLens.uss" />
+    <ui:VisualElement name="lupa" class="gw-lupa gw-lupa--oculta" picking-mode="Ignore">
+        <ui:VisualElement class="gw-lupa__vidro" picking-mode="Ignore">
+            <ui:VisualElement name="lupa-canvas" class="gw-lupa__canvas" picking-mode="Ignore">
+                <ui:Label name="lupa-numero-1" class="gw-lupa__numero" picking-mode="Ignore" />
+                <ui:Label name="lupa-numero-2" class="gw-lupa__numero" picking-mode="Ignore" />
+                <ui:Label name="lupa-numero-3" class="gw-lupa__numero" picking-mode="Ignore" />
+                <ui:Label name="lupa-numero-4" class="gw-lupa__numero" picking-mode="Ignore" />
+                <ui:Label name="lupa-nome" class="gw-lupa__nome" picking-mode="Ignore" />
+                <ui:Label name="lupa-risco" class="gw-lupa__risco" picking-mode="Ignore" />
+                <ui:Label name="lupa-valor" class="gw-lupa__valor" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

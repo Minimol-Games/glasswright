@@ -6,6 +6,7 @@ using Glasswright.Core.Windows;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using Glasswright.House;
+using Glasswright.UI.House;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -17,6 +18,9 @@ namespace Glasswright.App.House
     public sealed partial class HouseBootstrap
     {
         [Header("Medir a janela (C09)")]
+        [Tooltip("A lupa à esquerda, com a leitura de perto (HTML: #lupa).")]
+        [SerializeField] private MeasureLensView _measureLens;
+
         [Tooltip("O nome de cada cota, na ordem do DimensionKind: largura, altura, nascente, flecha, raio (NV.cotas, nome).")]
         [SerializeField] private LocalizedString[] _measureNames = new LocalizedString[5];
 
@@ -137,16 +141,19 @@ namespace Glasswright.App.House
             var target = m.Done ? view.KeepSpot : auto ? view.AutoSpot : instrument;
             view.KeepSpot.gameObject.SetActive(m.Done);
             view.AutoSpot.gameObject.SetActive(!m.Done && auto);
-            if (target == instrument)
-            {
-                view.SetInstrument(m, 0);
-                target.SetVerb(MeasureVerb());
-            }
-            else view.HideInstruments();
+            PlaceInstrument(0);
+            if (target == instrument) target.SetVerb(MeasureVerb());
             _input.SetHotspots(new List<Hotspot> { target });
-            if (target == instrument && m.Attached) _input.SetGesture(new MeasureGesture(m, view, OnMeasureReleased));
+            if (target == instrument && m.Attached) _input.SetGesture(new MeasureGesture(m, view, PlaceInstrument, OnMeasureReleased));
             _input.Focus(target);
             _captions.ShowScreenHint(MeasureHint(auto));
+        }
+
+        // HTML: vis e lupa, a cada movimento da mão.
+        private void PlaceInstrument(double tilt)
+        {
+            MeasureView.SetInstrument(Measuring, tilt);
+            if (_measureLens != null) _measureLens.Show(LensReading.Of(Measuring));
         }
 
         // HTML: os verbos de prender e medir, por instrumento.
@@ -264,7 +271,11 @@ namespace Glasswright.App.House
 
         private void UpdateMeasure()
         {
-            if (Navigation == null || Navigation.Screen != ScreenIds.Measure) return;
+            if (Navigation == null || Navigation.Screen != ScreenIds.Measure)
+            {
+                if (_measureLens != null && _measureLens.Shown) _measureLens.Hide();
+                return;
+            }
             var now = Time.realtimeSinceStartupAsDouble;
             if (now >= _measureCaptionUntil) CloseMeasureCaption();
             if (now >= _measureAutoAt && Owner.Top == null) MeasureByTheHouse();
