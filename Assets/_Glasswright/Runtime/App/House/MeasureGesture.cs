@@ -12,12 +12,16 @@ namespace Glasswright.App.House
     {
         private readonly MeasureSession _session;
         private readonly MeasureView _view;
+        private readonly Action<double> _moved;
         private readonly Action<MeasureResult> _released;
 
-        public MeasureGesture(MeasureSession session, MeasureView view, Action<MeasureResult> released)
+        /// <param name="moved">Redesenha o instrumento, com a inclinação da fita em radianos.</param>
+        /// <param name="released">A mão soltou.</param>
+        public MeasureGesture(MeasureSession session, MeasureView view, Action<double> moved, Action<MeasureResult> released)
         {
             _session = session;
             _view = view;
+            _moved = moved;
             _released = released;
         }
 
@@ -33,13 +37,13 @@ namespace Glasswright.App.House
         {
             var tilt = _session.TiltFor(offsetPixels, linePixels, position);
             _session.Pull(position, tilt);
-            _view.SetInstrument(_session, tilt);
+            _moved(tilt);
         }
 
         public void Nudge(int direction)
         {
             _session.Nudge(direction);
-            _view.SetInstrument(_session, 0);
+            _moved(0);
         }
 
         public void Release(double milliseconds, bool adjusted) => _released(_session.Release(milliseconds, adjusted));

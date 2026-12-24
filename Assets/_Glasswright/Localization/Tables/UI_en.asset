@@ -4003,6 +4003,42 @@ MonoBehaviour:
     m_Localized: The chalk went past the stone. Run the dividers again, no hurry.
     m_Metadata:
       m_Items: []
+  - m_Id: 7993075611631616
+    m_Localized: width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237952
+    m_Localized: height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237953
+    m_Localized: springing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237954
+    m_Localized: rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237955
+    m_Localized: radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237956
+    m_Localized: "short \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237957
+    m_Localized: "\u2039 over"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237958
+    m_Localized: crooked tape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237959
+    m_Localized: the chalk lies on the stone
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

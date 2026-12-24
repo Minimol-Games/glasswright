@@ -4003,6 +4003,42 @@ MonoBehaviour:
     m_Localized: O giz passou da pedra. Corra a ponta seca de novo, sem pressa.
     m_Metadata:
       m_Items: []
+  - m_Id: 7993075611631616
+    m_Localized: largura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237952
+    m_Localized: altura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237953
+    m_Localized: nascente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237954
+    m_Localized: flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237955
+    m_Localized: raio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237956
+    m_Localized: "faltou \u203A"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237957
+    m_Localized: "\u2039 passou"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237958
+    m_Localized: fita torta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237959
+    m_Localized: o giz deita na pedra
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

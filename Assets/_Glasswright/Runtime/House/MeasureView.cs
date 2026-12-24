@@ -102,15 +102,6 @@ namespace Glasswright.House
             _ => _tapeSpot,
         };
 
-        /// <summary>Tira os três instrumentos (HTML: n.place sem instrumento, "A casa faz").</summary>
-        public void HideInstruments()
-        {
-            _tape.gameObject.SetActive(false);
-            _rule.gameObject.SetActive(false);
-            _compass.gameObject.SetActive(false);
-            _cord.gameObject.SetActive(false);
-        }
-
         /// <summary>Põe na janela o instrumento da cota da vez, onde a sessão diz (HTML: n.place e vis).</summary>
         public void SetInstrument(MeasureSession session, double tilt)
         {

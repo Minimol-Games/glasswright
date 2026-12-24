@@ -3979,6 +3979,42 @@ MonoBehaviour:
     m_Key: measure.chalkPast
     m_Metadata:
       m_Items: []
+  - m_Id: 7993075611631616
+    m_Key: measure.lens.width
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237952
+    m_Key: measure.lens.height
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237953
+    m_Key: measure.lens.spring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237954
+    m_Key: measure.lens.rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237955
+    m_Key: measure.lens.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237956
+    m_Key: measure.lens.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237957
+    m_Key: measure.lens.past
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237958
+    m_Key: measure.lens.bent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7993075754237959
+    m_Key: measure.lens.onStone
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,0 +1,82 @@
+/* C09 · a lupa da medição. HTML: #lupa, left 5%, top 25%, width 25%, aro de .7em #C9A14A com filetes #8A6420. As
+   sombras (box-shadow) não têm equivalente no UI Toolkit. Georgia → Cormorant Garamond. */
+.gw-lupa {
+    position: absolute;
+    left: 96px;
+    top: 270px;
+    width: 480px;
+    height: 480px;
+    border-width: 11px;
+    border-color: #C9A14A;
+    border-radius: 240px;
+    background-color: #8A6420;
+}
+
+.gw-lupa--oculta {
+    display: none;
+}
+
+.gw-lupa__vidro {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    right: 2px;
+    bottom: 2px;
+    border-radius: 227px;
+    overflow: hidden;
+    background-color: #2B1C11;
+}
+
+/* O canvas de 420 × 420 do HTML, escalado para o vidro de 454 px. */
+.gw-lupa__canvas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 420px;
+    height: 420px;
+    transform-origin: left top;
+    scale: 1.081 1.081;
+}
+
+.gw-lupa__numero, .gw-lupa__nome, .gw-lupa__risco, .gw-lupa__valor {
+    position: absolute;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-lupa__numero {
+    width: 120px;
+    color: #2A2118;
+}
+
+/* HTML: italic 26px #E6DCC4 em (210, 100). */
+.gw-lupa__nome {
+    left: 60px;
+    top: 76px;
+    width: 300px;
+    font-size: 26px;
+    color: #E6DCC4;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: italic 24px #c9d3e6 em (330, 104). */
+.gw-lupa__risco {
+    left: 250px;
+    top: 82px;
+    width: 160px;
+    font-size: 24px;
+    color: #C9D3E6;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: bold 54px #fff6df em (210, 356). */
+.gw-lupa__valor {
+    left: 60px;
+    top: 306px;
+    width: 300px;
+    font-size: 54px;
+    color: #FFF6DF;
+}
