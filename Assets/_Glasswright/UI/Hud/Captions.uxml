@@ -5,6 +5,7 @@
     <Style src="project://database/Assets/_Glasswright/UI/Hud/HudStatus.uss" />
     <ui:VisualElement name="hud" class="gw-hud" picking-mode="Ignore">
         <ui:Label name="screen-hint" class="gw-screen-hint" picking-mode="Ignore" />
+        <ui:Label name="seal" class="gw-seal" picking-mode="Ignore" />
         <ui:Label name="verb" class="gw-verb" picking-mode="Ignore" />
         <ui:VisualElement name="pills" class="gw-pills" picking-mode="Ignore" />
         <ui:VisualElement name="status" class="gw-status gw-status--cedo" picking-mode="Ignore">

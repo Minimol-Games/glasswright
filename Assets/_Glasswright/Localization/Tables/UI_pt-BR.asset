@@ -4115,6 +4115,38 @@ MonoBehaviour:
     m_Localized: "O painel foi assentado no v\xE3o."
     m_Metadata:
       m_Items: []
+  - m_Id: 8014181718458368
+    m_Localized: Massa no caixilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093184
+    m_Localized: A casa passa a massa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093185
+    m_Localized: "2/3 \xB7 Massa: corra a faca pelo caixilho, sem pressa \xB7 {0}%"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093186
+    m_Localized: Segure e corra a faca pela borda do vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093187
+    m_Localized: A massa foi passada em volta do vidro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093188
+    m_Localized: bem vedada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093189
+    m_Localized: massa de uma passada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8014181840093190
+    m_Localized: vedada
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

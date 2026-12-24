@@ -26,6 +26,25 @@
     -unity-text-align: middle-center;
 }
 
+/* O selo de elogio (HTML: .gwSelo com GWJUICE.seloTela: right 6%, top 18%, 1,6em, girado −9°). */
+.gw-seal {
+    position: absolute;
+    right: 6%;
+    top: 18%;
+    display: none;
+    padding: 3px 13px;
+    border-width: 3px;
+    border-color: #A8322A;
+    border-radius: 6px;
+    background-color: rgba(255, 246, 223, 0.55);
+    color: #A8322A;
+    font-size: 26px;
+    letter-spacing: 3px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-font-definition: none;
+    rotate: -9deg;
+}
+
 .gw-verb {
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
     font-size: 22px;

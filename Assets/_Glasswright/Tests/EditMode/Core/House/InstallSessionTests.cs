@@ -69,6 +69,18 @@ namespace Glasswright.Core.Tests.House
             Assert.IsNull(session.FinishPutty(), "uma vez só");
         }
 
+        [Test]
+        public void PuttyByTheHouse_OnlyWithTheCraftOption_SealsTheWholeFrame()
+        {
+            var s = AtTheClient("E01");
+            var session = AtThePutty(s);
+            Assert.IsFalse(session.PuttyByTheHouse(), "à mão, a casa não passa a massa");
+            s.Options[CraftFlow.OptionId(CraftStage.Putty)] = "automatica";
+            Assert.IsTrue(session.PuttyByTheHouse());
+            Assert.IsTrue(session.PuttyIsEnough);
+            Assert.AreEqual(PuttyGrade.SinglePass, session.FinishPutty(), "HTML: qual = 1 e M.lift = 0");
+        }
+
         [TestCase(1.0, 2, PuttyGrade.SinglePass)]
         [TestCase(1.0, 3, PuttyGrade.WellSealed)]
         [TestCase(0.8, 0, PuttyGrade.WellSealed)]

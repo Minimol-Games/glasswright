@@ -49,6 +49,8 @@ namespace Glasswright.Framework.Input
         // O gesto contínuo (A07): arrastando com o ponteiro ou segurando a tecla.
         private const double NudgeDelay = 0.5, NudgeInterval = 1 / 30.0;
         private ISceneGesture _gesture;
+        private IPointerTrack _track;
+        private bool _trackPressed;
         private bool _dragging, _holding, _adjusted;
         private double _gestureStart, _nextNudge, _dragAlong, _dragOffset;
 
@@ -82,7 +84,8 @@ namespace Glasswright.Framework.Input
         public void SetGesture(ISceneGesture gesture)
         {
             _gesture = gesture;
-            _dragging = _holding = false;
+            _track = gesture as IPointerTrack;
+            _dragging = _holding = _trackPressed = false;
         }
 
         /// <summary>O jogador está segurando ou arrastando o gesto.</summary>
@@ -153,7 +156,8 @@ namespace Glasswright.Framework.Input
                 var via = click.activeControl?.device is Touchscreen ? InputVia.Touch : InputVia.Mouse;
                 _reading.PointerDown(via, now);
                 _owner.PointerDown(onScene, pos);
-                if (_gesture != null && !_holding && _owner.SceneAccepts(onScene) && Pick(pos) == _gesture.Handle) BeginDrag(pos, now);
+                _trackPressed = _track != null && _owner.SceneAccepts(onScene);
+                if (_gesture != null && _track == null && !_holding && _owner.SceneAccepts(onScene) && Pick(pos) == _gesture.Handle) BeginDrag(pos, now);
             }
             if (_dragging)
             {
@@ -190,6 +194,9 @@ namespace Glasswright.Framework.Input
                 if (hover != null) SetFocus(hover);
             }
             _lastPointer = pos;
+            if (!click.IsPressed()) _trackPressed = false;
+            if (_track != null && !_holding)
+                _track.Track(_camera, pos, _owner.SceneAccepts(onScene), _trackPressed, Time.unscaledDeltaTime);
         }
 
         private void HandleNavigate()
