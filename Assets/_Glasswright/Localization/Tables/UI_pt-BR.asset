@@ -3589,6 +3589,48 @@ MonoBehaviour:
     m_Localized: Choveu de madrugada, viu? A estrada ficou macia, e o vidro agradece.
     m_Metadata:
       m_Items: []
+  - m_Id: 7714928886448128
+    m_Localized: "\u201CPara {0}? {1} Indo em p\xE9 e bem cal\xE7ado, ele chega inteiro. Pode deixar comigo.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736128
+    m_Localized: "\u201C{0} Pode deixar comigo, que eu cuido dele feito filho.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736129
+    m_Localized: Despachado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736130
+    m_Localized: 'O caixote seguiu. A resposta vem pelo correio.
+
+      {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736131
+    m_Localized: '{0} manda os xelins {1}, pelo correio.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736132
+    m_Localized: Voltar para casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736133
+    m_Localized: "Esse vai no trem das quatro, e amanh\xE3 cedo j\xE1 est\xE1 l\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736134
+    m_Localized: "Esse vai no trem da manh\xE3, e chega antes do almo\xE7o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736135
+    m_Localized: "Esse vai no barco do correio, assim que a mar\xE9 deixar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7714929410736136
+    m_Localized: "amanh\xE3"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

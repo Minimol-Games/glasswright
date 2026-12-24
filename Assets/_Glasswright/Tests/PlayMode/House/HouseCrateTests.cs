@@ -78,5 +78,49 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.Contains("Pronto, tá na carroça!", Caption);
             StringAssert.Contains("Padaria da Lucy", Caption, "HTML: NV.lugar");
         }
+
+        [UnityTest]
+        public IEnumerator LetterOrder_TobinTakesTheCrate_AndTheDayTurns()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Day = 2;
+            s.Accepted = true;
+            s.CurrentOrder = "E03";
+            s.Orders["E03"] = OrderStage.Built;
+            s.Built = true;
+            s.Lit = true;
+            s.Panels = PanelsLocation.Yard;
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            var crate = _boot.House.Find(RoomIds.Yard).Station("caixote");
+
+            crate.Activate();
+            yield return null;
+            StringAssert.Contains("Para Brackenford? Esse vai no trem das quatro", Caption, "HTML: NV.tobinBase da carta (825d7a52)");
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+
+            crate.Activate();
+            yield return null;
+            Assert.AreEqual(PanelsLocation.Cart, s.Panels);
+            StringAssert.Contains("cuido dele feito filho", Caption, "HTML: abf1d06e");
+            Assert.AreNotEqual(OrderStage.Delivered, s.Orders["E03"], "a entrega vem quando a fala acaba");
+
+            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble + 5);
+            yield return null;
+            Assert.AreEqual(OrderStage.Delivered, s.Orders["E03"], "HTML: NV.depart → NV.deliver(eid)");
+            var banner = _boot.Banner;
+            Assert.IsTrue(banner.Shown);
+            Assert.AreEqual("Despachado", banner.TitleText);
+            StringAssert.Contains("O caixote seguiu. A resposta vem pelo correio.", banner.TotalText);
+            StringAssert.Contains("manda os xelins amanhã, pelo correio.", banner.TotalText, "HTML: GWentregaCorpo");
+            Assert.AreEqual("Voltar para casa", banner.ButtonText);
+
+            banner.Press();
+            yield return null;
+            Assert.AreEqual(3, s.Day, "HTML: NV.goHomeNextDay → NV.newDay");
+        }
     }
 }
