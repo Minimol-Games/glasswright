@@ -210,5 +210,32 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(PanelsLocation.None, s.Panels);
             for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
         }
+
+        [UnityTest]
+        public IEnumerator TableWithPanels_CarriesThemToTheYard()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Built;
+            s.Measured = true;
+            s.Built = true;
+            s.Panels = PanelsLocation.Table;
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            var table = _boot.House.Find(RoomIds.Workshop).Station("mesa");
+            Assert.AreEqual(StationVerb.TakeToTheCrate, StationVerbs.For(s, _boot.Content, RoomIds.Workshop, "mesa"));
+
+            table.Activate();
+            yield return null;
+            Assert.IsFalse(_boot.BenchOpen, "com os painéis prontos a mesa não abre a bancada");
+            Assert.AreEqual(PanelsLocation.Yard, s.Panels, "HTML: NV.cavIr, de.panels = \"patio\"");
+            Assert.IsTrue(s.Lit);
+            Assert.AreEqual(RoomIds.Yard, _boot.Navigation.Current);
+            Assert.AreSame(_boot.House.Find(RoomIds.Yard).Station("caixote"), _boot.Input.Focused, "St.go(\"patio\", { focus: \"caixote\" })");
+        }
     }
 }

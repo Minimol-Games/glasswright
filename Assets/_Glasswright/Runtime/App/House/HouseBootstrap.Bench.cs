@@ -61,6 +61,11 @@ namespace Glasswright.App.House
         private bool TryOpenBench(Hotspot h)
         {
             if (Navigation.Current != RoomIds.Workshop || _house.Current.StationId(h) != TableStation) return false;
+            if (State.Panels == PanelsLocation.Table && State.CurrentOrder != null)
+            {
+                CarryPanelsToYard();
+                return true;
+            }
             if (State.Panels != PanelsLocation.None || State.CurrentOrder == null) return false;
             OpenBench();
             return true;
@@ -178,6 +183,23 @@ namespace Glasswright.App.House
             ShowPlain(Format(_benchBuilt, PanelCountText(WindowPanels.Count(
                 _content.StainedGlassShape(_content.OrderStainedGlass(State.CurrentOrder)).Height))));
         }
+
+        /// <summary>
+        /// "Levar ao caixote": os painéis montados saem da mesa para o cavalete do pátio, acesos, e a casa vai ao pátio
+        /// com o foco no caixote (HTML: GW.station (mesa com de.panels === "mesa") → NV.cavIr). O som A09 fica com o
+        /// áudio (decisão 6).
+        /// </summary>
+        internal void CarryPanelsToYard()
+        {
+            if (!ProductionFlow.CarryToYard(State)) return;
+            Unzoom();
+            Navigation.Enter(RoomIds.Yard);
+            var crate = _house.Current != null ? _house.Current.Station(CrateStation) : null;
+            if (crate != null) _input.Focus(crate);
+            RefreshMarker();
+        }
+
+        private const string CrateStation = "caixote";
 
         // HTML: NV.painelTxt, "1 painel" ou "{0} painéis".
         internal string PanelCountText(int n) =>
