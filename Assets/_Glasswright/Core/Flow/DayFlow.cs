@@ -134,6 +134,8 @@ namespace Glasswright.Core.Flow
             {
                 s.CurrentOrder = null;
                 s.Accepted = s.Measured = s.Built = s.Lit = s.Shipped = s.Installed = false;
+                s.MeasuredDay = null;
+                s.MeasureGrades.Clear();
                 s.Panels = PanelsLocation.None;
             }
             s.Hour = 0;

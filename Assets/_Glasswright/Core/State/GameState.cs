@@ -76,6 +76,9 @@ namespace Glasswright.Core.State
         /// <summary>Dia em que a janela da encomenda atual foi medida (de.measuredDia).</summary>
         public int? MeasuredDay { get; set; }
 
+        /// <summary>O grau de cada cota medida da encomenda atual, pela chave da cota (de.medG: w, h, n, f, r).</summary>
+        public Dictionary<string, MeasureGrade> MeasureGrades { get; } = new Dictionary<string, MeasureGrade>();
+
         /// <summary>Vitrais que já passaram pela bancada; libera as ferramentas por nível (de.ferrNiv).</summary>
         public int ToolLevel { get; set; }
 
