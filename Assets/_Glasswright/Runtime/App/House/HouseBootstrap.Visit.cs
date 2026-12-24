@@ -25,9 +25,12 @@ namespace Glasswright.App.House
 
         internal VisitRoom VisitRoom { get; private set; }
 
+        internal ClientVisitView VisitView { get; private set; }
+
         // HTML: enter da visita.
         private void EnterVisit(ClientVisitView view)
         {
+            VisitView = view;
             Visit = new VisitSession(State, State.CurrentOrder);
             VisitRoom = view.Show(Visit.Room);
             Visit.Start();

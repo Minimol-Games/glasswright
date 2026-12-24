@@ -96,6 +96,39 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: backTo \"mapa\"");
         }
 
+        [UnityTest]
+        public IEnumerator EllerysPin_OpensTheParlour_WithTheArchedWindowAndDavysBall()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = "E02";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Delivered;
+            s.Orders["E02"] = OrderStage.Accepted;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            _boot.MapView.Pin("E02").Hotspot.Activate();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Visit, _boot.Navigation.Screen);
+            Assert.AreEqual("sala", _boot.VisitRoom.Id, "HTML: NV.cidade.E02");
+            Assert.IsFalse(_boot.VisitView.Rooms[0].gameObject.activeSelf, "só o cômodo da encomenda fica ligado");
+            StringAssert.StartsWith("“Entre, por favor", Caption, "HTML: VIS.E02.ante[0]");
+            var wall = _boot.VisitRoom.GetComponentInChildren<Glasswright.House.WindowOpeningMesh>();
+            Assert.IsNotNull(wall.GetComponent<MeshFilter>().sharedMesh, "a parede com o vão em arco (HTML: ff com winPath)");
+            Next();
+            Next();
+            Next();
+            Assert.IsTrue(_boot.Visit.CanMeasure);
+            Assert.AreEqual("Olhar a bola", _boot.VisitRoom.Story.Verb.GetLocalizedString(), "ecf1ed49");
+            _boot.VisitRoom.Story.Activate();
+            yield return null;
+            StringAssert.StartsWith("“Essa é a bola do Davy", Caption, "HTML: H.storyLine (44cbcfc8)");
+        }
+
         // Sem recarregar a cena, para a opção de Ofício ficar.
         private IEnumerator OpenLucysVisitKeepingOptions()
         {

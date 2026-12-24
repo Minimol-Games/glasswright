@@ -3829,6 +3829,22 @@ MonoBehaviour:
     m_Localized: "\u201CEl gato tambi\xE9n extra\xF1a el sol, pobrecito. Ahora duerme mirando a la ventana, esperando.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7767066907934720
+    m_Localized: Mirar la pelota
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849280
+    m_Localized: "\u201CEsa es la pelota de Davy. Est\xE1n los dos castigados, ella y \xE9l. Pero la disculpa fue idea suya, \xBFsabes?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849281
+    m_Localized: Mirar la cuerda de la campana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849282
+    m_Localized: "\u201CEsa es la cuerda de la campana. Solo suena en la fiesta de la cosecha, y una fiesta sin luz, seamos sinceros, no es fiesta.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

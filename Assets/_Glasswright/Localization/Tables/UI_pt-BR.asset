@@ -3831,6 +3831,22 @@ MonoBehaviour:
     m_Localized: "\u201CO gato tamb\xE9m sente falta do sol, coitado. Agora ele dorme de cara para a janela, esperando.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 7767066907934720
+    m_Localized: Olhar a bola
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849280
+    m_Localized: "\u201CEssa \xE9 a bola do Davy. Est\xE3o os dois de castigo, ela e ele. Mas o pedido de desculpas foi ideia dele, viu?\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849281
+    m_Localized: Olhar a corda do sino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7767066970849282
+    m_Localized: "\u201CEssa \xE9 a corda do sino. Ele s\xF3 toca na festa da colheita, e festa sem luz, convenhamos, n\xE3o \xE9 festa.\u201D"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
