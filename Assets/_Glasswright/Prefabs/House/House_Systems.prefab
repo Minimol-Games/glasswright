@@ -770,6 +770,71 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _mapTagLines:
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750561705132032
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630848
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630849
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630850
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630851
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630852
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630853
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 7750563399630854
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _house: {fileID: 7479675143975735664}
   _input: {fileID: 7885711365874811643}
   _captions: {fileID: 8188272940970459970}

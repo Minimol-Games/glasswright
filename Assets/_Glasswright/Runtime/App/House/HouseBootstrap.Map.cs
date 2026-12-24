@@ -3,6 +3,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Framework.Picking;
 using Glasswright.House;
+using Glasswright.UI.House;
 using UnityEngine;
 using UnityEngine.Localization;
 
@@ -30,6 +31,9 @@ namespace Glasswright.App.House
         [Tooltip("90aae023 como o mapa mostra (HTML: replace(/^A Glass Co. só/, \"Só\")): \"Só abre a conta da oficina…\" em PT; em EN/ES o texto inteiro.")]
         [SerializeField] private LocalizedString _mapClosedFirstDelivery;
 
+        [Tooltip("A linha em itálico da etiqueta, na ordem do MapTagLine: voltar para casa, vidro e ferramentas, fechada por ora, entregue, carta na correspondência, instalação, medida · vitral em produção, visita e medição (HTML: z_, Sf[].sub e k_).")]
+        [SerializeField] private LocalizedString[] _mapTagLines = new LocalizedString[0];
+
         /// <summary>A mesa do mapa aberta (null fora da tela).</summary>
         internal TownMapView MapView { get; private set; }
 
@@ -47,6 +51,11 @@ namespace Glasswright.App.House
                 pin.Light(client ? TownMap.ClientPinLit(State, pin.Id)
                     : pin.Id == TownMap.GlassCo && TownMap.GlassCoFirst(State, _content));
                 if (shown && pin.Hotspot != null) hotspots.Add(pin.Hotspot);
+                // HTML: refreshPins → z_(…, l, t(l)), com t só para o cliente pendente.
+                var tag = pin.GetComponentInChildren<MapTagView>(true);
+                if (tag != null)
+                    tag.Show(MapName(pin.Id), TagLineText(TownMap.TagLine(State, _content, pin.Id)),
+                        client && TownMap.ClientPinLit(State, pin.Id));
             }
             _input.SetHotspots(hotspots);
             var focus = view.Pin(TownMap.FocusOnOpen(State, _content));
@@ -98,6 +107,12 @@ namespace Glasswright.App.House
             GlassCoFlow.ClosedReason(State, _content) == GlassCoClosedReason.AfterTheFirstDelivery
                 ? Text(_mapClosedFirstDelivery)
                 : GlassCoClosedText();
+
+        private string TagLineText(MapTagLine line)
+        {
+            var i = (int)line;
+            return i < _mapTagLines.Length ? Text(_mapTagLines[i]) : "";
+        }
 
         private string MapName(string id)
         {

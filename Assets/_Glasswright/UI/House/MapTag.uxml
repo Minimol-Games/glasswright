@@ -1,0 +1,7 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/House/MapTag.uss" />
+    <ui:VisualElement name="etiqueta" class="gw-mapa-etiqueta" picking-mode="Ignore">
+        <ui:Label name="etiqueta-nome" class="gw-mapa-etiqueta-nome" picking-mode="Ignore" />
+        <ui:Label name="etiqueta-linha" class="gw-mapa-etiqueta-linha" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

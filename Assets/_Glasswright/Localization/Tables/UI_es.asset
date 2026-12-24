@@ -3741,6 +3741,38 @@ MonoBehaviour:
     m_Localized: GLASS CO.
     m_Metadata:
       m_Items: []
+  - m_Id: 7750561705132032
+    m_Localized: volver a casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630848
+    m_Localized: vidrio y herramientas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630849
+    m_Localized: cerrada por ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630850
+    m_Localized: entregue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630851
+    m_Localized: carta en la correspondencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630852
+    m_Localized: "instala\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630853
+    m_Localized: "medida \xB7 vitral en producci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7750563399630854
+    m_Localized: "visita y medici\xF3n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -56,6 +56,21 @@ namespace Glasswright.Core.House
         /// <summary>Guarda o destino escolhido no mapa (HTML: de.lastDest = id, nas memórias e na ida à Glass Co.).</summary>
         public static void Remember(GameState s, string destination) => s.LastDestination = destination;
 
+        /// <summary>
+        /// A linha em itálico da etiqueta (HTML: z_ — NV.cidade[id] ? k_(id) : forn fechada ? "fechada por ora" : sub).
+        /// </summary>
+        public static MapTagLine TagLine(GameState s, IGameContent c, string id)
+        {
+            if (id == Home) return MapTagLine.GoHome;
+            if (id == GlassCo) return GlassCoFlow.IsOpen(s, c) ? MapTagLine.GlassAndTools : MapTagLine.Closed;
+            // HTML: k_(id).
+            if (s.Orders[id] == OrderStage.Delivered) return MapTagLine.Delivered;
+            if (s.CurrentOrder != id) return MapTagLine.LetterInTheMail;
+            if (s.Installed) return MapTagLine.Delivered;
+            if (!s.Measured) return MapTagLine.Visit;
+            return s.Panels == PanelsLocation.Cart ? MapTagLine.Installation : MapTagLine.InProduction;
+        }
+
         // HTML: Sf.some((q) => q.id === de.lastDest).
         private static bool IsDestination(string id) =>
             id == Home || id == GlassCo || id == "E01" || id == "E02" || id == "E05";
