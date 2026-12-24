@@ -3,6 +3,7 @@ using Glasswright.App.House;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.Core.Windows;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -186,6 +187,98 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(MeasureGrade.Exact, _boot.State.MeasureGrades["h"]);
             Assert.IsNull(_boot.Navigation.Screen, "HTML: St.go(\"frente\", { from: \"porta\" })");
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
+        }
+
+        // Mede a cota da vez com a mão certa e devolve o passo seguinte.
+        private IEnumerator MeasureRight()
+        {
+            var m = _boot.Measuring;
+            _boot.MeasureView.Spot(m.Current.Tool).Activate();
+            yield return null;
+            Move(_mouse.position, OnTheLine(m.Position));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(_boot.Input.GestureActive, "o instrumento se pega na ponta: " + m.Current.Tool);
+            m.Pull(m.TargetPosition);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Release(_mouse.leftButton);
+            yield return null;
+        }
+
+        [UnityTest]
+        public IEnumerator ElleryArch_TheRuleUnfoldsUpToTheTop()
+        {
+            yield return Open("E02");
+            var view = _boot.MeasureView;
+            yield return MeasureRight();
+            yield return MeasureRight();
+            Assert.AreEqual(DimensionKind.Rise, _boot.Measuring.Current.Kind);
+            Assert.IsTrue(view.Rule.gameObject.activeInHierarchy, "HTML: reg.visible = q.inst === \"regua\"");
+            Assert.IsFalse(view.Tape.gameObject.activeInHierarchy);
+            Assert.AreEqual("Prender o pé da régua na corda", _boot.Input.Focused.Verb.GetLocalizedString(), "0caa7736");
+
+            yield return Click(OnTheLine(0));
+            Assert.AreEqual("Medir a flecha", _boot.Input.Focused.Verb.GetLocalizedString(), "6c3cfb37");
+            Move(_mouse.position, OnTheLine(0));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Move(_mouse.position, OnTheLine(0.3));
+            yield return new WaitForSecondsRealtime(0.3f);
+            var rise = _boot.Measuring.Current.Real / 100f;
+            Assert.AreEqual(0.3f * rise, view.Rule.Length, 0.02f, "a régua desdobra com a mão");
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.AreEqual("Desdobre a régua até o vértice do arco e solte ali.", Caption, "63cc2171");
+
+            Press(_mouse.leftButton);
+            yield return null;
+            _boot.Measuring.Pull(1);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(_boot.Measuring.Done, "HTML: arco = largura, nascente e flecha");
+        }
+
+        [UnityTest]
+        public IEnumerator IreneLancet_TheCompassDrawsTheChalkOnTheStone()
+        {
+            yield return Open("E05");
+            var view = _boot.MeasureView;
+            for (var i = 0; i < 3; i++) yield return MeasureRight();
+            var m = _boot.Measuring;
+            Assert.AreEqual(DimensionKind.Radius, m.Current.Kind);
+            Assert.IsTrue(view.Compass.gameObject.activeInHierarchy);
+            Assert.IsFalse(view.Rule.gameObject.activeInHierarchy);
+            Assert.AreEqual("Pousar a ponta seca na corda", _boot.Input.Focused.Verb.GetLocalizedString(), "d95612dc");
+            Assert.IsFalse(view.Compass.OnTheStone);
+
+            yield return Click(OnTheLine(0));
+            Assert.AreEqual("Medir o raio", _boot.Input.Focused.Verb.GetLocalizedString(), "4440e3a4");
+            var before = view.Compass.Radius;
+            Move(_mouse.position, OnTheLine(0));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Move(_mouse.position, OnTheLine(0.5));
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.AreEqual(0.3, m.Position, 0.02, "HTML: ganho 0,6 no compasso");
+            Assert.Greater(view.Compass.Radius, before);
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.AreEqual("O giz ficou curto. Corra a ponta seca de novo, sem pressa.", Caption, "28ba22ad");
+
+            // O compasso recuou: pega-se a ponta seca onde ela está agora.
+            Move(_mouse.position, OnTheLine(m.Position));
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            m.Pull(m.TargetPosition);
+            yield return new WaitForSecondsRealtime(0.3f);
+            Release(_mouse.leftButton);
+            yield return null;
+            Assert.IsTrue(m.Done, "HTML: ogiva = largura, nascente, flecha e raio");
         }
 
         [UnityTest]

@@ -3951,6 +3951,58 @@ MonoBehaviour:
     m_Localized: 'Measurement noted: {0}.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7987883210080256
+    m_Localized: drag the rule up to the top of the arch and let go
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883335909376
+    m_Localized: set the foot of the rule in the middle of the chord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492288
+    m_Localized: run the dividers along the chord until the chalk lies on the stone, both sides; let go to read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492289
+    m_Localized: rest the dividers on the chord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492290
+    m_Localized: Set the foot of the rule on the chord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492291
+    m_Localized: Measure the rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492292
+    m_Localized: Rest the dividers on the chord
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492293
+    m_Localized: Measure the radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492294
+    m_Localized: Hold and drag the rule up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492295
+    m_Localized: "Hold the dividers\u2019 point and run it along the chord."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492296
+    m_Localized: Unfold the rule up to the top of the arch and let go there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492297
+    m_Localized: The chalk fell short. Run the dividers again, no hurry.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492298
+    m_Localized: The chalk went past the stone. Run the dividers again, no hurry.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

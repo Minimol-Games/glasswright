@@ -3927,6 +3927,58 @@ MonoBehaviour:
     m_Key: measure.noted
     m_Metadata:
       m_Items: []
+  - m_Id: 7987883210080256
+    m_Key: measure.hint.pull.rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883335909376
+    m_Key: measure.hint.attach.rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492288
+    m_Key: measure.hint.pull.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492289
+    m_Key: measure.hint.attach.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492290
+    m_Key: measure.verb.attachRule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492291
+    m_Key: measure.verb.rise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492292
+    m_Key: measure.verb.attachCompass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492293
+    m_Key: measure.verb.radius
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492294
+    m_Key: measure.holdRule
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492295
+    m_Key: measure.holdCompass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492296
+    m_Key: measure.pullToTop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492297
+    m_Key: measure.chalkShort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492298
+    m_Key: measure.chalkPast
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

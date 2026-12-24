@@ -3951,6 +3951,58 @@ MonoBehaviour:
     m_Localized: 'Medida anotada: {0}.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7987883210080256
+    m_Localized: "arraste a r\xE9gua para cima at\xE9 o v\xE9rtice do arco e solte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883335909376
+    m_Localized: "prenda o p\xE9 da r\xE9gua no meio da corda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492288
+    m_Localized: "corra a ponta seca pela corda at\xE9 o giz deitar sobre a pedra, dos dois lados; solte para ler"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492289
+    m_Localized: pouse a ponta seca na corda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492290
+    m_Localized: "Prender o p\xE9 da r\xE9gua na corda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492291
+    m_Localized: Medir a flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492292
+    m_Localized: Pousar a ponta seca na corda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492293
+    m_Localized: Medir o raio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492294
+    m_Localized: "Segure e arraste a r\xE9gua para cima."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492295
+    m_Localized: Segure a ponta seca e corra pela corda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492296
+    m_Localized: "Desdobre a r\xE9gua at\xE9 o v\xE9rtice do arco e solte ali."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492297
+    m_Localized: O giz ficou curto. Corra a ponta seca de novo, sem pressa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492298
+    m_Localized: O giz passou da pedra. Corra a ponta seca de novo, sem pressa.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

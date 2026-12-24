@@ -43,6 +43,32 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
+        public void ChalkArc_WithTheRealRadius_GoesFromTheSpringToTheTop()
+        {
+            var shape = HtmlContent.Instance.StainedGlassShape("V05");
+            var m = Layout("V05", 1.12);
+            // O raio exato da ogiva, sem o arredondamento da cota: ((W/2)² + ys²) / W.
+            var half = shape.Width / 2.0;
+            var radius = (half * half + shape.SpringY * shape.SpringY) / shape.Width * 0.15;
+            var left = m.Center.x - m.Width / 2;
+            AreEqual(left, m.SpringY, m.ChalkArc(radius, 0, mirrored: false));
+            AreEqual(m.Center.x, 1.12 + m.Height, m.ChalkArc(radius, 1, mirrored: false));
+            AreEqual(left + m.Width, m.SpringY, m.ChalkArc(radius, 0, mirrored: true));
+            AreEqual(m.Center.x, 1.12 + m.Height, m.ChalkArc(radius, 1, mirrored: true));
+        }
+
+        [Test]
+        public void ChalkArc_ShortRadius_MeetsInTheMiddleBelowTheTop()
+        {
+            var m = Layout("V05", 1.12);
+            // O compasso mais fechado (0,35 da largura) ainda chega ao meio do vão, abaixo do vértice.
+            var end = m.ChalkArc(0.35 * 57, 1, mirrored: false);
+            Assert.AreEqual(m.Center.x, end.x, 1e-9);
+            Assert.Greater(end.y, m.SpringY);
+            Assert.Less(end.y, 1.12 + m.Height - 0.1);
+        }
+
+        [Test]
         public void Camera_FramesTheWindow()
         {
             var m = Layout("V01", 1.05);

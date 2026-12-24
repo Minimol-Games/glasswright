@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace Glasswright.App.House
 {
-    /// <summary>C09 · puxar a fita: o gesto da cena (A07) sobre a sessão de medição (HTML: GWprog).</summary>
+    /// <summary>C09 · puxar o instrumento: o gesto da cena (A07) sobre a sessão de medição (HTML: GWprog).</summary>
     internal sealed class MeasureGesture : ISceneGesture
     {
         private readonly MeasureSession _session;
@@ -21,7 +21,7 @@ namespace Glasswright.App.House
             _released = released;
         }
 
-        public Hotspot Handle => _view.TapeSpot;
+        public Hotspot Handle => _view.Spot(_session.Current.Tool);
         public Vector3 LineStart => _view.LinePoint(_session.Current.Kind, end: false);
         public Vector3 LineEnd => _view.LinePoint(_session.Current.Kind, end: true);
         public double Position => _session.Position;
@@ -33,13 +33,13 @@ namespace Glasswright.App.House
         {
             var tilt = _session.TiltFor(offsetPixels, linePixels, position);
             _session.Pull(position, tilt);
-            _view.SetTape(_session.Current.Kind, _session.Position, tilt);
+            _view.SetInstrument(_session, tilt);
         }
 
         public void Nudge(int direction)
         {
             _session.Nudge(direction);
-            _view.SetTape(_session.Current.Kind, _session.Position, 0);
+            _view.SetInstrument(_session, 0);
         }
 
         public void Release(double milliseconds, bool adjusted) => _released(_session.Release(milliseconds, adjusted));

@@ -3949,6 +3949,58 @@ MonoBehaviour:
     m_Localized: 'Medida anotada: {0}.'
     m_Metadata:
       m_Items: []
+  - m_Id: 7987883210080256
+    m_Localized: arrastra la regla hasta la clave del arco y suelta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883335909376
+    m_Localized: fija el pie de la regla en el centro de la cuerda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492288
+    m_Localized: "recorre la cuerda con el comp\xE1s hasta que la tiza se apoye en la piedra, de los dos lados; suelta para leer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492289
+    m_Localized: "apoya el comp\xE1s en la cuerda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492290
+    m_Localized: Fijar el pie de la regla en la cuerda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492291
+    m_Localized: Medir la flecha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492292
+    m_Localized: "Apoyar el comp\xE1s en la cuerda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492293
+    m_Localized: Medir el radio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492294
+    m_Localized: "Mant\xE9n pulsado y arrastra la regla hacia arriba."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492295
+    m_Localized: "Sujeta la punta del comp\xE1s y rec\xF3rrela por la cuerda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492296
+    m_Localized: "Despliega la regla hasta la clave del arco y su\xE9ltala ah\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492297
+    m_Localized: "La tiza qued\xF3 corta. Pasa el comp\xE1s otra vez, sin prisa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 7987883348492298
+    m_Localized: "La tiza se pas\xF3 de la piedra. Pasa el comp\xE1s otra vez, sin prisa."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
