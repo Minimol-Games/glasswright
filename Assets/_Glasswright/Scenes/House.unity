@@ -224,6 +224,74 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!1001 &996735442
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 268423641704787166, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_Name
+      value: Screen_Visit
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 80
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+--- !u!114 &996735443 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 9073474161516650578, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
+  m_PrefabInstance: {fileID: 996735442}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
 --- !u!1001 &1001049250
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -604,7 +672,7 @@ PrefabInstance:
     - target: {fileID: 7479675143975735664, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: '_screens.Array.data[2]'
       value: 
-      objectReference: {fileID: 2087823480}
+      objectReference: {fileID: 996735443}
     - target: {fileID: 8057415584524234089, guid: b9583a13a5406fd4d97bbce7dc25c352, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -758,74 +826,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 942dd2c398ffd6d48baac3a457bfa959, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.House.PostcardPaperView
---- !u!1001 &2087823479
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 268423641704787166, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_Name
-      value: Screen_Visit
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 80
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7528726731123031447, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
---- !u!114 &2087823480 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 9073474161516650578, guid: ad0867aff364625428d4c53fdd00963e, type: 3}
-  m_PrefabInstance: {fileID: 2087823479}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6a790a16ad6714442aad3dbd114ed61e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseScreen
 --- !u!1001 &2090021253
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1015,4 +1015,4 @@ SceneRoots:
   - {fileID: 1378243396}
   - {fileID: 1644668006}
   - {fileID: 1322658083}
-  - {fileID: 2087823479}
+  - {fileID: 996735442}
