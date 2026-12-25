@@ -110,6 +110,8 @@ namespace Glasswright.Framework.Content
             return 0;
         }
 
+        public IReadOnlyList<string> Records => Array.ConvertAll(_records, r => r.Id);
+
         public bool RecordForSale(string recordId) => Array.Exists(_records, r => r.Id == recordId && r.ForSale);
 
         public int RecordPrice(string recordId)

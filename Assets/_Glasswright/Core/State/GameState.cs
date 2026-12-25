@@ -276,6 +276,12 @@ namespace Glasswright.Core.State
         /// <summary>Discos no gabinete, o da casa primeiro (de.discos.tem).</summary>
         public List<string> OwnedRecords { get; } = new List<string>();
 
+        /// <summary>O disco no prato do gramofone (de.disc e f.s.vitrola.disco); o da casa no jogo novo.</summary>
+        public string RecordOnPlatter { get; set; } = "oficina";
+
+        /// <summary>A agulha está no disco (f.s.vitrola.tocando); o jogo novo já começa tocando.</summary>
+        public bool RecordPlaying { get; set; } = true;
+
         /// <summary>Discos pedidos pelo catálogo, a caminho (de.discos.ped).</summary>
         public List<RecordOrder> OrderedRecords { get; } = new List<RecordOrder>();
     }

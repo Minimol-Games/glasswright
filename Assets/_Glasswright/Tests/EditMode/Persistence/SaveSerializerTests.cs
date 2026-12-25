@@ -46,6 +46,17 @@ namespace Glasswright.Persistence.Tests
         }
 
         [Test]
+        public void Deserialize_SaveFromBeforeTheGramophone_PlaysTheHouseRecord()
+        {
+            var json = JObject.Parse(Encoding.UTF8.GetString(SaveSerializer.Default.Serialize(new GameState { RecordOnPlatter = "sala", RecordPlaying = false })));
+            var state = (JObject)json["state"]!;
+            Assert.IsTrue(state.Remove("RecordOnPlatter") && state.Remove("RecordPlaying"));
+            var loaded = SaveSerializer.Default.Deserialize(Encoding.UTF8.GetBytes(json.ToString()));
+            Assert.AreEqual("oficina", loaded.RecordOnPlatter);
+            Assert.IsTrue(loaded.RecordPlaying);
+        }
+
+        [Test]
         public void Serialize_Always_WritesTheCurrentSaveVersion()
         {
             var json = JObject.Parse(Encoding.UTF8.GetString(SaveSerializer.Default.Serialize(new GameState())));

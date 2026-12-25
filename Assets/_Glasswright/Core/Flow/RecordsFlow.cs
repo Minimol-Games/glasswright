@@ -77,13 +77,16 @@ namespace Glasswright.Core.Flow
             return true;
         }
 
-        /// <summary>Abre o pacote: os discos entram no gabinete. Tocar o primeiro é da apresentação. HTML: NV.discoAbrir.</summary>
+        /// <summary>Abre o pacote: os discos entram no gabinete e o primeiro já toca. HTML: NV.discoAbrir.</summary>
         public static void Open(GameState s, IEnumerable<string> recordIds)
         {
             Init(s);
             var ids = recordIds.ToList();
             foreach (var id in ids) if (!Owns(s, id)) s.OwnedRecords.Add(id);
             s.OrderedRecords.RemoveAll(o => ids.Contains(o.RecordId));
+            if (ids.Count == 0) return;
+            s.RecordOnPlatter = ids[0];
+            s.RecordPlaying = true;
         }
     }
 }

@@ -150,6 +150,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Saída (o que dá para fazer agora) | `ExitKind` | `saida()[].k` | sem nenhuma = travado |
 | Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |
 | Vidro fiado | `RepairResult.GlassOnCredit` | bilhete do Sr. Hale no `arruma` | |
+| Gabinete de discos / corda | `RecordCabinet`, `RecordSlotKind` / `GramophoneSpring` | `GWL8slotTx`, `discoCont` / `GWgramS` | C17: 12 divisórias numeradas e a capa do disco da casa; a corda dura 10 minutos |
 | Disco pedido | `RecordOrder` | `discos.ped` | chega pela agenda em 2 dias |
 | Bilhete da Ada (no caderno) | `Notes` | `bil` | |
 | Recibo | `Receipts` | `recibos` | |
