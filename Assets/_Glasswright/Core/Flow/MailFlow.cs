@@ -50,7 +50,11 @@ namespace Glasswright.Core.Flow
                     var paid = s.Pending.Where(p => ids.Contains(p.OrderId)).ToList();
                     var total = paid.Sum(p => p.Total);
                     s.Coins += total;
-                    foreach (var p in paid.Where(p => !p.Gallery)) s.Receipts[p.OrderId] = p.Total;
+                    foreach (var p in paid.Where(p => !p.Gallery))
+                    {
+                        s.Receipts[p.OrderId] = p.Total;
+                        if (p.Parts.HasValue) s.ReceiptParts[p.OrderId] = p.Parts.Value;
+                    }
                     s.Pending.RemoveAll(p => paid.Contains(p));
                     // B15: recibo novo nomeia as encomendas; sem recibo, o vale da galeria (HTML: CX.olha).
                     var receipts = paid.Where(p => !p.Gallery).Select(p => p.OrderId).ToList();

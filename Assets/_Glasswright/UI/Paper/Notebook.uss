@@ -423,6 +423,7 @@
 .gw-cad__aba {
     width: 128px;
     height: 74px;
+    margin-bottom: 8px;
     padding-left: 18px;
     justify-content: center;
     border-top-right-radius: 10px;
@@ -477,4 +478,186 @@
     font-size: 15px;
     color: rgb(241, 230, 204);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-cad__aba--enc {
+    background-color: rgb(233, 215, 166);
+}
+
+/* HTML: a aba Encomendas (pgEnc). */
+.gw-cad__linha--on {
+    background-color: rgba(226, 184, 102, 0.3);
+    border-left-width: 4px;
+    border-left-color: rgb(63, 90, 69);
+}
+
+.gw-cad__cab--longe {
+    margin-top: 22px;
+}
+
+.gw-cad__vazio--folha {
+    margin-top: 60px;
+}
+
+/* HTML: .stamp, .stamp.green e .stamp.blue. */
+.gw-cad__carimbo {
+    margin: 0;
+    padding: 2px 10px;
+    border-width: 2.5px;
+    border-color: rgb(63, 90, 69);
+    border-radius: 4px;
+    font-size: 17px;
+    letter-spacing: 2.2px;
+    white-space: nowrap;
+    color: rgb(63, 90, 69);
+    rotate: -6deg;
+    opacity: 0.88;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__carimbo--lista {
+    margin-left: auto;
+}
+
+.gw-cad__carimbo--azul {
+    border-color: rgb(53, 80, 124);
+    color: rgb(53, 80, 124);
+}
+
+.gw-cad__carimbo--folha {
+    align-self: flex-start;
+    margin: 18px 0 14px 0;
+}
+
+.gw-cad__ficha {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.gw-cad__ficha-texto {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.gw-cad__h2--solto {
+    margin: 0;
+    padding: 0;
+    border-bottom-width: 0;
+    white-space: normal;
+}
+
+.gw-cad__paga {
+    margin-top: 2px;
+    color: rgb(58, 42, 28);
+}
+
+.gw-cad__janela {
+    flex-shrink: 0;
+    margin: 0 0 6px 14px;
+}
+
+.gw-cad__janela--pintada {
+    border-width: 3px;
+    border-color: rgb(42, 28, 14);
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+/* HTML: .steps, com o halo do passo de agora. */
+.gw-cad__trilha {
+    flex-direction: row;
+    margin: 14px 0 12px 0;
+}
+
+.gw-cad__marco {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+}
+
+.gw-cad__marco-halo {
+    padding: 4px;
+    margin-top: -4px;
+    border-radius: 15px;
+}
+
+.gw-cad__marco-bola {
+    width: 22px;
+    height: 22px;
+    border-width: 2px;
+    border-color: rgb(140, 115, 80);
+    border-radius: 11px;
+}
+
+.gw-cad__marco-nome {
+    margin: 0 -6px;
+    padding: 0;
+    font-size: 17px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__marco--feito .gw-cad__marco-bola {
+    border-color: rgb(63, 90, 69);
+    background-color: rgb(63, 90, 69);
+}
+
+.gw-cad__marco--feito .gw-cad__marco-nome {
+    color: rgb(63, 90, 69);
+}
+
+.gw-cad__marco--agora .gw-cad__marco-halo {
+    background-color: rgba(226, 184, 102, 0.4);
+}
+
+.gw-cad__marco--agora .gw-cad__marco-bola {
+    border-color: rgb(58, 42, 28);
+    background-color: rgb(226, 184, 102);
+}
+
+.gw-cad__marco--agora .gw-cad__marco-nome {
+    color: rgb(43, 28, 17);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: .slip .ft e .btn.ghost. */
+.gw-cad__papel-pe {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 6px;
+}
+
+.gw-cad__papel-nota {
+    flex-grow: 1;
+    flex-basis: 0;
+    margin: 0 10px 0 0;
+}
+
+.gw-cad__botao-vazado {
+    flex-direction: row;
+    align-items: center;
+    flex-shrink: 0;
+    height: 38px;
+    margin: 0;
+    padding: 0 14px;
+    border-width: 1.5px;
+    border-color: rgb(140, 115, 80);
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(58, 42, 28);
+}
+
+.gw-cad__botao-vazado:hover {
+    background-color: rgba(140, 115, 80, 0.14);
+}
+
+.gw-cad__vazado-texto {
+    margin: 0 6px 0 0;
+    padding: 0;
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__tecla--tinta {
+    border-color: rgb(58, 42, 28);
+    color: rgb(58, 42, 28);
 }

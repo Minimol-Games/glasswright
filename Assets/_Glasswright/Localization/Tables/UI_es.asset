@@ -4685,6 +4685,170 @@ MonoBehaviour:
     m_Localized: Y
     m_Metadata:
       m_Items: []
+  - m_Id: 8060557529612288
+    m_Localized: Encargos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962304
+    m_Localized: '{0} de {1} entregados'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962305
+    m_Localized: Entregado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962306
+    m_Localized: Nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962307
+    m_Localized: "por carta \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962308
+    m_Localized: "Ning\xFAn encargo todav\xEDa. Llegan con la correspondencia, en la mesa de la tienda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962309
+    m_Localized: "Los otros {0} llegan por correo en los pr\xF3ximos d\xEDas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962310
+    m_Localized: "En el juego completo, {0} encargos m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962311
+    m_Localized: "medida: {0} \xD7 {1} cm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962312
+    m_Localized: 'medidas: en el plano que vino con la carta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962313
+    m_Localized: 'medida: por tomar en la visita'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962314
+    m_Localized: "Pag\xF3 <b>{0}</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962315
+    m_Localized: 'Acordado: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962316
+    m_Localized: Paga <b>{0}</b> en la entrega.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962317
+    m_Localized: Recibo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962318
+    m_Localized: Recibido de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962319
+    m_Localized: "El giro est\xE1 en la correspondencia, sin abrir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962320
+    m_Localized: "El giro llega por correo, la ma\xF1ana siguiente a la entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962321
+    m_Localized: Paso de este encargo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962322
+    m_Localized: En la fila
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962323
+    m_Localized: "La carta est\xE1 en la correspondencia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962324
+    m_Localized: Abre la carta en la mesa de la tienda para aceptar el encargo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962325
+    m_Localized: Espera al encargo en marcha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962326
+    m_Localized: Una ventana por vez en la mesa. Esta queda clavada en el tablero de encargos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962327
+    m_Localized: "Los encargos aparecen aqu\xED, con la medida, el vidrio y los pasos de cada ventana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962328
+    m_Localized: separado en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962329
+    m_Localized: Vidrio separado en el estante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962330
+    m_Localized: Ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962331
+    m_Localized: '{0} abierto'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962332
+    m_Localized: '{0} abiertos'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962333
+    m_Localized: ninguno abierto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962334
+    m_Localized: encargo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962335
+    m_Localized: hacer el paso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962336
+    m_Localized: "pesta\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962337
+    m_Localized: carta {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962338
+    m_Localized: piezas {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962339
+    m_Localized: limpieza {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962340
+    m_Localized: nivel {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962341
+    m_Localized: Despacho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962342
+    m_Localized: G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962343
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

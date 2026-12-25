@@ -85,6 +85,9 @@ namespace Glasswright.Core.State
         /// <summary>Recibos dos pagamentos lidos, por encomenda (de.recibos).</summary>
         public Dictionary<string, int> Receipts { get; } = new Dictionary<string, int>();
 
+        /// <summary>As partes de cada recibo guardado: carta, peças, limpeza e nível (de.recibos[].det).</summary>
+        public Dictionary<string, Economy.OrderPayment> ReceiptParts { get; } = new Dictionary<string, Economy.OrderPayment>();
+
         /// <summary>Cômodos da casa já visitados; Q/E só alternam entre eles (de.visited).</summary>
         public HashSet<string> VisitedRooms { get; } = new HashSet<string>();
 

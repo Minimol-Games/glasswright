@@ -9,14 +9,19 @@ namespace Glasswright.UI.Paper
 {
     /// <summary>
     /// E07 · o caderno da oficina, aberto em duas folhas sobre a mesa escura: a página Hoje, com o passo de agora, o
-    /// vidro que falta, o que vem depois, o que está a caminho, as encomendas abertas e o saldo da lata. O foco começa no
-    /// botão do passo; ↑↓ trocam em roda, Enter, Espaço e A escolhem, Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje).
+    /// vidro que falta, o que vem depois, o que está a caminho, as encomendas abertas e o saldo da lata, e a página
+    /// Encomendas, com a lista e a folha de cada uma. Em Hoje o foco começa no botão do passo e ↑↓ trocam em roda; em
+    /// Encomendas ↑↓ trocam a escolhida. Q/E, Tab, 1 e 2 (LB/RB) trocam de aba, Enter, Espaço e A escolhem, G (X) vai à
+    /// Glass Co., Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje, pgEnc).
     /// </summary>
     public sealed class NotebookView : MonoBehaviour
     {
         private const string HiddenClass = "gw-cad--oculto";
         private const string ButtonFocusClass = "gw-cad__botao--foco";
         private const string RowFocusClass = "gw-cad__linha--foco";
+        private const string RowOnClass = "gw-cad__linha--on";
+        private const string TabOnClass = "gw-cad__aba--on";
+        private const int TabCount = 2;
         private const string ArrowKeys = "\u2191\u2193";
         private const int NowIndex = -1;
 
@@ -32,6 +37,16 @@ namespace Glasswright.UI.Paper
         private static readonly Color Eyelet = new Color32(43, 28, 17, 255);
         private static readonly Color EyeletRing = new Color32(184, 138, 58, 255);
         private const float GutterWidth = 26f;
+
+        // HTML: janela(q, 150, 190), com 4 px de folga e a cruz a 52% da altura.
+        private static readonly Color WindowFill = new Color32(239, 230, 207, 255);
+        private static readonly Color WindowEdge = new Color32(42, 28, 14, 255);
+        private static readonly Color WindowCross = new Color32(140, 115, 80, 255);
+        private const float WindowMargin = 8f;
+        private const float WindowCrossHeight = 0.52f;
+        private const float DashLength = 5f;
+        private const float PictureWidth = 150f;
+        private const float PictureHeight = 190f;
         private const int DeskSegments = 48;
 
         [SerializeField] private UIDocument _document;
@@ -44,9 +59,13 @@ namespace Glasswright.UI.Paper
         private VisualElement _hint;
         private readonly List<VisualElement> _later = new List<VisualElement>();
         private readonly List<int> _focusable = new List<int>();
+        private readonly VisualElement[] _tabs = new VisualElement[TabCount];
+        private readonly VisualElement[] _leftPages = new VisualElement[TabCount];
+        private readonly VisualElement[] _rightPages = new VisualElement[TabCount];
+        private VisualElement _window;
         private NotebookToday _today;
-        private Action _onStep;
-        private Action<int> _onLater;
+        private NotebookOrders _orders;
+        private NotebookActions _actions;
         private int _focus;
         private bool _pad;
         private int _shownFrame = -1;
@@ -58,6 +77,11 @@ namespace Glasswright.UI.Paper
 
         internal NotebookToday Today => _today;
 
+        /// <summary>A aba Encomendas aberta por último, ou null.</summary>
+        internal NotebookOrders Orders => _orders;
+
+        internal NotebookTab Tab { get; private set; }
+
         /// <summary>O texto de um rótulo pelo nome no UXML, ou null escondido (testes).</summary>
         internal string TextOf(string name)
         {
@@ -65,7 +89,7 @@ namespace Glasswright.UI.Paper
             return label.style.display == DisplayStyle.None ? null : label.text;
         }
 
-        /// <summary>O que está em foco: −1 é o passo de agora, 0 e 1 as linhas de "Depois"; null sem nada (testes).</summary>
+        /// <summary>O que está em foco: −1 é o passo de agora, depois as linhas de "Depois" e as encomendas abertas (testes).</summary>
         internal int? Focused => _focusable.Count > 0 ? _focusable[_focus] : (int?)null;
 
         internal string HintText { get; private set; }
@@ -79,61 +103,133 @@ namespace Glasswright.UI.Paper
             _button = root.Q<Button>("cad-ir");
             _button.clicked += ChooseStep;
             root.Q<Button>("cad-fechar").clicked += Close;
+            root.Q<Button>("cad-enc-ir").clicked += ChooseOrderStep;
+            root.Q<Button>("cad-enc-loja").clicked += ChooseShop;
+            _window = root.Q("cad-enc-janela");
+            _window.generateVisualContent += DrawWindow;
+            for (var i = 0; i < TabCount; i++)
+            {
+                var tab = (NotebookTab)i;
+                _tabs[i] = root.Q("cad-aba-" + i);
+                _tabs[i].RegisterCallback<ClickEvent>(_ => OpenTab(tab));
+                _leftPages[i] = root.Q("cad-esq-" + i);
+                _rightPages[i] = root.Q("cad-dir-" + i);
+            }
             _screen.generateVisualContent += DrawDesk;
             root.Q("cad-esq").generateVisualContent += ctx => DrawGutter(ctx, true);
             root.Q("cad-dir").generateVisualContent += ctx => DrawGutter(ctx, false);
         }
 
         /// <summary>Abre o caderno na página Hoje. O caderno fecha antes de qualquer escolha.</summary>
-        public void Show(NotebookToday today, bool pad, Action onStep, Action<int> onLater)
+        public void Show(NotebookToday today, bool pad, NotebookActions actions)
         {
             if (_screen == null) OnEnable();
             _today = today;
-            _onStep = onStep;
-            _onLater = onLater;
+            _orders = null;
+            _actions = actions;
             _pad = pad;
             _shownFrame = Time.frameCount;
             Fill();
             _focusable.Clear();
             if (today.Button != null) _focusable.Add(NowIndex);
-            for (var i = 0; i < today.Later.Count; i++) _focusable.Add(i);
-            _focus = 0;
+            for (var i = 0; i < today.Later.Count + today.Orders.Count; i++) _focusable.Add(i);
             _screen.RemoveFromClassList(HiddenClass);
+            TurnTo(NotebookTab.Today);
+        }
+
+        /// <summary>Troca de aba; a encomenda escolhida antes continua escolhida (HTML: tab).</summary>
+        internal void OpenTab(NotebookTab tab)
+        {
+            if (!Shown || tab == Tab) return;
+            if (tab == NotebookTab.Orders) SelectOrder(_orders?.Selected);
+            else TurnTo(tab);
+        }
+
+        /// <summary>Abre a aba Encomendas com a encomenda escolhida (HTML: act enc e se).</summary>
+        internal void SelectOrder(string orderId)
+        {
+            if (!Shown || _actions?.Orders == null) return;
+            _orders = _actions.Orders(orderId);
+            FillOrders();
+            TurnTo(NotebookTab.Orders);
+        }
+
+        private void TurnTo(NotebookTab tab)
+        {
+            Tab = tab;
+            _focus = 0;
+            for (var i = 0; i < TabCount; i++)
+            {
+                var on = i == (int)tab;
+                _tabs[i].EnableInClassList(TabOnClass, on);
+                _leftPages[i].style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+                _rightPages[i].style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            }
             ShowFocus();
         }
+
+        private void NextTab(int direction) => OpenTab((NotebookTab)(((int)Tab + direction + TabCount) % TabCount));
 
         /// <summary>Fecha sem escolher (HTML: sair).</summary>
         public void Close()
         {
             if (!Shown) return;
             _screen.AddToClassList(HiddenClass);
-            _onStep = null;
-            _onLater = null;
+            _actions = null;
             Closed?.Invoke();
         }
 
         /// <summary>Aperta o botão do passo de agora.</summary>
         internal void ChooseStep()
         {
-            var then = _onStep;
+            var then = _actions;
             if (!Shown || _today.Button == null) return;
             Close();
-            then?.Invoke();
+            then?.Step?.Invoke();
+        }
+
+        /// <summary>Aperta o botão do passo na folha da encomenda escolhida.</summary>
+        internal void ChooseOrderStep()
+        {
+            var then = _actions;
+            if (!Shown || _orders?.Sheet?.Button == null) return;
+            Close();
+            then?.OrderStep?.Invoke(_orders.Selected);
+        }
+
+        /// <summary>Aperta "Ir à Glass Co." no pé da lista de vidro.</summary>
+        internal void ChooseShop()
+        {
+            var then = _actions;
+            if (!Shown || _orders?.Sheet?.ShopButton == null) return;
+            Close();
+            then?.Shop?.Invoke();
         }
 
         /// <summary>Escolhe a linha <paramref name="i"/> de "Depois".</summary>
         internal void ChooseLater(int i)
         {
-            var then = _onLater;
+            var then = _actions;
             if (!Shown || i < 0 || i >= _today.Later.Count) return;
             Close();
-            then?.Invoke(i);
+            then?.Later?.Invoke(i);
         }
 
-        /// <summary>Passa o foco adiante ou para trás, em roda (HTML: ArrowDown, ArrowUp).</summary>
+        /// <summary>
+        /// Em Hoje passa o foco adiante ou para trás, em roda; em Encomendas troca a escolhida, sem dar a volta (HTML:
+        /// ArrowDown, ArrowUp).
+        /// </summary>
         internal void MoveFocus(int direction)
         {
-            if (!Shown || _focusable.Count == 0) return;
+            if (!Shown) return;
+            if (Tab == NotebookTab.Orders)
+            {
+                var at = _orders.Rows.FindIndex(r => r.Id == _orders.Selected);
+                var next = Mathf.Clamp(at + direction, 0, _orders.Rows.Count - 1);
+                if (at >= 0 && next != at) SelectOrder(_orders.Rows[next].Id);
+                return;
+            }
+            if (_focusable.Count == 0) return;
             _focus = (_focus + direction + _focusable.Count) % _focusable.Count;
             ShowFocus();
         }
@@ -151,11 +247,19 @@ namespace Glasswright.UI.Paper
                 else if (k.upArrowKey.wasPressedThisFrame) MoveFocus(-1);
                 else if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame ||
                          k.spaceKey.wasPressedThisFrame) ChooseFocused();
+                else if (k.eKey.wasPressedThisFrame || k.tabKey.wasPressedThisFrame) NextTab(1);
+                else if (k.qKey.wasPressedThisFrame) NextTab(-1);
+                else if (k.digit1Key.wasPressedThisFrame) OpenTab(NotebookTab.Today);
+                else if (k.digit2Key.wasPressedThisFrame) OpenTab(NotebookTab.Orders);
+                else if (k.gKey.wasPressedThisFrame && Tab == NotebookTab.Orders) ChooseShop();
             }
             var pad = Gamepad.current;
             if (pad == null || !Shown) return;
             if (pad.buttonEast.wasPressedThisFrame) Close();
             else if (pad.buttonSouth.wasPressedThisFrame) ChooseFocused();
+            else if (pad.buttonWest.wasPressedThisFrame && Tab == NotebookTab.Orders) ChooseShop();
+            else if (pad.rightShoulder.wasPressedThisFrame) TabPad(1);
+            else if (pad.leftShoulder.wasPressedThisFrame) TabPad(-1);
             else if (pad.dpad.down.wasPressedThisFrame || pad.leftStick.down.wasPressedThisFrame) MovePad(1);
             else if (pad.dpad.up.wasPressedThisFrame || pad.leftStick.up.wasPressedThisFrame) MovePad(-1);
         }
@@ -164,6 +268,12 @@ namespace Glasswright.UI.Paper
         {
             SetPad(true);
             MoveFocus(direction);
+        }
+
+        private void TabPad(int direction)
+        {
+            SetPad(true);
+            NextTab(direction);
         }
 
         private void SetPad(bool pad)
@@ -175,9 +285,15 @@ namespace Glasswright.UI.Paper
 
         private void ChooseFocused()
         {
+            if (Tab == NotebookTab.Orders)
+            {
+                ChooseOrderStep();
+                return;
+            }
             if (Focused is not { } i) return;
             if (i == NowIndex) ChooseStep();
-            else ChooseLater(i);
+            else if (i < _today.Later.Count) ChooseLater(i);
+            else SelectOrder(_today.Orders[i - _today.Later.Count].Id);
         }
 
         private void ShowFocus()
@@ -187,9 +303,18 @@ namespace Glasswright.UI.Paper
             for (var i = 0; i < _later.Count; i++) _later[i].EnableInClassList(RowFocusClass, at == i);
             Set("cad-fechar-tecla", Glyph("B"));
             Set("cad-ir-tecla", Glyph("A"));
+            Set("cad-enc-ir-tecla", Glyph("A"));
+            Set("cad-enc-loja-tecla", Glyph("G"));
             _hint.Clear();
             HintText = "";
-            if (at != null)
+            Hint(Glyph("LB"), null);
+            Hint(Glyph("RB"), _today.HintTab);
+            if (Tab == NotebookTab.Orders)
+            {
+                Hint(ArrowKeys, _orders.HintChoose);
+                if (_orders.Sheet?.Button != null) Hint(Glyph("A"), _orders.HintStep);
+            }
+            else if (at != null)
             {
                 Hint(ArrowKeys, _today.HintChoose);
                 Hint(Glyph("A"), at == NowIndex ? _today.HintStep : _today.HintOpen);
@@ -200,8 +325,10 @@ namespace Glasswright.UI.Paper
         private void Hint(string key, string text)
         {
             _hint.Add(NewLabel(key, "gw-cad__tecla"));
+            HintText += (HintText.Length > 0 ? " " : "") + key;
+            if (text == null) return;
             _hint.Add(NewLabel(text, "gw-cad__dica-texto"));
-            HintText += (HintText.Length > 0 ? " " : "") + key + " " + text;
+            HintText += " " + text;
         }
 
         private string Glyph(string id)
@@ -226,6 +353,8 @@ namespace Glasswright.UI.Paper
             Set("cad-na-lata", Upper(t.InTheTin));
             Set("cad-aba-hoje", t.Heading);
             Set("cad-aba-hoje-sub", t.TabLine);
+            Set("cad-aba-enc", t.OrdersTab);
+            Set("cad-aba-enc-sub", t.OrdersTabLine);
 
             Set("cad-hoje", t.Heading);
             Set("cad-agora-cab", Upper(t.NowHeading));
@@ -268,10 +397,176 @@ namespace Glasswright.UI.Paper
             Set("cad-abertas-vazio", t.Orders.Count == 0 ? t.OrdersEmpty : null);
             var orders = _screen.Q("cad-abertas");
             orders.Clear();
-            foreach (var o in t.Orders) orders.Add(Line(o));
+            foreach (var o in t.Orders)
+            {
+                var row = Line(o);
+                row.AddToClassList("gw-cad__linha--clica");
+                row.RegisterCallback<ClickEvent>(_ => SelectOrder(o.Id));
+                _later.Add(row);
+                orders.Add(row);
+            }
             Set("cad-lata-cab", t.TinHeading);
             Set("cad-saldo", t.TinCoins);
             Set("cad-saldo-texto", t.TinLine);
+        }
+
+        // HTML: pgEnc.
+        private void FillOrders()
+        {
+            var t = _orders;
+            Set("cad-enc-cab", t.Heading);
+            Set("cad-enc-conta", Upper(t.Count));
+            var list = _screen.Q("cad-enc-lista");
+            list.Clear();
+            foreach (var r in t.Rows)
+            {
+                var row = Line(new NotebookRow(NotebookIcon.None, r.Title, r.Line, r.Stamp == NotebookStamp.None ? r.Right : null));
+                row.AddToClassList("gw-cad__linha--clica");
+                row.EnableInClassList(RowOnClass, r.Id == t.Selected);
+                if (r.Stamp != NotebookStamp.None)
+                {
+                    var stamp = NewLabel(Upper(r.Right), "gw-cad__carimbo");
+                    stamp.AddToClassList("gw-cad__carimbo--lista");
+                    stamp.EnableInClassList("gw-cad__carimbo--azul", r.Stamp == NotebookStamp.New);
+                    row.Add(stamp);
+                }
+                row.RegisterCallback<ClickEvent>(_ => SelectOrder(r.Id));
+                list.Add(row);
+            }
+            Set("cad-enc-nota", t.ListNote);
+            Set("cad-enc-completo", Upper(t.FullGame));
+
+            var s = t.Sheet;
+            Set("cad-enc-vazio", s == null ? t.Empty : null);
+            _screen.Q("cad-enc-folha").style.display = s == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (s != null) FillSheet(s);
+        }
+
+        private void FillSheet(NotebookOrderSheet s)
+        {
+            Set("cad-enc-cliente", Upper(s.Caption));
+            Set("cad-enc-titulo", s.Title);
+            Set("cad-enc-medida", s.Size);
+            Set("cad-enc-paga", s.Pay);
+            ShowWindow(s);
+            var trail = _screen.Q("cad-enc-trilha");
+            trail.Clear();
+            foreach (var step in s.Steps) trail.Add(StepMark(step));
+
+            Set("cad-enc-entregue", Upper(s.Delivered));
+            _screen.Q("cad-enc-recibo").style.display = s.Delivered == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-enc-recibo-cab", Upper(s.ReceiptHeading));
+            _screen.Q("cad-enc-recibo-linha").style.display = s.ReceiptFrom == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-enc-recibo-de", s.ReceiptFrom);
+            Set("cad-enc-recibo-valor", s.ReceiptAmount);
+            Set("cad-enc-recibo-nota", s.ReceiptNote);
+
+            _screen.Q("cad-enc-agora").style.display = s.NoteHeading == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-enc-agora-cab", Upper(s.NoteHeading));
+            Set("cad-enc-passo", s.Step);
+            Set("cad-enc-onde", s.Where);
+            Set("cad-enc-ir-texto", s.Button);
+            _screen.Q("cad-enc-ir").style.display = s.Button == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-enc-detalhe", s.Button == null ? s.Detail : null);
+
+            _screen.Q("cad-enc-vidro").style.display = s.Glass == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-enc-vidro-cab", Upper(s.Glass?.Heading));
+            Set("cad-enc-vidro-nota", s.Glass?.Note);
+            var glass = _screen.Q("cad-enc-vidro-linhas");
+            glass.Clear();
+            if (s.Glass != null)
+                foreach (var r in s.Glass.Rows) glass.Add(GlassLine(r));
+            Set("cad-enc-loja-texto", s.ShopButton);
+            _screen.Q("cad-enc-loja").style.display = s.ShopButton == null ? DisplayStyle.None : DisplayStyle.Flex;
+        }
+
+        // HTML: mini (a pintura do vitral entregue, na proporção dele) ou janela (o vão, em 150 × 190).
+        private void ShowWindow(NotebookOrderSheet s)
+        {
+            var painted = s.Picture != null;
+            var size = new Vector2(PictureWidth, PictureHeight);
+            if (painted) size = s.WindowSize * Mathf.Min(PictureWidth / s.WindowSize.x, PictureHeight / s.WindowSize.y);
+            _window.style.width = size.x;
+            _window.style.height = size.y;
+            _window.style.backgroundImage = painted
+                ? Background.FromRenderTexture(s.Picture as RenderTexture)
+                : new StyleBackground(StyleKeyword.None);
+            _window.EnableInClassList("gw-cad__janela--pintada", painted);
+            _window.MarkDirtyRepaint();
+        }
+
+        private void DrawWindow(MeshGenerationContext ctx)
+        {
+            var s = _orders?.Sheet;
+            if (s == null || s.Picture != null || s.Silhouette == null || s.Silhouette.Length < 3) return;
+            var box = new Vector2(PictureWidth, PictureHeight);
+            var scale = Mathf.Min((box.x - WindowMargin) / s.WindowSize.x, (box.y - WindowMargin) / s.WindowSize.y);
+            var origin = (box - s.WindowSize * scale) / 2;
+            var p = ctx.painter2D;
+            p.fillColor = WindowFill;
+            p.lineJoin = LineJoin.Round;
+            Outline(p, s.Silhouette, origin, scale);
+            p.Fill();
+            Dashes(p, s.Silhouette, origin, scale, new Vector2(box.x / 2, 0), Vector2.up);
+            Dashes(p, s.Silhouette, origin, scale, new Vector2(0, box.y * WindowCrossHeight), Vector2.right);
+            p.strokeColor = WindowEdge;
+            p.lineWidth = 4f;
+            Outline(p, s.Silhouette, origin, scale);
+            p.Stroke();
+        }
+
+        private static void Outline(Painter2D p, Vector2[] shape, Vector2 origin, float scale)
+        {
+            p.BeginPath();
+            p.MoveTo(origin + shape[0] * scale);
+            for (var i = 1; i < shape.Length; i++) p.LineTo(origin + shape[i] * scale);
+            p.ClosePath();
+        }
+
+        // A cruz tracejada, só dentro do vão (HTML: stroke-dasharray 5 5 com o clipPath da silhueta).
+        private static void Dashes(Painter2D p, Vector2[] shape, Vector2 origin, float scale, Vector2 from, Vector2 along)
+        {
+            p.strokeColor = WindowCross;
+            p.lineWidth = 1.5f;
+            var length = along.x > 0 ? PictureWidth : PictureHeight;
+            for (var t = 0f; t < length; t += DashLength * 2)
+            {
+                var a = from + along * t;
+                var b = from + along * Mathf.Min(length, t + DashLength);
+                if (!Inside(shape, (a - origin) / scale) || !Inside(shape, (b - origin) / scale)) continue;
+                p.BeginPath();
+                p.MoveTo(a);
+                p.LineTo(b);
+                p.Stroke();
+            }
+        }
+
+        private static bool Inside(Vector2[] shape, Vector2 at)
+        {
+            var inside = false;
+            for (int i = 0, j = shape.Length - 1; i < shape.Length; j = i++)
+            {
+                if (shape[i].y > at.y != shape[j].y > at.y &&
+                    at.x < (shape[j].x - shape[i].x) * (at.y - shape[i].y) / (shape[j].y - shape[i].y) + shape[i].x)
+                    inside = !inside;
+            }
+            return inside;
+        }
+
+        private static VisualElement StepMark(NotebookStepMark step)
+        {
+            var mark = new VisualElement { pickingMode = PickingMode.Ignore };
+            mark.AddToClassList("gw-cad__marco");
+            mark.EnableInClassList("gw-cad__marco--feito", step.Done);
+            mark.EnableInClassList("gw-cad__marco--agora", step.Current && !step.Done);
+            var halo = new VisualElement { pickingMode = PickingMode.Ignore };
+            halo.AddToClassList("gw-cad__marco-halo");
+            var disc = new VisualElement { pickingMode = PickingMode.Ignore };
+            disc.AddToClassList("gw-cad__marco-bola");
+            halo.Add(disc);
+            mark.Add(halo);
+            mark.Add(NewLabel(step.Name, "gw-cad__marco-nome"));
+            return mark;
         }
 
         // Texto null esconde o rótulo.

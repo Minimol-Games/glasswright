@@ -70,6 +70,7 @@ namespace Glasswright.App.House
         private const float WallStepBackDelay = 2.6f;
 
         private readonly Dictionary<string, RenderTexture> _photoArt = new Dictionary<string, RenderTexture>();
+        private readonly Dictionary<string, RenderTexture> _pictureArt = new Dictionary<string, RenderTexture>();
 
         // A encomenda da memória que a próxima instalação abre (HTML: St.go("instal", { memoria: true })).
         private string _memoryOrder;
@@ -234,33 +235,48 @@ namespace Glasswright.App.House
         // HTML: memPhoto, GW.art(v) com o filter de foto antiga.
         private RenderTexture PhotoArt(string orderId)
         {
-            if (_photoArt.TryGetValue(orderId, out var done)) return done;
-            if (_windowArtStyle == null || _sepiaPhoto == null) return null;
+            if (_sepiaPhoto == null) return null;
+            return ArtOf(orderId, _photoArt, _sepiaPhoto);
+        }
+
+        // E07 · a miniatura do vitral entregue no caderno, nas cores dele (HTML: SCR.cad mini, pintaMini).
+        private RenderTexture WindowPicture(string orderId) => ArtOf(orderId, _pictureArt, null);
+
+        private RenderTexture ArtOf(string orderId, Dictionary<string, RenderTexture> made, Material filter)
+        {
+            if (made.TryGetValue(orderId, out var done)) return done;
+            if (_windowArtStyle == null) return null;
             var glass = OrderGlass(orderId);
             _installArtRenderer ??= new WindowArtRenderer(_windowArtStyle);
             var art = _installArtRenderer.Render(glass, PhotoArtSide / math.max(glass.Width, glass.Height), true);
             var photo = new RenderTexture(art.width, art.height, GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None)
             {
-                name = "MemoryPhoto_" + orderId,
+                name = (filter != null ? "MemoryPhoto_" : "WindowPicture_") + orderId,
                 useMipMap = true,
-                autoGenerateMips = true,
+                autoGenerateMips = false,
                 filterMode = FilterMode.Trilinear,
             };
-            Graphics.Blit(art, photo, _sepiaPhoto);
+            // A arte já vem em sRGB num alvo UNorm: sem filtro, os bytes passam como estão, sem codificar de novo.
+            if (filter != null) Graphics.Blit(art, photo, filter);
+            else Graphics.CopyTexture(art, 0, 0, photo, 0, 0);
+            photo.GenerateMips();
             art.Release();
             Destroy(art);
-            _photoArt[orderId] = photo;
+            made[orderId] = photo;
             return photo;
         }
 
         private void DisposeMemories()
         {
-            foreach (var photo in _photoArt.Values)
+            foreach (var made in new[] { _photoArt, _pictureArt })
             {
-                photo.Release();
-                Destroy(photo);
+                foreach (var photo in made.Values)
+                {
+                    photo.Release();
+                    Destroy(photo);
+                }
+                made.Clear();
             }
-            _photoArt.Clear();
         }
     }
 }

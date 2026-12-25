@@ -48,6 +48,10 @@ namespace Glasswright.Core.Tests.Notebook
             }
         }
 
+        private static string ButtonOf(TodayStep step) => step.Place == NotebookPlace.OrderGlassHere
+            ? $"Pedir o vidro · {step.Cost} xelins"
+            : step.Place == NotebookPlace.None ? null : Buttons[step.Place];
+
         [TestCaseSource(nameof(Cases))]
         public void Today_MatchesHtml(JObject snapshot, JObject expected)
         {
@@ -55,8 +59,7 @@ namespace Glasswright.Core.Tests.Notebook
             var c = HtmlContent.Instance;
 
             var now = TodayPage.Now(s, c);
-            var button = now.Place == NotebookPlace.OrderGlassHere ? $"Pedir o vidro · {now.Cost} xelins"
-                : now.Place == NotebookPlace.None ? null : Buttons[now.Place];
+            var button = ButtonOf(now);
             Assert.AreEqual(expected["now"]!.Value<string>("order"), now.OrderId, "encomenda");
             Assert.AreEqual(expected["now"]!.Value<string>("button"), button, "botão");
             Assert.AreEqual(expected["now"]!.Value<bool>("free"), now.TurnsThePage, "livre");
@@ -107,6 +110,55 @@ namespace Glasswright.Core.Tests.Notebook
                 Assert.AreEqual(rows[i].Value<string>("st"), Statuses[(int)r.Status], "pé");
                 Assert.AreEqual(rows[i].Value<int>("c"), r.Cost, "preço");
             }
+        }
+
+        [TestCaseSource(nameof(Cases))]
+        public void Orders_MatchHtml(JObject snapshot, JObject expected)
+        {
+            var s = HtmlState.FromSnapshot(snapshot);
+            var c = HtmlContent.Instance;
+            if (snapshot["de"]!["recibos"] is JObject receipts)
+                foreach (var r in receipts.Properties()) s.Receipts[r.Name] = r.Value.Value<int>("total");
+            var pages = (JObject)expected["pages"]!;
+            Assert.AreEqual(pages.Value<string>("selected"), OrdersPage.Default(s, c), "escolhida");
+            var orders = ((JObject)pages["orders"]!).Properties().ToList();
+            CollectionAssert.AreEqual(orders.Select(o => o.Name).ToList(), OrdersPage.Listed(s, c), "lista");
+            foreach (var o in orders)
+            {
+                var right = o.Value["right"]!.Select(x => x.Value<string>()).ToList();
+                var step = OrdersPage.StepOf(s, c, o.Name);
+                Assert.AreEqual(o.Value["step"]!.Type != JTokenType.Null, step != null, "passo de " + o.Name);
+                if (step is { } at) Assert.AreEqual(o.Value["step"]!.Value<string>("button"), ButtonOf(at), "botão de " + o.Name);
+
+                var delivered = s.Orders[o.Name] == OrderStage.Delivered;
+                var note = right.Contains("AGORA") ? OrderNote.Now
+                    : right.Contains("PASSO DESTA ENCOMENDA") ? OrderNote.OwnStep
+                    : right.Contains("A carta está na correspondência") ? OrderNote.LetterInMail
+                    : right.Contains("Espera a encomenda em andamento") ? OrderNote.Waiting
+                    : OrderNote.None;
+                Assert.AreEqual(note, OrdersPage.Note(s, c, o.Name), "bilhete de " + o.Name);
+                Assert.AreEqual(right.Any(l => l.StartsWith("medida: ") && l.EndsWith(" cm")), OrdersPage.SizeKnown(s, o.Name), "medida de " + o.Name);
+                var glass = OrdersPage.Glass(s, c, o.Name);
+                Assert.AreEqual(right.Contains("LISTA PARA A GLASS CO.") || right.Contains("VIDRO DESTA JANELA"), glass != null, "vidro de " + o.Name);
+                Assert.AreEqual(right.Contains("Ir à Glass Co.") && right.Contains("G"), OrdersPage.ShopShortcut(s, c, glass), "atalho de " + o.Name);
+                if (!delivered) continue;
+                var receipt = right.Contains("O vale está na correspondência, por abrir.") ? ReceiptStatus.InTheMail
+                    : right.Contains("O vale chega pelo correio, na manhã seguinte à entrega.") ? ReceiptStatus.OnTheWay
+                    : ReceiptStatus.Paid;
+                Assert.AreEqual(receipt, OrdersPage.Receipt(s, o.Name), "recibo de " + o.Name);
+            }
+        }
+
+        [Test]
+        public void Golden_CoversEveryNoteAndReceipt()
+        {
+            var pages = ((JArray)Golden.File("notebook")["cases"]!).SelectMany(x => ((JObject)x["pages"]!["orders"]!).Properties())
+                .SelectMany(o => o.Value["right"]!).Select(x => x.Value<string>()).ToHashSet();
+            CollectionAssert.IsSubsetOf(new[]
+            {
+                "AGORA", "PASSO DESTA ENCOMENDA", "A carta está na correspondência", "Espera a encomenda em andamento",
+                "O vale está na correspondência, por abrir.", "O vale chega pelo correio, na manhã seguinte à entrega.",
+            }, pages);
         }
 
         [Test]

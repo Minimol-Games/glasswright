@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
@@ -65,7 +66,7 @@ namespace Glasswright.Core.Tests.Flow
         {
             var s = Game();
             s.Coins = 5;
-            s.Pending.Add(new PendingPayment { OrderId = "E01", Total = 30, Mailed = true });
+            s.Pending.Add(new PendingPayment { OrderId = "E01", Total = 30, Mailed = true, Parts = new OrderPayment(30, 12, 18, 0, 0, 48) });
             s.Mail.Add(new MailItem { Kind = MailKind.Payment, OrderId = "E01", OrderIds = new List<string> { "E01" } });
 
             MailFlow.ReadNext(s, C);
@@ -73,6 +74,7 @@ namespace Glasswright.Core.Tests.Flow
             Assert.AreEqual(35, s.Coins);
             Assert.AreEqual(0, s.Pending.Count);
             Assert.AreEqual(30, s.Receipts["E01"]);
+            Assert.AreEqual(18, s.ReceiptParts["E01"].Pieces, "E07: o caderno mostra as partes do recibo");
         }
 
         [Test]
