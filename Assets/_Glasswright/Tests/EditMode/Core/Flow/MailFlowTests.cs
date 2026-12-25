@@ -78,6 +78,19 @@ namespace Glasswright.Core.Tests.Flow
         }
 
         [Test]
+        public void LooseLetter_IsKeptWithTheDayItWasRead()
+        {
+            var s = Game();
+            s.Day = 3;
+            s.Mail.Add(MailItem.LetterFrom("lucy"));
+
+            MailFlow.ReadNext(s, C);
+
+            Assert.AreEqual("lucy", s.KeptLetters[0].LetterId, "E07: o caderno guarda as cartas avulsas");
+            Assert.AreEqual(3, s.KeptLetters[0].Day);
+        }
+
+        [Test]
         public void GalleryVoucher_PaysButKeepsNoReceipt()
         {
             var s = Game();

@@ -10,9 +10,9 @@ namespace Glasswright.UI.Paper
     /// <summary>
     /// E07 · o caderno da oficina, aberto em duas folhas sobre a mesa escura: a página Hoje, com o passo de agora, o
     /// vidro que falta, o que vem depois, o que está a caminho, as encomendas abertas e o saldo da lata, e a página
-    /// Encomendas, com a lista e a folha de cada uma. Em Hoje o foco começa no botão do passo e ↑↓ trocam em roda; em
-    /// Encomendas ↑↓ trocam a escolhida. Q/E, Tab, 1 e 2 (LB/RB) trocam de aba, Enter, Espaço e A escolhem, G (X) vai à
-    /// Glass Co., Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje, pgEnc).
+    /// Encomendas, com a lista e a folha de cada uma, e a página Cartas lidas, com as cartas guardadas. Em Hoje o foco começa no botão do passo e ↑↓ trocam em roda; em
+    /// Encomendas ↑↓ trocam a escolhida e em Cartas lidas ↑↓ e ←→ trocam a carta. Q/E, Tab, 1 a 3 (LB/RB) trocam de aba, Enter, Espaço e A escolhem, G (X) vai à
+    /// Glass Co., Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje, pgEnc, pgCar).
     /// </summary>
     public sealed class NotebookView : MonoBehaviour
     {
@@ -21,8 +21,19 @@ namespace Glasswright.UI.Paper
         private const string RowFocusClass = "gw-cad__linha--foco";
         private const string RowOnClass = "gw-cad__linha--on";
         private const string TabOnClass = "gw-cad__aba--on";
-        private const int TabCount = 2;
+        private const string HeldClass = "gw-cad__botao-vazado--parado";
+        private const int TabCount = 3;
         private const string ArrowKeys = "\u2191\u2193";
+        private const string LeftKey = "\u2190";
+        private const string RightKey = "\u2192";
+
+        // HTML: S.H > 950 ? 9 : 7, e a letra da carta de 23 a 14 px até caber na folha.
+        private const float TallStage = 950f;
+        private const int LettersOnTallStage = 9;
+        private const int LettersOnStage = 7;
+        private const int LargestLetter = 23;
+        private const int SmallestLetter = 14;
+        private const float ParagraphGap = 0.4f;
         private const int NowIndex = -1;
 
         // HTML: radial-gradient(1200px 700px at 40% 45%, #4a321f, #2b1c11 55%, #170f09).
@@ -65,6 +76,10 @@ namespace Glasswright.UI.Paper
         private VisualElement _window;
         private NotebookToday _today;
         private NotebookOrders _orders;
+        private NotebookLetters _letters;
+        private VisualElement _stage;
+        private VisualElement _letterBody;
+        private VisualElement _newMark;
         private NotebookActions _actions;
         private int _focus;
         private bool _pad;
@@ -79,6 +94,12 @@ namespace Glasswright.UI.Paper
 
         /// <summary>A aba Encomendas aberta por último, ou null.</summary>
         internal NotebookOrders Orders => _orders;
+
+        /// <summary>A aba Cartas lidas aberta por último, ou null.</summary>
+        internal NotebookLetters Letters => _letters;
+
+        /// <summary>O ponto vermelho na aba Cartas lidas (testes).</summary>
+        internal bool NewMarkShown => _newMark.style.display != DisplayStyle.None;
 
         internal NotebookTab Tab { get; private set; }
 
@@ -107,6 +128,14 @@ namespace Glasswright.UI.Paper
             root.Q<Button>("cad-enc-loja").clicked += ChooseShop;
             _window = root.Q("cad-enc-janela");
             _window.generateVisualContent += DrawWindow;
+            root.Q<Button>("cad-car-enc").clicked += ChooseLetterOrder;
+            root.Q<Button>("cad-car-nova").clicked += () => MoveLetter(-1);
+            root.Q<Button>("cad-car-antiga").clicked += () => MoveLetter(1);
+            _newMark = root.Q("cad-aba-car-ponto");
+            _letterBody = root.Q("cad-car-corpo");
+            _letterBody.RegisterCallback<GeometryChangedEvent>(_ => FitLetter());
+            _stage = root.Q(className: "gw-cad__palco");
+            _stage.RegisterCallback<GeometryChangedEvent>(_ => RefitLetters());
             for (var i = 0; i < TabCount; i++)
             {
                 var tab = (NotebookTab)i;
@@ -126,6 +155,7 @@ namespace Glasswright.UI.Paper
             if (_screen == null) OnEnable();
             _today = today;
             _orders = null;
+            _letters = null;
             _actions = actions;
             _pad = pad;
             _shownFrame = Time.frameCount;
@@ -142,6 +172,7 @@ namespace Glasswright.UI.Paper
         {
             if (!Shown || tab == Tab) return;
             if (tab == NotebookTab.Orders) SelectOrder(_orders?.Selected);
+            else if (tab == NotebookTab.Letters) SelectLetter(_letters?.Selected ?? 0);
             else TurnTo(tab);
         }
 
@@ -152,6 +183,38 @@ namespace Glasswright.UI.Paper
             _orders = _actions.Orders(orderId);
             FillOrders();
             TurnTo(NotebookTab.Orders);
+        }
+
+        /// <summary>Abre a aba Cartas lidas na carta da posição pedida (HTML: act sc e cnav).</summary>
+        internal void SelectLetter(int index)
+        {
+            if (!Shown || _actions?.Letters == null) return;
+            _letters = _actions.Letters(index, VisibleLetters);
+            FillLetters();
+            TurnTo(NotebookTab.Letters);
+        }
+
+        private int VisibleLetters => _stage.layout.height > TallStage ? LettersOnTallStage : LettersOnStage;
+
+        // Sem dar a volta (HTML: ArrowDown e ArrowRight, ArrowUp e ArrowLeft).
+        private void MoveLetter(int direction)
+        {
+            if (_letters == null || _letters.Total == 0) return;
+            var next = Mathf.Clamp(_letters.Selected + direction, 0, _letters.Total - 1);
+            if (next != _letters.Selected) SelectLetter(next);
+        }
+
+        // HTML: refit.
+        private void RefitLetters()
+        {
+            if (Shown && Tab == NotebookTab.Letters && _letters.Rows.Count != Mathf.Min(_letters.Total, VisibleLetters))
+                SelectLetter(_letters.Selected);
+        }
+
+        /// <summary>"Ver a encomenda": a aba Encomendas na encomenda da carta (HTML: act toenc).</summary>
+        internal void ChooseLetterOrder()
+        {
+            if (Tab == NotebookTab.Letters && _letters?.Sheet?.OrderId != null) SelectOrder(_letters.Sheet.OrderId);
         }
 
         private void TurnTo(NotebookTab tab)
@@ -165,6 +228,8 @@ namespace Glasswright.UI.Paper
                 _leftPages[i].style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
                 _rightPages[i].style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
             }
+            var anyNew = _letters?.AnyNew ?? _today.AnyNewLetter;
+            _newMark.style.display = anyNew && tab != NotebookTab.Letters ? DisplayStyle.Flex : DisplayStyle.None;
             ShowFocus();
         }
 
@@ -216,8 +281,8 @@ namespace Glasswright.UI.Paper
         }
 
         /// <summary>
-        /// Em Hoje passa o foco adiante ou para trás, em roda; em Encomendas troca a escolhida, sem dar a volta (HTML:
-        /// ArrowDown, ArrowUp).
+        /// Em Hoje passa o foco adiante ou para trás, em roda; em Encomendas e em Cartas lidas troca a escolhida, sem dar
+        /// a volta (HTML: ArrowDown, ArrowUp).
         /// </summary>
         internal void MoveFocus(int direction)
         {
@@ -227,6 +292,11 @@ namespace Glasswright.UI.Paper
                 var at = _orders.Rows.FindIndex(r => r.Id == _orders.Selected);
                 var next = Mathf.Clamp(at + direction, 0, _orders.Rows.Count - 1);
                 if (at >= 0 && next != at) SelectOrder(_orders.Rows[next].Id);
+                return;
+            }
+            if (Tab == NotebookTab.Letters)
+            {
+                MoveLetter(direction);
                 return;
             }
             if (_focusable.Count == 0) return;
@@ -245,12 +315,15 @@ namespace Glasswright.UI.Paper
                 if (k.escapeKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame) Close();
                 else if (k.downArrowKey.wasPressedThisFrame) MoveFocus(1);
                 else if (k.upArrowKey.wasPressedThisFrame) MoveFocus(-1);
+                else if (k.rightArrowKey.wasPressedThisFrame) TurnLetter(1);
+                else if (k.leftArrowKey.wasPressedThisFrame) TurnLetter(-1);
                 else if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame ||
                          k.spaceKey.wasPressedThisFrame) ChooseFocused();
                 else if (k.eKey.wasPressedThisFrame || k.tabKey.wasPressedThisFrame) NextTab(1);
                 else if (k.qKey.wasPressedThisFrame) NextTab(-1);
                 else if (k.digit1Key.wasPressedThisFrame) OpenTab(NotebookTab.Today);
                 else if (k.digit2Key.wasPressedThisFrame) OpenTab(NotebookTab.Orders);
+                else if (k.digit3Key.wasPressedThisFrame) OpenTab(NotebookTab.Letters);
                 else if (k.gKey.wasPressedThisFrame && Tab == NotebookTab.Orders) ChooseShop();
             }
             var pad = Gamepad.current;
@@ -262,6 +335,20 @@ namespace Glasswright.UI.Paper
             else if (pad.leftShoulder.wasPressedThisFrame) TabPad(-1);
             else if (pad.dpad.down.wasPressedThisFrame || pad.leftStick.down.wasPressedThisFrame) MovePad(1);
             else if (pad.dpad.up.wasPressedThisFrame || pad.leftStick.up.wasPressedThisFrame) MovePad(-1);
+            else if (pad.dpad.right.wasPressedThisFrame || pad.leftStick.right.wasPressedThisFrame) TurnPad(1);
+            else if (pad.dpad.left.wasPressedThisFrame || pad.leftStick.left.wasPressedThisFrame) TurnPad(-1);
+        }
+
+        // ← e → só passam as cartas.
+        private void TurnLetter(int direction)
+        {
+            if (Tab == NotebookTab.Letters) MoveLetter(direction);
+        }
+
+        private void TurnPad(int direction)
+        {
+            SetPad(true);
+            TurnLetter(direction);
         }
 
         private void MovePad(int direction)
@@ -290,6 +377,11 @@ namespace Glasswright.UI.Paper
                 ChooseOrderStep();
                 return;
             }
+            if (Tab == NotebookTab.Letters)
+            {
+                ChooseLetterOrder();
+                return;
+            }
             if (Focused is not { } i) return;
             if (i == NowIndex) ChooseStep();
             else if (i < _today.Later.Count) ChooseLater(i);
@@ -305,6 +397,7 @@ namespace Glasswright.UI.Paper
             Set("cad-ir-tecla", Glyph("A"));
             Set("cad-enc-ir-tecla", Glyph("A"));
             Set("cad-enc-loja-tecla", Glyph("G"));
+            Set("cad-car-enc-tecla", Glyph("A"));
             _hint.Clear();
             HintText = "";
             Hint(Glyph("LB"), null);
@@ -313,6 +406,13 @@ namespace Glasswright.UI.Paper
             {
                 Hint(ArrowKeys, _orders.HintChoose);
                 if (_orders.Sheet?.Button != null) Hint(Glyph("A"), _orders.HintStep);
+            }
+            else if (Tab == NotebookTab.Letters)
+            {
+                Hint(LeftKey, null);
+                Hint(RightKey, _letters.HintLetter);
+                Hint(ArrowKeys, _letters.HintList);
+                if (_letters.Sheet?.OrderId != null) Hint(Glyph("A"), _letters.HintOrder);
             }
             else if (at != null)
             {
@@ -355,6 +455,8 @@ namespace Glasswright.UI.Paper
             Set("cad-aba-hoje-sub", t.TabLine);
             Set("cad-aba-enc", t.OrdersTab);
             Set("cad-aba-enc-sub", t.OrdersTabLine);
+            Set("cad-aba-car", t.LettersTab);
+            Set("cad-aba-car-sub", t.LettersTabLine);
 
             Set("cad-hoje", t.Heading);
             Set("cad-agora-cab", Upper(t.NowHeading));
@@ -440,6 +542,76 @@ namespace Glasswright.UI.Paper
             Set("cad-enc-vazio", s == null ? t.Empty : null);
             _screen.Q("cad-enc-folha").style.display = s == null ? DisplayStyle.None : DisplayStyle.Flex;
             if (s != null) FillSheet(s);
+        }
+
+        // HTML: pgCar.
+        private void FillLetters()
+        {
+            var t = _letters;
+            Set("cad-aba-car-sub", t.TabLine);
+            Set("cad-car-cab", t.Heading);
+            Set("cad-car-conta", Upper(t.Count));
+            var list = _screen.Q("cad-car-lista");
+            list.Clear();
+            foreach (var r in t.Rows)
+            {
+                var row = Line(new NotebookRow(NotebookIcon.None, r.From, r.Subject, r.Date));
+                row.AddToClassList("gw-cad__linha--clica");
+                row.AddToClassList("gw-cad__linha--carta");
+                row.EnableInClassList(RowOnClass, r.Index == t.Selected);
+                var mark = new VisualElement { pickingMode = PickingMode.Ignore };
+                mark.AddToClassList("gw-cad__nova");
+                mark.EnableInClassList("gw-cad__nova--lida", !r.IsNew);
+                row.Insert(0, mark);
+                row.RegisterCallback<ClickEvent>(_ => SelectLetter(r.Index));
+                list.Add(row);
+            }
+            Set("cad-car-nota", t.ListNote);
+
+            var s = t.Sheet;
+            Set("cad-car-vazio", s == null ? t.Empty : null);
+            _screen.Q("cad-car-folha").style.display = s == null ? DisplayStyle.None : DisplayStyle.Flex;
+            if (s == null) return;
+            Set("cad-car-posicao", Upper(s.Caption));
+            Set("cad-car-local", s.Place);
+            Set("cad-car-saudacao", s.Greeting);
+            Set("cad-car-assinatura", s.Signature);
+            Set("cad-car-pe", Upper(s.Footer));
+            _letterBody.Clear();
+            foreach (var p in (s.Body ?? "").Split('\n'))
+                if (p.Trim().Length > 0) _letterBody.Add(NewLabel(p.Trim(), "gw-cad__carta-texto"));
+            FitLetter();
+            Set("cad-car-enc-texto", s.OrderButton);
+            _screen.Q("cad-car-enc").style.display = s.OrderId == null ? DisplayStyle.None : DisplayStyle.Flex;
+            Set("cad-car-nova-texto", t.Newer);
+            Set("cad-car-antiga-texto", t.Older);
+            Set("cad-car-conta-pe", s.Position);
+            _screen.Q("cad-car-nova").EnableInClassList(HeldClass, t.Selected == 0);
+            _screen.Q("cad-car-antiga").EnableInClassList(HeldClass, t.Selected == t.Total - 1);
+        }
+
+        // HTML: "carta comprida: a letra diminui ate caber na folha (sem rolagem)".
+        private void FitLetter()
+        {
+            var room = _letterBody.contentRect;
+            if (float.IsNaN(room.width) || room.width <= 0) return;
+            var size = LargestLetter;
+            for (; size > SmallestLetter; size--)
+            {
+                var height = 0f;
+                foreach (var child in _letterBody.Children())
+                {
+                    child.style.fontSize = size;
+                    height += ((Label)child).MeasureTextSize(((Label)child).text, room.width, VisualElement.MeasureMode.Exactly, 0,
+                        VisualElement.MeasureMode.Undefined).y + size * ParagraphGap;
+                }
+                if (height - size * ParagraphGap <= room.height + 2f) break;
+            }
+            foreach (var child in _letterBody.Children())
+            {
+                child.style.fontSize = size;
+                child.style.marginBottom = size * ParagraphGap;
+            }
         }
 
         private void FillSheet(NotebookOrderSheet s)

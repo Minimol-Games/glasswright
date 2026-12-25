@@ -4851,6 +4851,174 @@ MonoBehaviour:
     m_Localized: X
     m_Metadata:
       m_Items: []
+  - m_Id: 8067636034174976
+    m_Localized: Letters read
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581952
+    m_Localized: '{0} new'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581953
+    m_Localized: '{0} new'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581954
+    m_Localized: '{0} kept'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581955
+    m_Localized: '{0} kept'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581956
+    m_Localized: "{0} kept \xB7 newest on top"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581957
+    m_Localized: "{0} kept \xB7 newest on top"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581958
+    m_Localized: none kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581959
+    m_Localized: '{0} more below'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581960
+    m_Localized: end of the bundle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581961
+    m_Localized: '{0} above'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581962
+    m_Localized: "Letters you\u2019ve read are kept here: commissions, payments and Ada\u2019s notes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581963
+    m_Localized: No letters kept yet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581964
+    m_Localized: Letter {0} of {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581965
+    m_Localized: Newer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581966
+    m_Localized: Older
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581967
+    m_Localized: See the commission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581968
+    m_Localized: "Commission \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581969
+    m_Localized: "Payment \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581970
+    m_Localized: "Thank-you \xB7 it\u2019s on the wall of memories"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581971
+    m_Localized: The key letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581972
+    m_Localized: Ada Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581973
+    m_Localized: letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581974
+    m_Localized: list
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581975
+    m_Localized: see the commission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581976
+    m_Localized: "Mr Hale\u2019s card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581977
+    m_Localized: "Merrowby Glass Co. \xB7 glass and tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581978
+    m_Localized: "Bath \xB7 the gallery portfolio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581979
+    m_Localized: "Pembroke Gallery \xB7 Milsom Street, Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581980
+    m_Localized: thank-you card
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581981
+    m_Localized: "Lucy\u2019s Bakery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581982
+    m_Localized: "from Exeter \xB7 Ada\u2019s handwriting"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581983
+    m_Localized: "Stained-glass workshop \xB7 Merrowby-on-Sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581984
+    m_Localized: news from Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581985
+    m_Localized: "Pembroke Gallery \xB7 Milsom Street, Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581986
+    m_Localized: "Postcard \xB7 Chartres cathedral, west portal"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581987
+    m_Localized: "Stained-glass workshop \xB7 Merrowby-on-Sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581988
+    m_Localized: "Girls' School \xB7 Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581989
+    m_Localized: "Hotel Belvedere \xB7 Lowhaven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581990
+    m_Localized: Porthwenna Lighthouse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175245508608
+    m_Localized: record catalogue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175371337728
+    m_Localized: "Recording Angel \xB7 records by post"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -15,6 +15,12 @@ namespace Glasswright.UI.Paper
         public string TabLine { get; set; }
         public string OrdersTab { get; set; }
         public string OrdersTabLine { get; set; }
+        public string LettersTab { get; set; }
+        public string LettersTabLine { get; set; }
+
+        /// <summary>Há carta com a marca de nova: o ponto vermelho na aba.</summary>
+        public bool AnyNewLetter { get; set; }
+
         public string HintTab { get; set; }
         public string HintChoose { get; set; }
         public string HintStep { get; set; }

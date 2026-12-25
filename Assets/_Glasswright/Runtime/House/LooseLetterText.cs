@@ -23,6 +23,12 @@ namespace Glasswright.House
 
         public LocalizedString Signature;
 
+        [Tooltip("O assunto na lista do caderno (NV.carta(id).nota).")]
+        public LocalizedString Subject;
+
+        [Tooltip("O pé da carta no caderno (NV.carta(id).rod).")]
+        public LocalizedString Footer;
+
         [Tooltip("Legenda ao guardar (NV.cartaLida); vazia usa \"A carta foi para o caderno.\".")]
         public LocalizedString ReadCaption;
     }

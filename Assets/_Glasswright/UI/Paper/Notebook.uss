@@ -661,3 +661,137 @@
     border-color: rgb(58, 42, 28);
     color: rgb(58, 42, 28);
 }
+
+/* HTML: a aba Cartas lidas (pgCar), .clist, .letter, .vere e .lnav. */
+.gw-cad__aba--car {
+    background-color: rgb(215, 220, 192);
+}
+
+.gw-cad__aba-ponto {
+    position: absolute;
+    right: 8px;
+    top: 6px;
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+    border-color: rgb(241, 230, 204);
+    border-radius: 8px;
+    background-color: rgb(162, 59, 42);
+}
+
+.gw-cad__linha--carta {
+    padding: 5px 7px;
+}
+
+.gw-cad__nova {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    margin-right: 12px;
+    border-radius: 5px;
+    background-color: rgb(162, 59, 42);
+}
+
+.gw-cad__nova--lida {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gw-cad__pagina {
+    flex-grow: 1;
+}
+
+.gw-cad__carta {
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: 36px;
+    bottom: 46px;
+    padding: 20px 26px 62px 26px;
+    background-color: rgb(251, 244, 224);
+    rotate: -0.6deg;
+}
+
+.gw-cad__carta-local {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-text-align: upper-right;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-cad__carta-mao,
+.gw-cad__carta-texto {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: rgb(44, 61, 92);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.gw-cad__carta-saudacao {
+    margin: 6px 0 2px 0;
+    font-size: 25px;
+}
+
+.gw-cad__carta-corpo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+    overflow: hidden;
+}
+
+.gw-cad__carta-texto {
+    flex-shrink: 0;
+    font-size: 23px;
+}
+
+.gw-cad__carta-assinatura {
+    margin-top: 4px;
+    font-size: 25px;
+    -unity-text-align: upper-right;
+}
+
+.gw-cad__carta-pe {
+    margin: 2px 0 0 0;
+    padding: 0;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-text-align: upper-right;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__carta-encomenda {
+    position: absolute;
+    left: 26px;
+    bottom: 14px;
+}
+
+.gw-cad__carta-nav {
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    bottom: -10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.gw-cad__carta-nav > .gw-cad__botao-vazado {
+    height: 42px;
+}
+
+.gw-cad__carta-nav > #cad-car-nova > .gw-cad__vazado-texto {
+    margin-left: 6px;
+}
+
+/* HTML: .btn[disabled], sem as listras. */
+.gw-cad__botao-vazado--parado,
+.gw-cad__botao-vazado--parado:hover {
+    border-color: rgb(185, 162, 116);
+    background-color: rgb(226, 209, 168);
+    opacity: 0.8;
+}
