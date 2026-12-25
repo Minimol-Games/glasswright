@@ -938,6 +938,479 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _recordPlayVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087624929411072
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordVacantVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566784
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordNotInDemoVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566785
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordComing:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566802
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _needleDownVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566786
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _needleUpVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566787
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _windVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566788
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _easelPlayingVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566789
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _easelStoppedVerb:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566790
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _nowPlaying:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566791
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _springTired:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566792
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _cabinetFull:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566793
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _cabinetCount:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566803
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordVacant:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566794
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordNotInDemo:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566795
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _needleHint:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566796
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _changeHint:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566797
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _pillChangeRecord:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566804
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sleeveNumber:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625269149696
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sleeveHouse:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566798
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sleeveVacant:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625269149723
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _sleeveComing:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625269149724
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _platePlaying:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566799
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _plateStopped:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566800
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _catalogueOf:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8087625256566801
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _recordInfo:
+  - Id: oficina
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149697
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149698
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: padaria
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149699
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149700
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: sala
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149701
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149702
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: biblioteca
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149703
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149704
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: capela
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149705
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149706
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: teatro
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149707
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149708
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: farol
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149709
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149710
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: cais
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149711
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149712
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: coreto
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149713
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149714
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: ninar
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149715
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149716
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: polca
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149717
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149718
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: noite
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149719
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149720
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: tempestade
+    Players:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149721
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Label:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8087625269149722
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   _windowArtStyle: {fileID: 11400000, guid: 2ff06d2125077a84ab2301ff115c90f8, type: 2}
   _installArrival:
   - OrderId: E01

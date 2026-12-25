@@ -5143,6 +5143,210 @@ MonoBehaviour:
     m_Localized: 'O corte radial: de dentro para fora.'
     m_Metadata:
       m_Items: []
+  - m_Id: 8087624929411072
+    m_Localized: "Tocar \u201C{0}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566784
+    m_Localized: "Divis\xF3ria vazia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566785
+    m_Localized: Fora da demo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566786
+    m_Localized: Pousar a agulha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566787
+    m_Localized: Levantar a agulha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566788
+    m_Localized: Dar corda de novo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566789
+    m_Localized: Ver o disco que toca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566790
+    m_Localized: Ver o disco no prato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566791
+    m_Localized: 'Tocando: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566792
+    m_Localized: " <i>A corda est\xE1 no fim.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566793
+    m_Localized: "Os tr\xEAs discos desta demo j\xE1 est\xE3o no gabinete. Os outros nove v\xEAm no jogo completo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566794
+    m_Localized: Lugar vago.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566795
+    m_Localized: Este disco vem no jogo completo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566796
+    m_Localized: Baixe a agulha sobre o disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566797
+    m_Localized: Para trocar de disco, escolha outro envelope
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566798
+    m_Localized: da casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566799
+    m_Localized: TOCANDO AGORA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566800
+    m_Localized: NO PRATO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566801
+    m_Localized: "Cat\xE1logo de"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566802
+    m_Localized: "A caminho \xB7 chega {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566803
+    m_Localized: "{0} de 12 discos do cat\xE1logo no gabinete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566804
+    m_Localized: Trocar disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149696
+    m_Localized: "N.\xBA {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149697
+    m_Localized: piano solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149698
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 1041"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149699
+    m_Localized: piano e violino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149700
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 2207 \xB7 r\xF3tulo \xE2mbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149701
+    m_Localized: flauta e piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149702
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 2214 \xB7 r\xF3tulo verde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149703
+    m_Localized: piano e violoncelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149704
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 3052 \xB7 r\xF3tulo azul-escuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149705
+    m_Localized: "harm\xF4nio e coro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149706
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 3068 \xB7 r\xF3tulo branco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149707
+    m_Localized: pequena orquestra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149708
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 4110 \xB7 r\xF3tulo rubi"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149709
+    m_Localized: harpa e flauta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149710
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 4126 \xB7 r\xF3tulo azul-mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149711
+    m_Localized: "bandolim e viol\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149712
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 4133 \xB7 r\xF3tulo \xE2mbar-escuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149713
+    m_Localized: banda de metais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149714
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 4150 \xB7 r\xF3tulo carmim"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149715
+    m_Localized: voz e harpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149716
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 2231 \xB7 r\xF3tulo rosa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149717
+    m_Localized: concertina e violino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149718
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 2240 \xB7 r\xF3tulo verde-folha"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149719
+    m_Localized: soprano e piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149720
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 4172 \xB7 r\xF3tulo violeta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149721
+    m_Localized: "\xF3rg\xE3o de tubos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149722
+    m_Localized: "Anjo Escrevente \xB7 n.\xBA 5004 \xB7 r\xF3tulo verde-mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149723
+    m_Localized: vago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149724
+    m_Localized: a caminho
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

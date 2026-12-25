@@ -1,0 +1,48 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/GramophonePaper.uss" />
+    <ui:Template name="RecordSleeve" src="project://database/Assets/_Glasswright/UI/House/RecordSleeve.uxml" />
+    <ui:VisualElement name="gramofone" class="gw-gramofone" picking-mode="Ignore">
+        <ui:VisualElement class="gw-gramofone-capas" picking-mode="Ignore">
+            <ui:Instance template="RecordSleeve" name="disco-0" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-1" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-2" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-3" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-4" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-5" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-6" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-7" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-8" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-9" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-10" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-11" class="gw-gramofone-capa" />
+            <ui:Instance template="RecordSleeve" name="disco-12" class="gw-gramofone-capa" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gw-catalogo" picking-mode="Ignore">
+            <ui:VisualElement class="gw-catalogo-moldura" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-catalogo-fio" picking-mode="Ignore" />
+            <ui:Label text="ANJO&#10;ESCREVENTE" class="gw-catalogo-marca" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-catalogo-disco" picking-mode="Ignore">
+                <ui:VisualElement class="gw-catalogo-rotulo" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="catalogo-de" class="gw-catalogo-de" picking-mode="Ignore" />
+            <ui:Label text="Primavera, 1907" class="gw-catalogo-de gw-catalogo-de--estacao" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gw-trilho gw-trilho--0" picking-mode="Ignore">
+            <ui:Label text="N.º 1" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 2" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 3" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 4" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 5" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 6" class="gw-trilho-placa" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gw-trilho gw-trilho--1" picking-mode="Ignore">
+            <ui:Label text="N.º 7" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 8" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 9" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 10" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 11" class="gw-trilho-placa" picking-mode="Ignore" />
+            <ui:Label text="N.º 12" class="gw-trilho-placa" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="cavalete-placa" class="gw-cavalete-placa" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

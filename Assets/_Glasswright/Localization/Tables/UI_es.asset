@@ -5141,6 +5141,210 @@ MonoBehaviour:
     m_Localized: 'El corte radial: de adentro hacia afuera.'
     m_Metadata:
       m_Items: []
+  - m_Id: 8087624929411072
+    m_Localized: "Tocar \u201C{0}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566784
+    m_Localized: "Divisoria vac\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566785
+    m_Localized: Fuera de la demo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566786
+    m_Localized: Bajar la aguja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566787
+    m_Localized: Levantar la aguja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566788
+    m_Localized: Dar cuerda otra vez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566789
+    m_Localized: Ver el disco que suena
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566790
+    m_Localized: Ver el disco en el plato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566791
+    m_Localized: 'Sonando: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566792
+    m_Localized: " <i>La cuerda se est\xE1 acabando.</i>"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566793
+    m_Localized: "Los tres discos de esta demo ya est\xE1n en el mueble. Los otros nueve vienen en el juego completo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566794
+    m_Localized: Lugar libre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566795
+    m_Localized: Este disco viene en el juego completo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566796
+    m_Localized: Baja la aguja sobre el disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566797
+    m_Localized: Para cambiar de disco, elige otro sobre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566798
+    m_Localized: de la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566799
+    m_Localized: SONANDO AHORA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566800
+    m_Localized: EN EL PLATO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566801
+    m_Localized: "Cat\xE1logo de"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566802
+    m_Localized: "En camino \xB7 llega el {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566803
+    m_Localized: "{0} de los 12 discos del cat\xE1logo en el mueble."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566804
+    m_Localized: Cambiar disco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149696
+    m_Localized: "N.\xBA {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149697
+    m_Localized: piano solo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149698
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 1041"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149699
+    m_Localized: "piano y viol\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149700
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 2207 \xB7 etiqueta \xE1mbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149701
+    m_Localized: flauta y piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149702
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 2214 \xB7 etiqueta verde"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149703
+    m_Localized: piano y violonchelo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149704
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 3052 \xB7 etiqueta azul oscuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149705
+    m_Localized: armonio y coro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149706
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 3068 \xB7 etiqueta blanca"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149707
+    m_Localized: "peque\xF1a orquesta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149708
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 4110 \xB7 etiqueta rub\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149709
+    m_Localized: arpa y flauta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149710
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 4126 \xB7 etiqueta azul mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149711
+    m_Localized: mandolina y guitarra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149712
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 4133 \xB7 etiqueta \xE1mbar oscuro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149713
+    m_Localized: banda de metales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149714
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 4150 \xB7 etiqueta carm\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149715
+    m_Localized: voz y arpa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149716
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 2231 \xB7 etiqueta rosa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149717
+    m_Localized: "concertina y viol\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149718
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 2240 \xB7 etiqueta verde hoja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149719
+    m_Localized: soprano y piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149720
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 4172 \xB7 etiqueta violeta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149721
+    m_Localized: "\xF3rgano de tubos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149722
+    m_Localized: "\xC1ngel Escribiente \xB7 n.\xBA 5004 \xB7 etiqueta verde mar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149723
+    m_Localized: libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149724
+    m_Localized: en camino
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

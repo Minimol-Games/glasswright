@@ -2438,6 +2438,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 8152372084099316969, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8511336172452980906}
+    - targetCorrespondingSourceObject: {fileID: 8152372084099316969, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3033922178828358767}
   m_SourcePrefab: {fileID: 100100000, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
 --- !u!4 &1540087565174021391 stripped
 Transform:
@@ -2462,3 +2465,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.DustSheetView
   _sheet: {fileID: 2069093872699421707}
+--- !u!114 &3033922178828358767
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3600155063897394520}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64e334da096d07848b7080220bfca33b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.ScreenStation
+  _target: vitrola

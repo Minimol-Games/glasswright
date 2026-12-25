@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <ui:VisualElement name="capa" class="gw-capa" picking-mode="Ignore">
+        <ui:VisualElement name="capa-desenho" class="gw-capa-desenho" picking-mode="Ignore" />
+        <ui:Label name="capa-numero" class="gw-capa-numero" picking-mode="Ignore" />
+        <ui:Label name="capa-estado" class="gw-capa-estado" picking-mode="Ignore" />
+        <ui:Label name="capa-titulo" class="gw-capa-titulo" picking-mode="Ignore" />
+        <ui:Label name="capa-data" class="gw-capa-data" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
