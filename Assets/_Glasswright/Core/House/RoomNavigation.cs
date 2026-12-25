@@ -48,6 +48,7 @@ namespace Glasswright.Core.House
         /// de um cômodo, o que fica atrás da porta; null na loja (lá Esc abre a pausa) ou antes de entrar.
         /// </summary>
         public string BackTarget =>
+            Screen == ScreenIds.Memories ? RoomIds.Shop : // aberta pelo mapa, também volta à loja (HTML: n.room || "frente")
             Screen != null ? Current :
             Current != null && Behind.TryGetValue(Current, out var r) ? r : null;
 

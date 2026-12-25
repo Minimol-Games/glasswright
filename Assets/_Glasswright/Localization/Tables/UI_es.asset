@@ -4249,6 +4249,26 @@ MonoBehaviour:
     m_Localized: "\u201CEl d\xEDa de la fiesta, la luz lleg\xF3 hasta el altar, y nadie se quer\xEDa ir.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 8041253287395328
+    m_Localized: Ver la placa Autochrome a contraluz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721920
+    m_Localized: Volver a la pared
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721921
+    m_Localized: "<b>Autochrome, 1907.</b> Una placa de vidrio con granos de f\xE9cula te\xF1idos, que dej\xF3 Ada: la primera fotograf\xEDa en color a la venta, cara y rara. Solo aparece <b>a contraluz</b>, como un vitral peque\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721922
+    m_Localized: "La \xFAnica fotograf\xEDa en color de la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721923
+    m_Localized: "<b>{0}</b> \xB7 abril de 1907. La foto es sepia; el recuerdo tiene color."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

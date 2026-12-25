@@ -476,6 +476,16 @@ namespace Glasswright.App.House
             _banner.ShowCard(Text(_deliveredTitle), PaymentLine(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard);
         }
 
+        // HTML: tv → Oe.clear(), n.step = 99 e NV.goHomeNextDay().
+        private void GoHomeFromInstall()
+        {
+            if (Reading.Active != null) Reading.Close(Time.realtimeSinceStartupAsDouble);
+            Installing.CloseCard();
+            _cardAt = _clientSpeaksAt = double.PositiveInfinity;
+            SetInstallHud(true);
+            TurnDay();
+        }
+
         private void CloseDeliveryCard()
         {
             _bannerLayer?.Dispose();

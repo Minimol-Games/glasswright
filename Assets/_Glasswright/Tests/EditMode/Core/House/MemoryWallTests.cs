@@ -54,6 +54,15 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
+        public void PhotoSlotOf_FindsOnlyPhotos()
+        {
+            var s = Delivered("E01", "E03", "E05");
+            Assert.AreEqual(1, MemoryWall.PhotoSlotOf(s, "E05"));
+            Assert.AreEqual(-1, MemoryWall.PhotoSlotOf(s, "E03"), "é carta");
+            Assert.AreEqual(-1, MemoryWall.PhotoSlotOf(s, "E02"));
+        }
+
+        [Test]
         public void LatestSlot_IsTheLastItemPinned()
         {
             Assert.AreEqual(-1, MemoryWall.LatestSlot(new GameState()));

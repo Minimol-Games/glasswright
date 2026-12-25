@@ -239,9 +239,17 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(OrderStage.Delivered, _boot.State.Orders["E01"], "HTML: NV.deliver");
             Assert.AreEqual(PanelsLocation.Installed, _boot.State.Panels);
             Assert.IsFalse(Hud.Visible, "HTML: body.gwContempla");
+            var day = _boot.State.Day;
             _boot.GoBack();
             yield return null;
-            Assert.AreEqual(ScreenIds.Install, _boot.Navigation.Screen, "não se sai no meio da revelação");
+            Assert.AreEqual(day + 1, _boot.State.Day, "HTML: tv com n.step 98, o mesmo que \"Voltar para casa\"");
+            Assert.IsTrue(Hud.Visible);
+            Assert.IsTrue(_boot.DayCardScreen.Shown, "o cartão do dia");
+            yield return new WaitForSecondsRealtime(0.5f);
+            _boot.DayCardScreen.Press();
+            yield return null;
+            Assert.IsNull(_boot.Navigation.Screen);
+            Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current, "de manhã, na loja");
         }
 
         [UnityTest]
