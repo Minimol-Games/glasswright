@@ -42,6 +42,11 @@ namespace Glasswright.Core.Tests.Support
             return after;
         }
 
+        /// <summary>Uma linha do livro de pedidos da Glass Co. (de.lista8: { g, i, q } ou { id }).</summary>
+        public static OrderBookLine OrderBookLine(JObject l) => Truthy(l["g"])
+            ? new OrderBookLine { Sheet = l.Value<int>("i"), SquareMeters = l.Value<double>("q") }
+            : new OrderBookLine { ToolId = l.Value<string>("id") };
+
         public static GameState FromSnapshot(JObject snapshot)
         {
             var de = (JObject)snapshot["de"]!;
@@ -72,6 +77,7 @@ namespace Glasswright.Core.Tests.Support
                 GlassCoAccount = Truthy(de["vidHale"]),
                 ActiveBoard = de["gal"] is JObject gal ? Board(gal) : null,
             };
+            foreach (var l in Items(de["lista8"])) s.OrderBook.Add(OrderBookLine((JObject)l));
             foreach (var b in Items(de["prs"])) s.BoardRack.Add(Board((JObject)b));
             if (de["discos"] is JObject discos)
             {

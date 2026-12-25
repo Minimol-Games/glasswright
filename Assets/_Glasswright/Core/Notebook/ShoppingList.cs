@@ -62,16 +62,26 @@ namespace Glasswright.Core.Notebook
                 var pending = GlassRules.RoundTenth(Amount(g.Ordered, k) + cargo);
                 var have = aside ? asked : Math.Min(asked, GlassRules.RoundTenth(stock));
                 var gap = aside ? 0 : Math.Max(0, GlassRules.RoundTenth(asked - stock));
-                var missing = Math.Max(0, GlassRules.RoundTenth(gap - pending));
+                var missing = Math.Max(0, GlassRules.RoundTenth(gap - pending - InTheBook(s, k)));
                 var status = aside ? ShoppingStatus.SetAside
                     : gap <= 0 ? ShoppingStatus.InStock
                     : pending >= gap - 1e-6 ? cargo > 0 ? ShoppingStatus.InTheYard : ShoppingStatus.Paid
+                    : missing <= 0 ? ShoppingStatus.InTheBook
                     : ShoppingStatus.Missing;
                 // O preço do balcão: de 0,1 em 0,1 m².
                 var cost = status == ShoppingStatus.Missing ? (int)math.floor(missing * c.FamilyPrices[k] + 0.5) : 0;
                 rows.Add(new ShoppingRow(k, asked, have, missing, status, cost));
             }
             return rows.Count > 0 ? new ShoppingList(aside, rows) : null;
+        }
+
+        // HTML: cart, o que está no livro de pedidos.
+        private static double InTheBook(GameState s, string family)
+        {
+            double sum = 0;
+            foreach (var l in s.OrderBook)
+                if (l.IsGlass && GlassSheets.Families[l.Sheet] == family) sum += l.SquareMeters;
+            return GlassRules.RoundTenth(sum);
         }
 
         private static double Amount(GlassAmounts a, string family) => a == null ? 0 : a.Get(family);
