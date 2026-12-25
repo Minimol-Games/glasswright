@@ -23,6 +23,9 @@ namespace Glasswright.UI.Paper
         /// </summary>
         public Func<int, int, NotebookLetters> Letters { get; set; }
 
+        /// <summary>O conteúdo da aba Ofício com, no máximo, tantas linhas do livro-caixa e tantas lições.</summary>
+        public Func<int, int, NotebookCraft> Craft { get; set; }
+
         /// <summary>"Ir à Glass Co."</summary>
         public Action Shop { get; set; }
     }

@@ -58,6 +58,16 @@
                         <ui:VisualElement name="cad-car-lista" />
                         <ui:Label name="cad-car-nota" class="gw-cad__vazio" picking-mode="Ignore" />
                     </ui:VisualElement>
+                    <ui:VisualElement name="cad-esq-3">
+                        <ui:Label name="cad-ofi-cab" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-livro-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-ofi-livro" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-livro-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-lata" class="gw-cad__texto gw-cad__ofi-lata" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-nome-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-ofi-rosetas" class="gw-cad__rosetas" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-nome" class="gw-cad__texto gw-cad__ofi-nome" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="cad-dir" class="gw-cad__folha gw-cad__folha--dir">
                     <ui:VisualElement name="cad-dir-0">
@@ -146,6 +156,14 @@
                             </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
+                    <ui:VisualElement name="cad-dir-3" class="gw-cad__pagina">
+                        <ui:Label name="cad-ofi-janelas-cab" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-janelas-conta" class="gw-cad__cab" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-ofi-janelas" class="gw-cad__minis" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-sei-cab" class="gw-cad__h3" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-ofi-sei" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-sei-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__abas">
@@ -161,6 +179,10 @@
                     <ui:Label name="cad-aba-car" class="gw-cad__aba-nome" picking-mode="Ignore" />
                     <ui:Label name="cad-aba-car-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
                     <ui:VisualElement name="cad-aba-car-ponto" class="gw-cad__aba-ponto" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="cad-aba-3" class="gw-cad__aba gw-cad__aba--ofi">
+                    <ui:Label name="cad-aba-ofi" class="gw-cad__aba-nome" picking-mode="Ignore" />
+                    <ui:Label name="cad-aba-ofi-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__dica-faixa" picking-mode="Ignore">

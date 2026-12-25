@@ -5019,6 +5019,130 @@ MonoBehaviour:
     m_Localized: "Anjo Escrevente \xB7 discos por correio"
     m_Metadata:
       m_Items: []
+  - m_Id: 8074157497417728
+    m_Localized: "Of\xEDcio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630400
+    m_Localized: caixa e obras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630401
+    m_Localized: Livro-caixa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630402
+    m_Localized: Dia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630403
+    m_Localized: Motivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630404
+    m_Localized: xelins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630405
+    m_Localized: "Nenhum lan\xE7amento ainda. O primeiro vale chega pelo correio, na manh\xE3 seguinte \xE0 primeira entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630406
+    m_Localized: "{0} lan\xE7amento mais antigo nas folhas de tr\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630407
+    m_Localized: "{0} lan\xE7amentos mais antigos nas folhas de tr\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630408
+    m_Localized: 'Na lata: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630409
+    m_Localized: Nome na cidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630410
+    m_Localized: "Cada entrega bem-feita aumenta o nome da oficina. O pr\xF3ximo: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630411
+    m_Localized: O nome da oficina chegou ao topo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630412
+    m_Localized: Janelas feitas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630413
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630414
+    m_Localized: em obra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630415
+    m_Localized: nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630416
+    m_Localized: "O que j\xE1 sei fazer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630417
+    m_Localized: Cada encomenda ensina uma coisa nova.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630418
+    m_Localized: A lata da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630419
+    m_Localized: Saldo anterior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630420
+    m_Localized: "Galeria Pembroke \xB7 vale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630421
+    m_Localized: Vale recebido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630422
+    m_Localized: Compra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630423
+    m_Localized: Acerto da lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630424
+    m_Localized: "Encaixe, mesa de luz, solda e instala\xE7\xE3o: o ciclo inteiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630425
+    m_Localized: "Pe\xE7as sujas e o gesto de limpar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630426
+    m_Localized: 'O corte pelo chumbo: montar pela forma.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630427
+    m_Localized: Vidro opalescente e a grande luz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630428
+    m_Localized: 'Estrutura primeiro: a rede de chumbo, depois o vidro.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630429
+    m_Localized: 'O corte radial: de dentro para fora.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -5019,6 +5019,130 @@ MonoBehaviour:
     m_Localized: "Recording Angel \xB7 records by post"
     m_Metadata:
       m_Items: []
+  - m_Id: 8074157497417728
+    m_Localized: Trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630400
+    m_Localized: cash and works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630401
+    m_Localized: Cash book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630402
+    m_Localized: Day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630403
+    m_Localized: Reason
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630404
+    m_Localized: shillings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630405
+    m_Localized: No entries yet. The first postal order comes by post, the morning after the first delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630406
+    m_Localized: '{0} older entry on the back pages'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630407
+    m_Localized: '{0} older entries on the back pages'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630408
+    m_Localized: 'In the tin: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630409
+    m_Localized: Name in town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630410
+    m_Localized: "Every job well done builds the workshop\u2019s name. The next one: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630411
+    m_Localized: "The workshop\u2019s name has reached the top."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630412
+    m_Localized: Windows made
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630413
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630414
+    m_Localized: in progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630415
+    m_Localized: new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630416
+    m_Localized: What I know how to do
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630417
+    m_Localized: Each commission teaches something new.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630418
+    m_Localized: "Ada\u2019s tin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630419
+    m_Localized: Balance brought forward
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630420
+    m_Localized: "Pembroke Gallery \xB7 postal order"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630421
+    m_Localized: Postal order received
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630422
+    m_Localized: Purchase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630423
+    m_Localized: Tin settlement
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630424
+    m_Localized: 'Snapping, the light table, soldering and installing: the whole cycle.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630425
+    m_Localized: Dirty pieces and the cleaning gesture.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630426
+    m_Localized: 'The cut along the lead: assembling by shape.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630427
+    m_Localized: Opalescent glass and the great light.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630428
+    m_Localized: 'Frame first: the lead network, then the glass.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630429
+    m_Localized: 'The radial cut: from the inside out.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

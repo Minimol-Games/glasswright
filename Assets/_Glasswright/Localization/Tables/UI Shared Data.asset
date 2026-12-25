@@ -4995,6 +4995,130 @@ MonoBehaviour:
     m_Key: letter.catalogo.footer
     m_Metadata:
       m_Items: []
+  - m_Id: 8074157497417728
+    m_Key: notebook.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630400
+    m_Key: notebook.craftTabLine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630401
+    m_Key: notebook.cashBook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630402
+    m_Key: notebook.ledgerDay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630403
+    m_Key: notebook.ledgerReason
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630404
+    m_Key: notebook.ledgerAmount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630405
+    m_Key: notebook.ledgerEmpty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630406
+    m_Key: notebook.oneOlderEntry
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630407
+    m_Key: notebook.manyOlderEntries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630408
+    m_Key: notebook.tinHolds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630409
+    m_Key: notebook.nameInTown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630410
+    m_Key: notebook.nextTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630411
+    m_Key: notebook.topTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630412
+    m_Key: notebook.windowsMade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630413
+    m_Key: notebook.countOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630414
+    m_Key: notebook.inProgress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630415
+    m_Key: notebook.newOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630416
+    m_Key: notebook.whatIKnow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630417
+    m_Key: notebook.eachOrderTeaches
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630418
+    m_Key: notebook.ledgerAdaTin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630419
+    m_Key: notebook.ledgerPreviousBalance
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630420
+    m_Key: notebook.ledgerGallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630421
+    m_Key: notebook.ledgerVoucher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630422
+    m_Key: notebook.ledgerPurchase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630423
+    m_Key: notebook.ledgerAdjustment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630424
+    m_Key: order.E01.lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630425
+    m_Key: order.E02.lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630426
+    m_Key: order.E03.lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630427
+    m_Key: order.E05.lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630428
+    m_Key: order.E06.lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630429
+    m_Key: order.E09.lesson
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

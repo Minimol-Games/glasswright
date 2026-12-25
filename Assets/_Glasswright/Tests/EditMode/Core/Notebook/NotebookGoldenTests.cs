@@ -170,6 +170,42 @@ namespace Glasswright.Core.Tests.Notebook
             Assert.AreEqual(html.Count(k => !k.Value<bool>("read")), LettersPage.NewCount(s, c), "novas");
         }
 
+        private static readonly string[] WindowMarks = { "?", "nova", "em obra", "ok" };
+
+        [TestCaseSource(nameof(Cases))]
+        public void Craft_MatchesHtml(JObject snapshot, JObject expected)
+        {
+            var s = HtmlState.FromSnapshot(snapshot);
+            var c = HtmlContent.Instance;
+            var html = expected["craft"]!;
+            CollectionAssert.AreEqual(html["windows"]!.Select(w => w.Value<string>()).ToList(),
+                c.OrderSequence.Select(id => WindowMarks[(int)CraftPage.Window(s, id)]).ToList(), "janelas");
+            CollectionAssert.AreEqual(html["lessons"]!.Select(l => l[1]!.Value<string>()).ToList(),
+                CraftPage.Lessons(s, c, 4).Select(id => HtmlLesson(id)).ToList(), "lições");
+            CollectionAssert.AreEqual(html["rosettes"]!.Select(r => r.Value<bool>()).ToList(),
+                c.TitleThresholds.Select(t => t <= s.Prestige).ToList(), "rosetas");
+        }
+
+        private static string HtmlLesson(string orderId) =>
+            HtmlData.Load("pt-BR/orders.json")[orderId]!.Value<string>("ensina");
+
+        [Test]
+        public void Golden_CoversEveryCraftWindow() => CollectionAssert.AreEquivalent(WindowMarks,
+            Golden.File("notebook")["cases"]!.SelectMany(c => c["craft"]!["windows"]!).Select(w => w.Value<string>()).Distinct().ToList());
+
+        [TestCase(3, 0, 3)]
+        [TestCase(8, 0, 8)]
+        [TestCase(11, 3, 8)]
+        public void LastEntries_KeepsTheNewest(int count, int older, int shown)
+        {
+            var s = new GameState();
+            for (var i = 0; i < count; i++) s.Ledger.Add(new LedgerEntry { Day = i });
+            Assert.AreEqual(older, CraftPage.OlderEntries(s, 8));
+            var last = CraftPage.LastEntries(s, 8);
+            Assert.AreEqual(shown, last.Count);
+            Assert.AreEqual(count - 1, last[last.Count - 1].Day);
+        }
+
         [Test]
         public void Golden_CoversEveryLetterKind()
         {

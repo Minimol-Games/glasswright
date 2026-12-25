@@ -96,6 +96,7 @@ namespace Glasswright.App.House
                 Later = i => GoToThePlace(LaterPlace(later[i])),
                 Orders = OrdersContent,
                 Letters = LettersContent,
+                Craft = CraftContent,
                 OrderStep = id => GoToThePlace(OrdersPage.StepOf(State, _content, id)?.Place ?? NotebookPlace.None),
                 Shop = () => GoToThePlace(NotebookPlace.GlassCo),
             });
@@ -207,6 +208,8 @@ namespace Glasswright.App.House
                 LettersTab = NotebookLine(NotebookText.Letters),
                 LettersTabLine = LettersTabLine(LettersPage.Kept(State, _content).Count),
                 AnyNewLetter = LettersPage.NewCount(State, _content) > 0,
+                CraftTab = NotebookLine(NotebookText.Craft),
+                CraftTabLine = NotebookLine(NotebookText.CraftTabLine),
                 HintTab = NotebookLine(NotebookText.HintTab),
                 Heading = NotebookLine(NotebookText.Today),
                 NowHeading = NotebookLine(NotebookText.Now),

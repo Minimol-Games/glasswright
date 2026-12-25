@@ -9,10 +9,11 @@ namespace Glasswright.UI.Paper
 {
     /// <summary>
     /// E07 · o caderno da oficina, aberto em duas folhas sobre a mesa escura: a página Hoje, com o passo de agora, o
-    /// vidro que falta, o que vem depois, o que está a caminho, as encomendas abertas e o saldo da lata, e a página
-    /// Encomendas, com a lista e a folha de cada uma, e a página Cartas lidas, com as cartas guardadas. Em Hoje o foco começa no botão do passo e ↑↓ trocam em roda; em
-    /// Encomendas ↑↓ trocam a escolhida e em Cartas lidas ↑↓ e ←→ trocam a carta. Q/E, Tab, 1 a 3 (LB/RB) trocam de aba, Enter, Espaço e A escolhem, G (X) vai à
-    /// Glass Co., Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje, pgEnc, pgCar).
+    /// vidro que falta, o que vem depois, o que está a caminho, as encomendas abertas e o saldo da lata; Encomendas, com
+    /// a lista e a folha de cada uma; Cartas lidas, com as cartas guardadas; e Ofício, com o livro-caixa, o nome na
+    /// cidade e as janelas feitas. Em Hoje o foco começa no botão do passo e ↑↓ trocam em roda; em Encomendas ↑↓ trocam a
+    /// escolhida e em Cartas lidas ↑↓ e ←→ trocam a carta. Q/E, Tab, 1 a 4 (LB/RB) trocam de aba, Enter, Espaço e A
+    /// escolhem, G (X) vai à Glass Co., Esc e B fecham. HTML: GWL8, SCR.cad (pgHoje, pgEnc, pgCar, pgOfi).
     /// </summary>
     public sealed class NotebookView : MonoBehaviour
     {
@@ -22,7 +23,7 @@ namespace Glasswright.UI.Paper
         private const string RowOnClass = "gw-cad__linha--on";
         private const string TabOnClass = "gw-cad__aba--on";
         private const string HeldClass = "gw-cad__botao-vazado--parado";
-        private const int TabCount = 3;
+        private const int TabCount = 4;
         private const string ArrowKeys = "\u2191\u2193";
         private const string LeftKey = "\u2190";
         private const string RightKey = "\u2192";
@@ -31,6 +32,10 @@ namespace Glasswright.UI.Paper
         private const float TallStage = 950f;
         private const int LettersOnTallStage = 9;
         private const int LettersOnStage = 7;
+        private const int EntriesOnTallStage = 10;
+        private const int EntriesOnStage = 8;
+        private const int LessonsOnTallStage = 5;
+        private const int LessonsOnStage = 4;
         private const int LargestLetter = 23;
         private const int SmallestLetter = 14;
         private const float ParagraphGap = 0.4f;
@@ -60,6 +65,14 @@ namespace Glasswright.UI.Paper
         private const float PictureHeight = 190f;
         private const int DeskSegments = 48;
 
+        // HTML: mini(q, 82, 100) e a borda tracejada de .thumb i; .ros.on, radial-gradient(circle at 35% 30%).
+        private const float ThumbWidth = 82f;
+        private const float ThumbHeight = 100f;
+        private static readonly Color ThumbEdge = new Color32(185, 162, 116, 255);
+        private static readonly Color RosetteLight = new Color32(255, 233, 176, 255);
+        private static readonly Color RosetteGold = new Color32(184, 138, 58, 255);
+        private const int RosetteSegments = 24;
+
         [SerializeField] private UIDocument _document;
 
         [Tooltip("O glifo das teclas A e B no teclado e no gamepad (HTML: KEY).")]
@@ -77,6 +90,8 @@ namespace Glasswright.UI.Paper
         private NotebookToday _today;
         private NotebookOrders _orders;
         private NotebookLetters _letters;
+        private NotebookCraft _craft;
+        private bool _craftOnTallStage;
         private VisualElement _stage;
         private VisualElement _letterBody;
         private VisualElement _newMark;
@@ -97,6 +112,9 @@ namespace Glasswright.UI.Paper
 
         /// <summary>A aba Cartas lidas aberta por último, ou null.</summary>
         internal NotebookLetters Letters => _letters;
+
+        /// <summary>A aba Ofício aberta por último, ou null.</summary>
+        internal NotebookCraft Craft => _craft;
 
         /// <summary>O ponto vermelho na aba Cartas lidas (testes).</summary>
         internal bool NewMarkShown => _newMark.style.display != DisplayStyle.None;
@@ -135,7 +153,7 @@ namespace Glasswright.UI.Paper
             _letterBody = root.Q("cad-car-corpo");
             _letterBody.RegisterCallback<GeometryChangedEvent>(_ => FitLetter());
             _stage = root.Q(className: "gw-cad__palco");
-            _stage.RegisterCallback<GeometryChangedEvent>(_ => RefitLetters());
+            _stage.RegisterCallback<GeometryChangedEvent>(_ => Refit());
             for (var i = 0; i < TabCount; i++)
             {
                 var tab = (NotebookTab)i;
@@ -156,6 +174,7 @@ namespace Glasswright.UI.Paper
             _today = today;
             _orders = null;
             _letters = null;
+            _craft = null;
             _actions = actions;
             _pad = pad;
             _shownFrame = Time.frameCount;
@@ -173,6 +192,7 @@ namespace Glasswright.UI.Paper
             if (!Shown || tab == Tab) return;
             if (tab == NotebookTab.Orders) SelectOrder(_orders?.Selected);
             else if (tab == NotebookTab.Letters) SelectLetter(_letters?.Selected ?? 0);
+            else if (tab == NotebookTab.Craft) ShowCraft();
             else TurnTo(tab);
         }
 
@@ -194,7 +214,19 @@ namespace Glasswright.UI.Paper
             TurnTo(NotebookTab.Letters);
         }
 
-        private int VisibleLetters => _stage.layout.height > TallStage ? LettersOnTallStage : LettersOnStage;
+        // HTML: act tab, pgOfi.
+        private void ShowCraft()
+        {
+            if (_actions?.Craft == null) return;
+            _craftOnTallStage = OnTallStage;
+            _craft = _actions.Craft(OnTallStage ? EntriesOnTallStage : EntriesOnStage, OnTallStage ? LessonsOnTallStage : LessonsOnStage);
+            FillCraft();
+            TurnTo(NotebookTab.Craft);
+        }
+
+        private bool OnTallStage => _stage.layout.height > TallStage;
+
+        private int VisibleLetters => OnTallStage ? LettersOnTallStage : LettersOnStage;
 
         // Sem dar a volta (HTML: ArrowDown e ArrowRight, ArrowUp e ArrowLeft).
         private void MoveLetter(int direction)
@@ -205,9 +237,10 @@ namespace Glasswright.UI.Paper
         }
 
         // HTML: refit.
-        private void RefitLetters()
+        private void Refit()
         {
-            if (Shown && Tab == NotebookTab.Letters && _letters.Rows.Count != Mathf.Min(_letters.Total, VisibleLetters))
+            if (Shown && Tab == NotebookTab.Craft && _craftOnTallStage != OnTallStage) ShowCraft();
+            else if (Shown && Tab == NotebookTab.Letters && _letters.Rows.Count != Mathf.Min(_letters.Total, VisibleLetters))
                 SelectLetter(_letters.Selected);
         }
 
@@ -299,6 +332,7 @@ namespace Glasswright.UI.Paper
                 MoveLetter(direction);
                 return;
             }
+            if (Tab == NotebookTab.Craft) return;
             if (_focusable.Count == 0) return;
             _focus = (_focus + direction + _focusable.Count) % _focusable.Count;
             ShowFocus();
@@ -324,6 +358,7 @@ namespace Glasswright.UI.Paper
                 else if (k.digit1Key.wasPressedThisFrame) OpenTab(NotebookTab.Today);
                 else if (k.digit2Key.wasPressedThisFrame) OpenTab(NotebookTab.Orders);
                 else if (k.digit3Key.wasPressedThisFrame) OpenTab(NotebookTab.Letters);
+                else if (k.digit4Key.wasPressedThisFrame) OpenTab(NotebookTab.Craft);
                 else if (k.gKey.wasPressedThisFrame && Tab == NotebookTab.Orders) ChooseShop();
             }
             var pad = Gamepad.current;
@@ -382,6 +417,7 @@ namespace Glasswright.UI.Paper
                 ChooseLetterOrder();
                 return;
             }
+            if (Tab == NotebookTab.Craft) return;
             if (Focused is not { } i) return;
             if (i == NowIndex) ChooseStep();
             else if (i < _today.Later.Count) ChooseLater(i);
@@ -414,7 +450,7 @@ namespace Glasswright.UI.Paper
                 Hint(ArrowKeys, _letters.HintList);
                 if (_letters.Sheet?.OrderId != null) Hint(Glyph("A"), _letters.HintOrder);
             }
-            else if (at != null)
+            else if (Tab == NotebookTab.Today && at != null)
             {
                 Hint(ArrowKeys, _today.HintChoose);
                 Hint(Glyph("A"), at == NowIndex ? _today.HintStep : _today.HintOpen);
@@ -457,6 +493,8 @@ namespace Glasswright.UI.Paper
             Set("cad-aba-enc-sub", t.OrdersTabLine);
             Set("cad-aba-car", t.LettersTab);
             Set("cad-aba-car-sub", t.LettersTabLine);
+            Set("cad-aba-ofi", t.CraftTab);
+            Set("cad-aba-ofi-sub", t.CraftTabLine);
 
             Set("cad-hoje", t.Heading);
             Set("cad-agora-cab", Upper(t.NowHeading));
@@ -542,6 +580,140 @@ namespace Glasswright.UI.Paper
             Set("cad-enc-vazio", s == null ? t.Empty : null);
             _screen.Q("cad-enc-folha").style.display = s == null ? DisplayStyle.None : DisplayStyle.Flex;
             if (s != null) FillSheet(s);
+        }
+
+        // HTML: pgOfi.
+        private void FillCraft()
+        {
+            var t = _craft;
+            Set("cad-ofi-cab", t.Heading);
+            Set("cad-ofi-livro-cab", Upper(t.LedgerHeading));
+            var ledger = _screen.Q("cad-ofi-livro");
+            ledger.Clear();
+            if (t.Ledger.Count > 0)
+            {
+                ledger.Add(LedgerLine(Upper(t.ColumnDay), Upper(t.ColumnReason), Upper(t.ColumnAmount), Upper(t.ColumnBalance), "gw-cad__caixa--cab"));
+                if (t.Older != null) ledger.Add(NewLabel(t.Older, "gw-cad__caixa-antigos"));
+                foreach (var r in t.Ledger)
+                    ledger.Add(LedgerLine(r.Date, r.Reason, r.Amount, r.Balance, r.Spent ? "gw-cad__caixa--saida" : "gw-cad__caixa--entrada"));
+            }
+            Set("cad-ofi-livro-vazio", t.Ledger.Count == 0 ? t.LedgerEmpty : null);
+            Set("cad-ofi-lata", t.Tin);
+
+            Set("cad-ofi-nome-cab", Upper(t.TitleHeading));
+            var rosettes = _screen.Q("cad-ofi-rosetas");
+            rosettes.Clear();
+            foreach (var reached in t.Rosettes)
+            {
+                var rosette = new VisualElement { pickingMode = PickingMode.Ignore };
+                rosette.AddToClassList("gw-cad__roseta");
+                rosette.EnableInClassList("gw-cad__roseta--on", reached);
+                if (reached) rosette.generateVisualContent += DrawRosette;
+                rosettes.Add(rosette);
+            }
+            Set("cad-ofi-nome", t.TitleLine);
+
+            Set("cad-ofi-janelas-cab", t.WindowsHeading);
+            Set("cad-ofi-janelas-conta", Upper(t.WindowsCount));
+            var windows = _screen.Q("cad-ofi-janelas");
+            windows.Clear();
+            foreach (var window in t.Windows) windows.Add(Thumb(window));
+            Set("cad-ofi-sei-cab", t.LessonsHeading);
+            Set("cad-ofi-sei-vazio", t.Lessons.Count == 0 ? t.LessonsEmpty : null);
+            var lessons = _screen.Q("cad-ofi-sei");
+            lessons.Clear();
+            foreach (var lesson in t.Lessons)
+            {
+                lessons.Add(NewLabel(lesson.Key, "gw-cad__licao-titulo"));
+                lessons.Add(NewLabel(lesson.Value, "gw-cad__licao"));
+            }
+        }
+
+        private static VisualElement LedgerLine(string day, string reason, string amount, string balance, string kind)
+        {
+            var row = new VisualElement { pickingMode = PickingMode.Ignore };
+            row.AddToClassList("gw-cad__caixa");
+            row.AddToClassList(kind);
+            row.Add(NewLabel(day, "gw-cad__caixa-dia"));
+            row.Add(NewLabel(reason, "gw-cad__caixa-motivo"));
+            row.Add(NewLabel(amount, "gw-cad__caixa-valor"));
+            row.Add(NewLabel(balance, "gw-cad__caixa-saldo"));
+            return row;
+        }
+
+        private static VisualElement Thumb(NotebookWindowThumb t)
+        {
+            var thumb = new VisualElement { pickingMode = PickingMode.Ignore };
+            thumb.AddToClassList("gw-cad__mini");
+            var frame = new VisualElement { pickingMode = PickingMode.Ignore };
+            frame.AddToClassList("gw-cad__mini-moldura");
+            if (t.Picture != null)
+            {
+                var size = t.WindowSize * Mathf.Min(ThumbWidth / t.WindowSize.x, ThumbHeight / t.WindowSize.y);
+                var picture = new VisualElement { pickingMode = PickingMode.Ignore };
+                picture.AddToClassList("gw-cad__janela--pintada");
+                picture.AddToClassList("gw-cad__mini-vitral");
+                picture.style.width = size.x;
+                picture.style.height = size.y;
+                picture.style.backgroundImage = Background.FromRenderTexture(t.Picture);
+                frame.Add(picture);
+            }
+            else
+            {
+                frame.generateVisualContent += DrawThumbFrame;
+                frame.Add(NewLabel(t.Mark, "gw-cad__mini-marca"));
+            }
+            thumb.Add(frame);
+            if (t.Title != null) thumb.Add(NewLabel(t.Title, "gw-cad__mini-nome"));
+            return thumb;
+        }
+
+        private static void DrawThumbFrame(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            p.strokeColor = ThumbEdge;
+            p.lineWidth = 2f;
+            Dashed(p, new Vector2(1, 1), Vector2.right, ThumbWidth - 2);
+            Dashed(p, new Vector2(1, ThumbHeight - 1), Vector2.right, ThumbWidth - 2);
+            Dashed(p, new Vector2(1, 1), Vector2.up, ThumbHeight - 2);
+            Dashed(p, new Vector2(ThumbWidth - 1, 1), Vector2.up, ThumbHeight - 2);
+        }
+
+        private static void Dashed(Painter2D p, Vector2 from, Vector2 along, float length)
+        {
+            for (var t = 0f; t < length; t += DashLength * 2)
+            {
+                p.BeginPath();
+                p.MoveTo(from + along * t);
+                p.LineTo(from + along * Mathf.Min(length, t + DashLength));
+                p.Stroke();
+            }
+        }
+
+        // O brilho fica fora do centro: um leque do ponto claro até a borda dourada.
+        private static void DrawRosette(MeshGenerationContext ctx)
+        {
+            var box = ctx.visualElement.contentRect;
+            var mesh = ctx.Allocate(RosetteSegments + 1, RosetteSegments * 3);
+            mesh.SetNextVertex(new Vertex
+            {
+                position = new Vector3(box.x + box.width * 0.35f, box.y + box.height * 0.3f, Vertex.nearZ), tint = RosetteLight,
+            });
+            for (var i = 0; i < RosetteSegments; i++)
+            {
+                var angle = i * 2 * Mathf.PI / RosetteSegments;
+                mesh.SetNextVertex(new Vertex
+                {
+                    position = new Vector3(box.center.x + Mathf.Cos(angle) * box.width / 2, box.center.y + Mathf.Sin(angle) * box.height / 2, Vertex.nearZ),
+                    tint = RosetteGold,
+                });
+            }
+            for (var i = 0; i < RosetteSegments; i++)
+            {
+                mesh.SetNextIndex(0);
+                mesh.SetNextIndex((ushort)(1 + i));
+                mesh.SetNextIndex((ushort)(1 + (i + 1) % RosetteSegments));
+            }
         }
 
         // HTML: pgCar.
