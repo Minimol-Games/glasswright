@@ -17,6 +17,12 @@ namespace Glasswright.UI.Paper
         /// <summary>O botão do passo na folha de uma encomenda.</summary>
         public Action<string> OrderStep { get; set; }
 
+        /// <summary>
+        /// O conteúdo da aba Cartas lidas com a carta da posição pedida aberta (e já sem a marca de nova) e, no máximo,
+        /// tantas linhas à vista.
+        /// </summary>
+        public Func<int, int, NotebookLetters> Letters { get; set; }
+
         /// <summary>"Ir à Glass Co."</summary>
         public Action Shop { get; set; }
     }

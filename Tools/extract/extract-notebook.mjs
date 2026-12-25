@@ -1,4 +1,4 @@
-// E07 · as páginas "Hoje" e "Encomendas" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
+// E07 · as páginas "Hoje", "Encomendas" e "Cartas lidas" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
 // estados com falta de vidro que a jogada não visita. Chama as funções do próprio caderno (SCR.cad: agora, depois,
 // trilha e colaDe) e guarda o que elas devolvem e o texto das duas folhas.
 //
@@ -15,10 +15,18 @@ const shots = process.argv[2], prefix = "enc";
 
 // O estado de depois de cada chamada de topo, sem repetir os iguais.
 const cases = [], seen = new Set();
+// O dia em que cada encomenda chegou e foi entregue na bancada (chegouDia e entregueDia, que o traço não guarda): o
+// do primeiro estado em que ela deixou de estar bloqueada e em que ficou entregue.
+const arrived = {}, delivers = {}, dates = new Map();
 trace.forEach((call, index) => {
   if (call.depth !== 0 || !call.before) return;
   const state = structuredClone(call.before);
   for (const [k, v] of Object.entries(call.changes ?? {})) state[k.slice(0, 2)][k.slice(3)] = v;
+  for (const [q, e] of Object.entries(state.fs.encomendas ?? {})) {
+    if (e.estado !== "bloqueada") arrived[q] ??= state.fs.dia;
+    if (e.estado === "entregue") delivers[q] ??= state.fs.dia;
+  }
+  dates.set(state, { arrived: { ...arrived }, delivers: { ...delivers } });
   const key = JSON.stringify(state);
   if (seen.has(key)) return;
   seen.add(key);
@@ -69,7 +77,7 @@ if (delivered) {
   cases.push({ index: delivered.index, set: {
     recibos: { [ids[0]]: { total: 30, det: "20 pela carta · 10 pelas peças" } },
     mail: [{ k: "pag", eids: [ids[1]] }],
-  }, days: { [ids[0]]: 2, [ids[1]]: 3 }, state: delivered.state });
+  }, state: delivered.state });
 }
 
 const mark = "return {\n        get S() {\n          return S;\n        },\n        open(arg) {\n          CX.olha();\n          CAR.olha();\n          S = { tab: 0, se: null";
@@ -77,7 +85,7 @@ const { browser, page, bench } = await openGame({
   width: 1600, height: 900,
   patchHtml: (h) => {
     if (h.split(mark).length !== 2) throw new Error("SCR.cad mudou");
-    return h.replace(mark, "window.__cad = { act: (a, v) => SCR.cad.act(a, v), S: () => S, agoraDe, agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
+    return h.replace(mark, "window.__cad = { CAR, cartas, lido, act: (a, v) => SCR.cad.act(a, v), S: () => S, agoraDe, agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
   },
 });
 await bench.click("text=Clique para começar", { timeout: 20000 });
@@ -86,12 +94,13 @@ await page.waitForFunction(() => window.__cad && window.__blk.GW.mode === "house
 await page.evaluate(() => window.__blk.NV.cadAbrir());
 await page.waitForFunction(() => window.__cad.doc()?.querySelector("#pl")?.innerText, null, { timeout: 20000 });
 
-const load = ({ de: from, fs, set, days }) => {
+const load = ({ de: from, fs, set, dates }) => {
   const B = window.__blk, de = B.game, NV = B.NV, s = NV.X.f.s, C = window.__cad;
   for (const k of Object.keys(de)) delete de[k];
   Object.assign(de, structuredClone(from), structuredClone(set));
   Object.assign(s, { dia: fs.dia, moedas: de.coins, prestigio: fs.prestigio, atual: fs.atual, galJa: fs.galJa, galVit: fs.galVit });
-  for (const [k, v] of Object.entries(fs.encomendas || {})) Object.assign((s.encomendas[k] ||= {}), v, { entregueDia: days?.[k] ?? null });
+  for (const [k, v] of Object.entries(fs.encomendas || {})) Object.assign((s.encomendas[k] ||= {}), v, { chegouDia: dates.arrived[k] ?? null, entregueDia: dates.delivers[k] ?? null });
+  C.CAR.vistas = null; // as cartas do estado anterior não contam como lidas neste
   const text = (id) => C.doc().querySelector(id).innerText.split(/\n+/).map((t) => t.trim()).filter(Boolean);
   const a = C.agora(), later = C.depois(a);
   const orders = NV.ordem.filter((q) => de.o[q]).map((q) => ({ id: q, steps: C.trilha(q).st.map(Boolean), at: C.trilha(q).k, step: C.passoNome(q), pay: NV.pagaPrev(q) }));
@@ -108,15 +117,21 @@ const load = ({ de: from, fs, set, days }) => {
     pages.orders[id] = { step: d && { title: d.tit, where: d.onde, detail: d.det.replace(/<[^>]*>/g, ""), button: d.go ? d.go.l : null }, right: text("#pr") };
   }
   if (!orders.length) pages.empty = text("#pr");
+  // A aba Cartas lidas: a lista, as que ainda têm a marca de nova e a folha da primeira.
+  NV.cadAbrir();
+  const kept = C.cartas().map((c) => ({ key: c.key, from: c.de, subject: c.as, day: c.d, order: c.enc ?? null, read: C.lido(c) }));
+  const tabLine = text("#tabs9");
+  C.act("tab", 2);
+  const letters = { kept, tabs: tabLine, left: text("#pl"), right: text("#pr"), hint: text("#hint") };
   return {
     now: { order: a.eid, title: a.tit, where: a.onde, detail: a.det.replace(/<[^>]*>/g, ""), button: a.go ? a.go.l : null, free: !!a.livre },
     later: later.map((d) => ({ icon: d.ic, title: d.t, sub: d.s })),
-    orders, list, arriving, ...today, pages,
+    orders, list, arriving, ...today, pages, letters,
   };
 };
 const out = [];
 for (const [n, c] of cases.entries()) {
-  out.push({ index: c.index, set: c.set, ...(c.days && { days: c.days }), ...(await page.evaluate(load, { ...c.state, set: c.set, days: c.days })) });
+  out.push({ index: c.index, set: c.set, ...(await page.evaluate(load, { ...c.state, set: c.set, dates: dates.get(c.state) })) });
   if (shots && (n % 14 === 5 || n >= base.length)) await page.screenshot({ path: resolve(shots, `${prefix}-${n}.png`) });
 }
 await browser.close();

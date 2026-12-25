@@ -4851,6 +4851,174 @@ MonoBehaviour:
     m_Localized: X
     m_Metadata:
       m_Items: []
+  - m_Id: 8067636034174976
+    m_Localized: Cartas lidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581952
+    m_Localized: '{0} nova'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581953
+    m_Localized: '{0} novas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581954
+    m_Localized: '{0} guardada'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581955
+    m_Localized: '{0} guardadas'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581956
+    m_Localized: "{0} guardada \xB7 mais nova em cima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581957
+    m_Localized: "{0} guardadas \xB7 mais nova em cima"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581958
+    m_Localized: nenhuma guardada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581959
+    m_Localized: mais {0} abaixo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581960
+    m_Localized: "fim do ma\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581961
+    m_Localized: '{0} acima'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581962
+    m_Localized: 'As cartas lidas ficam guardadas aqui: encomendas, pagamentos e os bilhetes da Ada.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581963
+    m_Localized: Nenhuma carta guardada ainda.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581964
+    m_Localized: Carta {0} de {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581965
+    m_Localized: Mais nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581966
+    m_Localized: Mais antiga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581967
+    m_Localized: Ver a encomenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581968
+    m_Localized: "Encomenda \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581969
+    m_Localized: "Pagamento \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581970
+    m_Localized: "Agradecimento \xB7 est\xE1 na parede de mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581971
+    m_Localized: A carta da chave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581972
+    m_Localized: Ada Penrose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581973
+    m_Localized: carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581974
+    m_Localized: lista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581975
+    m_Localized: ver a encomenda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581976
+    m_Localized: "cart\xE3o do Sr. Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581977
+    m_Localized: "Merrowby Glass Co. \xB7 vidros e ferramentas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581978
+    m_Localized: "Bath \xB7 a pasta da galeria"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581979
+    m_Localized: "Galeria Pembroke \xB7 Milsom Street, Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581980
+    m_Localized: "cart\xE3o de agradecimento"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581981
+    m_Localized: Padaria da Lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581982
+    m_Localized: "de Exeter \xB7 letra da Ada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581983
+    m_Localized: "Oficina de vitrais \xB7 Merrowby-on-Sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581984
+    m_Localized: "not\xEDcia de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581985
+    m_Localized: "Galeria Pembroke \xB7 Milsom Street, Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581986
+    m_Localized: "Cart\xE3o-postal \xB7 a catedral de Chartres, portal oeste"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581987
+    m_Localized: "Oficina de vitrais \xB7 Merrowby-on-Sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581988
+    m_Localized: "Escola para Mo\xE7as \xB7 Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581989
+    m_Localized: "Hotel Belvedere \xB7 Lowhaven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581990
+    m_Localized: Farol de Porthwenna
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175245508608
+    m_Localized: "cat\xE1logo de discos"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175371337728
+    m_Localized: "Anjo Escrevente \xB7 discos por correio"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

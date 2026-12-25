@@ -52,6 +52,12 @@
                         <ui:Label name="cad-enc-nota" class="gw-cad__vazio" picking-mode="Ignore" />
                         <ui:Label name="cad-enc-completo" class="gw-cad__cab gw-cad__cab--longe" picking-mode="Ignore" />
                     </ui:VisualElement>
+                    <ui:VisualElement name="cad-esq-2">
+                        <ui:Label name="cad-car-cab" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-car-conta" class="gw-cad__cab" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-car-lista" />
+                        <ui:Label name="cad-car-nota" class="gw-cad__vazio" picking-mode="Ignore" />
+                    </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="cad-dir" class="gw-cad__folha gw-cad__folha--dir">
                     <ui:VisualElement name="cad-dir-0">
@@ -112,6 +118,34 @@
                             </ui:VisualElement>
                         </ui:VisualElement>
                     </ui:VisualElement>
+                    <ui:VisualElement name="cad-dir-2" class="gw-cad__pagina">
+                        <ui:Label name="cad-car-vazio" class="gw-cad__vazio gw-cad__vazio--folha" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-car-folha" class="gw-cad__pagina">
+                            <ui:Label name="cad-car-posicao" class="gw-cad__cab" picking-mode="Ignore" />
+                            <ui:VisualElement class="gw-cad__carta">
+                                <ui:Label name="cad-car-local" class="gw-cad__carta-local" picking-mode="Ignore" />
+                                <ui:Label name="cad-car-saudacao" class="gw-cad__carta-mao gw-cad__carta-saudacao" picking-mode="Ignore" />
+                                <ui:VisualElement name="cad-car-corpo" class="gw-cad__carta-corpo" picking-mode="Ignore" />
+                                <ui:Label name="cad-car-assinatura" class="gw-cad__carta-mao gw-cad__carta-assinatura" picking-mode="Ignore" />
+                                <ui:Label name="cad-car-pe" class="gw-cad__carta-pe" picking-mode="Ignore" />
+                                <ui:Button name="cad-car-enc" class="gw-cad__botao-vazado gw-cad__carta-encomenda" focusable="false">
+                                    <ui:Label name="cad-car-enc-texto" class="gw-cad__vazado-texto" picking-mode="Ignore" />
+                                    <ui:Label name="cad-car-enc-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                            <ui:VisualElement class="gw-cad__carta-nav">
+                                <ui:Button name="cad-car-nova" class="gw-cad__botao-vazado" focusable="false">
+                                    <ui:Label text="←" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                                    <ui:Label name="cad-car-nova-texto" class="gw-cad__vazado-texto" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Label name="cad-car-conta-pe" class="gw-cad__cab" picking-mode="Ignore" />
+                                <ui:Button name="cad-car-antiga" class="gw-cad__botao-vazado" focusable="false">
+                                    <ui:Label name="cad-car-antiga-texto" class="gw-cad__vazado-texto" picking-mode="Ignore" />
+                                    <ui:Label text="→" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                                </ui:Button>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__abas">
@@ -122,6 +156,11 @@
                 <ui:VisualElement name="cad-aba-1" class="gw-cad__aba gw-cad__aba--enc">
                     <ui:Label name="cad-aba-enc" class="gw-cad__aba-nome" picking-mode="Ignore" />
                     <ui:Label name="cad-aba-enc-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="cad-aba-2" class="gw-cad__aba gw-cad__aba--car">
+                    <ui:Label name="cad-aba-car" class="gw-cad__aba-nome" picking-mode="Ignore" />
+                    <ui:Label name="cad-aba-car-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
+                    <ui:VisualElement name="cad-aba-car-ponto" class="gw-cad__aba-ponto" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__dica-faixa" picking-mode="Ignore">

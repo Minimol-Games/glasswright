@@ -20,7 +20,8 @@ namespace Glasswright.PlayMode.Tests.House
     /// E07 · o caderno da oficina: a estação e a tecla Y abrem a página Hoje; o passo, a lista de vidro e a folha da
     /// direita dizem o mesmo que o HTML (Golden/notebook.json, índice 121); Enter leva ao lugar do passo; o vidro pode
     /// ser pedido dali; Esc fecha e deixa o foco no caderno. A aba Encomendas lista as que chegaram e abre a folha de
-    /// cada uma, com a trilha, o passo, a lista de vidro e o recibo.
+    /// cada uma, com a trilha, o passo, a lista de vidro e o recibo. A aba Cartas lidas guarda as cartas, com a marca
+    /// das novas.
     /// </summary>
     public sealed class HouseNotebookTests : InputTestFixture
     {
@@ -181,7 +182,9 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.digit1Key);
             Assert.AreEqual(NotebookTab.Today, Notebook.Tab);
             yield return Tap(_keyboard.qKey);
-            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab, "HTML: Q dá a volta para a última aba");
+            Assert.AreEqual(NotebookTab.Letters, Notebook.Tab, "HTML: Q dá a volta para a última aba");
+            yield return Tap(_keyboard.qKey);
+            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab);
             Assert.AreEqual("E02", Notebook.Orders.Selected, "a escolhida continua escolhida");
         }
 
@@ -217,6 +220,103 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.StartsWith("As encomendas aparecem aqui", Notebook.TextOf("cad-enc-vazio"));
             Notebook.MoveFocus(1);
             Assert.IsNull(Notebook.Orders.Selected);
+        }
+
+        // As cartas do dia 5 da jogada gravada (Golden/notebook.json), menos os bilhetes da Ada pela casa.
+        private void KeptLetters()
+        {
+            MissingGlass(0);
+            var s = _boot.State;
+            s.Notes.Add("carta");
+            s.DispatchDay["E01"] = 1;
+            s.DispatchDay["E02"] = 2;
+            s.DispatchDay["E03"] = 4;
+            s.Receipts["E01"] = 30;
+            s.Receipts["E02"] = 80;
+            s.Receipts["E03"] = 60;
+            s.ReceiptParts["E03"] = new OrderPayment(60, 12, 38, 0, 10, 48);
+            s.KeptLetters.Add(new KeptLetter { LetterId = "hale", Day = 2 });
+            s.KeptLetters.Add(new KeptLetter { LetterId = "pembroke", Day = 3 });
+            s.KeptLetters.Add(new KeptLetter { LetterId = "lucy", Day = 3 });
+        }
+
+        [UnityTest]
+        public IEnumerator LettersTab_ListsTheKeptLetters_AndClearsTheNewMark()
+        {
+            yield return LoadScene();
+            KeptLetters();
+            _boot.OpenNotebook();
+            yield return null;
+            Assert.AreEqual("1 nova", Notebook.TextOf("cad-aba-car-sub"), "só a de hoje conta como nova");
+            Assert.IsTrue(Notebook.NewMarkShown);
+
+            yield return Tap(_keyboard.digit3Key);
+            Assert.AreEqual(NotebookTab.Letters, Notebook.Tab);
+            Assert.AreEqual("11 GUARDADAS · MAIS NOVA EM CIMA", Notebook.TextOf("cad-car-conta"));
+            CollectionAssert.AreEqual(new[]
+            {
+                "Agatha Penrose|Pagamento · 60 xelins|9 de abril",
+                "Irene Pascoe|Encomenda · A capela de Merrowby|8 de abril",
+                "Família Ellery|Pagamento · 80 xelins|5 de abril",
+                "Honor Pembroke|Bath · a pasta da galeria|5 de abril",
+                "Lucy|Cartão de agradecimento|5 de abril",
+                "Lucy Bunting|Pagamento · 30 xelins|4 de abril",
+                "Agatha Penrose|Encomenda · A coruja de Brackenford|4 de abril",
+            }, Notebook.Letters.Rows.Take(7).Select(r => r.From + "|" + r.Subject + "|" + r.Date).ToArray());
+            Assert.IsFalse(Notebook.NewMarkShown);
+            Assert.AreEqual("11 guardadas", Notebook.TextOf("cad-aba-car-sub"), "a carta aberta deixa de ser nova");
+            Assert.AreEqual(0, Glasswright.Core.Notebook.LettersPage.NewCount(_boot.State, _boot.Content));
+
+            Assert.AreEqual("CARTA 1 DE 11", Notebook.TextOf("cad-car-posicao"));
+            StringAssert.StartsWith("Envio um vale postal de 60 xelins", Notebook.Letters.Sheet.Body);
+            Assert.AreEqual("CARTA 12, PEÇAS 38, NÍVEL 10", Notebook.TextOf("cad-car-pe"));
+            Assert.AreEqual("Ver a encomenda", Notebook.TextOf("cad-car-enc-texto"));
+            Assert.AreEqual("Q E aba \u2190 \u2192 carta \u2191\u2193 lista Enter ver a encomenda Esc fechar", Notebook.HintText);
+
+            yield return Tap(_keyboard.leftArrowKey);
+            Assert.AreEqual(0, Notebook.Letters.Selected, "a lista não dá a volta");
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual("Merrowby-on-Sea, 8 de abril de 1907", Notebook.TextOf("cad-car-local"));
+            Assert.AreEqual("CAPELA DE MERROWBY", Notebook.TextOf("cad-car-pe"));
+            for (var i = 0; i < 3; i++) yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("PADARIA DA LUCY", Notebook.TextOf("cad-car-pe"));
+            Assert.IsNull(Notebook.TextOf("cad-car-saudacao"), "o cartão da Lucy não tem saudação");
+            for (var i = 0; i < 3; i++) yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Cartão do Sr. Hale", Notebook.Letters.Rows.First(r => r.Index == 7).Subject);
+            Assert.AreEqual("Merrowby Glass Co. · 3 de abril", Notebook.TextOf("cad-car-local"));
+            Assert.AreEqual("À oficina da Ada,", Notebook.TextOf("cad-car-saudacao"));
+            Assert.AreEqual("Q E aba \u2190 \u2192 carta \u2191\u2193 lista Esc fechar", Notebook.HintText, "sem encomenda, sem o Enter");
+            yield return Tap(_keyboard.enterKey);
+            Assert.AreEqual(NotebookTab.Letters, Notebook.Tab);
+        }
+
+        [UnityTest]
+        public IEnumerator LettersTab_EnterOpensTheOrderOfTheLetter()
+        {
+            yield return LoadScene();
+            KeptLetters();
+            _boot.OpenNotebook();
+            Notebook.OpenTab(NotebookTab.Letters);
+            Notebook.SelectLetter(6);
+            yield return null;
+            Assert.AreEqual("ESCOLA PARA MOÇAS · BRACKENFORD", Notebook.TextOf("cad-car-pe"));
+            yield return Tap(_keyboard.enterKey);
+            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab);
+            Assert.AreEqual("E03", Notebook.Orders.Selected);
+        }
+
+        [UnityTest]
+        public IEnumerator LettersTab_Empty_SaysWhatIsKeptThere()
+        {
+            yield return LoadScene();
+            _boot.OpenNotebook();
+            Notebook.OpenTab(NotebookTab.Letters);
+            Assert.AreEqual("NENHUMA GUARDADA", Notebook.TextOf("cad-car-conta"));
+            Assert.AreEqual("0 guardadas", Notebook.TextOf("cad-aba-car-sub"));
+            StringAssert.StartsWith("As cartas lidas ficam guardadas aqui", Notebook.TextOf("cad-car-nota"));
+            Assert.AreEqual("Nenhuma carta guardada ainda.", Notebook.TextOf("cad-car-vazio"));
+            Notebook.MoveFocus(1);
+            Assert.AreEqual(0, Notebook.Letters.Selected);
         }
 
         [UnityTest]

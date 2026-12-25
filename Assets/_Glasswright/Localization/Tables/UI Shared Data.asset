@@ -4827,6 +4827,174 @@ MonoBehaviour:
     m_Key: glyph.g.pad
     m_Metadata:
       m_Items: []
+  - m_Id: 8067636034174976
+    m_Key: notebook.letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581952
+    m_Key: notebook.oneNewLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581953
+    m_Key: notebook.manyNewLetters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581954
+    m_Key: notebook.oneKeptLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581955
+    m_Key: notebook.manyKeptLetters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581956
+    m_Key: notebook.oneLetterCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581957
+    m_Key: notebook.manyLettersCount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581958
+    m_Key: notebook.noneKept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581959
+    m_Key: notebook.moreBelow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581960
+    m_Key: notebook.endOfBundle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581961
+    m_Key: notebook.moreAbove
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581962
+    m_Key: notebook.lettersAreKeptHere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581963
+    m_Key: notebook.noLettersYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581964
+    m_Key: notebook.letterOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581965
+    m_Key: notebook.newer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581966
+    m_Key: notebook.older
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581967
+    m_Key: notebook.seeOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581968
+    m_Key: notebook.subjectOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581969
+    m_Key: notebook.subjectPayment
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581970
+    m_Key: notebook.subjectThanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581971
+    m_Key: notebook.subjectAda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581972
+    m_Key: notebook.ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581973
+    m_Key: notebook.hintLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581974
+    m_Key: notebook.hintLetterList
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581975
+    m_Key: notebook.hintSeeOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581976
+    m_Key: letter.hale.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581977
+    m_Key: letter.hale.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581978
+    m_Key: letter.pembroke.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581979
+    m_Key: letter.pembroke.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581980
+    m_Key: letter.lucy.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581981
+    m_Key: letter.lucy.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581982
+    m_Key: letter.ada2.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581983
+    m_Key: letter.ada2.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581984
+    m_Key: letter.bath.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581985
+    m_Key: letter.bath.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581986
+    m_Key: letter.adaPostal2.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581987
+    m_Key: letter.adaPostal2.footer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581988
+    m_Key: order.E03.addressee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581989
+    m_Key: order.E06.addressee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8067636323581990
+    m_Key: order.E09.addressee
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175245508608
+    m_Key: letter.catalogo.subject
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8068175371337728
+    m_Key: letter.catalogo.footer
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -149,6 +149,58 @@ namespace Glasswright.Core.Tests.Notebook
             }
         }
 
+        [TestCaseSource(nameof(Cases))]
+        public void Letters_MatchHtml(JObject snapshot, JObject expected)
+        {
+            var s = HtmlState.FromSnapshot(snapshot);
+            var c = HtmlContent.Instance;
+            var de = snapshot["de"]!;
+            if (de["recibos"] is JObject receipts)
+                foreach (var r in receipts.Properties()) s.Receipts[r.Name] = r.Value.Value<int>("total");
+            if (de["cadCar"] is JArray kept)
+                foreach (var k in kept) s.KeptLetters.Add(new KeptLetter { LetterId = k.Value<string>("id"), Day = k.Value<int>("d") });
+            if (de["bil"] is JArray notes)
+                foreach (var n in notes.Select(x => x.Value<string>()).Where(n => !s.Notes.Contains(n))) s.Notes.Add(n);
+
+            var html = expected["letters"]!["kept"]!.Where(k => !k.Value<string>("key").StartsWith("bil:")).ToList();
+            LettersPage.Open(s, c);
+            var list = LettersPage.Kept(s, c);
+            CollectionAssert.AreEqual(html.Select(k => $"{k["key"]} dia {k["day"]} {k["order"]} lida {k.Value<bool>("read")}").ToList(),
+                list.Select(l => $"{l.Key} dia {l.Day} {l.OrderId} lida {!LettersPage.IsNew(s, l)}").ToList());
+            Assert.AreEqual(html.Count(k => !k.Value<bool>("read")), LettersPage.NewCount(s, c), "novas");
+        }
+
+        [Test]
+        public void Golden_CoversEveryLetterKind()
+        {
+            var keys = ((JArray)Golden.File("notebook")["cases"]!).SelectMany(x => x["letters"]!["kept"]!)
+                .Select(k => k.Value<string>("key").Split(':')[0]).ToHashSet();
+            CollectionAssert.IsSubsetOf(new[] { "enc", "pag", "agr", "car", "ada" }, keys);
+        }
+
+        [Test]
+        public void Open_SecondTime_KeepsTheNewMark()
+        {
+            var s = new GameState { Day = 2 };
+            s.KeptLetters.Add(new KeptLetter { LetterId = "hale", Day = 1 });
+            LettersPage.Open(s, HtmlContent.Instance);
+            Assert.AreEqual(0, LettersPage.NewCount(s, HtmlContent.Instance), "as antigas não contam na primeira vez");
+            s.KeptLetters.Add(new KeptLetter { LetterId = "lucy", Day = 2 });
+            s.Day = 3;
+            LettersPage.Open(s, HtmlContent.Instance);
+            Assert.AreEqual(1, LettersPage.NewCount(s, HtmlContent.Instance));
+            Assert.IsTrue(LettersPage.MarkSeen(s, LettersPage.Kept(s, HtmlContent.Instance)[0]));
+            Assert.IsFalse(LettersPage.MarkSeen(s, LettersPage.Kept(s, HtmlContent.Instance)[0]));
+            Assert.AreEqual(0, LettersPage.NewCount(s, HtmlContent.Instance));
+        }
+
+        [TestCase(13, 0, 7, 0)]
+        [TestCase(13, 6, 7, 3)]
+        [TestCase(13, 12, 7, 6)]
+        [TestCase(4, 3, 7, 0)]
+        public void FirstVisible_CentresTheSelected(int count, int selected, int visible, int first) =>
+            Assert.AreEqual(first, LettersPage.FirstVisible(count, selected, visible));
+
         [Test]
         public void Golden_CoversEveryNoteAndReceipt()
         {

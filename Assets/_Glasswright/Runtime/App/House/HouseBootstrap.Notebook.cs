@@ -10,6 +10,7 @@ using Glasswright.Core.State;
 using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Reading;
+using Glasswright.House;
 using Glasswright.UI.Paper;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -55,6 +56,9 @@ namespace Glasswright.App.House
         [Tooltip("\"Chegou · …\" do vidro, do pacote e do disco.")]
         [SerializeField] private LocalizedString[] _notebookArrived = new LocalizedString[0];
 
+        [Tooltip("O destinatário das cartas por correio, no pé delas (Title; HTML: NV.tx(\"para\", eid)).")]
+        [SerializeField] private OrderTitleText[] _orderAddressees = new OrderTitleText[0];
+
         private static readonly string[] KeyNotebook = { "Y" };
 
         // HTML: /^(.*?)\s*\(([^)]*)\)\s*$/, o passo e o lugar entre parênteses.
@@ -82,6 +86,7 @@ namespace Glasswright.App.House
             _input.Focus(_house.Find(RoomIds.Shop).Station(NotebookStation));
             var step = TodayPage.Now(State, _content);
             var later = TodayPage.Later(State, _content);
+            LettersPage.Open(State, _content);
             _notebookLayer ??= Owner.Open(InputLayer.Paper);
             _notebook.Closed -= OnNotebookClosed;
             _notebook.Closed += OnNotebookClosed;
@@ -90,6 +95,7 @@ namespace Glasswright.App.House
                 Step = () => GoToThePlace(step.Place),
                 Later = i => GoToThePlace(LaterPlace(later[i])),
                 Orders = OrdersContent,
+                Letters = LettersContent,
                 OrderStep = id => GoToThePlace(OrdersPage.StepOf(State, _content, id)?.Place ?? NotebookPlace.None),
                 Shop = () => GoToThePlace(NotebookPlace.GlassCo),
             });
@@ -198,6 +204,9 @@ namespace Glasswright.App.House
                 OrdersTab = NotebookLine(NotebookText.Orders),
                 OrdersTabLine = openCount == 0 ? NotebookLine(NotebookText.NoneOpen)
                     : NotebookFormat(openCount == 1 ? NotebookText.OneOpen : NotebookText.ManyOpen, openCount),
+                LettersTab = NotebookLine(NotebookText.Letters),
+                LettersTabLine = LettersTabLine(LettersPage.Kept(State, _content).Count),
+                AnyNewLetter = LettersPage.NewCount(State, _content) > 0,
                 HintTab = NotebookLine(NotebookText.HintTab),
                 Heading = NotebookLine(NotebookText.Today),
                 NowHeading = NotebookLine(NotebookText.Now),
@@ -461,13 +470,19 @@ namespace Glasswright.App.House
             }
             sheet.ReceiptFrom = NotebookFormat(NotebookText.ReceivedFrom, OrderClient(id));
             sheet.ReceiptAmount = "<b>" + CoinsText(total) + "</b>";
-            if (!State.ReceiptParts.TryGetValue(id, out var parts)) return;
+            sheet.ReceiptNote = ReceiptDetail(id);
+        }
+
+        // HTML: de.recibos[].det; null sem as partes.
+        private string ReceiptDetail(string id)
+        {
+            if (!State.ReceiptParts.TryGetValue(id, out var parts)) return null;
             var words = new List<string>();
             if (parts.Letter != 0) words.Add(NotebookFormat(NotebookText.PartLetter, parts.Letter));
             if (parts.Pieces != 0) words.Add(NotebookFormat(NotebookText.PartPieces, parts.Pieces));
             if (parts.Dirty != 0) words.Add(NotebookFormat(NotebookText.PartDirty, parts.Dirty));
             if (parts.Level != 0) words.Add(NotebookFormat(NotebookText.PartLevel, parts.Level));
-            if (words.Count > 0) sheet.ReceiptNote = string.Join(", ", words);
+            return words.Count > 0 ? string.Join(", ", words) : null;
         }
 
         // O bilhete amarelo e a lista de vidro de uma encomenda aberta.

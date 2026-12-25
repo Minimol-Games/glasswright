@@ -38,6 +38,8 @@ namespace Glasswright.Core.Flow
 
                 case MailKind.Letter:
                     ReadLetter(s, item.LetterId);
+                    if (!s.KeptLetters.Exists(k => k.LetterId == item.LetterId))
+                        s.KeptLetters.Add(new KeptLetter { LetterId = item.LetterId, Day = s.Day });
                     break;
 
                 case MailKind.Thanks:

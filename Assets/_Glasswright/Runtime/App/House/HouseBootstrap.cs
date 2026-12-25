@@ -1569,8 +1569,7 @@ namespace Glasswright.App.House
             {
                 var id = item.OrderId;
                 var letter = Array.Find(_orderLetters, x => x.OrderId == id);
-                var date = ShortDate(State.Day);
-                var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
+                var place = LetterPlace(id, State.Day);
                 var signature = Text(letter.Signature);
                 _letterPaper.Show(place, "", Text(letter.Body), signature.Length > 0 ? signature : OrderClient(id),
                     card: OrderCardText(id, letter), postmark: PostmarkOf(item));
@@ -1581,18 +1580,16 @@ namespace Glasswright.App.House
             {
                 var l = LooseLetter(item.LetterId);
                 var day = CalendarRules.DateOfDay(MailDesk.LetterDay(item.Kind, State.Day));
-                var body = item.LetterId == "bath" && MailDesk.BathNewsSent(State) ? Text(_bathSentBody) : Text(l.Body);
                 _letterPaper.Show(Format(l.Place, day.Day, _months[day.Month - 1].GetLocalizedString()),
-                    Text(l.Greeting), body, Text(l.Signature), postmark: PostmarkOf(item));
+                    Text(l.Greeting), LooseLetterBody(l), Text(l.Signature), postmark: PostmarkOf(item));
             }
             else if (item.Kind == MailKind.Thanks)
             {
                 var id = item.OrderId;
                 var t = Array.Find(_thanksLetters, x => x.OrderId == id);
-                var date = ShortDate(MailDesk.LetterDay(item.Kind, State.Day));
                 // HTML: `${NV.tx("cidade", eid)}, ${d.curto} de 1907`. Nas encomendas da cidade o HTML escreve "null"
                 // (não há cidade); o porte usa o local das cartas da cidade, Merrowby-on-Sea.
-                var place = _content.IsCityOrder(id) ? Format(_letterPlaceTown, date) : Format(_letterPlaceCity, PlaceOf(id), date);
+                var place = LetterPlace(id, MailDesk.LetterDay(item.Kind, State.Day));
                 _letterPaper.Show(place, "", Text(t.Body), Text(t.Signature), thanks: true, time: Text(t.Time),
                     postmark: PostmarkOf(item));
             }
@@ -1639,6 +1636,9 @@ namespace Glasswright.App.House
             text.Columns = columns;
             return text;
         }
+
+        private string LooseLetterBody(LooseLetterText l) =>
+            l.LetterId == "bath" && MailDesk.BathNewsSent(State) ? Text(_bathSentBody) : Text(l.Body);
 
         private LooseLetterText LooseLetter(string id) => Array.Find(_looseLetters, x => x.LetterId == id);
 

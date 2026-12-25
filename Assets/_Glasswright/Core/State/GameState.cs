@@ -88,6 +88,12 @@ namespace Glasswright.Core.State
         /// <summary>As partes de cada recibo guardado: carta, peças, limpeza e nível (de.recibos[].det).</summary>
         public Dictionary<string, Economy.OrderPayment> ReceiptParts { get; } = new Dictionary<string, Economy.OrderPayment>();
 
+        /// <summary>As cartas avulsas lidas, com o dia da leitura (de.cadCar).</summary>
+        public List<KeptLetter> KeptLetters { get; } = new List<KeptLetter>();
+
+        /// <summary>As cartas do caderno sem a marca de nova, pela chave; null antes de ele abrir (de.cadLido).</summary>
+        public List<string> LettersSeen { get; set; }
+
         /// <summary>Cômodos da casa já visitados; Q/E só alternam entre eles (de.visited).</summary>
         public HashSet<string> VisitedRooms { get; } = new HashSet<string>();
 
