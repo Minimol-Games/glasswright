@@ -9,7 +9,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Janela (o vão do cliente) | `Window` | `janela`, silhueta | |
 | Vidro (recurso) | `Glass` | `vid`, `NV.vid*` | |
 | Família de vidro | `GlassFamily` | `az`, `rb`, `am`, `vd`, `cl` | Azuis, Rubis, Âmbares, Verdes, Claros; o código guarda o id do HTML |
-| Folha de vidro | `GlassSheet` | folha | 14 no catálogo da Glass Co. |
+| Folha de vidro | `GlassSheet`, `GlassSheets` | folha, `Rh`, `NV.FAMOF` | 14 no catálogo da Glass Co.; o preço é o da família |
 | Necessidade de vidro | `GlassNeed` | `vidNeed` | m² por família |
 | Estoque / a caminho | `GlassStock` / `GlassOrder` | `vid.stock` / `vid.pedido`, `vid.carga` | |
 | Repartição (das cores) | `GlassSplit` | `VIDSPLIT` | fração por família |
@@ -146,6 +146,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Caixote / charrete | `Crate` / `Cart` | `caixote`, `carroca` | |
 | Caderno | `Notebook` | `cad` | |
 | Glass Co. (Merrowby Glass Co.) | `GlassCo` | `forn`, `loja` | |
+| Balcão da Glass Co. / livro de pedidos | `GlassCounter` / `OrderBook`, `OrderBookLine` | `SCR.loja` / `lista8` | E02: o livro espera, sem pagar, a próxima visita |
 | Próximo passo | `NextStep` (`NextStepKind`) | `proximoPasso().curto` | o texto fica com a localização |
 | Saída (o que dá para fazer agora) | `ExitKind` | `saida()[].k` | sem nenhuma = travado |
 | Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |

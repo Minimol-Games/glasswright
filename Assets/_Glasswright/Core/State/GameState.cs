@@ -242,6 +242,9 @@ namespace Glasswright.Core.State
         /// <summary>A conta na Glass Co. foi aberta pela 1ª compra de vidro; libera o pedido rápido (de.vidHale).</summary>
         public bool GlassCoAccount { get; set; }
 
+        /// <summary>O livro de pedidos do balcão, ainda não pago: espera a próxima visita (de.lista8).</summary>
+        public List<OrderBookLine> OrderBook { get; } = new List<OrderBookLine>();
+
         /// <summary>Ferramentas compradas (f.s.inventario.itens).</summary>
         public List<string> OwnedTools { get; } = new List<string>();
 
