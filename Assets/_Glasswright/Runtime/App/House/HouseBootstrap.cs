@@ -699,6 +699,7 @@ namespace Glasswright.App.House
             yield return _skip;
             yield return _previousHour;
             yield return _nextHour;
+            yield return _notebookKey;
         }
 
         private (int coins, int day, bool folded, bool early, Locale locale) _statusKey = (-1, -1, false, false, null);
@@ -757,7 +758,7 @@ namespace Glasswright.App.House
             switch (choice)
             {
                 case PauseChoice.Notebook:
-                    GoToTheNotebook(); // HTML: St.go("caderno")
+                    OpenNotebook(); // HTML: St.go("caderno")
                     break;
                 case PauseChoice.Restart:
                     RestartBench(); // HTML: rec-sim → GW.benchRestart
@@ -825,6 +826,7 @@ namespace Glasswright.App.House
             }
             if (Pressed(_prevRoom)) CycleRoom(-1);
             else if (Pressed(_nextRoom)) CycleRoom(1);
+            else if (Pressed(_notebookKey) && Navigation.Current == RoomIds.Shop) OpenNotebook();
             else if (Pressed(_back))
             {
                 // HTML: Esc na loja abre a pausa; nos outros cômodos volta à loja.
@@ -1188,7 +1190,7 @@ namespace Glasswright.App.House
                     (ok, onOk, no) = (TurnButton(3), GoToTheCart, TurnButton(1));
                     break;
                 case DayTurnKind.Nothing:
-                    (ok, onOk, no, onNo, focusOk) = (TurnButton(4), GoToTheNotebook, TurnButton(5), (Action)TurnDay, true);
+                    (ok, onOk, no, onNo, focusOk) = (TurnButton(4), OpenNotebook, TurnButton(5), (Action)TurnDay, true);
                     break;
                 default:
                     (ok, onOk, no) = (TurnButton(0), TurnDay, TurnButton(1));
@@ -1301,7 +1303,6 @@ namespace Glasswright.App.House
         private List<string> PanelItems()
         {
             var culture = LocalizationSettings.SelectedLocale?.Identifier.CultureInfo ?? System.Globalization.CultureInfo.InvariantCulture;
-            var separator = culture.NumberFormat.NumberDecimalSeparator[0];
             var lines = new List<string>();
             var payments = new List<string>();
             foreach (var q in DayTurn.Arriving(State, _content))
@@ -1310,14 +1311,7 @@ namespace Glasswright.App.House
                 switch (q.Kind)
                 {
                     case ArrivingKind.Glass:
-                        var parts = new List<string>();
-                        foreach (var f in State.Glass.Ordered.Families)
-                        {
-                            var fi = Array.IndexOf(GlassFlow.Families, f);
-                            var fam = fi >= 0 && fi < _panelFamilies.Length ? Text(_panelFamilies[fi]).ToLower(culture) : f;
-                            parts.Add(Format(_panelItemTexts[0], GlassRules.FormatSquareMeters(State.Glass.Ordered.Get(f), separator), fam));
-                        }
-                        content = string.Join(" \u00B7 ", parts);
+                        content = GlassOnTheWay(State.Glass.Ordered);
                         when = Text(_panelItemTexts[1]);
                         break;
                     case ArrivingKind.Package:
@@ -1425,14 +1419,6 @@ namespace Glasswright.App.House
             Unzoom();
             if (Navigation.Current != RoomIds.Yard) Navigation.Enter(RoomIds.Yard);
             _input.Focus(_house.Find(RoomIds.Yard).Station(CartStation));
-        }
-
-        // HTML: NV.irPara("caderno"): a loja e o foco no caderno (o caderno da oficina é das telas de papel, E07).
-        private void GoToTheNotebook()
-        {
-            Unzoom();
-            if (Navigation.Current != RoomIds.Shop) Navigation.Enter(RoomIds.Shop);
-            _input.Focus(_house.Find(RoomIds.Shop).Station(NotebookStation));
         }
 
         /// <summary>
@@ -1807,7 +1793,9 @@ namespace Glasswright.App.House
             if (focus != null && focus.Verb != null && !focus.Verb.IsEmpty)
                 _pills.Add(new HudPill(KeyA, focus.Verb.GetLocalizedString(), focus.Activate));
             if (State.VisitedRooms.Count > 1) _pills.Add(new HudPill(KeysRooms, Format(_pillRooms, "", "").Trim(), null));
-            // Na loja o HTML mostra "Y Caderno"; o caderno (E07) ainda não existe no porte.
+            // HTML: If: na loja, Y Caderno no lugar do B.
+            if (_notebook != null && Navigation.Current == RoomIds.Shop)
+                _pills.Add(new HudPill(KeyNotebook, Format(_pillNotebook, "").Trim(), OpenNotebook));
             if (backTarget != null) _pills.Add(new HudPill(KeyB, RoomName(backTarget), GoBack));
             _controls.Show(_pills, pad);
             _controls.ShowBack(backTarget != null ? RoomName(backTarget) : null, pad, GoBack);
@@ -1969,6 +1957,12 @@ namespace Glasswright.App.House
             }
             if (TryOpenBench(h)) return;
             if (TryCrate(h)) return;
+            // HTML: a estação cad abre o caderno de papel (GWL8.open("cad")).
+            if (_notebook != null && Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == NotebookStation)
+            {
+                OpenNotebook();
+                return;
+            }
             var door = h.GetComponent<RoomDoor>();
             if (door != null)
             {

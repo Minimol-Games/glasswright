@@ -1,0 +1,480 @@
+/* E07 · o caderno da oficina, em 1600 × 900 (HTML: GWL8CSS, #stage e .k-cad). A mesa, as sombras da lombada e o
+   recorte das etiquetas são desenhados pela NotebookView. A Georgia do HTML vira Cormorant Garamond, um pouco maior. */
+.gw-cad {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(23, 15, 9);
+}
+
+.gw-cad--oculto {
+    display: none;
+}
+
+/* HTML: fit(): 1600 de largura e até 100 px a mais de altura no 16:10. */
+.gw-cad__palco {
+    width: 1600px;
+    height: 100%;
+    min-height: 900px;
+    max-height: 1000px;
+}
+
+/* HTML: .top, .pill, .brand, .lata. */
+.gw-cad__topo {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 64px;
+    padding: 0 28px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.gw-cad__fechar {
+    flex-direction: row;
+    align-items: center;
+    height: 40px;
+    margin: 0;
+    padding: 0 16px;
+    border-width: 1px;
+    border-color: rgba(241, 230, 204, 0.22);
+    border-radius: 20px;
+    background-color: rgba(18, 12, 7, 0.72);
+    color: rgb(241, 230, 204);
+}
+
+.gw-cad__fechar:hover {
+    border-color: var(--gw-latao);
+}
+
+.gw-cad__pilula-texto {
+    margin: 0 0 0 6px;
+    padding: 0;
+    font-size: 17px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-cad__tecla {
+    min-width: 26px;
+    height: 24px;
+    margin: 0 3px;
+    padding: 0 6px;
+    border-width: 1.5px;
+    border-color: rgb(241, 230, 204);
+    border-radius: 6px;
+    color: rgb(241, 230, 204);
+    -unity-text-align: middle-center;
+    font-size: 15px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw-cad__marca {
+    margin-left: 18px;
+}
+
+.gw-cad__titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__data,
+.gw-cad__na-lata {
+    margin: -4px 0 0 0;
+    padding: 0;
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: rgb(201, 179, 134);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__lata {
+    margin-left: auto;
+    align-items: flex-end;
+}
+
+.gw-cad__lata-linha {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.gw-cad__moedas {
+    margin: 0;
+    padding: 0;
+    font-size: 30px;
+    color: rgb(226, 184, 102);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__unidade {
+    margin: 0 0 5px 5px;
+    padding: 0;
+    font-size: 17px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* HTML: .k-cad #book e .pg. */
+.gw-cad__livro {
+    position: absolute;
+    left: 120px;
+    right: 170px;
+    top: 78px;
+    bottom: 58px;
+    padding: 14px;
+    flex-direction: row;
+    border-radius: 10px;
+    background-color: rgb(74, 47, 28);
+}
+
+.gw-cad__folha {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 30px 38px;
+    overflow: hidden;
+    background-color: rgb(241, 230, 204);
+    color: rgb(58, 42, 28);
+}
+
+.gw-cad__folha--esq {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.gw-cad__folha--dir {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+.gw-cad__h2 {
+    margin: 0 0 12px 0;
+    padding: 0 0 4px 0;
+    border-bottom-width: 2px;
+    border-bottom-color: rgb(58, 42, 28);
+    font-size: 34px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__h3 {
+    margin: 16px 0 4px 0;
+    padding: 0;
+    font-size: 25px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__cab {
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    letter-spacing: 2.4px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__cab--solto {
+    margin-top: 16px;
+}
+
+.gw-cad__texto {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__vazio {
+    margin: 8px 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: .now, o bilhete amarelo torto. */
+.gw-cad__agora {
+    margin: 10px 0;
+    padding: 14px 16px;
+    align-items: flex-start;
+    background-color: rgb(246, 231, 168);
+    rotate: -0.5deg;
+}
+
+.gw-cad__passo {
+    margin: 2px 0 6px 0;
+    padding: 0;
+    font-size: 24px;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__onde {
+    margin: 0 0 10px 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+/* HTML: .btn, .btn.kb. A sombra de 3 px é a borda de baixo. */
+.gw-cad__botao {
+    flex-direction: row;
+    align-items: center;
+    height: 51px;
+    margin: 0;
+    padding: 0 22px;
+    border-width: 0 0 3px 0;
+    border-color: rgb(37, 58, 43);
+    border-radius: 8px;
+    background-color: rgb(63, 90, 69);
+    color: rgb(246, 239, 220);
+}
+
+.gw-cad__botao:hover {
+    background-color: rgb(74, 106, 81);
+}
+
+.gw-cad__botao--foco {
+    border-width: 3px;
+    border-color: var(--gw-latao);
+}
+
+.gw-cad__botao-texto {
+    margin: 0 8px 0 0;
+    padding: 0;
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: .slip. */
+.gw-cad__papel {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background-color: rgb(251, 244, 224);
+    rotate: 0.8deg;
+}
+
+.gw-cad__vidro-linha {
+    flex-direction: row;
+    align-items: center;
+    padding: 4px 0;
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(185, 162, 116, 0.7);
+}
+
+.gw-cad__visto {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+}
+
+.gw-cad__vidro-nome {
+    width: 150px;
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__vidro-nome--falta {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__vidro-m2,
+.gw-cad__vidro-pe {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__vidro-pe {
+    margin-left: auto;
+    -unity-text-align: middle-right;
+}
+
+.gw-cad__lapis {
+    margin: 6px 0 0 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+    color: rgb(85, 80, 74);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+/* HTML: .row9, .row9.kb. */
+.gw-cad__linha {
+    flex-direction: row;
+    align-items: center;
+    padding: 7px 9px;
+    border-width: 3px;
+    border-color: rgba(0, 0, 0, 0);
+    border-bottom-width: 1px;
+    border-bottom-color: rgba(185, 162, 116, 0.8);
+    border-radius: 4px;
+}
+
+.gw-cad__linha--clica:hover {
+    background-color: rgba(226, 184, 102, 0.16);
+}
+
+.gw-cad__linha--foco {
+    border-width: 3px;
+    border-color: var(--gw-latao);
+}
+
+.gw-cad__icone {
+    width: 22px;
+    height: 18px;
+    margin-right: 12px;
+}
+
+.gw-cad__linha-corpo {
+    flex-shrink: 1;
+}
+
+.gw-cad__linha-titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: normal;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__linha-sub {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    white-space: normal;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-cad__linha-valor {
+    margin: 0 0 0 auto;
+    padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+/* HTML: .tag, com a ponta e o ilhó desenhados. */
+.gw-cad__etiqueta {
+    margin: 0 0 10px 0;
+    padding: 10px 14px 10px 30px;
+    color: rgb(233, 215, 166);
+}
+
+.gw-cad__etiqueta--chegou {
+    color: rgb(207, 224, 196);
+}
+
+.gw-cad__etiqueta-texto,
+.gw-cad__etiqueta-linha {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    color: rgb(58, 42, 28);
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__etiqueta-linha {
+    color: rgb(90, 70, 48);
+    font-size: 17px;
+    letter-spacing: 1px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-cad__saldo {
+    flex-direction: row;
+    align-items: flex-end;
+}
+
+.gw-cad__saldo-valor {
+    margin: 0;
+    padding: 0;
+    font-size: 27px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__saldo-texto {
+    margin: 0 0 3px 6px;
+    flex-shrink: 1;
+}
+
+/* HTML: #tabs9, .tb, .tb.on. */
+.gw-cad__abas {
+    position: absolute;
+    right: 52px;
+    top: 120px;
+}
+
+.gw-cad__aba {
+    width: 128px;
+    height: 74px;
+    padding-left: 18px;
+    justify-content: center;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    background-color: rgb(246, 231, 168);
+}
+
+.gw-cad__aba--on {
+    width: 140px;
+    translate: -8px 0;
+}
+
+.gw-cad__aba-nome {
+    margin: 0;
+    padding: 0;
+    font-size: 21px;
+    color: rgb(43, 28, 17);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-cad__aba-sub {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+/* HTML: .hint. */
+.gw-cad__dica-faixa {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+    align-items: center;
+}
+
+.gw-cad__dica {
+    flex-direction: row;
+    align-items: center;
+    height: 36px;
+    padding: 0 16px;
+    border-width: 1px;
+    border-color: rgba(241, 230, 204, 0.22);
+    border-radius: 18px;
+    background-color: rgba(18, 12, 7, 0.72);
+}
+
+.gw-cad__dica-texto {
+    margin: 0 6px;
+    padding: 0;
+    font-size: 15px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
