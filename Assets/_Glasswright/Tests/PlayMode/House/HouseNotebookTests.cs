@@ -182,7 +182,9 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.digit1Key);
             Assert.AreEqual(NotebookTab.Today, Notebook.Tab);
             yield return Tap(_keyboard.qKey);
-            Assert.AreEqual(NotebookTab.Letters, Notebook.Tab, "HTML: Q dá a volta para a última aba");
+            Assert.AreEqual(NotebookTab.Craft, Notebook.Tab, "HTML: Q dá a volta para a última aba");
+            yield return Tap(_keyboard.qKey);
+            Assert.AreEqual(NotebookTab.Letters, Notebook.Tab);
             yield return Tap(_keyboard.qKey);
             Assert.AreEqual(NotebookTab.Orders, Notebook.Tab);
             Assert.AreEqual("E02", Notebook.Orders.Selected, "a escolhida continua escolhida");
@@ -317,6 +319,69 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Nenhuma carta guardada ainda.", Notebook.TextOf("cad-car-vazio"));
             Notebook.MoveFocus(1);
             Assert.AreEqual(0, Notebook.Letters.Selected);
+        }
+
+        [UnityTest]
+        public IEnumerator CraftTab_ShowsTheCashBookTheTitleAndTheWindows()
+        {
+            yield return LoadScene();
+            MissingGlass(0);
+            var s = _boot.State;
+            s.Prestige = 35;
+            s.Ledger.Clear();
+            void Pay(int amount, LedgerReason reason, params string[] ids)
+            {
+                s.Coins += amount;
+                LedgerFlow.Record(s, amount, reason, ids.ToList());
+            }
+            s.Coins = 0;
+            for (var i = 0; i < 6; i++) Pay(10, LedgerReason.Voucher);
+            Pay(30, LedgerReason.OrderPayment, "E01");
+            Pay(110, LedgerReason.GalleryVoucher);
+            Pay(-60, LedgerReason.Purchase);
+            _boot.OpenNotebook();
+            yield return null;
+            Assert.AreEqual("caixa e obras", Notebook.TextOf("cad-aba-ofi-sub"));
+
+            yield return Tap(_keyboard.digit4Key);
+            Assert.AreEqual(NotebookTab.Craft, Notebook.Tab);
+            var page = Notebook.Craft;
+            Assert.AreEqual("LIVRO-CAIXA", Notebook.TextOf("cad-ofi-livro-cab"));
+            Assert.AreEqual(8, page.Ledger.Count);
+            Assert.AreEqual("1 lançamento mais antigo nas folhas de trás", page.Older);
+            CollectionAssert.AreEqual(new[]
+            {
+                "A janela da cozinha · Lucy Bunting|+30|90", "Galeria Pembroke · vale|+110|200", "Compra|\u221260|140",
+            }, page.Ledger.Skip(5).Select(r => r.Reason + "|" + r.Amount + "|" + r.Balance).ToArray());
+            StringAssert.IsMatch(@"^\d+ abr\.$", page.Ledger[0].Date);
+            StringAssert.Contains("140 xelins", page.Tin);
+            CollectionAssert.AreEqual(new[] { true, true, false, false, false, false, false }, page.Rosettes);
+            Assert.AreEqual("<b>Oficial de vitrais.</b> Cada entrega bem-feita aumenta o nome da oficina. O próximo: Vitralista de bairro.",
+                Notebook.TextOf("cad-ofi-nome"));
+            Assert.AreEqual("3 DE 6", Notebook.TextOf("cad-ofi-janelas-conta"));
+            CollectionAssert.AreEqual(new[] { null, null, null, "em obra", "?", "?" }, page.Windows.Select(w => w.Mark).ToArray());
+            Assert.IsNotNull(page.Windows[0].Picture);
+            Assert.AreEqual("A capela de Merrowby", page.Lessons.Last().Key);
+            Assert.AreEqual("Vidro opalescente e a grande luz.", page.Lessons.Last().Value);
+            Assert.AreEqual("Q E aba Esc fechar", Notebook.HintText);
+
+            yield return Tap(_keyboard.enterKey);
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual(NotebookTab.Craft, Notebook.Tab, "nada a escolher nesta aba");
+        }
+
+        [UnityTest]
+        public IEnumerator CraftTab_NewGameWithRelaxedGlass_HidesTheTitle()
+        {
+            yield return LoadScene();
+            _boot.State.GlassMode = GlassMode.Relax;
+            _boot.OpenNotebook();
+            Notebook.OpenTab(NotebookTab.Craft);
+            StringAssert.StartsWith("Nenhum lançamento ainda.", Notebook.TextOf("cad-ofi-livro-vazio"));
+            Assert.IsNull(Notebook.TextOf("cad-ofi-nome-cab"));
+            Assert.AreEqual(0, Notebook.Craft.Rosettes.Count);
+            Assert.AreEqual("0 DE 6", Notebook.TextOf("cad-ofi-janelas-conta"));
+            Assert.AreEqual("Cada encomenda ensina uma coisa nova.", Notebook.TextOf("cad-ofi-sei-vazio"));
         }
 
         [UnityTest]

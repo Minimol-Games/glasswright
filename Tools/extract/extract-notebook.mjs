@@ -1,4 +1,4 @@
-// E07 · as páginas "Hoje", "Encomendas" e "Cartas lidas" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
+// E07 · as páginas "Hoje", "Encomendas", "Cartas lidas" e "Ofício" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
 // estados com falta de vidro que a jogada não visita. Chama as funções do próprio caderno (SCR.cad: agora, depois,
 // trilha e colaDe) e guarda o que elas devolvem e o texto das duas folhas.
 //
@@ -85,7 +85,7 @@ const { browser, page, bench } = await openGame({
   width: 1600, height: 900,
   patchHtml: (h) => {
     if (h.split(mark).length !== 2) throw new Error("SCR.cad mudou");
-    return h.replace(mark, "window.__cad = { CAR, cartas, lido, act: (a, v) => SCR.cad.act(a, v), S: () => S, agoraDe, agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
+    return h.replace(mark, "window.__cad = { CX, CAR, cartas, lido, act: (a, v) => SCR.cad.act(a, v), S: () => S, agoraDe, agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
   },
 });
 await bench.click("text=Clique para começar", { timeout: 20000 });
@@ -100,6 +100,7 @@ const load = ({ de: from, fs, set, dates }) => {
   Object.assign(de, structuredClone(from), structuredClone(set));
   Object.assign(s, { dia: fs.dia, moedas: de.coins, prestigio: fs.prestigio, atual: fs.atual, galJa: fs.galJa, galVit: fs.galVit });
   for (const [k, v] of Object.entries(fs.encomendas || {})) Object.assign((s.encomendas[k] ||= {}), v, { chegouDia: dates.arrived[k] ?? null, entregueDia: dates.delivers[k] ?? null });
+  C.CX.snap = null; // e a lata dele não vira linha no livro-caixa deste
   C.CAR.vistas = null; // as cartas do estado anterior não contam como lidas neste
   const text = (id) => C.doc().querySelector(id).innerText.split(/\n+/).map((t) => t.trim()).filter(Boolean);
   const a = C.agora(), later = C.depois(a);
@@ -123,10 +124,19 @@ const load = ({ de: from, fs, set, dates }) => {
   const tabLine = text("#tabs9");
   C.act("tab", 2);
   const letters = { kept, tabs: tabLine, left: text("#pl"), right: text("#pr"), hint: text("#hint") };
+  // A aba Ofício: as rosetas, o título, as janelas feitas e as lições.
+  C.act("tab", 3);
+  const all = (q) => [...C.doc().querySelectorAll(q)];
+  const craft = {
+    rosettes: all(".ros").map((e) => e.classList.contains("on")),
+    windows: all(".thumb").map((e) => (e.classList.contains("ok") ? "ok" : e.querySelector("i").innerText)),
+    lessons: all(".sei").map((e) => e.innerText.split("\n")),
+    left: text("#pl"), right: text("#pr"), hint: text("#hint"),
+  };
   return {
     now: { order: a.eid, title: a.tit, where: a.onde, detail: a.det.replace(/<[^>]*>/g, ""), button: a.go ? a.go.l : null, free: !!a.livre },
     later: later.map((d) => ({ icon: d.ic, title: d.t, sub: d.s })),
-    orders, list, arriving, ...today, pages, letters,
+    orders, list, arriving, ...today, pages, letters, craft,
   };
 };
 const out = [];

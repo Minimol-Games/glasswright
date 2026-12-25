@@ -21,6 +21,8 @@ namespace Glasswright.UI.Paper
         /// <summary>Há carta com a marca de nova: o ponto vermelho na aba.</summary>
         public bool AnyNewLetter { get; set; }
 
+        public string CraftTab { get; set; }
+        public string CraftTabLine { get; set; }
         public string HintTab { get; set; }
         public string HintChoose { get; set; }
         public string HintStep { get; set; }

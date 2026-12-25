@@ -5017,6 +5017,130 @@ MonoBehaviour:
     m_Localized: "\xC1ngel Escribiente \xB7 discos por correo"
     m_Metadata:
       m_Items: []
+  - m_Id: 8074157497417728
+    m_Localized: Oficio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630400
+    m_Localized: caja y obras
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630401
+    m_Localized: Libro de caja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630402
+    m_Localized: "D\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630403
+    m_Localized: Motivo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630404
+    m_Localized: chelines
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630405
+    m_Localized: "Ning\xFAn asiento todav\xEDa. El primer giro llega por correo, la ma\xF1ana siguiente a la primera entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630406
+    m_Localized: "{0} asiento m\xE1s antiguo en las hojas de atr\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630407
+    m_Localized: "{0} asientos m\xE1s antiguos en las hojas de atr\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630408
+    m_Localized: 'En la lata: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630409
+    m_Localized: Nombre en el pueblo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630410
+    m_Localized: "Cada entrega bien hecha agranda el nombre del taller. El pr\xF3ximo: {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630411
+    m_Localized: "El nombre del taller lleg\xF3 a lo m\xE1s alto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630412
+    m_Localized: Ventanas hechas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630413
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630414
+    m_Localized: en obra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630415
+    m_Localized: nueva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630416
+    m_Localized: "Lo que ya s\xE9 hacer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630417
+    m_Localized: "Cada encargo ense\xF1a algo nuevo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630418
+    m_Localized: La lata de Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630419
+    m_Localized: Saldo anterior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630420
+    m_Localized: "Galer\xEDa Pembroke \xB7 giro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630421
+    m_Localized: Giro recibido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630422
+    m_Localized: Compra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630423
+    m_Localized: Ajuste de la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630424
+    m_Localized: "El encaje, la mesa de luz, la soldadura y la instalaci\xF3n: el ciclo entero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630425
+    m_Localized: Piezas sucias y el gesto de limpiar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630426
+    m_Localized: 'El corte por el plomo: montar por la forma.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630427
+    m_Localized: El vidrio opalescente y la gran luz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630428
+    m_Localized: "Primero la estructura: la red de plomo, despu\xE9s el vidrio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8074157782630429
+    m_Localized: 'El corte radial: de adentro hacia afuera.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
