@@ -92,6 +92,7 @@ namespace Glasswright.App.House
                 case MapTap.Memories:
                     TownMap.Remember(State, pin.Id);
                     ShowPlain(Format(_mapDelivered, MapName(pin.Id)));
+                    _ = OpenWallLater(pin.Id);
                     break;
                 case MapTap.NothingHere:
                     ShowPlain(Format(_mapNothingHere, MapName(pin.Id)));

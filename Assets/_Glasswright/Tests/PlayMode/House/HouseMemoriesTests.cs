@@ -67,9 +67,9 @@ namespace Glasswright.PlayMode.Tests.House
         public IEnumerator EmptyWall_ShowsWhatIsStillToCome_AndNothingToClick()
         {
             yield return OpenWall();
-            Assert.AreEqual("ainda por chegar", _boot.MemoryWallView.TextOf(0), "efc76b10");
-            Assert.AreEqual("ainda por chegar", _boot.MemoryWallView.TextOf(3));
-            Assert.AreEqual("Lowhaven · ainda por chegar", _boot.MemoryWallView.TextOf(4), "d1a201a6: a carta da E06 já chegou");
+            Assert.AreEqual("ainda por chegar", _boot.WallPapers.TextOf(0), "efc76b10");
+            Assert.AreEqual("ainda por chegar", _boot.WallPapers.TextOf(3));
+            Assert.AreEqual("Lowhaven · ainda por chegar", _boot.WallPapers.TextOf(4), "d1a201a6: a carta da E06 já chegou");
             Slot(0).Activate();
             Assert.AreEqual(ScreenIds.Memories, _boot.Navigation.Screen);
             Assert.IsNull(_boot.Reading.Active);
@@ -80,7 +80,7 @@ namespace Glasswright.PlayMode.Tests.House
         public IEnumerator Photo_ReopensTheWindowInColour_AndChangesNothing()
         {
             yield return OpenWall("E01", "E05");
-            Assert.AreEqual("Padaria da Lucy · abril de 1907", _boot.MemoryWallView.TextOf(0), "be4fed0a");
+            Assert.AreEqual("Padaria da Lucy · abril de 1907", _boot.WallPapers.TextOf(0), "be4fed0a");
             Assert.AreEqual("Lembrar em cor", Slot(0).Verb.GetLocalizedString(), "aa94ae4e");
             // Outra encomenda em curso continua como estava.
             _boot.State.CurrentOrder = "E02";
@@ -122,10 +122,50 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Plate_IsSeenAgainstTheLight_AndBack()
+        {
+            yield return OpenWall("E01");
+            var camera = Camera.main.transform;
+            var whole = camera.position;
+            Assert.AreEqual("Ver a placa Autochrome contra a luz", _boot.Wall.PlateSpot.Verb.GetLocalizedString(), "d7a99340");
+            _boot.Wall.PlateSpot.Activate();
+            Assert.AreEqual(1.5f, Vector3.Dot(_boot.House.CurrentScreen.transform.position - camera.position, Vector3.forward), 1e-3f);
+            StringAssert.StartsWith("<b>Autochrome, 1907.</b>", Caption, "23313e81");
+            Assert.AreEqual("A única fotografia em cor da casa", Object.FindAnyObjectByType<CaptionView>().CurrentScreenHint, "09d81c85");
+            Assert.AreSame(_boot.Wall.AnywhereSpot, _boot.Input.Focused);
+            _boot.Wall.AnywhereSpot.Activate();
+            Assert.AreEqual(whole, camera.position);
+            Assert.IsNull(_boot.Reading.Active);
+        }
+
+        [UnityTest]
+        public IEnumerator MapPin_OfADeliveredWindow_OpensTheWallOnItsPhoto_ThenStepsBack()
+        {
+            yield return OpenWall("E01", "E02");
+            var camera = Camera.main.transform;
+            var whole = camera.position;
+            _boot.GoBack();
+            _boot.Navigation.Enter(RoomIds.Yard);
+            _boot.Navigation.OpenScreen(ScreenIds.Map);
+            yield return null;
+            _boot.TapMapPin("E02");
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "a legenda primeiro");
+            yield return new WaitForSecondsRealtime(1.1f);
+            Assert.AreEqual(ScreenIds.Memories, _boot.Navigation.Screen, "HTML: 0,9 s depois");
+            Assert.AreSame(Slot(1), _boot.Input.Focused);
+            Assert.AreEqual(Slot(1).transform.position.x, camera.position.x, 1e-3f, "a foto da casa dos Ellery");
+            Assert.AreEqual("<b>Casa dos Ellery</b> · abril de 1907. A foto é sépia; a lembrança tem cor.", Caption, "69b0b06e");
+            yield return new WaitForSecondsRealtime(2.8f);
+            Assert.AreEqual(whole, camera.position, "recua para a parede inteira");
+            _boot.GoBack();
+            Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current, "HTML: n.room || \"frente\"");
+        }
+
+        [UnityTest]
         public IEnumerator Letter_IsReadAgainOnTheWall()
         {
             yield return OpenWall("E03");
-            StringAssert.StartsWith("Brackenford,|Vitralista, escrevo assim que a caixa chegou", _boot.MemoryWallView.TextOf(3));
+            StringAssert.StartsWith("Brackenford,|Vitralista, escrevo assim que a caixa chegou", _boot.WallPapers.TextOf(3));
             Assert.AreEqual("Ler a carta", Slot(3).Verb.GetLocalizedString(), "ce719c84");
             Slot(3).Activate();
             StringAssert.StartsWith("<i>“Vitralista, escrevo assim que a caixa chegou", Caption);

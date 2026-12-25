@@ -181,6 +181,15 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
+        public void BackTarget_OnTheWall_IsTheShop_EvenFromTheYard()
+        {
+            // HTML: tv → Ls(n.backTo || n.room || "frente"), e a parede não tem n.room.
+            var nav = Nav(new GameState(), RoomIds.Yard);
+            nav.OpenScreen(ScreenIds.Memories);
+            Assert.AreEqual(RoomIds.Shop, nav.BackTarget);
+        }
+
+        [Test]
         public void BackScreen_OnAMemory_IsTheWall_OnlyThatTime()
         {
             // HTML: n.backTo = n.mem ? "memorias" : "mapa"; a parede volta ao cômodo.

@@ -4227,6 +4227,26 @@ MonoBehaviour:
     m_Key: memories.line.E05
     m_Metadata:
       m_Items: []
+  - m_Id: 8041253287395328
+    m_Key: memories.plate.verb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721920
+    m_Key: memories.plate.back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721921
+    m_Key: memories.plate.caption
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721922
+    m_Key: memories.plate.hint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721923
+    m_Key: memories.fromMap
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

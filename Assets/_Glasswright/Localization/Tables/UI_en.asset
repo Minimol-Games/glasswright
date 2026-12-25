@@ -4251,6 +4251,26 @@ MonoBehaviour:
     m_Localized: "\u201COn the day of the festival, the light reached the altar, and nobody wanted to leave.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 8041253287395328
+    m_Localized: Look at the Autochrome plate against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721920
+    m_Localized: Back to the wall
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721921
+    m_Localized: '<b>Autochrome, 1907.</b> A glass plate with dyed grains of starch, left by Ada: the first colour photograph for sale, costly and rare. It only shows <b>against the light</b>, like a tiny stained-glass window.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721922
+    m_Localized: The only colour photograph in the house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721923
+    m_Localized: "<b>{0}</b> \xB7 April 1907. The photo is sepia; the memory is in colour."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -4251,6 +4251,26 @@ MonoBehaviour:
     m_Localized: "\u201CNo dia da festa, a luz chegou at\xE9 o altar, e ningu\xE9m quis ir embora.\u201D"
     m_Metadata:
       m_Items: []
+  - m_Id: 8041253287395328
+    m_Localized: Ver a placa Autochrome contra a luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721920
+    m_Localized: "Voltar \xE0 parede"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721921
+    m_Localized: "<b>Autochrome, 1907.</b> Uma placa de vidro com gr\xE3os de f\xE9cula tingidos, deixada pela Ada: a primeira fotografia em cor \xE0 venda, cara e rara. S\xF3 aparece <b>contra a luz</b>, como um vitral pequeno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721922
+    m_Localized: "A \xFAnica fotografia em cor da casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8041253488721923
+    m_Localized: "<b>{0}</b> \xB7 abril de 1907. A foto \xE9 s\xE9pia; a lembran\xE7a tem cor."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

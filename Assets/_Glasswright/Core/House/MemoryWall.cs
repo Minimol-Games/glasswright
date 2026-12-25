@@ -57,6 +57,14 @@ namespace Glasswright.Core.House
             return -1;
         }
 
+        /// <summary>A vaga com a foto da encomenda, ou −1 (HTML: o sl de n.focusEid, só com t === "foto").</summary>
+        public static int PhotoSlotOf(GameState s, string orderId)
+        {
+            for (var k = 0; k < PhotoSlots; k++)
+                if (ItemAt(s, k) is { } item && item.OrderId == orderId) return k;
+            return -1;
+        }
+
         // HTML: ["E01", "E02", "E05"] nas fotos e ["E03", "E06", "E09"] nas cartas, na ordem de NV.ordem.
         private static IEnumerable<string> Orders(IGameContent c, int slot)
         {

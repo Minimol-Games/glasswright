@@ -866,8 +866,12 @@ namespace Glasswright.App.House
         internal void GoBack()
         {
             // HTML: tv → Ls(n.backTo): a visita volta ao mapa, as outras telas ao cômodo.
-            // HTML: body.gwContempla e o cartão da entrega: não se sai no meio da revelação.
-            if (Navigation.Screen == ScreenIds.Install && Installing?.Step == InstallStep.Revealed) return;
+            // HTML: tv com n.step 98 ou 99: depois da entrega, voltar é o mesmo que "Voltar para casa".
+            if (Navigation.Screen == ScreenIds.Install && Installing is { IsMemory: false, Step: >= InstallStep.Revealed })
+            {
+                GoHomeFromInstall();
+                return;
+            }
             var screen = Navigation.BackScreen;
             if (screen != null)
             {
@@ -891,7 +895,7 @@ namespace Glasswright.App.House
             else if (id == ScreenIds.Measure && screen.GetComponent<MeasureView>() is { } measure) EnterMeasure(measure);
             else if (id == ScreenIds.Install && screen.GetComponent<InstallView>() is { } install)
                 EnterInstall(install, screen.GetComponent<ClientVisitView>());
-            else if (id == ScreenIds.Memories && screen.GetComponentInChildren<MemoryWallPaperView>(true) is { } wall) EnterMemories(wall);
+            else if (id == ScreenIds.Memories && screen.GetComponentInChildren<MemoryWallPaperView>(true) is { } wall) EnterMemories(wall, screen.GetComponent<MemoryWallView>());
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
