@@ -43,6 +43,7 @@ As notas da entrega v10.3 (`../Ref/26-nova-demo-v10.3-notas.md`, "Ficou para a p
 | D02, A08 | "A casa corta" na mesa de corte não tem tecla nem botão do gamepad: só o clique | `gw10_mesaCorte`: `tec` lê 1, 2, 3, setas e Enter; "A casa corta" só em `bts` (mouse) | Um botão do gamepad (Y ou X) para "A casa corta" | Aberta |
 | C10, A08 | "Pular" na instalação (jeito Aconchego) não tem botão do gamepad: só a tecla S | `instal.key`: lê só "s" e "S" | Um botão do gamepad (X) para "Pular" | Aberta |
 | C03 | A charrete sai pelo portão nas encomendas por carta, mas não nas entregas locais | Notas v10.3 | Mesma saída nas entregas locais | Aberta |
+| E07, C11 | O postal da Ada diz que foi guardado em "Cartas lidas", mas a aba não o mostra | `correio`: `de.bil.push("postal")`; `SCR.cad` `cartas()` só lê `carta` e `ada.*` | Listar o postal, com a frente e o verso | Aberta |
 
 ## Histórico
 
