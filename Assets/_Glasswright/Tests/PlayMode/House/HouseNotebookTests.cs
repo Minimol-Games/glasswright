@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using Glasswright.App.House;
+using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -18,7 +19,8 @@ namespace Glasswright.PlayMode.Tests.House
     /// <summary>
     /// E07 · o caderno da oficina: a estação e a tecla Y abrem a página Hoje; o passo, a lista de vidro e a folha da
     /// direita dizem o mesmo que o HTML (Golden/notebook.json, índice 121); Enter leva ao lugar do passo; o vidro pode
-    /// ser pedido dali; Esc fecha e deixa o foco no caderno.
+    /// ser pedido dali; Esc fecha e deixa o foco no caderno. A aba Encomendas lista as que chegaram e abre a folha de
+    /// cada uma, com a trilha, o passo, a lista de vidro e o recibo.
     /// </summary>
     public sealed class HouseNotebookTests : InputTestFixture
     {
@@ -116,7 +118,105 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("95 xelins", page.Orders[0].Right);
             Assert.AreEqual("0 xelins", Notebook.TextOf("cad-saldo"));
             Assert.AreEqual("· Irene paga 95 xelins na entrega.", Notebook.TextOf("cad-saldo-texto").Trim());
-            StringAssert.EndsWith("Esc fechar", Notebook.HintText);
+            Assert.AreEqual("Q E aba \u2191\u2193 escolher Enter fazer o passo de agora Esc fechar", Notebook.HintText);
+            Assert.AreEqual("1 aberta", Notebook.TextOf("cad-aba-enc-sub"));
+        }
+
+        // Golden/notebook.json, índice 121: as páginas da aba Encomendas.
+        [UnityTest]
+        public IEnumerator OrdersTab_ShowsTheListAndTheSheetOfEachOrder()
+        {
+            yield return LoadScene();
+            MissingGlass(0);
+            var s = _boot.State;
+            s.Receipts["E02"] = 80;
+            s.ReceiptParts["E02"] = new OrderPayment(80, 12, 43, 15, 10, 48);
+            s.DispatchDay["E02"] = 3;
+            _boot.OpenNotebook();
+            yield return null;
+            yield return Tap(_keyboard.eKey);
+            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab, "HTML: E passa à aba seguinte");
+            var page = Notebook.Orders;
+            Assert.AreEqual("3 DE 6 ENTREGUES", Notebook.TextOf("cad-enc-conta"));
+            CollectionAssert.AreEqual(new[]
+            {
+                "A janela da cozinha|Lucy Bunting · Padaria da Lucy|Entregue",
+                "Pássaros na sala|Família Ellery · Casa dos Ellery|Entregue",
+                "A coruja de Brackenford|Agatha Penrose · por carta · Brackenford|Entregue",
+                "A capela de Merrowby|Irene Pascoe · Capela de Merrowby|Medida",
+            }, page.Rows.Select(r => r.Title + "|" + r.Line + "|" + r.Right).ToArray());
+            Assert.AreEqual("As outras 2 chegam pelo correio nos próximos dias.", Notebook.TextOf("cad-enc-nota"));
+            Assert.AreEqual("NO JOGO COMPLETO, MAIS 6 ENCOMENDAS", Notebook.TextOf("cad-enc-completo"));
+
+            Assert.AreEqual("E05", page.Selected, "abre na encomenda do passo de agora");
+            Assert.AreEqual("medida: a tirar na visita", Notebook.TextOf("cad-enc-medida"));
+            Assert.AreEqual("Paga <b>95 xelins</b> na entrega.", Notebook.TextOf("cad-enc-paga"));
+            CollectionAssert.AreEqual(new[] { "Carta", "Medida", "Vidro", "Montagem", "Solda", "Caixote", "Charrete", "Entrega" },
+                page.Sheet.Steps.Select(x => x.Name).ToArray());
+            Assert.AreEqual("AGORA", Notebook.TextOf("cad-enc-agora-cab"));
+            Assert.AreEqual("Ganhar xelins na pasta da galeria", Notebook.TextOf("cad-enc-passo"));
+            Assert.AreEqual("Abrir a pasta de Bath", Notebook.TextOf("cad-enc-ir-texto"));
+            Assert.AreEqual("LISTA PARA A GLASS CO.", Notebook.TextOf("cad-enc-vidro-cab"));
+            Assert.AreEqual("Ir à Glass Co.", Notebook.TextOf("cad-enc-loja-texto"));
+            Assert.AreEqual("Q E aba \u2191\u2193 encomenda Enter fazer o passo Esc fechar", Notebook.HintText);
+
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("E05", Notebook.Orders.Selected, "a lista não dá a volta");
+            yield return Tap(_keyboard.upArrowKey);
+            Assert.AreEqual("E03", Notebook.Orders.Selected);
+            Assert.AreEqual("medida: 78 × 99 cm", Notebook.TextOf("cad-enc-medida"));
+            Assert.AreEqual("Planta", Notebook.Orders.Sheet.Steps[1].Name);
+            Assert.AreEqual("Despacho", Notebook.Orders.Sheet.Steps[7].Name);
+            Assert.AreEqual("Combinado: <b>50 xelins</b>.", Notebook.TextOf("cad-enc-paga"));
+            Assert.AreEqual("O vale chega pelo correio, na manhã seguinte à entrega.", Notebook.TextOf("cad-enc-recibo-nota"));
+            Assert.IsNotNull(Notebook.Orders.Sheet.Picture, "a miniatura do vitral entregue");
+            Assert.AreEqual("Q E aba \u2191\u2193 encomenda Esc fechar", Notebook.HintText);
+
+            yield return Tap(_keyboard.upArrowKey);
+            Assert.AreEqual("Pagou <b>80 xelins</b>.", Notebook.TextOf("cad-enc-paga"));
+            Assert.AreEqual("ENTREGUE · 5 DE ABRIL", Notebook.TextOf("cad-enc-entregue"));
+            Assert.AreEqual("Recebido de Família Ellery", Notebook.TextOf("cad-enc-recibo-de"));
+            Assert.AreEqual("carta 12, peças 43, limpeza 15, nível 10", Notebook.TextOf("cad-enc-recibo-nota"));
+
+            yield return Tap(_keyboard.digit1Key);
+            Assert.AreEqual(NotebookTab.Today, Notebook.Tab);
+            yield return Tap(_keyboard.qKey);
+            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab, "HTML: Q dá a volta para a última aba");
+            Assert.AreEqual("E02", Notebook.Orders.Selected, "a escolhida continua escolhida");
+        }
+
+        [UnityTest]
+        public IEnumerator OrdersTab_OpensFromToday_AndGGoesToTheGlassCo()
+        {
+            yield return LoadScene();
+            MissingGlass(0);
+            _boot.OpenNotebook();
+            yield return null;
+            yield return Tap(_keyboard.upArrowKey);
+            Assert.AreEqual(Notebook.Today.Later.Count, Notebook.Focused, "HTML: a encomenda aberta fecha a roda do foco");
+            StringAssert.Contains("Enter abrir", Notebook.HintText);
+            yield return Tap(_keyboard.enterKey);
+            Assert.AreEqual(NotebookTab.Orders, Notebook.Tab);
+            Assert.AreEqual("E05", Notebook.Orders.Selected);
+            yield return Tap(_keyboard.gKey);
+            Assert.IsFalse(Notebook.Shown);
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: irMapa(\"forn\")");
+        }
+
+        [UnityTest]
+        public IEnumerator OrdersTab_WithoutOrders_SaysWhereTheyComeFrom()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            foreach (var id in s.Orders.Ids.ToArray()) Assert.Fail("jogo novo já com a encomenda " + id);
+            _boot.OpenNotebook();
+            Notebook.OpenTab(NotebookTab.Orders);
+            Assert.AreEqual("nenhuma aberta", Notebook.TextOf("cad-aba-enc-sub"));
+            Assert.IsNull(Notebook.Orders.Selected);
+            StringAssert.StartsWith("Nenhuma encomenda ainda.", Notebook.TextOf("cad-enc-nota"));
+            StringAssert.StartsWith("As encomendas aparecem aqui", Notebook.TextOf("cad-enc-vazio"));
+            Notebook.MoveFocus(1);
+            Assert.IsNull(Notebook.Orders.Selected);
         }
 
         [UnityTest]

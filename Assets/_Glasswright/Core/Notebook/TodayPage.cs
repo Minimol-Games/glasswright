@@ -109,7 +109,7 @@ namespace Glasswright.Core.Notebook
         }
 
         // HTML: destino, que reconhece o passo pelo texto.
-        private static NotebookPlace Place(GameState s, IGameContent c, NextStepKind kind, out int cost)
+        internal static NotebookPlace Place(GameState s, IGameContent c, NextStepKind kind, out int cost)
         {
             cost = 0;
             switch (kind)

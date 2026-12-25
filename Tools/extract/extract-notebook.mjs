@@ -1,4 +1,4 @@
-// E07 · a página "Hoje" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
+// E07 · as páginas "Hoje" e "Encomendas" do caderno da oficina em cada estado da jogada gravada (Golden/flow-trace.json), mais os
 // estados com falta de vidro que a jogada não visita. Chama as funções do próprio caderno (SCR.cad: agora, depois,
 // trilha e colaDe) e guarda o que elas devolvem e o texto das duas folhas.
 //
@@ -11,7 +11,7 @@ import { writeJson } from "./lib/write.mjs";
 
 const golden = resolve(repoRoot, "Assets", "_Glasswright", "Tests", "Golden");
 const trace = JSON.parse(readFileSync(resolve(golden, "flow-trace.json"), "utf8")).trace;
-const shots = process.argv[2];
+const shots = process.argv[2], prefix = "enc";
 
 // O estado de depois de cada chamada de topo, sem repetir os iguais.
 const cases = [], seen = new Set();
@@ -48,6 +48,8 @@ if (working && board) {
   for (const estado of ["cartao", "montado", "caixote"]) cases.push({ index: working.index, set: { gal: { ...board, estado } }, state: working.state });
   cases.push({ index: working.index, set: { mail: [{ k: "car", id: "hale" }], gal: { ...board, estado: "montado" } }, state: working.state });
   cases.push({ index: working.index, set: { o: { ...d.o, E06: "carta" }, vid: { ...d.vid, stock: full, guard: ["E06"] } }, state: working.state });
+  // A carta de outra encomenda ainda no correio, com uma em andamento.
+  cases.push({ index: working.index, set: { o: { ...d.o, E06: "carta" }, mail: [{ k: "enc", eid: "E06" }], vid: { ...d.vid, stock: full, guard: [] } }, state: working.state });
 }
 if (letter && board) {
   const e = guardedFrom(letter), d = letter.state.de;
@@ -60,12 +62,22 @@ for (const c of cases.filter((c) => c.set.coins === 900 && c.set.vid && !c.set.v
   if (board) cases.push({ ...c, set: { ...c.set, vidHale: 1, mail: [{ k: "car", id: "hale" }] } });
 }
 
+// Encomendas entregues com o recibo guardado, com o vale por abrir e com o vale a caminho.
+const delivered = base.findLast((c) => Object.values(c.state.de.o).filter((o) => o === "entregue").length >= 2);
+if (delivered) {
+  const ids = Object.entries(delivered.state.de.o).filter(([, o]) => o === "entregue").map(([q]) => q);
+  cases.push({ index: delivered.index, set: {
+    recibos: { [ids[0]]: { total: 30, det: "20 pela carta · 10 pelas peças" } },
+    mail: [{ k: "pag", eids: [ids[1]] }],
+  }, days: { [ids[0]]: 2, [ids[1]]: 3 }, state: delivered.state });
+}
+
 const mark = "return {\n        get S() {\n          return S;\n        },\n        open(arg) {\n          CX.olha();\n          CAR.olha();\n          S = { tab: 0, se: null";
 const { browser, page, bench } = await openGame({
   width: 1600, height: 900,
   patchHtml: (h) => {
     if (h.split(mark).length !== 2) throw new Error("SCR.cad mudou");
-    return h.replace(mark, "window.__cad = { agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
+    return h.replace(mark, "window.__cad = { act: (a, v) => SCR.cad.act(a, v), S: () => S, agoraDe, agora, depois, trilha, passoNome, colaDe, doc: () => A.sh };\n      " + mark);
   },
 });
 await bench.click("text=Clique para começar", { timeout: 20000 });
@@ -74,28 +86,38 @@ await page.waitForFunction(() => window.__cad && window.__blk.GW.mode === "house
 await page.evaluate(() => window.__blk.NV.cadAbrir());
 await page.waitForFunction(() => window.__cad.doc()?.querySelector("#pl")?.innerText, null, { timeout: 20000 });
 
-const load = ({ de: from, fs, set }) => {
+const load = ({ de: from, fs, set, days }) => {
   const B = window.__blk, de = B.game, NV = B.NV, s = NV.X.f.s, C = window.__cad;
   for (const k of Object.keys(de)) delete de[k];
   Object.assign(de, structuredClone(from), structuredClone(set));
   Object.assign(s, { dia: fs.dia, moedas: de.coins, prestigio: fs.prestigio, atual: fs.atual, galJa: fs.galJa, galVit: fs.galVit });
-  for (const [k, v] of Object.entries(fs.encomendas || {})) Object.assign((s.encomendas[k] ||= {}), v);
+  for (const [k, v] of Object.entries(fs.encomendas || {})) Object.assign((s.encomendas[k] ||= {}), v, { entregueDia: days?.[k] ?? null });
   const text = (id) => C.doc().querySelector(id).innerText.split(/\n+/).map((t) => t.trim()).filter(Boolean);
   const a = C.agora(), later = C.depois(a);
   const orders = NV.ordem.filter((q) => de.o[q]).map((q) => ({ id: q, steps: C.trilha(q).st.map(Boolean), at: C.trilha(q).k, step: C.passoNome(q), pay: NV.pagaPrev(q) }));
   const list = a.eid ? C.colaDe(a.eid) : null;
   const arriving = NV.aCaminho().map((w) => ({ kind: w.k, arrived: !!w.chegou, what: w.conteudo, via: w.via, when: w.quando }));
   NV.cadAbrir(); // com o caderno já aberto, redesenha na hora
+  const today = { left: text("#pl"), right: text("#pr"), tabs: text("#tabs9"), hint: text("#hint") };
+  // A aba Encomendas: a lista e a folha de cada encomenda.
+  C.act("tab", 1);
+  const pages = { selected: C.S().se, left: text("#pl"), hint: text("#hint"), orders: {} };
+  for (const { id } of orders) {
+    C.act("se", id);
+    const d = C.agoraDe(id);
+    pages.orders[id] = { step: d && { title: d.tit, where: d.onde, detail: d.det.replace(/<[^>]*>/g, ""), button: d.go ? d.go.l : null }, right: text("#pr") };
+  }
+  if (!orders.length) pages.empty = text("#pr");
   return {
     now: { order: a.eid, title: a.tit, where: a.onde, detail: a.det.replace(/<[^>]*>/g, ""), button: a.go ? a.go.l : null, free: !!a.livre },
     later: later.map((d) => ({ icon: d.ic, title: d.t, sub: d.s })),
-    orders, list, arriving, left: text("#pl"), right: text("#pr"), tabs: text("#tabs9"), hint: text("#hint"),
+    orders, list, arriving, ...today, pages,
   };
 };
 const out = [];
 for (const [n, c] of cases.entries()) {
-  out.push({ index: c.index, set: c.set, ...(await page.evaluate(load, { ...c.state, set: c.set })) });
-  if (shots && (n % 14 === 5 || n >= base.length)) await page.screenshot({ path: resolve(shots, `cad-${n}.png`) });
+  out.push({ index: c.index, set: c.set, ...(c.days && { days: c.days }), ...(await page.evaluate(load, { ...c.state, set: c.set, days: c.days })) });
+  if (shots && (n % 14 === 5 || n >= base.length)) await page.screenshot({ path: resolve(shots, `${prefix}-${n}.png`) });
 }
 await browser.close();
 writeJson(resolve(golden, "notebook.json"), { source: "26-nova-demo-v10.3.html", cases: out });

@@ -7,6 +7,7 @@ using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.Notebook;
 using Glasswright.Core.State;
+using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Reading;
 using Glasswright.UI.Paper;
@@ -39,7 +40,7 @@ namespace Glasswright.App.House
         [Tooltip("O \"Onde\" de cada botão, na mesma ordem ({0} = o lugar do cliente, no mapa).")]
         [SerializeField] private LocalizedString[] _notebookWheres = new LocalizedString[0];
 
-        [Tooltip("Os oito passos da trilha e, por último, \"Planta\" (a medida da encomenda por correio).")]
+        [Tooltip("Os oito passos da trilha e, no fim, \"Planta\" e \"Despacho\" (a medida e a entrega por correio).")]
         [SerializeField] private LocalizedString[] _notebookSteps = new LocalizedString[0];
 
         [Tooltip("O título das linhas de \"Depois\", na ordem do LaterKind.")]
@@ -61,7 +62,9 @@ namespace Glasswright.App.House
 
         private const string FolderStation = "cav";
         private const int PlanStep = OrderTrail.StepCount;
+        private const int DispatchStep = PlanStep + 1;
         private const int MeasureStep = 1;
+        private const int DeliveryStep = OrderTrail.StepCount - 1;
 
         private IDisposable _notebookLayer;
 
@@ -82,8 +85,14 @@ namespace Glasswright.App.House
             _notebookLayer ??= Owner.Open(InputLayer.Paper);
             _notebook.Closed -= OnNotebookClosed;
             _notebook.Closed += OnNotebookClosed;
-            _notebook.Show(TodayContent(step, later), Reading.LastVia == InputVia.Gamepad, () => GoToThePlace(step.Place),
-                i => GoToThePlace(LaterPlace(later[i])));
+            _notebook.Show(TodayContent(step, later), Reading.LastVia == InputVia.Gamepad, new NotebookActions
+            {
+                Step = () => GoToThePlace(step.Place),
+                Later = i => GoToThePlace(LaterPlace(later[i])),
+                Orders = OrdersContent,
+                OrderStep = id => GoToThePlace(OrdersPage.StepOf(State, _content, id)?.Place ?? NotebookPlace.None),
+                Shop = () => GoToThePlace(NotebookPlace.GlassCo),
+            });
         }
 
         // A camada sai no quadro seguinte, para a tecla que fechou o caderno não chegar à casa.
@@ -171,7 +180,8 @@ namespace Glasswright.App.House
         /// <summary>Os textos da página Hoje (HTML: pgHoje).</summary>
         internal NotebookToday TodayContent(TodayStep step, IReadOnlyList<LaterKind> later)
         {
-            var name = CapitalStepName(step.Kind, out var place);
+            var words = WordsOf(step);
+            var openCount = TodayPage.OpenOrders(State, _content).Count;
             var page = new NotebookToday
             {
                 Close = NotebookLine(NotebookText.Close),
@@ -185,10 +195,17 @@ namespace Glasswright.App.House
                 HintStep = NotebookLine(NotebookText.DoTheStep),
                 HintOpen = NotebookLine(NotebookText.Open),
                 HintClose = NotebookLine(NotebookText.CloseHint),
+                OrdersTab = NotebookLine(NotebookText.Orders),
+                OrdersTabLine = openCount == 0 ? NotebookLine(NotebookText.NoneOpen)
+                    : NotebookFormat(openCount == 1 ? NotebookText.OneOpen : NotebookText.ManyOpen, openCount),
+                HintTab = NotebookLine(NotebookText.HintTab),
                 Heading = NotebookLine(NotebookText.Today),
                 NowHeading = NotebookLine(NotebookText.Now),
                 OrderCaption = step.OrderId != null ? OrderTitle(step.OrderId) + " \u00B7 " + OrderClient(step.OrderId) : null,
-                Step = name.Length > 0 ? name : NotebookLine(NotebookText.NothingPending),
+                Step = words.Name.Length > 0 ? words.Name : NotebookLine(NotebookText.NothingPending),
+                Button = words.Button,
+                Where = words.Where,
+                Detail = words.Detail,
                 LaterHeading = NotebookLine(NotebookText.Later),
                 ArrivalsHeading = NotebookLine(NotebookText.OnTheWay),
                 ArrivalsEmpty = NotebookLine(NotebookText.NothingOnTheWay),
@@ -196,14 +213,6 @@ namespace Glasswright.App.House
                 TinHeading = NotebookLine(NotebookText.TinTitle),
                 TinCoins = CoinsText(State.Coins),
             };
-            if (step.Place != NotebookPlace.None)
-            {
-                var i = (int)step.Place - 1;
-                page.Button = At(_notebookButtons, i, step.Cost);
-                place = step.Place == NotebookPlace.Map ? At(_notebookWheres, i, PlaceOf(State.CurrentOrder)) : At(_notebookWheres, i);
-            }
-            if (!string.IsNullOrEmpty(place)) page.Where = NotebookFormat(NotebookText.Where, place);
-            page.Detail = StepDetail(step);
             AddGlass(page, step.OrderId);
             foreach (var kind in later)
                 page.Later.Add(new NotebookRow(IconOf(kind), At(_notebookLater, (int)kind),
@@ -217,6 +226,20 @@ namespace Glasswright.App.House
             AddArrivals(page);
             AddOrders(page, delivered);
             return page;
+        }
+
+        // O passo por extenso: o nome, o botão, o lugar e o texto de quando não há botão (HTML: destino).
+        private (string Name, string Button, string Where, string Detail) WordsOf(TodayStep step)
+        {
+            var name = CapitalStepName(step.Kind, out var place);
+            string button = null;
+            if (step.Place != NotebookPlace.None)
+            {
+                var i = (int)step.Place - 1;
+                button = At(_notebookButtons, i, step.Cost);
+                place = step.Place == NotebookPlace.Map ? At(_notebookWheres, i, PlaceOf(State.CurrentOrder)) : At(_notebookWheres, i);
+            }
+            return (name, button, string.IsNullOrEmpty(place) ? null : NotebookFormat(NotebookText.Where, place), StepDetail(step));
         }
 
         // HTML: cap1(m ? m[1] : pp.curto) e m[2].
@@ -259,25 +282,40 @@ namespace Glasswright.App.House
             if (list == null || list.SetAside) return;
             var missing = list.Any(ShoppingStatus.Missing);
             var yard = list.Any(ShoppingStatus.InTheYard);
-            var paid = list.Any(ShoppingStatus.Paid);
-            if (!missing && !yard && !paid) return;
+            if (!missing && !yard && !list.Any(ShoppingStatus.Paid)) return;
+            var slip = GlassSlip(list);
+            page.Glass.AddRange(slip.Rows);
+            page.GlassHeading = slip.Heading;
+            page.GlassNote = slip.Note;
+        }
+
+        // HTML: vidro.
+        private NotebookGlassSlip GlassSlip(ShoppingList list)
+        {
+            var missing = list.Any(ShoppingStatus.Missing);
+            var slip = new NotebookGlassSlip();
             foreach (var r in list.Rows)
             {
                 var status = r.Status switch
                 {
+                    ShoppingStatus.SetAside => NotebookLine(NotebookText.RowSetAside),
                     ShoppingStatus.InTheYard => NotebookLine(NotebookText.RowCargo),
                     ShoppingStatus.Paid => NotebookLine(NotebookText.RowPaid),
                     ShoppingStatus.Missing => (r.Have > 0 ? NotebookFormat(NotebookText.Have, Metres(r.Have)) : "")
                         + NotebookFormat(NotebookText.Take, Metres(r.Missing), CoinsText(r.Cost)),
                     _ => NotebookLine(NotebookText.RowInStock),
                 };
-                page.Glass.Add(new NotebookGlassRow(r.Status != ShoppingStatus.Missing, FamilyPlural(r.Family), Metres(r.Need), status));
+                slip.Rows.Add(new NotebookGlassRow(r.Status != ShoppingStatus.Missing, FamilyPlural(r.Family), Metres(r.Need), status));
             }
-            page.GlassHeading = NotebookLine(missing ? NotebookText.ShoppingList : NotebookText.ThisWindow);
-            page.GlassNote = missing ? NotebookFormat(NotebookText.StillToTake, CoinsText(list.Cost), CoinsText(State.Coins))
-                : NotebookLine(yard ? NotebookText.CargoNote : NotebookText.PaidNote);
+            slip.Heading = NotebookLine(missing ? NotebookText.ShoppingList : NotebookText.ThisWindow);
+            slip.Note = missing ? NotebookFormat(NotebookText.StillToTake, CoinsText(list.Cost), CoinsText(State.Coins))
+                : NotebookLine(list.SetAside ? NotebookText.SetAsideNote
+                    : list.Any(ShoppingStatus.InTheYard) ? NotebookText.CargoNote
+                    : list.Any(ShoppingStatus.Paid) ? NotebookText.PaidNote
+                    : NotebookText.AllThere);
             if (list.Cost > State.Coins && TodayPage.GalleryBuys(State, _content))
-                page.GlassNote += NotebookLine(NotebookText.GalleryBuys);
+                slip.Note += NotebookLine(NotebookText.GalleryBuys);
+            return slip;
         }
 
         private void AddArrivals(NotebookToday page)
@@ -320,10 +358,9 @@ namespace Glasswright.App.House
             foreach (var id in open)
             {
                 var at = OrderTrail.Of(State, _content, id).Current;
-                var step = at == MeasureStep && !_content.IsCityOrder(id) ? PlanStep : at;
                 page.Orders.Add(new NotebookRow(NotebookIcon.None, OrderTitle(id),
-                    NotebookFormat(NotebookText.OrderLine, OrderClient(id), Math.Min(OrderTrail.StepCount, at + 1), At(_notebookSteps, step)),
-                    CoinsText(PayPreview(id))));
+                    NotebookFormat(NotebookText.OrderLine, OrderClient(id), Math.Min(OrderTrail.StepCount, at + 1), StepName(id, at)),
+                    CoinsText(PayPreview(id)), id));
             }
             page.OrdersEmpty = NotebookFormat(NotebookText.NoOpenOrders,
                 NotebookLine(delivered ? NotebookText.PostmanComes : NotebookText.OrdersByPost));
@@ -331,6 +368,132 @@ namespace Glasswright.App.House
             // HTML: a que está em curso, ou a primeira aberta.
             var next = GuidanceRules.HasActiveOrder(State) && open.Contains(State.CurrentOrder) ? State.CurrentOrder : open[0];
             page.TinLine = NotebookFormat(NotebookText.PaysOnDelivery, ClientNames.First(OrderClient(next)), CoinsText(PayPreview(next)));
+        }
+
+        // HTML: passoNome: por correio a medida vem da planta.
+        private string StepName(string orderId, int step) =>
+            At(_notebookSteps, step == MeasureStep && !_content.IsCityOrder(orderId) ? PlanStep : step);
+
+        // ---------- a página Encomendas ----------
+
+        /// <summary>Os textos da aba Encomendas, com a encomenda pedida (ou a que o jogo escolhe) aberta (HTML: pgEnc).</summary>
+        internal NotebookOrders OrdersContent(string selected)
+        {
+            var listed = OrdersPage.Listed(State, _content);
+            if (selected == null || !listed.Contains(selected)) selected = OrdersPage.Default(State, _content);
+            var delivered = 0;
+            var page = new NotebookOrders
+            {
+                Heading = NotebookLine(NotebookText.Orders),
+                Selected = selected,
+                FullGame = NotebookFormat(NotebookText.FullGame, OrdersPage.FullGameExtra),
+                Empty = NotebookLine(NotebookText.OrdersAppearHere),
+                HintChoose = NotebookLine(NotebookText.HintOrder),
+                HintStep = NotebookLine(NotebookText.HintOrderStep),
+            };
+            foreach (var id in listed)
+            {
+                var done = State.Orders[id] == OrderStage.Delivered;
+                if (done) delivered++;
+                var at = OrderTrail.Of(State, _content, id).Current;
+                var stamp = done ? NotebookStamp.Delivered : at == 0 ? NotebookStamp.New : NotebookStamp.None;
+                page.Rows.Add(new NotebookOrderRow(id, OrderTitle(id), OrderClientAndPlace(id),
+                    done ? NotebookLine(NotebookText.StampDelivered) : at == 0 ? NotebookLine(NotebookText.StampNew) : StepName(id, at), stamp));
+            }
+            var total = _content.OrderSequence.Count;
+            page.Count = NotebookFormat(NotebookText.OrdersDelivered, delivered, total);
+            page.ListNote = listed.Count == 0 ? NotebookLine(NotebookText.NoOrdersYet)
+                : listed.Count < total ? NotebookFormat(NotebookText.OthersArrive, total - listed.Count) : null;
+            if (selected != null) page.Sheet = OrderSheet(selected);
+            return page;
+        }
+
+        // HTML: nomeCli e onde.
+        private string OrderClientAndPlace(string orderId) => OrderClient(orderId) + " \u00B7 "
+            + (_content.IsCityOrder(orderId) ? PlaceName(orderId) : NotebookFormat(NotebookText.ByLetter, PlaceOf(orderId)));
+
+        private NotebookOrderSheet OrderSheet(string id)
+        {
+            var city = _content.IsCityOrder(id);
+            var delivered = State.Orders[id] == OrderStage.Delivered;
+            var shape = _content.StainedGlassShape(_content.OrderStainedGlass(id));
+            var size = WindowSize.Of(shape);
+            var paid = State.Receipts.TryGetValue(id, out var total);
+            var sheet = new NotebookOrderSheet
+            {
+                Caption = OrderClientAndPlace(id),
+                Title = OrderTitle(id),
+                Size = OrdersPage.SizeKnown(State, id) ? NotebookFormat(NotebookText.SizeMeasured, size.Width, size.Height)
+                    : NotebookLine(city ? NotebookText.SizeToTake : NotebookText.SizeOnPlan),
+                Pay = delivered && paid ? NotebookFormat(NotebookText.Paid, CoinsText(total))
+                    : NotebookFormat(delivered ? NotebookText.Agreed : NotebookText.Pays, CoinsText(PayPreview(id))),
+            };
+            if (_stainedGlassCatalog != null)
+            {
+                var glass = OrderGlass(id);
+                sheet.WindowSize = new Vector2((float)glass.Width, (float)glass.Height);
+                sheet.Silhouette = new Vector2[glass.Silhouette.Length];
+                for (var i = 0; i < sheet.Silhouette.Length; i++)
+                    sheet.Silhouette[i] = new Vector2((float)glass.Silhouette[i].x, (float)glass.Silhouette[i].y);
+                if (delivered) sheet.Picture = WindowPicture(id);
+            }
+            var trail = OrderTrail.Of(State, _content, id);
+            for (var i = 0; i < OrderTrail.StepCount; i++)
+                sheet.Steps.Add(new NotebookStepMark(i == DeliveryStep && !city ? At(_notebookSteps, DispatchStep) : StepName(id, i),
+                    trail.Done[i], i == trail.Current));
+
+            if (delivered) AddReceipt(sheet, id, total);
+            else AddNote(sheet, id);
+            return sheet;
+        }
+
+        // HTML: cbc87168 e 735b9b2e, com o detalhe das partes de de.recibos[].det.
+        private void AddReceipt(NotebookOrderSheet sheet, string id, int total)
+        {
+            sheet.Delivered = NotebookLine(NotebookText.StampDelivered)
+                + (State.DispatchDay.TryGetValue(id, out var day) ? " \u00B7 " + ShortDate(day) : "");
+            sheet.ReceiptHeading = NotebookLine(NotebookText.Receipt);
+            var status = OrdersPage.Receipt(State, id);
+            if (status != ReceiptStatus.Paid)
+            {
+                sheet.ReceiptNote = NotebookLine(status == ReceiptStatus.InTheMail ? NotebookText.ReceiptInMail : NotebookText.ReceiptOnTheWay);
+                return;
+            }
+            sheet.ReceiptFrom = NotebookFormat(NotebookText.ReceivedFrom, OrderClient(id));
+            sheet.ReceiptAmount = "<b>" + CoinsText(total) + "</b>";
+            if (!State.ReceiptParts.TryGetValue(id, out var parts)) return;
+            var words = new List<string>();
+            if (parts.Letter != 0) words.Add(NotebookFormat(NotebookText.PartLetter, parts.Letter));
+            if (parts.Pieces != 0) words.Add(NotebookFormat(NotebookText.PartPieces, parts.Pieces));
+            if (parts.Dirty != 0) words.Add(NotebookFormat(NotebookText.PartDirty, parts.Dirty));
+            if (parts.Level != 0) words.Add(NotebookFormat(NotebookText.PartLevel, parts.Level));
+            if (words.Count > 0) sheet.ReceiptNote = string.Join(", ", words);
+        }
+
+        // O bilhete amarelo e a lista de vidro de uma encomenda aberta.
+        private void AddNote(NotebookOrderSheet sheet, string id)
+        {
+            var note = OrdersPage.Note(State, _content, id);
+            if (OrdersPage.StepOf(State, _content, id) is { } step)
+            {
+                var words = WordsOf(step);
+                sheet.NoteHeading = NotebookLine(note == OrderNote.Now ? NotebookText.Now : NotebookText.OwnStep);
+                sheet.Step = words.Name;
+                sheet.Where = words.Where;
+                sheet.Button = words.Button;
+                sheet.Detail = words.Detail;
+            }
+            else
+            {
+                var inMail = note == OrderNote.LetterInMail;
+                sheet.NoteHeading = NotebookLine(NotebookText.Queued);
+                sheet.Step = NotebookLine(inMail ? NotebookText.LetterInMail : NotebookText.Waiting);
+                sheet.Detail = NotebookLine(inMail ? NotebookText.LetterInMailText : NotebookText.WaitingText);
+            }
+            var list = OrdersPage.Glass(State, _content, id);
+            if (list == null) return;
+            sheet.Glass = GlassSlip(list);
+            if (OrdersPage.ShopShortcut(State, _content, list)) sheet.ShopButton = NotebookLine(NotebookText.GoToShop);
         }
 
         private static NotebookIcon IconOf(LaterKind kind)

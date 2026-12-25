@@ -4663,6 +4663,170 @@ MonoBehaviour:
     m_Key: glyph.y.pad
     m_Metadata:
       m_Items: []
+  - m_Id: 8060557529612288
+    m_Key: notebook.orders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962304
+    m_Key: notebook.ordersDelivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962305
+    m_Key: notebook.stampDelivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962306
+    m_Key: notebook.stampNew
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962307
+    m_Key: notebook.byLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962308
+    m_Key: notebook.noOrdersYet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962309
+    m_Key: notebook.othersArrive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962310
+    m_Key: notebook.fullGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962311
+    m_Key: notebook.sizeMeasured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962312
+    m_Key: notebook.sizeOnPlan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962313
+    m_Key: notebook.sizeToTake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962314
+    m_Key: notebook.paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962315
+    m_Key: notebook.agreed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962316
+    m_Key: notebook.pays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962317
+    m_Key: notebook.receipt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962318
+    m_Key: notebook.receivedFrom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962319
+    m_Key: notebook.receiptInMail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962320
+    m_Key: notebook.receiptOnTheWay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962321
+    m_Key: notebook.ownStep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962322
+    m_Key: notebook.queued
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962323
+    m_Key: notebook.letterInMail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962324
+    m_Key: notebook.letterInMailText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962325
+    m_Key: notebook.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962326
+    m_Key: notebook.waitingText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962327
+    m_Key: notebook.ordersAppearHere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962328
+    m_Key: notebook.rowSetAside
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962329
+    m_Key: notebook.setAsideNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962330
+    m_Key: notebook.goToShop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962331
+    m_Key: notebook.oneOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962332
+    m_Key: notebook.manyOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962333
+    m_Key: notebook.noneOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962334
+    m_Key: notebook.hintOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962335
+    m_Key: notebook.hintOrderStep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962336
+    m_Key: notebook.hintTab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962337
+    m_Key: notebook.partLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962338
+    m_Key: notebook.partPieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962339
+    m_Key: notebook.partDirty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962340
+    m_Key: notebook.partLevel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962341
+    m_Key: notebook.step.dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962342
+    m_Key: glyph.g.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962343
+    m_Key: glyph.g.pad
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

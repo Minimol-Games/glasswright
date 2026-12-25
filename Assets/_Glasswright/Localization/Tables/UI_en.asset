@@ -4687,6 +4687,170 @@ MonoBehaviour:
     m_Localized: Y
     m_Metadata:
       m_Items: []
+  - m_Id: 8060557529612288
+    m_Localized: Commissions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962304
+    m_Localized: '{0} of {1} delivered'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962305
+    m_Localized: Delivered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962306
+    m_Localized: New
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962307
+    m_Localized: "by letter \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962308
+    m_Localized: No commissions yet. They arrive with the post, on the shop table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962309
+    m_Localized: The other {0} arrive by post over the next few days.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962310
+    m_Localized: In the full game, {0} more commissions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962311
+    m_Localized: "measurement: {0} \xD7 {1} cm"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962312
+    m_Localized: 'measurements: on the plan that came with the letter'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962313
+    m_Localized: 'measurement: to take on the visit'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962314
+    m_Localized: Paid <b>{0}</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962315
+    m_Localized: 'Agreed: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962316
+    m_Localized: Pays <b>{0}</b> on delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962317
+    m_Localized: Receipt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962318
+    m_Localized: Received from {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962319
+    m_Localized: The postal order is in the post, unopened.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962320
+    m_Localized: The postal order comes by post, the morning after delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962321
+    m_Localized: "This commission\u2019s step"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962322
+    m_Localized: In the queue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962323
+    m_Localized: The letter is in the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962324
+    m_Localized: Open the letter on the shop table to accept the commission.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962325
+    m_Localized: Waits for the commission in progress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962326
+    m_Localized: One window at a time on the table. This one stays pinned to the commission board.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962327
+    m_Localized: "Commissions show up here, with each window\u2019s measurement, glass and steps."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962328
+    m_Localized: set aside on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962329
+    m_Localized: Glass set aside on the rack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962330
+    m_Localized: Go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962331
+    m_Localized: '{0} open'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962332
+    m_Localized: '{0} open'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962333
+    m_Localized: none open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962334
+    m_Localized: commission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962335
+    m_Localized: do the step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962336
+    m_Localized: tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962337
+    m_Localized: letter {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962338
+    m_Localized: pieces {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962339
+    m_Localized: cleaning {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962340
+    m_Localized: level {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962341
+    m_Localized: Dispatch
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962342
+    m_Localized: G
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8060557860962343
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

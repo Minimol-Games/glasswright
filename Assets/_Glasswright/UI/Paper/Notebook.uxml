@@ -22,46 +22,106 @@
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__livro">
                 <ui:VisualElement name="cad-esq" class="gw-cad__folha gw-cad__folha--esq">
-                    <ui:Label name="cad-hoje" class="gw-cad__h2" picking-mode="Ignore" />
-                    <ui:Label name="cad-agora-cab" class="gw-cad__cab" picking-mode="Ignore" />
-                    <ui:VisualElement class="gw-cad__agora">
-                        <ui:Label name="cad-encomenda" class="gw-cad__cab" picking-mode="Ignore" />
-                        <ui:Label name="cad-passo" class="gw-cad__passo" picking-mode="Ignore" />
-                        <ui:Label name="cad-onde" class="gw-cad__onde" picking-mode="Ignore" />
-                        <ui:Button name="cad-ir" class="gw-cad__botao" focusable="false">
-                            <ui:Label name="cad-ir-texto" class="gw-cad__botao-texto" picking-mode="Ignore" />
-                            <ui:Label name="cad-ir-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
-                        </ui:Button>
-                        <ui:Label name="cad-detalhe" class="gw-cad__onde" picking-mode="Ignore" />
+                    <ui:VisualElement name="cad-esq-0">
+                        <ui:Label name="cad-hoje" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-agora-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-cad__agora">
+                            <ui:Label name="cad-encomenda" class="gw-cad__cab" picking-mode="Ignore" />
+                            <ui:Label name="cad-passo" class="gw-cad__passo" picking-mode="Ignore" />
+                            <ui:Label name="cad-onde" class="gw-cad__onde" picking-mode="Ignore" />
+                            <ui:Button name="cad-ir" class="gw-cad__botao" focusable="false">
+                                <ui:Label name="cad-ir-texto" class="gw-cad__botao-texto" picking-mode="Ignore" />
+                                <ui:Label name="cad-ir-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                            </ui:Button>
+                            <ui:Label name="cad-detalhe" class="gw-cad__onde" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement name="cad-vidro" class="gw-cad__papel">
+                            <ui:Label name="cad-vidro-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                            <ui:VisualElement name="cad-vidro-linhas" picking-mode="Ignore" />
+                            <ui:Label name="cad-vidro-nota" class="gw-cad__lapis" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="cad-depois-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-depois" />
+                        <ui:Label name="cad-pe-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
+                        <ui:Label name="cad-pe" class="gw-cad__texto" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:VisualElement name="cad-vidro" class="gw-cad__papel">
-                        <ui:Label name="cad-vidro-cab" class="gw-cad__cab" picking-mode="Ignore" />
-                        <ui:VisualElement name="cad-vidro-linhas" picking-mode="Ignore" />
-                        <ui:Label name="cad-vidro-nota" class="gw-cad__lapis" picking-mode="Ignore" />
+                    <ui:VisualElement name="cad-esq-1">
+                        <ui:Label name="cad-enc-cab" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-enc-conta" class="gw-cad__cab" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-enc-lista" />
+                        <ui:Label name="cad-enc-nota" class="gw-cad__vazio" picking-mode="Ignore" />
+                        <ui:Label name="cad-enc-completo" class="gw-cad__cab gw-cad__cab--longe" picking-mode="Ignore" />
                     </ui:VisualElement>
-                    <ui:Label name="cad-depois-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
-                    <ui:VisualElement name="cad-depois" />
-                    <ui:Label name="cad-pe-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
-                    <ui:Label name="cad-pe" class="gw-cad__texto" picking-mode="Ignore" />
                 </ui:VisualElement>
                 <ui:VisualElement name="cad-dir" class="gw-cad__folha gw-cad__folha--dir">
-                    <ui:Label name="cad-caminho-cab" class="gw-cad__h2" picking-mode="Ignore" />
-                    <ui:Label name="cad-caminho-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
-                    <ui:VisualElement name="cad-caminho" />
-                    <ui:Label name="cad-abertas-cab" class="gw-cad__h3" picking-mode="Ignore" />
-                    <ui:Label name="cad-abertas-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
-                    <ui:VisualElement name="cad-abertas" />
-                    <ui:Label name="cad-lata-cab" class="gw-cad__h3" picking-mode="Ignore" />
-                    <ui:VisualElement class="gw-cad__saldo" picking-mode="Ignore">
-                        <ui:Label name="cad-saldo" class="gw-cad__saldo-valor" picking-mode="Ignore" />
-                        <ui:Label name="cad-saldo-texto" class="gw-cad__texto gw-cad__saldo-texto" picking-mode="Ignore" />
+                    <ui:VisualElement name="cad-dir-0">
+                        <ui:Label name="cad-caminho-cab" class="gw-cad__h2" picking-mode="Ignore" />
+                        <ui:Label name="cad-caminho-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-caminho" />
+                        <ui:Label name="cad-abertas-cab" class="gw-cad__h3" picking-mode="Ignore" />
+                        <ui:Label name="cad-abertas-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-abertas" />
+                        <ui:Label name="cad-lata-cab" class="gw-cad__h3" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-cad__saldo" picking-mode="Ignore">
+                            <ui:Label name="cad-saldo" class="gw-cad__saldo-valor" picking-mode="Ignore" />
+                            <ui:Label name="cad-saldo-texto" class="gw-cad__texto gw-cad__saldo-texto" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement name="cad-dir-1">
+                        <ui:Label name="cad-enc-vazio" class="gw-cad__vazio gw-cad__vazio--folha" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-enc-folha">
+                            <ui:VisualElement class="gw-cad__ficha" picking-mode="Ignore">
+                                <ui:VisualElement class="gw-cad__ficha-texto" picking-mode="Ignore">
+                                    <ui:Label name="cad-enc-cliente" class="gw-cad__cab" picking-mode="Ignore" />
+                                    <ui:Label name="cad-enc-titulo" class="gw-cad__h2 gw-cad__h2--solto" picking-mode="Ignore" />
+                                    <ui:Label name="cad-enc-medida" class="gw-cad__lapis" picking-mode="Ignore" />
+                                    <ui:Label name="cad-enc-paga" class="gw-cad__texto gw-cad__paga" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:VisualElement name="cad-enc-janela" class="gw-cad__janela" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="cad-enc-trilha" class="gw-cad__trilha" picking-mode="Ignore" />
+                            <ui:Label name="cad-enc-entregue" class="gw-cad__carimbo gw-cad__carimbo--folha" picking-mode="Ignore" />
+                            <ui:VisualElement name="cad-enc-recibo" class="gw-cad__papel" picking-mode="Ignore">
+                                <ui:Label name="cad-enc-recibo-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                                <ui:VisualElement name="cad-enc-recibo-linha" class="gw-cad__vidro-linha" picking-mode="Ignore">
+                                    <ui:Label name="cad-enc-recibo-de" class="gw-cad__vidro-m2" picking-mode="Ignore" />
+                                    <ui:Label name="cad-enc-recibo-valor" class="gw-cad__vidro-pe" picking-mode="Ignore" />
+                                </ui:VisualElement>
+                                <ui:Label name="cad-enc-recibo-nota" class="gw-cad__lapis" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="cad-enc-agora" class="gw-cad__agora">
+                                <ui:Label name="cad-enc-agora-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                                <ui:Label name="cad-enc-passo" class="gw-cad__passo" picking-mode="Ignore" />
+                                <ui:Label name="cad-enc-onde" class="gw-cad__onde" picking-mode="Ignore" />
+                                <ui:Button name="cad-enc-ir" class="gw-cad__botao" focusable="false">
+                                    <ui:Label name="cad-enc-ir-texto" class="gw-cad__botao-texto" picking-mode="Ignore" />
+                                    <ui:Label name="cad-enc-ir-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                                </ui:Button>
+                                <ui:Label name="cad-enc-detalhe" class="gw-cad__onde" picking-mode="Ignore" />
+                            </ui:VisualElement>
+                            <ui:VisualElement name="cad-enc-vidro" class="gw-cad__papel">
+                                <ui:Label name="cad-enc-vidro-cab" class="gw-cad__cab" picking-mode="Ignore" />
+                                <ui:VisualElement name="cad-enc-vidro-linhas" picking-mode="Ignore" />
+                                <ui:VisualElement class="gw-cad__papel-pe">
+                                    <ui:Label name="cad-enc-vidro-nota" class="gw-cad__lapis gw-cad__papel-nota" picking-mode="Ignore" />
+                                    <ui:Button name="cad-enc-loja" class="gw-cad__botao-vazado" focusable="false">
+                                        <ui:Label name="cad-enc-loja-texto" class="gw-cad__vazado-texto" picking-mode="Ignore" />
+                                        <ui:Label name="cad-enc-loja-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                                    </ui:Button>
+                                </ui:VisualElement>
+                            </ui:VisualElement>
+                        </ui:VisualElement>
                     </ui:VisualElement>
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__abas">
-                <ui:VisualElement class="gw-cad__aba gw-cad__aba--on" picking-mode="Ignore">
+                <ui:VisualElement name="cad-aba-0" class="gw-cad__aba gw-cad__aba--on">
                     <ui:Label name="cad-aba-hoje" class="gw-cad__aba-nome" picking-mode="Ignore" />
                     <ui:Label name="cad-aba-hoje-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="cad-aba-1" class="gw-cad__aba gw-cad__aba--enc">
+                    <ui:Label name="cad-aba-enc" class="gw-cad__aba-nome" picking-mode="Ignore" />
+                    <ui:Label name="cad-aba-enc-sub" class="gw-cad__aba-sub" picking-mode="Ignore" />
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__dica-faixa" picking-mode="Ignore">

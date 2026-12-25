@@ -13,6 +13,9 @@ namespace Glasswright.UI.Paper
         public string CoinsUnit { get; set; }
         public string InTheTin { get; set; }
         public string TabLine { get; set; }
+        public string OrdersTab { get; set; }
+        public string OrdersTabLine { get; set; }
+        public string HintTab { get; set; }
         public string HintChoose { get; set; }
         public string HintStep { get; set; }
         public string HintOpen { get; set; }
