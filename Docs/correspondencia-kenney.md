@@ -33,7 +33,7 @@ Câmera `(0,55; 3,1; 6,9)`, fov 50. 15 estações, 7 luzes (spot com cookie, hem
 | Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
 |---|---|---|---|---|
 | `ofi` | Porta da Oficina | 1,42×3,03×2,04 @ (-3,58; 1,52; -3,00) | Furniture `doorwayOpen` | *(montado)* O vão é uma célula a menos na parede da casca |
-| `vit` | Gramofone | 1,72×1,86×1,83 @ (-3,83; 1,80; -0,05) | Furniture `sideTableDrawers` (gabinete) | **Corneta, prato e braço procedurais** (C17 anima prato e agulha). *(montado)* Por enquanto todo em primitivas do HTML; o gabinete Kenney entra com o C17 |
+| `vit` | Gramofone | 1,72×1,86×1,83 @ (-3,83; 1,80; -0,05) | (procedural) | *(montado)* Todo em primitivas do HTML, na loja e na tela de perto (`Screen_Gramophone`, C17), que tem o gabinete de carvalho próprio com as 12 divisórias; o `sideTableDrawers` não é usado |
 | `porta` | Porta da rua · Mapa | 1,46×3,10×0,20 @ (2,60; 1,55; -4,30) | Furniture `doorwayFront` | Escala Y ~1,5 |
 | `quadro` | Quadro de encomendas | 0,06×1,24×1,56 @ (3,95; 2,05; -3,25) | procedural | Cortiça com papéis (texturas em canvas) |
 | `placa` | Placa da porta | 0,92×0,59×0,01 @ (1,22; 1,69; -4,30) | procedural | Texto ABERTO/FECHADO em textura |

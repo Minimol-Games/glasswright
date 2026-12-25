@@ -1,0 +1,200 @@
+/* C17 · os papéis do gramofone, numa textura só de 1536 × 896: treze capas de 256 × 256 (HTML: ft(256, 256) de cada
+   uma, aw e GWL8env), a capa do catálogo (256 × 352), os dois trilhos do gabinete (1024 × 64) e a placa do cavalete
+   (512 × 80). A Georgia do HTML vira a Cormorant do jogo, um pouco maior para dar a mesma largura. */
+.gw-gramofone {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1536px;
+    height: 896px;
+}
+
+.gw-gramofone-capas {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1280px;
+    height: 768px;
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.gw-gramofone-capa, .gw-capa, .gw-capa-desenho {
+    width: 256px;
+    height: 256px;
+    flex-shrink: 0;
+}
+
+.gw-capa-numero, .gw-capa-estado, .gw-capa-titulo, .gw-capa-data {
+    position: absolute;
+    left: 0;
+    width: 256px;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    -unity-text-align: middle-center;
+    color: rgb(30, 26, 20);
+}
+
+/* HTML: bold 30px à direita em 238, linha de base 44. */
+.gw-capa-numero {
+    top: 14px;
+    width: 234px;
+    height: 40px;
+    font-size: 32px;
+    -unity-text-align: middle-right;
+    color: rgba(40, 36, 30, 0.8);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: GWenvExtra, bold 38px em 188 e 230. */
+.gw-capa-titulo {
+    top: 142px;
+    height: 92px;
+    font-size: 44px;
+    -unity-paragraph-spacing: -10px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-capa-estado, .gw-capa-data {
+    display: none;
+    font-size: 36px;
+    height: 40px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* HTML: GWL8env com pedido. */
+.gw-capa--a-caminho .gw-capa-estado { display: flex; top: 58px; }
+.gw-capa--a-caminho .gw-capa-titulo { top: 98px; color: rgb(90, 70, 48); }
+.gw-capa--a-caminho .gw-capa-data { display: flex; top: 196px; }
+.gw-capa--a-caminho .gw-capa-numero { display: none; }
+
+/* HTML: GWL8env sem pedido, bold 44px em 120 e italic 28px em 168. */
+.gw-capa--vaga .gw-capa-numero {
+    top: 74px;
+    width: 256px;
+    height: 60px;
+    font-size: 52px;
+    -unity-text-align: middle-center;
+    color: rgb(90, 70, 48);
+}
+.gw-capa--vaga .gw-capa-estado { display: flex; top: 138px; }
+.gw-capa--vaga .gw-capa-titulo { display: none; }
+
+/* HTML: GWL8env fora da demo, bold 54px em 138. */
+.gw-capa--fora .gw-capa-numero {
+    top: 84px;
+    width: 256px;
+    height: 72px;
+    font-size: 64px;
+    -unity-text-align: middle-center;
+    color: rgba(58, 36, 16, 0.85);
+}
+.gw-capa--fora .gw-capa-titulo { display: none; }
+
+/* HTML: a capa da revista, ft(256, 352). */
+.gw-catalogo {
+    position: absolute;
+    left: 1280px;
+    top: 0;
+    width: 256px;
+    height: 352px;
+    background-color: rgb(233, 220, 184);
+}
+
+.gw-catalogo-moldura, .gw-catalogo-fio {
+    position: absolute;
+    border-color: rgb(124, 47, 34);
+}
+
+.gw-catalogo-moldura { left: 10px; top: 10px; right: 10px; bottom: 10px; border-width: 5px; }
+.gw-catalogo-fio { left: 19px; top: 19px; right: 19px; bottom: 19px; border-width: 1.5px; }
+
+.gw-catalogo-marca, .gw-catalogo-de {
+    position: absolute;
+    left: 0;
+    width: 256px;
+    margin: 0;
+    padding: 0;
+    white-space: pre;
+    -unity-text-align: middle-center;
+    color: rgb(58, 42, 28);
+}
+
+.gw-catalogo-marca {
+    top: 44px;
+    height: 80px;
+    font-size: 34px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-catalogo-disco {
+    position: absolute;
+    left: 74px;
+    top: 142px;
+    width: 108px;
+    height: 108px;
+    border-radius: 54px;
+    background-color: rgb(22, 17, 13);
+}
+
+.gw-catalogo-rotulo {
+    position: absolute;
+    left: 34px;
+    top: 34px;
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+    background-color: rgb(184, 66, 60);
+}
+
+.gw-catalogo-de {
+    top: 266px;
+    height: 28px;
+    font-size: 24px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+.gw-catalogo-de--estacao { top: 292px; }
+
+/* HTML: o trilho de carvalho com as placas de latão, ft(1024, 64). */
+.gw-trilho {
+    position: absolute;
+    left: 0;
+    width: 1024px;
+    height: 64px;
+    flex-direction: row;
+    justify-content: space-around;
+    background-color: rgb(168, 119, 63);
+}
+.gw-trilho--0 { top: 768px; }
+.gw-trilho--1 { top: 832px; }
+
+.gw-trilho-placa, .gw-cavalete-placa {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    background-color: rgb(212, 168, 74);
+    border-color: rgb(107, 74, 20);
+    color: rgb(58, 36, 16);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-trilho-placa {
+    margin-top: 9px;
+    width: 126px;
+    height: 46px;
+    border-width: 3px;
+    font-size: 40px;
+}
+
+/* HTML: plTx, ft(512, 80). */
+.gw-cavalete-placa {
+    position: absolute;
+    left: 1024px;
+    top: 768px;
+    width: 512px;
+    height: 80px;
+    border-width: 6px;
+    font-size: 56px;
+}

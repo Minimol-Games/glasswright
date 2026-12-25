@@ -809,6 +809,8 @@ namespace Glasswright.App.House
             SyncStatus();
             UpdateMeasure();
             UpdateInstall();
+            TickSpring();
+            UpdateGramophone();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
@@ -898,6 +900,8 @@ namespace Glasswright.App.House
             else if (id == ScreenIds.Install && screen.GetComponent<InstallView>() is { } install)
                 EnterInstall(install, screen.GetComponent<ClientVisitView>());
             else if (id == ScreenIds.Memories && screen.GetComponentInChildren<MemoryWallPaperView>(true) is { } wall) EnterMemories(wall, screen.GetComponent<MemoryWallView>());
+            else if (id == ScreenIds.Gramophone && screen.GetComponent<GramophoneView>() is { } gramophone)
+                EnterGramophone(gramophone, screen.GetComponentInChildren<GramophonePaperView>(true));
         }
 
         /// <summary>A mesa do correio aberta (null fora da tela). HTML: correio n.sub e de.mail[0].</summary>
@@ -1071,6 +1075,7 @@ namespace Glasswright.App.House
             string text;
             if (item.Kind == MailKind.Record)
             {
+                Spring.Wind(); // HTML: o pacote aberto põe o disco novo para tocar (NV.playDisc)
                 var names = Names(_recordNames, item.RecordIds);
                 text = (names.Count > 1 ? Format(_recordMany, string.Join(", ", names)) : Format(_recordOne, names.Count > 0 ? names[0] : ""))
                        + "\n<i>\u201C" + Text(_recordNote) + "\u201D</i>";
@@ -1748,7 +1753,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1767,7 +1772,7 @@ namespace Glasswright.App.House
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept,
-                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill());
+                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;
@@ -1775,7 +1780,8 @@ namespace Glasswright.App.House
             if (Navigation.Screen != null)
             {
                 _controls.Hide();
-                if (AddInstallPill(_pills, key.Item10)) _controls.Show(_pills, pad);
+                if (key.CanChangeRecord) _pills.Add(new HudPill(KeysHour, Text(_pillChangeRecord), null));
+                if (AddInstallPill(_pills, key.Item10) || key.CanChangeRecord) _controls.Show(_pills, pad);
                 return;
             }
             var backTarget = Navigation.BackTarget;
@@ -1939,6 +1945,11 @@ namespace Glasswright.App.House
             if (Navigation.Screen == ScreenIds.Memories)
             {
                 ActOnMemories(h);
+                return;
+            }
+            if (Navigation.Screen == ScreenIds.Gramophone)
+            {
+                ActOnGramophone(h);
                 return;
             }
             // De perto, só a estação vista responde, com a ação dela (HTML: Pf só no hub; A faz o act do ie.zoom).

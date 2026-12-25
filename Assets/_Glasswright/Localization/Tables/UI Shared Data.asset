@@ -5119,6 +5119,210 @@ MonoBehaviour:
     m_Key: order.E09.lesson
     m_Metadata:
       m_Items: []
+  - m_Id: 8087624929411072
+    m_Key: gramophone.playVerb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566784
+    m_Key: gramophone.vacantVerb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566785
+    m_Key: gramophone.notInDemoVerb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566786
+    m_Key: gramophone.needleDown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566787
+    m_Key: gramophone.needleUp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566788
+    m_Key: gramophone.wind
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566789
+    m_Key: gramophone.easelPlaying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566790
+    m_Key: gramophone.easelStopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566791
+    m_Key: gramophone.nowPlaying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566792
+    m_Key: gramophone.tired
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566793
+    m_Key: gramophone.full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566794
+    m_Key: gramophone.vacant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566795
+    m_Key: gramophone.notInDemo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566796
+    m_Key: gramophone.hintNeedle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566797
+    m_Key: gramophone.hintChange
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566798
+    m_Key: gramophone.house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566799
+    m_Key: gramophone.platePlaying
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566800
+    m_Key: gramophone.plateStopped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566801
+    m_Key: gramophone.catalogueOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566802
+    m_Key: gramophone.coming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566803
+    m_Key: gramophone.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566804
+    m_Key: gramophone.pill
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149696
+    m_Key: gramophone.number
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149697
+    m_Key: gramophone.players.oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149698
+    m_Key: gramophone.label.oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149699
+    m_Key: gramophone.players.padaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149700
+    m_Key: gramophone.label.padaria
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149701
+    m_Key: gramophone.players.sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149702
+    m_Key: gramophone.label.sala
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149703
+    m_Key: gramophone.players.biblioteca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149704
+    m_Key: gramophone.label.biblioteca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149705
+    m_Key: gramophone.players.capela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149706
+    m_Key: gramophone.label.capela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149707
+    m_Key: gramophone.players.teatro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149708
+    m_Key: gramophone.label.teatro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149709
+    m_Key: gramophone.players.farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149710
+    m_Key: gramophone.label.farol
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149711
+    m_Key: gramophone.players.cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149712
+    m_Key: gramophone.label.cais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149713
+    m_Key: gramophone.players.coreto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149714
+    m_Key: gramophone.label.coreto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149715
+    m_Key: gramophone.players.ninar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149716
+    m_Key: gramophone.label.ninar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149717
+    m_Key: gramophone.players.polca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149718
+    m_Key: gramophone.label.polca
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149719
+    m_Key: gramophone.players.noite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149720
+    m_Key: gramophone.label.noite
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149721
+    m_Key: gramophone.players.tempestade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149722
+    m_Key: gramophone.label.tempestade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149723
+    m_Key: gramophone.sleeveVacant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149724
+    m_Key: gramophone.sleeveComing
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

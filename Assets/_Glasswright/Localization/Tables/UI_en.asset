@@ -5143,6 +5143,210 @@ MonoBehaviour:
     m_Localized: 'The radial cut: from the inside out.'
     m_Metadata:
       m_Items: []
+  - m_Id: 8087624929411072
+    m_Localized: "Play \u201C{0}\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566784
+    m_Localized: Empty divider
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566785
+    m_Localized: Not in the demo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566786
+    m_Localized: Set down the needle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566787
+    m_Localized: Lift the needle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566788
+    m_Localized: Wind it again
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566789
+    m_Localized: See the record playing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566790
+    m_Localized: See the record on the turntable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566791
+    m_Localized: 'Now playing: <b>{0}</b>.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566792
+    m_Localized: ' <i>The spring is running down.</i>'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566793
+    m_Localized: "This demo\u2019s three records are already in the cabinet. The other nine come in the full game."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566794
+    m_Localized: An empty place.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566795
+    m_Localized: This record comes in the full game.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566796
+    m_Localized: Lower the needle onto the record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566797
+    m_Localized: To change records, choose another sleeve
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566798
+    m_Localized: "the house\u2019s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566799
+    m_Localized: NOW PLAYING
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566800
+    m_Localized: ON THE TURNTABLE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566801
+    m_Localized: Catalogue of
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566802
+    m_Localized: "On its way \xB7 arrives {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566803
+    m_Localized: "{0} of the catalogue\u2019s 12 records in the cabinet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625256566804
+    m_Localized: Change record
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149696
+    m_Localized: "N.\xBA {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149697
+    m_Localized: solo piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149698
+    m_Localized: "Recording Angel \xB7 No. 1041"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149699
+    m_Localized: piano and violin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149700
+    m_Localized: "Recording Angel \xB7 No. 2207 \xB7 amber label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149701
+    m_Localized: flute and piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149702
+    m_Localized: "Recording Angel \xB7 No. 2214 \xB7 green label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149703
+    m_Localized: piano and cello
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149704
+    m_Localized: "Recording Angel \xB7 No. 3052 \xB7 dark blue label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149705
+    m_Localized: harmonium and choir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149706
+    m_Localized: "Recording Angel \xB7 No. 3068 \xB7 white label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149707
+    m_Localized: small orchestra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149708
+    m_Localized: "Recording Angel \xB7 No. 4110 \xB7 ruby label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149709
+    m_Localized: harp and flute
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149710
+    m_Localized: "Recording Angel \xB7 No. 4126 \xB7 sea-blue label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149711
+    m_Localized: mandolin and guitar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149712
+    m_Localized: "Recording Angel \xB7 No. 4133 \xB7 dark amber label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149713
+    m_Localized: brass band
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149714
+    m_Localized: "Recording Angel \xB7 No. 4150 \xB7 crimson label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149715
+    m_Localized: voice and harp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149716
+    m_Localized: "Recording Angel \xB7 No. 2231 \xB7 pink label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149717
+    m_Localized: concertina and violin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149718
+    m_Localized: "Recording Angel \xB7 No. 2240 \xB7 leaf-green label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149719
+    m_Localized: soprano and piano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149720
+    m_Localized: "Recording Angel \xB7 No. 4172 \xB7 violet label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149721
+    m_Localized: pipe organ
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149722
+    m_Localized: "Recording Angel \xB7 No. 5004 \xB7 sea-green label"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149723
+    m_Localized: vacant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8087625269149724
+    m_Localized: on its way
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
