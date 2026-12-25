@@ -3450,7 +3450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828808
-    m_Localized: "<b>Mouse</b> point and click; drag for gestures \xB7 <b>Arrows</b> focus between objects and doors \xB7 <b>Enter</b> A: activate, hold for gestures \xB7 <b>Esc</b> B: back one level \xB7 <b>Q</b>/<b>E</b> LB/RB: rooms visited"
+    m_Localized: "<b>Mouse</b> point and click; drag for gestures \xB7 <b>Arrows</b> focus between objects and doors \xB7 <b>Enter</b> A: activate, hold for gestures \xB7 <b>Esc</b> B: back one level \xB7 <b>Q</b>/<b>E</b> LB/RB: rooms visited \xB7 <b>Y</b> notebook"
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828809
@@ -4269,6 +4269,422 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8041253488721923
     m_Localized: "<b>{0}</b> \xB7 April 1907. The photo is sepia; the memory is in colour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103691796480
+    m_Localized: Close the notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511680
+    m_Localized: Workshop notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511681
+    m_Localized: in the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511682
+    m_Localized: Today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511683
+    m_Localized: Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511684
+    m_Localized: what to do
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511685
+    m_Localized: 'Where: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511686
+    m_Localized: Nothing pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511687
+    m_Localized: List for the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511688
+    m_Localized: Glass for this window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511689
+    m_Localized: "<b>take {0}</b> \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511690
+    m_Localized: "there\u2019s {0} \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511691
+    m_Localized: 'Still to take: {0} of glass. In the tin: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511692
+    m_Localized: ' The Bath gallery buys whatever you make.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511693
+    m_Localized: The missing glass is on the cart, in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511694
+    m_Localized: The missing glass is paid for. The cart brings it early tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511695
+    m_Localized: "There\u2019s glass for everything on the rack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511696
+    m_Localized: on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511697
+    m_Localized: on the cart, in the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511698
+    m_Localized: paid, arrives tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511699
+    m_Localized: Later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511700
+    m_Localized: Nothing pending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511701
+    m_Localized: Turn the calendar page to bring on the next day. Post and deliveries arrive in the morning.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511702
+    m_Localized: Nothing to do?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511703
+    m_Localized: 'Turn the calendar page: post and deliveries arrive in the morning.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511704
+    m_Localized: Purchases on the way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511705
+    m_Localized: Open commissions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511706
+    m_Localized: No purchases on the way.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511707
+    m_Localized: "{0} \xB7 step {1} of 8 \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511708
+    m_Localized: No open commissions. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511709
+    m_Localized: 'The postman comes in the morning: turn the calendar page.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511710
+    m_Localized: Commissions arrive by post.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511711
+    m_Localized: In the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511712
+    m_Localized: " \xB7 {0} pays {1} on delivery."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511713
+    m_Localized: '{0} shilling'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511714
+    m_Localized: '{0} shillings'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511715
+    m_Localized: choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511716
+    m_Localized: do the current step
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511717
+    m_Localized: open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511718
+    m_Localized: close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511719
+    m_Localized: 'Ordered from the Glass Co.: {0}. Mr Tobin brings it early tomorrow.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511720
+    m_Localized: '{0}: still missing {1}. Buy it at the Merrowby Glass Co. (map, front door).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511721
+    m_Localized: '{0}: still missing {1}. Buy it at the Merrowby Glass Co., by the map.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511722
+    m_Localized: '{0}: glass is short and the tin is light. Make a design again from the gallery portfolio, in the workshop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511723
+    m_Localized: '{0}: {1} is short and the tin is light. Make a design again from the gallery portfolio, in the workshop.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511724
+    m_Localized: "Order the glass \xB7 {0} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511725
+    m_Localized: Go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511726
+    m_Localized: Open the Bath portfolio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511727
+    m_Localized: See the calendar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511728
+    m_Localized: See the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511729
+    m_Localized: See the commission board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511730
+    m_Localized: Open the map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511731
+    m_Localized: Go to the workshop table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511732
+    m_Localized: Go to the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511733
+    m_Localized: Go to the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511734
+    m_Localized: "right here \xB7 Mr Tobin brings it early tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511735
+    m_Localized: Merrowby Glass Co., on the map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511736
+    m_Localized: gallery portfolio, in the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511737
+    m_Localized: calendar, in the shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511738
+    m_Localized: post, on the shop table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511739
+    m_Localized: commission board, in the shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511740
+    m_Localized: '{0}, by the map'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511741
+    m_Localized: workshop table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511742
+    m_Localized: crate, in the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511743
+    m_Localized: "Mr Tobin\u2019s cart, in the yard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511744
+    m_Localized: Letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511745
+    m_Localized: Measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511746
+    m_Localized: Glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511747
+    m_Localized: Assembly
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511748
+    m_Localized: Solder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511749
+    m_Localized: Crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511750
+    m_Localized: Cart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511751
+    m_Localized: Delivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511752
+    m_Localized: Plan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511753
+    m_Localized: Read the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511754
+    m_Localized: Assemble the gallery window on the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511755
+    m_Localized: Take the gallery window to the crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511756
+    m_Localized: Send it to Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511757
+    m_Localized: Accept the letter kept on the board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511758
+    m_Localized: Unload the cart in the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511759
+    m_Localized: Order the missing glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511760
+    m_Localized: Buy the missing glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511761
+    m_Localized: Make a window for the Bath gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511762
+    m_Localized: 'Turn the page: the cart brings the glass'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511763
+    m_Localized: on the shop table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511764
+    m_Localized: for the Pembroke Gallery, of Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511765
+    m_Localized: for the Pembroke Gallery, of Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511766
+    m_Localized: for the Pembroke Gallery, of Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511767
+    m_Localized: on the commission board, in the shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511768
+    m_Localized: Mr Tobin is waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511769
+    m_Localized: "{0} shillings \xB7 arrives early tomorrow, no need to go out"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511770
+    m_Localized: at the Merrowby Glass Co., on the map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511771
+    m_Localized: the portfolio is in the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511772
+    m_Localized: on the calendar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511773
+    m_Localized: "Mr Tobin\u2019s cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511774
+    m_Localized: Parcel from Mr Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511775
+    m_Localized: Postman, from London
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511776
+    m_Localized: Postal order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511777
+    m_Localized: "Arrived \xB7 it\u2019s in the yard, still to unload"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511778
+    m_Localized: "Arrived \xB7 open the parcel on the post table"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511779
+    m_Localized: "Arrived \xB7 parcel on the post table"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372160806912
+    m_Localized: '{0} Notebook'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778432
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778433
+    m_Localized: Y
     m_Metadata:
       m_Items: []
   references:

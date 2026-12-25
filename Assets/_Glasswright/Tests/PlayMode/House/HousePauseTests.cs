@@ -98,6 +98,10 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Pause.Press(1);
             Assert.IsFalse(_boot.Pause.Shown);
             Assert.AreSame(_boot.House.Find(RoomIds.Shop).Station("cad"), _boot.Input.Focused, "HTML: St.go(\"caderno\")");
+            Assert.IsTrue(_boot.Notebook.Shown, "o caderno abre de fato");
+            yield return null;
+            yield return null;
+            _boot.Notebook.Close();
             yield return null;
             yield return null;
 

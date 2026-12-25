@@ -3450,7 +3450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828808
-    m_Localized: "<b>Mouse</b> apontar e clicar; arrastar nos gestos \xB7 <b>Setas</b> foco entre objetos e portas \xB7 <b>Enter</b> A: ativar, segurar nos gestos \xB7 <b>Esc</b> B: voltar um n\xEDvel \xB7 <b>Q</b>/<b>E</b> LB/RB: c\xF4modos visitados"
+    m_Localized: "<b>Mouse</b> apontar e clicar; arrastar nos gestos \xB7 <b>Setas</b> foco entre objetos e portas \xB7 <b>Enter</b> A: ativar, segurar nos gestos \xB7 <b>Esc</b> B: voltar um n\xEDvel \xB7 <b>Q</b>/<b>E</b> LB/RB: c\xF4modos visitados \xB7 <b>Y</b> caderno"
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828809
@@ -4269,6 +4269,422 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8041253488721923
     m_Localized: "<b>{0}</b> \xB7 abril de 1907. A foto \xE9 s\xE9pia; a lembran\xE7a tem cor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103691796480
+    m_Localized: Fechar o caderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511680
+    m_Localized: Caderno da oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511681
+    m_Localized: na lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511682
+    m_Localized: Hoje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511683
+    m_Localized: Agora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511684
+    m_Localized: o que fazer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511685
+    m_Localized: 'Onde: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511686
+    m_Localized: Nada pendente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511687
+    m_Localized: Lista para a Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511688
+    m_Localized: Vidro desta janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511689
+    m_Localized: "<b>levar {0}</b> \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511690
+    m_Localized: "h\xE1 {0} \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511691
+    m_Localized: 'Falta levar: {0} de vidro. Na lata: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511692
+    m_Localized: " A galeria de Bath compra o que voc\xEA produzir."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511693
+    m_Localized: "O vidro que faltava est\xE1 na charrete, no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511694
+    m_Localized: "O vidro que faltava est\xE1 pago. A charrete traz amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511695
+    m_Localized: "H\xE1 vidro para tudo na estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511696
+    m_Localized: "h\xE1 na estante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511697
+    m_Localized: "na charrete, no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511698
+    m_Localized: "pago, chega amanh\xE3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511699
+    m_Localized: Depois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511700
+    m_Localized: Nada pendente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511701
+    m_Localized: "Vire a folha no calend\xE1rio para chamar o pr\xF3ximo dia. O correio e as entregas chegam de manh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511702
+    m_Localized: Sem nada para fazer?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511703
+    m_Localized: "Vire a folha do calend\xE1rio: o correio e as entregas chegam de manh\xE3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511704
+    m_Localized: Compras a caminho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511705
+    m_Localized: Encomendas abertas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511706
+    m_Localized: Nenhuma compra a caminho.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511707
+    m_Localized: "{0} \xB7 passo {1} de 8 \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511708
+    m_Localized: Nenhuma encomenda aberta. {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511709
+    m_Localized: "O carteiro passa de manh\xE3: vire a folha do calend\xE1rio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511710
+    m_Localized: "As encomendas chegam pela correspond\xEAncia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511711
+    m_Localized: Na lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511712
+    m_Localized: " \xB7 {0} paga {1} na entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511713
+    m_Localized: '{0} xelim'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511714
+    m_Localized: '{0} xelins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511715
+    m_Localized: escolher
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511716
+    m_Localized: fazer o passo de agora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511717
+    m_Localized: abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511718
+    m_Localized: fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511719
+    m_Localized: "Pedido feito \xE0 Glass Co.: {0}. O Sr. Tobin traz amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511720
+    m_Localized: '{0}: falta {1}. Compre na Merrowby Glass Co. (mapa, porta da rua).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511721
+    m_Localized: '{0}: falta {1}. Compre na Merrowby Glass Co., pelo mapa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511722
+    m_Localized: "{0}: falta vidro e a lata est\xE1 leve. Refa\xE7a um desenho na pasta da galeria, na oficina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511723
+    m_Localized: "{0}: falta {1} e a lata est\xE1 leve. Refa\xE7a um desenho na pasta da galeria, na oficina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511724
+    m_Localized: "Pedir o vidro \xB7 {0} xelins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511725
+    m_Localized: "Ir \xE0 Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511726
+    m_Localized: Abrir a pasta de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511727
+    m_Localized: "Ver o calend\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511728
+    m_Localized: "Ver a correspond\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511729
+    m_Localized: Ver o quadro de encomendas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511730
+    m_Localized: Abrir o mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511731
+    m_Localized: "Ir \xE0 mesa da oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511732
+    m_Localized: "Ir ao p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511733
+    m_Localized: "Ir ao p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511734
+    m_Localized: "daqui mesmo \xB7 o Sr. Tobin traz amanh\xE3 cedo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511735
+    m_Localized: Merrowby Glass Co., pelo mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511736
+    m_Localized: pasta da galeria, na oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511737
+    m_Localized: "calend\xE1rio, na loja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511738
+    m_Localized: "correspond\xEAncia, na mesa da loja"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511739
+    m_Localized: quadro de encomendas, na loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511740
+    m_Localized: '{0}, pelo mapa'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511741
+    m_Localized: mesa da oficina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511742
+    m_Localized: "caixote, no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511743
+    m_Localized: "charrete do Sr. Tobin, no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511744
+    m_Localized: Carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511745
+    m_Localized: Medida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511746
+    m_Localized: Vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511747
+    m_Localized: Montagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511748
+    m_Localized: Solda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511749
+    m_Localized: Caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511750
+    m_Localized: Charrete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511751
+    m_Localized: Entrega
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511752
+    m_Localized: Planta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511753
+    m_Localized: "Ler a correspond\xEAncia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511754
+    m_Localized: Montar o vitral da galeria na mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511755
+    m_Localized: Levar o vitral da galeria ao caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511756
+    m_Localized: Despachar para Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511757
+    m_Localized: Aceitar a carta guardada no quadro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511758
+    m_Localized: "Descarregar a charrete no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511759
+    m_Localized: Pedir o vidro que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511760
+    m_Localized: Comprar o vidro que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511761
+    m_Localized: Fazer um vitral para a galeria de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511762
+    m_Localized: 'Virar a folha: a charrete traz o vidro'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511763
+    m_Localized: na mesa da loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511764
+    m_Localized: para a Galeria Pembroke, de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511765
+    m_Localized: para a Galeria Pembroke, de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511766
+    m_Localized: para a Galeria Pembroke, de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511767
+    m_Localized: no quadro de encomendas, na loja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511768
+    m_Localized: o Sr. Tobin espera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511769
+    m_Localized: "{0} xelins \xB7 chega amanh\xE3 cedo, sem sair de casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511770
+    m_Localized: na Merrowby Glass Co., pelo mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511771
+    m_Localized: "a pasta est\xE1 na oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511772
+    m_Localized: "no calend\xE1rio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511773
+    m_Localized: Charrete do Sr. Tobin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511774
+    m_Localized: Pacote do Sr. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511775
+    m_Localized: Carteiro, de Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511776
+    m_Localized: Vale postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511777
+    m_Localized: "Chegou \xB7 est\xE1 no p\xE1tio, falta descarregar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511778
+    m_Localized: "Chegou \xB7 abra o pacote na mesa do correio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511779
+    m_Localized: "Chegou \xB7 pacote na mesa do correio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372160806912
+    m_Localized: '{0} Caderno'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778432
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778433
+    m_Localized: Y
     m_Metadata:
       m_Items: []
   references:

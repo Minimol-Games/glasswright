@@ -3450,7 +3450,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828808
-    m_Localized: "<b>Rat\xF3n</b> apuntar y hacer clic; arrastrar en los gestos \xB7 <b>Flechas</b> foco entre objetos y puertas \xB7 <b>Enter</b> A: activar, mantener en los gestos \xB7 <b>Esc</b> B: volver un nivel \xB7 <b>Q</b>/<b>E</b> LB/RB: estancias visitadas"
+    m_Localized: "<b>Rat\xF3n</b> apuntar y hacer clic; arrastrar en los gestos \xB7 <b>Flechas</b> foco entre objetos y puertas \xB7 <b>Enter</b> A: activar, mantener en los gestos \xB7 <b>Esc</b> B: volver un nivel \xB7 <b>Q</b>/<b>E</b> LB/RB: estancias visitadas \xB7 <b>Y</b> cuaderno"
     m_Metadata:
       m_Items: []
   - m_Id: 7677841562828809
@@ -4267,6 +4267,422 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8041253488721923
     m_Localized: "<b>{0}</b> \xB7 abril de 1907. La foto es sepia; el recuerdo tiene color."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103691796480
+    m_Localized: Cerrar el cuaderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511680
+    m_Localized: Cuaderno del taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511681
+    m_Localized: en la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511682
+    m_Localized: Hoy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511683
+    m_Localized: Ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511684
+    m_Localized: "qu\xE9 hacer"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511685
+    m_Localized: "D\xF3nde: {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511686
+    m_Localized: Nada pendiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511687
+    m_Localized: Lista para la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511688
+    m_Localized: Vidrio de esta ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511689
+    m_Localized: "<b>llevar {0}</b> \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511690
+    m_Localized: "hay {0} \xB7 "
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511691
+    m_Localized: 'Falta llevar: {0} de vidrio. En la lata: {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511692
+    m_Localized: " La galer\xEDa de Bath compra lo que hagas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511693
+    m_Localized: "El vidrio que faltaba est\xE1 en el carro, en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511694
+    m_Localized: "El vidrio que faltaba est\xE1 pagado. El carro lo trae ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511695
+    m_Localized: Hay vidrio para todo en el estante.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511696
+    m_Localized: hay en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511697
+    m_Localized: en el carro, en el patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511698
+    m_Localized: "pagado, llega ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511699
+    m_Localized: "Despu\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511700
+    m_Localized: Nada pendiente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511701
+    m_Localized: "Pasa la hoja del calendario para llamar al d\xEDa siguiente. El correo y las entregas llegan por la ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511702
+    m_Localized: "\xBFNada que hacer?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511703
+    m_Localized: "Pasa la hoja del calendario: el correo y las entregas llegan por la ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511704
+    m_Localized: Compras en camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511705
+    m_Localized: Encargos abiertos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511706
+    m_Localized: Ninguna compra en camino.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511707
+    m_Localized: "{0} \xB7 paso {1} de 8 \xB7 {2}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511708
+    m_Localized: "Ning\xFAn encargo abierto. {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511709
+    m_Localized: "El cartero pasa por la ma\xF1ana: pasa la hoja del calendario."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511710
+    m_Localized: Los encargos llegan por correo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511711
+    m_Localized: En la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511712
+    m_Localized: " \xB7 {0} paga {1} a la entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511713
+    m_Localized: "{0} chel\xEDn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511714
+    m_Localized: '{0} chelines'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511715
+    m_Localized: elegir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511716
+    m_Localized: hacer el paso de ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511717
+    m_Localized: abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511718
+    m_Localized: cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511719
+    m_Localized: "Pedido hecho a la Glass Co.: {0}. El se\xF1or Tobin lo trae ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511720
+    m_Localized: "{0}: falta {1}. C\xF3mpralo en la Merrowby Glass Co. (mapa, puerta de la calle)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511721
+    m_Localized: "{0}: falta {1}. C\xF3mpralo en la Merrowby Glass Co., por el mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511722
+    m_Localized: "{0}: falta vidrio y la lata est\xE1 liviana. Rehaz un dise\xF1o de la carpeta de la galer\xEDa, en el taller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511723
+    m_Localized: "{0}: falta {1} y la lata est\xE1 liviana. Rehaz un dise\xF1o de la carpeta de la galer\xEDa, en el taller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511724
+    m_Localized: "Pedir el vidrio \xB7 {0} chelines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511725
+    m_Localized: Ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511726
+    m_Localized: Abrir la carpeta de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511727
+    m_Localized: Ver el calendario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511728
+    m_Localized: Ver la correspondencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511729
+    m_Localized: Ver el tablero de encargos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511730
+    m_Localized: Abrir el mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511731
+    m_Localized: Ir a la mesa del taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511732
+    m_Localized: Ir al patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511733
+    m_Localized: Ir al patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511734
+    m_Localized: "desde aqu\xED mismo \xB7 el se\xF1or Tobin lo trae ma\xF1ana temprano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511735
+    m_Localized: Merrowby Glass Co., en el mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511736
+    m_Localized: "carpeta de la galer\xEDa, en el taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511737
+    m_Localized: calendario, en la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511738
+    m_Localized: correspondencia, en la mesa de la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511739
+    m_Localized: tablero de encargos, en la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511740
+    m_Localized: '{0}, por el mapa'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511741
+    m_Localized: mesa del taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511742
+    m_Localized: "caj\xF3n, en el patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511743
+    m_Localized: "carro del se\xF1or Tobin, en el patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511744
+    m_Localized: Carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511745
+    m_Localized: Medida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511746
+    m_Localized: Vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511747
+    m_Localized: Montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511748
+    m_Localized: Soldadura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511749
+    m_Localized: "Caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511750
+    m_Localized: Carro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511751
+    m_Localized: Entrega
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511752
+    m_Localized: Plano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511753
+    m_Localized: Leer la correspondencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511754
+    m_Localized: "Montar el vitral de la galer\xEDa en la mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511755
+    m_Localized: "Llevar el vitral de la galer\xEDa al caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511756
+    m_Localized: Despachar a Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511757
+    m_Localized: Aceptar la carta guardada en el tablero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511758
+    m_Localized: Descargar el carro en el patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511759
+    m_Localized: Pedir el vidrio que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511760
+    m_Localized: Comprar el vidrio que falta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511761
+    m_Localized: "Hacer un vitral para la galer\xEDa de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511762
+    m_Localized: 'Pasar la hoja: el carro trae el vidrio'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511763
+    m_Localized: en la mesa de la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511764
+    m_Localized: "para la Galer\xEDa Pembroke, de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511765
+    m_Localized: "para la Galer\xEDa Pembroke, de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511766
+    m_Localized: "para la Galer\xEDa Pembroke, de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511767
+    m_Localized: en el tablero de encargos, en la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511768
+    m_Localized: "el se\xF1or Tobin espera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511769
+    m_Localized: "{0} chelines \xB7 llega ma\xF1ana temprano, sin salir de casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511770
+    m_Localized: en la Merrowby Glass Co., en el mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511771
+    m_Localized: "la carpeta est\xE1 en el taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511772
+    m_Localized: en el calendario
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511773
+    m_Localized: "Carro del se\xF1or Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511774
+    m_Localized: "Paquete del se\xF1or Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511775
+    m_Localized: Cartero, desde Londres
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511776
+    m_Localized: Giro postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511777
+    m_Localized: "Lleg\xF3 \xB7 est\xE1 en el patio, falta descargar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511778
+    m_Localized: "Lleg\xF3 \xB7 abre el paquete en la mesa del correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511779
+    m_Localized: "Lleg\xF3 \xB7 paquete en la mesa del correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372160806912
+    m_Localized: '{0} Cuaderno'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778432
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778433
+    m_Localized: Y
     m_Metadata:
       m_Items: []
   references:

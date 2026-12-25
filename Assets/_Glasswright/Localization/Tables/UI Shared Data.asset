@@ -4247,6 +4247,422 @@ MonoBehaviour:
     m_Key: memories.fromMap
     m_Metadata:
       m_Items: []
+  - m_Id: 8052103691796480
+    m_Key: notebook.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511680
+    m_Key: notebook.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511681
+    m_Key: notebook.inTheTin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511682
+    m_Key: notebook.today
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511683
+    m_Key: notebook.now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511684
+    m_Key: notebook.tabToday
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511685
+    m_Key: notebook.where
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511686
+    m_Key: notebook.nothingPending
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511687
+    m_Key: notebook.shoppingList
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511688
+    m_Key: notebook.thisWindow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511689
+    m_Key: notebook.take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511690
+    m_Key: notebook.have
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511691
+    m_Key: notebook.stillToTake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511692
+    m_Key: notebook.galleryBuys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511693
+    m_Key: notebook.cargoNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511694
+    m_Key: notebook.paidNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511695
+    m_Key: notebook.allThere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511696
+    m_Key: notebook.rowInStock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511697
+    m_Key: notebook.rowCargo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511698
+    m_Key: notebook.rowPaid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511699
+    m_Key: notebook.later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511700
+    m_Key: notebook.freeTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511701
+    m_Key: notebook.freeText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511702
+    m_Key: notebook.idleTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511703
+    m_Key: notebook.idleText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511704
+    m_Key: notebook.onTheWay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511705
+    m_Key: notebook.openOrders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511706
+    m_Key: notebook.nothingOnTheWay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511707
+    m_Key: notebook.orderLine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511708
+    m_Key: notebook.noOpenOrders
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511709
+    m_Key: notebook.postmanComes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511710
+    m_Key: notebook.ordersByPost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511711
+    m_Key: notebook.tinTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511712
+    m_Key: notebook.paysOnDelivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511713
+    m_Key: notebook.oneShilling
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511714
+    m_Key: notebook.shillings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511715
+    m_Key: notebook.choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511716
+    m_Key: notebook.doTheStep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511717
+    m_Key: notebook.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511718
+    m_Key: notebook.closeHint
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511719
+    m_Key: notebook.ordered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511720
+    m_Key: notebook.buyFromBoard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511721
+    m_Key: notebook.buyActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511722
+    m_Key: notebook.earnFromBoard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511723
+    m_Key: notebook.earnActive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511724
+    m_Key: notebook.place.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511725
+    m_Key: notebook.place.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511726
+    m_Key: notebook.place.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511727
+    m_Key: notebook.place.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511728
+    m_Key: notebook.place.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511729
+    m_Key: notebook.place.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511730
+    m_Key: notebook.place.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511731
+    m_Key: notebook.place.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511732
+    m_Key: notebook.place.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511733
+    m_Key: notebook.place.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511734
+    m_Key: notebook.where.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511735
+    m_Key: notebook.where.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511736
+    m_Key: notebook.where.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511737
+    m_Key: notebook.where.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511738
+    m_Key: notebook.where.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511739
+    m_Key: notebook.where.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511740
+    m_Key: notebook.where.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511741
+    m_Key: notebook.where.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511742
+    m_Key: notebook.where.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511743
+    m_Key: notebook.where.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511744
+    m_Key: notebook.step.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511745
+    m_Key: notebook.step.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511746
+    m_Key: notebook.step.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511747
+    m_Key: notebook.step.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511748
+    m_Key: notebook.step.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511749
+    m_Key: notebook.step.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511750
+    m_Key: notebook.step.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511751
+    m_Key: notebook.step.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511752
+    m_Key: notebook.step.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511753
+    m_Key: notebook.later.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511754
+    m_Key: notebook.later.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511755
+    m_Key: notebook.later.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511756
+    m_Key: notebook.later.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511757
+    m_Key: notebook.later.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511758
+    m_Key: notebook.later.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511759
+    m_Key: notebook.later.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511760
+    m_Key: notebook.later.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511761
+    m_Key: notebook.later.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511762
+    m_Key: notebook.later.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511763
+    m_Key: notebook.later.where.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511764
+    m_Key: notebook.later.where.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511765
+    m_Key: notebook.later.where.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511766
+    m_Key: notebook.later.where.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511767
+    m_Key: notebook.later.where.5
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511768
+    m_Key: notebook.later.where.6
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511769
+    m_Key: notebook.later.where.7
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511770
+    m_Key: notebook.later.where.8
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511771
+    m_Key: notebook.later.where.9
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511772
+    m_Key: notebook.later.where.10
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511773
+    m_Key: notebook.via.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511774
+    m_Key: notebook.via.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511775
+    m_Key: notebook.via.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511776
+    m_Key: notebook.via.4
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511777
+    m_Key: notebook.arrived.1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511778
+    m_Key: notebook.arrived.2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052103901511779
+    m_Key: notebook.arrived.3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372160806912
+    m_Key: 7f43e738
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778432
+    m_Key: glyph.y.keyboard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8052372181778433
+    m_Key: glyph.y.pad
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
