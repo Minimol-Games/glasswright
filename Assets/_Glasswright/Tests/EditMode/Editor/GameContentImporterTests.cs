@@ -95,6 +95,7 @@ namespace Glasswright.Editor.Tests
         [Test]
         public void ShopItems_RecordsAndTools_MatchTheHtml()
         {
+            CollectionAssert.AreEqual(Html.Records, _asset.Records);
             foreach (var d in HtmlData.House["DISCOS"]!)
             {
                 var id = d.Value<string>("id");

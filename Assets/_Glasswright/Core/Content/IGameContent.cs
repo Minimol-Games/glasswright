@@ -66,6 +66,9 @@ namespace Glasswright.Core.Content
         /// <summary>Cômodo do cliente da encomenda (M2.comodo: cozinha, capela…), que decide o tipo de sujeira (D03).</summary>
         string OrderRoom(string orderId);
 
+        /// <summary>Os discos na ordem do catálogo: o da casa e os N.º 1 a 12 (NV.DISCOS).</summary>
+        IReadOnlyList<string> Records { get; }
+
         /// <summary>O disco está à venda na demo (NV.DISCOS: com preço e demo diferente de false).</summary>
         bool RecordForSale(string recordId);
 

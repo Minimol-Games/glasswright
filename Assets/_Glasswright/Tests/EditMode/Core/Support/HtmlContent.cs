@@ -119,6 +119,8 @@ namespace Glasswright.Core.Tests.Support
                 v["silhueta"]!.Select(p => (p[0]!.Value<double>(), p[1]!.Value<double>())));
         }
 
+        public IReadOnlyList<string> Records => HtmlData.House["DISCOS"]!.Select(d => d.Value<string>("id")).ToList();
+
         public bool RecordForSale(string recordId) =>
             HtmlData.House["DISCOS"]!.Any(d => d.Value<string>("id") == recordId && (d.Value<int?>("preco") ?? 0) > 0 && d["demo"]?.Value<bool>() != false);
 
