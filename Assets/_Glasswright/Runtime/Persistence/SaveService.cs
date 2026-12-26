@@ -38,6 +38,29 @@ namespace Glasswright.Persistence
             return _serializer.Deserialize(await _store.Read(_slot));
         }
 
+        /// <summary>
+        /// Copia o save que não abriu para o primeiro espaço livre "{espaço}-unreadable-N", para o jogo novo não o apagar.
+        /// Falso se nem a cópia deu certo.
+        /// </summary>
+        public async Task<bool> TrySetAside()
+        {
+            try
+            {
+                var data = await _store.Read(_slot);
+                for (var n = 1; ; n++)
+                {
+                    var copy = _slot + "-unreadable-" + n;
+                    if (await _store.Exists(copy)) continue;
+                    await _store.Write(copy, data);
+                    return true;
+                }
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
         public Task Delete() => _store.Delete(_slot);
     }
 }

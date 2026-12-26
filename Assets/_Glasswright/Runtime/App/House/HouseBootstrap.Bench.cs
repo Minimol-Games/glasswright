@@ -134,7 +134,7 @@ namespace Glasswright.App.House
             if (Bench != null)
             {
                 Bench.OrderFinished -= OnBenchOrderFinished;
-                BenchOpeningFlow.Keep(State, BenchOrder, Bench.SaveTable()); // HTML: sair → b1
+                KeepTable(); // HTML: sair → b1
             }
             if (_benchBack != null)
             {

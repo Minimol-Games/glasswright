@@ -6065,6 +6065,10 @@ MonoBehaviour:
     m_Localized: "anotado en el libro del se\xF1or Hale"
     m_Metadata:
       m_Items: []
+  - m_Id: 8691632257794048
+    m_Localized: "El taller de Ada, bajo las s\xE1banas. Una carta espera en la <b>correspondencia</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

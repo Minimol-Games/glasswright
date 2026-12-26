@@ -6043,6 +6043,10 @@ MonoBehaviour:
     m_Key: notebook.rowInTheBook
     m_Metadata:
       m_Items: []
+  - m_Id: 8691632257794048
+    m_Key: day.arrival
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

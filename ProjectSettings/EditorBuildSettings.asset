@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/_Glasswright/Scenes/Boot.unity
+    guid: 3825b9fc69ec4744e98d04fd6bcd9fd6
   - enabled: 1
     path: Assets/_Glasswright/Scenes/House.unity
     guid: c66f033fa16b7e24c9d1a37a45a0d2f8

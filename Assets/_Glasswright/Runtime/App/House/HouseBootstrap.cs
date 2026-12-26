@@ -631,7 +631,7 @@ namespace Glasswright.App.House
 
         private void Awake()
         {
-            State = new GameState();
+            State = TakeSavedState();
             StartAchievements();
             Navigation = new RoomNavigation(State);
             Owner = new InputOwner();
@@ -661,6 +661,7 @@ namespace Glasswright.App.House
 
         private void OnDestroy()
         {
+            DisposeSave();
             DisposeInstall();
             DisposeMemories();
             if (_status != null)
@@ -801,6 +802,7 @@ namespace Glasswright.App.House
         private void Update()
         {
             Achievements.Check();
+            UpdateSave();
             if (BenchOpen)
             {
                 UpdateBench();
@@ -1441,9 +1443,11 @@ namespace Glasswright.App.House
             DayFlow.TurnDay(State, _content);
             _dayLayer ??= Owner.Open(InputLayer.Day);
             var date = CalendarRules.DateOfDay(State.Day);
-            var tap = Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard) + " " + Text(_dayCardTap) + " \u25BE";
-            _dayCard.Show(date.Day.ToString(), LongDate(State.Day), DayCardLine(before), tap, OnDayCardClosed);
+            _dayCard.Show(date.Day.ToString(), LongDate(State.Day), DayCardLine(before), DayCardTapText(), OnDayCardClosed);
         }
+
+        private string DayCardTapText() =>
+            Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard) + " " + Text(_dayCardTap) + " \u25BE";
 
         private void OnDayCardClosed()
         {

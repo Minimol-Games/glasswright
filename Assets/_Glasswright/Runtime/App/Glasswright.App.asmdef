@@ -13,6 +13,7 @@
         "Glasswright.Platform",
         "Unity.PlatformToolkit",
         "Unity.Localization",
+        "Unity.ResourceManager",
         "Unity.InputSystem",
         "MoreMountains.Tools",
         "DOTween.Modules"
