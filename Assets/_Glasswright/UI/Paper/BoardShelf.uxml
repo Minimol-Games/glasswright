@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Notebook.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/GlassCo.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/BoardShelf.uss" />
+    <ui:VisualElement name="pran-tela" class="gw-pran gw-pran--oculto">
+        <ui:VisualElement name="pran-palco" class="gw-cad__palco">
+            <ui:VisualElement class="gw-cad__topo">
+                <ui:Button name="pran-fechar" class="gw-cad__fechar" focusable="false">
+                    <ui:Label name="pran-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    <ui:Label name="pran-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="gw-cad__marca" picking-mode="Ignore">
+                    <ui:Label name="pran-titulo" class="gw-cad__titulo" picking-mode="Ignore" />
+                    <ui:Label name="pran-sub" class="gw-cad__data" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-cad__lata" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-cad__lata-linha" picking-mode="Ignore">
+                        <ui:Label name="pran-moedas" class="gw-cad__moedas" picking-mode="Ignore" />
+                        <ui:Label name="pran-unidade" class="gw-cad__unidade" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="pran-na-lata" class="gw-cad__na-lata" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="pran-fila" class="gw-pran__fila" />
+            <ui:VisualElement class="gw-pran__ficha">
+                <ui:Label name="pran-cab" class="gw-pran__texto gw-pran__cab" picking-mode="Ignore" />
+                <ui:Label name="pran-nome" class="gw-pran__texto gw-pran__titulo" picking-mode="Ignore" />
+                <ui:Label name="pran-lugar" class="gw-pran__texto gw-pran__lugar" picking-mode="Ignore" />
+                <ui:Label name="pran-texto" class="gw-pran__texto gw-pran__corpo" picking-mode="Ignore" />
+                <ui:Label name="pran-pequeno" class="gw-pran__texto gw-pran__corpo gw-pran__corpo--pequeno" picking-mode="Ignore" />
+                <ui:VisualElement name="pran-fatos" class="gw-pran__fatos" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-pran__botoes" picking-mode="Ignore">
+                    <ui:Button name="pran-levar" class="gw-pran__botao" focusable="false">
+                        <ui:Label name="pran-levar-texto" class="gw-pran__texto gw-pran__botao-texto" picking-mode="Ignore" />
+                        <ui:Label name="pran-levar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="pran-desfazer" class="gw-pran__botao gw-pran__botao--claro" focusable="false">
+                        <ui:Label name="pran-desfazer-texto" class="gw-pran__texto gw-pran__botao-texto gw-pran__botao-texto--tinta" picking-mode="Ignore" />
+                        <ui:Label name="pran-desfazer-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+                <ui:Label name="pran-aviso" class="gw-pran__texto gw-pran__aviso" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="pran-dica" class="gw-loja__dica" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

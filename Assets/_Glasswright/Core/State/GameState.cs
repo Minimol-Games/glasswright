@@ -238,6 +238,12 @@ namespace Glasswright.Core.State
         /// <summary>Pranchas esperando na estante (de.prs).</summary>
         public List<GalleryBoard> BoardRack { get; } = new List<GalleryBoard>();
 
+        /// <summary>
+        /// A mesa de cada prancha da galeria, pela chave dela (HTML: flags.f4.mesas e f.s.livreMesa). A prancha volta da estante
+        /// com o que já foi montado.
+        /// </summary>
+        public Dictionary<string, BenchOrderRecord> GalleryTables { get; } = new Dictionary<string, BenchOrderRecord>();
+
         /// <summary>Vendas a Bath por vitral|corte|peças → dia (f.s.galJa).</summary>
         public Dictionary<string, int> GallerySold { get; } = new Dictionary<string, int>();
 

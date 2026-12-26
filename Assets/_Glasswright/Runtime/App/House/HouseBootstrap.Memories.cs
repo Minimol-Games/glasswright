@@ -236,22 +236,25 @@ namespace Glasswright.App.House
         private RenderTexture PhotoArt(string orderId)
         {
             if (_sepiaPhoto == null) return null;
-            return ArtOf(orderId, _photoArt, _sepiaPhoto);
+            return ArtOf(_content.OrderStainedGlass(orderId), _photoArt, _sepiaPhoto);
         }
 
         // E07 · a miniatura do vitral entregue no caderno, nas cores dele (HTML: SCR.cad mini, pintaMini).
-        private RenderTexture WindowPicture(string orderId) => ArtOf(orderId, _pictureArt, null);
+        private RenderTexture WindowPicture(string orderId) => GlassPicture(_content.OrderStainedGlass(orderId));
 
-        private RenderTexture ArtOf(string orderId, Dictionary<string, RenderTexture> made, Material filter)
+        // E06 · a de uma prancha da estante, com ou sem encomenda (HTML: SCR.pran pinta).
+        private RenderTexture GlassPicture(string stainedGlass) => ArtOf(stainedGlass, _pictureArt, null);
+
+        private RenderTexture ArtOf(string stainedGlass, Dictionary<string, RenderTexture> made, Material filter)
         {
-            if (made.TryGetValue(orderId, out var done)) return done;
+            if (made.TryGetValue(stainedGlass, out var done)) return done;
             if (_windowArtStyle == null) return null;
-            var glass = OrderGlass(orderId);
+            var glass = _stainedGlassCatalog.Get(stainedGlass.ToUpperInvariant());
             _installArtRenderer ??= new WindowArtRenderer(_windowArtStyle);
             var art = _installArtRenderer.Render(glass, PhotoArtSide / math.max(glass.Width, glass.Height), true);
             var photo = new RenderTexture(art.width, art.height, GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None)
             {
-                name = (filter != null ? "MemoryPhoto_" : "WindowPicture_") + orderId,
+                name = (filter != null ? "MemoryPhoto_" : "WindowPicture_") + stainedGlass,
                 useMipMap = true,
                 autoGenerateMips = false,
                 filterMode = FilterMode.Trilinear,
@@ -262,7 +265,7 @@ namespace Glasswright.App.House
             photo.GenerateMips();
             art.Release();
             Destroy(art);
-            made[orderId] = photo;
+            made[stainedGlass] = photo;
             return photo;
         }
 

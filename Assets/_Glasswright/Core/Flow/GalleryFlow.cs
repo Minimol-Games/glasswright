@@ -174,6 +174,7 @@ namespace Glasswright.Core.Flow
             if (index < 0 || index >= s.BoardRack.Count) return false;
             var board = s.BoardRack[index];
             s.BoardRack.RemoveAt(index);
+            s.GalleryTables.Remove(board.Key); // HTML: __gw103.tirar
             if (board.Debited && s.GlassMode == GlassMode.On && s.Glass != null)
                 foreach (var f in board.Need.Families)
                     s.Glass.Stock.Set(f, GlassRules.RoundTenth(s.Glass.Stock.Get(f) + board.Need.Get(f)));
@@ -199,7 +200,7 @@ namespace Glasswright.Core.Flow
         }
 
         /// <summary>O que falta de vidro para a prancha. HTML: NV.galFaltaDe.</summary>
-        private static GlassAmounts Shortfall(GameState s, GlassAmounts need)
+        public static GlassAmounts Shortfall(GameState s, GlassAmounts need)
         {
             var missing = new GlassAmounts();
             if (s.GlassMode != GlassMode.On) return missing;

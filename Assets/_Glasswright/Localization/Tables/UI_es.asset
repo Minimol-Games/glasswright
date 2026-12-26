@@ -6829,6 +6829,214 @@ MonoBehaviour:
     m_Localized: Volver
     m_Metadata:
       m_Items: []
+  - m_Id: 8725048101601280
+    m_Localized: Volver al taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808896
+    m_Localized: Estante de tableros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808897
+    m_Localized: "lo que est\xE1 en marcha en el taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808898
+    m_Localized: en la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808899
+    m_Localized: Encargo de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808900
+    m_Localized: "Para la galer\xEDa de Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808901
+    m_Localized: Piezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808902
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808903
+    m_Localized: Paga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808904
+    m_Localized: '{0} a la entrega'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808905
+    m_Localized: Bath paga {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808906
+    m_Localized: "Copia \xB7 Bath paga {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808907
+    m_Localized: Ahora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808908
+    m_Localized: Llevar a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808909
+    m_Localized: Ir a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808910
+    m_Localized: Deshacer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808911
+    m_Localized: Conservar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808912
+    m_Localized: "\xBFDeshacer este tablero? Las piezas vuelven a la carpeta y el vidrio vuelve al estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808913
+    m_Localized: Tablero nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808914
+    m_Localized: "de la carpeta de la Galer\xEDa Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808915
+    m_Localized: "Galer\xEDa Pembroke \xB7 Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808916
+    m_Localized: Un tablero nuevo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808917
+    m_Localized: "Elige un dise\xF1o que ya montaste, el tama\xF1o de la ventana y el corte. La se\xF1ora Pembroke compra el vitral terminado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808918
+    m_Localized: "El vidrio sale de tu estante. Lo que falte se puede pedir desde ah\xED mismo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808919
+    m_Localized: Abrir la carpeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808920
+    m_Localized: "La carpeta se abre despu\xE9s de la primera entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808921
+    m_Localized: "Una carpeta de dise\xF1os, con etiqueta de Bath. La cinta sigue atada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808922
+    m_Localized: "La mesa est\xE1 ocupada con la ventana de {0}. Ll\xE9vala primero al caj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808923
+    m_Localized: "El panel terminado todav\xEDa ocupa la mesa. Ll\xE9valo al caj\xF3n, en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808924
+    m_Localized: "A este tablero todav\xEDa le falta vidrio: {0}. Llega en el carro del se\xF1or Tobin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808925
+    m_Localized: tablero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808926
+    m_Localized: llevar a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808927
+    m_Localized: volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808928
+    m_Localized: Falta medir la ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808929
+    m_Localized: En la mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808930
+    m_Localized: "Montado \xB7 sigue al caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808931
+    m_Localized: "Listo \xB7 ll\xE9valo al caj\xF3n, en el patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808932
+    m_Localized: "En el caj\xF3n, en el patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197504
+    m_Localized: En el estante, esperando la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197505
+    m_Localized: "En el estante \xB7 el vidrio ya lleg\xF3"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197506
+    m_Localized: "Esperando el vidrio \xB7 llega en el carro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197507
+    m_Localized: Falta vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197508
+    m_Localized: Montante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197509
+    m_Localized: Media ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197510
+    m_Localized: Ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197511
+    m_Localized: Ventana ancha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197512
+    m_Localized: Ventana grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197513
+    m_Localized: Vitral de iglesia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197514
+    m_Localized: "Cl\xE1sico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197515
+    m_Localized: Por el plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197516
+    m_Localized: Estructura primero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197517
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
