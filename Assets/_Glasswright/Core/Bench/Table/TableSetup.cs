@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Glasswright.Core.State;
 using Unity.Mathematics;
 
 namespace Glasswright.Core.Bench.Table
@@ -36,6 +37,9 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>A sementeMesa de uma encomenda com a semente <paramref name="seed"/> (HTML: aceitar).</summary>
         public static uint TableSeedFor(uint seed) => seed ^ 1540483477u;
+
+        /// <summary>D04 · a mesa guardada no meio, para retomar; null abre do começo (HTML: salvo).</summary>
+        public BenchTableSave Saved { get; set; }
 
         /// <summary>Peças chegam giradas (HTML: mesa.rotacao "ligada").</summary>
         public bool Rotation { get; set; } = true;

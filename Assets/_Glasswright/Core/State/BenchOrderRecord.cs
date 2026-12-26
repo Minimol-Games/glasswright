@@ -35,5 +35,8 @@ namespace Glasswright.Core.State
 
         /// <summary>D02 · os moldes já foram cortados: a mesa de corte não abre de novo (HTML: cortado).</summary>
         public bool CutDone { get; set; }
+
+        /// <summary>D04 · a mesa guardada no meio; null antes de abrir, ao recomeçar e com o vitral montado (HTML: mesa).</summary>
+        public BenchTableSave Table { get; set; }
     }
 }

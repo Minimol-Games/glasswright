@@ -127,11 +127,15 @@ namespace Glasswright.App.House
 
         /// <summary>
         /// Levanta da mesa sem acabar: a cena da bancada sai, a casa volta na oficina com a câmera e o HUD (HTML:
-        /// GW.closeBench(!1)). O que a mesa guardou no registro da encomenda fica no estado.
+        /// GW.closeBench(!1)). A mesa fica guardada no registro da encomenda, para voltar ao mesmo ponto.
         /// </summary>
         internal async void CloseBench()
         {
-            if (Bench != null) Bench.OrderFinished -= OnBenchOrderFinished;
+            if (Bench != null)
+            {
+                Bench.OrderFinished -= OnBenchOrderFinished;
+                BenchOpeningFlow.Keep(State, BenchOrder, Bench.SaveTable()); // HTML: sair → b1
+            }
             if (_benchBack != null)
             {
                 _benchBack.Clicked -= OnBenchBackClicked;
