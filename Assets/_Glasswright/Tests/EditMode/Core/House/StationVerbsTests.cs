@@ -1,3 +1,4 @@
+using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
@@ -53,6 +54,22 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(StationVerb.BuildTheWindow, For(s, RoomIds.Workshop, "mesa"));
             s.ActiveBoard.Stage = BoardStage.Card;
             Assert.AreEqual(StationVerb.BuildTheGalleryWindow, For(s, RoomIds.Workshop, "mesa"));
+        }
+
+        [Test]
+        public void For_YardWithTheGalleryPanel_PacksAndSendsToBath()
+        {
+            // HTML: NV.galVerbo
+            var s = new GameState { ActiveBoard = new GalleryBoard(), CurrentOrder = "E01", Panels = PanelsLocation.Yard };
+            Assert.AreEqual(StationVerb.PackEverything, For(s, RoomIds.Yard, "caixote"), "prancha por montar não ocupa o caixote");
+            s.ActiveBoard.Stage = BoardStage.Built;
+            Assert.AreEqual(StationVerb.PackForBath, For(s, RoomIds.Yard, "caixote"));
+            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "carroca"));
+            s.ActiveBoard.Stage = BoardStage.Crate;
+            Assert.AreEqual(StationVerb.SeeTheCrate, For(s, RoomIds.Yard, "caixote"));
+            Assert.AreEqual(StationVerb.SendToBath, For(s, RoomIds.Yard, "carroca"));
+            s.Glass = new GlassState { Cargo = new GlassAmounts().Set("az", 0.2) };
+            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "carroca"), "primeiro o vidro");
         }
 
         [Test]

@@ -1,5 +1,6 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using NUnit.Framework;
@@ -125,6 +126,84 @@ namespace Glasswright.PlayMode.Tests.House
             banner.Press();
             yield return null;
             Assert.AreEqual(3, s.Day, "HTML: NV.goHomeNextDay → NV.newDay");
+        }
+
+        [UnityTest]
+        public IEnumerator GalleryPanel_IsPacked_AndSentToBath_AndTheDayTurns()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = null;
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Cut = "classico", Size = 48, Pieces = 48, Value = 55, Stage = BoardStage.Built };
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            yield return null;
+            var yard = _boot.House.Find(RoomIds.Yard);
+            Assert.AreEqual("Embalar para Bath", yard.Station("caixote").Verb.GetLocalizedString());
+            yard.Station("caixote").Activate();
+            yield return null;
+            yield return null;
+            Assert.AreEqual(BoardStage.Crate, s.ActiveBoard.Stage, "HTML: NV.galCaixoteFim");
+            Assert.AreEqual("Tampa pregada. Na etiqueta: Pembroke, Bath.", Caption);
+            Assert.AreEqual("Ver o caixote", yard.Station("caixote").Verb.GetLocalizedString());
+            Assert.AreEqual("Despachar para Bath", yard.Station("carroca").Verb.GetLocalizedString());
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+
+            yard.Station("carroca").Activate();
+            yield return null;
+            Assert.IsTrue(_boot.Confirm.Shown, "HTML: confirma_despacho");
+            Assert.AreEqual(0, s.GalleryShipments);
+            yield return new WaitForSecondsRealtime(0.5f);
+            Press(Keyboard.current.leftArrowKey);
+            yield return null;
+            Release(Keyboard.current.leftArrowKey);
+            yield return null;
+            Press(Keyboard.current.enterKey);
+            yield return null;
+            Release(Keyboard.current.enterKey);
+            yield return null;
+            Assert.IsFalse(_boot.Confirm.Shown);
+            StringAssert.StartsWith("“Esse é pra Bath?", Caption, "HTML: galeria.tobin_bath");
+            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble + 5);
+            yield return null;
+            Assert.IsNull(s.ActiveBoard);
+            Assert.AreEqual(55, s.Pending.Find(p => p.Gallery).Total);
+            Assert.AreEqual("O caixote foi para Bath. O vale vem amanhã, pelo correio.", Caption);
+            Assert.AreEqual(2, s.Day, "o dia vira depois do clique");
+            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble + 10);
+            yield return null;
+            Assert.AreEqual(3, s.Day, "HTML: NV.virarDia(\"galeria\")");
+            Assert.IsTrue(s.Mail.Exists(m => m.Gallery), "o vale chega no correio");
+        }
+
+        [UnityTest]
+        public IEnumerator GalleryCrate_MakesTheOrderWait_AndTheGlassComesFirst()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.CurrentOrder = "E01";
+            s.Accepted = s.Measured = s.Built = true;
+            s.Orders["E01"] = OrderStage.Built;
+            s.Panels = PanelsLocation.Yard;
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Pieces = 48, Value = 55, Stage = BoardStage.Crate };
+            Glasswright.Core.Flow.GlassFlow.Init(s, _boot.Content);
+            s.Glass.Cargo = new GlassAmounts().Set("az", 0.2);
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            var yard = _boot.House.Find(RoomIds.Yard);
+            yard.Station("caixote").Activate();
+            yield return null;
+            Assert.AreEqual(PanelsLocation.Yard, s.Panels);
+            StringAssert.EndsWith("antes de embalar a encomenda de Lucy.", Caption);
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+            yard.Station("carroca").Activate();
+            yield return null;
+            Assert.IsFalse(_boot.Confirm.Shown);
+            StringAssert.Contains("Descarregue primeiro.", Caption, "HTML: charrete_com_vidro");
         }
     }
 }

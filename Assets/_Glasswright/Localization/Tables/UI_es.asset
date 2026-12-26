@@ -7085,6 +7085,62 @@ MonoBehaviour:
     m_Localized: "Montar el vitral de la galer\xEDa"
     m_Metadata:
       m_Items: []
+  - m_Id: 8740461510295552
+    m_Localized: 'Tapa clavada. En la etiqueta: Pembroke, Bath.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565184
+    m_Localized: "El caj\xF3n de la galer\xEDa todav\xEDa est\xE1 en el patio: desp\xE1chalo con el carro antes de embalar el encargo de {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565185
+    m_Localized: "El carro todav\xEDa tiene vidrio tuyo. Descarga primero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565186
+    m_Localized: "El carro ya lleva el caj\xF3n de {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565187
+    m_Localized: "Despachar termina el d\xEDa. El se\xF1or Tobin lleva el caj\xF3n a la estaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565188
+    m_Localized: Despachar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565189
+    m_Localized: "Todav\xEDa no"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565190
+    m_Localized: "\xBFEste es para Bath? Entonces va en el tren de las cuatro. Ma\xF1ana temprano la se\xF1ora Pembroke ya estar\xE1 con el martillo en la mano, abriendo el caj\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565191
+    m_Localized: "\xA1Otro para Milsom Street! Este va acostado en la paja, y la yegua ya conoce el camino a la estaci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565192
+    m_Localized: "\xBFOtra vez para Bath? El jefe de estaci\xF3n ya pregunta por el caj\xF3n del taller antes de que pare el carro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565193
+    m_Localized: "El caj\xF3n se fue a Bath. El giro llega ma\xF1ana, por correo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565194
+    m_Localized: Embalar para Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565195
+    m_Localized: "Ver el caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565196
+    m_Localized: Despachar a Bath
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

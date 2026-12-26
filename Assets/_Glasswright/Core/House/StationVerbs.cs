@@ -16,6 +16,7 @@ namespace Glasswright.Core.House
         {
             if (DustSheets.IsCovered(s, room, station)) return StationVerb.PullSheet;
             if (room == RoomIds.Yard && station == "caixote") return Crate(s, c);
+            if (room == RoomIds.Yard && station == "carroca") return GalleryFlow.CanShip(s) ? StationVerb.SendToBath : StationVerb.Own;
             if (room != RoomIds.Workshop || station != "mesa") return StationVerb.Own;
             if (GalleryOwnsTheTable(s))
                 return s.ActiveBoard.Stage == BoardStage.Built ? StationVerb.TakeToTheCrate : StationVerb.BuildTheGalleryWindow;
@@ -28,8 +29,11 @@ namespace Glasswright.Core.House
             (s.ActiveBoard.Stage == BoardStage.Card || !GalleryFlow.OrderTakesTheTable(s));
 
         // C15 · sem a tela da expedição, o caixote do pátio mostra os verbos dela (HTML: "Embalar tudo de uma vez" e hLoad).
+        // O painel e o caixote da galeria vêm antes (HTML: NV.galVerbo).
         private static StationVerb Crate(GameState s, IGameContent c)
         {
+            if (s.ActiveBoard?.Stage == BoardStage.Built) return StationVerb.PackForBath;
+            if (s.ActiveBoard?.Stage == BoardStage.Crate) return StationVerb.SeeTheCrate;
             if (string.IsNullOrEmpty(s.CurrentOrder)) return StationVerb.Own;
             if (s.Panels == PanelsLocation.Yard) return StationVerb.PackEverything;
             if (s.Panels != PanelsLocation.Crate) return StationVerb.Own;

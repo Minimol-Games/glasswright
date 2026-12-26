@@ -1966,6 +1966,7 @@ namespace Glasswright.App.House
             }
             if (TryPullSheet(h)) return;
             if (TryGalleryTable(h)) return;
+            if (TryGalleryYard(h)) return;
             // Estação que, por ora, só responde com legenda (HTML: Mw antes de atravessar, abrir tela ou dar zoom).
             var block = StationBlocks.For(State, _content, Navigation.Current, _house.Current.StationId(h));
             if (block != StationBlock.None)
@@ -2015,7 +2016,9 @@ namespace Glasswright.App.House
             else if (Navigation.Current == RoomIds.Yard)
             {
                 var id = _house.Current.StationId(h);
-                if (id == CartStation) ShowPlain(CartCaptionText());
+                if (id == CartStation)
+                    ShowPlain(CartCaptionText() + (State.ActiveBoard?.Stage == BoardStage.Crate
+                        ? "<br>" + GalleryCrate(GalleryCrateText.CartHasGlass) : ""));
                 else if (id == MareStation) ShowPlain(_mareCaption.GetLocalizedString());
                 else if (id == DispatchWallStation) ShowPlain(DispatchWallCaptionText());
             }
