@@ -72,3 +72,32 @@ MonoBehaviour:
   _texts:
     m_TableReference:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+  _pictures:
+  - Demo: luz
+    Picture: {fileID: 2800000, guid: 1f0c8d807e71ada4080f46d64712d70a, type: 3}
+  - Demo: chumbo
+    Picture: {fileID: 2800000, guid: bf2a316d1e167544cb967c7d039be6e9, type: 3}
+  - Demo: contra
+    Picture: {fileID: 2800000, guid: 78e5943588737c841acae9e89177e955, type: 3}
+  - Demo: pano
+    Picture: {fileID: 2800000, guid: 60ded5005ad6db441b72c4752e7c6c90, type: 3}
+  - Demo: lupa
+    Picture: {fileID: 2800000, guid: 483e82b1bd063ab4bb306cd40afad84d, type: 3}
+  - Demo: forma
+    Picture: {fileID: 2800000, guid: 5ebe4544ebfc5a24e86edfbf03e400ef, type: 3}
+  - Demo: cor
+    Picture: {fileID: 2800000, guid: 33c2059da0db192479cdd64aa8793508, type: 3}
+  - Demo: local
+    Picture: {fileID: 2800000, guid: f76d23fca691ad9478f4ad9bfef1a45e, type: 3}
+  - Demo: borda
+    Picture: {fileID: 2800000, guid: 4dadf15258c818f47ad5fd3df75b52f5, type: 3}
+  - Demo: ref
+    Picture: {fileID: 2800000, guid: 5182410f0f5bfe241826a482cb41bab0, type: 3}
+  - Demo: panoc
+    Picture: {fileID: 2800000, guid: edcbc5ee5c6d06a439b01af12cec3df9, type: 3}
+  - Demo: espalhar
+    Picture: {fileID: 2800000, guid: c362351900aa8d44ba33b965395d6bb4, type: 3}
+  - Demo: montes
+    Picture: {fileID: 2800000, guid: 439e251065617904cb8587a719d3f93a, type: 3}
+  - Demo: ferro
+    Picture: {fileID: 2800000, guid: 62dd575d7dc841646aaf5bd5c1f669da, type: 3}

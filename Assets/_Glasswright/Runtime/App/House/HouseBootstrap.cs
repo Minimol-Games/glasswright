@@ -1980,6 +1980,12 @@ namespace Glasswright.App.House
                 OpenNotebook();
                 return;
             }
+            // HTML: as estações com to "T08" abrem as ferramentas (NV.openShop).
+            if (_toolsView != null && OpensTheTools(_house.Current.StationId(h)))
+            {
+                OpenTools();
+                return;
+            }
             var door = h.GetComponent<RoomDoor>();
             if (door != null)
             {

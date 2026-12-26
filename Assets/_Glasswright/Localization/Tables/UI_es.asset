@@ -6549,6 +6549,286 @@ MonoBehaviour:
     m_Localized: volver
     m_Metadata:
       m_Items: []
+  - m_Id: 8717278627397632
+    m_Localized: Volver al taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918528
+    m_Localized: Herramientas de Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918529
+    m_Localized: lo que hay en la repisa del taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918530
+    m_Localized: "En la repisa \xB7 {0} herramientas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918531
+    m_Localized: Del estuche de Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918532
+    m_Localized: Comprada en la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918533
+    m_Localized: pagado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918534
+    m_Localized: Nueva
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918535
+    m_Localized: "lleg\xF3 \xB7 paquete en el correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918536
+    m_Localized: "llega ma\xF1ana, en el paquete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918537
+    m_Localized: "Lecciones del banco \xB7 repasar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918538
+    m_Localized: Tarjeta de la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918539
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918540
+    m_Localized: "Vidrio en l\xE1mina y {0} herramientas m\xE1s en los cajones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918541
+    m_Localized: "Vidrio en l\xE1mina y {0} herramienta m\xE1s en los cajones."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918542
+    m_Localized: "Ya tienes todas las herramientas del se\xF1or Hale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918543
+    m_Localized: Ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918544
+    m_Localized: "C\xF3mo funciona"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918545
+    m_Localized: "D\xF3nde se usa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918546
+    m_Localized: "C\xF3mo se llama"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918547
+    m_Localized: "De d\xF3nde vino"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918548
+    m_Localized: Siempre a mano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918549
+    m_Localized: "Se enciende y apaga aqu\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918550
+    m_Localized: Tecla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918551
+    m_Localized: (mantener)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918552
+    m_Localized: Espacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918553
+    m_Localized: "\u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918554
+    m_Localized: Pagada, en camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918555
+    m_Localized: "El paquete del se\xF1or Hale est\xE1 en la correspondencia. \xC1brelo para colgarla aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918556
+    m_Localized: "Llega ma\xF1ana temprano, en un paquete, con el correo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918557
+    m_Localized: En uso en la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918558
+    m_Localized: Guardada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918559
+    m_Localized: 'Guardarla no la vende ni la pierde: solo sale de la mesa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918560
+    m_Localized: "\xBFFalta algo? La cajonera del se\xF1or Hale tiene {0} herramientas m\xE1s, adem\xE1s de los vidrios."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918561
+    m_Localized: "\xBFFalta algo? La cajonera del se\xF1or Hale tiene {0} herramienta m\xE1s, adem\xE1s de los vidrios."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918562
+    m_Localized: herramienta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918563
+    m_Localized: usar o guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918564
+    m_Localized: ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918565
+    m_Localized: volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918566
+    m_Localized: Mesa de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918567
+    m_Localized: Enciende la mesa por debajo y muestra el color verdadero de cada pieza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918568
+    m_Localized: Filtro de plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918569
+    m_Localized: "Destaca solo las piezas con mucho plomo, que dan la estructura del dise\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918570
+    m_Localized: Pieza a contraluz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918571
+    m_Localized: "Levanta la pieza de la mano y muestra su vidrio al doble de tama\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918572
+    m_Localized: "Enciende la mesa antes de elegir. De d\xEDa, la luz de la ventana enga\xF1a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918573
+    m_Localized: "Las piezas con mucho plomo dan la estructura. Empieza por ellas cuando el dise\xF1o confunda la vista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918574
+    m_Localized: Toda pieza merece que la miren a contraluz una vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918575
+    m_Localized: "Yo que t\xFA comprar\xEDa este primero. Limpiar nunca fue la parte bonita del oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918576
+    m_Localized: Sirve para las piezas menudas. Y para que encuentres lo que escondo en los vitrales.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918577
+    m_Localized: "Empieza por las esquinas y despu\xE9s ve a los bordes. El centro acaba resolvi\xE9ndose solo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918578
+    m_Localized: "Cuando el vitral pase de cien piezas, me lo agradecer\xE1s."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918579
+    m_Localized: "Eso no es trampa, no. Mi maestro lo llamaba \u201Cpreguntarle a la mesa\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918580
+    m_Localized: acerca sin mover la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918581
+    m_Localized: "la l\xEDnea punteada es el pa\xF1o com\xFAn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918582
+    m_Localized: "rub\xEDes|\xE1mbares|verdes|azules|claros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918583
+    m_Localized: esquinas|bordes|centro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918584
+    m_Localized: "3 \xB7 el punto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918585
+    m_Localized: 'encendida: el color verdadero'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918586
+    m_Localized: solo las de mucho plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918587
+    m_Localized: "mant\xE9n pulsado para levantar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918588
+    m_Localized: solo las piezas del borde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918589
+    m_Localized: "con el dise\xF1o a la vista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918590
+    m_Localized: "mant\xE9n pulsado y frota"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918591
+    m_Localized: "J \xB7 juntar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918592
+    m_Localized: "arrastra a un mont\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918593
+    m_Localized: "mant\xE9n\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918594
+    m_Localized: "Lecci\xF3n del banco"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918595
+    m_Localized: Desde la repisa, la repasas cuando quieras.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918596
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -182,6 +182,6 @@ namespace Glasswright.UI.Paper
             foreach (var i in new ushort[] { 0, 1, 2, 2, 3, 0 }) mesh.SetNextIndex(i);
         }
 
-        private static bool IsDrawable(Vector2 size) => size.x > 0 && size.y > 0;
+        internal static bool IsDrawable(Vector2 size) => size.x > 0 && size.y > 0;
     }
 }

@@ -1,0 +1,150 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5831833155941219220
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5457587878844874949}
+  - component: {fileID: 532724048650859216}
+  - component: {fileID: 90387387411527388}
+  m_Layer: 0
+  m_Name: Screen_ToolShelf
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5457587878844874949
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831833155941219220}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &532724048650859216
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831833155941219220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: 081daf3aeff1d4b4d9b3c4dd68a5c4ce, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: b3a484c09267c9b4b9d3e939e46f2d89, type: 3}
+  m_SortingOrder: 0
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &90387387411527388
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5831833155941219220}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b3456f8f0f394fe448d4d5cfd51a0069, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.UI::Glasswright.UI.Paper.ToolShelfView
+  _document: {fileID: 532724048650859216}
+  _glyphs:
+  - Id: A
+    Keyboard:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7624175107604492
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Pad:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7624175107604493
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: B
+    Keyboard:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7633802075471880
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Pad:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7633802075471881
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  - Id: g
+    Keyboard:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8060557860962342
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Pad:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8060557860962343
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+  _icons:
+  - {fileID: 2800000, guid: e65e51ce48882fc4f9034a962086669d, type: 3}
+  - {fileID: 2800000, guid: f0ab4134d9bbd4d418230fcbb512c496, type: 3}
+  - {fileID: 2800000, guid: 02e02c00beee82849bda3169e2942e49, type: 3}
+  - {fileID: 2800000, guid: a93e1f73b96b2f544b66516f3f72128b, type: 3}
+  - {fileID: 2800000, guid: 8efb87c837469c3468dab3cf4fc66f3a, type: 3}
+  - {fileID: 2800000, guid: c535972d2cbbe1141b98a106912ee932, type: 3}
+  - {fileID: 2800000, guid: 2a572822f2c676b4cba6c07924ef9fc5, type: 3}
+  - {fileID: 2800000, guid: 8becc1e6d82f2344c8d63f72b60b14b9, type: 3}
+  _pictures:
+  - {fileID: 2800000, guid: 1f0c8d807e71ada4080f46d64712d70a, type: 3}
+  - {fileID: 2800000, guid: bf2a316d1e167544cb967c7d039be6e9, type: 3}
+  - {fileID: 2800000, guid: 78e5943588737c841acae9e89177e955, type: 3}
+  - {fileID: 2800000, guid: 60ded5005ad6db441b72c4752e7c6c90, type: 3}
+  - {fileID: 2800000, guid: 483e82b1bd063ab4bb306cd40afad84d, type: 3}
+  - {fileID: 2800000, guid: 5ebe4544ebfc5a24e86edfbf03e400ef, type: 3}
+  - {fileID: 2800000, guid: 33c2059da0db192479cdd64aa8793508, type: 3}
+  - {fileID: 2800000, guid: f76d23fca691ad9478f4ad9bfef1a45e, type: 3}
+  references:
+    version: 2
+    RefIds: []

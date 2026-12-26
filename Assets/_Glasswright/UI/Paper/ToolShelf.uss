@@ -1,0 +1,438 @@
+/* E05 · as ferramentas da Ada, em 1600 × 900 (HTML: GWL8CSS .k-ferr). A barra do alto e as teclas são as do caderno
+   (Notebook.uss) e a faixa das teclas, a da Glass Co. (GlassCo.uss). Os furos, a fachada e a etiqueta são desenhados pela
+   ToolShelfView. A Georgia do HTML vira Cormorant Garamond, 1,15 vez maior. */
+.gw-ferr {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(43, 28, 17);
+}
+
+.gw-ferr--oculto {
+    display: none;
+}
+
+.gw-ferr__texto {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: upper-left;
+    flex-shrink: 0;
+}
+
+.gw-ferr__cab {
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__cab--clara {
+    color: rgb(233, 215, 166);
+}
+
+/* ---------- o painel (#board, .tool) ---------- */
+.gw-ferr__painel {
+    position: absolute;
+    left: 28px;
+    top: 76px;
+    width: 960px;
+    height: 768px;
+    padding: 18px 26px;
+    border-width: 8px;
+    border-radius: 8px;
+    border-color: rgb(93, 58, 28);
+    background-color: rgb(122, 79, 43);
+}
+
+.gw-ferr__furos {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+.gw-ferr__grade {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 16px;
+    margin-right: -22px;
+}
+
+.gw-ferr__peca {
+    width: 206px;
+    height: 270px;
+    margin: 0 22px 18px 0;
+    padding: 26px 12px 12px 12px;
+    align-items: center;
+    border-width: 3px;
+    border-radius: 6px;
+    border-color: rgb(34, 53, 40);
+    background-color: rgb(47, 74, 58);
+}
+
+.gw-ferr__grade--duas > .gw-ferr__peca {
+    height: 232px;
+}
+
+.gw-ferr__peca:hover {
+    translate: 0 -4px;
+    rotate: -0.6deg;
+}
+
+.gw-ferr__peca--vem {
+    border-width: 2px;
+    border-color: rgba(241, 230, 204, 0.3);
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gw-ferr__peca--on {
+    border-width: 3px;
+    border-color: rgb(226, 184, 102);
+}
+
+.gw-ferr__prego {
+    position: absolute;
+    left: 94px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 6px;
+    background-color: rgb(224, 180, 100);
+}
+
+.gw-ferr__figura {
+    width: 176px;
+    height: 104px;
+    margin-top: 12px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.gw-ferr__grade--duas .gw-ferr__figura {
+    width: 150px;
+    height: 88px;
+    margin-top: 0;
+}
+
+.gw-ferr__peca--vem .gw-ferr__figura {
+    opacity: 0.35;
+}
+
+.gw-ferr__origem {
+    margin-top: auto;
+    margin-bottom: 8px;
+    -unity-text-align: middle-center;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: rgb(201, 214, 194);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-ferr__placa {
+    align-self: stretch;
+    height: 26px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 3px;
+    border-width: 0 0 2px 0;
+    border-color: rgb(122, 86, 28);
+    background-color: rgb(201, 157, 74);
+    flex-shrink: 0;
+}
+
+.gw-ferr__placa-texto {
+    white-space: nowrap;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+    color: rgb(42, 28, 14);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__etiqueta {
+    align-self: stretch;
+    min-height: 62px;
+    margin-top: 4px;
+    padding: 5px 6px 6px 26px;
+    flex-shrink: 0;
+}
+
+.gw-ferr__etiqueta-nome {
+    font-size: 17px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__etiqueta-texto {
+    font-size: 16px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-ferr__nova {
+    position: absolute;
+    right: -14px;
+    top: -16px;
+    padding: 0 9px 1px 9px;
+    border-width: 2px;
+    border-radius: 4px;
+    border-color: rgb(63, 90, 69);
+    background-color: rgb(233, 222, 196);
+    font-size: 17px;
+    letter-spacing: 2px;
+    color: rgb(63, 90, 69);
+    rotate: -6deg;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* ---------- as lições e o cartão da Glass Co. (#licoes, #invite) ---------- */
+.gw-ferr__licoes {
+    position: absolute;
+    left: 26px;
+    bottom: 16px;
+    width: 446px;
+}
+
+.gw-ferr__licoes-lista {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 4px;
+}
+
+.gw-ferr__licao {
+    height: 27px;
+    margin: 0 8px 5px 0;
+    padding: 0 11px;
+    justify-content: center;
+    border-width: 0 0 2px 0;
+    border-radius: 3px;
+    border-color: rgb(122, 86, 28);
+    background-color: rgb(201, 157, 74);
+}
+
+.gw-ferr__licao:hover {
+    background-color: rgb(233, 196, 118);
+}
+
+.gw-ferr__convite {
+    position: absolute;
+    right: 34px;
+    bottom: 22px;
+    width: 410px;
+    min-height: 142px;
+    margin: 0;
+    padding: 14px 18px 14px 122px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgb(243, 233, 209);
+    rotate: -1.6deg;
+}
+
+.gw-ferr__convite--vivo:hover {
+    translate: 0 -6px;
+}
+
+.gw-ferr__alfinete {
+    position: absolute;
+    left: 198px;
+    top: -8px;
+    width: 14px;
+    height: 14px;
+    border-radius: 7px;
+    background-color: rgb(205, 88, 72);
+}
+
+.gw-ferr__fachada {
+    position: absolute;
+    left: 14px;
+    top: 20px;
+    width: 96px;
+    height: 78px;
+}
+
+.gw-ferr__convite-nome {
+    font-size: 24px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__convite-texto {
+    font-size: 18px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-ferr__convite-ir {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 5px;
+}
+
+.gw-ferr__convite-ir-texto {
+    margin-left: 4px;
+    font-size: 15px;
+    color: rgb(63, 90, 69);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* ---------- a ficha (#ficha) ---------- */
+.gw-ferr__ficha {
+    position: absolute;
+    left: 1010px;
+    top: 76px;
+    width: 562px;
+    height: 768px;
+    padding: 22px 26px 18px 26px;
+    background-color: rgb(243, 233, 209);
+}
+
+.gw-ferr__demo {
+    width: 510px;
+    height: 300px;
+    border-width: 2px;
+    border-radius: 4px;
+    border-color: rgb(90, 70, 48);
+    background-color: rgb(92, 63, 39);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.gw-ferr__demo-rotulo {
+    position: absolute;
+    left: 8px;
+    top: 6px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0.45);
+    font-size: 15px;
+    letter-spacing: 1.5px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
+}
+
+.gw-ferr__nome {
+    margin-top: 8px;
+    font-size: 37px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__faz {
+    font-size: 21px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-ferr__colunas {
+    flex-direction: row;
+    justify-content: space-between;
+    margin: 12px 0 12px 0;
+    flex-shrink: 0;
+}
+
+.gw-ferr__coluna {
+    width: 160px;
+    padding-top: 6px;
+    border-top-width: 2px;
+    border-color: rgb(58, 42, 28);
+}
+
+.gw-ferr__coluna-cab {
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.gw-ferr__coluna-texto {
+    font-size: 18px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-ferr__chama {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.gw-ferr__ada {
+    padding: 6px 14px 8px 14px;
+    background-color: rgb(246, 221, 138);
+    font-size: 22px;
+    color: rgb(44, 61, 92);
+    rotate: -1deg;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.gw-ferr__vem-cab {
+    margin-top: 12px;
+}
+
+.gw-ferr__chave {
+    flex-direction: row;
+    align-items: center;
+    margin: 12px 0 0 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    flex-shrink: 0;
+}
+
+.gw-ferr__trilho {
+    width: 54px;
+    height: 28px;
+    margin-right: 10px;
+    padding: 3px;
+    border-radius: 14px;
+    background-color: rgb(185, 173, 144);
+    flex-shrink: 0;
+}
+
+.gw-ferr__chave--on > .gw-ferr__trilho {
+    align-items: flex-end;
+    background-color: rgb(63, 90, 69);
+}
+
+.gw-ferr__botao {
+    width: 22px;
+    height: 22px;
+    border-radius: 11px;
+    background-color: rgb(246, 239, 220);
+}
+
+.gw-ferr__chave-textos {
+    flex-grow: 1;
+    flex-basis: 0;
+}
+
+.gw-ferr__chave-texto {
+    font-size: 19px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-ferr__chave-ajuda {
+    font-size: 18px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-ferr__pe {
+    margin-top: auto;
+    flex-shrink: 0;
+}
+
+.gw-ferr__fio {
+    height: 2px;
+    margin-bottom: 8px;
+}
+
+.gw-ferr__rodape {
+    font-size: 17px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}

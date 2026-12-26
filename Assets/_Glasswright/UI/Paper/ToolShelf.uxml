@@ -1,0 +1,95 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Notebook.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/GlassCo.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/ToolShelf.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/ToolDemo.uss" />
+    <ui:VisualElement name="ferr-tela" class="gw-ferr gw-ferr--oculto">
+        <ui:VisualElement name="ferr-palco" class="gw-cad__palco">
+            <ui:VisualElement class="gw-cad__topo">
+                <ui:Button name="ferr-fechar" class="gw-cad__fechar" focusable="false">
+                    <ui:Label name="ferr-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    <ui:Label name="ferr-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="gw-cad__marca" picking-mode="Ignore">
+                    <ui:Label name="ferr-titulo" class="gw-cad__titulo" picking-mode="Ignore" />
+                    <ui:Label name="ferr-sub" class="gw-cad__data" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-cad__lata" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-cad__lata-linha" picking-mode="Ignore">
+                        <ui:Label name="ferr-moedas" class="gw-cad__moedas" picking-mode="Ignore" />
+                        <ui:Label name="ferr-unidade" class="gw-cad__unidade" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="ferr-na-lata" class="gw-cad__na-lata" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-ferr__painel" picking-mode="Ignore">
+                <ui:VisualElement name="ferr-furos" class="gw-ferr__furos" picking-mode="Ignore" />
+                <ui:Label name="ferr-conta" class="gw-ferr__texto gw-ferr__cab gw-ferr__cab--clara" picking-mode="Ignore" />
+                <ui:VisualElement name="ferr-grade" class="gw-ferr__grade" />
+                <ui:VisualElement name="ferr-licoes" class="gw-ferr__licoes" picking-mode="Ignore">
+                    <ui:Label name="ferr-licoes-cab" class="gw-ferr__texto gw-ferr__cab gw-ferr__cab--clara" picking-mode="Ignore" />
+                    <ui:VisualElement name="ferr-licoes-lista" class="gw-ferr__licoes-lista" />
+                </ui:VisualElement>
+                <ui:Button name="ferr-convite" class="gw-ferr__convite" focusable="false">
+                    <ui:VisualElement class="gw-ferr__alfinete" picking-mode="Ignore" />
+                    <ui:VisualElement name="ferr-fachada" class="gw-ferr__fachada" picking-mode="Ignore" />
+                    <ui:Label name="ferr-convite-cab" class="gw-ferr__texto gw-ferr__cab" picking-mode="Ignore" />
+                    <ui:Label name="ferr-convite-nome" class="gw-ferr__texto gw-ferr__convite-nome" picking-mode="Ignore" />
+                    <ui:Label name="ferr-convite-texto" class="gw-ferr__texto gw-ferr__convite-texto" picking-mode="Ignore" />
+                    <ui:VisualElement name="ferr-convite-ir" class="gw-ferr__convite-ir" picking-mode="Ignore">
+                        <ui:Label name="ferr-convite-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                        <ui:Label name="ferr-convite-ir-texto" class="gw-ferr__texto gw-ferr__convite-ir-texto" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-ferr__ficha" picking-mode="Ignore">
+                <ui:VisualElement name="ferr-demo" class="gw-ferr__demo" picking-mode="Ignore">
+                    <ui:Label name="ferr-demo-rotulo" class="gw-ferr__texto gw-ferr__demo-rotulo" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="ferr-nome" class="gw-ferr__texto gw-ferr__nome" picking-mode="Ignore" />
+                <ui:Label name="ferr-faz" class="gw-ferr__texto gw-ferr__faz" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-ferr__colunas" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-ferr__coluna" picking-mode="Ignore">
+                        <ui:Label name="ferr-onde-cab" class="gw-ferr__texto gw-ferr__cab gw-ferr__coluna-cab" picking-mode="Ignore" />
+                        <ui:Label name="ferr-onde" class="gw-ferr__texto gw-ferr__coluna-texto" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gw-ferr__coluna" picking-mode="Ignore">
+                        <ui:Label name="ferr-chama-cab" class="gw-ferr__texto gw-ferr__cab gw-ferr__coluna-cab" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-ferr__chama" picking-mode="Ignore">
+                            <ui:Label name="ferr-chama" class="gw-ferr__texto gw-ferr__coluna-texto" picking-mode="Ignore" />
+                            <ui:Label name="ferr-chama-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                            <ui:Label name="ferr-chama-depois" class="gw-ferr__texto gw-ferr__coluna-texto" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gw-ferr__coluna" picking-mode="Ignore">
+                        <ui:Label name="ferr-veio-cab" class="gw-ferr__texto gw-ferr__cab gw-ferr__coluna-cab" picking-mode="Ignore" />
+                        <ui:Label name="ferr-veio" class="gw-ferr__texto gw-ferr__coluna-texto" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:Label name="ferr-ada" class="gw-ferr__texto gw-ferr__ada" picking-mode="Ignore" />
+                <ui:Label name="ferr-vem-cab" class="gw-ferr__texto gw-ferr__cab gw-ferr__vem-cab" picking-mode="Ignore" />
+                <ui:Label name="ferr-vem" class="gw-ferr__texto gw-ferr__coluna-texto" picking-mode="Ignore" />
+                <ui:Button name="ferr-chave" class="gw-ferr__chave" focusable="false">
+                    <ui:VisualElement class="gw-ferr__trilho" picking-mode="Ignore">
+                        <ui:VisualElement class="gw-ferr__botao" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gw-ferr__chave-textos" picking-mode="Ignore">
+                        <ui:VisualElement class="gw-ferr__chama" picking-mode="Ignore">
+                            <ui:Label name="ferr-chave-texto" class="gw-ferr__texto gw-ferr__chave-texto" picking-mode="Ignore" />
+                            <ui:Label name="ferr-chave-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="ferr-chave-ajuda" class="gw-ferr__texto gw-ferr__chave-ajuda" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:Button>
+                <ui:VisualElement name="ferr-pe" class="gw-ferr__pe" picking-mode="Ignore">
+                    <ui:VisualElement name="ferr-fio" class="gw-ferr__fio" picking-mode="Ignore" />
+                    <ui:Label name="ferr-rodape" class="gw-ferr__texto gw-ferr__rodape" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="ferr-dica" class="gw-loja__dica" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
