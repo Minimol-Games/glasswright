@@ -2041,9 +2041,10 @@ namespace Glasswright.App.House
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == CalendarStation) OpenCalendarPanel();
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == RackStation)
             {
-                // HTML: de.vid.novo = !1 e o registro da estante (NV.t6Estante, E03), que vem com as telas de papel.
+                // HTML: de.vid.novo = !1 e NV.t6Estante. A legenda espera embaixo do registro.
                 ZoomCaptions.LookAtGlassRack(State);
                 ShowPlain(GlassRackCaptionText());
+                OpenRackLedger();
             }
         }
 

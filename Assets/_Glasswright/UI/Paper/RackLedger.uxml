@@ -1,0 +1,76 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Notebook.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/GlassCo.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/RackLedger.uss" />
+    <ui:VisualElement name="est-tela" class="gw-est gw-est--oculto">
+        <ui:VisualElement name="est-palco" class="gw-cad__palco">
+            <ui:VisualElement class="gw-cad__topo">
+                <ui:Button name="est-fechar" class="gw-cad__fechar" focusable="false">
+                    <ui:Label name="est-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    <ui:Label name="est-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="gw-cad__marca" picking-mode="Ignore">
+                    <ui:Label name="est-titulo" class="gw-cad__titulo" picking-mode="Ignore" />
+                    <ui:Label name="est-sub" class="gw-cad__data" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-cad__lata" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-cad__lata-linha" picking-mode="Ignore">
+                        <ui:Label name="est-moedas" class="gw-cad__moedas" picking-mode="Ignore" />
+                        <ui:Label name="est-unidade" class="gw-cad__unidade" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="est-na-lata" class="gw-cad__na-lata" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="est-movel" class="gw-est__movel" picking-mode="Ignore">
+                <ui:VisualElement name="est-baias" class="gw-est__baias" picking-mode="Ignore" />
+                <ui:Label name="est-movel-nota" class="gw-est__texto gw-est__movel-nota" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-est__prancheta" picking-mode="Ignore">
+                <ui:VisualElement class="gw-est__folha" picking-mode="Ignore">
+                    <ui:Label name="est-cab" class="gw-est__texto gw-est__cab" picking-mode="Ignore" />
+                    <ui:Label name="est-folha-titulo" class="gw-est__texto gw-est__folha-titulo" picking-mode="Ignore" />
+                    <ui:Label name="est-ada" class="gw-est__texto gw-est__ada" picking-mode="Ignore" />
+                    <ui:VisualElement class="gw-est__colunas" picking-mode="Ignore">
+                        <ui:Label name="est-col-familia" class="gw-est__texto gw-est__coluna gw-est__familia" picking-mode="Ignore" />
+                        <ui:Label name="est-col-estante" class="gw-est__texto gw-est__coluna gw-est__estoque" picking-mode="Ignore" />
+                        <ui:Label name="est-col-caminho" class="gw-est__texto gw-est__coluna gw-est__caminho" picking-mode="Ignore" />
+                        <ui:Label name="est-col-pede" class="gw-est__texto gw-est__coluna gw-est__pede" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="est-linhas" class="gw-est__linhas" />
+                    <ui:VisualElement name="est-tracejado" class="gw-est__catalogo" picking-mode="Ignore">
+                        <ui:Label name="est-catalogo-cab" class="gw-est__texto gw-est__cab" picking-mode="Ignore" />
+                        <ui:VisualElement name="est-catalogo-folhas" class="gw-est__amostras" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="est-encomenda-cab" class="gw-est__texto gw-est__cab gw-est__encomenda" picking-mode="Ignore" />
+                    <ui:Label name="est-veredito" class="gw-est__texto gw-est__veredito" picking-mode="Ignore" />
+                    <ui:Label name="est-chegou" class="gw-est__texto gw-est__chegou" picking-mode="Ignore" />
+                    <ui:VisualElement class="gw-est__pe" picking-mode="Ignore">
+                        <ui:Button name="est-loja" class="gw-est__botao" focusable="false">
+                            <ui:Label name="est-loja-texto" class="gw-est__texto gw-est__botao-texto" picking-mode="Ignore" />
+                            <ui:Label name="est-loja-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement class="gw-est__pe-textos" picking-mode="Ignore">
+                            <ui:Label name="est-rodape" class="gw-est__texto gw-est__rodape" picking-mode="Ignore" />
+                            <ui:Label name="est-retalhos" class="gw-est__texto gw-est__rodape" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="est-clipe" class="gw-est__clipe" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-est__clipe-furo" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="est-bilhete" class="gw-est__bilhete" picking-mode="Ignore">
+                    <ui:Label name="est-bilhete-titulo" class="gw-est__texto gw-est__bilhete-titulo" picking-mode="Ignore" />
+                    <ui:Label name="est-bilhete-texto" class="gw-est__texto gw-est__bilhete-texto" picking-mode="Ignore" />
+                    <ui:Button name="est-galeria" class="gw-est__galeria" focusable="false">
+                        <ui:Label name="est-galeria-texto" class="gw-est__texto gw-est__galeria-texto" picking-mode="Ignore" />
+                        <ui:Label name="est-galeria-tecla" class="gw-cad__tecla gw-cad__tecla--tinta" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="est-dica" class="gw-loja__dica" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
