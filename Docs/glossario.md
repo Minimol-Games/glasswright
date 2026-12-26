@@ -148,6 +148,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Caderno | `Notebook` | `cad` | |
 | Glass Co. (Merrowby Glass Co.) | `GlassCo` | `forn`, `loja` | |
 | Balcão da Glass Co. / livro de pedidos | `GlassCounter` / `OrderBook`, `OrderBookLine` | `SCR.loja` / `lista8` | E02: o livro espera, sem pagar, a próxima visita |
+| Tela do balcão / vão da estante / gaveta | `GlassCoView`, `GlassCoPage` / `GlassCoBay` / `GlassCoDrawer` | `.k-loja`, `.bay`, `.dr` | E02: a tela só mostra a página que o App monta |
 | Próximo passo | `NextStep` (`NextStepKind`) | `proximoPasso().curto` | o texto fica com a localização |
 | Saída (o que dá para fazer agora) | `ExitKind` | `saida()[].k` | sem nenhuma = travado |
 | Incoerência / auto-reparo | `Incoherence` / `RepairFlow` | `incoerencias`, `arruma`, `vigia` | |
