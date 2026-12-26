@@ -138,8 +138,7 @@ namespace Glasswright.Core.Counter
         /// Há o que mostrar em Bath: a pasta aberta, um desenho já montado e nenhuma obra de encomenda pronta na mesa
         /// (HTML: galPode).
         /// </summary>
-        public bool CanPointToGallery => _state.GalleryUnlocked && GuidanceRules.BuiltDesigns(_state, _content).Count > 0 &&
-            !(_state.CurrentOrder != null && _state.Built && _state.Panels == PanelsLocation.Table);
+        public bool CanPointToGallery => GuidanceRules.CanPointToGallery(_state, _content);
 
         /// <summary>A sineta fecha o pedido (HTML: bell.disabled).</summary>
         public bool CanPay => Book.Count > 0 && Receipt == null && Total <= _state.Coins;

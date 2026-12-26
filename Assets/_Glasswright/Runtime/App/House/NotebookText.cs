@@ -137,5 +137,6 @@ namespace Glasswright.App.House
         LedgerPurchase,
         LedgerAdjustment,
         RowInTheBook,
+        LedgerRecord,
     }
 }

@@ -20,12 +20,12 @@
         <ui:VisualElement class="gw-catalogo" picking-mode="Ignore">
             <ui:VisualElement class="gw-catalogo-moldura" picking-mode="Ignore" />
             <ui:VisualElement class="gw-catalogo-fio" picking-mode="Ignore" />
-            <ui:Label text="ANJO&#10;ESCREVENTE" class="gw-catalogo-marca" picking-mode="Ignore" />
+            <ui:Label name="catalogo-marca" class="gw-catalogo-marca" picking-mode="Ignore" />
             <ui:VisualElement class="gw-catalogo-disco" picking-mode="Ignore">
                 <ui:VisualElement class="gw-catalogo-rotulo" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:Label name="catalogo-de" class="gw-catalogo-de" picking-mode="Ignore" />
-            <ui:Label text="Primavera, 1907" class="gw-catalogo-de gw-catalogo-de--estacao" picking-mode="Ignore" />
+            <ui:Label name="catalogo-estacao" class="gw-catalogo-de gw-catalogo-de--estacao" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement class="gw-trilho gw-trilho--0" picking-mode="Ignore">
             <ui:Label text="N.º 1" class="gw-trilho-placa" picking-mode="Ignore" />

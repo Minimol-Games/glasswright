@@ -1,0 +1,757 @@
+/* E04 · o catálogo de discos por correspondência, em 1600 × 900 (HTML: GWL8CSS .k-discos e GWdiscCss). A barra do alto e as
+   teclas são as do caderno (Notebook.uss) e a faixa das teclas, a da Glass Co. (GlassCo.uss). Discos, tracejados, tesoura,
+   dobra e etiqueta são desenhados pela RecordCatalogueView. A Georgia do HTML vira Cormorant Garamond, 1,2 vez maior. */
+.gw-disco {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(43, 28, 17);
+}
+
+.gw-disco--oculto {
+    display: none;
+}
+
+.gw-disco__fundo {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* ---------- o gramofone e o gabinete (.gram, .rack, .sl) ---------- */
+.gw-disco__gram {
+    position: absolute;
+    left: 84px;
+    top: 100px;
+    width: 395px;
+    height: 400px;
+    background-image: url("project://database/Assets/_Glasswright/Art/Vector/Paper/Gramophone.svg");
+    background-size: 395px 400px;
+}
+
+.gw-disco__prato {
+    position: absolute;
+    left: 167px;
+    top: 232px;
+    width: 76px;
+    height: 76px;
+    border-radius: 38px;
+    scale: 1 0.21;
+}
+
+.gw-disco__pino {
+    position: absolute;
+    left: 202px;
+    top: 267px;
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background-color: rgb(184, 138, 58);
+}
+
+.gw-disco__tocando {
+    position: absolute;
+    left: 28px;
+    width: 470px;
+    top: 476px;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    white-space: normal;
+    font-size: 21px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__tocando--parado {
+    color: rgb(201, 179, 134);
+}
+
+.gw-disco__gabinete {
+    position: absolute;
+    left: 28px;
+    top: 516px;
+    width: 470px;
+    height: 330px;
+    padding: 10px;
+    border-width: 8px;
+    border-color: rgb(58, 36, 20);
+    border-radius: 6px;
+    background-color: rgb(90, 56, 25);
+}
+
+.gw-disco__gabinete-cab {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 6px;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__fila {
+    flex-direction: row;
+    margin: 0 -3px 6px -3px;
+}
+
+.gw-disco__vaga {
+    flex-grow: 1;
+    flex-basis: 0;
+    height: 66px;
+    margin: 0 3px;
+    padding: 4px 2px;
+    border-width: 0;
+    border-radius: 3px;
+    align-items: center;
+    justify-content: flex-end;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgba(241, 230, 204, 0.75);
+}
+
+.gw-disco__vaga--tem {
+    background-color: rgb(201, 168, 120);
+    border-bottom-width: 3px;
+    border-color: rgb(138, 106, 60);
+    color: rgb(58, 42, 28);
+}
+
+.gw-disco__vaga--tem:hover {
+    translate: 0 -4px;
+}
+
+.gw-disco__vaga--fora {
+    background-color: rgba(0, 0, 0, 0.28);
+    color: rgba(241, 230, 204, 0.42);
+}
+
+.gw-disco__vaga--toca {
+    border-width: 3px;
+    padding: 1px 0 4px 0;
+    border-color: var(--gw-latao);
+}
+
+.gw-disco__vaga--casa {
+    height: 50px;
+    padding: 0 10px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.gw-disco__vaga-disco {
+    width: 34px;
+    height: 34px;
+}
+
+.gw-disco__vaga-numero {
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-center;
+    font-size: 17px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__vaga--casa .gw-disco__vaga-numero {
+    margin: 0 10px;
+}
+
+.gw-disco__vaga-titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__vaga-data {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 1px;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: 16px;
+    color: rgb(255, 233, 176);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-disco__gabinete-nota {
+    margin: 0;
+    padding: 0;
+    margin-top: 4px;
+    white-space: normal;
+    font-size: 19px;
+    color: rgb(214, 193, 150);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-disco__foco {
+    border-width: 3px;
+    border-color: var(--gw-latao);
+}
+
+/* ---------- o catálogo aberto (.cat, .cl, .cr) ---------- */
+.gw-disco__catalogo {
+    position: absolute;
+    left: 520px;
+    top: 76px;
+    width: 1052px;
+    height: 770px;
+    flex-direction: row;
+    border-bottom-width: 2px;
+    border-color: rgb(217, 201, 163);
+    background-color: rgb(241, 230, 204);
+    color: rgb(58, 42, 28);
+}
+
+.gw-disco__dobra {
+    position: absolute;
+    left: 474px;
+    top: 0;
+    bottom: 0;
+    width: 52px;
+}
+
+.gw-disco__esquerda {
+    width: 500px;
+    padding: 20px 24px;
+    border-right-width: 1px;
+    border-color: rgb(205, 187, 146);
+}
+
+.gw-disco__direita {
+    flex-grow: 1;
+    flex-basis: 0;
+    padding: 22px 26px;
+}
+
+.gw-disco__cab {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__capa-titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 33px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__italico {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 18px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-disco__capa-linha {
+    margin-bottom: 6px;
+}
+
+.gw-disco__linha {
+    flex-direction: row;
+    align-items: center;
+    min-height: 64px;
+    margin: 0;
+    padding: 7px 8px;
+    border-width: 0;
+    border-radius: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(58, 42, 28);
+}
+
+.gw-disco__linha:hover {
+    background-color: rgba(251, 244, 224, 0.6);
+}
+
+.gw-disco__linha--on,
+.gw-disco__linha--on:hover {
+    padding-left: 4px;
+    border-left-width: 4px;
+    border-left-color: rgb(63, 90, 69);
+    background-color: rgb(251, 244, 224);
+}
+
+.gw-disco__linha.gw-disco__foco {
+    padding: 4px 5px;
+    border-width: 3px;
+    border-color: var(--gw-latao);
+}
+
+.gw-disco__linha--fora {
+    opacity: 0.62;
+}
+
+.gw-disco__linha-numero {
+    width: 20px;
+    margin: 0;
+    padding: 0;
+    -unity-text-align: middle-right;
+    font-size: 18px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-disco__linha-disco {
+    width: 46px;
+    height: 46px;
+    margin: 0 12px;
+    flex-shrink: 0;
+}
+
+.gw-disco__linha-nomes {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.gw-disco__linha-titulo {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__linha-preco {
+    margin: 0;
+    padding: 0;
+    margin-left: 10px;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__carimbo {
+    flex-shrink: 0;
+    max-width: 136px;
+    margin-left: 10px;
+    padding: 2px 8px;
+    border-width: 2.5px;
+    border-color: rgb(63, 90, 69);
+    border-radius: 4px;
+    rotate: -6deg;
+    opacity: 0.88;
+    color: rgb(63, 90, 69);
+}
+
+.gw-disco__carimbo--cinza {
+    border-width: 1.5px;
+    border-color: rgb(140, 122, 98);
+    color: rgb(110, 94, 74);
+}
+
+.gw-disco__carimbo--azul {
+    border-color: rgb(53, 80, 124);
+    color: rgb(53, 80, 124);
+}
+
+.gw-disco__carimbo--cupom {
+    padding: 4px 10px;
+    border-width: 0;
+}
+
+.gw-disco__carimbo-texto {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: middle-center;
+    font-size: 16px;
+    letter-spacing: 0.8px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__estado .gw-disco__carimbo {
+    max-width: none;
+    margin: 0 14px 0 4px;
+}
+
+.gw-disco__paginas {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+}
+
+.gw-disco__pagina-ir {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    margin: 0;
+    padding: 0;
+    border-width: 1px;
+    border-color: rgb(185, 154, 98);
+    border-radius: 16px;
+    background-color: rgb(251, 245, 228);
+    -unity-text-align: middle-center;
+    font-size: 26px;
+    color: rgb(90, 66, 34);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__pagina-ir:disabled {
+    opacity: 0.3;
+}
+
+.gw-disco__pagina-texto {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    margin: 0 12px;
+    white-space: normal;
+    font-size: 18px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__linha-nomes > Label {
+    -unity-text-align: middle-left;
+}
+
+.gw-disco__estado .gw-disco__carimbo-texto,
+.gw-disco__canhoto-carimbo > .gw-disco__carimbo-texto {
+    white-space: nowrap;
+}
+
+/* ---------- o disco escolhido ---------- */
+.gw-disco__alto {
+    flex-direction: row;
+    align-items: center;
+}
+
+.gw-disco__grande {
+    flex-shrink: 0;
+    width: 190px;
+    height: 190px;
+    margin-right: 22px;
+}
+
+.gw-disco__alto-textos {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.gw-disco__nome {
+    margin: 0;
+    padding: 0;
+    margin: 2px 0;
+    white-space: normal;
+    font-size: 33px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__formacao {
+    font-size: 21px;
+}
+
+.gw-disco__descricao {
+    margin: 0;
+    padding: 0;
+    margin-top: 12px;
+    white-space: normal;
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__capa {
+    margin-top: 2px;
+    font-size: 19px;
+}
+
+.gw-disco__estado {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.gw-disco__estado-nota {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__etiqueta {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 12px;
+    padding: 8px 14px 8px 30px;
+}
+
+.gw-disco__etiqueta-figura {
+    flex-shrink: 0;
+    width: 36px;
+    height: 28px;
+    margin: 0 17px 0 5px;
+    background-image: url("project://database/Assets/_Glasswright/Art/Vector/Paper/RecordParcel.svg");
+    background-size: 36px 28px;
+}
+
+.gw-disco__etiqueta-textos {
+    flex-shrink: 1;
+}
+
+.gw-disco__etiqueta-quando {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    letter-spacing: 1px;
+    color: rgb(90, 70, 48);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__etiqueta-via {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__etiqueta-nota {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__botao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    margin: 0;
+    padding: 0 22px;
+    border-width: 0 0 3px 0;
+    border-color: rgb(37, 58, 43);
+    border-radius: 8px;
+    background-color: rgb(63, 90, 69);
+    color: rgb(246, 239, 220);
+}
+
+.gw-disco__botao:hover {
+    background-color: rgb(74, 106, 81);
+}
+
+.gw-disco__botao--anotar {
+    align-self: flex-start;
+    margin-top: 12px;
+}
+
+.gw-disco__botao-texto {
+    margin: 0;
+    padding: 0;
+    margin-right: 6px;
+    font-size: 23px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__parado,
+.gw-disco__parado:hover {
+    border-width: 1px;
+    border-color: rgb(185, 162, 116);
+    background-color: rgb(226, 209, 168);
+    color: rgb(90, 70, 48);
+}
+
+.gw-disco__vazado {
+    border-width: 1.5px;
+    border-color: rgb(140, 115, 80);
+    background-color: rgba(0, 0, 0, 0);
+    color: rgb(58, 42, 28);
+}
+
+.gw-disco__vazado:hover {
+    background-color: rgba(140, 115, 80, 0.14);
+}
+
+.gw-disco__vazado .gw-cad__tecla {
+    border-color: rgb(58, 42, 28);
+    color: rgb(58, 42, 28);
+}
+
+/* ---------- o cupom (.cupom) ---------- */
+.gw-disco__cupom {
+    margin-top: auto;
+    padding: 12px 16px;
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+.gw-disco__tesoura {
+    position: absolute;
+    left: -9px;
+    top: -9px;
+    width: 20px;
+    height: 20px;
+    background-color: rgb(241, 230, 204);
+}
+
+.gw-disco__cupom-linha {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    border-bottom-width: 1px;
+    border-color: rgba(53, 80, 124, 0.2);
+}
+
+.gw-disco__cupom-linha--ultima {
+    border-bottom-width: 0;
+}
+
+.gw-disco__mao {
+    margin: 0;
+    padding: 0;
+    margin-right: auto;
+    font-size: 24px;
+    color: rgb(44, 61, 92);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.gw-disco__cupom-preco {
+    margin: 0;
+    padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__cupom-lata {
+    margin-left: auto;
+    color: rgb(90, 70, 48);
+}
+
+.gw-disco__soma {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__falta {
+    color: rgb(162, 59, 42);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__riscar {
+    width: 22px;
+    height: 22px;
+    margin: 0 0 0 8px;
+    padding: 0;
+    border-width: 1.5px;
+    border-color: rgb(140, 115, 80);
+    border-radius: 11px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gw-disco__riscar:hover {
+    background-color: rgba(162, 59, 42, 0.16);
+}
+
+.gw-disco__enviar {
+    margin-top: 10px;
+}
+
+.gw-disco__pe {
+    margin-top: 6px;
+}
+
+.gw-disco__prazo {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-disco__galeria {
+    flex-direction: row;
+    align-items: center;
+    align-self: flex-start;
+    margin: 2px 0 0 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gw-disco__galeria-texto {
+    margin: 0;
+    padding: 0;
+    margin-right: 4px;
+    border-bottom-width: 1px;
+    border-color: rgb(63, 90, 69);
+    font-size: 19px;
+    color: rgb(63, 90, 69);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__galeria .gw-cad__tecla {
+    border-color: rgb(58, 42, 28);
+    color: rgb(58, 42, 28);
+}
+
+/* ---------- o canhoto (.env) ---------- */
+.gw-disco__canhoto {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(18, 12, 7, 0.75);
+}
+
+.gw-disco__canhoto-papel {
+    width: 540px;
+    padding: 30px 36px;
+    border-bottom-width: 2px;
+    border-color: rgb(217, 201, 163);
+    background-color: rgb(241, 230, 204);
+    color: rgb(58, 42, 28);
+    rotate: -1deg;
+}
+
+.gw-disco__canhoto-figura {
+    align-self: center;
+    width: 106px;
+    height: 70px;
+    margin: 16px 0;
+    background-image: url("project://database/Assets/_Glasswright/Art/Vector/Paper/PostalOrder.svg");
+    background-size: 106px 70px;
+}
+
+.gw-disco__canhoto-carimbo {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    max-width: none;
+}
+
+.gw-disco__canhoto-titulo {
+    margin: 0;
+    padding: 0;
+    font-size: 29px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-disco__canhoto-texto {
+    margin: 0;
+    padding: 0;
+    margin-bottom: 14px;
+    white-space: normal;
+    font-size: 22px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}

@@ -79,7 +79,7 @@ namespace Glasswright.App.House
                 + (next < 0 ? NotebookLine(NotebookText.TopTitle) : NotebookFormat(NotebookText.NextTitle, Text(_titleNames[next])));
         }
 
-        // HTML: o t de cada linha (CX.olha). Disco diz só "Compra" até o catálogo que os vende (E04).
+        // HTML: o t de cada linha (CX.olha).
         internal string LedgerText(LedgerEntry e)
         {
             switch (e.Reason)
@@ -93,6 +93,8 @@ namespace Glasswright.App.House
                 case LedgerReason.Voucher: return NotebookLine(NotebookText.LedgerVoucher);
                 case LedgerReason.TinAdjustment: return NotebookLine(NotebookText.LedgerAdjustment);
                 case LedgerReason.Tool when e.Ids != null && e.Ids.Count > 0: return string.Join(", ", e.Ids.ConvertAll(DrawerName));
+                case LedgerReason.Records when e.Ids != null && e.Ids.Count > 0:
+                    return string.Join(", ", e.Ids.ConvertAll(id => NotebookFormat(NotebookText.LedgerRecord, RecordTitle(id))));
                 case LedgerReason.Glass when e.Family != null:
                     return (e.Sheet >= 0 ? At(_sheetNames, e.Sheet) : FamilyPlural(e.Family)) + ", " + Metres(e.SquareMeters);
                 default: return NotebookLine(NotebookText.LedgerPurchase);

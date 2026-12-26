@@ -100,6 +100,11 @@ namespace Glasswright.App.House
         {
             if (_counter == null || !_counter.IsShort || !_counter.CanPointToGallery) return;
             LeaveGlassCo();
+            GoToTheGalleryFolder();
+        }
+
+        private void GoToTheGalleryFolder()
+        {
             GoToTheStation(RoomIds.Workshop, FolderStation);
             ShowPlain(Shop(GlassCoText.GalleryBuys));
         }

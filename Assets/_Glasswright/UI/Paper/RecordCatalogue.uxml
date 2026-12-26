@@ -1,0 +1,123 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Notebook.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/GlassCo.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/RecordCatalogue.uss" />
+    <ui:VisualElement name="disco-tela" class="gw-disco gw-disco--oculto">
+        <ui:VisualElement name="disco-palco" class="gw-cad__palco">
+            <ui:VisualElement class="gw-cad__topo">
+                <ui:Button name="disco-fechar" class="gw-cad__fechar" focusable="false">
+                    <ui:Label name="disco-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    <ui:Label name="disco-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="gw-cad__marca" picking-mode="Ignore">
+                    <ui:Label name="disco-titulo" class="gw-cad__titulo" picking-mode="Ignore" />
+                    <ui:Label name="disco-sub" class="gw-cad__data" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-cad__lata" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-cad__lata-linha" picking-mode="Ignore">
+                        <ui:Label name="disco-moedas" class="gw-cad__moedas" picking-mode="Ignore" />
+                        <ui:Label name="disco-unidade" class="gw-cad__unidade" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="disco-na-lata" class="gw-cad__na-lata" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-disco__gram" picking-mode="Ignore">
+                <ui:VisualElement name="disco-prato" class="gw-disco__prato" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-disco__pino" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="disco-tocando" class="gw-disco__tocando" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-disco__gabinete">
+                <ui:Label name="disco-gabinete-cab" class="gw-disco__gabinete-cab" picking-mode="Ignore" />
+                <ui:VisualElement name="disco-divisorias" class="gw-disco__divisorias" />
+                <ui:Label name="disco-gabinete-nota" class="gw-disco__gabinete-nota" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-disco__catalogo">
+                <ui:VisualElement name="disco-dobra" class="gw-disco__dobra" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-disco__esquerda">
+                    <ui:Label name="disco-capa-cab" class="gw-disco__cab" picking-mode="Ignore" />
+                    <ui:Label name="disco-capa-titulo" class="gw-disco__capa-titulo" picking-mode="Ignore" />
+                    <ui:Label name="disco-capa-linha" class="gw-disco__italico gw-disco__capa-linha" picking-mode="Ignore" />
+                    <ui:VisualElement name="disco-linhas" class="gw-disco__linhas" />
+                    <ui:VisualElement class="gw-disco__paginas">
+                        <ui:Button name="disco-pagina-antes" class="gw-disco__pagina-ir" focusable="false" text="&#8249;" />
+                        <ui:Label name="disco-pagina" class="gw-disco__pagina-texto" picking-mode="Ignore" />
+                        <ui:Button name="disco-pagina-depois" class="gw-disco__pagina-ir" focusable="false" text="&#8250;" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-disco__direita">
+                    <ui:VisualElement class="gw-disco__alto" picking-mode="Ignore">
+                        <ui:VisualElement name="disco-grande" class="gw-disco__grande" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-disco__alto-textos" picking-mode="Ignore">
+                            <ui:Label name="disco-selo" class="gw-disco__cab" picking-mode="Ignore" />
+                            <ui:Label name="disco-nome" class="gw-disco__nome" picking-mode="Ignore" />
+                            <ui:Label name="disco-formacao" class="gw-disco__italico gw-disco__formacao" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Label name="disco-descricao" class="gw-disco__descricao" picking-mode="Ignore" />
+                    <ui:Label name="disco-capa" class="gw-disco__italico gw-disco__capa" picking-mode="Ignore" />
+                    <ui:VisualElement name="disco-estado" class="gw-disco__estado" picking-mode="Ignore">
+                        <ui:VisualElement name="disco-estado-carimbo" class="gw-disco__estado-carimbo" picking-mode="Ignore" />
+                        <ui:Label name="disco-estado-nota" class="gw-disco__estado-nota" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement name="disco-etiqueta" class="gw-disco__etiqueta" picking-mode="Ignore">
+                        <ui:VisualElement class="gw-disco__etiqueta-figura" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-disco__etiqueta-textos" picking-mode="Ignore">
+                            <ui:Label name="disco-etiqueta-quando" class="gw-disco__etiqueta-quando" picking-mode="Ignore" />
+                            <ui:Label name="disco-etiqueta-via" class="gw-disco__etiqueta-via" picking-mode="Ignore" />
+                            <ui:Label name="disco-etiqueta-nota" class="gw-disco__etiqueta-nota" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                    <ui:Button name="disco-anotar" class="gw-disco__botao gw-disco__botao--anotar" focusable="false">
+                        <ui:Label name="disco-anotar-texto" class="gw-disco__botao-texto" picking-mode="Ignore" />
+                        <ui:Label name="disco-anotar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:VisualElement class="gw-disco__cupom">
+                        <ui:VisualElement name="disco-picote" class="gw-disco__fundo" picking-mode="Ignore" />
+                        <ui:VisualElement name="disco-tesoura" class="gw-disco__tesoura" picking-mode="Ignore" />
+                        <ui:Label name="disco-cupom-cab" class="gw-disco__cab" picking-mode="Ignore" />
+                        <ui:Label name="disco-cupom-como" class="gw-disco__italico" picking-mode="Ignore" />
+                        <ui:Label name="disco-cupom-vazio" class="gw-disco__italico gw-disco__cupom-linha" picking-mode="Ignore" />
+                        <ui:VisualElement name="disco-cupom-linhas" class="gw-disco__cupom-linhas" />
+                        <ui:VisualElement class="gw-disco__cupom-linha" picking-mode="Ignore">
+                            <ui:Label name="disco-soma" class="gw-disco__soma" picking-mode="Ignore" />
+                            <ui:Label name="disco-cupom-lata" class="gw-disco__cupom-preco gw-disco__cupom-lata" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:VisualElement class="gw-disco__cupom-linha gw-disco__cupom-linha--ultima" picking-mode="Ignore">
+                            <ui:Label name="disco-fica" class="gw-disco__cupom-preco" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Button name="disco-enviar" class="gw-disco__botao gw-disco__enviar" focusable="false">
+                            <ui:Label name="disco-enviar-texto" class="gw-disco__botao-texto" picking-mode="Ignore" />
+                            <ui:Label name="disco-enviar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                        </ui:Button>
+                        <ui:VisualElement class="gw-disco__pe">
+                            <ui:Label name="disco-prazo" class="gw-disco__prazo" picking-mode="Ignore" />
+                            <ui:Button name="disco-galeria" class="gw-disco__galeria" focusable="false">
+                                <ui:Label name="disco-galeria-texto" class="gw-disco__galeria-texto" picking-mode="Ignore" />
+                                <ui:Label name="disco-galeria-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                            </ui:Button>
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="disco-dica" class="gw-loja__dica" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="disco-canhoto" class="gw-disco__canhoto">
+            <ui:VisualElement class="gw-disco__canhoto-papel">
+                <ui:VisualElement class="gw-disco__canhoto-figura" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-disco__carimbo gw-disco__carimbo--azul gw-disco__canhoto-carimbo" picking-mode="Ignore">
+                    <ui:Label name="disco-canhoto-carimbo" class="gw-disco__carimbo-texto" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="disco-canhoto-titulo" class="gw-disco__canhoto-titulo" picking-mode="Ignore" />
+                <ui:Label name="disco-canhoto-corpo" class="gw-disco__canhoto-texto" picking-mode="Ignore" />
+                <ui:Label name="disco-canhoto-quando" class="gw-disco__canhoto-texto" picking-mode="Ignore" />
+                <ui:Button name="disco-guardar" class="gw-disco__botao" focusable="false">
+                    <ui:Label name="disco-guardar-texto" class="gw-disco__botao-texto" picking-mode="Ignore" />
+                    <ui:Label name="disco-guardar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

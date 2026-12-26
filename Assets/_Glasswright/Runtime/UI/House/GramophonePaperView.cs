@@ -127,9 +127,13 @@ namespace Glasswright.UI.House
         }
 
         /// <summary>A linha "Catálogo de" da revista.</summary>
-        public void ShowCatalogue(string line)
+        public void ShowCatalogue(string brand, string line, string season)
         {
-            if (_document.rootVisualElement?.Q<Label>("catalogo-de") is { } label) label.text = line;
+            var root = _document.rootVisualElement;
+            if (root == null) return;
+            root.Q<Label>("catalogo-marca").text = brand;
+            root.Q<Label>("catalogo-de").text = line;
+            root.Q<Label>("catalogo-estacao").text = season;
         }
 
         /// <summary>Os textos de uma capa, separados por "|" (testes).</summary>
