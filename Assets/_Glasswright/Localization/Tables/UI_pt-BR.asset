@@ -7089,6 +7089,62 @@ MonoBehaviour:
     m_Localized: Montar o vitral da galeria
     m_Metadata:
       m_Items: []
+  - m_Id: 8740461510295552
+    m_Localized: 'Tampa pregada. Na etiqueta: Pembroke, Bath.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565184
+    m_Localized: "O caixote da galeria ainda est\xE1 no p\xE1tio: despache-o na charrete antes de embalar a encomenda de {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565185
+    m_Localized: A charrete ainda tem vidro seu. Descarregue primeiro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565186
+    m_Localized: "A charrete j\xE1 leva o caixote de {0}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565187
+    m_Localized: "Despachar encerra o dia. O Sr. Tobin leva o caixote \xE0 esta\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565188
+    m_Localized: Despachar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565189
+    m_Localized: "Ainda n\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565190
+    m_Localized: "Esse \xE9 pra Bath? Ent\xE3o vai no trem das quatro. Amanh\xE3 cedo a Sra. Pembroke j\xE1 est\xE1 de martelo na m\xE3o, abrindo o caixote."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565191
+    m_Localized: "Mais um pra Milsom Street! Esse vai deitado na palha, e a \xE9gua j\xE1 conhece o caminho da esta\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565192
+    m_Localized: "\xC9 pra Bath outra vez? O chefe da esta\xE7\xE3o j\xE1 pergunta pelo caixote da oficina antes mesmo de eu parar a charrete."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565193
+    m_Localized: "O caixote foi para Bath. O vale vem amanh\xE3, pelo correio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565194
+    m_Localized: Embalar para Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565195
+    m_Localized: Ver o caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565196
+    m_Localized: Despachar para Bath
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

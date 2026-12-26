@@ -7089,6 +7089,62 @@ MonoBehaviour:
     m_Localized: Assemble the gallery window
     m_Metadata:
       m_Items: []
+  - m_Id: 8740461510295552
+    m_Localized: 'Lid nailed. On the label: Pembroke, Bath.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565184
+    m_Localized: 'The gallery crate is still in the yard: send it off with the cart before packing the commission for {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565185
+    m_Localized: The cart still has your glass on it. Unload first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565186
+    m_Localized: The cart is already taking the crate for {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565187
+    m_Localized: Sending it ends the day. Mr Tobin takes the crate to the station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565188
+    m_Localized: Send off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565189
+    m_Localized: Not yet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565190
+    m_Localized: "This one for Bath? Then it\u2019s on the four o\u2019clock train. First thing tomorrow, Mrs Pembroke will have the hammer in hand, opening the crate."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565191
+    m_Localized: Another one for Milsom Street! This one rides lying in the straw, and the mare knows the way to the station.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565192
+    m_Localized: "Bath again? The stationmaster asks after the workshop\u2019s crate before I\u2019ve even stopped the cart."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565193
+    m_Localized: The crate has gone to Bath. The postal order comes tomorrow, by post.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565194
+    m_Localized: Pack for Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565195
+    m_Localized: See the crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8740461753565196
+    m_Localized: Send it to Bath
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

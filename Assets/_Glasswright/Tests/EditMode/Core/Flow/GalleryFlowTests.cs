@@ -226,6 +226,29 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsNotNull(s.ActiveBoard);
         }
 
+        [TestCase(BoardStage.Crate, PanelsLocation.Yard, true)]
+        [TestCase(BoardStage.Crate, PanelsLocation.Crate, true)]
+        [TestCase(BoardStage.Crate, PanelsLocation.Table, false)]
+        [TestCase(BoardStage.Built, PanelsLocation.Yard, false)]
+        public void OrderWaitsForTheCrate_OnlyWithBothInTheYard(BoardStage stage, PanelsLocation panels, bool waits)
+        {
+            // HTML: NV.galStation, 96b64ee4
+            var s = NewGame();
+            s.CurrentOrder = "E01";
+            s.Panels = panels;
+            s.ActiveBoard = new GalleryBoard { Stage = stage };
+            Assert.AreEqual(waits, GalleryFlow.OrderWaitsForTheCrate(s));
+        }
+
+        [Test]
+        public void Pack_BoardStillToBuild_IsRefused()
+        {
+            var s = NewGame();
+            s.ActiveBoard = new GalleryBoard();
+            Assert.IsFalse(GalleryFlow.Pack(s));
+            Assert.AreEqual(BoardStage.Card, s.ActiveBoard.Stage);
+        }
+
         [Test]
         public void Ship_BeforeCrate_DoesNothing()
         {

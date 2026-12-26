@@ -29,5 +29,14 @@ namespace Glasswright.Core.House
 
         /// <summary>Prancha da galeria na mesa: "Montar o vitral da galeria" (81b4d7df).</summary>
         BuildTheGalleryWindow,
+
+        /// <summary>Painel da galeria montado, no caixote do pátio: "Embalar para Bath" (90df02e4).</summary>
+        PackForBath,
+
+        /// <summary>Caixote da galeria pronto: "Ver o caixote" (5c1c7a4b).</summary>
+        SeeTheCrate,
+
+        /// <summary>Charrete com o caixote da galeria à espera: "Despachar para Bath" (4701167b).</summary>
+        SendToBath,
     }
 }

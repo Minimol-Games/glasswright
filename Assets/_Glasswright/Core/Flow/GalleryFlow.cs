@@ -118,11 +118,23 @@ namespace Glasswright.Core.Flow
         public static bool OrderTakesTheTable(GameState s) =>
             s.ActiveBoard != null && OrderFlow.HasActiveOrder(s) && !s.Built && s.ActiveBoard.Stage != BoardStage.Built;
 
+        /// <summary>
+        /// O caixote do pátio está com a galeria e a encomenda espera o despacho para usá-lo. HTML: NV.galStation
+        /// (96b64ee4).
+        /// </summary>
+        public static bool OrderWaitsForTheCrate(GameState s) =>
+            s.ActiveBoard?.Stage == BoardStage.Crate && !string.IsNullOrEmpty(s.CurrentOrder) &&
+            (s.Panels == PanelsLocation.Yard || s.Panels == PanelsLocation.Crate);
+
+        /// <summary>O caixote da galeria está pronto e a charrete não tem vidro a descarregar. HTML: NV.galCarroca.</summary>
+        public static bool CanShip(GameState s) =>
+            s.ActiveBoard?.Stage == BoardStage.Crate && !(s.Glass?.Cargo?.Count > 0);
+
         /// <summary>Embala o painel montado no caixote do pátio. HTML: NV.galCaixoteFim.</summary>
         public static bool Pack(GameState s)
         {
             var b = s.ActiveBoard;
-            if (b == null || b.Stage == BoardStage.Crate) return false;
+            if (b == null || b.Stage != BoardStage.Built) return false;
             b.Stage = BoardStage.Crate;
             return true;
         }
