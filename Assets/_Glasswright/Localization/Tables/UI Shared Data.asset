@@ -6527,6 +6527,286 @@ MonoBehaviour:
     m_Key: rack.hintBack
     m_Metadata:
       m_Items: []
+  - m_Id: 8717278627397632
+    m_Key: tools.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918528
+    m_Key: tools.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918529
+    m_Key: tools.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918530
+    m_Key: tools.count
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918531
+    m_Key: tools.kit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918532
+    m_Key: tools.bought
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918533
+    m_Key: tools.paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918534
+    m_Key: tools.new
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918535
+    m_Key: tools.tagArrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918536
+    m_Key: tools.tagTomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918537
+    m_Key: tools.lessonsHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918538
+    m_Key: tools.inviteHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918539
+    m_Key: tools.inviteName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918540
+    m_Key: tools.inviteMany
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918541
+    m_Key: tools.inviteOne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918542
+    m_Key: tools.inviteNone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918543
+    m_Key: tools.inviteButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918544
+    m_Key: tools.pictureLabel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918545
+    m_Key: tools.whereHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918546
+    m_Key: tools.callHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918547
+    m_Key: tools.sourceHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918548
+    m_Key: tools.callAlways
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918549
+    m_Key: tools.callHere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918550
+    m_Key: tools.callKey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918551
+    m_Key: tools.callHold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918552
+    m_Key: tools.callSpace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918553
+    m_Key: tools.adaNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918554
+    m_Key: tools.comingHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918555
+    m_Key: tools.comingInTheMail
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918556
+    m_Key: tools.comingTomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918557
+    m_Key: tools.inUse
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918558
+    m_Key: tools.putAway
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918559
+    m_Key: tools.switchHelp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918560
+    m_Key: tools.footMany
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918561
+    m_Key: tools.footOne
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918562
+    m_Key: tools.hintTool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918563
+    m_Key: tools.hintToggle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918564
+    m_Key: tools.hintShop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918565
+    m_Key: tools.hintBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918566
+    m_Key: tools.kit.light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918567
+    m_Key: tools.kit.light.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918568
+    m_Key: tools.kit.lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918569
+    m_Key: tools.kit.lead.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918570
+    m_Key: tools.kit.against
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918571
+    m_Key: tools.kit.against.does
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918572
+    m_Key: tools.note.mesa_de_luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918573
+    m_Key: tools.note.filtro_de_chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918574
+    m_Key: tools.note.peca_contra_a_luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918575
+    m_Key: tools.note.L05
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918576
+    m_Key: tools.note.L04
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918577
+    m_Key: tools.note.L02
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918578
+    m_Key: tools.note.L01
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918579
+    m_Key: tools.note.L03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918580
+    m_Key: bench.demo.lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918581
+    m_Key: bench.demo.pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918582
+    m_Key: bench.demo.cor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918583
+    m_Key: bench.demo.forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918584
+    m_Key: bench.demo.local
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918585
+    m_Key: bench.demo.luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918586
+    m_Key: bench.demo.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918587
+    m_Key: bench.demo.contra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918588
+    m_Key: bench.demo.borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918589
+    m_Key: bench.demo.ref
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918590
+    m_Key: bench.demo.panoc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918591
+    m_Key: bench.demo.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918592
+    m_Key: bench.demo.montes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918593
+    m_Key: bench.demo.ferro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918594
+    m_Key: bench.card.lesson.stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918595
+    m_Key: bench.card.lesson.later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918596
+    m_Key: bench.card.lesson.ok
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

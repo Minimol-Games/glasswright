@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Glasswright.Core.Bench.Tools;
 using Glasswright.Framework.Bench;
+using Glasswright.UI.Paper;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
@@ -22,17 +23,22 @@ namespace Glasswright.UI.Bench
     {
         private const string HiddenClass = "gw-cartao-escondido";
         private const string WaitClass = "cartao__ok--espera";
+        private const string LessonClass = "gw-cartao-licao";
 
         [SerializeField] private UIDocument _document;
 
         [Tooltip("A tabela dos textos (UI): bench.card.*.")]
         [SerializeField] private LocalizedStringTable _texts;
 
+        [Tooltip("A figura de \"Como funciona\" de cada demonstração; as legendas são bench.demo.<demo>, separadas por \"|\".")]
+        [SerializeField] private ToolDemoPicture[] _pictures = new ToolDemoPicture[0];
+
         private VisualElement _root;
         private VisualElement _stage;
         private Button _ok;
         private StringTable _table;
         private ToolCard _card;
+        private bool _lesson;
 
         /// <inheritdoc />
         public event Action Confirmed;
@@ -56,7 +62,16 @@ namespace Glasswright.UI.Bench
         public void Show(ToolCard card)
         {
             if (card == _card) return;
+            Open(card, false);
+        }
+
+        /// <summary>E05 · mostra o cartão já visto, aberto da prateleira: fundo fechado, "Lição da bancada" e "Voltar" (HTML: rever).</summary>
+        public void ShowLesson(ToolCard card) => Open(card, true);
+
+        private void Open(ToolCard card, bool lesson)
+        {
             _card = card;
+            _lesson = lesson;
             SetReady(false);
             Refresh();
         }
@@ -106,9 +121,11 @@ namespace Glasswright.UI.Bench
         {
             if (_root == null) return;
             _root.EnableInClassList(HiddenClass, _card == null);
+            _root.EnableInClassList(LessonClass, _lesson);
             if (_card == null) return;
             var id = _card.Id;
-            Set("card-stamp", Upper(Text("bench.card.stamp")));
+            Set("card-stamp", Upper(Text(_lesson ? "bench.card.lesson.stamp" : "bench.card.stamp")));
+            ToolDemo.Show(_root.Q("card-demo"), PictureOf(_card.Demo), ToolDemo.Captions(Text("bench.demo." + _card.Demo)));
             Set("card-demo-label", Upper(Text("bench.card.demo")));
             Set("card-from", Upper(Text(_card.Store ? "bench.card.from.store" : "bench.card.from.kit")));
             Set("card-name", Text($"bench.card.{id}.name"));
@@ -123,9 +140,16 @@ namespace Glasswright.UI.Bench
             Set("card-key2", _card.Key2);
             Set("card-how", Text($"bench.card.{id}.how") + ".");
             Set("card-ada", $"“{Text($"bench.card.{id}.ada")}” — A.");
-            Set("card-later", Text("bench.card.later"));
+            Set("card-later", Text(_lesson ? "bench.card.lesson.later" : "bench.card.later"));
             Set("card-ok-key", "Enter");
-            Set("card-ok-text", Text("bench.card.ok"));
+            Set("card-ok-text", Text(_lesson ? "bench.card.lesson.ok" : "bench.card.ok"));
+        }
+
+        private Texture2D PictureOf(string demo)
+        {
+            foreach (var p in _pictures)
+                if (p.Demo == demo) return p.Picture;
+            return null;
         }
 
         private void Set(string name, string text)

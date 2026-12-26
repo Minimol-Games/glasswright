@@ -12,6 +12,11 @@
     background-color: rgba(20, 12, 6, 0.74); /* HTML: A.host.style.background */
 }
 
+/* E05 · aberto da prateleira, o cartão cobre a casa (HTML: rever, #1c120a). */
+.gw-cartao-licao {
+    background-color: rgb(28, 18, 10);
+}
+
 .gw-cartao-escondido {
     display: none;
 }

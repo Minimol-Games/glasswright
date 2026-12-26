@@ -1,5 +1,6 @@
 <ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
     <Style src="project://database/Assets/_Glasswright/UI/Bench/ToolCard.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/ToolDemo.uss" />
     <ui:VisualElement name="card-root" class="gw-cartao-raiz">
         <ui:VisualElement name="card-stage" class="gw-cartao-palco" picking-mode="Ignore">
             <ui:VisualElement name="card" class="cartao paper">

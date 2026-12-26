@@ -6553,6 +6553,286 @@ MonoBehaviour:
     m_Localized: voltar
     m_Metadata:
       m_Items: []
+  - m_Id: 8717278627397632
+    m_Localized: "Voltar \xE0 oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918528
+    m_Localized: Ferramentas da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918529
+    m_Localized: "o que est\xE1 na prateleira da oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918530
+    m_Localized: "Na prateleira \xB7 {0} ferramentas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918531
+    m_Localized: Do estojo da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918532
+    m_Localized: Comprado na Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918533
+    m_Localized: pago
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918534
+    m_Localized: Nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918535
+    m_Localized: "chegou \xB7 pacote no correio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918536
+    m_Localized: "chega amanh\xE3, no pacote"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918537
+    m_Localized: "Li\xE7\xF5es da bancada \xB7 rever"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918538
+    m_Localized: "Cart\xE3o da casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918539
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918540
+    m_Localized: Vidros em folha e mais {0} ferramentas no gaveteiro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918541
+    m_Localized: Vidros em folha e mais {0} ferramenta no gaveteiro.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918542
+    m_Localized: "Voc\xEA j\xE1 tem todas as ferramentas do Sr. Hale."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918543
+    m_Localized: "Ir \xE0 Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918544
+    m_Localized: Como funciona
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918545
+    m_Localized: Onde se usa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918546
+    m_Localized: Como se chama
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918547
+    m_Localized: De onde veio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918548
+    m_Localized: "Sempre \xE0 m\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918549
+    m_Localized: Liga e desliga aqui
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918550
+    m_Localized: Tecla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918551
+    m_Localized: (segurar)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918552
+    m_Localized: "Espa\xE7o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918553
+    m_Localized: "\u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918554
+    m_Localized: Paga, a caminho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918555
+    m_Localized: "O pacote do Sr. Hale est\xE1 na correspond\xEAncia. Abra para pendurar aqui."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918556
+    m_Localized: "Chega amanh\xE3 cedo, num pacote, com o correio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918557
+    m_Localized: Em uso na mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918558
+    m_Localized: Guardada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918559
+    m_Localized: "Guardar n\xE3o vende nem perde a ferramenta: ela s\xF3 sai de cima da mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918560
+    m_Localized: "Falta alguma coisa? O gaveteiro do Sr. Hale tem mais {0} ferramentas, al\xE9m dos vidros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918561
+    m_Localized: "Falta alguma coisa? O gaveteiro do Sr. Hale tem mais {0} ferramenta, al\xE9m dos vidros."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918562
+    m_Localized: ferramenta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918563
+    m_Localized: usar ou guardar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918564
+    m_Localized: "ir \xE0 Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918565
+    m_Localized: voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918566
+    m_Localized: Mesa de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918567
+    m_Localized: "Acende a mesa por baixo e mostra a cor verdadeira de cada pe\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918568
+    m_Localized: Filtro de chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918569
+    m_Localized: "Destaca s\xF3 as pe\xE7as de muito chumbo, que d\xE3o a estrutura do desenho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918570
+    m_Localized: "Pe\xE7a contra a luz"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918571
+    m_Localized: "Ergue a pe\xE7a da m\xE3o e mostra o vidro dela em tamanho dobrado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918572
+    m_Localized: Acenda a mesa antes de escolher. De dia, a luz da janela engana a gente.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918573
+    m_Localized: "As pe\xE7as de muito chumbo d\xE3o a estrutura. Comece por elas quando o desenho confundir a vista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918574
+    m_Localized: "Toda pe\xE7a merece ser olhada contra a luz uma vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918575
+    m_Localized: "Se eu fosse voc\xEA, comprava este primeiro. Limpar nunca foi a parte bonita do of\xEDcio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918576
+    m_Localized: "Ela serve para as pe\xE7as mi\xFAdas. E para voc\xEA achar o que eu escondo nos vitrais."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918577
+    m_Localized: "Comece pelos cantos e depois v\xE1 para as bordas. O miolo acaba se resolvendo sozinho."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918578
+    m_Localized: "Quando o vitral passar de cem pe\xE7as, voc\xEA vai me agradecer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918579
+    m_Localized: "Isso n\xE3o \xE9 trapa\xE7a, n\xE3o. Meu mestre chamava de \u201Cperguntar \xE0 mesa\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918580
+    m_Localized: aproxima sem mexer na mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918581
+    m_Localized: "o tracejado \xE9 o pano comum"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918582
+    m_Localized: "rubis|\xE2mbares|verdes|azuis|claros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918583
+    m_Localized: cantos|bordas|miolo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918584
+    m_Localized: "3 \xB7 o ponto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918585
+    m_Localized: 'aceso: a cor verdadeira'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918586
+    m_Localized: "s\xF3 as de muito chumbo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918587
+    m_Localized: segure para erguer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918588
+    m_Localized: "s\xF3 as pe\xE7as da borda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918589
+    m_Localized: "com o desenho \xE0 vista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918590
+    m_Localized: segure e esfregue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918591
+    m_Localized: "J \xB7 juntar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918592
+    m_Localized: arraste para um monte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918593
+    m_Localized: "segure\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918594
+    m_Localized: "Li\xE7\xE3o da bancada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918595
+    m_Localized: "Da prateleira, voc\xEA rev\xEA quando quiser."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918596
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -6553,6 +6553,286 @@ MonoBehaviour:
     m_Localized: back
     m_Metadata:
       m_Items: []
+  - m_Id: 8717278627397632
+    m_Localized: Back to the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918528
+    m_Localized: "Ada\u2019s tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918529
+    m_Localized: "what\u2019s on the workshop shelf"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918530
+    m_Localized: "On the shelf \xB7 {0} tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918531
+    m_Localized: "From Ada\u2019s kit"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918532
+    m_Localized: Bought at the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918533
+    m_Localized: paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918534
+    m_Localized: New
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918535
+    m_Localized: "arrived \xB7 parcel in the post"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918536
+    m_Localized: arrives tomorrow, in the parcel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918537
+    m_Localized: "Bench lessons \xB7 review"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918538
+    m_Localized: "The shop\u2019s card"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918539
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918540
+    m_Localized: Sheet glass and {0} more tools in the drawers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918541
+    m_Localized: Sheet glass and {0} more tool in the drawers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918542
+    m_Localized: "You already have all of Mr Hale\u2019s tools."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918543
+    m_Localized: Go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918544
+    m_Localized: How it works
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918545
+    m_Localized: "Where it\u2019s used"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918546
+    m_Localized: "What it\u2019s called"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918547
+    m_Localized: Where it came from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918548
+    m_Localized: Always at hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918549
+    m_Localized: Switch it on and off here
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918550
+    m_Localized: Key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918551
+    m_Localized: (hold)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918552
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918553
+    m_Localized: "\u201C{0}\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918554
+    m_Localized: Paid, on its way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918555
+    m_Localized: "Mr Hale\u2019s parcel is in the post. Open it to hang it here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918556
+    m_Localized: Arrives early tomorrow, in a parcel, with the post.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918557
+    m_Localized: In use on the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918558
+    m_Localized: Put away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918559
+    m_Localized: "Putting it away doesn\u2019t sell or lose the tool: it just comes off the table."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918560
+    m_Localized: "Missing something? Mr Hale\u2019s drawers hold {0} more tools, besides the glass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918561
+    m_Localized: "Missing something? Mr Hale\u2019s drawers hold {0} more tool, besides the glass."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918562
+    m_Localized: tool
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918563
+    m_Localized: use or put away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918564
+    m_Localized: go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918565
+    m_Localized: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918566
+    m_Localized: Light table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918567
+    m_Localized: "Lights the table from below and shows each piece\u2019s true colour."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918568
+    m_Localized: Lead filter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918569
+    m_Localized: Highlights only the pieces with a lot of lead, which give the design its structure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918570
+    m_Localized: Piece against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918571
+    m_Localized: Raises the piece in your hand and shows its glass at double size.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918572
+    m_Localized: Light the table before choosing. By day, the window light fools you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918573
+    m_Localized: The pieces with a lot of lead give the structure. Start with them when the design confuses the eye.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918574
+    m_Localized: Every piece deserves to be looked at against the light once.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918575
+    m_Localized: "If I were you, I\u2019d buy this one first. Cleaning was never the pretty part of the trade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918576
+    m_Localized: "It\u2019s for the tiny pieces. And for finding what I hide in the windows."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918577
+    m_Localized: Start with the corners, then go to the edges. The middle ends up sorting itself out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918578
+    m_Localized: "When the window passes a hundred pieces, you\u2019ll thank me."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918579
+    m_Localized: "That\u2019s not cheating, no. My master called it \u201Casking the table\u201D."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918580
+    m_Localized: zooms in without moving the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918581
+    m_Localized: the dotted line is the plain cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918582
+    m_Localized: rubies|ambers|greens|blues|clears
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918583
+    m_Localized: corners|edges|middle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918584
+    m_Localized: "3 \xB7 the spot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918585
+    m_Localized: 'on: the true colour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918586
+    m_Localized: only the leaded ones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918587
+    m_Localized: hold to raise
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918588
+    m_Localized: only the edge pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918589
+    m_Localized: with the design in view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918590
+    m_Localized: hold and rub
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918591
+    m_Localized: "J \xB7 gather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918592
+    m_Localized: drag to a pile
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918593
+    m_Localized: "hold\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918594
+    m_Localized: Bench lesson
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918595
+    m_Localized: From the shelf, you can review it whenever you like.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8717278832918596
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

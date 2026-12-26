@@ -1,0 +1,24 @@
+/* E05, E08 · as legendas da figura de "Como funciona" (HTML: label, no pé do canvas de 510 × 300). */
+.gw-demo__legendas {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 5px;
+    flex-direction: row;
+}
+
+.gw-demo__celula {
+    flex-grow: 1;
+    flex-basis: 0;
+    align-items: center;
+}
+
+.gw-demo__legenda {
+    margin: 0;
+    padding: 0 6px 1px 6px;
+    white-space: nowrap;
+    background-color: rgba(43, 28, 17, 0.85);
+    font-size: 18px;
+    color: rgb(241, 230, 204);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
