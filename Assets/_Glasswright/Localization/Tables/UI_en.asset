@@ -6833,6 +6833,214 @@ MonoBehaviour:
     m_Localized: Back
     m_Metadata:
       m_Items: []
+  - m_Id: 8725048101601280
+    m_Localized: Back to the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808896
+    m_Localized: Board rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808897
+    m_Localized: what is under way in the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808898
+    m_Localized: on the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808899
+    m_Localized: Commission from {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808900
+    m_Localized: For the Bath gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808901
+    m_Localized: Pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808902
+    m_Localized: '{0} of {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808903
+    m_Localized: Pays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808904
+    m_Localized: '{0} on delivery'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808905
+    m_Localized: Bath pays {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808906
+    m_Localized: "Copy \xB7 Bath pays {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808907
+    m_Localized: Now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808908
+    m_Localized: Take to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808909
+    m_Localized: Go to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808910
+    m_Localized: Undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808911
+    m_Localized: Keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808912
+    m_Localized: Undo this board? The pieces go back to the portfolio and the glass goes back to the rack.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808913
+    m_Localized: New board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808914
+    m_Localized: from the Pembroke Gallery portfolio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808915
+    m_Localized: "Pembroke Gallery \xB7 Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808916
+    m_Localized: A new board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808917
+    m_Localized: Pick a design you have already assembled, the window size and the cut. Mrs Pembroke buys the finished window.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808918
+    m_Localized: The glass comes off your rack. Anything missing can be ordered from right there.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808919
+    m_Localized: Open the portfolio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808920
+    m_Localized: The portfolio opens after your first delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808921
+    m_Localized: A portfolio of designs, with a Bath label. The ribbon is still tied.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808922
+    m_Localized: The table is taken up with the window for {0}. Take it to the crate first.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808923
+    m_Localized: The finished panel is still on the table. Take it to the crate, in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808924
+    m_Localized: "This board is still short of glass: {0}. It comes on Mr Tobin\u2019s cart."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808925
+    m_Localized: board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808926
+    m_Localized: take to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808927
+    m_Localized: back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808928
+    m_Localized: The window still needs measuring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808929
+    m_Localized: On the assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808930
+    m_Localized: "Assembled \xB7 on to the crate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808931
+    m_Localized: "Ready \xB7 take it to the crate, in the yard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808932
+    m_Localized: In the crate, in the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197504
+    m_Localized: On the rack, waiting for the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197505
+    m_Localized: "On the rack \xB7 the glass has arrived"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197506
+    m_Localized: "Waiting for glass \xB7 it comes on the cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197507
+    m_Localized: Short of glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197508
+    m_Localized: Fanlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197509
+    m_Localized: Half window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197510
+    m_Localized: Window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197511
+    m_Localized: Wide window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197512
+    m_Localized: Large window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197513
+    m_Localized: Church window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197514
+    m_Localized: Classic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197515
+    m_Localized: Along the lead
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197516
+    m_Localized: Frame first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197517
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -6833,6 +6833,214 @@ MonoBehaviour:
     m_Localized: Voltar
     m_Metadata:
       m_Items: []
+  - m_Id: 8725048101601280
+    m_Localized: "Voltar \xE0 oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808896
+    m_Localized: Estante de pranchas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808897
+    m_Localized: "o que est\xE1 em andamento na oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808898
+    m_Localized: na mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808899
+    m_Localized: Encomenda de {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808900
+    m_Localized: Para a galeria de Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808901
+    m_Localized: "Pe\xE7as"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808902
+    m_Localized: '{0} de {1}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808903
+    m_Localized: Paga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808904
+    m_Localized: '{0} na entrega'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808905
+    m_Localized: Bath paga {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808906
+    m_Localized: "C\xF3pia \xB7 Bath paga {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808907
+    m_Localized: Agora
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808908
+    m_Localized: "Levar \xE0 mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808909
+    m_Localized: Ir para a mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808910
+    m_Localized: Desfazer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808911
+    m_Localized: Manter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808912
+    m_Localized: "Desfazer esta prancha? As pe\xE7as voltam para a pasta e o vidro volta para a estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808913
+    m_Localized: Nova prancha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808914
+    m_Localized: da pasta da Galeria Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808915
+    m_Localized: "Galeria Pembroke \xB7 Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808916
+    m_Localized: Uma prancha nova
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808917
+    m_Localized: "Escolha um desenho que voc\xEA j\xE1 montou, o tamanho da janela e o corte. A Sra. Pembroke compra o vitral pronto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808918
+    m_Localized: "O vidro sai da sua estante. O que faltar, d\xE1 para pedir dali mesmo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808919
+    m_Localized: Abrir a pasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808920
+    m_Localized: A pasta abre depois da primeira entrega.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808921
+    m_Localized: "Uma pasta de desenhos, com etiqueta de Bath. A fita ainda est\xE1 atada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808922
+    m_Localized: "A mesa est\xE1 ocupada com a janela de {0}. Leve-a ao caixote primeiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808923
+    m_Localized: "O painel pronto ainda ocupa a mesa. Leve-o ao caixote, no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808924
+    m_Localized: 'Ainda falta vidro para esta prancha: {0}. Ele chega na charrete do Sr. Tobin.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808925
+    m_Localized: prancha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808926
+    m_Localized: "levar \xE0 mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808927
+    m_Localized: voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808928
+    m_Localized: Falta medir a janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808929
+    m_Localized: Na mesa de montagem
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808930
+    m_Localized: "Montada \xB7 segue para o caixote"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808931
+    m_Localized: "Pronta \xB7 leve ao caixote, no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808932
+    m_Localized: "No caixote, no p\xE1tio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197504
+    m_Localized: Na estante, esperando a mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197505
+    m_Localized: "Na estante \xB7 o vidro j\xE1 chegou"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197506
+    m_Localized: "Esperando o vidro \xB7 chega na charrete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197507
+    m_Localized: Falta vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197508
+    m_Localized: Bandeira
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197509
+    m_Localized: Meia janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197510
+    m_Localized: Janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197511
+    m_Localized: Janela larga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197512
+    m_Localized: Janela grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197513
+    m_Localized: Vitral de igreja
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197514
+    m_Localized: "Cl\xE1ssico"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197515
+    m_Localized: Pelo chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197516
+    m_Localized: Estrutura primeiro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197517
+    m_Localized: Radial
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

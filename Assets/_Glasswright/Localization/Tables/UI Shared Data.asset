@@ -6807,6 +6807,214 @@ MonoBehaviour:
     m_Key: bench.card.lesson.ok
     m_Metadata:
       m_Items: []
+  - m_Id: 8725048101601280
+    m_Key: boards.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808896
+    m_Key: boards.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808897
+    m_Key: boards.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808898
+    m_Key: boards.onTheTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808899
+    m_Key: boards.orderHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808900
+    m_Key: boards.galleryHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808901
+    m_Key: boards.pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808902
+    m_Key: boards.piecesOf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808903
+    m_Key: boards.pays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808904
+    m_Key: boards.onDelivery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808905
+    m_Key: boards.bathPays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808906
+    m_Key: boards.copyPays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808907
+    m_Key: boards.now
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808908
+    m_Key: boards.takeToTheTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808909
+    m_Key: boards.goToTheTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808910
+    m_Key: boards.undo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808911
+    m_Key: boards.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808912
+    m_Key: boards.undoQuestion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808913
+    m_Key: boards.newName
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808914
+    m_Key: boards.newNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808915
+    m_Key: boards.newHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808916
+    m_Key: boards.newTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808917
+    m_Key: boards.newText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808918
+    m_Key: boards.newGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808919
+    m_Key: boards.newOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808920
+    m_Key: boards.newClosed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808921
+    m_Key: boards.folderTied
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808922
+    m_Key: boards.busyWithOrder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808923
+    m_Key: boards.builtOnTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808924
+    m_Key: boards.shortOfGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808925
+    m_Key: boards.hintBoard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808926
+    m_Key: boards.hintTake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808927
+    m_Key: boards.hintBack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808928
+    m_Key: boards.place.measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808929
+    m_Key: boards.place.table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808930
+    m_Key: boards.place.built
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808931
+    m_Key: boards.place.ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048537808932
+    m_Key: boards.place.crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197504
+    m_Key: boards.place.waiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197505
+    m_Key: boards.place.arrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197506
+    m_Key: boards.place.coming
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197507
+    m_Key: boards.place.short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197508
+    m_Key: boards.size.fanlight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197509
+    m_Key: boards.size.half
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197510
+    m_Key: boards.size.window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197511
+    m_Key: boards.size.wide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197512
+    m_Key: boards.size.large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197513
+    m_Key: boards.size.church
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197514
+    m_Key: boards.cut.classico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197515
+    m_Key: boards.cut.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197516
+    m_Key: boards.cut.estrutura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8725048546197517
+    m_Key: boards.cut.radial
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

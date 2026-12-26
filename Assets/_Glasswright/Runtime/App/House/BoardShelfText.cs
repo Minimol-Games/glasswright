@@ -1,0 +1,40 @@
+namespace Glasswright.App.House
+{
+    /// <summary>Os textos da estante de pranchas, na ordem do campo do Inspector (E06; HTML: SCR.pran).</summary>
+    internal enum BoardShelfText
+    {
+        Close,
+        Title,
+        Subtitle,
+        OnTheTable,
+        OrderHeading,
+        GalleryHeading,
+        Pieces,
+        PiecesOf,
+        Pays,
+        OnDelivery,
+        BathPays,
+        CopyPays,
+        Now,
+        TakeToTheTable,
+        GoToTheTable,
+        Undo,
+        Keep,
+        UndoQuestion,
+        NewName,
+        NewNote,
+        NewHeading,
+        NewTitle,
+        NewText,
+        NewGlass,
+        NewOpen,
+        NewClosed,
+        FolderTied,
+        BusyWithOrder,
+        BuiltOnTable,
+        ShortOfGlass,
+        HintBoard,
+        HintTake,
+        HintBack,
+    }
+}

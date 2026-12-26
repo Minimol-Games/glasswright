@@ -1980,6 +1980,12 @@ namespace Glasswright.App.House
                 OpenNotebook();
                 return;
             }
+            // HTML: galStation, o cavalete da oficina abre a estante de pranchas.
+            if (_boardsView != null && Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == FolderStation)
+            {
+                OpenBoards();
+                return;
+            }
             // HTML: as estações com to "T08" abrem as ferramentas (NV.openShop).
             if (_toolsView != null && OpensTheTools(_house.Current.StationId(h)))
             {
