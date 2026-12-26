@@ -82,7 +82,7 @@ namespace Glasswright.Core.Flow
                 FirstOrder = index == 0,
             };
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
-                setup, tools);
+                setup, tools, BenchTableOptions.From(s, c));
         }
 
         /// <summary>

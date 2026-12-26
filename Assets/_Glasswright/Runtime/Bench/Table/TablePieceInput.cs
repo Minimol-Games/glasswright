@@ -100,8 +100,15 @@ namespace Glasswright.Bench.Table
         [Tooltip("Espaço (R3 no gamepad), segurado: ergue a peça sob o ponteiro contra a luz.")]
         [SerializeField] private InputActionReference _closeUp;
 
-        [Tooltip("HTML: acesso.alternar: um toque ergue a peça e outro desce. Fica aqui até as opções de acesso (H).")]
+        [Tooltip("HTML: acesso.alternar: um toque ergue a peça e outro desce. Na mesa do jogo vem das opções.")]
         [SerializeField] private bool _toggleHold;
+
+        /// <summary>D08 · um toque ergue a peça contra a luz e outro desce (HTML: acesso.alternar).</summary>
+        public bool ToggleHold
+        {
+            get => _toggleHold;
+            set => _toggleHold = value;
+        }
 
         private readonly PieceClickTiming _timing = new PieceClickTiming();
         private readonly List<double2> _targets = new List<double2>();

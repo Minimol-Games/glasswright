@@ -10,7 +10,7 @@ namespace Glasswright.Core.Flow
     public sealed class OrderTableOpening
     {
         public OrderTableOpening(string stainedGlass, string cut, int? size, bool shortScale, TableSetup setup,
-            BenchToolOptions tools = null)
+            BenchToolOptions tools = null, BenchTableOptions options = null)
         {
             StainedGlass = stainedGlass;
             Cut = cut;
@@ -18,6 +18,7 @@ namespace Glasswright.Core.Flow
             ShortScale = shortScale;
             Setup = setup;
             Tools = tools ?? new BenchToolOptions(ToolAccess.Bought, ToolAccess.Bought, ToolAccess.Bought, false);
+            Options = options ?? new BenchTableOptions();
         }
 
         /// <summary>Vitral da encomenda, em maiúsculas (HTML: r3(eid).id).</summary>
@@ -37,5 +38,8 @@ namespace Glasswright.Core.Flow
 
         /// <summary>D09 · as ferramentas da loja na mesa e o "Arrumar a mesa", pelas opções do jogo.</summary>
         public BenchToolOptions Tools { get; }
+
+        /// <summary>D09 · o que a casa faz, os gestos e o que a mesa mostra, pelas opções do jogo.</summary>
+        public BenchTableOptions Options { get; }
     }
 }

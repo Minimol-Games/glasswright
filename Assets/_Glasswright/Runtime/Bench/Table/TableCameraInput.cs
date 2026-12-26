@@ -42,8 +42,15 @@ namespace Glasswright.Bench.Table
         [SerializeField] private InputActionReference _padZoomStick;
         [SerializeField] private InputActionReference _padMove;
 
-        [Tooltip("Inverter a roda (HTML: inverter_roda). Provisório até as opções (E11).")]
+        [Tooltip("Inverter a roda (HTML: inverter_roda). Na mesa do jogo vem das opções.")]
         [SerializeField] private bool _invertWheel;
+
+        /// <summary>A roda aproxima ao contrário (HTML: controles.inverter_roda).</summary>
+        public bool InvertWheel
+        {
+            get => _invertWheel;
+            set => _invertWheel = value;
+        }
 
         private readonly TableDrag _drag = new TableDrag();
         private readonly TablePad _pad = new TablePad();

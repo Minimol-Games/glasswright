@@ -53,6 +53,15 @@ namespace Glasswright.Core.State
         /// <summary>D10 · o objetivo do tutorial de 3 peças já sumiu na primeira peça (f.s.flags.objetivoVisto).</summary>
         public bool ObjectiveSeen { get; set; }
 
+        /// <summary>
+        /// D06 · a primeira solda do jogo já passou: as próximas têm todas as juntas (f.s.flags.primeiraSolda, ao
+        /// contrário).
+        /// </summary>
+        public bool FirstSolderDone { get; set; }
+
+        /// <summary>D06 · o tutorial da solda acabou na primeira gota boa (f.s.flags.gwSoldaTut).</summary>
+        public bool SolderTutorialDone { get; set; }
+
         /// <summary>D11 · os recordes de tempo, pela chave "vitral|corte|peças" (f.s.recordes).</summary>
         public Dictionary<string, TimeRecord> Records { get; } = new Dictionary<string, TimeRecord>();
 

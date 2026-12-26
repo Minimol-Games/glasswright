@@ -4,6 +4,7 @@ using Glasswright.Core.Achievements;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Content;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.UI.Bench;
 using NUnit.Framework;
@@ -220,7 +221,7 @@ namespace Glasswright.PlayMode.Tests.House
             var bar = Object.FindAnyObjectByType<BenchTopBarView>();
             var cutting = Object.FindAnyObjectByType<CuttingTableView>();
             StringAssert.StartsWith("A janela da cozinha · ", cutting.TextOf("cut-subtitle"));
-            bench.HouseCuts = true;
+            OptionsFlow.SetOption(s, _boot.Content, "oficio.corte", "automatica");
             _boot.RestartBench();
             for (var i = 0; i < 30 && bar.TextOf("topo-title") == null; i++) yield return null;
             Assert.AreEqual("A janela da cozinha", bar.TextOf("topo-title"));
@@ -233,6 +234,58 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsTrue(s.Secrets.ContainsKey(bench.Glass.Id));
             Assert.IsTrue(s.Achievements.ContainsKey(AchievementId.FoundInTheGlass), "HTML: Y0, segredo");
+        }
+
+        [UnityTest]
+        public IEnumerator Options_ReachTheTable_AndTheSolderRunsByItself()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E02";
+            s.Orders["E02"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            foreach (var (id, value) in new[]
+                     {
+                         ("oficio.solda", "automatica"), ("oficio.polimento", "pular"), ("oficio.corte", "automatica"),
+                         ("mesa.contador", "desligado"),
+                     })
+                OptionsFlow.SetOption(s, _boot.Content, id, value);
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var bench = _boot.Bench;
+            Assert.IsNull(Object.FindAnyObjectByType<CuttingTableView>().Table, "HTML: oficio.corte, a casa corta");
+            Assert.IsFalse(bench.CounterOption);
+
+            // Recomeçar mantém o que já estava limpo (HTML: za, sujeiraMantida).
+            var dirty = bench.Table.CurrentDirt().Count;
+            Assert.Greater(dirty, 0, "a E02 chega com folhas sujas");
+            foreach (var p in bench.Table.Pieces) p.Dirt?.CleanAll();
+            var cleaned = bench.Table.CurrentDirt();
+            _boot.RestartBench();
+            CollectionAssert.AreEquivalent(cleaned, bench.Table.CurrentDirt(), "o limpo continua limpo");
+
+            var table = bench.Table;
+            foreach (var p in table.Pieces) table.PlaceDirect(p);
+            table.FinishMotion();
+            var start = Time.realtimeSinceStartupAsDouble;
+            while (bench.Solder == null && Time.realtimeSinceStartupAsDouble - start < 8) yield return null;
+            Assert.IsNotNull(bench.Solder);
+            Assert.IsTrue(bench.Solder.Automatic);
+            Assert.IsFalse(s.FirstSolderDone);
+            Time.timeScale = 8;
+            start = Time.realtimeSinceStartupAsDouble;
+            while (_boot.BenchOpen && Time.realtimeSinceStartupAsDouble - start < 20) yield return null;
+            Time.timeScale = 1;
+            Assert.IsFalse(_boot.BenchOpen, "sem polimento, a solda acaba a encomenda");
+            Assert.IsTrue(s.FirstSolderDone, "HTML: cs, flags.primeiraSolda = false");
+            Assert.AreEqual(OrderStage.Built, s.Orders["E02"]);
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
         }
 
         [UnityTest]

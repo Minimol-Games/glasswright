@@ -112,7 +112,7 @@ namespace Glasswright.App.House
             _house.SetCameraActive(false);
             SetHouseHudVisible(false);
             var o = BenchOpeningFlow.Open(State, _content, id);
-            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
+            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools, o.Options,
                 State.BenchOrders[id], OrderTitle(id), OrderClient(id));
         }
 
@@ -218,7 +218,7 @@ namespace Glasswright.App.House
             var kept = Bench.Table?.CurrentDirt();
             BenchOpeningFlow.Restart(State, id);
             var o = BenchOpeningFlow.Open(State, _content, id, null, kept);
-            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
+            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools, o.Options,
                 State.BenchOrders[id], OrderTitle(id), OrderClient(id));
         }
 
