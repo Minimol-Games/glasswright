@@ -6,7 +6,13 @@ o lugar certo (plano, convenções ou `desvios.md`).
 
 ---
 
-Nenhuma pendência aberta.
+- 26/12/2026 · **Menu inicial** (A11). O HTML abre num menu com Continuar, Novo jogo (3 espaços de save), Modo livre, Opções e
+  Créditos. Ele não está no inventário do plano. Opções: (a) portar o menu com os 3 espaços; (b) um menu simples, com
+  Continuar e Novo jogo; (c) sem menu. Enquanto isso, o jogo abre direto na casa, continua o único save e **não há como
+  começar de novo** pelo jogo.
+- 26/12/2026 · **Nome da empresa e do produto** (A11). O `ProjectSettings` ainda diz `DefaultCompany` e `Standalone`, e a pasta do
+  save no PC usa os dois nomes. Trocar depois de distribuir um build faz os saves de quem testou sumirem. Quais nomes
+  usar? Enquanto isso, nada foi mudado.
 
 ## Decididas
 

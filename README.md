@@ -90,3 +90,10 @@ unity test . --mode PlayMode
 ## Plugins de terceiros
 
 Feel e DOTween ficam nas pastas onde se instalam e são commitados. Atualizar um plugin é um commit próprio. As licenças deles valem para os arquivos em `Assets/Feel/` e `Assets/Plugins/Demigiant/`.
+
+## Jogar no Editor
+
+- **Jogo de verdade:** abra `Assets/_Glasswright/Scenes/Boot.unity` e dê Play. Ele continua o save ou começa um jogo novo.
+- **Só a casa:** `House.unity` aberta direto começa com o estado vazio e não grava nada.
+- No Editor o Platform Toolkit guarda o save dentro de `Assets/_Glasswright/Settings/PlayModeControlsSettings.asset`. Não
+  commite essa mudança.
