@@ -1776,8 +1776,9 @@ namespace Glasswright.App.House
             var zoomed = _house.Zoomed;
             var photo = zoomed != null ? zoomed.GetComponent<PhotoView>() : null;
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
+            var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
-                Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept,
+                Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept || cargo,
                 zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
@@ -1822,6 +1823,8 @@ namespace Glasswright.App.House
             if (photo != null) return Text(photo.Flipped ? _actTurnPhotoBack : _actTurnPhoto);
             var id = ZoomStation(h);
             if (Navigation.Current == RoomIds.Shop && id == BoardStation) return accept ? Text(_actAccept) : null;
+            if (Navigation.Current == RoomIds.Yard && id == CartStation)
+                return DayCard.CartInTheYard(State) ? Unloading(UnloadText.Unload) : null;
             if (Navigation.Current == RoomIds.Workshop && id == RackStation) return Text(_actRack);
             if (Navigation.Current == RoomIds.Workshop && id == StoveStation) return Text(_actKettle);
             if (Navigation.Current == RoomIds.Shop && id == CalendarStation && _confirm != null)
@@ -1852,6 +1855,7 @@ namespace Glasswright.App.House
             if (i < 0 || i >= _blockTexts.Length) return "";
             if (block == StationBlock.MeasureFirst || block == StationBlock.CrateOnCart)
                 return Format(_blockTexts[i], PlaceName(State.CurrentOrder));
+            if (block == StationBlock.GlassMissing) return GlassMissingText(_blockTexts[i]);
             var text = Text(_blockTexts[i]);
             // HTML: NV.fds, "amanhã" vira "segunda" na sexta.
             return block == StationBlock.NoNewMail
@@ -1908,6 +1912,7 @@ namespace Glasswright.App.House
 
         private void OnRoomChanged(string id)
         {
+            GlassFlow.SettleAcceptedWithoutGlass(State, _content);
             _captions.ShowScreenHint("");
             var room = _house.Show(id);
             _input.SetHotspots(room.Hotspots);
@@ -1967,6 +1972,7 @@ namespace Glasswright.App.House
             if (TryPullSheet(h)) return;
             if (TryGalleryTable(h)) return;
             if (TryGalleryYard(h)) return;
+            GlassFlow.SettleAcceptedWithoutGlass(State, _content);
             // Estação que, por ora, só responde com legenda (HTML: Mw antes de atravessar, abrir tela ou dar zoom).
             var block = StationBlocks.For(State, _content, Navigation.Current, _house.Current.StationId(h));
             if (block != StationBlock.None)
@@ -2049,6 +2055,7 @@ namespace Glasswright.App.House
             if (h.GetComponent<CoinTinView>() != null) ShakeTin();
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
+            else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == CartStation) UnloadTheCart();
             else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet));
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == StoveStation)
                 ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)

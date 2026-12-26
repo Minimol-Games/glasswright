@@ -34,5 +34,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Caixote antes dos painéis: "Caixote vazio. Os painéis vêm para cá depois de montados na mesa." (b74bd37b).</summary>
         CrateEmptyBeforeBuilt,
+
+        /// <summary>Mesa medida sem o vidro da encomenda: "Falta {0} na estante. {1}" (e98c0732, NV.vidMesaMsg).</summary>
+        GlassMissing,
     }
 }

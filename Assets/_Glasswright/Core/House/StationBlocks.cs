@@ -12,7 +12,7 @@ namespace Glasswright.Core.House
     {
         /// <summary>
         /// O bloqueio da estação <paramref name="station"/> do cômodo <paramref name="room"/>. Diferenças do q_: a mesa com prancha da galeria fica com
-        /// a galeria (NV.galStation, antes do Mw), salvo quando a encomenda vem primeiro, e a mesa sem vidro (NV.vidMesaMsg) ainda não bloqueia; o cavalete vira a
+        /// a galeria (NV.galStation, antes do Mw), salvo quando a encomenda vem primeiro; a falta de vidro só conta para a encomenda da mesa, não para uma carta guardada; o cavalete vira a
         /// estante de pranchas (NV.galStation) e nunca chega ao q_.
         /// </summary>
         public static StationBlock For(GameState s, IGameContent c, string room, string station)
@@ -24,7 +24,7 @@ namespace Glasswright.Core.House
                     if (station == "cor") return s.MailDone ? StationBlock.NoNewMail : StationBlock.None;
                     break;
                 case RoomIds.Workshop:
-                    if (station == "mesa") return Table(s);
+                    if (station == "mesa") return Table(s, c);
                     if (station == "vidros") return ZoomCaptions.AnyBuilt(s) ? StationBlock.None : StationBlock.RackBeforeFirstWindow;
                     break;
                 case RoomIds.Yard:
@@ -53,7 +53,7 @@ namespace Glasswright.Core.House
             && (!s.Measured || s.Panels == PanelsLocation.Cart);
 
         // HTML: q_.oficina.mesa.
-        private static StationBlock Table(GameState s)
+        private static StationBlock Table(GameState s, IGameContent c)
         {
             // A prancha por montar volta à pasta antes de a encomenda usar a mesa; com o caixote pronto, a mesa já é dela.
             if (s.ActiveBoard != null && !(GalleryFlow.OrderTakesTheTable(s) && s.ActiveBoard.Stage == BoardStage.Crate))
@@ -61,7 +61,7 @@ namespace Glasswright.Core.House
             if (!s.Accepted) return StationBlock.NoOrderYet;
             if (!s.Measured) return StationBlock.MeasureFirst;
             if (s.Built && s.Panels != PanelsLocation.Table) return StationBlock.TableFree;
-            return StationBlock.None;
+            return GlassFlow.TableWaitsForGlass(s, c) ? StationBlock.GlassMissing : StationBlock.None;
         }
 
         // HTML: q_.patio.caixote ("enviado" é o caixote despachado: Shipped).

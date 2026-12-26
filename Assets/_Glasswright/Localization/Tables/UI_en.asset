@@ -7145,6 +7145,50 @@ MonoBehaviour:
     m_Localized: Send it to Bath
     m_Metadata:
       m_Items: []
+  - m_Id: 8746958583660544
+    m_Localized: Unload the glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096000
+    m_Localized: Glass unloaded
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096001
+    m_Localized: 'On the rack: {0}. The straw is for the cat. Mr Tobin touches his hat and drives on.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096002
+    m_Localized: See it on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096003
+    m_Localized: Go to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096004
+    m_Localized: Close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096005
+    m_Localized: The cart is in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096006
+    m_Localized: Arrives with the cart early tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096007
+    m_Localized: For sale at the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096008
+    m_Localized: The Glass Co. opens after the first delivery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096009
+    m_Localized: '{0} missing from the rack. {1}'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

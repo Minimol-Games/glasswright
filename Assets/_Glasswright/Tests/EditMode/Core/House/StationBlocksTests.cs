@@ -1,3 +1,4 @@
+using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
@@ -72,6 +73,24 @@ namespace Glasswright.Core.Tests.House
             s.Orders["E01"] = OrderStage.Accepted;
             s.ActiveBoard.Stage = BoardStage.Crate;
             Assert.AreEqual(StationBlock.MeasureFirst, For(s, RoomIds.Workshop, "mesa"), "HTML: NV.galCede");
+        }
+
+        [Test]
+        public void For_Table_WaitsForTheGlassOfItsOrder()
+        {
+            // HTML: NV.vidMesaMsg
+            var s = NewGameFactory.Create(HtmlContent.Instance);
+            GlassFlow.Init(s, HtmlContent.Instance);
+            s.GlassMode = GlassMode.On;
+            s.CurrentOrder = "E03";
+            s.Orders["E03"] = OrderStage.Measured;
+            s.Accepted = s.Measured = true;
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+            Assert.AreEqual(StationBlock.None, StationBlocks.For(s, HtmlContent.Instance, RoomIds.Workshop, "mesa"), "o vidro dela já foi gasto no aceite");
+            s.Glass.AcceptedWithoutGlass = "E03";
+            Assert.AreEqual(StationBlock.GlassMissing, StationBlocks.For(s, HtmlContent.Instance, RoomIds.Workshop, "mesa"));
+            s.GlassMode = GlassMode.Off;
+            Assert.AreEqual(StationBlock.None, StationBlocks.For(s, HtmlContent.Instance, RoomIds.Workshop, "mesa"));
         }
 
         [Test]

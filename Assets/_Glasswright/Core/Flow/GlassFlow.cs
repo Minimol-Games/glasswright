@@ -101,15 +101,42 @@ namespace Glasswright.Core.Flow
 
         /// <summary>
         /// Descarrega a charrete na estante e marca o vidro como recém-chegado. HTML: NV.vidUnloadDo; todo chamador põe
-        /// de.vid.novo = !0 logo depois.
+        /// de.vid.novo = !0 logo depois. Devolve o que saiu da charrete, ou null sem carga.
         /// </summary>
-        public static void Unload(GameState s)
+        public static GlassAmounts Unload(GameState s)
         {
             var g = s.Glass;
-            if (g == null || g.Cargo == null) return;
+            if (g == null || g.Cargo == null) return null;
+            var cargo = g.Cargo;
             foreach (var f in g.Cargo.Families) g.Stock.Set(f, GlassRules.RoundTenth(g.Stock.Get(f) + g.Cargo.Get(f)));
             g.Cargo = null;
             g.JustArrived = true;
+            return cargo;
         }
+
+        /// <summary>
+        /// A encomenda aceita sem vidro gasta o dela assim que a estante o tem, e deixa de esperar quando já não está em
+        /// produção. HTML: NV.vidSemVResolve e NV.vidAlvo.
+        /// </summary>
+        public static void SettleAcceptedWithoutGlass(GameState s, IGameContent c)
+        {
+            var id = s.Glass?.AcceptedWithoutGlass;
+            if (string.IsNullOrEmpty(id)) return;
+            if (s.CurrentOrder == id && OrderFlow.HasActiveOrder(s) && !s.Built)
+            {
+                if (!HasGlassFor(s, c, id)) return;
+                Debit(s, c, id);
+            }
+            s.Glass.AcceptedWithoutGlass = null;
+        }
+
+        /// <summary>A encomenda da mesa ainda espera vidro. HTML: NV.vidMesaMsg.</summary>
+        public static bool TableWaitsForGlass(GameState s, IGameContent c) =>
+            !string.IsNullOrEmpty(s.Glass?.AcceptedWithoutGlass) && s.Glass.AcceptedWithoutGlass == s.CurrentOrder &&
+            OrderFlow.HasActiveOrder(s) && !s.Built && !HasGlassFor(s, c, s.CurrentOrder);
+
+        /// <summary>Há um vitral medido à espera da mesa, com o vidro dele. HTML: NV.descPodeMesa.</summary>
+        public static bool CanStartTheOrder(GameState s, IGameContent c) =>
+            OrderFlow.HasActiveOrder(s) && s.Measured && !s.Built && s.Panels == PanelsLocation.None && !TableWaitsForGlass(s, c);
     }
 }
