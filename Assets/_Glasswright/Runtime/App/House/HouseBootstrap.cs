@@ -632,6 +632,7 @@ namespace Glasswright.App.House
         private void Awake()
         {
             State = new GameState();
+            StartAchievements();
             Navigation = new RoomNavigation(State);
             Owner = new InputOwner();
             Reading = new ReadingAdvance();
@@ -799,6 +800,7 @@ namespace Glasswright.App.House
 
         private void Update()
         {
+            Achievements.Check();
             if (BenchOpen)
             {
                 UpdateBench();

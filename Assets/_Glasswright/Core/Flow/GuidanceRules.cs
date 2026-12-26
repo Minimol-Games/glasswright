@@ -196,6 +196,7 @@ namespace Glasswright.Core.Flow
                     designs.Add(c.OrderStainedGlass(e));
             }
             foreach (var v in s.GalleryShownDesigns) if (!designs.Contains(v)) designs.Add(v);
+            foreach (var v in s.GalleryCuts.Keys) if (!designs.Contains(v)) designs.Add(v);
             return designs;
         }
 

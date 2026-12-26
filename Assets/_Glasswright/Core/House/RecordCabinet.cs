@@ -23,7 +23,14 @@ namespace Glasswright.Core.House
             s.OrderedRecords.Find(o => o.RecordId == recordId)?.ArrivalDay;
 
         /// <summary>Discos do catálogo no gabinete, sem contar o da casa.</summary>
-        public static int CatalogCount(GameState s) => s.OwnedRecords.Count(id => id != RecordsFlow.HouseRecord);
+        public static int CatalogCount(GameState s)
+        {
+            // Sem LINQ: as conquistas (D11) perguntam a cada quadro.
+            var count = 0;
+            foreach (var id in s.OwnedRecords)
+                if (id != RecordsFlow.HouseRecord) count++;
+            return count;
+        }
 
         /// <summary>Todos os discos que a demo vende já estão no gabinete.</summary>
         public static bool IsFull(GameState s, IGameContent c) => CatalogCount(s) >= c.Records.Count(c.RecordForSale);
