@@ -30,7 +30,7 @@ namespace Glasswright.UI.Bench
         private Button _clock;
         private StringTable _table;
 
-        private string _glassId, _cut;
+        private string _glassId, _cut, _orderTitle, _client;
         private int _pieces;
         private TableCounter _counterValue;
         private bool _counterShown;
@@ -91,12 +91,15 @@ namespace Glasswright.UI.Bench
         private void OnClock() => ClockPressed?.Invoke();
 
         /// <inheritdoc />
-        public void SetTitle(string glassId, string cut, int pieces)
+        public void SetTitle(string glassId, string cut, int pieces, string title = null, string client = null)
         {
-            if (glassId == _glassId && cut == _cut && pieces == _pieces) return;
+            if (glassId == _glassId && cut == _cut && pieces == _pieces && title == _orderTitle &&
+                client == _client) return;
             _glassId = glassId;
             _cut = cut;
             _pieces = pieces;
+            _orderTitle = title;
+            _client = client;
             Refresh();
         }
 
@@ -127,9 +130,9 @@ namespace Glasswright.UI.Bench
             _root.EnableInClassList(HiddenClass, _glassId == null);
             if (_glassId != null)
             {
-                _title.text = Text("glass.name." + _glassId) ?? "";
+                _title.text = _orderTitle ?? Text("glass.name." + _glassId) ?? "";
                 var pieces = Text(_pieces == 1 ? "bench.end.piece" : "bench.end.pieces", _pieces);
-                _line.text = $"{Text("bench.top.freeMode")} · {Text("bench.cut.name." + _cut)} · {pieces}";
+                _line.text = $"{_client ?? Text("bench.top.freeMode")} · {Text("bench.cut.name." + _cut)} · {pieces}";
             }
             RefreshCounter();
             RefreshClock();

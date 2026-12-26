@@ -86,7 +86,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(hand.Ended, "pegou");
             Assert.IsNull(_preview.GuideHand, "a mão some");
             Assert.IsNull(_layer.Hand);
-            CollectionAssert.Contains(_preview.GuideHandSeen, table.Kind, "o corte fica visto");
+            CollectionAssert.Contains(_preview.GuideHandSeen, table.Kind.HtmlId(), "o corte fica visto");
             yield return null;
             Assert.AreEqual(0, _layer.IndexCount, "sem mão, a camada fica vazia");
 
@@ -122,7 +122,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(table.Complete);
             Assert.IsNull(_preview.GuideHand, "a mesa completa apaga a mão (HTML: ns)");
             Assert.AreEqual(CutKind.Classic, table.Kind);
-            CollectionAssert.DoesNotContain(_preview.GuideHandSeen, table.Kind, "sem pegar, o corte não fica visto");
+            CollectionAssert.DoesNotContain(_preview.GuideHandSeen, table.Kind.HtmlId(), "sem pegar, o corte não fica visto");
         }
     }
 }

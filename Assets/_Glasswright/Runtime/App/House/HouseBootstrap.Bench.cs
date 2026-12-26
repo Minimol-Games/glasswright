@@ -102,6 +102,7 @@ namespace Glasswright.App.House
             }
             BenchOpen = true;
             BenchOrder = id;
+            Bench.Init(State);
             Bench.OrderFinished += OnBenchOrderFinished;
             if (_benchBack != null)
             {
@@ -112,7 +113,7 @@ namespace Glasswright.App.House
             SetHouseHudVisible(false);
             var o = BenchOpeningFlow.Open(State, _content, id);
             Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
-                State.BenchOrders[id]);
+                State.BenchOrders[id], OrderTitle(id), OrderClient(id));
         }
 
         // A mesa fica num objeto da raiz da cena da bancada (a instância do prefab Bench_Session).
@@ -218,7 +219,7 @@ namespace Glasswright.App.House
             BenchOpeningFlow.Restart(State, id);
             var o = BenchOpeningFlow.Open(State, _content, id, null, kept);
             Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools,
-                State.BenchOrders[id]);
+                State.BenchOrders[id], OrderTitle(id), OrderClient(id));
         }
 
         // HTML: B-17, na bancada a linha de estado mostra o título da encomenda, as peças encaixadas e a data curta.
