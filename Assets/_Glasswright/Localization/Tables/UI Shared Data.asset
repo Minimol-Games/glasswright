@@ -6371,6 +6371,162 @@ MonoBehaviour:
     m_Key: gramophone.coverSeason
     m_Metadata:
       m_Items: []
+  - m_Id: 8708509008822272
+    m_Key: rack.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177344
+    m_Key: rack.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177345
+    m_Key: rack.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177346
+    m_Key: rack.shelfNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177347
+    m_Key: rack.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177348
+    m_Key: rack.heading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177349
+    m_Key: rack.sheetTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177350
+    m_Key: rack.adaNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177351
+    m_Key: rack.columnFamily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148864
+    m_Key: rack.columnStock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148865
+    m_Key: rack.columnComing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148866
+    m_Key: rack.columnNeed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148867
+    m_Key: rack.used
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148868
+    m_Key: rack.inTheYard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148869
+    m_Key: rack.tagTomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148870
+    m_Key: rack.tagUnload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148871
+    m_Key: rack.comingTomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148872
+    m_Key: rack.comingInTheYard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148873
+    m_Key: rack.needMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148874
+    m_Key: rack.needOnTheRack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148875
+    m_Key: rack.needWithTheCart
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148876
+    m_Key: rack.catalogueHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148877
+    m_Key: rack.orderHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148878
+    m_Key: rack.verdictNoLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148879
+    m_Key: rack.verdictRelaxed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148880
+    m_Key: rack.verdictMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148881
+    m_Key: rack.verdictOnTheWay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148882
+    m_Key: rack.verdictEnough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148883
+    m_Key: rack.arrived
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148884
+    m_Key: rack.shopButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148885
+    m_Key: rack.footNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148886
+    m_Key: rack.offcuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148887
+    m_Key: rack.noteTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148888
+    m_Key: rack.noteText
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148889
+    m_Key: rack.noteButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148890
+    m_Key: rack.hintFamily
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148891
+    m_Key: rack.hintShop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148892
+    m_Key: rack.hintFolder
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148893
+    m_Key: rack.hintBack
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

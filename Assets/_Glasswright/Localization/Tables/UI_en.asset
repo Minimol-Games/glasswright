@@ -6397,6 +6397,162 @@ MonoBehaviour:
     m_Localized: Spring, 1907
     m_Metadata:
       m_Items: []
+  - m_Id: 8708509008822272
+    m_Localized: Back to the workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177344
+    m_Localized: Glass rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177345
+    m_Localized: "Ada\u2019s workshop \xB7 what there is, what\u2019s coming, what\u2019s missing"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177346
+    m_Localized: "Each standing sheet is 0.1 m\xB2. The dashed ones haven\u2019t reached the rack yet."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177347
+    m_Localized: empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177348
+    m_Localized: "Ada\u2019s workshop \xB7 Merrowby-on-Sea \xB7 April 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177349
+    m_Localized: Rack ledger
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177350
+    m_Localized: "Each mark, 0.1 m\xB2. What\u2019s in pencil hasn\u2019t arrived yet: go over it in ink when Tobin unloads. \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177351
+    m_Localized: Family
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148864
+    m_Localized: On the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148865
+    m_Localized: On its way
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148866
+    m_Localized: The commission needs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148867
+    m_Localized: used {0} of the {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148868
+    m_Localized: IN THE YARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148869
+    m_Localized: "+{0} \xB7 early tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148870
+    m_Localized: "+{0} \xB7 to unload"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148871
+    m_Localized: cart, early tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148872
+    m_Localized: in the yard, still to unload
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148873
+    m_Localized: '{0} short'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148874
+    m_Localized: "\u2713 on the rack"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148875
+    m_Localized: "\u2713 with the cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148876
+    m_Localized: "{0} \xB7 {1} shillings per m\xB2 \xB7 in Mr Hale\u2019s catalogue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148877
+    m_Localized: Open commission
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148878
+    m_Localized: No letter open. The ledger is up to date.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148879
+    m_Localized: The glass comes with each letter. The ledger is up to date.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148880
+    m_Localized: "{0}: {1} m\xB2 short (about {2} shillings)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148881
+    m_Localized: "{0}: the missing glass arrives early tomorrow, on the cart. Once it\u2019s unloaded, you can accept."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148882
+    m_Localized: "{0}: there\u2019s glass for everything. You can accept the letter."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148883
+    m_Localized: Unloaded. The pencil turned to ink.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148884
+    m_Localized: Go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148885
+    m_Localized: Paid glass arrives on the cart, early tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148886
+    m_Localized: 'Offcuts: good for the gallery windows.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148887
+    m_Localized: Short of money for glass?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148888
+    m_Localized: 'The Pembroke Gallery, of Bath, buys every window that leaves here. Open the <b>gallery portfolio</b>, in the workshop, by the window: it uses offcuts, not new sheets. The postal order comes the next day.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148889
+    m_Localized: Show
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148890
+    m_Localized: family
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148891
+    m_Localized: go to the Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148892
+    m_Localized: show the portfolio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148893
+    m_Localized: back
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

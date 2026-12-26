@@ -6393,6 +6393,162 @@ MonoBehaviour:
     m_Localized: Primavera, 1907
     m_Metadata:
       m_Items: []
+  - m_Id: 8708509008822272
+    m_Localized: Volver al taller
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177344
+    m_Localized: Estante de vidrios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177345
+    m_Localized: "Taller de Ada \xB7 lo que hay, lo que viene, lo que falta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177346
+    m_Localized: "Cada l\xE1mina de pie vale 0,1 m\xB2. Las punteadas todav\xEDa no llegaron al estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177347
+    m_Localized: "vac\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177348
+    m_Localized: "Taller de Ada \xB7 Merrowby-on-Sea \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177349
+    m_Localized: Registro del estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177350
+    m_Localized: "Cada raya, 0,1 m\xB2. Lo que est\xE1 a l\xE1piz todav\xEDa no lleg\xF3: p\xE1salo a tinta cuando Tobin descargue. \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177351
+    m_Localized: Familia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148864
+    m_Localized: En el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148865
+    m_Localized: En camino
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148866
+    m_Localized: El encargo pide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148867
+    m_Localized: "us\xE9 {0} de los {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148868
+    m_Localized: EN EL PATIO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148869
+    m_Localized: "+{0} \xB7 ma\xF1ana temprano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148870
+    m_Localized: "+{0} \xB7 descargar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148871
+    m_Localized: "carro, ma\xF1ana temprano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148872
+    m_Localized: en el patio, falta descargar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148873
+    m_Localized: faltan {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148874
+    m_Localized: "\u2713 hay en el estante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148875
+    m_Localized: "\u2713 con el carro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148876
+    m_Localized: "{0} \xB7 {1} chelines el m\xB2 \xB7 en el cat\xE1logo del se\xF1or Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148877
+    m_Localized: Encargo abierto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148878
+    m_Localized: "Ninguna carta abierta. El registro est\xE1 al d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148879
+    m_Localized: "El vidrio viene con cada carta. El registro est\xE1 al d\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148880
+    m_Localized: "{0}: faltan {1} m\xB2 (unos {2} chelines)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148881
+    m_Localized: "{0}: el vidrio que falta llega ma\xF1ana temprano, en el carro. Despu\xE9s de descargarlo, ya puedes aceptar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148882
+    m_Localized: '{0}: hay vidrio para todo. Ya puedes aceptar la carta.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148883
+    m_Localized: "Descargado. El l\xE1piz se volvi\xF3 tinta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148884
+    m_Localized: Ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148885
+    m_Localized: "El vidrio pagado llega en el carro, ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148886
+    m_Localized: "Retales: sirven para los vitrales de la galer\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148887
+    m_Localized: "\xBFFalt\xF3 dinero para el vidrio?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148888
+    m_Localized: "La Galer\xEDa Pembroke, de Bath, compra todo vitral que salga de aqu\xED. Abre la <b>carpeta de la galer\xEDa</b>, en el taller, junto a la ventana: usa retales, no gasta l\xE1minas. El giro llega al d\xEDa siguiente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148889
+    m_Localized: Mostrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148890
+    m_Localized: familia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148891
+    m_Localized: ir a la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148892
+    m_Localized: mostrar la carpeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148893
+    m_Localized: volver
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

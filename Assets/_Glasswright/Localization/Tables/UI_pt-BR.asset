@@ -6397,6 +6397,162 @@ MonoBehaviour:
     m_Localized: Primavera, 1907
     m_Metadata:
       m_Items: []
+  - m_Id: 8708509008822272
+    m_Localized: "Voltar \xE0 oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177344
+    m_Localized: Estante de vidros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177345
+    m_Localized: "Oficina da Ada \xB7 o que h\xE1, o que vem, o que falta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177346
+    m_Localized: "Cada folha em p\xE9 vale 0,1 m\xB2. As tracejadas ainda n\xE3o chegaram \xE0 estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177347
+    m_Localized: vazio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177348
+    m_Localized: "Oficina da Ada \xB7 Merrowby-on-Sea \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177349
+    m_Localized: Registro da estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177350
+    m_Localized: "Cada risco, 0,1 m\xB2. O que est\xE1 a l\xE1pis ainda n\xE3o chegou: passe a tinta quando o Tobin descarregar. \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509189177351
+    m_Localized: "Fam\xEDlia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148864
+    m_Localized: Na estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148865
+    m_Localized: A caminho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148866
+    m_Localized: A encomenda pede
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148867
+    m_Localized: usei {0} dos {1}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148868
+    m_Localized: "NO P\xC1TIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148869
+    m_Localized: "+{0} \xB7 amanh\xE3 cedo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148870
+    m_Localized: "+{0} \xB7 descarregar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148871
+    m_Localized: "charrete, amanh\xE3 cedo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148872
+    m_Localized: "no p\xE1tio, falta descarregar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148873
+    m_Localized: faltam {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148874
+    m_Localized: "\u2713 h\xE1 na estante"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148875
+    m_Localized: "\u2713 com a charrete"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148876
+    m_Localized: "{0} \xB7 {1} xelins o m\xB2 \xB7 no cat\xE1logo do Sr. Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148877
+    m_Localized: Encomenda aberta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148878
+    m_Localized: Nenhuma carta aberta. O registro fica em dia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148879
+    m_Localized: O vidro vem com cada carta. O registro fica em dia.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148880
+    m_Localized: "{0}: faltam {1} m\xB2 (uns {2} xelins)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148881
+    m_Localized: "{0}: o vidro que falta chega amanh\xE3 cedo, na charrete. Depois de descarregar, d\xE1 para aceitar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148882
+    m_Localized: "{0}: h\xE1 vidro para tudo. D\xE1 para aceitar a carta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148883
+    m_Localized: "Descarregado. O l\xE1pis virou tinta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148884
+    m_Localized: "Ir \xE0 Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148885
+    m_Localized: "Vidro pago chega na charrete, amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148886
+    m_Localized: 'Retalhos: servem para os vitrais da galeria.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148887
+    m_Localized: Faltou dinheiro para o vidro?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148888
+    m_Localized: "A Galeria Pembroke, de Bath, compra todo vitral que sair daqui. Abra a <b>pasta da galeria</b>, na oficina, ao lado da janela: usa retalho, n\xE3o gasta folha. O vale vem no dia seguinte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148889
+    m_Localized: Mostrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148890
+    m_Localized: "fam\xEDlia"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148891
+    m_Localized: "ir \xE0 Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148892
+    m_Localized: mostrar a pasta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8708509210148893
+    m_Localized: voltar
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

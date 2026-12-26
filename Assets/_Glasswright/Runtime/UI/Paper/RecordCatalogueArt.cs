@@ -133,7 +133,7 @@ namespace Glasswright.UI.Paper
             Disc(p, new Vector2(16.5f, size.y / 2), 4.5f, Hole);
         }
 
-        private static void Dashes(Painter2D p, Vector2 from, Vector2 to, float dash, float gap)
+        internal static void Dashes(Painter2D p, Vector2 from, Vector2 to, float dash, float gap)
         {
             var length = Vector2.Distance(from, to);
             // O ritmo é esticado para o traço começar e acabar nos cantos.
