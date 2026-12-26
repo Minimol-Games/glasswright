@@ -6067,6 +6067,10 @@ MonoBehaviour:
     m_Localized: anotado no livro do Sr. Hale
     m_Metadata:
       m_Items: []
+  - m_Id: 8691632257794048
+    m_Localized: "A oficina da Ada, debaixo dos len\xE7\xF3is. Uma carta espera na <b>correspond\xEAncia</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

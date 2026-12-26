@@ -6067,6 +6067,10 @@ MonoBehaviour:
     m_Localized: "noted in Mr Hale\u2019s book"
     m_Metadata:
       m_Items: []
+  - m_Id: 8691632257794048
+    m_Localized: "Ada\u2019s workshop, under its dust sheets. A letter waits in the <b>post</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
