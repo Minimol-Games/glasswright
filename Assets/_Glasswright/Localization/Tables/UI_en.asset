@@ -7041,6 +7041,54 @@ MonoBehaviour:
     m_Localized: Radial
     m_Metadata:
       m_Items: []
+  - m_Id: 8732908990660608
+    m_Localized: Pembroke Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958720
+    m_Localized: Gallery window assembled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958721
+    m_Localized: Take it to the crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958722
+    m_Localized: Leave it for later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958723
+    m_Localized: The panel waits on the table. The crate is in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958724
+    m_Localized: "This one is already in Bath, and Mrs Pembroke doesn\u2019t buy two the same. If you want to assemble it for pleasure, the table is yours."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958725
+    m_Localized: Put the panel away
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958726
+    m_Localized: Leave it on the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958727
+    m_Localized: The design went back into the portfolio. Nothing lost.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958728
+    m_Localized: 'The gallery design went back to the portfolio: the commission for {0} comes first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958729
+    m_Localized: The gallery window is already in the crate. The crate is in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958730
+    m_Localized: Assemble the gallery window
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

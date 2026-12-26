@@ -86,11 +86,13 @@ namespace Glasswright.App.House
             _session.Tick();
         }
 
-        // D04 · a mesa aberta vai para a encomenda dela.
+        // D04 · a mesa aberta vai para a encomenda ou a prancha dela.
         private void KeepTable()
         {
             _nextTableSave = Time.unscaledTime + _tableSaveSeconds;
-            if (Bench != null) BenchOpeningFlow.Keep(State, BenchOrder, Bench.SaveTable());
+            if (Bench == null) return;
+            if (BenchBoard != null) BenchOpeningFlow.KeepGallery(State, BenchBoard.Key, Bench.SaveTable());
+            else BenchOpeningFlow.Keep(State, BenchOrder, Bench.SaveTable());
         }
 
         internal Task SaveNow()

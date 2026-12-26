@@ -136,6 +136,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsFalse(Screen.Shown);
             Assert.AreEqual("V01", s.ActiveBoard.StainedGlass);
             Assert.AreSame(_boot.House.Find(RoomIds.Workshop).Station("mesa"), _boot.Input.Focused);
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            Assert.AreSame(s.ActiveBoard, _boot.BenchBoard, "HTML: NV.prsLevar → NV.galMesa");
         }
 
         [UnityTest]

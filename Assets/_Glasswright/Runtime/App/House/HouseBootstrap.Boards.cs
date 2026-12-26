@@ -77,7 +77,7 @@ namespace Glasswright.App.House
         {
             var item = _boards.Current;
             if (item.IsNew) LeaveBoards(OpenTheFolder);
-            else if (item.CanGoToTheTable) LeaveBoards(GoToTheTable);
+            else if (item.CanGoToTheTable) LeaveBoards(WorkOnTheBoard);
             else if (item.OnTheRack) TakeBoard(item);
         }
 
@@ -90,11 +90,16 @@ namespace Glasswright.App.House
                 RackResult.ShortOfGlass => Board(BoardShelfText.ShortOfGlass, GlassList(_boards.Missing(item.Board))),
                 _ => null,
             };
-            if (refused == null) LeaveBoards(GoToTheTable);
+            if (refused == null) LeaveBoards(WorkOnTheBoard);
             else _boardsView.Refresh(BoardsContent(refused));
         }
 
-        private void GoToTheTable() => GoToTheStation(RoomIds.Workshop, TableStation);
+        // HTML: St.go("oficina") e NV.galMesa().
+        private void WorkOnTheBoard()
+        {
+            GoToTheStation(RoomIds.Workshop, TableStation);
+            OpenGalleryTable();
+        }
 
         // HTML: NV.galNova.
         private void OpenTheFolder()

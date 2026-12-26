@@ -227,6 +227,74 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsFalse(BenchOpeningFlow.Keep(s, "E01", table), "o vitral já está montado");
         }
 
+        private static GameState WithBoard(string cut = "classico", int size = 108, string scale = "real")
+        {
+            var s = NewGameFactory.Create(C);
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Cut = cut, Size = size, Scale = scale, Pieces = size };
+            return s;
+        }
+
+        [Test]
+        public void OpenGallery_IsAFreeTable()
+        {
+            // HTML: gr({ livre: !0 }), n = e5(), c = (n ^ 2654435769) >>> 0, sem parcial nem sujas, e4 = 99.
+            var s = WithBoard(scale: "curta");
+            s.ToolLevel = 2;
+
+            var o = BenchOpeningFlow.OpenGallery(s, C, () => .5);
+
+            Assert.AreEqual("V02", o.StainedGlass);
+            Assert.AreEqual("classico", o.Cut);
+            Assert.AreEqual(108, o.Size);
+            Assert.IsTrue(o.ShortScale);
+            var seed = BenchOpeningFlow.Seed(() => .5);
+            Assert.AreEqual(seed, o.Setup.PieceSeed);
+            Assert.AreEqual(seed ^ 2654435769u, o.Setup.Seed);
+            Assert.AreEqual(0, o.Setup.PartialPercent);
+            Assert.AreEqual(0, o.Setup.DirtyCount);
+            Assert.IsNull(o.Setup.Saved);
+            Assert.IsTrue(o.Tools.Free);
+            Assert.AreEqual(2, o.Tools.Level, "HTML: gwNivF(99) = de.ferrNiv");
+            Assert.IsFalse(o.Tools.Tutorial, "HTML: ftxTut, !a");
+            Assert.IsFalse(o.Tools.FirstOrder);
+            Assert.IsTrue(s.GalleryTables[s.ActiveBoard.Key].CutDone, "HTML: m.o.livre não abre a mesa de corte");
+        }
+
+        [Test]
+        public void KeepGallery_TableComesBack_UntilRestart()
+        {
+            var s = WithBoard();
+            var seed = BenchOpeningFlow.OpenGallery(s, C, () => .5).Setup.Seed;
+            var table = new BenchTableSave();
+            var key = s.ActiveBoard.Key;
+
+            Assert.IsTrue(BenchOpeningFlow.KeepGallery(s, key, table));
+            var again = BenchOpeningFlow.OpenGallery(s, C, () => .9);
+            Assert.AreSame(table, again.Setup.Saved);
+            Assert.AreEqual(seed, again.Setup.Seed, "a mesa guardada volta com a semente dela");
+
+            BenchOpeningFlow.RestartGallery(s, key);
+            again = BenchOpeningFlow.OpenGallery(s, C, () => .9);
+            Assert.IsNull(again.Setup.Saved, "HTML: za, ftq_tirarMesaLivre(h)");
+            Assert.AreNotEqual(seed, again.Setup.Seed);
+        }
+
+        [Test]
+        public void KeepGallery_FinishedOrOtherBoard_IsRefused()
+        {
+            var s = WithBoard();
+            var key = s.ActiveBoard.Key;
+            BenchOpeningFlow.OpenGallery(s, C, () => .5);
+            Assert.IsFalse(BenchOpeningFlow.KeepGallery(s, "V01|classico|48|real", new BenchTableSave()));
+            Assert.IsFalse(BenchOpeningFlow.KeepGallery(s, key, null));
+            BenchOpeningFlow.KeepGallery(s, key, new BenchTableSave());
+
+            GalleryFlow.CompleteOnBench(s);
+
+            CollectionAssert.IsEmpty(s.GalleryTables, "HTML: cs, ftq_tirarMesaLivre(h)");
+            Assert.IsFalse(BenchOpeningFlow.KeepGallery(s, key, new BenchTableSave()));
+        }
+
         [Test]
         public void Open_Purist_SkipsThePolish()
         {

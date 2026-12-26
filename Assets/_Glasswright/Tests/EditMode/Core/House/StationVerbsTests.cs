@@ -37,9 +37,22 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
-        public void For_TableWithAGalleryBoard_KeepsItsOwnVerb()
+        public void For_TableWithAGalleryBoard_FollowsTheBoard()
         {
-            Assert.AreEqual(StationVerb.Own, For(new GameState { ActiveBoard = new GalleryBoard() }, RoomIds.Workshop, "mesa"));
+            // HTML: NV.galVerbo
+            var s = new GameState { ActiveBoard = new GalleryBoard() };
+            Assert.AreEqual(StationVerb.BuildTheGalleryWindow, For(s, RoomIds.Workshop, "mesa"));
+            s.ActiveBoard.Stage = BoardStage.Built;
+            Assert.AreEqual(StationVerb.TakeToTheCrate, For(s, RoomIds.Workshop, "mesa"));
+
+            // HTML: NV.galCede, a encomenda medida vem primeiro quando a prancha já está no caixote.
+            s.Accepted = s.Measured = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.ActiveBoard.Stage = BoardStage.Crate;
+            Assert.AreEqual(StationVerb.BuildTheWindow, For(s, RoomIds.Workshop, "mesa"));
+            s.ActiveBoard.Stage = BoardStage.Card;
+            Assert.AreEqual(StationVerb.BuildTheGalleryWindow, For(s, RoomIds.Workshop, "mesa"));
         }
 
         [Test]

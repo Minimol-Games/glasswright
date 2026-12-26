@@ -26,5 +26,8 @@ namespace Glasswright.Core.House
 
         /// <summary>Caixote fechado da encomenda por carta: "Despachar com o Sr. Tobin" (fc478ab8).</summary>
         SendWithTobin,
+
+        /// <summary>Prancha da galeria na mesa: "Montar o vitral da galeria" (81b4d7df).</summary>
+        BuildTheGalleryWindow,
     }
 }

@@ -305,6 +305,7 @@ namespace Glasswright.Bench.Table
         private string _orderClient;
         private bool _soloAssembly;
         private bool _firstOrder;
+        private bool _freeTable;
         private bool _showClock = true;
         private bool _coins = true;
         private ToolCardQueue _cards;
@@ -571,6 +572,7 @@ namespace Glasswright.Bench.Table
             _showClock = tools.CountsRecords;
             _coins = !tools.CountsRecords;
             _firstOrder = tools.FirstOrder;
+            _freeTable = tools.Free;
             _ownedTools = _state.OwnedTools.ToArray();
             _packageTools = _state.Package.Concat(_state.PackagesMailed).ToArray();
             _softCloth = _state.OwnedTools.Contains(SoftClothId);
@@ -1778,7 +1780,7 @@ namespace Glasswright.Bench.Table
         private void StartGuideHand()
         {
             SetGuideHand(null);
-            if (_table == null || !TableGuideHand.Starts(false, _guideHandOption ? "ligada" : "desligada",
+            if (_table == null || !TableGuideHand.Starts(_freeTable, _guideHandOption ? "ligada" : "desligada",
                     TableGuideHand.Seen(_state, _table.Kind)))
                 return;
             SetGuideHand(new TableGuideHand(_table));
@@ -1819,7 +1821,7 @@ namespace Glasswright.Bench.Table
         // conta como mesa de encomenda (não modo livre).
         private void StartGesture(GestureKind kind)
         {
-            if (_gestureHand != null || !TableGestureHand.Starts(kind, false, _state.GestureHandsDone)) return;
+            if (_gestureHand != null || !TableGestureHand.Starts(kind, _freeTable, _state.GestureHandsDone)) return;
             SetGestureHand(new TableGestureHand(kind, _softCloth ? TableCloth.SoftClothRadius : TableCloth.DefaultRadius));
         }
 

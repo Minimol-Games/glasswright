@@ -107,7 +107,16 @@ namespace Glasswright.Core.Flow
             b.Value = value;
             b.AlreadySold = value == 0;
             b.Stage = BoardStage.Built;
+            s.GalleryTables.Remove(b.Key); // HTML: cs, ftq_tirarMesaLivre(h)
+            s.ToolLevel++; // HTML: GWhook.galDone, de.ferrNiv++
         }
+
+        /// <summary>
+        /// A mesa da oficina é da encomenda em produção, não da prancha: o painel da galeria já montado fica. HTML:
+        /// NV.galCede("mesa").
+        /// </summary>
+        public static bool OrderTakesTheTable(GameState s) =>
+            s.ActiveBoard != null && OrderFlow.HasActiveOrder(s) && !s.Built && s.ActiveBoard.Stage != BoardStage.Built;
 
         /// <summary>Embala o painel montado no caixote do pátio. HTML: NV.galCaixoteFim.</summary>
         public static bool Pack(GameState s)

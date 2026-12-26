@@ -7037,6 +7037,54 @@ MonoBehaviour:
     m_Localized: Radial
     m_Metadata:
       m_Items: []
+  - m_Id: 8732908990660608
+    m_Localized: "Galer\xEDa Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958720
+    m_Localized: "Vitral de la galer\xEDa montado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958721
+    m_Localized: "Llevar al caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958722
+    m_Localized: "Dejar para despu\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958723
+    m_Localized: "El panel espera en la mesa. El caj\xF3n est\xE1 en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958724
+    m_Localized: "Este ya est\xE1 en Bath, y la se\xF1ora Pembroke no compra dos iguales. Si quieres montarlo por gusto, la mesa es tuya."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958725
+    m_Localized: Guardar el panel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958726
+    m_Localized: Dejar en la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958727
+    m_Localized: "El dise\xF1o volvi\xF3 a la carpeta. No se perdi\xF3 nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958728
+    m_Localized: "El dise\xF1o de la galer\xEDa volvi\xF3 a la carpeta: el encargo de {0} va primero."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958729
+    m_Localized: "El vitral de la galer\xEDa ya est\xE1 en el caj\xF3n. El caj\xF3n est\xE1 en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958730
+    m_Localized: "Montar el vitral de la galer\xEDa"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

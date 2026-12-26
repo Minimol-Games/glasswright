@@ -53,6 +53,11 @@ namespace Glasswright.Core.Bench.Tools
         /// </summary>
         public bool CountsRecords { get; set; }
 
+        /// <summary>
+        /// D01 · a mesa é da galeria (HTML: e.livre): sem a mão-guia nem as mãos dos gestos, salvo a do girar.
+        /// </summary>
+        public bool Free { get; set; }
+
         /// <summary>D11 · a encomenda da Lucy, sem a dica do segredo (HTML: ms, o === "E01").</summary>
         public bool FirstOrder { get; set; }
 

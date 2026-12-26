@@ -12,7 +12,7 @@ namespace Glasswright.Core.House
     {
         /// <summary>
         /// O bloqueio da estação <paramref name="station"/> do cômodo <paramref name="room"/>. Diferenças do q_: a mesa com prancha da galeria fica com
-        /// a galeria (NV.galStation, antes do Mw) e a mesa sem vidro (NV.vidMesaMsg) ainda não bloqueia; o cavalete vira a
+        /// a galeria (NV.galStation, antes do Mw), salvo quando a encomenda vem primeiro, e a mesa sem vidro (NV.vidMesaMsg) ainda não bloqueia; o cavalete vira a
         /// estante de pranchas (NV.galStation) e nunca chega ao q_.
         /// </summary>
         public static StationBlock For(GameState s, IGameContent c, string room, string station)
@@ -55,7 +55,9 @@ namespace Glasswright.Core.House
         // HTML: q_.oficina.mesa.
         private static StationBlock Table(GameState s)
         {
-            if (s.ActiveBoard != null) return StationBlock.None;
+            // A prancha por montar volta à pasta antes de a encomenda usar a mesa; com o caixote pronto, a mesa já é dela.
+            if (s.ActiveBoard != null && !(GalleryFlow.OrderTakesTheTable(s) && s.ActiveBoard.Stage == BoardStage.Crate))
+                return StationBlock.None;
             if (!s.Accepted) return StationBlock.NoOrderYet;
             if (!s.Measured) return StationBlock.MeasureFirst;
             if (s.Built && s.Panels != PanelsLocation.Table) return StationBlock.TableFree;
