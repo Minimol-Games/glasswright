@@ -92,6 +92,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Barra de dicas (da mesa) | `TableHints`, `TableHintItem`, `IBenchHints`, `BenchHintsView` | `.gw-dicas`, `gwD`, `gwDicasRender` | D04: os controles da montagem nas primeiras peças |
 | Dica de limpar | `TableCleanHint` | `gw103_dicaLimpar` | D03: o papel "Primeiro o pano…" ao apertar uma peça da bandeja |
 | Selo de latão | `SealRecord`, `GameState.Seals`, `BenchRecords.Seal` | `selos`, `selar`, `selo` | D11: o vitral montado na mesa Desafio |
+| Conquista | `AchievementId`, `AchievementRules`, `AchievementWatch`, `GameState.Achievements` | `conquistas`, `Y0`, `G0` | D11: só a regra e o aviso para a plataforma |
 | Tutorial de 3 peças | `ToolIntroSetup.Tutorial`, `ToolIntro.ShowObjective` | `ftxTut`, `objetivoVisto`, `na`, `is` | D10: na primeira encomenda, o objetivo no alto da mesa até a primeira peça e a borda só depois da terceira |
 | Palco da mesa | `TableViewport` | `R.ajustar`, `#moldura` | a tela lógica de 1920 × 1080 encaixada na janela, com faixas onde sobra |
 | Silhueta no tabuleiro | `TableSurface`, `WindowArtRenderer.RenderSilhouetteMask`, `RenderSilhouetteHalo` | `silPath`, `_desenharTabuleiro`, `_sombrasTabuleiro` | o contorno do vitral no tabuleiro, onde as peças encaixam: preenchimento claro, traço tracejado e halo |
