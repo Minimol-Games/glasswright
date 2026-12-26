@@ -7145,6 +7145,50 @@ MonoBehaviour:
     m_Localized: Despachar para Bath
     m_Metadata:
       m_Items: []
+  - m_Id: 8746958583660544
+    m_Localized: Descarregar o vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096000
+    m_Localized: Vidro descarregado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096001
+    m_Localized: "Na estante: {0}. A palha fica para o gato. O Sr. Tobin bate o chap\xE9u e segue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096002
+    m_Localized: Ver na estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096003
+    m_Localized: Ir para a mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096004
+    m_Localized: Fechar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096005
+    m_Localized: "A charrete est\xE1 no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096006
+    m_Localized: "Chega com a charrete amanh\xE3 cedo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096007
+    m_Localized: "\xC0 venda na Glass Co."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096008
+    m_Localized: A Glass Co. abre depois da primeira entrega.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096009
+    m_Localized: Falta {0} na estante. {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

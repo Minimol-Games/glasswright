@@ -7141,6 +7141,50 @@ MonoBehaviour:
     m_Localized: Despachar a Bath
     m_Metadata:
       m_Items: []
+  - m_Id: 8746958583660544
+    m_Localized: Descargar el vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096000
+    m_Localized: Vidrio descargado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096001
+    m_Localized: "En el estante: {0}. La paja queda para el gato. El se\xF1or Tobin se toca el sombrero y sigue."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096002
+    m_Localized: Ver en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096003
+    m_Localized: Ir a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096004
+    m_Localized: Cerrar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096005
+    m_Localized: "El carro est\xE1 en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096006
+    m_Localized: "Llega con el carro ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096007
+    m_Localized: A la venta en la Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096008
+    m_Localized: "La Glass Co. abre despu\xE9s de la primera entrega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8746958852096009
+    m_Localized: Falta {0} en el estante. {1}
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
