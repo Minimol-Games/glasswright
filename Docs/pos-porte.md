@@ -44,7 +44,10 @@ As notas da entrega v10.3 (`../Ref/26-nova-demo-v10.3-notas.md`, "Ficou para a p
 | C10, A08 | "Pular" na instalação (jeito Aconchego) não tem botão do gamepad: só a tecla S | `instal.key`: lê só "s" e "S" | Um botão do gamepad (X) para "Pular" | Aberta |
 | C03 | A charrete sai pelo portão nas encomendas por carta, mas não nas entregas locais | Notas v10.3 | Mesma saída nas entregas locais | Aberta |
 | E07, C11 | O postal da Ada diz que foi guardado em "Cartas lidas", mas a aba não o mostra | `correio`: `de.bil.push("postal")`; `SCR.cad` `cartas()` só lê `carta` e `ada.*` | Listar o postal, com a frente e o verso | Aberta |
+| C15 | Os gestos do caixote (guardar os painéis, palha, tampa, os 4 pregos no compasso e o carimbo FRÁGIL onde o cursor estiver) existem no código, mas a casa embala tudo sozinha 0,9 s depois de a tela abrir | `NV.auto("cx")`, sempre verdadeiro desde a v10 C2 | Devolver os gestos, ligados a uma opção do Ofício como as outras etapas (anel de 600 ms, janela de 150 ms que vira 210 ms depois de dois erros) | Aberta |
+| D11 | A conquista "A oficina é sua" pede três lugares da oficina decorados, mas a v10.3 não vende decoração | `Y0` `oficina`: `f.slot("tapete")`, `planta`, `luminaria`, `gato`, `parede` | Decidir se a decoração volta; sem ela, trocar ou tirar a conquista | Aberta |
 
 ## Histórico
 
+- 26/12/2026 · gestos do caixote (C15), por decisão do time, e a conquista da decoração (D11), achada ao portar as outras.
 - 04/12/2026 · versão inicial: lacunas de gamepad achadas no porte do D04 e pendências das notas da v10.3.

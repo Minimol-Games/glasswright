@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Glasswright.Core.Content;
 using Glasswright.Core.Glass;
 using Glasswright.Core.State;
@@ -94,6 +95,9 @@ namespace Glasswright.Core.Flow
         {
             var b = s.ActiveBoard;
             if (b == null) return;
+            // HTML: f.marcarLivre, antes de pagar.
+            if (!s.GalleryCuts.TryGetValue(b.StainedGlass, out var cuts)) s.GalleryCuts.Add(b.StainedGlass, cuts = new HashSet<string>());
+            cuts.Add(b.Cut);
             var value = s.EconomyEnabled ? SaleValueNow(s, b.StainedGlass, b.Cut, b.Pieces) : 0;
             if (value > 0)
             {

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Glasswright.Core.Achievements;
 using Glasswright.Core.Glass;
 using Glasswright.Core.Options;
 
@@ -233,6 +234,14 @@ namespace Glasswright.Core.State
 
         /// <summary>Desenhos que já estrearam em Bath (f.s.galVit).</summary>
         public HashSet<string> GalleryShownDesigns { get; } = new HashSet<string>();
+
+        /// <summary>
+        /// Os cortes em que cada vitral já foi montado para a galeria, mesmo sem venda (HTML: f.s.livre[vitral][corte]).
+        /// </summary>
+        public Dictionary<string, HashSet<string>> GalleryCuts { get; } = new Dictionary<string, HashSet<string>>();
+
+        /// <summary>D11 · as conquistas adquiridas, com o dia de cada uma (HTML: f.s.conquistas).</summary>
+        public Dictionary<AchievementId, int> Achievements { get; } = new Dictionary<AchievementId, int>();
 
         /// <summary>Caixotes já despachados para Bath (de.galN).</summary>
         public int GalleryShipments { get; set; }
