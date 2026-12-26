@@ -7189,6 +7189,214 @@ MonoBehaviour:
     m_Localized: '{0} missing from the rack. {1}'
     m_Metadata:
       m_Items: []
+  - m_Id: 8755527634812928
+    m_Localized: Back
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797760
+    m_Localized: For the Pembroke Gallery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797761
+    m_Localized: Make again a design you have already assembled. The gallery buys each new combination of size and cut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797762
+    m_Localized: "\u201CMaking a design again isn\u2019t repeating it. Change the cut and it becomes another window.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797763
+    m_Localized: new to Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797764
+    m_Localized: 1 combination in Bath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797765
+    m_Localized: '{0} combinations in Bath'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797766
+    m_Localized: "Cuts \xB7 {0} of 20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797767
+    m_Localized: "{0} cuts \xB7 Not in the demo. In the full game: 20 cuts and windows of up to 1,000 pieces."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797768
+    m_Localized: "{0} \xB7 opens when the commission that teaches this cut is delivered"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797769
+    m_Localized: "{0} \xB7 not in the demo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797770
+    m_Localized: Size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797771
+    m_Localized: Giant
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797772
+    m_Localized: "{0} \xB7 Opens with one more sale in Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797773
+    m_Localized: "{0} \xB7 Opens with {1} more sales in Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797774
+    m_Localized: "{0} \xB7 Full game size"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797775
+    m_Localized: '{0} pieces, fixed in this cut'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797776
+    m_Localized: '{0} shillings'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797777
+    m_Localized: "copy \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797778
+    m_Localized: The gallery pays {0} shillings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797779
+    m_Localized: "New to Bath \xB7 10 shillings extra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797780
+    m_Localized: "Cut other than classic \xB7 {0} shillings extra"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797781
+    m_Localized: 'A copy of a window you have already sold: Bath pays less.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797782
+    m_Localized: 'The rack is full: finish or undo a board first.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797783
+    m_Localized: "{0} \xB7 {1} of glass"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797784
+    m_Localized: "\u2713 It is all on your glass rack."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797785
+    m_Localized: Short of {0}. Merrowby Glass Co. sells glass (front door, map).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797786
+    m_Localized: "Short of {0} \xB7 {1} shillings. In the tin: {2}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797787
+    m_Localized: Short of {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797788
+    m_Localized: Take it to the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797789
+    m_Localized: "Order what is missing \xB7 {0} shillings \xB7 arrives early tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797790
+    m_Localized: 'That board is already on the rack: same design, size and cut.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797791
+    m_Localized: "The portfolio is still empty. Designs go in here once you\u2019ve assembled them."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797792
+    m_Localized: The design card is on the workshop table. The gallery pays {0} shillings.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797793
+    m_Localized: The board went onto the rack. It waits for the table to be free.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797794
+    m_Localized: "The board went onto the rack. The missing glass arrives early tomorrow, on Mr Tobin\u2019s cart."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797795
+    m_Localized: Diamonds
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797796
+    m_Localized: Scales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797797
+    m_Localized: Honeycomb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797798
+    m_Localized: Herringbone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797799
+    m_Localized: Brickwork
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797800
+    m_Localized: Fine mosaic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797801
+    m_Localized: Fan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797802
+    m_Localized: Spiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797803
+    m_Localized: Waves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797804
+    m_Localized: Bands
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797805
+    m_Localized: Chequer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797806
+    m_Localized: Star
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797807
+    m_Localized: Web
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797808
+    m_Localized: Rose window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797809
+    m_Localized: Crackle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797810
+    m_Localized: Free shard
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

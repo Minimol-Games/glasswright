@@ -7189,6 +7189,214 @@ MonoBehaviour:
     m_Localized: Falta {0} na estante. {1}
     m_Metadata:
       m_Items: []
+  - m_Id: 8755527634812928
+    m_Localized: Voltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797760
+    m_Localized: Para a Galeria Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797761
+    m_Localized: "Refa\xE7a um desenho que voc\xEA j\xE1 montou. A galeria compra cada combina\xE7\xE3o nova de tamanho e corte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797762
+    m_Localized: "\u201CRefazer um desenho n\xE3o \xE9 repetir. Mude o corte e ele vira outra janela.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797763
+    m_Localized: "in\xE9dito em Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797764
+    m_Localized: "1 combina\xE7\xE3o em Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797765
+    m_Localized: "{0} combina\xE7\xF5es em Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797766
+    m_Localized: "Cortes \xB7 {0} de 20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797767
+    m_Localized: "{0} cortes \xB7 N\xE3o dispon\xEDvel na demo. No jogo completo: 20 cortes e vitrais de at\xE9 1.000 pe\xE7as."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797768
+    m_Localized: "{0} \xB7 abre quando a encomenda que ensina este corte for entregue"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797769
+    m_Localized: "{0} \xB7 n\xE3o dispon\xEDvel na demo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797770
+    m_Localized: Tamanho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797771
+    m_Localized: Gigantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797772
+    m_Localized: "{0} \xB7 Abre com mais uma venda em Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797773
+    m_Localized: "{0} \xB7 Abre com mais {1} vendas em Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797774
+    m_Localized: "{0} \xB7 Tamanho do jogo completo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797775
+    m_Localized: "{0} pe\xE7as, fixo neste corte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797776
+    m_Localized: '{0} xelins'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797777
+    m_Localized: "c\xF3pia \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797778
+    m_Localized: A galeria paga {0} xelins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797779
+    m_Localized: "Estreia em Bath \xB7 10 xelins a mais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797780
+    m_Localized: "Corte fora do cl\xE1ssico \xB7 {0} xelins a mais"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797781
+    m_Localized: "C\xF3pia de um vitral j\xE1 vendido: Bath paga menos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797782
+    m_Localized: "A estante est\xE1 cheia: termine ou desfa\xE7a uma prancha antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797783
+    m_Localized: "{0} \xB7 {1} de vidro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797784
+    m_Localized: "\u2713 Tem tudo na sua estante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797785
+    m_Localized: Falta {0}. A Merrowby Glass Co. vende o vidro (porta da rua, mapa).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797786
+    m_Localized: "Falta {0} \xB7 {1} xelins. Na lata: {2}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797787
+    m_Localized: Falta {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797788
+    m_Localized: "Levar \xE0 mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797789
+    m_Localized: "Pedir o que falta \xB7 {0} xelins \xB7 chega amanh\xE3 cedo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797790
+    m_Localized: "Essa prancha j\xE1 est\xE1 na estante: mesmo desenho, tamanho e corte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797791
+    m_Localized: "A pasta ainda est\xE1 vazia. Os desenhos entram aqui depois de montados uma vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797792
+    m_Localized: "O cart\xE3o do desenho est\xE1 sobre a mesa da oficina. A galeria paga {0} xelins."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797793
+    m_Localized: A prancha foi para a estante. Ela espera a mesa ficar livre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797794
+    m_Localized: "A prancha foi para a estante. O vidro que faltava chega amanh\xE3 cedo, na charrete do Sr. Tobin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797795
+    m_Localized: Losangos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797796
+    m_Localized: Escamas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797797
+    m_Localized: Favo de mel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797798
+    m_Localized: Espinha de peixe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797799
+    m_Localized: Tijolinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797800
+    m_Localized: "Mosaico mi\xFAdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797801
+    m_Localized: Leque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797802
+    m_Localized: Espiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797803
+    m_Localized: Ondas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797804
+    m_Localized: Faixas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797805
+    m_Localized: Xadrez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797806
+    m_Localized: Estrela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797807
+    m_Localized: Teia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797808
+    m_Localized: "Ros\xE1cea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797809
+    m_Localized: "Craquel\xEA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797810
+    m_Localized: Caco livre
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

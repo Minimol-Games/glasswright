@@ -25,6 +25,14 @@ namespace Glasswright.Core.Bench
         private static readonly int[] ClassicGiant = { 600, 800, 1000 };
 
         /// <summary>
+        /// Os tamanhos da escala real de um corte, do menor ao maior; vazio quando o corte tem tamanho fixo. HTML: K7(corte, "real").
+        /// </summary>
+        public static IReadOnlyList<int> RealSizes(string cut) => Real.TryGetValue(cut, out var l) ? l : System.Array.Empty<int>();
+
+        /// <summary>Os tamanhos gigantes de um corte. HTML: h0.</summary>
+        public static IReadOnlyList<int> GiantSizes(string cut) => cut == "classico" ? ClassicGiant : System.Array.Empty<int>();
+
+        /// <summary>
         /// Tamanho que a mesa usa para o corte, o tamanho pedido e a escala; null quando o corte não tem tabela
         /// (chumbo, estrutura). HTML: t5(corte, tamanho, escala, corteDaEncomenda).
         /// </summary>
