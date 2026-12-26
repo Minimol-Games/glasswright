@@ -289,20 +289,24 @@ namespace Glasswright.Bench.Table
         private BenchTable _table;
         private TableGuideHand _guideHand;
         private bool _guideAssembling;
-        // D10 · HTML: f.s.flags.maoGuia, os cortes em que a mão-guia já saiu; na cena de teste, só enquanto ela roda.
-        private readonly HashSet<CutKind> _guideSeen = new HashSet<CutKind>();
         private TablePiece _guideHeld;
         private TableGestureHand _gestureHand;
-        // D10 · HTML: f.s.flags.maoGesto, os gestos já feitos; na cena de teste, só enquanto ela roda.
-        private readonly HashSet<string> _gestureDone = new HashSet<string>();
         private bool _gesturePreparing;
         private bool _gestureStroking;
         private TableSolder _gestureSolder;
         private IReadOnlyList<double2> _gesturePath;
         private TablePiece _gestureHeld;
-        // D10 · HTML: f.s.flags.ftue.ferr e objetivoVisto; na cena de teste, só enquanto ela roda.
-        private readonly GameState _introState = new GameState();
+        // HTML: f.s, o estado do jogo que a mesa lê e grava (Init); a cena de teste usa um próprio, só enquanto roda.
+        private GameState _state = new GameState();
+        // D10, D11 · HTML: f.soMontar(), a encomenda E01 e f.economia; na mesa do jogo vêm das opções (OpenOrder).
+        private string _orderTitle;
+        private string _orderClient;
+        private bool _soloAssembly;
+        private bool _firstOrder;
+        private bool _showClock = true;
+        private bool _coins = true;
         private ToolCardQueue _cards;
+        private const string SoftClothId = "L05"; // HTML: panoMacio, tem("L05")
         private readonly TableEdgeScroll _edgeScroll = new TableEdgeScroll();
         private readonly MinimapPicture _mapPicture = new MinimapPicture();
         private double _mapDrawnAt = double.NegativeInfinity;
@@ -409,17 +413,34 @@ namespace Glasswright.Bench.Table
         /// <summary>D10 · a mão do gesto na mesa, ou null (HTML: H).</summary>
         public TableGestureHand GestureHand => _gestureHand;
 
-        /// <summary>D10 · os gestos já feitos nesta cena (HTML: f.s.flags.maoGesto).</summary>
-        public IReadOnlyCollection<string> GestureHandsDone => _gestureDone;
+        /// <summary>D10 · os gestos já feitos (HTML: f.s.flags.maoGesto).</summary>
+        public IReadOnlyCollection<string> GestureHandsDone => _state.GestureHandsDone;
 
-        /// <summary>D10 · os cortes em que a mão-guia já saiu nesta cena (HTML: f.s.flags.maoGuia).</summary>
-        public IReadOnlyCollection<CutKind> GuideHandSeen => _guideSeen;
+        /// <summary>D10 · os cortes em que a mão-guia já saiu, pelo id do HTML (HTML: f.s.flags.maoGuia).</summary>
+        public IReadOnlyCollection<string> GuideHandSeen => _state.GuideHandCuts;
 
         /// <summary>D10 · a fila das ferramentas que a Ada apresenta na mesa aberta (HTML: ftxA).</summary>
         public ToolIntro Intro => _intro;
 
-        /// <summary>D10 · o que a fila guarda nesta cena (HTML: f.s.flags.ftue.ferr, objetivoVisto).</summary>
-        public GameState IntroState => _introState;
+        /// <summary>
+        /// O estado que a mesa lê e grava: as ferramentas apresentadas, as mãos, os segredos, os recordes e os selos
+        /// (HTML: f.s). Na casa é o do jogo (<see cref="Init"/>); na cena de teste, um próprio.
+        /// </summary>
+        public GameState IntroState => _state;
+
+        /// <summary>
+        /// Liga a mesa ao estado do jogo, antes do <see cref="OpenOrder"/>: o que ela grava fica nele, e as ferramentas
+        /// compradas, as do pacote e o Pano macio vêm dele (HTML: f.s, f.tem, NV.pkgWay, f.panoMacio).
+        /// </summary>
+        public void Init(GameState state)
+        {
+            _state = state ?? new GameState();
+            _cards?.Abort();
+            _cards = null;
+        }
+
+        /// <summary>D11 · o relógio aparece na barra do topo (HTML: J1, economia === "recordes").</summary>
+        public bool ClockShown => _showClock;
 
         /// <summary>D10 · liga a fila da Ada (HTML: ftxQ); trocar abre a mesa de novo.</summary>
         public bool ToolIntroOn
@@ -509,11 +530,15 @@ namespace Glasswright.Bench.Table
         /// <summary>
         /// Abre a mesa da encomenda com o que a casa calculou (HTML: L.ir("T06", { enc }) → new C7 com as opções da mesa e
         /// do ofício): o vitral, o corte, o tamanho, as sementes, a sujeira, as opções da mesa e o acesso às ferramentas.
-        /// <paramref name="record"/> é o registro da encomenda no estado do jogo (as folhas e o cortado do D02).
+        /// <paramref name="record"/> é o registro da encomenda no estado do jogo (as folhas e o cortado do D02);
+        /// <paramref name="title"/> e <paramref name="client"/>, o título dela e o nome do cliente na língua do jogo
+        /// (HTML: M2[enc].titulo e B3[cliente].nome).
         /// </summary>
         public void OpenOrder(string stainedGlass, string cut, int size, bool shortScale, TableSetup setup,
-            BenchToolOptions tools, BenchOrderRecord record)
+            BenchToolOptions tools, BenchOrderRecord record, string title = null, string client = null)
         {
+            _orderTitle = title;
+            _orderClient = client;
             _windowId = stainedGlass.ToUpperInvariant();
             _cut = CutKinds.FromHtmlId(cut);
             _size = size;
@@ -532,6 +557,18 @@ namespace Glasswright.Bench.Table
             _magnifierAccess = tools.Magnifier;
             _pileHelpAccess = tools.PileHelp;
             _cozyPreset = tools.Cozy;
+            _toolLevel = tools.Level;
+            _toolIntro = tools.Intro;
+            _toolTutorial = tools.Tutorial;
+            _soloAssembly = tools.SoloAssembly;
+            _guideHandOption = tools.GuideHand;
+            _challengeTable = tools.Challenge;
+            _showClock = tools.CountsRecords;
+            _coins = !tools.CountsRecords;
+            _firstOrder = tools.FirstOrder;
+            _ownedTools = _state.OwnedTools.ToArray();
+            _packageTools = _state.Package.Concat(_state.PackagesMailed).ToArray();
+            _softCloth = _state.OwnedTools.Contains(SoftClothId);
             Record = record ?? new BenchOrderRecord();
             _orderTable = true;
             Show();
@@ -712,6 +749,7 @@ namespace Glasswright.Bench.Table
                 Locator = _locatorAccess,
                 Magnifier = _magnifierAccess,
                 Cleaning = _input.HasDirt,
+                Coins = _coins,
                 Owned = _ownedTools,
                 Package = _packageTools,
                 Price = id =>
@@ -1308,7 +1346,7 @@ namespace Glasswright.Bench.Table
             var polygons = new Dictionary<int, IReadOnlyList<double2[]>>();
             foreach (var p in _cutting.Families.SelectMany(f => _cutting.Layout(f).Spots))
                 polygons[p.Pattern.Piece] = _benchCut.Pieces[p.Pattern.Piece].Piece.Polygons;
-            screen.Open(_cutting, new CuttingArt(_glass, polygons), _glass.Id);
+            screen.Open(_cutting, new CuttingArt(_glass, polygons), _orderTitle ?? _glass.Id);
             SetBenchInput(false);
         }
 
@@ -1400,13 +1438,14 @@ namespace Glasswright.Bench.Table
         private void StartIntro()
         {
             // E08 · HTML: aborta, a mesa nova tira o cartão aberto sem contar como visto.
-            _cards ??= new ToolCardQueue(_introState);
+            _cards ??= new ToolCardQueue(_state);
             _cards.Abort();
             _cardAsked = null;
-            _intro = new ToolIntro(_introState, new ToolIntroSetup
+            _intro = new ToolIntro(_state, new ToolIntroSetup
             {
                 Queue = _toolIntro,
                 Tutorial = _toolTutorial,
+                SoloAssembly = _soloAssembly,
                 Level = _toolLevel,
                 Cleaning = _input != null && _input.HasDirt,
                 SoftCloth = _softCloth,
@@ -1649,7 +1688,7 @@ namespace Glasswright.Bench.Table
         private void HintSecret(TablePiece piece)
         {
             if (_secret == null || _rig == null || !(_secretView is IBenchSecret view)) return;
-            if (!_secret.ShouldHint(piece, IntroState.SecretHintShown, _toolTutorial)) return;
+            if (!_secret.ShouldHint(piece, IntroState.SecretHintShown, _toolTutorial || _firstOrder)) return;
             var key = _input != null ? _input.CloseUpKey : null;
             if (string.IsNullOrEmpty(key)) key = view.Text("bench.secret.closeUp");
             var lens = BenchToolbar.Available(_magnifierAccess, BenchToolbar.MagnifierId, _ownedTools);
@@ -1704,7 +1743,7 @@ namespace Glasswright.Bench.Table
         {
             SetGuideHand(null);
             if (_table == null || !TableGuideHand.Starts(false, _guideHandOption ? "ligada" : "desligada",
-                    _guideSeen.Contains(_table.Kind)))
+                    TableGuideHand.Seen(_state, _table.Kind)))
                 return;
             SetGuideHand(new TableGuideHand(_table));
         }
@@ -1731,7 +1770,7 @@ namespace Glasswright.Bench.Table
             if (held != null && held != _guideHeld)
             {
                 _guideHand.Grabbed();
-                _guideSeen.Add(_table.Kind);
+                TableGuideHand.MarkSeen(_state, _table.Kind);
                 SetGuideHand(null);
                 _guideHeld = held;
                 return;
@@ -1744,7 +1783,7 @@ namespace Glasswright.Bench.Table
         // conta como mesa de encomenda (não modo livre).
         private void StartGesture(GestureKind kind)
         {
-            if (_gestureHand != null || !TableGestureHand.Starts(kind, false, _gestureDone)) return;
+            if (_gestureHand != null || !TableGestureHand.Starts(kind, false, _state.GestureHandsDone)) return;
             SetGestureHand(new TableGestureHand(kind, _softCloth ? TableCloth.SoftClothRadius : TableCloth.DefaultRadius));
         }
 
@@ -1760,7 +1799,7 @@ namespace Glasswright.Bench.Table
         // HTML: n0, o gesto feito (a mão some se é a dele; o varrer conta como limpar).
         private void GestureDone(GestureKind kind)
         {
-            TableGestureHand.MarkDone(_gestureDone, kind);
+            TableGestureHand.MarkDone(_state.GestureHandsDone, kind);
             if (_gestureHand != null && TableGestureHand.FlagOf(_gestureHand.Kind) == TableGestureHand.FlagOf(kind))
                 SetGestureHand(null);
         }
@@ -1888,7 +1927,7 @@ namespace Glasswright.Bench.Table
         }
 
         // D11 · a barra do topo (HTML: .t06-topo): some com a mesa de corte por cima e no momento de janela (a interface
-        // da mesa sai). O relógio fica em toda mesa da cena de teste, que conta os recordes em todas (HTML: só com J1).
+        // da mesa sai). O relógio só aparece quando o jogo conta recordes (HTML: J1); a cena de teste o mostra sempre.
         private void UpdateTopBar()
         {
             if (!(_topBar is IBenchTopBar bar)) return;
@@ -1897,9 +1936,9 @@ namespace Glasswright.Bench.Table
                 bar.SetTitle(null, null, 0);
                 return;
             }
-            bar.SetTitle(_glass.Id, _cut.HtmlId(), _table.Pieces.Count);
+            bar.SetTitle(_glass.Id, _cut.HtmlId(), _table.Pieces.Count, _orderTitle, _orderClient);
             bar.SetCounter(TableTopBar.Counter(_table), _counterOption);
-            bar.SetClock(_timer != null ? TableTopBar.ClockSeconds(_timer) : 0, true, IntroState.ClockHidden);
+            bar.SetClock(_timer != null ? TableTopBar.ClockSeconds(_timer) : 0, _showClock, IntroState.ClockHidden);
         }
 
         // D04 · a barra de fases (HTML: o4, chamada a cada troca de etapa, de anel e da rede de chumbo). Só recalcula

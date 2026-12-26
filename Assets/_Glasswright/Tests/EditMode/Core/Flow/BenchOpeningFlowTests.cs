@@ -139,6 +139,43 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsNull(BenchOpeningFlow.Open(s, C, "E02").Setup.KeptDirt, "abrir sem recomeçar não mantém nada");
         }
 
+        [TestCase("E01", 0, 0, true)]
+        [TestCase("E01", 3, 3, true)]
+        [TestCase("E05", 1, 3, false)]
+        public void Open_ToolLevelAndTutorial_FollowTheOrderAndTheBench(string order, int built, int level, bool tutorial)
+        {
+            // HTML: gwNivF(e4) = max(V1.indexOf(enc), de.ferrNiv); ftxTut só na primeira encomenda.
+            var s = NewGameFactory.Create(C);
+            s.ToolLevel = built;
+            OrderFlow.Accept(s, C, order, () => .5);
+
+            var tools = BenchOpeningFlow.Open(s, C, order).Tools;
+
+            Assert.AreEqual(level, tools.Level);
+            Assert.IsTrue(tools.Intro, "HTML: ftxQ");
+            Assert.AreEqual(tutorial, tools.Tutorial);
+            Assert.AreEqual(tutorial, tools.FirstOrder);
+            Assert.IsFalse(tools.CountsRecords);
+            Assert.IsFalse(tools.Challenge);
+        }
+
+        [Test]
+        public void Open_PuristAndChallenge_CountRecordsAndGiveTheSeal()
+        {
+            // HTML: economia "recordes", soMontar sem a fila da Ada; mesaDesafio com todas as opções da mesa.
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyPreset(s, C, PlayStyle.Purist, TableLevel.Challenge);
+            OrderFlow.Accept(s, C, "E02", () => .5);
+
+            var tools = BenchOpeningFlow.Open(s, C, "E02").Tools;
+
+            Assert.IsTrue(tools.CountsRecords);
+            Assert.IsTrue(tools.SoloAssembly);
+            Assert.IsFalse(tools.Intro);
+            Assert.IsTrue(tools.Challenge);
+            Assert.AreEqual(OptionsFlow.Value(s, C, "mesa.mao_guia") == "ligada", tools.GuideHand);
+        }
+
         [Test]
         public void Seed_FromRandom_TruncatesLikeE5()
         {

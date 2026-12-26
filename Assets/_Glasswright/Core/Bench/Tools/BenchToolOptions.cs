@@ -27,6 +27,36 @@ namespace Glasswright.Core.Bench.Tools
         public bool Cozy { get; }
 
         /// <summary>
+        /// O nível da bancada: o maior entre os vitrais que já passaram por ela e a posição da encomenda na lista (HTML:
+        /// gwNivF(e4), max(e4, de.ferrNiv)).
+        /// </summary>
+        public int Level { get; set; }
+
+        /// <summary>D10 · a Ada apresenta as ferramentas uma a uma (HTML: ftxQ).</summary>
+        public bool Intro { get; set; }
+
+        /// <summary>D10 · o tutorial de 3 peças (HTML: ftxTut).</summary>
+        public bool Tutorial { get; set; }
+
+        /// <summary>O jeito "só montar": as ferramentas não pedem nível (HTML: f.soMontar()).</summary>
+        public bool SoloAssembly { get; set; }
+
+        /// <summary>D10 · a mão-guia está ligada (HTML: mesa.mao_guia === "ligada").</summary>
+        public bool GuideHand { get; set; } = true;
+
+        /// <summary>D11 · a mesa é o Desafio de verdade: completar dá o selo (HTML: f.mesaDesafio).</summary>
+        public bool Challenge { get; set; }
+
+        /// <summary>
+        /// D11 · o jogo conta recordes em vez de xelins: a barra do topo mostra o relógio e a da mesa não mostra as
+        /// ferramentas trancadas (HTML: f.economia, J1 e gw103_barraExtra).
+        /// </summary>
+        public bool CountsRecords { get; set; }
+
+        /// <summary>D11 · a encomenda da Lucy, sem a dica do segredo (HTML: ms, o === "E01").</summary>
+        public bool FirstOrder { get; set; }
+
+        /// <summary>
         /// O valor de uma opção de ferramenta da loja (HTML: disponivel: "ligad…" sempre, "comprad…" só comprada,
         /// o resto nunca).
         /// </summary>

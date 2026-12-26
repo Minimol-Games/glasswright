@@ -11,7 +11,9 @@ namespace Glasswright.Framework.Bench
     public interface IBenchTopBar
     {
         /// <summary>O título da mesa: o vitral, o corte (id do HTML) e as peças; <paramref name="glassId"/> null esconde a barra.</summary>
-        void SetTitle(string glassId, string cut, int pieces);
+        /// <param name="title">O título da encomenda, no lugar do nome do vitral (HTML: M2[enc].titulo); null na mesa livre.</param>
+        /// <param name="client">O cliente, no lugar do "Modo livre" (HTML: B3[cliente].nome); null na mesa livre.</param>
+        void SetTitle(string glassId, string cut, int pieces, string title = null, string client = null);
 
         /// <summary>O contador (HTML: Y2); <paramref name="shown"/> segue a opção mesa.contador.</summary>
         void SetCounter(TableCounter counter, bool shown);

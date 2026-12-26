@@ -62,11 +62,25 @@ namespace Glasswright.Core.Flow
                 ManualSeparation = OptionsFlow.Value(s, c, "oficio.separacao") == "manual",
                 Reference = Reference(OptionsFlow.Value(s, c, "mesa.referencia")),
             };
+            var index = Math.Max(0, IndexOf(c.OrderSequence, orderId));
+            var solo = OptionsFlow.IsPurist(s);
+            var queue = ToolIntroSetup.QueueOn(solo);
             var tools = new BenchToolOptions(
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.localizador")),
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.lupa")),
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.bandejas")),
-                s.PlayStyle == PlayStyle.Cozy);
+                s.PlayStyle == PlayStyle.Cozy)
+            {
+                Level = Math.Max(index, s.ToolLevel),
+                Intro = queue,
+                Tutorial = ToolIntroSetup.TutorialOn(false, index, queue, solo, s.ToolTutorialDone,
+                    OptionsFlow.Value(s, c, "oficio.orientacao") == "nenhuma"),
+                SoloAssembly = solo,
+                GuideHand = OptionsFlow.Value(s, c, "mesa.mao_guia") == "ligada",
+                Challenge = BenchRecords.IsChallengeTable(s, c),
+                CountsRecords = BenchRecords.CountsRecords(s),
+                FirstOrder = index == 0,
+            };
             return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
                 setup, tools);
         }
@@ -79,6 +93,14 @@ namespace Glasswright.Core.Flow
         {
             var record = s.BenchOrders[orderId];
             record.TableSeed = Seed(random ?? DefaultRandom());
+        }
+
+        // HTML: V1.indexOf(o); o V1 começa pelas encomendas da demo, na mesma ordem do NV.ordem.
+        private static int IndexOf(IReadOnlyList<string> orders, string id)
+        {
+            for (var i = 0; i < orders.Count; i++)
+                if (orders[i] == id) return i;
+            return -1;
         }
 
         // HTML: distEncaixe, Rc[mesa.encaixe] || 22 (tolerante 36, normal 22, exato 10).

@@ -1,8 +1,11 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Achievements;
+using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Content;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
+using Glasswright.UI.Bench;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -181,6 +184,55 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(_boot.Pause.Shown);
             Assert.IsFalse(_boot.Pause.ButtonShown(5));
             Assert.IsFalse(_boot.Pause.ButtonShown(4));
+        }
+
+        [UnityTest]
+        public IEnumerator Bench_ReadsAndKeepsEverythingInTheHouseState()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            s.ToolLevel = 1;
+            s.OwnedTools.Add("L04");
+            s.OwnedTools.Add("L05");
+            s.PackagesMailed.Add("L04");
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var bench = _boot.Bench;
+
+            Assert.AreSame(s, bench.IntroState, "HTML: f.s");
+            CollectionAssert.AreEqual(new[] { "L04", "L05" }, bench.OwnedTools, "HTML: f.tem");
+            Assert.AreEqual(1, bench.ToolLevel, "HTML: de.ferrNiv");
+            Assert.IsTrue(bench.ToolIntroOn, "HTML: ftxQ");
+            Assert.IsTrue(bench.ToolTutorial, "HTML: ftxTut na primeira encomenda");
+            Assert.IsFalse(bench.ClockShown, "HTML: J1, só com a economia dos recordes");
+            Assert.AreSame(s.GestureHandsDone, bench.GestureHandsDone);
+
+            // HTML: b = M2[enc].titulo e y = B3[cliente].nome · corte · peças; na mesa de corte, o mesmo título.
+            var bar = Object.FindAnyObjectByType<BenchTopBarView>();
+            var cutting = Object.FindAnyObjectByType<CuttingTableView>();
+            StringAssert.StartsWith("A janela da cozinha · ", cutting.TextOf("cut-subtitle"));
+            bench.HouseCuts = true;
+            _boot.RestartBench();
+            for (var i = 0; i < 30 && bar.TextOf("topo-title") == null; i++) yield return null;
+            Assert.AreEqual("A janela da cozinha", bar.TextOf("topo-title"));
+            StringAssert.EndsWith(" · Pelo chumbo · " + bench.Table.Pieces.Count + " peças", bar.TextOf("topo-line"));
+            StringAssert.StartsWith("Lucy", bar.TextOf("topo-line"));
+
+            // D11 · o segredo achado na mesa abre a conquista na casa, que confere a cada quadro.
+            Assert.IsFalse(s.Achievements.ContainsKey(AchievementId.FoundInTheGlass));
+            bench.Secret.Record(bench.IntroState, bench.Glass.Id, "classico", TableSecret.ByLight);
+            yield return null;
+            Assert.IsTrue(s.Secrets.ContainsKey(bench.Glass.Id));
+            Assert.IsTrue(s.Achievements.ContainsKey(AchievementId.FoundInTheGlass), "HTML: Y0, segredo");
         }
 
         [UnityTest]
