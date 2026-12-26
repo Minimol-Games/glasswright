@@ -299,6 +299,7 @@ namespace Glasswright.Bench.Table
         // HTML: f.s, o estado do jogo que a mesa lê e grava (Init); a cena de teste usa um próprio, só enquanto roda.
         private GameState _state = new GameState();
         // D10, D11 · HTML: f.soMontar(), a encomenda E01 e f.economia; na mesa do jogo vêm das opções (OpenOrder).
+        private IReadOnlyDictionary<int, string> _keptDirt; // HTML: sujeiraMantida, só ao recomeçar
         private string _orderTitle;
         private string _orderClient;
         private bool _soloAssembly;
@@ -535,7 +536,7 @@ namespace Glasswright.Bench.Table
         /// (HTML: M2[enc].titulo e B3[cliente].nome).
         /// </summary>
         public void OpenOrder(string stainedGlass, string cut, int size, bool shortScale, TableSetup setup,
-            BenchToolOptions tools, BenchOrderRecord record, string title = null, string client = null)
+            BenchToolOptions tools, BenchTableOptions options, BenchOrderRecord record, string title = null, string client = null)
         {
             _orderTitle = title;
             _orderClient = client;
@@ -553,6 +554,8 @@ namespace Glasswright.Bench.Table
             _clusters = setup.Clusters;
             _snap = setup.Snap;
             _reference = setup.Reference;
+            _keptDirt = setup.KeptDirt;
+            ApplyTableOptions(options);
             _locatorAccess = tools.Locator;
             _magnifierAccess = tools.Magnifier;
             _pileHelpAccess = tools.PileHelp;
@@ -572,6 +575,27 @@ namespace Glasswright.Bench.Table
             Record = record ?? new BenchOrderRecord();
             _orderTable = true;
             Show();
+        }
+
+        // D09 · as opções do jogo no lugar dos campos do Inspector.
+        private void ApplyTableOptions(BenchTableOptions o)
+        {
+            _automaticSolder = o.AutomaticSolder;
+            _shortSolder = o.ShortSolder;
+            _solderTutorial = o.SolderTutorial;
+            _polishMode = o.Polish;
+            _houseCuts = o.HouseCuts;
+            _clickGestures = o.ClickGestures;
+            _gestureTime = o.GestureTime;
+            _colorSymbols = o.ColorSymbols;
+            _figuresOn = o.Figures;
+            _radialFocus = o.RadialFocus;
+            _counterOption = o.Counter;
+            if (_input != null) _input.ToggleHold = o.ToggleHold;
+            if (_cameraInput != null) _cameraInput.InvertWheel = o.InvertWheel;
+            if (_surface == null) return;
+            _surface.Lit = o.LightTable;
+            _surface.SilhouetteVisible = o.Silhouette;
         }
 
         private void OnEnable()
@@ -1303,6 +1327,7 @@ namespace Glasswright.Bench.Table
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
                 PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
+                KeptDirt = _keptDirt,
             });
             if (_cloth != null) _cloth.Rubbed -= OnClothRubbed;
             _cloth = new TableCloth(_table);
@@ -1387,6 +1412,7 @@ namespace Glasswright.Bench.Table
             var plan = SolderJoints.Plan(_glass, _table.Pieces.Count, _shortSolder);
             _solder = new TableSolder(plan, _automaticSolder, _clickGestures, _solderTutorial, _gestureTime);
             _solder.Ended += BeginPolish;
+            _solder.TutorialFinished += () => _state.SolderTutorialDone = true; // HTML: flags.gwSoldaTut
             // E08 · HTML: prim && gwFerrCard("ferro", …, vale): o cartão do ferro na primeira solda, se ainda é a vez dele.
             var solder = _solder;
             if (_solderTutorial && _toolCard is IToolCardScreen)
@@ -1908,7 +1934,11 @@ namespace Glasswright.Bench.Table
             }
             // HTML: cs, 650 ms depois do polimento: ua, o painel do fim (ds registra o tempo); com ele aberto a mesa não
             // recebe a entrada (HTML: if (a2) return).
-            if (PolishDone && EndSummary == null && !_orderFinished && _endIn < 0) _endIn = TableEndSummary.Delay;
+            if (PolishDone && EndSummary == null && !_orderFinished && _endIn < 0)
+            {
+                _state.FirstSolderDone = true; // HTML: cs, flags.primeiraSolda = false
+                _endIn = TableEndSummary.Delay;
+            }
             if (_endIn < 0) return;
             _endIn -= Time.unscaledDeltaTime;
             if (_endIn >= 0) return;

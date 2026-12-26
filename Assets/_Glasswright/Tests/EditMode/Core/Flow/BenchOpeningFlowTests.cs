@@ -160,6 +160,66 @@ namespace Glasswright.Core.Tests.Flow
         }
 
         [Test]
+        public void Open_TableOptions_FollowTheGame()
+        {
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+
+            var o = BenchOpeningFlow.Open(s, C, "E01").Options;
+            Assert.IsFalse(o.AutomaticSolder);
+            Assert.IsTrue(o.ShortSolder, "HTML: flags.primeiraSolda");
+            Assert.IsTrue(o.SolderTutorial, "HTML: !flags.gwSoldaTut");
+            Assert.AreEqual(PolishMode.Gesture, o.Polish);
+            Assert.IsFalse(o.HouseCuts);
+            Assert.IsFalse(o.ClickGestures);
+            Assert.AreEqual(GestureTime.Normal, o.GestureTime);
+            Assert.IsTrue(o.Figures);
+            Assert.IsTrue(o.Counter);
+            Assert.IsTrue(o.LightTable);
+
+            s.FirstSolderDone = s.SolderTutorialDone = true;
+            foreach (var (id, value) in new[]
+                     {
+                         ("oficio.solda", "automatica"), ("oficio.polimento", "rapido"), ("oficio.corte", "automatica"),
+                         ("acesso.gestos_clique", "ligado"), ("acesso.tempo_gestos", "sem_pressa"),
+                         ("acesso.alternar", "ligado"), ("acesso.simbolos", "ligados"),
+                         ("controles.inverter_roda", "ligado"), ("mesa.figuras", "desligadas"),
+                         ("mesa.radial_foco", "ligado"), ("mesa.contador", "desligado"), ("mesa.luz", "desligada"),
+                         ("mesa.silhueta", "escondido"),
+                     })
+                OptionsFlow.SetOption(s, C, id, value);
+
+            o = BenchOpeningFlow.Open(s, C, "E01").Options;
+            Assert.IsTrue(o.AutomaticSolder);
+            Assert.IsFalse(o.ShortSolder);
+            Assert.IsFalse(o.SolderTutorial);
+            Assert.AreEqual(PolishMode.Quick, o.Polish);
+            Assert.IsTrue(o.HouseCuts);
+            Assert.IsTrue(o.ClickGestures);
+            Assert.AreEqual(GestureTime.NoRush, o.GestureTime);
+            Assert.IsTrue(o.ToggleHold);
+            Assert.IsTrue(o.ColorSymbols);
+            Assert.IsTrue(o.InvertWheel);
+            Assert.IsFalse(o.Figures);
+            Assert.IsTrue(o.RadialFocus);
+            Assert.IsFalse(o.Counter);
+            Assert.IsFalse(o.LightTable);
+            Assert.IsFalse(o.Silhouette);
+        }
+
+        [Test]
+        public void Open_Purist_SkipsThePolish()
+        {
+            // HTML: ftq_temPolir = !f.soMontar() && …, mesmo com a opção "gesto".
+            var s = NewGameFactory.Create(C);
+            OptionsFlow.ApplyPreset(s, C, PlayStyle.Purist);
+            OptionsFlow.SetOption(s, C, "oficio.polimento", "gesto");
+            OrderFlow.Accept(s, C, "E02", () => .5);
+
+            Assert.AreEqual(PolishMode.Skip, BenchOpeningFlow.Open(s, C, "E02").Options.Polish);
+        }
+
+        [Test]
         public void Open_PuristAndChallenge_CountRecordsAndGiveTheSeal()
         {
             // HTML: economia "recordes", soMontar sem a fila da Ada; mesaDesafio com todas as opções da mesa.
