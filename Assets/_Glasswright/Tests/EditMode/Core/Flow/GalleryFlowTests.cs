@@ -153,6 +153,27 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsFalse(s.ActiveBoard.AlreadySold);
             Assert.IsTrue(s.GallerySold.ContainsKey(s.ActiveBoard.SaleKey));
             Assert.IsTrue(s.GalleryShownDesigns.Contains("V02"));
+            Assert.AreEqual(1, s.ToolLevel, "HTML: GWhook.galDone, de.ferrNiv++");
+        }
+
+        [TestCase(OrderStage.Accepted, false, BoardStage.Card, true)]
+        [TestCase(OrderStage.Measured, false, BoardStage.Card, true)]
+        [TestCase(OrderStage.Measured, false, BoardStage.Crate, true)]
+        [TestCase(OrderStage.Measured, false, BoardStage.Built, false)]
+        [TestCase(OrderStage.Built, true, BoardStage.Card, false)]
+        [TestCase(OrderStage.Delivered, false, BoardStage.Card, false)]
+        public void OrderTakesTheTable_FollowsTheHtml(OrderStage order, bool built, BoardStage board, bool expected)
+        {
+            // HTML: NV.galCede("mesa")
+            var s = NewGame();
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Cut = "classico", Size = 108, Scale = "real", Stage = board };
+            Assert.IsFalse(GalleryFlow.OrderTakesTheTable(s), "sem encomenda a mesa é da galeria");
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = order;
+            s.Accepted = order != OrderStage.Delivered;
+            s.Built = built;
+
+            Assert.AreEqual(expected, GalleryFlow.OrderTakesTheTable(s));
         }
 
         [Test]

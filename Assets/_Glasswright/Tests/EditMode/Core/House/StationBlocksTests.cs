@@ -66,6 +66,12 @@ namespace Glasswright.Core.Tests.House
         {
             var s = new GameState { ActiveBoard = new GalleryBoard() };
             Assert.AreEqual(StationBlock.None, For(s, RoomIds.Workshop, "mesa"));
+
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Accepted;
+            s.ActiveBoard.Stage = BoardStage.Crate;
+            Assert.AreEqual(StationBlock.MeasureFirst, For(s, RoomIds.Workshop, "mesa"), "HTML: NV.galCede");
         }
 
         [Test]

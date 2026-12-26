@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Glasswright.Bench.Table;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
@@ -76,10 +77,12 @@ namespace Glasswright.App.House
         /// abre a mesa com o que o Core calcula (HTML: GW.benchFromHouse → GW.openBench → L.ir("T06", { enc })). A
         /// descida da câmera até a mesa e o fundido ficam com os tweens (decisão 6).
         /// </summary>
-        internal async void OpenBench()
+        internal void OpenBench() => OpenBenchOn(State.CurrentOrder, null);
+
+        // A mesa é da encomenda ou da prancha da galeria (HTML: GW.allow, o eid ou "gal").
+        private async void OpenBenchOn(string id, GalleryBoard board)
         {
-            var id = State.CurrentOrder;
-            if (id == null || BenchOpen || _benchOpening) return;
+            if (id == null && board == null || BenchOpen || _benchOpening) return;
             _benchOpening = true;
             _benchLayer ??= Owner.Open(InputLayer.Bench);
             Unzoom();
@@ -102,6 +105,7 @@ namespace Glasswright.App.House
             }
             BenchOpen = true;
             BenchOrder = id;
+            BenchBoard = board;
             Bench.Init(State);
             Bench.OrderFinished += OnBenchOrderFinished;
             if (_benchBack != null)
@@ -111,10 +115,21 @@ namespace Glasswright.App.House
             }
             _house.SetCameraActive(false);
             SetHouseHudVisible(false);
-            var o = BenchOpeningFlow.Open(State, _content, id);
-            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools, o.Options,
-                State.BenchOrders[id], OrderTitle(id), OrderClient(id));
+            ShowTable(null);
         }
+
+        // HTML: gr, o título e a linha do cliente (na prancha, o desenho e "Galeria Pembroke").
+        private void ShowTable(IReadOnlyDictionary<int, string> keptDirt)
+        {
+            var o = BenchBoard != null
+                ? BenchOpeningFlow.OpenGallery(State, _content, null, keptDirt)
+                : BenchOpeningFlow.Open(State, _content, BenchOrder, null, keptDirt);
+            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(BenchOrder), o.ShortScale, o.Setup, o.Tools,
+                o.Options, BenchBoard != null ? State.GalleryTables[BenchBoard.Key] : State.BenchOrders[BenchOrder],
+                BenchTitle(), BenchBoard != null ? GalleryTable(GalleryTableText.Header) : OrderClient(BenchOrder));
+        }
+
+        private string BenchTitle() => BenchBoard != null ? StainedGlassName(BenchBoard.StainedGlass) : OrderTitle(BenchOrder);
 
         // A mesa fica num objeto da raiz da cena da bancada (a instância do prefab Bench_Session).
         private static TablePiecesPreview FindBench(Scene scene)
@@ -144,6 +159,7 @@ namespace Glasswright.App.House
             BenchOpen = false;
             Bench = null;
             BenchOrder = null;
+            BenchBoard = null;
             _house.SetCameraActive(true);
             SetHouseHudVisible(true);
             if (Navigation.Current != RoomIds.Workshop) Navigation.Enter(RoomIds.Workshop);
@@ -181,6 +197,13 @@ namespace Glasswright.App.House
         internal void FinishBench()
         {
             if (!BenchOpen) return;
+            if (BenchBoard != null)
+            {
+                GalleryFlow.CompleteOnBench(State);
+                CloseBench();
+                AskWhereThePanelGoes();
+                return;
+            }
             ProductionFlow.CompleteOnBench(State);
             CloseBench();
             ProductionFlow.PullSheet(State, "cav"); // HTML: v7 BUG-1, o cavalete não fica sob o lençol
@@ -218,18 +241,16 @@ namespace Glasswright.App.House
         internal void RestartBench()
         {
             if (!BenchOpen || Bench == null) return;
-            var id = BenchOrder;
             var kept = Bench.Table?.CurrentDirt();
-            BenchOpeningFlow.Restart(State, id);
-            var o = BenchOpeningFlow.Open(State, _content, id, null, kept);
-            Bench.OpenOrder(o.StainedGlass, o.Cut, o.Size ?? _content.NominalSize(id), o.ShortScale, o.Setup, o.Tools, o.Options,
-                State.BenchOrders[id], OrderTitle(id), OrderClient(id));
+            if (BenchBoard != null) BenchOpeningFlow.RestartGallery(State, BenchBoard.Key);
+            else BenchOpeningFlow.Restart(State, BenchOrder);
+            ShowTable(kept);
         }
 
         // HTML: B-17, na bancada a linha de estado mostra o título da encomenda, as peças encaixadas e a data curta.
         private string BenchPauseMeta()
         {
-            var title = OrderTitle(BenchOrder);
+            var title = BenchTitle();
             if (string.IsNullOrEmpty(title)) return null;
             var table = Bench != null ? Bench.Table : null;
             var done = 0;

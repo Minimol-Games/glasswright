@@ -100,6 +100,82 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNull(_boot.Owner.Top, "a casa volta a responder");
         }
     
+        private IEnumerator OpenBoard(string glass = "V02")
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.ActiveBoard = new GalleryBoard { StainedGlass = glass, Cut = "classico", Size = 48, Scale = "real", Pieces = 48, Value = 100 };
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.House.Find(RoomIds.Workshop).Station("mesa").Activate();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            Assert.IsTrue(_boot.BenchOpen, "HTML: NV.galMesa");
+        }
+
+        [UnityTest]
+        public IEnumerator GalleryBoard_OpensTheBench_AndKeepsTheTable()
+        {
+            yield return OpenBoard();
+            var s = _boot.State;
+            Assert.AreSame(s.ActiveBoard, _boot.BenchBoard);
+            Assert.IsNull(_boot.BenchOrder);
+            Assert.AreEqual("V02", _boot.Bench.Glass.Id);
+            Assert.IsNull(_boot.Bench.Cutting, "a prancha não passa pela mesa de corte");
+            _boot.Bench.Table.Pieces[0].Placed = true;
+
+            _boot.CloseBench();
+            Assert.IsNull(_boot.BenchBoard);
+            Assert.IsNotNull(s.GalleryTables[s.ActiveBoard.Key].Table, "HTML: ftq_guardarMesaLivre");
+            Assert.AreEqual(BoardStage.Card, s.ActiveBoard.Stage);
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
+
+            _boot.OpenGalleryTable();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            Assert.IsTrue(_boot.Bench.Table.Pieces[0].Placed, "volta ao mesmo ponto");
+            _boot.RestartBench();
+            Assert.IsFalse(_boot.Bench.Table.Pieces[0].Placed, "Recomeçar abre do zero");
+        }
+
+        [UnityTest]
+        public IEnumerator GalleryBoard_Finished_AsksForTheCrate()
+        {
+            yield return OpenBoard();
+            var s = _boot.State;
+            _boot.FinishBench();
+            Assert.IsFalse(_boot.BenchOpen);
+            Assert.AreEqual(BoardStage.Built, s.ActiveBoard.Stage);
+            Assert.IsFalse(s.Built, "não mexe na encomenda");
+            CollectionAssert.IsEmpty(s.GalleryTables);
+            Assert.IsTrue(_boot.Confirm.Shown, "HTML: NV.galCartao");
+            yield return new WaitForSecondsRealtime(.5f);
+            yield return Tap(_keyboard.enterKey);
+            Assert.IsFalse(_boot.Confirm.Shown);
+            Assert.AreEqual(RoomIds.Yard, _boot.Navigation.Current, "HTML: NV.galIrCaixote");
+            yield return null;
+            Assert.IsNull(_boot.Owner.Top);
+        }
+
+        [UnityTest]
+        public IEnumerator GalleryBoard_WithAnOrderInProduction_GoesBackToTheFolder()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Cut = "classico", Size = 48, Scale = "real", Pieces = 48 };
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Accepted;
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.House.Find(RoomIds.Workshop).Station("mesa").Activate();
+            yield return null;
+            Assert.IsNull(s.ActiveBoard, "HTML: NV.galCede");
+            Assert.IsFalse(_boot.BenchOpen);
+        }
+
         [UnityTest]
         public IEnumerator FinishedOrder_IsBuilt_AndTheHouseSendsItToTheCrate()
         {

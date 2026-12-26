@@ -7041,6 +7041,54 @@ MonoBehaviour:
     m_Localized: Radial
     m_Metadata:
       m_Items: []
+  - m_Id: 8732908990660608
+    m_Localized: Galeria Pembroke
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958720
+    m_Localized: Vitral da galeria montado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958721
+    m_Localized: Levar ao caixote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958722
+    m_Localized: Deixar para depois
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958723
+    m_Localized: "O painel espera na mesa. O caixote est\xE1 no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958724
+    m_Localized: "Este j\xE1 est\xE1 em Bath, e a Sra. Pembroke n\xE3o compra dois iguais. Se quiser montar por gosto, a mesa \xE9 sua."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958725
+    m_Localized: Guardar o painel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958726
+    m_Localized: Deixar na mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958727
+    m_Localized: "O desenho voltou \xE0 pasta. Nada se perdeu."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958728
+    m_Localized: "O desenho da galeria voltou \xE0 pasta: a encomenda de {0} vem primeiro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958729
+    m_Localized: "O vitral da galeria j\xE1 est\xE1 no caixote. O caixote est\xE1 no p\xE1tio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8732909212958730
+    m_Localized: Montar o vitral da galeria
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

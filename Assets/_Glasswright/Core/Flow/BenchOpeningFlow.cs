@@ -44,46 +44,81 @@ namespace Glasswright.Core.Flow
             if (!s.BenchOrders.TryGetValue(orderId, out var record)) s.BenchOrders[orderId] = record = new BenchOrderRecord();
             DrawSeeds(record, random);
             var terms = c.Terms(orderId);
-            var setup = new TableSetup
+            var setup = Setup(s, c, record, keptDirt);
+            setup.PartialPercent = terms.PartialPercent;
+            // HTML: f.opcao("oficio.limpeza") === "pular" ? 0 : M2.sujas.
+            setup.DirtyCount = CraftFlow.IsAuto(s, CraftStage.Cleaning) ? 0 : terms.DirtySheets;
+            // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
+            setup.DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId));
+            return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
+                setup, Tools(s, c, Math.Max(0, IndexOf(c.OrderSequence, orderId)), false), BenchTableOptions.From(s, c));
+        }
+
+        /// <summary>
+        /// D01 · o que a mesa da prancha da galeria abre: sem restauro parcial, sem sujas e sem a mesa de corte. A mesa
+        /// guardada volta com a semente dela; sem ela, a semente é sorteada. HTML: gr({ livre: !0 }), ftq_mesaLivrePara.
+        /// </summary>
+        /// <param name="random">Só se a prancha não tiver mesa guardada.</param>
+        /// <param name="keptDirt">Como no <see cref="Open"/>.</param>
+        public static OrderTableOpening OpenGallery(GameState s, IGameContent c, Func<double> random = null,
+            IReadOnlyDictionary<int, string> keptDirt = null)
+        {
+            var board = s.ActiveBoard;
+            if (!s.GalleryTables.TryGetValue(board.Key, out var record))
+                s.GalleryTables[board.Key] = record = new BenchOrderRecord();
+            record.Size = board.Size;
+            record.ShortScale = board.Scale == "curta";
+            record.CutDone = true;
+            if (record.Table == null || record.Seed == null)
             {
-                Seed = record.TableSeed!.Value,
-                PieceSeed = record.Seed!.Value,
-                PartialPercent = terms.PartialPercent,
-                // HTML: f.opcao("oficio.limpeza") === "pular" ? 0 : M2.sujas.
-                DirtyCount = CraftFlow.IsAuto(s, CraftStage.Cleaning) ? 0 : terms.DirtySheets,
-                // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
-                DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId)),
-                KeptDirt = keptDirt,
-                Saved = record.Table,
-                // D09 · HTML: new C7 lê as opções da mesa e do ofício.
-                Rotation = OptionsFlow.Value(s, c, "mesa.rotacao") == "ligada",
-                Flips = OptionsFlow.Value(s, c, "mesa.viradas") == "ligada",
-                Clusters = OptionsFlow.Value(s, c, "mesa.blocos") == "ligados",
-                Snap = Snap(OptionsFlow.Value(s, c, "mesa.encaixe")),
-                ManualSeparation = OptionsFlow.Value(s, c, "oficio.separacao") == "manual",
-                Reference = Reference(OptionsFlow.Value(s, c, "mesa.referencia")),
-            };
-            var index = Math.Max(0, IndexOf(c.OrderSequence, orderId));
+                record.Seed = Seed(random ?? DefaultRandom());
+                record.TableSeed = record.Seed ^ GalleryTableSeed;
+            }
+            record.TableSeed ??= record.Seed ^ GalleryTableSeed;
+            return new OrderTableOpening(board.StainedGlass, board.Cut, record.Size, record.ShortScale,
+                Setup(s, c, record, keptDirt), Tools(s, c, 0, true), BenchTableOptions.From(s, c));
+        }
+
+        // HTML: c = (n ^ 2654435769) >>> 0.
+        private const uint GalleryTableSeed = 2654435769u;
+
+        // D09 · HTML: new C7 lê as opções da mesa e do ofício.
+        private static TableSetup Setup(GameState s, IGameContent c, BenchOrderRecord record,
+            IReadOnlyDictionary<int, string> keptDirt) => new TableSetup
+        {
+            Seed = record.TableSeed!.Value,
+            PieceSeed = record.Seed!.Value,
+            KeptDirt = keptDirt,
+            Saved = record.Table,
+            Rotation = OptionsFlow.Value(s, c, "mesa.rotacao") == "ligada",
+            Flips = OptionsFlow.Value(s, c, "mesa.viradas") == "ligada",
+            Clusters = OptionsFlow.Value(s, c, "mesa.blocos") == "ligados",
+            Snap = Snap(OptionsFlow.Value(s, c, "mesa.encaixe")),
+            ManualSeparation = OptionsFlow.Value(s, c, "oficio.separacao") == "manual",
+            Reference = Reference(OptionsFlow.Value(s, c, "mesa.referencia")),
+        };
+
+        private static BenchToolOptions Tools(GameState s, IGameContent c, int index, bool free)
+        {
             var solo = OptionsFlow.IsPurist(s);
             var queue = ToolIntroSetup.QueueOn(solo);
-            var tools = new BenchToolOptions(
+            return new BenchToolOptions(
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.localizador")),
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.lupa")),
                 BenchToolOptions.Access(OptionsFlow.Value(s, c, "mesa.bandejas")),
                 s.PlayStyle == PlayStyle.Cozy)
             {
+                Free = free,
                 Level = Math.Max(index, s.ToolLevel),
                 Intro = queue,
-                Tutorial = ToolIntroSetup.TutorialOn(false, index, queue, solo, s.ToolTutorialDone,
+                Tutorial = ToolIntroSetup.TutorialOn(free, index, queue, solo, s.ToolTutorialDone,
                     OptionsFlow.Value(s, c, "oficio.orientacao") == "nenhuma"),
                 SoloAssembly = solo,
                 GuideHand = OptionsFlow.Value(s, c, "mesa.mao_guia") == "ligada",
                 Challenge = BenchRecords.IsChallengeTable(s, c),
                 CountsRecords = BenchRecords.CountsRecords(s),
-                FirstOrder = index == 0,
+                FirstOrder = !free && index == 0,
             };
-            return new OrderTableOpening(c.OrderStainedGlass(orderId), c.Cut(orderId), record.Size, record.ShortScale,
-                setup, tools, BenchTableOptions.From(s, c));
         }
 
         /// <summary>
@@ -105,6 +140,25 @@ namespace Glasswright.Core.Flow
         {
             if (table == null || orderId == null || s.Panels != PanelsLocation.None) return false;
             if (!s.BenchOrders.TryGetValue(orderId, out var record)) return false;
+            record.Table = table;
+            return true;
+        }
+
+        /// <summary>
+        /// Recomeça a prancha: a mesa guardada sai e a próxima abertura sorteia outra semente (HTML: za,
+        /// ftq_tirarMesaLivre(h), L.ir("T06", { …, novo: !0 })).
+        /// </summary>
+        public static void RestartGallery(GameState s, string boardKey) => s.GalleryTables.Remove(boardKey);
+
+        /// <summary>
+        /// Guarda a mesa da prancha <paramref name="boardKey"/> ao levantar, se ela ainda está na mesa por montar (HTML:
+        /// b1 → ftq_guardarMesaLivre).
+        /// </summary>
+        public static bool KeepGallery(GameState s, string boardKey, BenchTableSave table)
+        {
+            if (table == null || s.ActiveBoard == null || s.ActiveBoard.Key != boardKey ||
+                s.ActiveBoard.Stage != BoardStage.Card) return false;
+            if (!s.GalleryTables.TryGetValue(boardKey, out var record)) return false;
             record.Table = table;
             return true;
         }

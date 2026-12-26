@@ -1965,6 +1965,7 @@ namespace Glasswright.App.House
                 return;
             }
             if (TryPullSheet(h)) return;
+            if (TryGalleryTable(h)) return;
             // Estação que, por ora, só responde com legenda (HTML: Mw antes de atravessar, abrir tela ou dar zoom).
             var block = StationBlocks.For(State, _content, Navigation.Current, _house.Current.StationId(h));
             if (block != StationBlock.None)
