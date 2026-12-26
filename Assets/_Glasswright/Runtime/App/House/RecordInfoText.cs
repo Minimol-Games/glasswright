@@ -4,7 +4,7 @@ using UnityEngine.Localization;
 
 namespace Glasswright.App.House
 {
-    /// <summary>C17 · o que o cavalete conta de um disco (HTML: NV.DISCOS[].formacao e .selo).</summary>
+    /// <summary>C17 · o que o cavalete e o catálogo contam de um disco (HTML: NV.DISCOS).</summary>
     [Serializable]
     internal struct RecordInfoText
     {
@@ -16,5 +16,11 @@ namespace Glasswright.App.House
 
         [Tooltip("A gravadora, o número e o rótulo.")]
         public LocalizedString Label;
+
+        [Tooltip("O que o catálogo diz do disco (E04; HTML: descricao).")]
+        public LocalizedString About;
+
+        [Tooltip("O desenho do envelope (E04; HTML: capa).")]
+        public LocalizedString Cover;
     }
 }

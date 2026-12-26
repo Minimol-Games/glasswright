@@ -20,7 +20,7 @@ namespace Glasswright.App.House
         [Tooltip("5f1184d0: \"Tocar “{0}”\"")]
         [SerializeField] private LocalizedString _recordPlayVerb;
 
-        [Tooltip("e385fea8: \"Divisória vazia\"")]
+        [Tooltip("67aefd1f: \"Pedir pelo catálogo\"")]
         [SerializeField] private LocalizedString _recordVacantVerb;
 
         [Tooltip("68e87a71: \"Fora da demo\"")]
@@ -31,6 +31,9 @@ namespace Glasswright.App.House
 
         [Tooltip("22e7245a: \"Pousar a agulha\"")]
         [SerializeField] private LocalizedString _needleDownVerb;
+
+        [Tooltip("26719f88: \"Folhear o catálogo\"")]
+        [SerializeField] private LocalizedString _catalogueVerb;
 
         [Tooltip("51ec8d96: \"Levantar a agulha\"")]
         [SerializeField] private LocalizedString _needleUpVerb;
@@ -53,7 +56,7 @@ namespace Glasswright.App.House
         [Tooltip("89f45de8: \"Os três discos desta demo já estão no gabinete…\"")]
         [SerializeField] private LocalizedString _cabinetFull;
 
-        [Tooltip("A primeira frase da 9548d021: \"{0} de 12 discos do catálogo no gabinete.\"")]
+        [Tooltip("9548d021: \"{0} de 12 discos do catálogo no gabinete. O catálogo do Anjo Escrevente está em cima…\"")]
         [SerializeField] private LocalizedString _cabinetCount;
 
         [Tooltip("7c7e92ef: \"Lugar vago.\"")]
@@ -84,6 +87,12 @@ namespace Glasswright.App.House
         [Tooltip("dd812a57: \"Catálogo de\"")]
         [SerializeField] private LocalizedString _catalogueOf;
 
+        [Tooltip("A marca na capa da revista, em duas linhas.")]
+        [SerializeField] private LocalizedString _catalogueBrand;
+
+        [Tooltip("\"Primavera, 1907\", na capa da revista.")]
+        [SerializeField] private LocalizedString _catalogueSeason;
+
         [SerializeField] private RecordInfoText[] _recordInfo = new RecordInfoText[0];
 
         private bool _crankShown;
@@ -111,12 +120,17 @@ namespace Glasswright.App.House
             Gramophone = view;
             GramophonePapers = papers;
             RecordsFlow.Init(State);
-            papers.ShowCatalogue(Text(_catalogueOf));
-            for (var i = 0; i < view.SleeveCount; i++) FillSleeve(i);
+            papers.ShowCatalogue(Text(_catalogueBrand), Text(_catalogueOf), Text(_catalogueSeason));
+            FillSleeves();
             view.TurnCrank(0);
             SyncGramophone(null);
             if (State.RecordPlaying) ShowPlain(NowPlaying() + (SpringTired ? Text(_springTired) : ""));
             else ShowPlain(RecordCabinet.IsFull(State, _content) ? Text(_cabinetFull) : Format(_cabinetCount, RecordCabinet.CatalogCount(State)));
+        }
+
+        private void FillSleeves()
+        {
+            for (var i = 0; i < Gramophone.SleeveCount; i++) FillSleeve(i);
         }
 
         // HTML: aw, GWL8env e GWL8slotTx.
@@ -157,6 +171,7 @@ namespace Glasswright.App.House
             Gramophone.ArmSpot.SetVerb(playing ? _needleUpVerb : _needleDownVerb);
             Gramophone.EaselSpot.SetVerb(playing ? _easelPlayingVerb : _easelStoppedVerb);
             Gramophone.CrankSpot.SetVerb(_windVerb);
+            Gramophone.CatalogueSpot.SetVerb(_catalogueVerb);
             var spots = new List<Hotspot>();
             if (playing)
                 for (var i = 0; i < Gramophone.SleeveCount; i++)
@@ -165,6 +180,7 @@ namespace Glasswright.App.House
             if (_crankShown) spots.Add(Gramophone.CrankSpot);
             spots.Add(Gramophone.ArmSpot);
             spots.Add(Gramophone.EaselSpot);
+            spots.Add(Gramophone.CatalogueSpot);
             _input.SetHotspots(spots);
             if (_crankShown) _input.SetGesture(new CrankGesture(Gramophone, WindSpring));
             if (focus != null && spots.Contains(focus)) _input.Focus(focus);
@@ -190,6 +206,7 @@ namespace Glasswright.App.House
         {
             if (h == Gramophone.ArmSpot) MoveNeedle();
             else if (h == Gramophone.EaselSpot) ShowPlain(RecordOnTheEasel());
+            else if (h == Gramophone.CatalogueSpot) OpenCatalogue();
             else if (Gramophone.SleeveOf(h) is var index and >= 0) TakeSleeve(index);
         }
 
@@ -209,7 +226,7 @@ namespace Glasswright.App.House
             SyncGramophone(Gramophone.ArmSpot);
         }
 
-        // HTML: o tap de cada capa. A divisória vaga abre o catálogo, que ainda não existe (E04).
+        // HTML: o tap de cada capa. A divisória vaga abre o catálogo na página do disco dela (E04).
         private void TakeSleeve(int index)
         {
             var id = _content.Records[index];
@@ -225,7 +242,7 @@ namespace Glasswright.App.House
                     ShowPlain(Format(_recordComing, ShortDate(RecordCabinet.ArrivalDay(State, id).GetValueOrDefault())));
                     break;
                 case RecordSlotKind.Vacant:
-                    ShowPlain(Text(_recordVacant));
+                    OpenCatalogue(id);
                     break;
                 default:
                     ShowPlain(Text(_recordNotInDemo));
@@ -238,7 +255,7 @@ namespace Glasswright.App.House
         // HTML: o tap do cavalete, "<b>título</b> · formação<br><i>selo</i>".
         private string RecordOnTheEasel()
         {
-            var info = Array.Find(_recordInfo, r => r.Id == State.RecordOnPlatter);
+            var info = RecordInfo(State.RecordOnPlatter);
             return "<b>" + RecordTitle(State.RecordOnPlatter) + "</b> · " + Text(info.Players) + "\n<i>" + Text(info.Label) + "</i>";
         }
 

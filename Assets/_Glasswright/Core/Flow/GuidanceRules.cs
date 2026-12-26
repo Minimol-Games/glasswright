@@ -183,6 +183,13 @@ namespace Glasswright.Core.Flow
         }
 
         /// <summary>
+        /// Com a lata curta, dá para mostrar a pasta de Bath: ela está aberta, há um desenho já montado e nenhuma obra de
+        /// encomenda pronta na mesa. HTML: NV.galMostrarOk.
+        /// </summary>
+        public static bool CanPointToGallery(GameState s, IGameContent c) =>
+            s.GalleryUnlocked && BuiltDesigns(s, c).Count > 0 && !(s.CurrentOrder != null && s.Built && s.Panels == PanelsLocation.Table);
+
+        /// <summary>
         /// Desenhos já montados pela Ada: encomendas entregues ou montadas (ou a atual, montada) e os vendidos em Bath.
         /// HTML: NV.vidMontados (a bancada livre conta pelos desenhos que estrearam na galeria).
         /// </summary>

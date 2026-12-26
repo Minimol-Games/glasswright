@@ -21,6 +21,15 @@ namespace Glasswright.Core.Flow
             return true;
         }
 
+        /// <summary>Do catálogo: põe um disco da oficina no prato e pousa a agulha, esteja ela onde estiver (E04; HTML: tocar).</summary>
+        public static bool Play(GameState s, string recordId)
+        {
+            if (!RecordsFlow.Owns(s, recordId)) return false;
+            s.RecordOnPlatter = recordId;
+            s.RecordPlaying = true;
+            return true;
+        }
+
         /// <summary>Levantar a agulha: o disco fica no prato e a música para.</summary>
         public static bool LiftNeedle(GameState s)
         {

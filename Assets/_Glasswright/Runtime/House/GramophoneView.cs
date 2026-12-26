@@ -40,6 +40,9 @@ namespace Glasswright.House
         [Tooltip("O cavalete com a capa do disco que toca.")]
         [SerializeField] private Hotspot _easelSpot;
 
+        [Tooltip("A revista do catálogo, em cima do gabinete.")]
+        [SerializeField] private Hotspot _catalogueSpot;
+
         [Tooltip("O braço levantado (HTML: armRest).")]
         [SerializeField] private Vector3 _armRest = new Vector3(18.33f, 17.19f, 0);
 
@@ -61,6 +64,8 @@ namespace Glasswright.House
         public Hotspot CrankSpot => _crankSpot;
 
         public Hotspot EaselSpot => _easelSpot;
+
+        public Hotspot CatalogueSpot => _catalogueSpot;
 
         public Transform Crank => _crank;
 

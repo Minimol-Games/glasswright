@@ -97,14 +97,15 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("N.º 12", papers.TextOf(12));
             Assert.AreEqual("Tocar “Valsa das Sete”", Verb(_boot.Gramophone.Sleeve(1)));
             Assert.AreEqual("A caminho · chega 5 de abril", Verb(_boot.Gramophone.Sleeve(2)));
-            Assert.AreEqual("Divisória vazia", Verb(_boot.Gramophone.Sleeve(3)));
+            Assert.AreEqual("Pedir pelo catálogo", Verb(_boot.Gramophone.Sleeve(3)));
             Assert.AreEqual("Fora da demo", Verb(_boot.Gramophone.Sleeve(12)));
 
             _boot.Gramophone.Sleeve(12).Activate();
             Assert.AreEqual("Este disco vem no jogo completo.", Caption, "68c86c64");
             CloseLine();
             _boot.Gramophone.Sleeve(3).Activate();
-            Assert.AreEqual("Lugar vago.", Caption, "7c7e92ef");
+            Assert.IsTrue(_boot.CatalogueScreen.Shown, "67aefd1f: a divisória vaga abre o catálogo");
+            Assert.AreEqual("biblioteca", _boot.Catalogue.Selected);
             Assert.AreEqual("oficina", _boot.State.RecordOnPlatter);
         }
 
@@ -138,7 +139,7 @@ namespace Glasswright.PlayMode.Tests.House
 
             _boot.GoBack();
             Enter();
-            Assert.AreEqual("1 de 12 discos do catálogo no gabinete.", Caption, "9548d021");
+            Assert.AreEqual("1 de 12 discos do catálogo no gabinete. O catálogo do Anjo Escrevente está em cima do gabinete, à direita.", Caption, "9548d021");
             CloseLine();
             _boot.Gramophone.ArmSpot.Activate();
             Assert.IsTrue(_boot.State.RecordPlaying);
