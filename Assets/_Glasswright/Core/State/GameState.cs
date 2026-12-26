@@ -247,6 +247,9 @@ namespace Glasswright.Core.State
         /// <summary>Vendas a Bath por vitral|corte|peças → dia (f.s.galJa).</summary>
         public Dictionary<string, int> GallerySold { get; } = new Dictionary<string, int>();
 
+        /// <summary>O dia em que a pasta da galeria foi aberta pela 1ª vez, o do bilhete da Ada (de.galBil).</summary>
+        public int? GalleryFolderFirstDay { get; set; }
+
         /// <summary>Desenhos que já estrearam em Bath (f.s.galVit).</summary>
         public HashSet<string> GalleryShownDesigns { get; } = new HashSet<string>();
 

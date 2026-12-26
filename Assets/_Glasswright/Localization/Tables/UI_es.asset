@@ -7185,6 +7185,214 @@ MonoBehaviour:
     m_Localized: Falta {0} en el estante. {1}
     m_Metadata:
       m_Items: []
+  - m_Id: 8755527634812928
+    m_Localized: Volver
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797760
+    m_Localized: "Para la Galer\xEDa Pembroke"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797761
+    m_Localized: "Rehaz un dise\xF1o que ya armaste. La galer\xEDa compra cada combinaci\xF3n nueva de tama\xF1o y corte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797762
+    m_Localized: "\u201CRehacer un dise\xF1o no es repetirlo. Cambia el corte y se vuelve otra ventana.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797763
+    m_Localized: "in\xE9dito en Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797764
+    m_Localized: "1 combinaci\xF3n en Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797765
+    m_Localized: '{0} combinaciones en Bath'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797766
+    m_Localized: "Cortes \xB7 {0} de 20"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797767
+    m_Localized: "{0} cortes \xB7 No disponible en la demo. En el juego completo: 20 cortes y vitrales de hasta 1.000 piezas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797768
+    m_Localized: "{0} \xB7 se abre cuando se entregue el encargo que ense\xF1a este corte"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797769
+    m_Localized: "{0} \xB7 no disponible en la demo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797770
+    m_Localized: "Tama\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797771
+    m_Localized: Gigantes
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797772
+    m_Localized: "{0} \xB7 Se abre con una venta m\xE1s en Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797773
+    m_Localized: "{0} \xB7 Se abre con {1} ventas m\xE1s en Bath"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797774
+    m_Localized: "{0} \xB7 Tama\xF1o del juego completo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797775
+    m_Localized: '{0} piezas, fijo en este corte'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797776
+    m_Localized: '{0} chelines'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797777
+    m_Localized: "copia \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797778
+    m_Localized: "La galer\xEDa paga {0} chelines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797779
+    m_Localized: "Estreno en Bath \xB7 10 chelines m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797780
+    m_Localized: "Corte fuera del cl\xE1sico \xB7 {0} chelines m\xE1s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797781
+    m_Localized: 'Copia de un vitral ya vendido: Bath paga menos.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797782
+    m_Localized: "El estante est\xE1 lleno: termina o deshaz un tablero antes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797783
+    m_Localized: "{0} \xB7 {1} de vidrio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797784
+    m_Localized: "\u2713 Tienes todo en tu estante de vidrio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797785
+    m_Localized: Falta {0}. La Merrowby Glass Co. vende el vidrio (puerta de la calle, mapa).
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797786
+    m_Localized: "Falta {0} \xB7 {1} chelines. En la lata: {2}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797787
+    m_Localized: Falta {0}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797788
+    m_Localized: Llevar a la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797789
+    m_Localized: "Pedir lo que falta \xB7 {0} chelines \xB7 llega ma\xF1ana temprano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797790
+    m_Localized: "Ese tablero ya est\xE1 en el estante: mismo dise\xF1o, tama\xF1o y corte."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797791
+    m_Localized: "La carpeta todav\xEDa est\xE1 vac\xEDa. Los dise\xF1os entran aqu\xED despu\xE9s de montarlos una vez."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797792
+    m_Localized: "La tarjeta del dise\xF1o est\xE1 sobre la mesa del taller. La galer\xEDa paga {0} chelines."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797793
+    m_Localized: El tablero fue al estante. Espera a que la mesa quede libre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797794
+    m_Localized: "El tablero fue al estante. El vidrio que faltaba llega ma\xF1ana temprano, en el carro del se\xF1or Tobin."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797795
+    m_Localized: Rombos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797796
+    m_Localized: Escamas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797797
+    m_Localized: Panal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797798
+    m_Localized: Espiga
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797799
+    m_Localized: Ladrillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797800
+    m_Localized: Mosaico menudo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797801
+    m_Localized: Abanico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797802
+    m_Localized: Espiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797803
+    m_Localized: Ondas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797804
+    m_Localized: Franjas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797805
+    m_Localized: Ajedrezado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797806
+    m_Localized: Estrella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797807
+    m_Localized: "Telara\xF1a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797808
+    m_Localized: "Roset\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797809
+    m_Localized: Craquelado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797810
+    m_Localized: Fragmento libre
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

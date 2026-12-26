@@ -7163,6 +7163,214 @@ MonoBehaviour:
     m_Key: e98c0732
     m_Metadata:
       m_Items: []
+  - m_Id: 8755527634812928
+    m_Key: folder.close
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797760
+    m_Key: folder.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797761
+    m_Key: folder.subtitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797762
+    m_Key: folder.adasNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797763
+    m_Key: folder.newToBath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797764
+    m_Key: folder.oneInBath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797765
+    m_Key: folder.manyInBath
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797766
+    m_Key: folder.cuts
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797767
+    m_Key: folder.cutsNote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797768
+    m_Key: folder.cutTaught
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797769
+    m_Key: folder.cutFullGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797770
+    m_Key: folder.size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797771
+    m_Key: folder.giants
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797772
+    m_Key: folder.sizeOneSale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797773
+    m_Key: folder.sizeSales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797774
+    m_Key: folder.sizeFullGame
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797775
+    m_Key: folder.fixedSize
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797776
+    m_Key: folder.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797777
+    m_Key: folder.copyPrice
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797778
+    m_Key: folder.pays
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797779
+    m_Key: folder.premiere
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797780
+    m_Key: folder.cutBonus
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797781
+    m_Key: folder.copy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797782
+    m_Key: folder.rackFull
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797783
+    m_Key: folder.glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797784
+    m_Key: folder.glassEnough
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797785
+    m_Key: folder.glassBuy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797786
+    m_Key: folder.glassExpensive
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797787
+    m_Key: folder.glassMissing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797788
+    m_Key: folder.take
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797789
+    m_Key: folder.order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797790
+    m_Key: folder.duplicate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797791
+    m_Key: folder.empty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797792
+    m_Key: folder.onTheTable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797793
+    m_Key: folder.onTheRackWaiting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797794
+    m_Key: folder.onTheRackOrdered
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797795
+    m_Key: folder.cut.losangos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797796
+    m_Key: folder.cut.escamas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797797
+    m_Key: folder.cut.favo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797798
+    m_Key: folder.cut.espinha
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797799
+    m_Key: folder.cut.tijolinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797800
+    m_Key: folder.cut.mosaico
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797801
+    m_Key: folder.cut.leque
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797802
+    m_Key: folder.cut.espiral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797803
+    m_Key: folder.cut.ondas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797804
+    m_Key: folder.cut.faixas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797805
+    m_Key: folder.cut.xadrez
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797806
+    m_Key: folder.cut.estrela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797807
+    m_Key: folder.cut.teia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797808
+    m_Key: folder.cut.rosacea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797809
+    m_Key: folder.cut.craquele
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8755528087797810
+    m_Key: folder.cut.caco
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

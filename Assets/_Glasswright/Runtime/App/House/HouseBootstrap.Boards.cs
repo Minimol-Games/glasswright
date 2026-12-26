@@ -104,7 +104,7 @@ namespace Glasswright.App.House
         // HTML: NV.galNova.
         private void OpenTheFolder()
         {
-            if (State.GalleryUnlocked) GoToTheGalleryFolder();
+            if (State.GalleryUnlocked) OpenFolder();
             else ShowPlain(Board(BoardShelfText.FolderTied));
         }
 

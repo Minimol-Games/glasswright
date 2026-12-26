@@ -203,7 +203,7 @@ namespace Glasswright.Core.Flow
         }
 
         /// <summary>Quanto a galeria paga agora por esta combinação. HTML: f.galValor (gw103_galValor).</summary>
-        private static int SaleValueNow(GameState s, string stainedGlass, string cut, int pieces)
+        public static int SaleValueNow(GameState s, string stainedGlass, string cut, int pieces)
         {
             if (!s.EconomyEnabled) return 0;
             return GalleryRules.SaleValue(
