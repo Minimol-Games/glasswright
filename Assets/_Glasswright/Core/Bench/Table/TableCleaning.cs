@@ -125,11 +125,12 @@ namespace Glasswright.Core.Bench.Table
 
         /// <summary>
         /// Abre a mesa: preparar se há peça suja fora do lugar, senão montar (HTML: gr, S = C() ? "preparar" :
-        /// "montar", e ts).
+        /// "montar", e ts). A mesa retomada (<paramref name="saved"/>) que já montava continua montando, mesmo com peça
+        /// suja (o "Montar já").
         /// </summary>
-        public void Open(TableCamera camera)
+        public void Open(TableCamera camera, BenchStage? saved = null)
         {
-            if (AnyDirty) Prepare(camera);
+            if (AnyDirty && (saved ?? BenchStage.Prepare) == BenchStage.Prepare) Prepare(camera);
             else
             {
                 Stage = BenchStage.Assemble;

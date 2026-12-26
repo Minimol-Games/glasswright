@@ -237,6 +237,61 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator LeavingTheTable_KeepsTheWork_AndRestartClearsIt()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Accepted = true;
+            s.CurrentOrder = "E01";
+            s.Orders["E01"] = OrderStage.Measured;
+            s.Measured = true;
+            s.Panels = PanelsLocation.None;
+            OptionsFlow.SetOption(s, _boot.Content, "oficio.corte", "automatica");
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var table = _boot.Bench.Table;
+            var before = 0;
+            foreach (var p in table.Pieces) if (p.Placed) before++;
+            var placed = 0;
+            foreach (var p in table.Pieces)
+                if (!p.Placed && placed < 5)
+                {
+                    table.PlaceDirect(p);
+                    placed++;
+                }
+            table.FinishMotion();
+            yield return null;
+
+            _boot.CloseBench();
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
+            Assert.IsNotNull(s.BenchOrders["E01"].Table, "HTML: sair → b1");
+            var bytes = Glasswright.Persistence.SaveSerializer.Default.Serialize(s);
+            Assert.AreEqual(table.Pieces.Count, Glasswright.Persistence.SaveSerializer.Default.Deserialize(bytes)
+                .BenchOrders["E01"].Table.Pieces.Count, "a mesa vai no save");
+
+            _boot.OpenBench();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var again = _boot.Bench.Table;
+            Assert.AreNotSame(table, again);
+            for (var i = 0; i < table.Pieces.Count; i++)
+            {
+                Assert.AreEqual(table.Pieces[i].Placed, again.Pieces[i].Placed);
+                Assert.Less(Unity.Mathematics.math.distance(table.Pieces[i].Position, again.Pieces[i].Position), .08);
+            }
+
+            _boot.RestartBench();
+            var fresh = 0;
+            foreach (var p in _boot.Bench.Table.Pieces) if (p.Placed) fresh++;
+            Assert.AreEqual(before, fresh, "HTML: za, a mesa volta ao começo");
+            _boot.CloseBench();
+            for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
+        }
+
+        [UnityTest]
         public IEnumerator Options_ReachTheTable_AndTheSolderRunsByItself()
         {
             yield return LoadScene();

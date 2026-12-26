@@ -18,7 +18,7 @@ namespace Glasswright.Core.Bench.Table
     /// colados, a sujeira e o restauro parcial (D01, D03, D08).
     /// </para>
     /// </summary>
-    public sealed class BenchTable
+    public sealed partial class BenchTable
     {
         // HTML: Rc = { tolerante: 36, normal: 22, exato: 10 }; gw10_ativo (desenho da v10 no corte de chumbo) pede 28.
         private const double TolerantSnap = 36, NormalSnap = 22, ExactSnap = 10, LeadlessMinSnap = 28;
@@ -87,11 +87,12 @@ namespace Glasswright.Core.Bench.Table
                     var p = _pieces[i];
                     p.Fixed = p.Placed = true;
                 }
-            Restore(glass);
+            var resumed = TryResume(glass, _setup.Saved);
+            if (!resumed) Restore(glass);
             _designCorners = DesignCorners(glass.Silhouette);
             _cornerTolerance = math.max(glass.Width, glass.Height) * CornerTolerance;
 
-            Open(_pieces.Any(p => p.Fixed));
+            if (!resumed) Open(_pieces.Any(p => p.Fixed));
         }
 
         /// <summary>As opções com que a mesa foi aberta (giros, viradas, encaixe…).</summary>
@@ -1586,11 +1587,7 @@ namespace Glasswright.Core.Bench.Table
                 // HTML: d.suja = new e0(h9(d), Q1(d.id) ^ semente, false, sujeiraTipo).
                 foreach (var p in middle.Concat(border).Take(_setup.DirtyCount))
                 {
-                    var box = PieceSpriteLayout.ForPaths(glass, p.Shape.Paths, 1);
-                    var bb = new double4(box.X, box.Y, box.Width, box.Height);
-                    var inside = DirtMask.InsideFor(bb, q => ContainsDesignPoint(p.Shape, q));
-                    p.Dirt = new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind,
-                        box: bb);
+                    p.Dirt = NewDirt(glass, p);
                     // HTML: gr, sujeiraMantida[A.i] === 0 ? suja.limparTudo() : suja.deTexto(F), só nas A.suja.
                     if (_setup.KeptDirt != null && _setup.KeptDirt.TryGetValue(p.Shape.Index, out var kept))
                     {
@@ -1599,6 +1596,14 @@ namespace Glasswright.Core.Bench.Table
                     }
                 }
             }
+        }
+
+        private DirtMask NewDirt(StainedGlass glass, TablePiece p)
+        {
+            var box = PieceSpriteLayout.ForPaths(glass, p.Shape.Paths, 1);
+            var bb = new double4(box.X, box.Y, box.Width, box.Height);
+            var inside = DirtMask.InsideFor(bb, q => ContainsDesignPoint(p.Shape, q));
+            return new DirtMask(inside, DirtMask.SeedFor(p.Shape.Id, _setup.PieceSeed), _setup.DirtKind, box: bb);
         }
 
         /// <summary>

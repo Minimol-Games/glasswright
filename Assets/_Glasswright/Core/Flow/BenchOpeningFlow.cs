@@ -54,6 +54,7 @@ namespace Glasswright.Core.Flow
                 // HTML: gr, sujeiraTipo pelo cômodo do cliente (M2.comodo).
                 DirtKind = DirtKinds.ForRoom(c.OrderRoom(orderId)),
                 KeptDirt = keptDirt,
+                Saved = record.Table,
                 // D09 · HTML: new C7 lê as opções da mesa e do ofício.
                 Rotation = OptionsFlow.Value(s, c, "mesa.rotacao") == "ligada",
                 Flips = OptionsFlow.Value(s, c, "mesa.viradas") == "ligada",
@@ -93,6 +94,19 @@ namespace Glasswright.Core.Flow
         {
             var record = s.BenchOrders[orderId];
             record.TableSeed = Seed(random ?? DefaultRandom());
+            record.Table = null; // HTML: za, F.mesa = null
+        }
+
+        /// <summary>
+        /// Guarda a mesa ao levantar, se o vitral ainda está por montar (HTML: sair → b1, só com a encomenda aceita, na
+        /// bancada ou montada sem solda).
+        /// </summary>
+        public static bool Keep(GameState s, string orderId, BenchTableSave table)
+        {
+            if (table == null || orderId == null || s.Panels != PanelsLocation.None) return false;
+            if (!s.BenchOrders.TryGetValue(orderId, out var record)) return false;
+            record.Table = table;
+            return true;
         }
 
         // HTML: V1.indexOf(o); o V1 começa pelas encomendas da demo, na mesma ordem do NV.ordem.

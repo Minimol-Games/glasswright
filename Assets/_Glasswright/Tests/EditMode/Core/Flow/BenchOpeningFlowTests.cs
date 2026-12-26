@@ -208,6 +208,26 @@ namespace Glasswright.Core.Tests.Flow
         }
 
         [Test]
+        public void Keep_TableGoesToTheNextOpening_UntilRestartOrTheEnd()
+        {
+            var s = NewGameFactory.Create(C);
+            OrderFlow.Accept(s, C, "E01", () => .5);
+            Assert.IsNull(BenchOpeningFlow.Open(s, C, "E01").Setup.Saved);
+
+            var table = new BenchTableSave();
+            Assert.IsTrue(BenchOpeningFlow.Keep(s, "E01", table));
+            Assert.AreSame(table, BenchOpeningFlow.Open(s, C, "E01").Setup.Saved);
+
+            BenchOpeningFlow.Restart(s, "E01", () => .3);
+            Assert.IsNull(BenchOpeningFlow.Open(s, C, "E01").Setup.Saved, "HTML: za, F.mesa = null");
+
+            BenchOpeningFlow.Keep(s, "E01", table);
+            Assert.IsTrue(ProductionFlow.CompleteOnBench(s));
+            Assert.IsNull(s.BenchOrders["E01"].Table, "HTML: cs, enc(o).mesa = null");
+            Assert.IsFalse(BenchOpeningFlow.Keep(s, "E01", table), "o vitral já está montado");
+        }
+
+        [Test]
         public void Open_Purist_SkipsThePolish()
         {
             // HTML: ftq_temPolir = !f.soMontar() && …, mesmo com a opção "gesto".

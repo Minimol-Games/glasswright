@@ -300,6 +300,7 @@ namespace Glasswright.Bench.Table
         private GameState _state = new GameState();
         // D10, D11 · HTML: f.soMontar(), a encomenda E01 e f.economia; na mesa do jogo vêm das opções (OpenOrder).
         private IReadOnlyDictionary<int, string> _keptDirt; // HTML: sujeiraMantida, só ao recomeçar
+        private BenchTableSave _saved; // HTML: salvo, a mesa guardada ao levantar
         private string _orderTitle;
         private string _orderClient;
         private bool _soloAssembly;
@@ -555,6 +556,7 @@ namespace Glasswright.Bench.Table
             _snap = setup.Snap;
             _reference = setup.Reference;
             _keptDirt = setup.KeptDirt;
+            _saved = setup.Saved;
             ApplyTableOptions(options);
             _locatorAccess = tools.Locator;
             _magnifierAccess = tools.Magnifier;
@@ -576,6 +578,10 @@ namespace Glasswright.Bench.Table
             _orderTable = true;
             Show();
         }
+
+        /// <summary>D04 · a mesa como está, para guardar ao levantar; null sem mesa (HTML: b1).</summary>
+        public BenchTableSave SaveTable() =>
+            _table?.Save(_rig != null ? _rig.Model : null, _cleaning.Stage, _timer);
 
         // D09 · as opções do jogo no lugar dos campos do Inspector.
         private void ApplyTableOptions(BenchTableOptions o)
@@ -1327,7 +1333,7 @@ namespace Glasswright.Bench.Table
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
                 PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
-                KeptDirt = _keptDirt,
+                KeptDirt = _keptDirt, Saved = _saved,
             });
             if (_cloth != null) _cloth.Rubbed -= OnClothRubbed;
             _cloth = new TableCloth(_table);
@@ -1337,9 +1343,9 @@ namespace Glasswright.Bench.Table
             _cleaning.CleanHint += OnCleanHint;
             _table.Rotated += OnRotated;
             _table.Snapped += OnSnapped;
-            // D11 · HTML: h1 = m?.tempo || 0 e F1 = new Set(m?.ajudas || []); a cena de teste não guarda a mesa.
-            _timer = new TableTimer();
-            _completeSeen = false;
+            // D11 · HTML: h1 = m?.tempo || 0 e F1 = new Set(m?.ajudas || []); a cena de teste não guarda a mesa, a da encomenda sim.
+            _timer = new TableTimer(_saved?.Seconds ?? 0, _saved?.Aids);
+            _completeSeen = _table.Complete;
             _sealIn = -1;
             _endIn = -1;
             EndSummary = null;
@@ -1353,7 +1359,11 @@ namespace Glasswright.Bench.Table
             var cutting = BenchCutting.Applies(glass, _cut);
             var start = cutting ? BenchCutting.Start(Record, _table, _houseCuts) : CuttingStart.None;
             _surface.Show(cutting ? SheetOptions.Apply(glass, Record.Sheets) : glass, _cut, cut.Pieces, cut.Panels);
-            if (_rig != null) _cleaning.Open(_rig.Model);
+            if (_rig != null)
+            {
+                if (_saved != null) _rig.Model.Restore(_saved.CameraZoom, _saved.CameraX, _saved.CameraY);
+                _cleaning.Open(_rig.Model, _saved?.Stage);
+            }
             if (_input != null) _input.Init(_table, _cleaning);
             if (start == CuttingStart.Piles && _rig != null) _table.LayoutCutPiles(_rig.Model, cut.Pieces);
             else if (start == CuttingStart.Open) OpenCutting();

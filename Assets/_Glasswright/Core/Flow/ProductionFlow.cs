@@ -29,6 +29,8 @@ namespace Glasswright.Core.Flow
             if (!OrderFlow.HasActiveOrder(s) || s.Built) return false;
             s.Built = true;
             s.Panels = PanelsLocation.Table;
+            // HTML: cs, f.enc(o).mesa = null.
+            if (s.BenchOrders.TryGetValue(s.CurrentOrder, out var record)) record.Table = null;
             s.Orders[s.CurrentOrder] = OrderStage.Built;
             s.ToolLevel++;
             return true;
