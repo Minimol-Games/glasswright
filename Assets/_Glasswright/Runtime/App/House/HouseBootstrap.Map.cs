@@ -83,8 +83,9 @@ namespace Glasswright.App.House
                     ShowPlain(Format(_mapGlassCoClosed, ShortClosedReason()));
                     return;
                 }
-                // A tela da Glass Co. (E02) ainda não existe: o destino fica guardado, sem a ida.
+                // HTML: NV.mapaRota → St.go("loja"), sem mudar a hora.
                 TownMap.Remember(State, TownMap.GlassCo);
+                OpenGlassCo();
                 return;
             }
             switch (TownMap.TapClient(State, pin.Id))

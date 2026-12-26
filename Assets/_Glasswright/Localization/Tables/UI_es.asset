@@ -5345,6 +5345,726 @@ MonoBehaviour:
     m_Localized: en camino
     m_Metadata:
       m_Items: []
+  - m_Id: 8665547856052224
+    m_Localized: Volver a la calle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464256
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464257
+    m_Localized: "vidrio en l\xE1mina \xB7 herrajes de vitralista \xB7 desde 1868"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464258
+    m_Localized: Herramientas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464259
+    m_Localized: "llevar {0} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464260
+    m_Localized: en el pedido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464261
+    m_Localized: Ya en la repisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464262
+    m_Localized: En el paquete
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464263
+    m_Localized: Entregas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464264
+    m_Localized: <b>Vidrio:</b> {0}. {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464265
+    m_Localized: <b>Herramientas:</b> {0}. {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464266
+    m_Localized: "Carro del se\xF1or Tobin"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464267
+    m_Localized: "Ma\xF1ana temprano, en tu patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464268
+    m_Localized: "Paquete del se\xF1or Hale"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464269
+    m_Localized: "Ma\xF1ana temprano, con el correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464270
+    m_Localized: "Mi lista \xB7 del cuaderno"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464271
+    m_Localized: 'Para la ventana de {0}:'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464272
+    m_Localized: Ninguna ventana pide vidrio hoy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464273
+    m_Localized: "En el estante, en m\xB2:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464274
+    m_Localized: "{0} {1} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464275
+    m_Localized: llevar {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464276
+    m_Localized: en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464277
+    m_Localized: pagado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464278
+    m_Localized: en el patio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464279
+    m_Localized: 'Falta anotar {0}: {1}.{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464280
+    m_Localized: '{0} colores'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464281
+    m_Localized: "{0} m\xB2 de {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241472
+    m_Localized: ' La lata no alcanza para todo hoy.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241473
+    m_Localized: Todo anotado. Solo falta la campanilla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241474
+    m_Localized: "El vidrio est\xE1 en el carro, en el patio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241475
+    m_Localized: "Todo pagado. El carro lo trae ma\xF1ana temprano."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241476
+    m_Localized: Hay vidrio para toda la ventana.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241477
+    m_Localized: Sr. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241478
+    m_Localized: "Sr. Hale \xB7 clic"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241479
+    m_Localized: "Familia de los {0} \xB7 {1} el m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241480
+    m_Localized: "La ventana de {0} pide {1} m\xB2 de {2}. {3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241481
+    m_Localized: "Todav\xEDa faltan {0} m\xB2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241482
+    m_Localized: "Faltan {0} m\xB2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241483
+    m_Localized: "Lo que faltaba ya est\xE1 en el pedido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241484
+    m_Localized: "La ventana de {0} pide {1} m\xB2 de {2}: {3}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241485
+    m_Localized: ya hay en el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241486
+    m_Localized: "lo que faltaba ya est\xE1 pagado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241487
+    m_Localized: "{0} m\xB2 \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241488
+    m_Localized: Poner en el pedido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241489
+    m_Localized: Faltan {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241490
+    m_Localized: "Herramienta \xB7 caj\xF3n {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241491
+    m_Localized: Se queda en la repisa del taller. Con una basta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435776
+    m_Localized: Ya en la repisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435777
+    m_Localized: "Pagado \xB7 llega {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435778
+    m_Localized: "ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435779
+    m_Localized: Tachar del pedido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435780
+    m_Localized: "Libro de pedidos \xB7 Taller Penrose{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435781
+    m_Localized: " \xB7 {0} l\xEDneas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435782
+    m_Localized: Nada anotado. Elige en la repisa o en los cajones.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435783
+    m_Localized: "{0} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435784
+    m_Localized: 1 ud.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435785
+    m_Localized: Suma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435786
+    m_Localized: En la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435787
+    m_Localized: Queda en la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435788
+    m_Localized: Faltan
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435789
+    m_Localized: 'Vidrio: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435790
+    m_Localized: 'Herramientas: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435791
+    m_Localized: "Cada raya en el vidrio, 0,1 m\xB2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435792
+    m_Localized: "La galer\xEDa de Bath compra lo que hagas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435793
+    m_Localized: Mostrar la carpeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435794
+    m_Localized: "Libro de pedidos \xB7 {0} de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435795
+    m_Localized: PAGADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435796
+    m_Localized: J. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435797
+    m_Localized: Tocar la campanilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435798
+    m_Localized: pedido cerrado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435799
+    m_Localized: anota algo primero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435800
+    m_Localized: faltan {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435801
+    m_Localized: "cerrar el pedido \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435802
+    m_Localized: Libro de pedidos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435803
+    m_Localized: "\xBFSalir sin cerrar el pedido?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435804
+    m_Localized: "El libro guarda lo que anotaste: 1 l\xEDnea, {0}. Todav\xEDa no se pag\xF3 nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435805
+    m_Localized: "El libro guarda lo que anotaste: {0} l\xEDneas, {1}. Todav\xEDa no se pag\xF3 nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435806
+    m_Localized: "Cerrar el pedido \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435807
+    m_Localized: Faltan {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435808
+    m_Localized: Salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435809
+    m_Localized: repisa y cajones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435810
+    m_Localized: cantidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435811
+    m_Localized: poner en el pedido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435812
+    m_Localized: libro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435813
+    m_Localized: 'campanilla: cerrar el pedido'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435814
+    m_Localized: salir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435815
+    m_Localized: "l\xEDnea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435816
+    m_Localized: tachar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435817
+    m_Localized: volver a la repisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435818
+    m_Localized: elegir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435819
+    m_Localized: confirmar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435820
+    m_Localized: seguir en la tienda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435821
+    m_Localized: "\xA1As\xED que el taller de Ada abri\xF3 otra vez! Me alegro de verdad. Yo soy Hale, y la casa es suya. Elija el vidrio a contraluz, sin prisa, que mirar, aqu\xED, nunca cost\xF3 nada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435822
+    m_Localized: "El vidrio sube en el carro del se\xF1or Tobin y llega a su patio ma\xF1ana temprano. Las herramientas las envuelvo yo mismo y las mando con el correo de ma\xF1ana."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435823
+    m_Localized: Vaya anotando en la lista lo que quiera llevar. Arreglamos al final, todo de una vez.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435824
+    m_Localized: "\xA1Buenos d\xEDas! Su lista est\xE1 aqu\xED, tal como la dej\xF3."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435825
+    m_Localized: "\xBFYa de vuelta? Qu\xE9 bien. El rub\xED lleg\xF3 ayer de Bristol, y vino precioso, ya ver\xE1."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435826
+    m_Localized: "\xA1Pase! La luz hoy est\xE1 perfecta para elegir vidrio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435827
+    m_Localized: "Este es el que m\xE1s se vende. Nadie aprende el oficio para pasarse el d\xEDa frotando."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435828
+    m_Localized: "Hasta el buen ojo se cansa, \xBFsabe? Esta descansa por \xE9l."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435829
+    m_Localized: "Mi padre separaba las piezas as\xED. Dec\xEDa que encontrar el borde ya es medio camino."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435830
+    m_Localized: "Estas son para los dise\xF1os grandes. En los peque\xF1os son un lujo, pero un buen lujo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435831
+    m_Localized: "Esta es la pieza m\xE1s cara de la casa, no lo voy a negar. Pero tambi\xE9n es la que m\xE1s paciencia ahorra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435832
+    m_Localized: Esa ya la tiene en su repisa. Yo no vendo dos a la misma mano.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435833
+    m_Localized: "Esa ya se la envolv\xED. Llega ma\xF1ana temprano, con el se\xF1or Pell."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435834
+    m_Localized: "Lev\xE1ntelo contra la ventana, por favor. En la repisa, todo vidrio miente un poco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435835
+    m_Localized: "Este viene en l\xE1mina entera, pero lo corto al tama\xF1o que pida su lista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435836
+    m_Localized: "Lo anot\xE9: {0}. \xBFVa a querer algo m\xE1s?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435837
+    m_Localized: "Lo anot\xE9: {0}, {1} m\xB2. \xBFVa a querer algo m\xE1s?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435838
+    m_Localized: "Listo, tachado. Para eso est\xE1 el l\xE1piz."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435839
+    m_Localized: "Con eso su encargo ya est\xE1 bien servido. De aqu\xED en adelante, es puro gusto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435840
+    m_Localized: "El se\xF1or Tobin lo lleva todo a su patio ma\xF1ana temprano. Lo mando con paja de sobra, qu\xE9dese tranquila."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435841
+    m_Localized: "Lo envuelvo con papel y cordel. Llega ma\xF1ana temprano, junto con su correspondencia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435842
+    m_Localized: "El vidrio sube ma\xF1ana temprano con Tobin, y el paquete va con el cartero. Fue un placer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435843
+    m_Localized: "Hoy falt\xF3 un poquito, pero no pasa nada. La se\xF1ora Pembroke, de Bath, compra lo que salga del taller, y su carpeta est\xE1 ah\xED con usted. Su vidrio se queda guardado aqu\xED conmigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435844
+    m_Localized: "\xBFLa lata anda liviana? Le pasa a todo el mundo, hasta a m\xED. La se\xF1ora Pembroke paga al d\xEDa siguiente, y paga justo. Solo tiene que abrir la carpeta, all\xE1 en el taller, junto a la ventana. Su lista se la guardo aqu\xED."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435845
+    m_Localized: "Hoy falt\xF3 un poquito, pero no pasa nada. Su vidrio queda guardado aqu\xED conmigo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435846
+    m_Localized: "Rub\xED catedral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435847
+    m_Localized: Rojo de oro, fundido despacio. Contra la ventana, parece brasa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435848
+    m_Localized: "\xC1mbar catedral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435849
+    m_Localized: "\xC1mbar de hornada lenta. Cada l\xE1mina sale de un tono, como miel de a\xF1os distintos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435850
+    m_Localized: Miel martillada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435851
+    m_Localized: Amarillo claro, martillado. Pan saliendo del horno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435852
+    m_Localized: Verde botella
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435853
+    m_Localized: Verde hondo de botella, con semillas de aire.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435854
+    m_Localized: Mar somero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435855
+    m_Localized: Entre el verde y el azul, como agua sobre arena.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435856
+    m_Localized: Cobalto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435857
+    m_Localized: "Azul cobalto. Una pizca en el horno ti\xF1e la l\xE1mina entera."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435858
+    m_Localized: Violeta opalescente
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435859
+    m_Localized: "Violeta de fin de tarde. El m\xE1s dif\xEDcil de acertar en la hornada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435860
+    m_Localized: Rosa antiguo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435861
+    m_Localized: "Rosa lechoso, de p\xE9talo seco. Bueno para caras y flores."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435862
+    m_Localized: Lechoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435863
+    m_Localized: "Blanco leche. Donde el dise\xF1o necesita descansar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435864
+    m_Localized: Azul martillado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435865
+    m_Localized: Azul de cielo lavado, con la piel martillada.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435866
+    m_Localized: "\xC1mbar con burbujas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435867
+    m_Localized: Las burbujas quedaron del soplado. La casa no hace descuento por ellas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435868
+    m_Localized: Esmeralda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435869
+    m_Localized: Verde limpio, de hoja nueva.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435870
+    m_Localized: "Rub\xED martillado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435871
+    m_Localized: "Batido en el rodillo todav\xEDa blando. La luz sale de \xE9l a pedacitos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435872
+    m_Localized: Aguamarina
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435873
+    m_Localized: "Lechoso y fr\xEDo. Retiene la luz en vez de dejarla pasar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435874
+    m_Localized: "Pa\xF1o suave"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435875
+    m_Localized: Una pasada limpia la bandeja entera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435876
+    m_Localized: En la limpieza de los vidrios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435877
+    m_Localized: "la l\xEDnea punteada es el pa\xF1o com\xFAn"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435878
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435879
+    m_Localized: Agranda lo que tiene debajo, sin mover la mesa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435880
+    m_Localized: En la mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435881
+    m_Localized: acerca sin mover la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435882
+    m_Localized: Montones por forma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435883
+    m_Localized: Sugiere montones de esquinas, bordes y plomo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435884
+    m_Localized: En la mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435885
+    m_Localized: "esquinas \xB7 bordes \xB7 centro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435886
+    m_Localized: Montones por color
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435887
+    m_Localized: Sugiere montones por los colores del vitral, cada tono con su nombre.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435888
+    m_Localized: En la mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435889
+    m_Localized: "rub\xEDes \xB7 \xE1mbares \xB7 verdes \xB7 azules \xB7 claros"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435890
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435891
+    m_Localized: "Muestra d\xF3nde encaja la pieza, en tres pasos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435892
+    m_Localized: En la mesa de montaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435893
+    m_Localized: "3 \xB7 el punto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435894
+    m_Localized: "\u2212"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435895
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435896
+    m_Localized: +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435897
+    m_Localized: RB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435898
+    m_Localized: Espacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435899
+    m_Localized: RT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435900
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435901
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435902
+    m_Localized: P
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435903
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435904
+    m_Localized: Supr
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435905
+    m_Localized: LT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435906
+    m_Localized: M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435907
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435908
+    m_Localized: "anotado en el libro del se\xF1or Hale"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

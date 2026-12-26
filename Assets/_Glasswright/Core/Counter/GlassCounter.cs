@@ -256,7 +256,7 @@ namespace Glasswright.Core.Counter
             }
             var lines = new List<GlassCoLine>();
             foreach (var l in Book)
-                lines.Add(l.IsGlass ? GlassCoLine.Glass(GlassSheets.Families[l.Sheet], l.SquareMeters) : GlassCoLine.Tool(l.ToolId));
+                lines.Add(l.IsGlass ? GlassCoLine.Glass(GlassSheets.Families[l.Sheet], l.SquareMeters, l.Sheet) : GlassCoLine.Tool(l.ToolId));
             var paid = GlassCoFlow.Buy(_state, _content, lines);
             Receipt = new CounterReceipt(paid, Book.ToArray());
             Book.Clear();

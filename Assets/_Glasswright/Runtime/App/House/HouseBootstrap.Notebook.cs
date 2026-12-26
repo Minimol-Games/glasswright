@@ -313,6 +313,7 @@ namespace Glasswright.App.House
                     ShoppingStatus.SetAside => NotebookLine(NotebookText.RowSetAside),
                     ShoppingStatus.InTheYard => NotebookLine(NotebookText.RowCargo),
                     ShoppingStatus.Paid => NotebookLine(NotebookText.RowPaid),
+                    ShoppingStatus.InTheBook => NotebookLine(NotebookText.RowInTheBook),
                     ShoppingStatus.Missing => (r.Have > 0 ? NotebookFormat(NotebookText.Have, Metres(r.Have)) : "")
                         + NotebookFormat(NotebookText.Take, Metres(r.Missing), CoinsText(r.Cost)),
                     _ => NotebookLine(NotebookText.RowInStock),

@@ -5347,6 +5347,726 @@ MonoBehaviour:
     m_Localized: on its way
     m_Metadata:
       m_Items: []
+  - m_Id: 8665547856052224
+    m_Localized: Back to the street
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464256
+    m_Localized: Merrowby Glass Co.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464257
+    m_Localized: "sheet glass \xB7 glazier\u2019s ironmongery \xB7 since 1868"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464258
+    m_Localized: Tools
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464259
+    m_Localized: "take {0} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464260
+    m_Localized: on the order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464261
+    m_Localized: Already on the shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464262
+    m_Localized: In the parcel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464263
+    m_Localized: Deliveries
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464264
+    m_Localized: <b>Glass:</b> {0}. {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464265
+    m_Localized: <b>Tools:</b> {0}. {1}.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464266
+    m_Localized: "Mr Tobin\u2019s cart"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464267
+    m_Localized: Early tomorrow, in your yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464268
+    m_Localized: Parcel from Mr Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464269
+    m_Localized: Early tomorrow, with the post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464270
+    m_Localized: "My list \xB7 from the notebook"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464271
+    m_Localized: "For {0}\u2019s window:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464272
+    m_Localized: No window needs glass today.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464273
+    m_Localized: "On the rack, in m\xB2:"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464274
+    m_Localized: "{0} {1} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464275
+    m_Localized: take {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464276
+    m_Localized: on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464277
+    m_Localized: paid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464278
+    m_Localized: in the yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464279
+    m_Localized: 'Still to note down {0}: {1}.{2}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464280
+    m_Localized: '{0} colours'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665547994464281
+    m_Localized: "{0} m\xB2 of {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241472
+    m_Localized: " The tin can\u2019t cover everything today."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241473
+    m_Localized: All noted. Only the bell is left.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241474
+    m_Localized: The glass is on the cart, in the yard.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241475
+    m_Localized: All paid. The cart brings it early tomorrow.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241476
+    m_Localized: "There\u2019s glass for the whole window."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241477
+    m_Localized: Mr Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241478
+    m_Localized: "Mr Hale \xB7 click"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241479
+    m_Localized: "{0} family \xB7 {1} per m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241480
+    m_Localized: "The window for {0} needs {1} m\xB2 of {2}. {3}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241481
+    m_Localized: "Still {0} m\xB2 short."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241482
+    m_Localized: "{0} m\xB2 short."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241483
+    m_Localized: What was missing is already on the order.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241484
+    m_Localized: "The window for {0} needs {1} m\xB2 of {2}: {3}."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241485
+    m_Localized: already on the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241486
+    m_Localized: what was missing is already paid for
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241487
+    m_Localized: "{0} m\xB2 \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241488
+    m_Localized: Add to the order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241489
+    m_Localized: Short by {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241490
+    m_Localized: "Tool \xB7 drawer {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548011241491
+    m_Localized: It stays on the workshop shelf. One is enough.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435776
+    m_Localized: Already on the shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435777
+    m_Localized: "Paid \xB7 arrives {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435778
+    m_Localized: tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435779
+    m_Localized: Cross off the order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435780
+    m_Localized: "Order book \xB7 Penrose Workshop{0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435781
+    m_Localized: " \xB7 {0} lines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435782
+    m_Localized: Nothing noted. Choose from the shelf or the drawers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435783
+    m_Localized: "{0} m\xB2"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435784
+    m_Localized: 1 pc.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435785
+    m_Localized: Total
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435786
+    m_Localized: In the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435787
+    m_Localized: Left in the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435788
+    m_Localized: Short
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435789
+    m_Localized: 'Glass: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435790
+    m_Localized: 'Tools: '
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435791
+    m_Localized: "Each mark on the glass, 0.1 m\xB2."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435792
+    m_Localized: The Bath gallery buys whatever you make.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435793
+    m_Localized: Show the portfolio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435794
+    m_Localized: "Order book \xB7 {0} 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435795
+    m_Localized: PAID
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435796
+    m_Localized: J. Hale
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435797
+    m_Localized: Ring the bell
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435798
+    m_Localized: order closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435799
+    m_Localized: note something first
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435800
+    m_Localized: '{0} short'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435801
+    m_Localized: "close the order \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435802
+    m_Localized: Order book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435803
+    m_Localized: Leave without closing the order?
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435804
+    m_Localized: 'The book keeps what you noted: 1 line, {0}. Nothing has been paid yet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435805
+    m_Localized: 'The book keeps what you noted: {0} lines, {1}. Nothing has been paid yet.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435806
+    m_Localized: "Close the order \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435807
+    m_Localized: '{0} short'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435808
+    m_Localized: Leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435809
+    m_Localized: shelf and drawers
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435810
+    m_Localized: quantity
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435811
+    m_Localized: add to the order
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435812
+    m_Localized: book
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435813
+    m_Localized: 'bell: close the order'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435814
+    m_Localized: leave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435815
+    m_Localized: line
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435816
+    m_Localized: cross out
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435817
+    m_Localized: back to the shelf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435818
+    m_Localized: choose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435819
+    m_Localized: confirm
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435820
+    m_Localized: keep shopping
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435821
+    m_Localized: "So Ada\u2019s workshop has opened again! I\u2019m truly glad. I\u2019m Hale, and the shop is yours. Choose your glass against the window, no hurry; looking, here, has never cost a penny."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435822
+    m_Localized: "The glass goes up in Mr Tobin\u2019s cart and reaches your yard early tomorrow. The tools I wrap myself and send with tomorrow\u2019s post."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435823
+    m_Localized: "Put on the list whatever you\u2019d like to take. We settle up at the end, all at once."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435824
+    m_Localized: Good morning! Your list is right here, just as you left it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435825
+    m_Localized: "Back already? Splendid. The ruby came in from Bristol yesterday, and it\u2019s a sight to see."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435826
+    m_Localized: Come in! The light today is perfect for choosing glass.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435827
+    m_Localized: This is my best seller. Nobody learns the trade to spend the day scrubbing.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435828
+    m_Localized: Even good eyes get tired, you know? This one rests them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435829
+    m_Localized: My father sorted the pieces like this. He said finding the edge is half the job done.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435830
+    m_Localized: "These are for the big designs. On the small ones they\u2019re a luxury, but a good luxury."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435831
+    m_Localized: "This is the dearest thing in the shop, I won\u2019t deny it. But it\u2019s also the one that saves the most patience."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435832
+    m_Localized: "You already have that one on your shelf. I don\u2019t sell two to the same hand."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435833
+    m_Localized: "That one I\u2019ve already wrapped for you. It arrives early tomorrow, with Mr Pell."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435834
+    m_Localized: Hold it up to the window, please. On the shelf, all glass tells a little lie.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435835
+    m_Localized: "This comes as a full sheet, but I\u2019ll cut it to whatever size your list asks."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435836
+    m_Localized: "I\u2019ve noted it down: {0}. Will there be anything else?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435837
+    m_Localized: "I\u2019ve noted it down: {0}, {1} m\xB2. Will there be anything else?"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435838
+    m_Localized: "There, crossed out. That\u2019s what pencil is for."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435839
+    m_Localized: "With that, your commission is well served. From here on, it\u2019s just taste."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435840
+    m_Localized: Mr Tobin takes it all to your yard early tomorrow. I send it with plenty of straw, rest easy.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435841
+    m_Localized: I wrap it in paper and string. It arrives early tomorrow, along with your post.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435842
+    m_Localized: The glass goes up early tomorrow with Tobin, and the parcel goes with the postman. A pleasure.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435843
+    m_Localized: "A little short today, but no harm done at all. Mrs Pembroke, of Bath, buys whatever the workshop makes, and her portfolio is right there with you. I\u2019ll keep your glass here for you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435844
+    m_Localized: "Tin feeling light? It happens to everyone, even me. Mrs Pembroke pays the next day, and pays exactly. Just open the portfolio, there in the workshop, by the window. I\u2019ll keep your list here."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435845
+    m_Localized: "A little short today, but no harm done at all. I\u2019ll keep your glass here for you."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435846
+    m_Localized: Ruby cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435847
+    m_Localized: Gold red, melted slowly. Against the window, it looks like embers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435848
+    m_Localized: Amber cathedral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435849
+    m_Localized: Slow-batch amber. Each sheet comes out a different tone, like honey from different years.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435850
+    m_Localized: Hammered honey
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435851
+    m_Localized: Pale yellow, hammered. Bread coming out of the oven.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435852
+    m_Localized: Bottle green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435853
+    m_Localized: Deep bottle green, with seeds of air.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435854
+    m_Localized: Shallow sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435855
+    m_Localized: Between green and blue, like water over sand.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435856
+    m_Localized: Cobalt
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435857
+    m_Localized: Cobalt blue. A pinch in the furnace tints the whole sheet.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435858
+    m_Localized: Opalescent violet
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435859
+    m_Localized: Late-afternoon violet. The hardest to get right in the batch.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435860
+    m_Localized: Old rose
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435861
+    m_Localized: Milky pink, like a dried petal. Good for faces and flowers.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435862
+    m_Localized: Milky
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435863
+    m_Localized: Milk white. Where the design needs to rest.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435864
+    m_Localized: Hammered blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435865
+    m_Localized: Washed-sky blue, with a hammered skin.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435866
+    m_Localized: Seedy amber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435867
+    m_Localized: The bubbles stayed from the blowing. The house gives no discount for them.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435868
+    m_Localized: Emerald
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435869
+    m_Localized: Clean green, like a new leaf.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435870
+    m_Localized: Hammered ruby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435871
+    m_Localized: Rolled while still soft. The light comes out of it in little bits.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435872
+    m_Localized: Aquamarine
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435873
+    m_Localized: Milky and cool. Holds the light instead of letting it through.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435874
+    m_Localized: Soft cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435875
+    m_Localized: One wipe cleans the whole tray.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435876
+    m_Localized: Cleaning the glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435877
+    m_Localized: the dotted line is the plain cloth
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435878
+    m_Localized: Loupe
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435879
+    m_Localized: "Magnifies what\u2019s under it, without moving the table."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435880
+    m_Localized: On the assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435881
+    m_Localized: zooms in without moving the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435882
+    m_Localized: Piles by shape
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435883
+    m_Localized: Suggests piles of corners, edges and lead.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435884
+    m_Localized: On the assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435885
+    m_Localized: "corners \xB7 edges \xB7 middle"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435886
+    m_Localized: Piles by colour
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435887
+    m_Localized: "Suggests piles by the window\u2019s colours, each tone with its name."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435888
+    m_Localized: On the assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435889
+    m_Localized: "rubies \xB7 ambers \xB7 greens \xB7 blues \xB7 lights"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435890
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435891
+    m_Localized: Shows where the piece fits, in three steps.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435892
+    m_Localized: On the assembly table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435893
+    m_Localized: "3 \xB7 the spot"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435894
+    m_Localized: "\u2212"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435895
+    m_Localized: LB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435896
+    m_Localized: +
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435897
+    m_Localized: RB
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435898
+    m_Localized: Space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435899
+    m_Localized: RT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435900
+    m_Localized: Tab
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435901
+    m_Localized: X
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435902
+    m_Localized: P
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435903
+    m_Localized: Y
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435904
+    m_Localized: Del
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435905
+    m_Localized: LT
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435906
+    m_Localized: M
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435907
+    m_Localized: View
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8665548015435908
+    m_Localized: "noted in Mr Hale\u2019s book"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
