@@ -19,7 +19,7 @@ namespace Glasswright.Core.Flow
         /// livro não bate com a lata, acerta antes, sem inventar motivo ("Acerto da lata"). HTML: CX.ini, CX.olha.
         /// </summary>
         public static void Record(GameState s, int amount, LedgerReason reason, List<string> ids = null, string family = null,
-            double squareMeters = 0)
+            double squareMeters = 0, int sheet = -1)
         {
             if (amount == 0) return;
             var day = s.Day < 1 ? 1 : s.Day;
@@ -35,7 +35,7 @@ namespace Glasswright.Core.Flow
             Add(s, new LedgerEntry
             {
                 Day = day, Reason = reason, Amount = amount, Balance = s.Coins,
-                Ids = ids == null ? null : new List<string>(ids), Family = family, SquareMeters = squareMeters,
+                Ids = ids == null ? null : new List<string>(ids), Family = family, SquareMeters = squareMeters, Sheet = sheet,
             });
         }
 

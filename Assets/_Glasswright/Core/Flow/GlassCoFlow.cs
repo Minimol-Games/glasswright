@@ -61,7 +61,8 @@ namespace Glasswright.Core.Flow
                 s.GlassCoAccount = true;
                 var linePrice = LinePrice(c, line);
                 s.Coins -= linePrice;
-                LedgerFlow.Record(s, -linePrice, LedgerReason.Glass, family: line.Family, squareMeters: line.SquareMeters);
+                LedgerFlow.Record(s, -linePrice, LedgerReason.Glass, family: line.Family, squareMeters: line.SquareMeters,
+                    sheet: line.Sheet);
             }
             foreach (var line in lines)
             {

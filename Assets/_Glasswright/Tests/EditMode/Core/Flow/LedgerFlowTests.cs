@@ -134,7 +134,7 @@ namespace Glasswright.Core.Tests.Flow
             // HTML: GWL8 pay — CX.add por folha ("nome, q m²") e por ferramenta.
             var s = Game();
             s.Coins = 500;
-            var lines = new[] { GlassCoLine.Glass("az", 1.2), GlassCoLine.Tool("L04") };
+            var lines = new[] { GlassCoLine.Glass("az", 1.2, 4), GlassCoLine.Tool("L04") };
             var glassPrice = GlassCoFlow.LinePrice(C, lines[0]);
 
             GlassCoFlow.Buy(s, C, lines);
@@ -143,6 +143,7 @@ namespace Glasswright.Core.Tests.Flow
             AssertLine(s.Ledger[0], 1, LedgerReason.AdaTin, 500, 500);
             AssertLine(s.Ledger[1], 1, LedgerReason.Glass, -glassPrice, 500 - glassPrice);
             Assert.AreEqual("az", s.Ledger[1].Family);
+            Assert.AreEqual(4, s.Ledger[1].Sheet, "o livro-caixa diz o nome da folha");
             Assert.AreEqual(1.2, s.Ledger[1].SquareMeters, 1e-9);
             AssertLine(s.Ledger[2], 1, LedgerReason.Tool, -C.ToolPrice("L04"), s.Coins);
             CollectionAssert.AreEqual(new[] { "L04" }, s.Ledger[2].Ids);

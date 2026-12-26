@@ -1,0 +1,124 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Notebook.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/GlassCo.uss" />
+    <ui:VisualElement name="loja-tela" class="gw-loja gw-loja--oculto">
+        <ui:VisualElement name="loja-palco" class="gw-cad__palco">
+            <ui:VisualElement name="loja-parede" class="gw-loja__parede" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-cad__topo">
+                <ui:Button name="loja-fechar" class="gw-cad__fechar" focusable="false">
+                    <ui:Label name="loja-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    <ui:Label name="loja-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
+                </ui:Button>
+                <ui:VisualElement class="gw-cad__marca" picking-mode="Ignore">
+                    <ui:Label name="loja-titulo" class="gw-cad__titulo" picking-mode="Ignore" />
+                    <ui:Label name="loja-sub" class="gw-cad__data" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-cad__lata" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-cad__lata-linha" picking-mode="Ignore">
+                        <ui:Label name="loja-moedas" class="gw-cad__moedas" picking-mode="Ignore" />
+                        <ui:Label name="loja-unidade" class="gw-cad__unidade" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="loja-na-lata" class="gw-cad__na-lata" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="loja-estante" class="gw-loja__estante" />
+            <ui:VisualElement class="gw-loja__gavetas">
+                <ui:VisualElement name="loja-gavetas-placa" class="gw-loja__latao" picking-mode="Ignore">
+                    <ui:Label name="loja-gavetas-cab" class="gw-loja__latao-texto" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:VisualElement name="loja-gavetas-linhas" class="gw-loja__gavetas-linhas" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-loja__papel gw-loja__cartaz" picking-mode="Ignore">
+                <ui:Label name="loja-cartaz-cab" class="gw-loja__cab" picking-mode="Ignore" />
+                <ui:Label name="loja-cartaz-vidro" class="gw-loja__cartaz-texto" picking-mode="Ignore" />
+                <ui:Label name="loja-cartaz-ferramentas" class="gw-loja__cartaz-texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="loja-lista" class="gw-loja__lista">
+                <ui:Label name="loja-lista-cab" class="gw-loja__cab gw-loja__cab--lista" picking-mode="Ignore" />
+                <ui:Label name="loja-lista-titulo" class="gw-loja__mao gw-loja__lista-titulo" picking-mode="Ignore" />
+                <ui:Label name="loja-lista-sub" class="gw-loja__mao gw-loja__lista-sub" picking-mode="Ignore" />
+                <ui:VisualElement name="loja-lista-linhas" />
+                <ui:Label name="loja-lista-pe" class="gw-loja__mao gw-loja__lista-pe" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="loja-hale" class="gw-loja__hale" picking-mode="Ignore" />
+            <ui:VisualElement name="loja-fala" class="gw-loja__fala">
+                <ui:Label name="loja-fala-texto" class="gw-loja__fala-texto" picking-mode="Ignore" />
+                <ui:Label name="loja-fala-quem" class="gw-loja__fala-quem" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement name="loja-balcao" class="gw-loja__balcao" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-loja__bandeja">
+                <ui:VisualElement name="loja-bandeja-vidro" class="gw-loja__vidro gw-loja__vidro--bandeja" picking-mode="Ignore" />
+                <ui:VisualElement name="loja-bandeja-figura" class="gw-loja__figura" picking-mode="Ignore">
+                    <ui:VisualElement name="loja-bandeja-imagem" class="gw-loja__imagem" picking-mode="Ignore">
+                        <ui:VisualElement name="loja-bandeja-legendas" class="gw-loja__legendas" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement class="gw-loja__papel gw-loja__etiqueta">
+                    <ui:Label name="loja-peca-cab" class="gw-loja__cab" picking-mode="Ignore" />
+                    <ui:Label name="loja-peca-nome" class="gw-loja__peca-nome" picking-mode="Ignore" />
+                    <ui:Label name="loja-peca-nota" class="gw-loja__mao gw-loja__lapis" picking-mode="Ignore" />
+                    <ui:Label name="loja-peca-detalhe" class="gw-loja__detalhe" picking-mode="Ignore" />
+                    <ui:VisualElement name="loja-quadros" class="gw-loja__quadros" />
+                    <ui:Label name="loja-peca-total" class="gw-loja__total" picking-mode="Ignore" />
+                    <ui:Button name="loja-por" class="gw-cad__botao gw-loja__por" focusable="false">
+                        <ui:Label name="loja-por-texto" class="gw-cad__botao-texto gw-loja__botao-texto" picking-mode="Ignore" />
+                        <ui:Label name="loja-por-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement name="loja-livro" class="gw-loja__papel gw-loja__livro">
+                <ui:Label name="loja-livro-cab" class="gw-loja__cab" picking-mode="Ignore" />
+                <ui:VisualElement name="loja-livro-aberto">
+                    <ui:Label name="loja-livro-vazio" class="gw-loja__mao gw-loja__lapis gw-loja__livro-vazio" picking-mode="Ignore" />
+                    <ui:VisualElement name="loja-livro-linhas" />
+                    <ui:VisualElement name="loja-livro-somas" class="gw-loja__somas" picking-mode="Ignore" />
+                    <ui:Label name="loja-livro-nota" class="gw-loja__mao gw-loja__lapis gw-loja__livro-nota" picking-mode="Ignore" />
+                    <ui:VisualElement name="loja-galeria" class="gw-loja__galeria">
+                        <ui:Label name="loja-galeria-texto" class="gw-loja__galeria-texto" picking-mode="Ignore" />
+                        <ui:Button name="loja-galeria-ir" class="gw-loja__galeria-ir" focusable="false">
+                            <ui:Label name="loja-galeria-ir-texto" class="gw-loja__galeria-link" picking-mode="Ignore" />
+                            <ui:Label name="loja-galeria-tecla" class="gw-cad__tecla gw-loja__tecla-papel" picking-mode="Ignore" />
+                        </ui:Button>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="loja-recibo" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-loja__recibo-topo" picking-mode="Ignore">
+                        <ui:Label name="loja-carimbo" class="gw-loja__carimbo" picking-mode="Ignore" />
+                        <ui:Label name="loja-recibo-total" class="gw-loja__recibo-total" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:Label name="loja-recibo-vidro" class="gw-loja__recibo-linha" picking-mode="Ignore" />
+                    <ui:Label name="loja-recibo-ferramentas" class="gw-loja__recibo-linha" picking-mode="Ignore" />
+                    <ui:Label name="loja-recibo-itens" class="gw-loja__mao gw-loja__lapis" picking-mode="Ignore" />
+                    <ui:Label name="loja-assinatura" class="gw-loja__mao gw-loja__assinatura" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="loja-sineta" class="gw-loja__sineta" focusable="false">
+                <ui:VisualElement name="loja-sineta-desenho" class="gw-loja__sineta-desenho" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-loja__sineta-linha" picking-mode="Ignore">
+                    <ui:Label name="loja-sineta-texto" class="gw-loja__sineta-texto" picking-mode="Ignore" />
+                    <ui:Label name="loja-sineta-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="loja-sineta-nota" class="gw-loja__sineta-nota" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
+                <ui:VisualElement name="loja-dica" class="gw-loja__dica" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="loja-pergunta" class="gw-loja__pergunta">
+            <ui:VisualElement class="gw-loja__papel gw-loja__pergunta-papel">
+                <ui:Label name="loja-pergunta-cab" class="gw-loja__cab" picking-mode="Ignore" />
+                <ui:Label name="loja-pergunta-titulo" class="gw-loja__pergunta-titulo" picking-mode="Ignore" />
+                <ui:Label name="loja-pergunta-texto" class="gw-loja__pergunta-texto" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-loja__pergunta-botoes">
+                    <ui:Button name="loja-pagar" class="gw-cad__botao" focusable="false">
+                        <ui:Label name="loja-pagar-texto" class="gw-cad__botao-texto gw-loja__botao-texto" picking-mode="Ignore" />
+                    </ui:Button>
+                    <ui:Button name="loja-sair" class="gw-cad__botao gw-loja__vazado" focusable="false">
+                        <ui:Label name="loja-sair-texto" class="gw-cad__botao-texto gw-loja__botao-texto" picking-mode="Ignore" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

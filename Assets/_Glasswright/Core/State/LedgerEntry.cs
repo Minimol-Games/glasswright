@@ -23,6 +23,9 @@ namespace Glasswright.Core.State
         /// <summary>Família da folha de vidro comprada.</summary>
         public string Family { get; set; }
 
+        /// <summary>A folha comprada, pelo índice em <see cref="Glass.GlassSheets"/>; −1 sem ela.</summary>
+        public int Sheet { get; set; } = -1;
+
         /// <summary>m² da folha comprada.</summary>
         public double SquareMeters { get; set; }
     }
