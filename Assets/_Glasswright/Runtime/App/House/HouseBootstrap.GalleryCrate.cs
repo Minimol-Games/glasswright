@@ -60,7 +60,7 @@ namespace Glasswright.App.House
         private void SendToBath()
         {
             var line = GalleryCrateText.TobinFirst + State.GalleryShipments % TobinBathLines;
-            SayModal("\u201C" + BathText(line) + "\u201D", () =>
+            TobinSays("\u201C" + BathText(line) + "\u201D", last: true, () =>
             {
                 if (GalleryFlow.Ship(State) != ShipResult.Shipped) return;
                 RefreshMarker();

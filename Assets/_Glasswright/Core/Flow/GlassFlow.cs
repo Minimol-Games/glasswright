@@ -96,6 +96,7 @@ namespace Glasswright.Core.Flow
             foreach (var f in g.Ordered.Families) cargo.Set(f, GlassRules.RoundTenth(cargo.Get(f) + g.Ordered.Get(f)));
             g.Cargo = cargo;
             g.Ordered = null;
+            g.TobinHasNews = true;
             return true;
         }
 

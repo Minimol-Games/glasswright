@@ -34,6 +34,7 @@ namespace Glasswright.Core.Tests.Support
                         break;
                     case NextStepKind.ReadMail:
                         MailFlow.ReadNext(s, c);
+                        MailFlow.FirstPostman(s, c);
                         break;
                     case NextStepKind.MeasureWindow:
                         ProductionFlow.Measure(s);

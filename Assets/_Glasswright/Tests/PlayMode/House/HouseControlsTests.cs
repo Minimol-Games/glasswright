@@ -87,7 +87,7 @@ namespace Glasswright.PlayMode.Tests.House
         public IEnumerator CloseUp_TheCat_StrokeShowsThePurr()
         {
             yield return LoadScene();
-            _boot.State.Ftue = 1;
+            _boot.State.Ftue = 2;
             Station(RoomIds.Shop, "gato").Activate();
             yield return null;
             CollectionAssert.AreEqual(new[] { "Enter Carinho", "Esc Voltar" }, _boot.Controls.PillTexts.ToArray());

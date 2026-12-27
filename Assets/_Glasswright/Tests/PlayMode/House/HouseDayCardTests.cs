@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Linq;
 using Glasswright.App.House;
+using Glasswright.Core.Characters;
 using Glasswright.Core.House;
 using NUnit.Framework;
 using UnityEngine;
@@ -119,8 +120,49 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current, "de manhã, na loja");
             Assert.AreEqual(0, s.Hour, "manhã");
 
-            yield return new WaitForSecondsRealtime(0.8f);
+            yield return new WaitForSecondsRealtime(1.7f);
+            StringAssert.StartsWith("“Toc, toc! Bom dia, é o Pell", _boot.Reading.Active?.Body.GetLocalizedString(), "HTML: GWbatida");
+            Assert.AreEqual(CharacterId.Pell, _boot.Characters.Current);
+            FinishSpeech();
+            Assert.IsNull(_boot.Characters.Current, "ele segue o caminho");
+            yield return null;
+            yield return null;
             StringAssert.StartsWith("Man", _boot.Reading.Active?.Body.GetLocalizedString(), "HTML: NV.manhaLegenda");
+        }
+
+        // A fala no balão: um clique completa a digitação e o outro passa adiante.
+        private void FinishSpeech()
+        {
+            var clock = Time.realtimeSinceStartupAsDouble;
+            for (var i = 0; i < 2 && _boot.Reading.Active is { InBalloon: true }; i++) _boot.Reading.Advance(clock += 5);
+        }
+
+        [UnityTest]
+        public IEnumerator Morning_WithTheGlass_TobinAnnouncesItAtTheDoor()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Day = 3;
+            s.Beat = 2;
+            s.Mail.Clear();
+            Glasswright.Core.Flow.GlassFlow.Init(s, _boot.Content);
+            s.Glass.Ordered = new Glasswright.Core.Glass.GlassAmounts().Set("az", 0.2);
+            _boot.TurnDay();
+            yield return new WaitForSecondsRealtime(0.5f);
+            _boot.DayCardScreen.Press();
+            yield return new WaitForSecondsRealtime(1.4f);
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current, "HTML: NV.vidTobin");
+            StringAssert.StartsWith("“Isto aqui veio da Glass Co.", _boot.Reading.Active?.Body.GetLocalizedString(), "HTML: nt = 1 → tobin.chega2");
+            FinishSpeech();
+            yield return null;
+            yield return null;
+            Assert.IsFalse(_boot.Reading.Active is { InBalloon: true });
+            Assert.IsNotNull(_boot.Reading.Active, "HTML: agenda.manha.vidro");
+            Assert.IsNull(_boot.Characters.Current);
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            yield return null;
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current, "ele espera no pátio com a carga");
         }
 
         [UnityTest]

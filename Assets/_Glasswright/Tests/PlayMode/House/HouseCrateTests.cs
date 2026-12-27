@@ -1,6 +1,7 @@
 using System.Collections;
 using Glasswright.App.House;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Characters;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using NUnit.Framework;
@@ -45,6 +46,13 @@ namespace Glasswright.PlayMode.Tests.House
 
         private string Caption => _boot.Reading.Active?.Body.GetLocalizedString();
 
+        // A fala no balão: um clique completa a digitação e o outro passa adiante.
+        private void FinishSpeech()
+        {
+            var clock = Time.realtimeSinceStartupAsDouble;
+            for (var i = 0; i < 2 && _boot.Reading.Active is { InBalloon: true }; i++) _boot.Reading.Advance(clock += 5);
+        }
+
         [UnityTest]
         public IEnumerator Crate_PacksEverything_ThenLoadsTheCart()
         {
@@ -71,11 +79,17 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.AreEqual(PanelsLocation.Crate, s.Panels, "HTML: Embalar tudo de uma vez");
             Assert.AreEqual("Carregar na carroça", crate.Verb.GetLocalizedString(), "HTML: hLoad");
-            StringAssert.Contains("Painéis na palha, tampa pregada.", Caption);
+            StringAssert.Contains("Painéis na palha, tampa pregada.", _boot.Captions.CurrentScreenHint, "HTML: NV.etapaDiz(\"cx\"), enquanto ele fala");
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current);
+            Assert.AreEqual(CharacterExpression.Smile, _boot.Characters.Expression);
+            Assert.IsTrue(_boot.Characters.BalloonShown);
             StringAssert.Contains("“Dois painéis para a Padaria da Lucy? Eles vão em pé e bem amarrados", Caption, "HTML: NV.tobinBase");
             StringAssert.Contains("Esse vento é de sudoeste.", Caption, "HTML: NV.FALAS.cam[(dia − 1) % 6]");
 
-            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+            FinishSpeech();
+            Assert.IsNull(_boot.Captions.CurrentScreenHint);
+            yield return null;
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current, "ele espera com o caixote");
             crate.Activate();
             yield return null;
             Assert.AreEqual(PanelsLocation.Cart, s.Panels, "HTML: hLoad, de.panels = \"carroca\"");
@@ -113,7 +127,7 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.Contains("cuido dele feito filho", Caption, "HTML: abf1d06e");
             Assert.AreNotEqual(OrderStage.Delivered, s.Orders["E03"], "a entrega vem quando a fala acaba");
 
-            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble + 5);
+            FinishSpeech();
             yield return null;
             Assert.AreEqual(OrderStage.Delivered, s.Orders["E03"], "HTML: NV.depart → NV.deliver(eid)");
             var banner = _boot.Banner;
@@ -167,9 +181,11 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsFalse(_boot.Confirm.Shown);
             StringAssert.StartsWith("“Esse é pra Bath?", Caption, "HTML: galeria.tobin_bath");
-            _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble + 5);
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current);
+            FinishSpeech();
             yield return null;
             Assert.IsNull(s.ActiveBoard);
+            Assert.IsNull(_boot.Characters.Current, "sem carga no pátio, ele vai embora");
             Assert.AreEqual(55, s.Pending.Find(p => p.Gallery).Total);
             Assert.AreEqual("O caixote foi para Bath. O vale vem amanhã, pelo correio.", Caption);
             Assert.AreEqual(2, s.Day, "o dia vira depois do clique");
@@ -203,6 +219,7 @@ namespace Glasswright.PlayMode.Tests.House
             yard.Station("carroca").Activate();
             yield return null;
             Assert.IsFalse(_boot.Confirm.Shown);
+            FinishSpeech();
             StringAssert.Contains("Descarregue primeiro.", Caption, "HTML: charrete_com_vidro");
         }
     }

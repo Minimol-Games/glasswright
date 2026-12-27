@@ -2,6 +2,7 @@ using System.Collections;
 using Glasswright.App.House;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
+using Glasswright.Core.Characters;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
@@ -146,14 +147,22 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(1, _boot.State.Ftue, "a carta da Ada abre o caderno (HTML: de.ftue = 1)");
             Assert.AreEqual(0.525f, cam.orthographicSize, 1e-3f, "volta à mesa inteira");
 
-            // A carta da Ada chama o carteiro, que traz a carta seguinte: ela vem ao centro (HTML: n.done1 → n.next).
-            Assert.AreEqual(MailDeskStep.Ready, _boot.MailSession.Step);
-            Assert.IsNotNull(_boot.MailSession.Current);
-            Assert.AreNotEqual(MailKind.Ada, _boot.MailSession.Current.Kind);
-            Assert.IsTrue(desk.Letter.gameObject.activeInHierarchy, "a próxima carta no centro");
-
-            yield return Tap(_keyboard.escapeKey);
-            Assert.IsNull(_boot.Navigation.Screen, "Esc volta à loja com cartas na mesa");
+            // A mesa fica vazia: a carta da Lucy só vem com o Sr. Pell, na volta à loja (HTML: NV.carteiro).
+            Assert.AreEqual(MailDeskStep.Done, _boot.MailSession.Step);
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+            _boot.GoBack();
+            Assert.IsNull(_boot.Navigation.Screen);
+            Assert.AreEqual(0, _boot.State.Mail.Count);
+            yield return new WaitForSecondsRealtime(1.4f);
+            Assert.AreEqual(CharacterId.Pell, _boot.Characters.Current);
+            StringAssert.StartsWith("“Bom dia! A senhora é a nova vitralista?", _boot.Reading.Active?.Body.GetLocalizedString());
+            Assert.AreEqual(2, _boot.State.Ftue);
+            Assert.AreEqual("E01", _boot.State.Mail[0].OrderId);
+            var clock = Time.realtimeSinceStartupAsDouble;
+            _boot.Reading.Advance(clock + 5);
+            _boot.Reading.Advance(clock + 10);
+            Assert.IsNull(_boot.Characters.Current);
+            Assert.AreEqual("Carta nova na <b>correspondência</b>.", _boot.Reading.Active?.Body.GetLocalizedString());
         }
 
         [UnityTest]

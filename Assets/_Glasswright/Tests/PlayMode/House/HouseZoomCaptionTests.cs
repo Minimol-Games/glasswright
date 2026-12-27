@@ -195,7 +195,11 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Unzoom();
 
             _boot.State.Glass.Cargo = new GlassAmounts().Set("rb", 0.6).Set("cl", 0.4);
-            Assert.AreEqual("Na caçamba: Rubis 0,6 m² · Claros 0,4 m²", OpenYardCaption("carroca"));
+            StringAssert.StartsWith("“Bom dia! Trouxe o seu vidro.", OpenYardCaption("carroca"), "HTML: o Sr. Tobin fala antes");
+            var clock = Time.realtimeSinceStartupAsDouble;
+            _boot.Reading.Advance(clock + 5);
+            _boot.Reading.Advance(clock + 10);
+            Assert.AreEqual("Na caçamba: Rubis 0,6 m² · Claros 0,4 m²", _boot.Reading.Active?.Body.GetLocalizedString());
             _boot.Unzoom();
         }
 

@@ -20,6 +20,7 @@ namespace Glasswright.App.House
         {
             if (_confirm == null || _confirm.Shown || !DayCard.CartInTheYard(State)) return;
             var list = GlassList(GlassFlow.Unload(State));
+            _tobinStaysUntil = Time.unscaledTime + _tobinLingers;
             CraftFlow.Repeat(State, CraftStage.Unload);
             GlassFlow.SettleAcceptedWithoutGlass(State, _content);
             RefreshMarker();

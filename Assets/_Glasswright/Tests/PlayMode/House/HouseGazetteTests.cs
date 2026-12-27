@@ -81,6 +81,8 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Until(() =>
             {
                 if (_boot.DayCardScreen.Shown) _boot.DayCardScreen.Press();
+                // O Sr. Pell bate antes: o jornal espera a fala dele (HTML: GWbatida).
+                if (_boot.Reading.Active is { InBalloon: true }) _boot.Reading.Advance(Time.realtimeSinceStartupAsDouble);
                 return paper.Shown;
             });
             Assert.AreEqual(InputLayer.Takeover, _boot.Owner.Top);

@@ -166,6 +166,9 @@ namespace Glasswright.Core.State
         /// <summary>A remessa do dia foi toda lida (de.mailDone).</summary>
         public bool MailDone { get; set; }
 
+        /// <summary>Dia da última batida do Sr. Pell; uma por dia (de.gwBatidaDia).</summary>
+        public int? PostmanDay { get; set; }
+
         /// <summary>Agradecimentos das encomendas por carta, esperando o dia seguinte (de.thanksQ).</summary>
         public List<ThanksNote> ThanksQueue { get; } = new List<ThanksNote>();
 

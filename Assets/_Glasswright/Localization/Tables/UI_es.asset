@@ -8483,6 +8483,30 @@ MonoBehaviour:
     m_Localized: "Sr. Pell \xB7 cartero"
     m_Metadata:
       m_Items: []
+  - m_Id: 8826109990699008
+    m_Localized: "\xA1Buenos d\xEDas! Te traigo el vidrio. Sub\xED la cuesta al paso de la yegua y no se raj\xF3 ni una l\xE1mina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507904
+    m_Localized: "Esto viene de la Glass Co. Hale no escatim\xF3 la paja, rev\xEDsalo todo lo que quieras."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507905
+    m_Localized: "\xA1Qu\xE9 buena ma\xF1ana para cargar vidrio! Lo dejo todo aqu\xED en el patio, a la sombra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507906
+    m_Localized: "\xA1Toc, toc! Buenos d\xEDas, soy Pell, del correo. Son las nueve en punto, y hoy hay carta para el taller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828920660918272
+    m_Localized: "\xA1Buenos d\xEDas! \xBFUsted es la nueva vitralista? Ada me avis\xF3 de que ven\xEDa gente nueva. Soy Pell, del correo, \xA1mucho gusto! Ya hay carta para el taller, mire usted. Y ma\xF1ana, a las nueve en punto, vuelvo a pasar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828921512361984
+    m_Localized: Carta nueva en la <b>correspondencia</b>.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -28,6 +28,9 @@ namespace Glasswright.House
         [Tooltip("Altura fixa do marcador do próximo passo nas estações que a têm no HTML (markY); as outras usam o topo da caixa + 0,32 m.")]
         [SerializeField] private StationMarkHeight[] _markHeights = new StationMarkHeight[0];
 
+        [Tooltip("Onde pisa quem aparece no cômodo: o Sr. Tobin no pátio, quem bate à porta na loja (F02; HTML: GWFIG.onde).")]
+        [SerializeField] private Transform _visitorSpot;
+
         [Tooltip("A luz do cômodo por hora do dia (C04).")]
         [SerializeField] private RoomHourLighting _lighting;
 
@@ -36,6 +39,8 @@ namespace Glasswright.House
         public RoomHourLighting Lighting => _lighting;
 
         public Transform CameraAnchor => _cameraAnchor;
+
+        public Transform VisitorSpot => _visitorSpot;
 
         public float FieldOfView => _fieldOfView;
 

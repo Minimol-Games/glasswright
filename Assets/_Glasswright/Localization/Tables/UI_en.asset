@@ -8497,6 +8497,30 @@ MonoBehaviour:
     m_Localized: "Mr Pell \xB7 postman"
     m_Metadata:
       m_Items: []
+  - m_Id: 8826109990699008
+    m_Localized: "Morning! Brought your glass. Came up the hill at the mare\u2019s pace, and not one sheet cracked."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507904
+    m_Localized: "This came from the Glass Co. Hale didn\u2019t skimp on the straw, check it all you like."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507905
+    m_Localized: "Fine morning for hauling glass! I\u2019ll leave it all here in the yard, in the shade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507906
+    m_Localized: "Knock, knock! Morning, it\u2019s Pell, with the post! Nine o\u2019clock sharp, and there\u2019s a letter for the workshop today."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828920660918272
+    m_Localized: "Good morning! So you\u2019re the new glasswright? Ada told me someone new was coming. I\u2019m Pell, from the post, a pleasure! There\u2019s a letter for the workshop already, look at that. And tomorrow, nine o\u2019clock sharp, I\u2019ll be round again."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828921512361984
+    m_Localized: New letter in the <b>post</b>.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -1,5 +1,6 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -62,13 +63,23 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
         }
 
+        // A fala no balão: um clique completa a digitação e o outro passa adiante.
+        private void FinishSpeech()
+        {
+            var clock = Time.realtimeSinceStartupAsDouble;
+            for (var i = 0; i < 2 && _boot.Reading.Active is { InBalloon: true }; i++) _boot.Reading.Advance(clock += 5);
+        }
+
         private IEnumerator Unload()
         {
             _boot.Navigation.Enter(RoomIds.Yard);
             yield return null;
             var cart = _boot.House.Find(RoomIds.Yard).Station("carroca");
+            Assert.AreEqual(CharacterId.Tobin, _boot.Characters.Current, "HTML: GWFIG.tobinPresente");
             cart.Activate();
             yield return null;
+            StringAssert.StartsWith("“Bom dia! Trouxe o seu vidro.", Caption, "HTML: tobin.chega1, de perto");
+            FinishSpeech();
             StringAssert.StartsWith("Na caçamba: ", Caption);
             cart.Activate();
             yield return null;

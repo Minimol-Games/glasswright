@@ -16,14 +16,12 @@ namespace Glasswright.Core.Flow
         {
             if (s.Mail.Count == 0) return null;
             var item = s.Mail[0];
-            var postmanComes = false;
 
             switch (item.Kind)
             {
                 case MailKind.Ada:
                     s.Ftue = 1;
                     AddNote(s, "carta");
-                    postmanComes = true;
                     break;
 
                 case MailKind.Order:
@@ -85,10 +83,22 @@ namespace Glasswright.Core.Flow
             // done1: o item sai da fila.
             s.Mail.Remove(item);
             s.MailDone = s.Mail.Count == 0;
-
-            // O carteiro (Sr. Pell) bate à porta depois da carta da Ada e traz a 1ª encomenda. HTML: NV.carteiro (L15469).
-            if (postmanComes && c.OrderSequence.Count > 0) OrderFlow.Arrive(s, c, c.OrderSequence[0]);
             return item;
+        }
+
+        /// <summary>Lida a carta da Ada, o Sr. Pell ainda não se apresentou (HTML: de.ftue === 1 na loja).</summary>
+        public static bool FirstPostmanDue(GameState s) => s.Ftue == 1;
+
+        /// <summary>
+        /// O Sr. Pell bate à porta pela primeira vez, na volta à loja depois da carta da Ada, e traz a 1ª encomenda.
+        /// Devolve false se não é a vez dele. HTML: NV.carteiro (L23817).
+        /// </summary>
+        public static bool FirstPostman(GameState s, IGameContent c)
+        {
+            if (!FirstPostmanDue(s)) return false;
+            s.Ftue = 2;
+            if (c.OrderSequence.Count > 0) OrderFlow.Arrive(s, c, c.OrderSequence[0]);
+            return true;
         }
 
         /// <summary>

@@ -190,7 +190,7 @@ namespace Glasswright.PlayMode.Tests.House
                 Assert.AreNotEqual(cat, _boot.Input.Focused, "as setas pulam o gato");
             }
 
-            _boot.State.Ftue = 1;
+            _boot.State.Ftue = 2;
             Move(mouse.position, over - Vector2.one * 40);
             yield return null;
             Move(mouse.position, over);

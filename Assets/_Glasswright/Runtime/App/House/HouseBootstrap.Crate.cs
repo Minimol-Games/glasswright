@@ -5,7 +5,6 @@ using Glasswright.Core.State;
 using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
-using Glasswright.Framework.Reading;
 using Glasswright.House;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -69,10 +68,15 @@ namespace Glasswright.App.House
             if (State.CurrentOrder == null || (State.Panels != PanelsLocation.Yard && State.Panels != PanelsLocation.Crate))
                 return false;
             var crate = new CrateSession(State, _content);
-            if (crate.PackAll()) ShowPlain(Text(_cratePacked) + "<br>" + TobinLine());
+            if (crate.PackAll())
+            {
+                // HTML: a legenda da etapa (Oe.caption) fica na tela enquanto ele fala.
+                _captions.ShowScreenHint(Text(_cratePacked));
+                TobinSays(TobinLine(), then: () => _captions.ShowScreenHint(""));
+            }
             else if (crate.Load())
             {
-                if (!crate.IsLetter) ShowPlain(Format(_crateLoadedCity, PlaceName(State.CurrentOrder)));
+                if (!crate.IsLetter) TobinSays(Format(_crateLoadedCity, PlaceName(State.CurrentOrder)));
                 else SayThenDispatch(crate);
             }
             else return false;
@@ -81,15 +85,8 @@ namespace Glasswright.App.House
         }
 
         // HTML: Oe.say(GWf("abf1d06e", [envio]), …, () => NV.depart(n, t, eid)): a fala fica até o jogador a dispensar.
-        private void SayThenDispatch(CrateSession crate)
-        {
-            var body = new LocalizedString(_plainText.TableReference, _plainText.TableEntryReference)
-            {
-                Arguments = new object[] { Format(_crateLoadedLetter, ShipText(State.CurrentOrder)) },
-            };
-            Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = true, Body = body, OnAdvance = () => Dispatch(crate) },
-                Time.realtimeSinceStartupAsDouble);
-        }
+        private void SayThenDispatch(CrateSession crate) =>
+            TobinSays(Format(_crateLoadedLetter, ShipText(State.CurrentOrder)), then: () => Dispatch(crate));
 
         /// <summary>
         /// O Sr. Tobin sai com o caixote: a encomenda é entregue e o banner "Despachado" diz que o pagamento vem pelo
