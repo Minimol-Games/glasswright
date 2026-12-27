@@ -6,6 +6,9 @@ namespace Glasswright.Framework.Input
     /// </summary>
     public enum InputLayer
     {
+        /// <summary>Cena que toma a tela, como a Gazeta (NV.cine, GW94.lock): nem a pausa abre.</summary>
+        Takeover,
+
         /// <summary>A bancada está aberta (GW.mode ≠ "house").</summary>
         Bench,
 

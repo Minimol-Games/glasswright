@@ -1432,8 +1432,8 @@ namespace Glasswright.App.House
 
         /// <summary>
         /// Vira a folha: o dia novo (DayFlow), o cartão do dia com o que a manhã trouxe e, ao continuar, a loja de manhã
-        /// com a legenda da manhã. HTML: NV.virarDia("folha"). O Sr. Tobin à porta (NV.vidTobin), a batida do carteiro,
-        /// o título e o momento da loja ainda não existem no porte.
+        /// com a legenda da manhã. HTML: NV.virarDia("folha"). O Sr. Tobin à porta (NV.vidTobin), a batida do carteiro
+        /// e o momento da loja ainda não existem no porte.
         /// </summary>
         internal void TurnDay()
         {
@@ -1469,6 +1469,12 @@ namespace Glasswright.App.House
             {
                 return;
             }
+            // A manhã do jornal é só do jornal: a legenda espera o recorte (HTML: GW94.gzSolta).
+            ShowGazette(ShowMorningCaption);
+        }
+
+        private void ShowMorningCaption()
+        {
             if (Owner.Top != null) return;
             if (DayCard.CartInTheYard(State)) ShowPlain(Text(_morningGlass));
             else

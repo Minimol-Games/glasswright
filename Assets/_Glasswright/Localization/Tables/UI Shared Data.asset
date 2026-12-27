@@ -7371,6 +7371,158 @@ MonoBehaviour:
     m_Key: folder.cut.caco
     m_Metadata:
       m_Items: []
+  - m_Id: 8763670850863104
+    m_Key: gazette.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544768
+    m_Key: gazette.motto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544769
+    m_Key: gazette.extra
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544770
+    m_Key: gazette.town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544771
+    m_Key: gazette.price
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544772
+    m_Key: gazette.nameInTown
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544773
+    m_Key: gazette.engraving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544774
+    m_Key: gazette.fitted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544775
+    m_Key: gazette.sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544776
+    m_Key: gazette.atThePlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544777
+    m_Key: gazette.toThePlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544778
+    m_Key: gazette.keep
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544779
+    m_Key: gazette.kept
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544780
+    m_Key: gazette.cuttings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544781
+    m_Key: gazette.story1.kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544782
+    m_Key: gazette.story1.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544783
+    m_Key: gazette.story1.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544784
+    m_Key: gazette.story1.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544785
+    m_Key: gazette.story2.kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544786
+    m_Key: gazette.story2.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544787
+    m_Key: gazette.story2.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544788
+    m_Key: gazette.story2.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544789
+    m_Key: gazette.story3.kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544790
+    m_Key: gazette.story3.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544791
+    m_Key: gazette.story3.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544792
+    m_Key: gazette.story3.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544793
+    m_Key: gazette.story4.kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544794
+    m_Key: gazette.story4.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516288
+    m_Key: gazette.story4.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516289
+    m_Key: gazette.story4.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516290
+    m_Key: gazette.story5.kicker
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516291
+    m_Key: gazette.story5.headline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516292
+    m_Key: gazette.story5.opening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516293
+    m_Key: gazette.story5.quote
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516294
+    m_Key: gazette.note1
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516295
+    m_Key: gazette.note2
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516296
+    m_Key: gazette.note3
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516297
+    m_Key: gazette.note4
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

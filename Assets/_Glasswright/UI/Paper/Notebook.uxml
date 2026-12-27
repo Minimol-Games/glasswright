@@ -67,6 +67,8 @@
                         <ui:Label name="cad-ofi-nome-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
                         <ui:VisualElement name="cad-ofi-rosetas" class="gw-cad__rosetas" picking-mode="Ignore" />
                         <ui:Label name="cad-ofi-nome" class="gw-cad__texto gw-cad__ofi-nome" picking-mode="Ignore" />
+                        <ui:Label name="cad-ofi-recortes-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
+                        <ui:VisualElement name="cad-ofi-recortes" class="gw-cad__recortes" picking-mode="Ignore" />
                     </ui:VisualElement>
                 </ui:VisualElement>
                 <ui:VisualElement name="cad-dir" class="gw-cad__folha gw-cad__folha--dir">

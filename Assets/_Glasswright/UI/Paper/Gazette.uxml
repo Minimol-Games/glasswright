@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Gazette.uss" />
+    <ui:VisualElement name="gaz-tela" class="gw-gazeta gw-gazeta--oculto">
+        <ui:VisualElement class="gw-gazeta__palco" picking-mode="Ignore">
+            <ui:VisualElement class="gw-gazeta__folha" picking-mode="Ignore">
+                <ui:Label name="gaz-nome" class="gw-gazeta__texto gw-gazeta__nome" picking-mode="Ignore" />
+                <ui:Label name="gaz-lema" class="gw-gazeta__texto gw-gazeta__lema" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-gazeta__duplo" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-gazeta__dados" picking-mode="Ignore">
+                    <ui:Label name="gaz-cidade" class="gw-gazeta__texto gw-gazeta__dado" picking-mode="Ignore" />
+                    <ui:Label name="gaz-data" class="gw-gazeta__texto gw-gazeta__dado" picking-mode="Ignore" />
+                    <ui:Label name="gaz-preco" class="gw-gazeta__texto gw-gazeta__dado" picking-mode="Ignore" />
+                </ui:VisualElement>
+                <ui:Label name="gaz-ante" class="gw-gazeta__texto gw-gazeta__ante" picking-mode="Ignore" />
+                <ui:Label name="gaz-manchete" class="gw-gazeta__texto gw-gazeta__manchete" picking-mode="Ignore" />
+                <ui:VisualElement name="gaz-fio" class="gw-gazeta__fio" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-gazeta__colunas" picking-mode="Ignore">
+                    <ui:VisualElement name="gaz-figura" class="gw-gazeta__figura" picking-mode="Ignore">
+                        <ui:VisualElement class="gw-gazeta__moldura" picking-mode="Ignore">
+                            <ui:VisualElement name="gaz-gravura" class="gw-gazeta__gravura" picking-mode="Ignore" />
+                            <ui:VisualElement name="gaz-trama" class="gw-gazeta__trama" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="gaz-legenda" class="gw-gazeta__texto gw-gazeta__legenda" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gw-gazeta__corpo" picking-mode="Ignore">
+                        <ui:Label name="gaz-abre" class="gw-gazeta__texto gw-gazeta__paragrafo" picking-mode="Ignore" />
+                        <ui:Label name="gaz-fala" class="gw-gazeta__texto gw-gazeta__fala" picking-mode="Ignore" />
+                        <ui:VisualElement class="gw-gazeta__titulo" picking-mode="Ignore">
+                            <ui:Label name="gaz-titulo-cab" class="gw-gazeta__texto gw-gazeta__titulo-cab" picking-mode="Ignore" />
+                            <ui:Label name="gaz-titulo" class="gw-gazeta__texto gw-gazeta__titulo-nome" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                    </ui:VisualElement>
+                </ui:VisualElement>
+                <ui:VisualElement name="gaz-notas" class="gw-gazeta__notas" picking-mode="Ignore" />
+                <ui:Label name="gaz-extra" class="gw-gazeta__texto gw-gazeta__extra" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Button name="gaz-guardar" class="gw-gazeta__botao" focusable="false">
+                <ui:Label name="gaz-guardar-tecla" class="gw-gazeta__texto gw-gazeta__tecla" picking-mode="Ignore" />
+                <ui:Label name="gaz-guardar-texto" class="gw-gazeta__texto gw-gazeta__botao-texto" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

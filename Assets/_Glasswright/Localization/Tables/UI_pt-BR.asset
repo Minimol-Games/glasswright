@@ -7397,6 +7397,158 @@ MonoBehaviour:
     m_Localized: Caco livre
     m_Metadata:
       m_Items: []
+  - m_Id: 8763670850863104
+    m_Localized: Gazeta de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544768
+    m_Localized: "Not\xEDcias da cidade, do porto e da mar\xE9"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544769
+    m_Localized: "EDI\xC7\xC3O EXTRA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544770
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544771
+    m_Localized: "Pre\xE7o: um p\xEAni"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544772
+    m_Localized: Nome na cidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544773
+    m_Localized: "\u201C{0}\u201D, feito para {1}. Gravura do nosso desenhista."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544774
+    m_Localized: instalado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544775
+    m_Localized: despachado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544776
+    m_Localized: na {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544777
+    m_Localized: para {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544778
+    m_Localized: Guardar o recorte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544779
+    m_Localized: "O recorte foi para o <b>caderno</b>, na p\xE1gina do of\xEDcio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544780
+    m_Localized: Recortes da Gazeta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544781
+    m_Localized: Rua dos Vidreiros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544782
+    m_Localized: A Oficina Penrose tem nova oficial de vitrais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544783
+    m_Localized: "Quem assumiu a bancada de Ada Penrose j\xE1 n\xE3o \xE9 aprendiz. Com {0}, {1} ontem {2}, a cidade passa a tratar por <b>oficial de vitrais</b> a nova dona da oficina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544784
+    m_Localized: "\u201CVendo vidro em folha h\xE1 quarenta anos\u201D, disse o Sr. Hale, da Merrowby Glass Co. \u201CFazia tempo que eu n\xE3o via um corte t\xE3o limpo sair daquela rua.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544785
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544786
+    m_Localized: "A cidade j\xE1 tem a sua vitralista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544787
+    m_Localized: "Ningu\xE9m mais diz \u201Ca nova da Ada\u201D. Depois de {0}, {1} ontem {2}, o nome que corre de porta em porta \xE9 <b>vitralista de bairro</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544788
+    m_Localized: "\u201CAgora eu demoro em cada porta, porque todo mundo quer saber da oficina\u201D, queixou-se o carteiro Pell, sem parecer nem um pouco chateado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544789
+    m_Localized: "Do porto \xE0 capela"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544790
+    m_Localized: Merrowby inteira conhece a sua vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544791
+    m_Localized: "J\xE1 n\xE3o \xE9 s\xF3 a Rua dos Vidreiros. Com {0}, {1} ontem {2}, o of\xEDcio da Oficina Penrose ganhou o tamanho da cidade: <b>vitralista da cidade</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544792
+    m_Localized: "\u201CA luz da tarde na capela mudou de cor\u201D, contou Irene Pascoe. \u201CTem gente chegando mais cedo s\xF3 para ver.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544793
+    m_Localized: "Not\xEDcia que vai de vapor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544794
+    m_Localized: "A vitralista de Merrowby j\xE1 tem nome l\xE1 fora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516288
+    m_Localized: Chegam cartas de Brackenford, de Lowhaven, de Porthwenna. Depois de {0}, {1} ontem {2}, quem escreve para a Oficina Penrose escreve para <b>vitralista de renome</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516289
+    m_Localized: "\u201CEu levo os caixotes at\xE9 a esta\xE7\xE3o como quem leva ovos\u201D, disse o Sr. Tobin, da charrete. \u201CNunca chegou um vidro trincado.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516290
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516291
+    m_Localized: "Merrowby d\xE1 um nome novo \xE0 sua vitralista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516292
+    m_Localized: Depois de {0}, {1} ontem {2}, a cidade passou a dizer <b>{3}</b> quando fala da Oficina Penrose.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516293
+    m_Localized: "\u201CEu avisei desde a primeira fornada\u201D, garante Lucy Bunting, da padaria. \u201CQuem devolve o sol \xE0 mesa do p\xE3o vai longe.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516294
+    m_Localized: "<b>Mar\xE9s.</b> Preamar \xE0s 6h12 e \xE0s 18h40. Vento de sudoeste, fresco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516295
+    m_Localized: "<b>Achados.</b> Uma bola de couro foi vista de novo na Rua dos Vidreiros. O dono \xE9 conhecido."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516296
+    m_Localized: "<b>Vapor das sete.</b> Parte no hor\xE1rio, salvo neblina na barra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516297
+    m_Localized: "<b>Padaria Bunting.</b> P\xE3o doce \xE0s quintas, enquanto durar."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
