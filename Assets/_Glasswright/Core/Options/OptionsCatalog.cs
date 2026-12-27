@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
+using Glasswright.Core.Content;
+using Glasswright.Core.State;
 
 namespace Glasswright.Core.Options
 {
@@ -11,6 +13,9 @@ namespace Glasswright.Core.Options
     {
         public const string Language = "acesso.idioma";
         public const string FullScreen = "visual.tela_cheia";
+        public const string ColorCorrection = "acesso.daltonismo";
+        public const string ReducedMotion = "acesso.movimento";
+        public const string Brightness = "visual.brilho";
 
         private const string Off = "desligado";
 
@@ -39,11 +44,14 @@ namespace Glasswright.Core.Options
             Aid("mesa.contador", null, "ligado", Off),
             Aid("mesa.radial_foco", Off, "ligado", Off),
 
+            Plain(OptionTab.Accessibility, ColorCorrection, "nenhum", "nenhum", "protan", "deutan", "tritan"),
             Plain(OptionTab.Accessibility, "acesso.simbolos", "desligados", "ligados", "desligados"),
+            Plain(OptionTab.Accessibility, ReducedMotion, Off, "ligado", Off),
             Plain(OptionTab.Accessibility, "acesso.tempo_gestos", "normal", "normal", "folgado", "sem_pressa"),
             Plain(OptionTab.Accessibility, "acesso.alternar", Off, "ligado", Off),
             Plain(OptionTab.Accessibility, "acesso.gestos_clique", Off, "ligado", Off),
 
+            Plain(OptionTab.Display, Brightness, "100", "80", "90", "100", "110", "120"),
             Plain(OptionTab.Display, FullScreen, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Controls, "controles.inverter_roda", Off, "ligado", Off),
             Plain(OptionTab.Language, Language, "pt-BR", "pt-BR", "en", "es"),
@@ -56,6 +64,9 @@ namespace Glasswright.Core.Options
             ["mesa.localizador"] = new[] { "L03" },
             ["mesa.lupa"] = new[] { "L04" },
         };
+
+        /// <summary>Movimento reduzido ligado (HTML: R.movReduzido).</summary>
+        public static bool IsMotionReduced(GameState s, IGameContent c) => OptionsFlow.Value(s, c, ReducedMotion) == "ligado";
 
         /// <summary>As opções de uma aba, na ordem da tela.</summary>
         public static IReadOnlyList<OptionEntry> Of(OptionTab tab) => All.Where(o => o.Tab == tab).ToList();

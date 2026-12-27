@@ -1,9 +1,12 @@
 using System.Collections;
+using System.Linq;
 using Glasswright.App.House;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Framework.Input;
+using Glasswright.Framework.Rendering;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -11,6 +14,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Glasswright.PlayMode.Tests.House
 {
@@ -93,6 +97,50 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Accessibility_ColorAndMotion_ApplyAtOnce_AndTheBrightnessLeavesTheHousePanelsAlone()
+        {
+            yield return LoadScene();
+            _boot.OpenPause();
+            _boot.Pause.Press(PauseOptions);
+            var view = _boot.OptionsScreen;
+            yield return null;
+            yield return null;
+            Assert.IsFalse(ScreenCorrectionGlobals.CorrectsImage);
+            Assert.IsFalse(HasFilter(view), "sem correção, sem filtro");
+
+            yield return Tap(_keyboard.eKey);
+            yield return Tap(_keyboard.eKey);
+            Assert.AreEqual("Correção de cor (daltonismo)", view.Page.Rows[0].Name);
+            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[0].Values);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual("protan", _boot.State.Options[OptionsCatalog.ColorCorrection]);
+            Assert.IsTrue(_boot.ShownCorrection.CorrectsColor, "vale na hora");
+            Assert.IsTrue(ScreenCorrectionGlobals.CorrectsImage);
+            Assert.AreEqual(0.4789f, Shader.GetGlobalVector("_GwCorrectionG").x, 1e-6);
+            Assert.IsTrue(HasFilter(view), "e nos painéis");
+            yield return Tap(_keyboard.leftArrowKey);
+            Assert.IsFalse(HasFilter(view));
+
+            yield return Tap(_keyboard.downArrowKey);
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Movimento reduzido", view.Page.HelpName);
+            Assert.IsFalse(_boot.Characters.ReducedMotion);
+            yield return Tap(_keyboard.leftArrowKey);
+            Assert.IsTrue(_boot.Characters.ReducedMotion);
+            Assert.IsTrue(_boot.GlassCo.ReducedMotion);
+
+            yield return Tap(_keyboard.eKey);
+            Assert.AreEqual("Brilho", view.Page.Rows[0].Name);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual(1.1, _boot.ShownCorrection.Brightness, 1e-9);
+            Assert.IsTrue(ScreenCorrectionGlobals.CorrectsImage);
+            Assert.IsFalse(HasFilter(view), "HTML: na casa o brilho não mexe no texto");
+        }
+
+        private static bool HasFilter(Component view) =>
+            view.GetComponent<UIDocument>().rootVisualElement.resolvedStyle.filter.Any();
+
+        [UnityTest]
         public IEnumerator Bench_OptionsApplyOnTheWayBack_AndTheTableIgnoresTheKeys()
         {
             yield return LoadScene();
@@ -119,12 +167,19 @@ namespace Glasswright.PlayMode.Tests.House
             for (var i = 0; i < 3; i++) yield return Tap(_keyboard.downArrowKey);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("exato", s.Options["mesa.encaixe"]);
+            var rig = Object.FindAnyObjectByType<Glasswright.Bench.Table.TableCameraRig>();
+            Assert.IsFalse(rig.ReducedMotion);
+            s.Options[OptionsCatalog.ReducedMotion] = "ligado";
+            s.Options[OptionsCatalog.Brightness] = "120";
 
             var before = _boot.Bench.Table;
             yield return Tap(_keyboard.escapeKey);
             Assert.IsTrue(_boot.BenchOpen);
             Assert.AreNotSame(before, _boot.Bench.Table, "a mesa reabre com as opções novas");
             Assert.IsTrue(_boot.Bench.Table.Pieces[0].Placed, "no mesmo ponto");
+            Assert.IsTrue(rig.ReducedMotion, "a câmera vai direto");
+            Assert.IsFalse(rig.Model.Tilted, "HTML: GWTILT, sem o tampo inclinado");
+            Assert.AreEqual(1.2f, Shader.GetGlobalFloat("_GwPanelBrightness"), 1e-6, "HTML: na bancada o brilho cobre o palco");
             yield return null;
             yield return null;
             Assert.IsFalse(_boot.Pause.Shown, "HTML: L.fechar volta à mesa");

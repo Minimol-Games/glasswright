@@ -663,6 +663,7 @@ namespace Glasswright.App.House
         private void OnDestroy()
         {
             DisposeSave();
+            DisposeDisplay();
             DisposeInstall();
             DisposeMemories();
             if (_status != null)
@@ -808,6 +809,7 @@ namespace Glasswright.App.House
             Achievements.Check();
             UpdateSave();
             WatchFullScreenKey();
+            SyncDisplay();
             if (BenchOpen)
             {
                 UpdateBench();

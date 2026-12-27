@@ -8521,6 +8521,98 @@ MonoBehaviour:
     m_Localized: New letter in the <b>post</b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 8852315226144768
+    m_Localized: Colour correction (colour blindness)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886592
+    m_Localized: 'Adjusts screen colours to tell hues apart. Protanopia and deuteranopia: red and green. Tritanopia: blue and yellow. Pair it with colour symbols.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886593
+    m_Localized: 'Adjusts screen colours to tell hues apart. Protanopia and deuteranopia: red and green. Tritanopia: blue and yellow. Pair it with colour symbols.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886594
+    m_Localized: 'Default: None. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886595
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886596
+    m_Localized: Protanopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886597
+    m_Localized: Deuteranopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080896
+    m_Localized: Tritanopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080897
+    m_Localized: Reduced motion
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080898
+    m_Localized: No shaking, dust or camera; transitions become cuts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080899
+    m_Localized: No shaking, dust or camera movement. Transitions become hard cuts.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080900
+    m_Localized: 'Default: Off. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080901
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080902
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080903
+    m_Localized: Brightness
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080904
+    m_Localized: Brightens or darkens the game image without touching the text.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080905
+    m_Localized: Brightens or darkens the game image without touching the text.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080906
+    m_Localized: 'Default: 100%. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080907
+    m_Localized: 80%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080908
+    m_Localized: 90%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080909
+    m_Localized: 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080910
+    m_Localized: 110%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080911
+    m_Localized: 120%
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

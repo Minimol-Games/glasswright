@@ -8511,6 +8511,98 @@ MonoBehaviour:
     m_Localized: "Carta nova na <b>correspond\xEAncia</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 8852315226144768
+    m_Localized: "Corre\xE7\xE3o de cor (daltonismo)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886592
+    m_Localized: "Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os s\xEDmbolos de cor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886593
+    m_Localized: "Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os s\xEDmbolos de cor."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886594
+    m_Localized: "Padr\xE3o: Nenhum. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886595
+    m_Localized: Nenhum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886596
+    m_Localized: Protanopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886597
+    m_Localized: Deuteranopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080896
+    m_Localized: Tritanopia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080897
+    m_Localized: Movimento reduzido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080898
+    m_Localized: "Sem tremores, poeira nem c\xE2mera; transi\xE7\xF5es viram cortes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080899
+    m_Localized: "Sem tremores, poeira nem movimento de c\xE2mera. As transi\xE7\xF5es viram cortes secos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080900
+    m_Localized: "Padr\xE3o: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080901
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080902
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080903
+    m_Localized: Brilho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080904
+    m_Localized: Clareia ou escurece a imagem do jogo, sem mexer no texto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080905
+    m_Localized: Clareia ou escurece a imagem do jogo, sem mexer no texto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080906
+    m_Localized: "Padr\xE3o: 100%. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080907
+    m_Localized: 80%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080908
+    m_Localized: 90%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080909
+    m_Localized: 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080910
+    m_Localized: 110%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080911
+    m_Localized: 120%
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

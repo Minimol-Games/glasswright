@@ -57,6 +57,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>A silhueta do vitral no tabuleiro (HTML: mesa.silhueta, menos "escondido").</summary>
         public bool Silhouette { get; set; }
 
+        /// <summary>A câmera, a mesa de corte e as ferramentas trocam por corte (HTML: R.movReduzido).</summary>
+        public bool ReducedMotion { get; set; }
+
         /// <summary>As opções do jogo <paramref name="s"/> (HTML: f.opcao e f.s.flags).</summary>
         public static BenchTableOptions From(GameState s, IGameContent c)
         {
@@ -89,6 +92,7 @@ namespace Glasswright.Core.Bench.Table
                 Counter = Value("mesa.contador") == "ligado",
                 LightTable = Value("mesa.luz") == "ligada",
                 Silhouette = Value("mesa.silhueta") != "escondido",
+                ReducedMotion = OptionsCatalog.IsMotionReduced(s, c),
             };
         }
     }

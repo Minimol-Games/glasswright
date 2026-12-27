@@ -8507,6 +8507,98 @@ MonoBehaviour:
     m_Localized: Carta nueva en la <b>correspondencia</b>.
     m_Metadata:
       m_Items: []
+  - m_Id: 8852315226144768
+    m_Localized: "Correcci\xF3n de color (daltonismo)"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886592
+    m_Localized: "Ajusta los colores de la pantalla para distinguir mejor los tonos. Protanop\xEDa y deuteranop\xEDa: rojo y verde. Tritanop\xEDa: azul y amarillo. Comb\xEDnalo con los s\xEDmbolos de color."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886593
+    m_Localized: "Ajusta los colores de la pantalla para distinguir mejor los tonos. Protanop\xEDa y deuteranop\xEDa: rojo y verde. Tritanop\xEDa: azul y amarillo. Comb\xEDnalo con los s\xEDmbolos de color."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886594
+    m_Localized: "Por defecto: Ninguno. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886595
+    m_Localized: Ninguno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886596
+    m_Localized: "Protanop\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316299886597
+    m_Localized: "Deuteranop\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080896
+    m_Localized: "Tritanop\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080897
+    m_Localized: Movimiento reducido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080898
+    m_Localized: "Sin temblores, polvo ni c\xE1mara; las transiciones pasan a ser cortes."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080899
+    m_Localized: "Sin temblores, polvo ni movimiento de c\xE1mara. Las transiciones pasan a ser cortes secos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080900
+    m_Localized: "Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080901
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080902
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080903
+    m_Localized: Brillo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080904
+    m_Localized: Aclara u oscurece la imagen del juego, sin tocar el texto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080905
+    m_Localized: Aclara u oscurece la imagen del juego, sin tocar el texto.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080906
+    m_Localized: "Por defecto: 100%. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080907
+    m_Localized: 80%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080908
+    m_Localized: 90%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080909
+    m_Localized: 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080910
+    m_Localized: 110%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8852316304080911
+    m_Localized: 120%
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

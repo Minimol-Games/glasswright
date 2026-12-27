@@ -599,6 +599,9 @@ namespace Glasswright.Bench.Table
             _figuresOn = o.Figures;
             _radialFocus = o.RadialFocus;
             _counterOption = o.Counter;
+            _cuttingReducedMotion = o.ReducedMotion;
+            _toolsReducedMotion = o.ReducedMotion;
+            if (_rig != null) _rig.ReducedMotion = o.ReducedMotion;
             if (_input != null) _input.ToggleHold = o.ToggleHold;
             if (_cameraInput != null) _cameraInput.InvertWheel = o.InvertWheel;
             if (_surface == null) return;

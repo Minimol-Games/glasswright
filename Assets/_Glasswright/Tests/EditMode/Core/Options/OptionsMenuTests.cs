@@ -96,15 +96,21 @@ namespace Glasswright.Core.Tests.Options
             var c = HtmlContent.Instance;
             var s = NewGameFactory.Create(c);
             var menu = new OptionsMenu(s, c, OptionTab.Accessibility);
-            menu.Choose(0, 0);
-            menu.Choose(1, 2);
-            menu.Choose(2, 0);
-            menu.Choose(3, 0);
+            void Set(string id, string value)
+            {
+                for (var row = 0; row < menu.Rows.Count; row++)
+                    if (menu.Rows[row].Id == id) menu.Choose(row, menu.Rows[row].Values.ToList().IndexOf(value));
+            }
+            Set("acesso.simbolos", "ligados");
+            Set("acesso.movimento", "ligado");
+            Set("acesso.tempo_gestos", "sem_pressa");
+            Set("acesso.alternar", "ligado");
+            Set("acesso.gestos_clique", "ligado");
             menu.Open(OptionTab.Controls);
             menu.Choose(0, 0);
 
             var table = BenchTableOptions.From(s, c);
-            Assert.IsTrue(table.ColorSymbols && table.ToggleHold && table.ClickGestures && table.InvertWheel);
+            Assert.IsTrue(table.ColorSymbols && table.ToggleHold && table.ClickGestures && table.InvertWheel && table.ReducedMotion);
             Assert.AreEqual(GestureTime.NoRush, table.GestureTime);
         }
 
