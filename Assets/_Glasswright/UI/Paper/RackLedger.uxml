@@ -27,7 +27,7 @@
                 <ui:Label name="est-movel-nota" class="gw-est__texto gw-est__movel-nota" picking-mode="Ignore" />
             </ui:VisualElement>
             <ui:VisualElement class="gw-est__prancheta" picking-mode="Ignore">
-                <ui:VisualElement class="gw-est__folha" picking-mode="Ignore">
+                <ui:ScrollView name="est-folha" class="gw-est__folha gw-rolagem" horizontal-scroller-visibility="Hidden">
                     <ui:Label name="est-cab" class="gw-est__texto gw-est__cab" picking-mode="Ignore" />
                     <ui:Label name="est-folha-titulo" class="gw-est__texto gw-est__folha-titulo" picking-mode="Ignore" />
                     <ui:Label name="est-ada" class="gw-est__texto gw-est__ada" picking-mode="Ignore" />
@@ -55,7 +55,7 @@
                             <ui:Label name="est-retalhos" class="gw-est__texto gw-est__rodape" picking-mode="Ignore" />
                         </ui:VisualElement>
                     </ui:VisualElement>
-                </ui:VisualElement>
+                </ui:ScrollView>
                 <ui:VisualElement name="est-clipe" class="gw-est__clipe" picking-mode="Ignore">
                     <ui:VisualElement class="gw-est__clipe-furo" picking-mode="Ignore" />
                 </ui:VisualElement>

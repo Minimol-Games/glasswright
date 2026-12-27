@@ -24,6 +24,7 @@ namespace Glasswright.UI.Paper
         [SerializeField] private HudKeyGlyph[] _glyphs = new HudKeyGlyph[0];
 
         private VisualElement _screen;
+        private ScrollView _sheet;
         private RackPage _page;
         private RackActions _actions;
         private bool _pad;
@@ -54,6 +55,7 @@ namespace Glasswright.UI.Paper
             var root = _document != null ? _document.rootVisualElement : null;
             if (root == null) return;
             _screen = root.Q("est-tela");
+            _sheet = root.Q<ScrollView>("est-folha");
             root.Q<Button>("est-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("est-loja").clicked += () => _actions?.Shop?.Invoke();
             root.Q<Button>("est-galeria").clicked += () => _actions?.Gallery?.Invoke();
@@ -77,6 +79,7 @@ namespace Glasswright.UI.Paper
         /// <summary>Redesenha tudo (HTML: draw).</summary>
         public void Refresh(RackPage page)
         {
+            PaperScroll.ToTop(_sheet);
             _page = page;
             Set("est-fechar-texto", page.Close);
             Set("est-titulo", page.Title);
@@ -103,6 +106,7 @@ namespace Glasswright.UI.Paper
         {
             // O clique ou a tecla que abriu o registro não escolhe nada no mesmo quadro.
             if (!Shown || Time.frameCount == _shownFrame) return;
+            PaperScroll.Drive(_sheet);
             var k = Keyboard.current;
             if (k != null)
             {

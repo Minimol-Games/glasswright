@@ -21,7 +21,7 @@
                 </ui:VisualElement>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__livro">
-                <ui:VisualElement name="cad-esq" class="gw-cad__folha gw-cad__folha--esq">
+                <ui:ScrollView name="cad-esq" class="gw-cad__folha gw-cad__folha--esq gw-rolagem" horizontal-scroller-visibility="Hidden">
                     <ui:VisualElement name="cad-esq-0">
                         <ui:Label name="cad-hoje" class="gw-cad__h2" picking-mode="Ignore" />
                         <ui:Label name="cad-agora-cab" class="gw-cad__cab" picking-mode="Ignore" />
@@ -70,8 +70,8 @@
                         <ui:Label name="cad-ofi-recortes-cab" class="gw-cad__cab gw-cad__cab--solto" picking-mode="Ignore" />
                         <ui:VisualElement name="cad-ofi-recortes" class="gw-cad__recortes" picking-mode="Ignore" />
                     </ui:VisualElement>
-                </ui:VisualElement>
-                <ui:VisualElement name="cad-dir" class="gw-cad__folha gw-cad__folha--dir">
+                </ui:ScrollView>
+                <ui:ScrollView name="cad-dir" class="gw-cad__folha gw-cad__folha--dir gw-rolagem" horizontal-scroller-visibility="Hidden">
                     <ui:VisualElement name="cad-dir-0">
                         <ui:Label name="cad-caminho-cab" class="gw-cad__h2" picking-mode="Ignore" />
                         <ui:Label name="cad-caminho-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
@@ -137,7 +137,7 @@
                             <ui:VisualElement class="gw-cad__carta">
                                 <ui:Label name="cad-car-local" class="gw-cad__carta-local" picking-mode="Ignore" />
                                 <ui:Label name="cad-car-saudacao" class="gw-cad__carta-mao gw-cad__carta-saudacao" picking-mode="Ignore" />
-                                <ui:VisualElement name="cad-car-corpo" class="gw-cad__carta-corpo" picking-mode="Ignore" />
+                                <ui:ScrollView name="cad-car-corpo" class="gw-cad__carta-corpo gw-rolagem" horizontal-scroller-visibility="Hidden" />
                                 <ui:Label name="cad-car-assinatura" class="gw-cad__carta-mao gw-cad__carta-assinatura" picking-mode="Ignore" />
                                 <ui:Label name="cad-car-pe" class="gw-cad__carta-pe" picking-mode="Ignore" />
                                 <ui:Button name="cad-car-enc" class="gw-cad__botao-vazado gw-cad__carta-encomenda" focusable="false">
@@ -166,7 +166,7 @@
                         <ui:VisualElement name="cad-ofi-sei" picking-mode="Ignore" />
                         <ui:Label name="cad-ofi-sei-vazio" class="gw-cad__vazio" picking-mode="Ignore" />
                     </ui:VisualElement>
-                </ui:VisualElement>
+                </ui:ScrollView>
             </ui:VisualElement>
             <ui:VisualElement class="gw-cad__abas">
                 <ui:VisualElement name="cad-aba-0" class="gw-cad__aba gw-cad__aba--on">

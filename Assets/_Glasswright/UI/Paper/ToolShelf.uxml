@@ -43,7 +43,7 @@
                     </ui:VisualElement>
                 </ui:Button>
             </ui:VisualElement>
-            <ui:VisualElement class="gw-ferr__ficha" picking-mode="Ignore">
+            <ui:ScrollView name="ferr-ficha" class="gw-ferr__ficha gw-rolagem" horizontal-scroller-visibility="Hidden">
                 <ui:VisualElement name="ferr-demo" class="gw-ferr__demo" picking-mode="Ignore">
                     <ui:Label name="ferr-demo-rotulo" class="gw-ferr__texto gw-ferr__demo-rotulo" picking-mode="Ignore" />
                 </ui:VisualElement>
@@ -86,7 +86,7 @@
                     <ui:VisualElement name="ferr-fio" class="gw-ferr__fio" picking-mode="Ignore" />
                     <ui:Label name="ferr-rodape" class="gw-ferr__texto gw-ferr__rodape" picking-mode="Ignore" />
                 </ui:VisualElement>
-            </ui:VisualElement>
+            </ui:ScrollView>
             <ui:VisualElement class="gw-loja__dica-faixa" picking-mode="Ignore">
                 <ui:VisualElement name="ferr-dica" class="gw-loja__dica" picking-mode="Ignore" />
             </ui:VisualElement>

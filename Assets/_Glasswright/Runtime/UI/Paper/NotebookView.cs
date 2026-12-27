@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using Glasswright.Core.Options;
+using Glasswright.Framework.Legibility;
 using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -39,6 +41,7 @@ namespace Glasswright.UI.Paper
         private const int LargestLetter = 23;
         private const int SmallestLetter = 14;
         private const float ParagraphGap = 0.4f;
+        private const float CraftStep = 120f;
         private const int NowIndex = -1;
 
         // HTML: radial-gradient(1200px 700px at 40% 45%, #4a321f, #2b1c11 55%, #170f09).
@@ -93,7 +96,9 @@ namespace Glasswright.UI.Paper
         private NotebookCraft _craft;
         private bool _craftOnTallStage;
         private VisualElement _stage;
-        private VisualElement _letterBody;
+        private ScrollView _letterBody;
+        private ScrollView _left;
+        private ScrollView _right;
         private VisualElement _newMark;
         private NotebookActions _actions;
         private int _focus;
@@ -128,6 +133,9 @@ namespace Glasswright.UI.Paper
             return label.style.display == DisplayStyle.None ? null : label.text;
         }
 
+        /// <summary>O papel que rola, pelo nome.</summary>
+        internal ScrollView PageOf(string name) => _screen.Q<ScrollView>(name);
+
         /// <summary>O que está em foco: −1 é o passo de agora, depois as linhas de "Depois" e as encomendas abertas (testes).</summary>
         internal int? Focused => _focusable.Count > 0 ? _focusable[_focus] : (int?)null;
 
@@ -150,7 +158,7 @@ namespace Glasswright.UI.Paper
             root.Q<Button>("cad-car-nova").clicked += () => MoveLetter(-1);
             root.Q<Button>("cad-car-antiga").clicked += () => MoveLetter(1);
             _newMark = root.Q("cad-aba-car-ponto");
-            _letterBody = root.Q("cad-car-corpo");
+            _letterBody = root.Q<ScrollView>("cad-car-corpo");
             _letterBody.RegisterCallback<GeometryChangedEvent>(_ => FitLetter());
             _stage = root.Q(className: "gw-cad__palco");
             _stage.RegisterCallback<GeometryChangedEvent>(_ => Refit());
@@ -163,8 +171,10 @@ namespace Glasswright.UI.Paper
                 _rightPages[i] = root.Q("cad-dir-" + i);
             }
             _screen.generateVisualContent += DrawDesk;
-            root.Q("cad-esq").generateVisualContent += ctx => DrawGutter(ctx, true);
-            root.Q("cad-dir").generateVisualContent += ctx => DrawGutter(ctx, false);
+            _left = root.Q<ScrollView>("cad-esq");
+            _right = root.Q<ScrollView>("cad-dir");
+            _left.generateVisualContent += ctx => DrawGutter(ctx, true);
+            _right.generateVisualContent += ctx => DrawGutter(ctx, false);
         }
 
         /// <summary>Abre o caderno na página Hoje. O caderno fecha antes de qualquer escolha.</summary>
@@ -252,6 +262,8 @@ namespace Glasswright.UI.Paper
 
         private void TurnTo(NotebookTab tab)
         {
+            if (tab != Tab) PaperScroll.ToTop(_left);
+            PaperScroll.ToTop(_right);
             Tab = tab;
             _focus = 0;
             for (var i = 0; i < TabCount; i++)
@@ -332,16 +344,35 @@ namespace Glasswright.UI.Paper
                 MoveLetter(direction);
                 return;
             }
-            if (Tab == NotebookTab.Craft) return;
+            if (Tab == NotebookTab.Craft)
+            {
+                // Nada a escolher em Ofício: as setas rolam o livro-caixa, se ele não couber.
+                PaperScroll.By(_left, direction * CraftStep);
+                return;
+            }
             if (_focusable.Count == 0) return;
             _focus = (_focus + direction + _focusable.Count) % _focusable.Count;
             ShowFocus();
+            RevealFocus();
         }
+
+        private void RevealFocus()
+        {
+            if (Focused is not { } i) return;
+            if (i == NowIndex) PaperScroll.ToTop(_left);
+            else PaperScroll.Reveal(i < _today.Later.Count ? _left : _right, _later[i]);
+        }
+
+        // O papel que o analógico direito e PageDown rolam: o que tem texto sobrando, a carta antes da página.
+        private ScrollView Scrolled =>
+            Tab == NotebookTab.Letters && PaperScroll.Overflows(_letterBody) ? _letterBody
+            : PaperScroll.Overflows(_right) ? _right : _left;
 
         private void Update()
         {
             // A tecla que abriu o caderno não escolhe nada no mesmo quadro.
             if (!Shown || Time.frameCount == _shownFrame) return;
+            PaperScroll.Drive(Scrolled);
             var k = Keyboard.current;
             if (k != null)
             {
@@ -563,6 +594,7 @@ namespace Glasswright.UI.Paper
                 var row = Line(new NotebookRow(NotebookIcon.None, r.Title, r.Line, r.Stamp == NotebookStamp.None ? r.Right : null));
                 row.AddToClassList("gw-cad__linha--clica");
                 row.EnableInClassList(RowOnClass, r.Id == t.Selected);
+                if (r.Id == t.Selected) PaperScroll.Reveal(_left, row);
                 if (r.Stamp != NotebookStamp.None)
                 {
                     var stamp = NewLabel(Upper(r.Right), "gw-cad__carimbo");
@@ -747,6 +779,7 @@ namespace Glasswright.UI.Paper
                 row.AddToClassList("gw-cad__linha--clica");
                 row.AddToClassList("gw-cad__linha--carta");
                 row.EnableInClassList(RowOnClass, r.Index == t.Selected);
+                if (r.Index == t.Selected) PaperScroll.Reveal(_left, row);
                 var mark = new VisualElement { pickingMode = PickingMode.Ignore };
                 mark.AddToClassList("gw-cad__nova");
                 mark.EnableInClassList("gw-cad__nova--lida", !r.IsNew);
@@ -766,6 +799,7 @@ namespace Glasswright.UI.Paper
             Set("cad-car-assinatura", s.Signature);
             Set("cad-car-pe", Upper(s.Footer));
             _letterBody.Clear();
+            PaperScroll.ToTop(_letterBody);
             foreach (var p in (s.Body ?? "").Split('\n'))
                 if (p.Trim().Length > 0) _letterBody.Add(NewLabel(p.Trim(), "gw-cad__carta-texto"));
             FitLetter();
@@ -778,13 +812,15 @@ namespace Glasswright.UI.Paper
             _screen.Q("cad-car-antiga").EnableInClassList(HeldClass, t.Selected == t.Total - 1);
         }
 
-        // HTML: "carta comprida: a letra diminui ate caber na folha (sem rolagem)".
+        // HTML: "carta comprida: a letra diminui ate caber na folha (sem rolagem)". Com o texto
+        // maior a menor letra também cresce, e aí a carta rola (HTML: .k-cad .letter, overflow auto).
         private void FitLetter()
         {
             var room = _letterBody.contentRect;
             if (float.IsNaN(room.width) || room.width <= 0) return;
-            var size = LargestLetter;
-            for (; size > SmallestLetter; size--)
+            var scale = (float)TextLegibility.PaperPercentOf(LegibilityDocuments.Current.TextPercent) / 100f;
+            var size = LargestLetter * scale;
+            for (; size > SmallestLetter * scale; size -= scale)
             {
                 var height = 0f;
                 foreach (var child in _letterBody.Children())

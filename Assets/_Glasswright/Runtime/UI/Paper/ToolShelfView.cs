@@ -33,6 +33,7 @@ namespace Glasswright.UI.Paper
         [SerializeField] private Texture2D[] _pictures = new Texture2D[0];
 
         private VisualElement _screen;
+        private ScrollView _sheet;
         private ToolShelfPage _page;
         private ToolShelfActions _actions;
         private bool _pad;
@@ -63,6 +64,7 @@ namespace Glasswright.UI.Paper
             var root = _document != null ? _document.rootVisualElement : null;
             if (root == null) return;
             _screen = root.Q("ferr-tela");
+            _sheet = root.Q<ScrollView>("ferr-ficha");
             root.Q<Button>("ferr-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("ferr-convite").clicked += GoToTheShop;
             root.Q<Button>("ferr-chave").clicked += () => _actions?.Toggle?.Invoke();
@@ -85,6 +87,7 @@ namespace Glasswright.UI.Paper
         /// <summary>Redesenha tudo (HTML: draw).</summary>
         public void Refresh(ToolShelfPage page)
         {
+            PaperScroll.ToTop(_sheet);
             _page = page;
             Set("ferr-fechar-texto", page.Close);
             Set("ferr-titulo", page.Title);
@@ -108,6 +111,7 @@ namespace Glasswright.UI.Paper
         {
             // O clique ou a tecla que abriu a tela não escolhe nada no mesmo quadro.
             if (!Shown || Time.frameCount == _shownFrame) return;
+            PaperScroll.Drive(_sheet);
             var k = Keyboard.current;
             if (k != null)
             {
