@@ -186,6 +186,9 @@ namespace Glasswright.App.House
                 Shortcuts = ShortcutsContent(),
             };
             if (selected.Id == OptionsCatalog.KeyboardShortcuts) DescribeShortcut(page, at);
+            // HTML: a linha de baixo da ajuda, R.gamepadPronto ? gamepadOk : gamepadDepois.
+            if (selected.Id == OptionsCatalog.Gamepad)
+                page.Missing = Options(GamepadSwitch.Connected ? OptionsText.PadConnected : OptionsText.PadLater);
             return page;
         }
 

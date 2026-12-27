@@ -27,5 +27,7 @@ namespace Glasswright.App.House
         KeysRestored,
         KeySpace,
         KeyOr,
+        PadConnected,
+        PadLater,
     }
 }

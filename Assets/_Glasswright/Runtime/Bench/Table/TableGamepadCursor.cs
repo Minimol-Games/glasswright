@@ -35,7 +35,7 @@ namespace Glasswright.Bench.Table
         public bool ReleasedThisFrame { get; private set; }
         public bool Pressed { get; private set; }
 
-        public bool Visible => Model.Visible && Gamepad.current != null;
+        public bool Visible => Model.Visible && Gamepad.current is { enabled: true };
 
         public Vector2 ScreenPixel
         {

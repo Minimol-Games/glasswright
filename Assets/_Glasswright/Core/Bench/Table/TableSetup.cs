@@ -74,6 +74,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Reserva à esquerda para o painel do tutorial (HTML: o.ftqReserva).</summary>
         public bool Reserve { get; set; }
 
+        /// <summary>H · o canto que as peças evitam ao espalhar (HTML: streamer.canto).</summary>
+        public CameraCorner CameraCorner { get; set; }
+
         /// <summary>D08 · a opção da referência (HTML: mesa.referencia); a mesa abre com ela à vista.</summary>
         public ReferenceMode Reference { get; set; }
 

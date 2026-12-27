@@ -102,6 +102,9 @@ namespace Glasswright.Core.Tests.Options
             menu.Move(1);
             Assert.AreEqual(OptionsMenu.RestoreShortcuts, menu.Shortcut);
             menu.Move(1);
+            Assert.AreEqual(OptionsCatalog.Gamepad, menu.Selected.Id);
+            Assert.AreEqual(-1, menu.Shortcut);
+            menu.Move(-1);
             Assert.AreEqual(OptionsMenu.RestoreShortcuts, menu.Shortcut);
             menu.Move(-1);
             Assert.AreEqual(16, menu.Shortcut);

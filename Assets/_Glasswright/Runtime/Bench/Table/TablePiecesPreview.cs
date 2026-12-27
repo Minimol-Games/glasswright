@@ -197,6 +197,7 @@ namespace Glasswright.Bench.Table
         private bool _momentHiding;
 
         private bool _hintsGamepad;
+        private CameraCorner _cameraCorner;
 
         private TableSecret _secret;
         private TableTimer _timer;
@@ -606,6 +607,7 @@ namespace Glasswright.Bench.Table
             _counterOption = o.Counter;
             _cuttingReducedMotion = o.ReducedMotion;
             _toolsReducedMotion = o.ReducedMotion;
+            _cameraCorner = o.CameraCorner;
             SetLowPower(o.LowPower);
             if (_rig != null) _rig.ReducedMotion = o.ReducedMotion;
             if (_input != null) _input.ToggleHold = o.ToggleHold;
@@ -1382,7 +1384,7 @@ namespace Glasswright.Bench.Table
                 Seed = (uint)_seed, Rotation = _rotation, Flips = _flips, Snap = _snap, Clusters = _clusters,
                 RadialFocus = _radialFocus, ReducedMotion = true, PieceSeed = (uint)_orderSeed,
                 PartialPercent = _partial, DirtyCount = _dirtyPieces, DirtKind = _dirtKind, Reference = _reference,
-                KeptDirt = _keptDirt, Saved = _saved,
+                KeptDirt = _keptDirt, Saved = _saved, CameraCorner = _cameraCorner,
             });
             if (_cloth != null) _cloth.Rubbed -= OnClothRubbed;
             _cloth = new TableCloth(_table);
@@ -2196,7 +2198,8 @@ namespace Glasswright.Bench.Table
                                 pad.leftShoulder.wasPressedThisFrame || pad.rightShoulder.wasPressedThisFrame))
                 _hintsGamepad = true;
             else if (Keyboard.current != null && Keyboard.current.anyKey.wasPressedThisFrame ||
-                     Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4)
+                     Mouse.current != null && Mouse.current.delta.ReadValue().sqrMagnitude > 4 ||
+                     pad == null || !pad.enabled)
                 _hintsGamepad = false;
         }
 

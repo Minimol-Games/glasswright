@@ -105,6 +105,14 @@ namespace Glasswright.Core.Bench.Table
             return zones;
         }
 
+        // HTML: ftq_zonasExtra, inf_dir, inf_esq e sup_dir.
+        private static double4 CornerArea(CameraCorner corner) => corner switch
+        {
+            CameraCorner.BottomLeft => new double4(0, 820, 420, 260),
+            CameraCorner.TopRight => new double4(1500, 0, 420, 260),
+            _ => new double4(1500, 820, 420, 260),
+        };
+
         private const double CameraMinZone = 60; // HTML: _zonasCam, h.w >= 60 && h.h >= 60
 
         // As faixas na tela com o mundo levado por x·zoom + ox, y·zoom + oy.
@@ -125,6 +133,7 @@ namespace Glasswright.Core.Bench.Table
             double4 ToScreen(double4 r) => new double4(r.x * zoom + ox, r.y * zoom + oy, r.z * zoom, r.w * zoom);
             var blocked = new List<double4> { Toolbar, TopRight };
             if (setup.Reserve) blocked.Add(ReserveArea);
+            if (setup.CameraCorner != CameraCorner.None) blocked.Add(CornerArea(setup.CameraCorner));
             if (setup.Saucer) blocked.Add(ToScreen(new double4(j.x - 240, j.y + j.w - 120, 220, 130)));
             if (setup.Objective) blocked.Add(ObjectiveStrip);
             if (setup.ReferenceWindow) blocked.Add(ReferenceArea);
