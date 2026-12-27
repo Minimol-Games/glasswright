@@ -7549,6 +7549,84 @@ MonoBehaviour:
     m_Localized: "<b>Padaria Bunting.</b> P\xE3o doce \xE0s quintas, enquanto durar."
     m_Metadata:
       m_Items: []
+  - m_Id: 8772210390892544
+    m_Localized: "CARTE POSTALE \xB7 POSTKARTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991296
+    m_Localized: "Estrasburgo \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991297
+    m_Localized: "Eu soube das seis janelas, e n\xE3o me espantei nem um pouco. Quando o sol da tarde bater na vitrine, fique um minuto olhando o ch\xE3o da loja: foi por causa daquela mancha de luz que eu virei vitralista. Agora a oficina \xE9 sua."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991298
+    m_Localized: "\u2014 Ada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991299
+    m_Localized: "STRASSBURG\n(ELS.)\nIV \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991300
+    m_Localized: 'Oficina Penrose
+
+      Rua dos Vidreiros
+
+      Merrowby-on-Sea'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991301
+    m_Localized: Guardar o postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991302
+    m_Localized: As seis janelas acesas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991303
+    m_Localized: "A vitrine est\xE1 inteira. L\xE1 fora, a cidade acende."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991304
+    m_Localized: Olhar a cidade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991305
+    m_Localized: "Merrowby-on-Sea \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991306
+    m_Localized: 'Seis janelas acesas. E um azul, na vitrine da oficina.
+
+      A oficina continua aberta.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991307
+    m_Localized: Segure {0} para pular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991308
+    m_Localized: Obrigado por jogar a demo do Glasswright.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991309
+    m_Localized: No jogo completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991310
+    m_Localized: "30 vitrais, do simples \xE0 ros\xE1cea da catedral\n8 casas da cidade para visitar e iluminar\nEncomendas de outras cidades, pelo correio\nAt\xE9 1.000 pe\xE7as e novos cortes\nA loja, o gramofone cheio e a oficina para decorar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991311
+    m_Localized: Continuar no modo livre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991312
+    m_Localized: "Voltar \xE0 oficina"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -7549,6 +7549,86 @@ MonoBehaviour:
     m_Localized: "<b>Bunting\u2019s Bakery.</b> Sweet buns on Thursdays, while they last."
     m_Metadata:
       m_Items: []
+  - m_Id: 8772210390892544
+    m_Localized: "CARTE POSTALE \xB7 POSTKARTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991296
+    m_Localized: "Strasbourg \xB7 April 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991297
+    m_Localized: "I heard about the six windows, and I wasn\u2019t surprised in the least. When the afternoon sun hits the shop window, spend a minute looking at the shop floor: that patch of light is why I became a glasswright. Now the workshop is yours."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991298
+    m_Localized: "\u2014 Ada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991299
+    m_Localized: "STRASSBURG\n(ELS.)\nIV \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991300
+    m_Localized: "Penrose Workshop\nGlaziers\u2019 Row\nMerrowby-on-Sea"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991301
+    m_Localized: Keep the postcard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991302
+    m_Localized: The six windows alight
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991303
+    m_Localized: The shop window is whole. Outside, the town lights up.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991304
+    m_Localized: Look at the town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991305
+    m_Localized: "Merrowby-on-Sea \xB7 April 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991306
+    m_Localized: "Six windows alight. And a blue, in the workshop\u2019s shop window.\nThe workshop stays open."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991307
+    m_Localized: Hold {0} to skip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991308
+    m_Localized: Thank you for playing the demo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991309
+    m_Localized: In the full game
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991310
+    m_Localized: '30 windows, from simple ones to the cathedral rose
+
+      8 town houses to visit and light up
+
+      Commissions from other towns, by post
+
+      Up to 1,000 pieces and new cuts
+
+      The shop, a full record player and a workshop to decorate'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991311
+    m_Localized: Keep playing in free mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991312
+    m_Localized: Back to the workshop
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

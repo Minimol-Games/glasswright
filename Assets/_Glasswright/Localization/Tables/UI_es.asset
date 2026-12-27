@@ -7545,6 +7545,84 @@ MonoBehaviour:
     m_Localized: "<b>Panader\xEDa Bunting.</b> Bollos dulces los jueves, mientras duren."
     m_Metadata:
       m_Items: []
+  - m_Id: 8772210390892544
+    m_Localized: "CARTE POSTALE \xB7 POSTKARTE"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991296
+    m_Localized: "Estrasburgo \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991297
+    m_Localized: "Supe de las seis ventanas, y no me sorprend\xED ni un poco. Cuando el sol de la tarde d\xE9 en el escaparate, qu\xE9date un minuto mirando el suelo de la tienda: por esa mancha de luz me hice vitralista. Ahora el taller es tuyo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991298
+    m_Localized: "\u2014 Ada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991299
+    m_Localized: "STRASSBURG\n(ELS.)\nIV \xB7 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991300
+    m_Localized: 'Taller Penrose
+
+      Calle de los Vidrieros
+
+      Merrowby-on-Sea'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991301
+    m_Localized: Guardar la postal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991302
+    m_Localized: Las seis ventanas encendidas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991303
+    m_Localized: "El escaparate est\xE1 entero. Afuera, el pueblo se enciende."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991304
+    m_Localized: Mirar el pueblo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991305
+    m_Localized: "Merrowby-on-Sea \xB7 abril de 1907"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991306
+    m_Localized: 'Seis ventanas encendidas. Y un azul, en el escaparate del taller.
+
+      El taller sigue abierto.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991307
+    m_Localized: "Mant\xE9n {0} para saltar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991308
+    m_Localized: Gracias por jugar la demo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991309
+    m_Localized: En el juego completo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991310
+    m_Localized: "30 ventanas, de las sencillas al roset\xF3n de la catedral\n8 casas del pueblo para visitar e iluminar\nEncargos de otros pueblos, por correo\nHasta 1.000 piezas y cortes nuevos\nLa tienda, un gram\xF3fono completo y un taller para decorar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991311
+    m_Localized: Seguir jugando en modo libre
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991312
+    m_Localized: Volver al taller
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
