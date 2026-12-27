@@ -5,6 +5,7 @@ using Glasswright.Core.Economy;
 using Glasswright.Core.Flow;
 using Glasswright.Core.Glass;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Core.Windows;
 using Glasswright.Framework.Content;
@@ -1138,7 +1139,7 @@ namespace Glasswright.App.House
             if (hint == MailDeskHint.None || i >= _mailHints.Length || _mailHints[i] == null || _mailHints[i].IsEmpty) return "";
             if (hint == MailDeskHint.RecordPullTheString) return Text(_mailHints[i]) + Text(_mailHintRecordSuffix);
             if (hint == MailDeskHint.ThanksToTheWall || hint == MailDeskHint.PostcardToTheNotebook)
-                return Format(_mailHints[i], Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard));
+                return Format(_mailHints[i], GlyphA());
             return Text(_mailHints[i]);
         }
 
@@ -1474,8 +1475,12 @@ namespace Glasswright.App.House
             _dayCard.Show(date.Day.ToString(), LongDate(State.Day), DayCardLine(before), DayCardTapText(), OnDayCardClosed);
         }
 
+        // HTML: He("A"), o botão A pelo último dispositivo, com o nome dele no controle em uso (A08).
+        private string GlyphA() =>
+            Reading.LastVia == InputVia.Gamepad ? PadButtons.Name(Text(_glyphAPad)) : Text(_glyphAKeyboard);
+
         private string DayCardTapText() =>
-            Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard) + " " + Text(_dayCardTap) + " \u25BE";
+            GlyphA() + " " + Text(_dayCardTap) + " \u25BE";
 
         private void OnDayCardClosed()
         {
@@ -1797,7 +1802,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord, Locale locale) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord, Locale locale, PadFamily family) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1817,7 +1822,7 @@ namespace Glasswright.App.House
             var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept || cargo,
-                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale);
+                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale, PadButtons.Family);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;

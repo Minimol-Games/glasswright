@@ -147,7 +147,7 @@ namespace Glasswright.App.House
             ? null
             : _stainedGlassCatalog.Get(_content.OrderStainedGlass(State.CurrentOrder).ToUpperInvariant()).Silhouette;
 
-        private string MeasureKeepGlyph() => Text(Reading.LastVia == InputVia.Gamepad ? _glyphAPad : _glyphAKeyboard);
+        private string MeasureKeepGlyph() => GlyphA();
 
         // HTML: GWres. A leitura justa entra direto a tinta; a boa e a aceita passam pelo lápis.
         private void WriteOnMeasureCard(DimensionKind kind, MeasureResult r)

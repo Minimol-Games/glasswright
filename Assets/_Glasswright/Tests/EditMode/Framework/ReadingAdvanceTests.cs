@@ -27,6 +27,18 @@ namespace Glasswright.Framework.Tests
             new ReadingText { Kind = ReadingKind.Dialogue, Typewriter = tw, OnAdvance = () => log.Add("avançou") };
 
         [Test]
+        public void Use_AnotherDevice_ChangesOnlyTheGlyphs()
+        {
+            var reading = new ReadingAdvance();
+            var hint = reading.Hint;
+            reading.Use(InputVia.Gamepad);
+            Assert.AreEqual(InputVia.Gamepad, reading.LastVia);
+            Assert.AreEqual(hint, reading.Hint, "a dica do texto espera o A (GWLE)");
+            reading.PointerDown(InputVia.Mouse, 1);
+            Assert.AreEqual(InputVia.Mouse, reading.LastVia);
+        }
+
+        [Test]
         public void Click_DuringTyping_CompletesThenTheNextClickAdvances()
         {
             var r = new ReadingAdvance();

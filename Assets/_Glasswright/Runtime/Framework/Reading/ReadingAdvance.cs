@@ -35,12 +35,19 @@ namespace Glasswright.Framework.Reading
         private double _lastKeyDown = double.NegativeInfinity;
         private double? _queueAt;
         private InputVia _via = InputVia.Mouse;
+        private InputVia _device = InputVia.Mouse;
 
         /// <summary>O texto aberto, ou null.</summary>
         public ReadingText Active { get; private set; }
 
         /// <summary>O último dispositivo usado (para os glifos: Enter no teclado e no mouse, A no gamepad).</summary>
-        public InputVia LastVia => _via;
+        public InputVia LastVia => _device;
+
+        /// <summary>
+        /// O jogador usou outro dispositivo, em qualquer tecla ou botão: só os glifos mudam (HTML: GWGLIF.set); a dica do
+        /// texto espera a tecla ou o clique dele (GWLE).
+        /// </summary>
+        public void Use(InputVia via) => _device = via;
 
         /// <summary>A dica "… para continuar" está à vista.</summary>
         public bool HintVisible { get; private set; }
@@ -89,7 +96,7 @@ namespace Glasswright.Framework.Reading
         /// <summary>Aperto do mouse ou toque, antes de a cena ver o evento.</summary>
         public void PointerDown(InputVia via, double now)
         {
-            _via = via;
+            _via = _device = via;
             _lastPointerDown = now;
             PointerDownSwallowed = Active != null && Active.Modal;
         }
@@ -116,7 +123,7 @@ namespace Glasswright.Framework.Reading
         /// </summary>
         public bool Key(InputVia via, double now, bool repeat)
         {
-            _via = via;
+            _via = _device = via;
             if (!repeat) _lastKeyDown = now;
             if (Active == null) return false;
             if (Active.Modal)

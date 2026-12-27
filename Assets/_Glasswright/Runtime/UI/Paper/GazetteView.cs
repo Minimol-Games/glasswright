@@ -129,7 +129,7 @@ namespace Glasswright.UI.Paper
         private void ShowKey()
         {
             foreach (var g in _glyphs)
-                if (g.Id == "A") Set("gaz-guardar-tecla", (_pad ? g.Pad : g.Keyboard).GetLocalizedString());
+                if (g.Id == "A") Set("gaz-guardar-tecla", g.Text(_pad));
         }
 
         private void Set(string name, string text) => _screen.Q<Label>(name).text = text ?? "";

@@ -250,7 +250,7 @@ namespace Glasswright.UI.Paper
             foreach (var g in _glyphs)
             {
                 if (g.Id != "A") continue;
-                var key = (_pad ? g.Pad : g.Keyboard).GetLocalizedString();
+                var key = g.Text(_pad);
                 Set("fim-postal-guardar-tecla", key);
                 Set("fim-pular-texto", string.Format(_texts.FinaleSkip, key));
             }

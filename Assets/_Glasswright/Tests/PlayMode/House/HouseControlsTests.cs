@@ -7,6 +7,7 @@ using Glasswright.House;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
@@ -61,6 +62,21 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Controls.ClickBack();
             yield return null;
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator Pills_NameTheButtons_AsThePadInHand()
+        {
+            yield return LoadScene();
+            var pad = InputSystem.AddDevice<DualShockGamepad>();
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            Press(pad.dpad.right);
+            yield return null;
+            Release(pad.dpad.right);
+            yield return null;
+            CollectionAssert.Contains(_boot.Controls.PillTexts, "L1 R1 C\u00F4modos");
+            Assert.AreEqual("\u25CB Loja", _boot.Controls.BackText, "HTML: Ji.ps.B");
         }
 
         [UnityTest]
