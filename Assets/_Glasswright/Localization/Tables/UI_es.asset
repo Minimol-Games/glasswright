@@ -7393,6 +7393,158 @@ MonoBehaviour:
     m_Localized: Fragmento libre
     m_Metadata:
       m_Items: []
+  - m_Id: 8763670850863104
+    m_Localized: Gaceta de Merrowby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544768
+    m_Localized: Noticias del pueblo, del puerto y de la marea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544769
+    m_Localized: "EDICI\xD3N EXTRA"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544770
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544771
+    m_Localized: 'Precio: un penique'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544772
+    m_Localized: Nombre en el pueblo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544773
+    m_Localized: "\u201C{0}\u201D, hecho para {1}. Grabado de nuestro dibujante."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544774
+    m_Localized: instalado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544775
+    m_Localized: despachado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544776
+    m_Localized: en la {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544777
+    m_Localized: a {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544778
+    m_Localized: Guardar el recorte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544779
+    m_Localized: "El recorte fue al <b>cuaderno</b>, en la p\xE1gina del oficio."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544780
+    m_Localized: Recortes de la Gaceta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544781
+    m_Localized: Calle de los Vidrieros
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544782
+    m_Localized: El Taller Penrose tiene nueva oficial de vitrales
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544783
+    m_Localized: "Quien asumi\xF3 el banco de Ada Penrose ya no es aprendiz. Con {0}, {1} ayer {2}, el pueblo pasa a llamar <b>oficial de vitrales</b> a la nueva due\xF1a del taller."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544784
+    m_Localized: "\u201CVendo vidrio en l\xE1mina desde hace cuarenta a\xF1os\u201D, dijo el se\xF1or Hale, de la Merrowby Glass Co. \u201CHac\xEDa tiempo que no ve\xEDa salir un corte tan limpio de esa calle.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544785
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544786
+    m_Localized: El pueblo ya tiene su vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544787
+    m_Localized: "Ya nadie dice \u201Cla nueva de Ada\u201D. Despu\xE9s de {0}, {1} ayer {2}, el nombre que corre de puerta en puerta es <b>vitralista de barrio</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544788
+    m_Localized: "\u201CAhora me demoro en cada puerta, porque todo el mundo quiere saber del taller\u201D, se quej\xF3 Pell, el cartero, sin parecer molesto en absoluto."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544789
+    m_Localized: Del puerto a la capilla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544790
+    m_Localized: Todo Merrowby conoce a su vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544791
+    m_Localized: "Ya no es solo la calle de los Vidrieros. Con {0}, {1} ayer {2}, el oficio del Taller Penrose creci\xF3 al tama\xF1o del pueblo: <b>vitralista del pueblo</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544792
+    m_Localized: "\u201CLa luz de la tarde en la capilla cambi\xF3 de color\u201D, cont\xF3 Irene Pascoe. \u201CHay gente que llega m\xE1s temprano solo para verla.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544793
+    m_Localized: Noticia que viaja en vapor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544794
+    m_Localized: La vitralista de Merrowby ya tiene nombre afuera
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516288
+    m_Localized: "Llegan cartas de Brackenford, de Lowhaven, de Porthwenna. Despu\xE9s de {0}, {1} ayer {2}, quien escribe al Taller Penrose le escribe a <b>vitralista de renombre</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516289
+    m_Localized: "\u201CLlevo los cajones a la estaci\xF3n como quien lleva huevos\u201D, dijo el se\xF1or Tobin, el del carro. \u201CNunca lleg\xF3 un vidrio rajado.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516290
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516291
+    m_Localized: Merrowby le da un nombre nuevo a su vitralista
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516292
+    m_Localized: "Despu\xE9s de {0}, {1} ayer {2}, el pueblo empez\xF3 a decir <b>{3}</b> cuando habla del Taller Penrose."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516293
+    m_Localized: "\u201CLo dije desde la primera hornada\u201D, asegura Lucy Bunting, de la panader\xEDa. \u201CQuien le devuelve el color a la cocina de una panader\xEDa llega lejos.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516294
+    m_Localized: <b>Mareas.</b> Pleamar a las 6.12 y a las 18.40. Viento del suroeste, fresco.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516295
+    m_Localized: "<b>Hallazgos.</b> Una pelota de cuero fue vista otra vez en la calle de los Vidrieros. Se conoce al due\xF1o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516296
+    m_Localized: <b>Vapor de las siete.</b> Sale a horario, salvo niebla en la barra.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516297
+    m_Localized: "<b>Panader\xEDa Bunting.</b> Bollos dulces los jueves, mientras duren."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

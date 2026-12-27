@@ -230,6 +230,9 @@ namespace Glasswright.Core.State
         /// <summary>Encomenda que rendeu o título novo (flags.gwT7.tituloEid).</summary>
         public string PendingTitleOrder { get; set; }
 
+        /// <summary>Os recortes da Gazeta no caderno, do mais antigo ao mais novo (flags.gwT7.recortes).</summary>
+        public List<GazetteCutting> GazetteCuttings { get; } = new List<GazetteCutting>();
+
         // ---------- galeria de Bath e estante de pranchas ----------
 
         /// <summary>A prancha da galeria na mesa (de.gal); null se nenhuma.</summary>

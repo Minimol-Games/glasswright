@@ -10,7 +10,7 @@ using UnityEngine;
 
 namespace Glasswright.App.House
 {
-    // E07, B14, B15 · a aba Ofício do caderno (HTML: SCR.cad pgOfi). Os recortes da Gazeta entram com ela (E13).
+    // E07, B14, B15 · a aba Ofício do caderno (HTML: SCR.cad pgOfi).
     public sealed partial class HouseBootstrap
     {
         [Tooltip("O que cada encomenda ensina (Title; HTML: M2[eid].ensina).")]
@@ -42,7 +42,11 @@ namespace Glasswright.App.House
                 page.Ledger.Add(new NotebookLedgerRow(MonthAfterDe.Replace(ShortDate(e.Day), " $1."), LedgerText(e),
                     (e.Amount < 0 ? "\u2212" : "+") + Math.Abs(e.Amount), e.Balance.ToString(), e.Amount < 0));
 
-            if (State.GlassMode != GlassMode.Relax) AddTitle(page);
+            if (State.GlassMode != GlassMode.Relax)
+            {
+                AddTitle(page);
+                AddCuttings(page);
+            }
 
             var done = 0;
             foreach (var id in _content.OrderSequence)

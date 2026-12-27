@@ -32,6 +32,15 @@ namespace Glasswright.UI.Paper
         /// <summary>O título de agora e o próximo.</summary>
         public string TitleLine { get; set; }
 
+        /// <summary>"Recortes da Gazeta", ou null sem nenhum.</summary>
+        public string CuttingsHeading { get; set; }
+
+        /// <summary>A manchete e a data de cada recorte (E13).</summary>
+        public List<KeyValuePair<string, string>> Cuttings { get; } = new List<KeyValuePair<string, string>>();
+
+        /// <summary>O nome do jornal, no alto de cada recorte.</summary>
+        public string GazetteName { get; set; }
+
         public string WindowsHeading { get; set; }
         public string WindowsCount { get; set; }
         public List<NotebookWindowThumb> Windows { get; } = new List<NotebookWindowThumb>();

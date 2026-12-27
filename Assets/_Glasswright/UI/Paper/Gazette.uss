@@ -1,0 +1,237 @@
+/* E13 · a primeira página da Gazeta de Merrowby, em 1600 × 900 (HTML: gw94GzCss). A folha é um pouco mais larga, para a letra
+   ficar legível no Steam Deck; a Georgia do HTML vira Cormorant Garamond. */
+.gw-gazeta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(24, 15, 9);
+}
+
+.gw-gazeta--oculto {
+    display: none;
+}
+
+.gw-gazeta__palco {
+    width: 1600px;
+    height: 900px;
+    align-items: center;
+    justify-content: center;
+}
+
+.gw-gazeta__folha {
+    width: 900px;
+    padding: 20px 34px 18px 34px;
+    background-color: rgb(239, 230, 207);
+    rotate: -1.2deg;
+}
+
+.gw-gazeta__texto {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    flex-shrink: 0;
+    color: rgb(36, 26, 18);
+}
+
+.gw-gazeta__extra {
+    position: absolute;
+    right: 16px;
+    top: -15px;
+    padding: 7px 13px;
+    font-size: 14px;
+    letter-spacing: 3px;
+    rotate: 5deg;
+    color: rgb(246, 233, 207);
+    background-color: rgb(141, 47, 34);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw-gazeta__nome {
+    font-size: 58px;
+    letter-spacing: 2px;
+    -unity-text-align: middle-center;
+    margin: -10px 0 -6px 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-gazeta__lema {
+    font-size: 19px;
+    -unity-text-align: middle-center;
+    padding-bottom: 6px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-gazeta__duplo {
+    height: 4px;
+    border-top-width: 1px;
+    border-bottom-width: 1px;
+    border-color: rgb(36, 26, 18);
+}
+
+.gw-gazeta__dados {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 5px 2px;
+    margin-bottom: 10px;
+    border-bottom-width: 1px;
+    border-color: rgb(36, 26, 18);
+}
+
+.gw-gazeta__dado {
+    font-size: 14px;
+    letter-spacing: 1.2px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-gazeta__ante {
+    font-size: 14px;
+    letter-spacing: 2.6px;
+    -unity-text-align: middle-center;
+    color: rgb(109, 42, 30);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw-gazeta__manchete {
+    font-size: 43px;
+    -unity-text-align: middle-center;
+    margin: -2px 0 0 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-gazeta__fio {
+    height: 14px;
+    width: 530px;
+    align-self: center;
+    margin: 4px 0 10px 0;
+}
+
+.gw-gazeta__colunas {
+    flex-direction: row;
+    align-items: flex-start;
+}
+
+.gw-gazeta__figura {
+    width: 250px;
+    margin-right: 24px;
+    align-items: center;
+}
+
+.gw-gazeta__moldura {
+    padding: 6px;
+    border-width: 1px;
+    border-color: rgb(36, 26, 18);
+    background-color: rgb(246, 239, 220);
+}
+
+.gw-gazeta__gravura {
+    background-size: 100% 100%;
+    filter: grayscale(1) contrast(1.5) sepia(0.35);
+}
+
+.gw-gazeta__trama {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    right: 6px;
+    bottom: 6px;
+}
+
+.gw-gazeta__legenda {
+    margin-top: 6px;
+    font-size: 17px;
+    -unity-text-align: upper-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-gazeta__corpo {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 0;
+}
+
+.gw-gazeta__paragrafo {
+    font-size: 21px;
+    margin-bottom: 8px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-gazeta__fala {
+    font-size: 21px;
+    margin-bottom: 8px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-gazeta__titulo {
+    margin-top: 4px;
+    padding: 7px 10px 5px 10px;
+    border-width: 1px;
+    border-color: rgb(36, 26, 18);
+}
+
+.gw-gazeta__titulo-cab {
+    font-size: 14px;
+    letter-spacing: 1.8px;
+    -unity-text-align: middle-center;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+.gw-gazeta__titulo-nome {
+    font-size: 29px;
+    -unity-text-align: middle-center;
+    color: rgb(109, 42, 30);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-gazeta__notas {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 7px;
+    border-top-width: 1px;
+    border-color: rgb(36, 26, 18);
+}
+
+.gw-gazeta__nota {
+    width: 48.5%;
+    font-size: 17px;
+    margin-bottom: 2px;
+    color: rgba(36, 26, 18, 0.85);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+}
+
+.gw-gazeta__botao {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 54px;
+    margin: 22px 0 0 0;
+    padding: 0 24px;
+    border-width: 1px;
+    border-radius: 27px;
+    border-color: rgb(201, 162, 90);
+    background-color: rgb(246, 233, 207);
+}
+
+.gw-gazeta__botao:hover {
+    background-color: rgb(255, 246, 224);
+}
+
+.gw-gazeta__tecla {
+    margin: 0 12px 0 0;
+    padding: 2px 8px;
+    border-width: 2px;
+    border-radius: 6px;
+    border-color: rgb(36, 26, 18);
+    font-size: 15px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw-gazeta__botao-texto {
+    font-size: 21px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}

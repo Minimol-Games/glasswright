@@ -612,6 +612,10 @@ namespace Glasswright.UI.Paper
                 rosettes.Add(rosette);
             }
             Set("cad-ofi-nome", t.TitleLine);
+            Set("cad-ofi-recortes-cab", Upper(t.CuttingsHeading));
+            var cuttings = _screen.Q("cad-ofi-recortes");
+            cuttings.Clear();
+            for (var i = 0; i < t.Cuttings.Count; i++) cuttings.Add(Cutting(t.GazetteName, t.Cuttings[i], i));
 
             Set("cad-ofi-janelas-cab", t.WindowsHeading);
             Set("cad-ofi-janelas-conta", Upper(t.WindowsCount));
@@ -627,6 +631,18 @@ namespace Glasswright.UI.Paper
                 lessons.Add(NewLabel(lesson.Key, "gw-cad__licao-titulo"));
                 lessons.Add(NewLabel(lesson.Value, "gw-cad__licao"));
             }
+        }
+
+        // HTML: GW94.recortesHtml, GWf 182c9213.
+        private static VisualElement Cutting(string gazette, KeyValuePair<string, string> cutting, int index)
+        {
+            var paper = new VisualElement { pickingMode = PickingMode.Ignore };
+            paper.AddToClassList("gw-cad__recorte");
+            paper.AddToClassList(index % 2 == 1 ? "gw-cad__recorte--direita" : "gw-cad__recorte--esquerda");
+            paper.Add(NewLabel(Upper(gazette), "gw-cad__recorte-jornal"));
+            paper.Add(NewLabel(cutting.Key, "gw-cad__recorte-manchete"));
+            paper.Add(NewLabel(cutting.Value, "gw-cad__recorte-data"));
+            return paper;
         }
 
         private static VisualElement LedgerLine(string day, string reason, string amount, string balance, string kind)

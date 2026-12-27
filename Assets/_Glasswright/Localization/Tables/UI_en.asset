@@ -7397,6 +7397,158 @@ MonoBehaviour:
     m_Localized: Free shard
     m_Metadata:
       m_Items: []
+  - m_Id: 8763670850863104
+    m_Localized: Merrowby Gazette
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544768
+    m_Localized: News of the town, the harbour and the tide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544769
+    m_Localized: SPECIAL EDITION
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544770
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544771
+    m_Localized: 'Price: one penny'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544772
+    m_Localized: Name in town
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544773
+    m_Localized: "\u201C{0}\u201D, made for {1}. Engraving by our draughtsman."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544774
+    m_Localized: fitted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544775
+    m_Localized: sent
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544776
+    m_Localized: at {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544777
+    m_Localized: to {0}
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544778
+    m_Localized: Keep the cutting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544779
+    m_Localized: The cutting went into the <b>notebook</b>, on the trade page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544780
+    m_Localized: Gazette cuttings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544781
+    m_Localized: "Glaziers\u2019 Row"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544782
+    m_Localized: The Penrose Workshop has a new glazier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544783
+    m_Localized: "Whoever took over Ada Penrose\u2019s bench is an apprentice no longer. With {0}, {1} yesterday {2}, the town now calls the workshop\u2019s new owner a <b>glazier</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544784
+    m_Localized: "\u201CI\u2019ve sold sheet glass for forty years,\u201D said Mr Hale, of the Merrowby Glass Co. \u201CIt\u2019s been a long while since I saw such a clean cut come out of that street.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544785
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544786
+    m_Localized: The town has its glasswright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544787
+    m_Localized: "Nobody says \u201CAda\u2019s new one\u201D any more. After {0}, {1} yesterday {2}, the name going from door to door is <b>neighbourhood glasswright</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544788
+    m_Localized: "\u201CNow I linger at every door, because everyone wants to hear about the workshop,\u201D complained Pell the postman, without looking the least bit put out."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544789
+    m_Localized: From the harbour to the chapel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544790
+    m_Localized: All Merrowby knows its glasswright
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544791
+    m_Localized: "It isn\u2019t just Glaziers\u2019 Row any more. With {0}, {1} yesterday {2}, the Penrose Workshop\u2019s trade has grown to the size of the town: <b>town glasswright</b>."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544792
+    m_Localized: "\u201CThe afternoon light in the chapel has changed colour,\u201D said Irene Pascoe. \u201CPeople are arriving early just to see it.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544793
+    m_Localized: News that travels by steamer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671232544794
+    m_Localized: "Merrowby\u2019s glasswright makes a name abroad"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516288
+    m_Localized: Letters arrive from Brackenford, from Lowhaven, from Porthwenna. After {0}, {1} yesterday {2}, whoever writes to the Penrose Workshop writes to a <b>glasswright of renown</b>.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516289
+    m_Localized: "\u201CI take the crates to the station like a man carrying eggs,\u201D said Mr Tobin, of the cart. \u201CNot one glass has ever arrived cracked.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516290
+    m_Localized: Merrowby-on-Sea
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516291
+    m_Localized: Merrowby gives its glasswright a new name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516292
+    m_Localized: After {0}, {1} yesterday {2}, the town has taken to saying <b>{3}</b> when it speaks of the Penrose Workshop.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516293
+    m_Localized: "\u201CI said so from the first batch,\u201D Lucy Bunting, of the bakery, assures us. \u201CWhoever brings colour back to a bakery kitchen will go far.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516294
+    m_Localized: <b>Tides.</b> High water at 6.12 and 18.40. South-westerly wind, fresh.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516295
+    m_Localized: "<b>Found.</b> A leather ball was seen again on Glaziers\u2019 Row. The owner is known."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516296
+    m_Localized: "<b>The seven o\u2019clock steamer.</b> Leaves on time, barring fog on the bar."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8763671253516297
+    m_Localized: "<b>Bunting\u2019s Bakery.</b> Sweet buns on Thursdays, while they last."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

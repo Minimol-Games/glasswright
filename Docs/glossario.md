@@ -158,6 +158,8 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Ferramentas da Ada / estojo / lição da bancada | `ToolShelf`, `ToolShelfView` / `Kit` / `Lessons` | `SCR.ferr` / `kit` / `cartVistos`, `rever` | E05: o que está na prateleira, em uso ou guardado; a lição reabre o cartão já visto (E08) |
 | Estante de pranchas (a tela) / em que pé está | `BoardShelf`, `BoardShelfView` / `BoardShelfPlace` | `SCR.pran` / `estadoEnc`, `estadoGal` | E06: a encomenda, as da galeria e a vaga da nova; a lista guardada é o `BoardRack` |
 | Pasta da galeria / corte fechado | `GalleryFolder`, `GalleryFolderView` / `FolderCutLock` | T07, `NV.pastaVestir` / `NV.pastaCortes` | E09: escolhe o desenho, o corte e o tamanho da próxima prancha |
+| Gazeta de Merrowby / recorte | `GazetteFlow`, `GazetteIssue`, `GazetteView` / `GazetteCutting` | `GW94.gazeta` / `recortes` | E13: a notícia do título novo e o pedaço dela no caderno |
+| Cena que toma a tela | `InputLayer.Takeover` | `NV.cine`, `GW94.lock` | A13 |
 | Catálogo de discos / cupom / canhoto | `RecordCatalogue`, `RecordCatalogueView` / `Coupon` / `CouponReceipt` | `SCR.discos` / `cupom` / `env` | E04: até três discos por cupom; o vale postal sai da lata na hora |
 | Disco pedido | `RecordOrder` | `discos.ped` | chega pela agenda em 2 dias |
 | Bilhete da Ada (no caderno) | `Notes` | `bil` | |
