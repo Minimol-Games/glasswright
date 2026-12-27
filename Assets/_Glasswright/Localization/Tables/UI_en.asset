@@ -8713,6 +8713,42 @@ MonoBehaviour:
     m_Localized: Huge
     m_Metadata:
       m_Items: []
+  - m_Id: 8885888545095680
+    m_Localized: Text size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542592
+    m_Localized: 'Makes all text in the game bigger: menus, captions, letters and notebook.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542593
+    m_Localized: 'Makes all text in the game bigger: menus, captions, letters and notebook.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542594
+    m_Localized: 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542595
+    m_Localized: 125%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542596
+    m_Localized: 150%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542597
+    m_Localized: 175%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542598
+    m_Localized: 200%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542599
+    m_Localized: 'Default: 100%. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

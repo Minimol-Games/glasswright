@@ -204,7 +204,8 @@ namespace Glasswright.UI.House
                 label.AddToClassList("gw-carta-paragrafo");
                 _body.Add(label);
             }
-            Apply(BodyStart);
+            // HTML: drawLetter, 36 × min(1,5; ts), e o laço reduz até caber.
+            Apply(Mathf.FloorToInt(BodyStart * Mathf.Min(1.5f, LegibilityDocuments.Current.TextPercent / 100f) + 0.5f));
         }
 
         private void Apply(int size)

@@ -1,0 +1,49 @@
+using System.IO;
+using Glasswright.Editor.UI;
+using NUnit.Framework;
+
+namespace Glasswright.Editor.Tests
+{
+    /// <summary>H · as folhas do tamanho do texto acompanham as folhas das telas.</summary>
+    public sealed class TextSizeSheetsTests
+    {
+        [TestCase(125)]
+        [TestCase(150)]
+        [TestCase(175)]
+        [TestCase(200)]
+        public void Sheet_OnDisk_MatchesTheScreens(int percent) => Assert.AreEqual(
+            TextSizeSheets.Build(percent), File.ReadAllText(TextSizeSheets.PathOf(percent)).Replace("\r\n", "\n"),
+            "rode Glasswright/UI/Generate Text Size Sheets");
+
+        [Test]
+        public void Build_HouseCaption_GrowsLetterAndBox()
+        {
+            var sheet = TextSizeSheets.Build(150);
+            StringAssert.Contains(".gw-texto .gw-caption__text {\n    font-size: 45px;", sheet);
+            StringAssert.Contains(".gw-texto .gw-caption {\n    width: 1350px;", sheet);
+        }
+
+        [Test]
+        public void Build_Bench_GrowsOnlyTheLetter()
+        {
+            var sheet = TextSizeSheets.Build(200);
+            StringAssert.Contains(".gw-texto .gw-op__", sheet);
+            StringAssert.DoesNotContain("gw-figure", sheet);
+        }
+
+        [Test]
+        public void Build_SolderClasses_StayInsideTheSolderScreen()
+        {
+            var sheet = TextSizeSheets.Build(125);
+            StringAssert.Contains(".gw-texto .gw-solda .gw-dicas Label", sheet);
+            StringAssert.DoesNotContain(".gw-texto .gw-dicas Label", sheet);
+        }
+
+        [Test]
+        public void Build_WhatDoesNotFit_StopsAtItsCap()
+        {
+            StringAssert.Contains(".gw-texto .gw-balloon__text {\n    font-size: 42px;", TextSizeSheets.Build(200), "28 px × 1,5");
+            StringAssert.Contains(".gw-texto .gw-balloon__text {\n    font-size: 35px;", TextSizeSheets.Build(125));
+        }
+    }
+}

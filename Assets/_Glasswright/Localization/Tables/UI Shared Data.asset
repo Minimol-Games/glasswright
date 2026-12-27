@@ -8671,6 +8671,42 @@ MonoBehaviour:
     m_Key: options.acesso.cursor.enorme
     m_Metadata:
       m_Items: []
+  - m_Id: 8885888545095680
+    m_Key: options.acesso.texto.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542592
+    m_Key: options.acesso.texto.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542593
+    m_Key: options.acesso.texto.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542594
+    m_Key: options.acesso.texto.100
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542595
+    m_Key: options.acesso.texto.125
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542596
+    m_Key: options.acesso.texto.150
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542597
+    m_Key: options.acesso.texto.175
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542598
+    m_Key: options.acesso.texto.200
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542599
+    m_Key: options.acesso.texto.default
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -164,6 +164,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Fim da demo / cena final / obrigado | `EndingFlow`, `EndingView` / `Finale` / `Thanks` | `NV.checkEnd` / `NV.cenaFinal` / D01 | B18, E13 |
 | Figura do personagem (corpo inteiro) | `CharacterStageView`, `CharacterArt`, `FigurePlacement` | `GWFIG`, `H.fig` | F01, F02; não confundir com `Figure`, a peça figurativa |
 | Opções de leitura (letra de forma, espaço, fundo) | `TextLegibility`: `PrintLettering`, `WideSpacing`, `SolidBackground` | `gw102-forma`, `gw102-amplo`, `gw102-opaco` | H |
+| Tamanho do texto | `TextLegibility.TextPercent`; folhas geradas por `TextSizeSheets` | `acesso.texto`, `--ts` | H |
 | Correção de cor (daltonismo) e brilho | `ScreenCorrection` | `GW102_CB`, `gw102_aplica` | H |
 | Luz do vitral aos pés do cliente | `WindowLight`, `SetFloorLight` | `GWBinst.cor`, `tinge` | F01 |
 | Expressão | `CharacterExpression` | `ex` | neutra, sorriso, preocupada, surpresa |

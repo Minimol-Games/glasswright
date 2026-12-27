@@ -15,8 +15,11 @@ namespace Glasswright.Framework.Legibility
         public const string WideClass = "gw-amplo";
         public const string WideBenchClass = "gw-amplo--mesa";
         public const string SolidClass = "gw-opaco";
+        public const string TextClass = "gw-texto";
 
         private static readonly List<UIDocument> Papers = new List<UIDocument>();
+
+        private static readonly List<StyleSheet> TextSheets = new List<StyleSheet>();
 
         private static StyleSheet _sheet;
 
@@ -32,21 +35,37 @@ namespace Glasswright.Framework.Legibility
         public static void Unregister(UIDocument paper) => Papers.Remove(paper);
 
         /// <param name="sheet">A folha das classes (Legibility.uss), que só fica na raiz com alguma opção ligada.</param>
+        /// <param name="textSheet">A folha do tamanho do texto (TextSize_*.uss); nula no tamanho normal.</param>
         /// <param name="legibility">As opções de leitura.</param>
         /// <param name="panels">Um documento de cada painel de tela.</param>
         /// <param name="benchOpen">Na bancada o espaço vale para todo o texto; na casa, só para os textos longos.</param>
-        public static void Apply(StyleSheet sheet, TextLegibility legibility, IReadOnlyList<UIDocument> panels, bool benchOpen)
+        public static void Apply(StyleSheet sheet, StyleSheet textSheet, TextLegibility legibility,
+            IReadOnlyList<UIDocument> panels, bool benchOpen)
         {
             _sheet = sheet;
+            if (textSheet != null && !TextSheets.Contains(textSheet)) TextSheets.Add(textSheet);
             Current = legibility;
             for (var i = 0; i < panels.Count; i++)
             {
                 var tree = panels[i] != null ? panels[i].rootVisualElement?.panel?.visualTree : null;
                 if (tree == null) continue;
-                for (var j = 0; j < tree.childCount; j++) Mark(tree[j], legibility, benchOpen);
+                for (var j = 0; j < tree.childCount; j++)
+                {
+                    Mark(tree[j], legibility, benchOpen);
+                    MarkText(tree[j], textSheet);
+                }
             }
             foreach (var paper in Papers)
                 if (paper != null) Mark(paper.rootVisualElement, legibility, false);
+        }
+
+        // Os papéis em textura ficam de fora: no HTML são canvas, e só o corpo da carta cresce (LetterPaperView).
+        private static void MarkText(VisualElement root, StyleSheet textSheet)
+        {
+            foreach (var sheet in TextSheets)
+                if (sheet != textSheet && root.styleSheets.Contains(sheet)) root.styleSheets.Remove(sheet);
+            if (textSheet != null && !root.styleSheets.Contains(textSheet)) root.styleSheets.Add(textSheet);
+            root.EnableInClassList(TextClass, textSheet != null);
         }
 
         private static void Mark(VisualElement root, TextLegibility legibility, bool benchOpen)

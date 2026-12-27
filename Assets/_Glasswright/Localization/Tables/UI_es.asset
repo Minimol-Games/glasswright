@@ -8699,6 +8699,42 @@ MonoBehaviour:
     m_Localized: Enorme
     m_Metadata:
       m_Items: []
+  - m_Id: 8885888545095680
+    m_Localized: "Tama\xF1o del texto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542592
+    m_Localized: "Agranda todo el texto del juego: men\xFAs, subt\xEDtulos, cartas y cuaderno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542593
+    m_Localized: "Agranda todo el texto del juego: men\xFAs, subt\xEDtulos, cartas y cuaderno."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542594
+    m_Localized: 100%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542595
+    m_Localized: 125%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542596
+    m_Localized: 150%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542597
+    m_Localized: 175%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542598
+    m_Localized: 200%
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8885890130542599
+    m_Localized: "Por defecto: 100%. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

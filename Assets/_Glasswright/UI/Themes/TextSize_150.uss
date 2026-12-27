@@ -1,0 +1,863 @@
+/* H · tamanho do texto 150%. Gerado por Glasswright/UI/Generate Text Size Sheets: não editar à mão. */
+
+.gw-texto .gw-banner {
+    padding: 21px 0;
+}
+
+.gw-texto .gw-banner__titulo {
+    margin: 0 0 6px 0;
+    font-size: 60px;
+    letter-spacing: 1.8px;
+}
+
+.gw-texto .gw-banner__recibo {
+    max-width: 1140px;
+    margin: 4.5px 0 16.5px 0;
+    padding: 13.5px 21px;
+    border-radius: 3px;
+    font-size: 39px;
+}
+
+.gw-texto .gw-banner__valor {
+    margin-bottom: 12px;
+}
+
+.gw-texto .gw-banner__moeda {
+    width: 28.5px;
+    height: 28.5px;
+    margin-right: 9px;
+}
+
+.gw-texto .gw-banner__total {
+    max-width: 1350px;
+    font-size: 28.5px;
+}
+
+.gw-texto .gw-banner__botao {
+    min-height: 61.5px;
+    padding: 7.5px 28.5px;
+    font-size: 27px;
+    border-radius: 9px;
+}
+
+.gw-texto .gw-banner--lado {
+    width: 456px;
+    padding: 27px 24px 28.5px 24px;
+    border-radius: 15px;
+}
+
+.gw-texto .gw-banner--lado .gw-banner__titulo {
+    font-size: 40.5px;
+}
+
+.gw-texto .gw-banner--lado .gw-banner__total {
+    max-width: 402px;
+    font-size: 27px;
+}
+
+.gw-texto .gw-levantar {
+    padding: 11.3px 25px;
+    border-radius: 50px;
+    font-size: 25px;
+    letter-spacing: 0.5px;
+}
+
+.gw-texto .gw-hud {
+    padding-bottom: 72px;
+}
+
+.gw-texto .gw-screen-hint {
+    font-size: 27px;
+    border-radius: 30px;
+    padding: 12px 28.5px;
+    max-width: 1440px;
+}
+
+.gw-texto .gw-seal {
+    padding: 4.5px 19.5px;
+    border-radius: 9px;
+    font-size: 39px;
+    letter-spacing: 4.5px;
+}
+
+.gw-texto .gw-verb {
+    font-size: 33px;
+    border-radius: 27px;
+    padding: 6px 27px;
+    margin-bottom: 24px;
+}
+
+.gw-texto .gw-caption {
+    width: 1350px;
+    padding: 30px 42px;
+    border-radius: 9px;
+}
+
+.gw-texto .gw-caption__text {
+    font-size: 45px;
+}
+
+.gw-texto .gw-caption__hint {
+    font-size: 22.5px;
+    margin-top: 12px;
+    border-radius: 21px;
+    padding: 6px 21px;
+}
+
+.gw-texto .gw-conf__caixa {
+    max-width: 900px;
+    padding: 42px 48px 36px 48px;
+    border-radius: 6px;
+}
+
+.gw-texto .gw-conf__texto {
+    margin: 0 0 30px 0;
+    font-size: 36px;
+}
+
+.gw-texto .gw-conf__botao {
+    min-height: 66px;
+    margin: 0 0 0 21px;
+    padding: 9px 27px;
+    border-radius: 9px;
+    font-size: 27px;
+}
+
+.gw-texto .gw-dia__folha {
+    width: 225px;
+    height: 255px;
+    margin-bottom: 27px;
+    border-radius: 4.5px;
+}
+
+.gw-texto .gw-dia__faixa {
+    height: 51px;
+}
+
+.gw-texto .gw-dia__numero {
+    font-size: 135px;
+}
+
+.gw-texto .gw-dia__data {
+    margin-top: 16.5px;
+    font-size: 37.5px;
+    letter-spacing: 2.3px;
+}
+
+.gw-texto .gw-dia__linha {
+    max-width: 960px;
+    margin-top: 24px;
+    font-size: 33px;
+}
+
+.gw-texto .gw-dia__toque {
+    font-size: 27px;
+}
+
+.gw-texto .gw-pill,
+.gw-texto .gw-back {
+    border-radius: 27px;
+    font-size: 27px;
+    padding: 10.5px 25.5px;
+    margin-left: 15px;
+}
+
+.gw-texto .gw-pill__text {
+    margin: 0 0 0 6px;
+}
+
+.gw-texto .gw-key {
+    min-width: 39px;
+    height: 36px;
+    padding: 0 10.5px;
+    margin: 0 4.5px;
+    border-radius: 7.5px;
+    font-size: 19.5px;
+}
+
+.gw-texto .gw-key--pad {
+    min-width: 36px;
+    border-radius: 18px;
+}
+
+.gw-texto .gw-key--wide {
+    padding: 0 9px;
+}
+
+.gw-texto .gw-back {
+    padding: 10.5px 25.5px 10.5px 16.5px;
+}
+
+.gw-texto .gw-back__icon {
+    width: 34.5px;
+    height: 40.5px;
+    margin-right: 9px;
+}
+
+.gw-texto .gw-back__text {
+    margin: 0 0 0 6px;
+}
+
+.gw-texto .gw-nail__head {
+    width: 15px;
+    height: 15px;
+    margin-right: 18px;
+}
+
+.gw-texto .gw-nail__tag {
+    margin-top: 6px;
+    padding: 4.5px 21px 4.5px 33px;
+}
+
+.gw-texto .gw-nail__text {
+    font-size: 30px;
+}
+
+.gw-texto .gw-status__pill {
+    min-height: 70.5px;
+    padding: 9px 28.5px;
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-status__coins {
+    border-top-left-radius: 34.5px;
+    border-bottom-left-radius: 34.5px;
+    padding-right: 15px;
+}
+
+.gw-texto .gw-status__coin {
+    width: 27px;
+    height: 27px;
+    margin-right: 12px;
+}
+
+.gw-texto .gw-status__count {
+    font-size: 40.5px;
+}
+
+.gw-texto .gw-status__unit {
+    margin: 0 0 0 7.5px;
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-status__date {
+    border-top-right-radius: 34.5px;
+    border-bottom-right-radius: 34.5px;
+    padding-left: 6px;
+}
+
+.gw-texto .gw-status__dot {
+    margin: 0 16.5px 0 0;
+}
+
+.gw-texto .gw-status__fold {
+    width: 13.5px;
+    height: 13.5px;
+}
+
+.gw-texto .gw-status__pause {
+    margin-left: 13.5px;
+    border-radius: 34.5px;
+}
+
+.gw-texto .gw-status__pause-icon {
+    width: 36px;
+    height: 36px;
+    margin-right: 9px;
+}
+
+.gw-texto .gw-pausa__caixa {
+    min-width: 705px;
+    padding: 46.5px 58.5px 40.5px 58.5px;
+    border-radius: 6px;
+}
+
+.gw-texto .gw-pausa__titulo {
+    margin: 0 0 4.5px 0;
+    font-size: 61.5px;
+}
+
+.gw-texto .gw-pausa__meta {
+    margin-bottom: 30px;
+}
+
+.gw-texto .gw-pausa__moeda {
+    width: 25.5px;
+    height: 25.5px;
+    margin-right: 9px;
+}
+
+.gw-texto .gw-pausa__meta-texto {
+    font-size: 30px;
+}
+
+.gw-texto .gw-pausa__botao {
+    margin: 10.5px 0;
+    padding: 13.5px 25.5px;
+    min-height: 76.5px;
+    border-radius: 9px;
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-pausa__seguro {
+    margin: 25.5px 0 0 0;
+    font-size: 28.5px;
+}
+
+.gw-texto .gw-pausa__ajuda {
+    max-width: 840px;
+    margin: 18px 0 0 0;
+    font-size: 28.5px;
+}
+
+.gw-texto .gw-pausa__conf {
+    margin-top: 15px;
+    padding: 19.5px 24px;
+    border-radius: 15px;
+}
+
+.gw-texto .gw-pausa__conf-texto {
+    margin: 0 0 12px 0;
+    max-width: 720px;
+    font-size: 30px;
+}
+
+.gw-texto .gw-balloon {
+    min-width: 412.5px;
+    max-width: 825px;
+    padding: 18px 31.5px 16.5px 31.5px;
+    border-radius: 27px;
+}
+
+.gw-texto .gw-balloon__name {
+    font-size: 21px;
+    letter-spacing: 1.5px;
+    margin: 0 0 6px 0;
+}
+
+.gw-texto .gw-balloon__text {
+    font-size: 42px;
+}
+
+.gw-texto .gw-balloon__hint {
+    font-size: 22.5px;
+    margin: 12px 0 0 0;
+    border-radius: 21px;
+    padding: 6px 21px;
+}
+
+.gw-texto .t06-fim__titulo {
+    font-size: 78px;
+}
+
+.gw-texto .t06-fim__p {
+    font-size: 30px;
+}
+
+.gw-texto .t06-fim-tempo__texto {
+    font-size: 33px;
+}
+
+.gw-texto .sem-ajuda {
+    font-size: 27px;
+}
+
+.gw-texto .t06-recorde__texto {
+    font-size: 30px;
+}
+
+.gw-texto .t06-fim__btn {
+    font-size: 36px;
+}
+
+.gw-texto .gw-girar-pilula {
+    font-size: 30px;
+}
+
+.gw-texto .gw-dicas {
+    font-size: 23.8px;
+}
+
+.gw-texto .gw-dicas__kbd {
+    font-size: 21.3px;
+}
+
+.gw-texto .gw-dicas__glifo {
+    font-size: 18.8px;
+}
+
+.gw-texto .aviso {
+    font-size: 30px;
+}
+
+.gw-texto .t06-fases__f {
+    font-size: 26.3px;
+}
+
+.gw-texto .t06-fases__sep {
+    font-size: 26.3px;
+}
+
+.gw-texto .t06-band {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__titulo {
+    font-size: 22.5px;
+    letter-spacing: 2.5px;
+}
+
+.gw-texto .t06-trilho__total {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__vazio {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__nome {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__n {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__btn {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__dica {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__mini {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__cab-nome {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__renomear > .unity-base-text-field__input {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__info-texto {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-trilho__seta {
+    font-size: 17.5px;
+}
+
+.gw-texto .t06-trilho__pag {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-menu-monte__nome {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-menu-monte__item {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-fantasma-monte__nome {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-tap {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-menu-monte__sub {
+    font-size: 20px;
+}
+
+.gw-texto .t06-sugestoes__titulo {
+    font-size: 30px;
+}
+
+.gw-texto .t06-sugestoes__sub {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-sugestoes__aviso {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-sugestoes__secao {
+    font-size: 22.5px;
+    letter-spacing: 2.5px;
+}
+
+.gw-texto .t06-sugestoes__nome {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-sugestoes__n {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-sugestoes__vazio {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-prep__rot {
+    font-size: 27px;
+    letter-spacing: 3.8px;
+}
+
+.gw-texto .t06-prep__btn {
+    font-size: 36px;
+}
+
+.gw-texto .ftx-papel {
+    font-size: 36px;
+}
+
+.gw-texto .t06-ferr {
+    width: 140px;
+    padding: 10px 7.5px;
+}
+
+.gw-texto .t06-ferr__botao {
+    width: 125px;
+    height: 90px;
+    margin: 0 0 10px 0;
+    border-radius: 15px;
+}
+
+.gw-texto .t06-ferr__rotulo {
+    font-size: 22.5px;
+}
+
+.gw-texto .gw103-ajuda__marca {
+    font-size: 25px;
+}
+
+.gw-texto .t06-dica__texto {
+    font-size: 25px;
+}
+
+.gw-texto .t06-dica__tecla {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-verso__texto {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-verso__todas {
+    font-size: 22.5px;
+}
+
+.gw-texto .gw103-estojo__titulo {
+    font-size: 60px;
+}
+
+.gw-texto .gw103-estojo__sub {
+    font-size: 30px;
+}
+
+.gw-texto .gw103-estojo Label {
+    font-size: 28.5px;
+}
+
+.gw-texto .gw103-estojo .gw103-estojo__titulo {
+    font-size: 60px;
+}
+
+.gw-texto .gw103-estojo .gw103-estojo__sub {
+    font-size: 30px;
+}
+
+.gw-texto .gw103-estojo .gw103-estojo__kbd {
+    font-size: 21px;
+}
+
+.gw-texto .gw103-estojo__fechar {
+    font-size: 28.5px;
+}
+
+.gw-texto .t06-selbar__n {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-selbar__btn {
+    font-size: 22.5px;
+}
+
+.gw-texto .t06-selbar__fechar {
+    font-size: 32.5px;
+}
+
+.gw-texto .gw-refcanto__qd-texto {
+    font-size: 42.5px;
+    letter-spacing: 0.9px;
+}
+
+.gw-texto .gw-refcanto__kbd {
+    font-size: 22.5px;
+}
+
+.gw-texto .gw-refcanto__texto {
+    font-size: 38.8px;
+}
+
+.gw-texto .ada-tag__texto {
+    font-size: 36px;
+}
+
+.gw-texto .ada-tag__tecla {
+    font-size: 27px;
+    letter-spacing: 1.1px;
+}
+
+.gw-texto .ada-tag__ass {
+    font-size: 33px;
+}
+
+.gw-texto .t06-objetivo {
+    font-size: 25px;
+}
+
+.gw-texto .ftx-flutua {
+    font-size: 50px;
+}
+
+.gw-texto .t06-topo__nome {
+    font-size: 34.1px;
+}
+
+.gw-texto .t06-topo__linha {
+    font-size: 19.8px;
+}
+
+.gw-texto .t06-relogio {
+    font-size: 26.4px;
+}
+
+.gw-texto .t06-relogio--oculto {
+    font-size: 19.8px;
+}
+
+.gw-texto .t06-contador__n {
+    font-size: 28.6px;
+}
+
+.gw-texto .t06-contador__small {
+    font-size: 17.6px;
+    letter-spacing: 1.1px;
+}
+
+.gw-texto .ftq-polir-dica {
+    font-size: 31.5px;
+}
+
+.gw-texto .btn {
+    letter-spacing: 0.3px;
+}
+
+.gw-texto .btn--pequeno {
+    font-size: 28.5px;
+}
+
+.gw-texto .gw-solda .gw-dicas Label,
+.gw-texto .ftq-polir .gw-dicas Label {
+    font-size: 23.8px;
+}
+
+.gw-texto .gw-solda .gw-dicas .gw-ds-n,
+.gw-texto .ftq-polir .gw-dicas .gw-ds-n {
+    font-size: 20px;
+}
+
+.gw-texto .gw-solda .gw-dicas .gw-kbd,
+.gw-texto .ftq-polir .gw-dicas .gw-kbd {
+    font-size: 21.3px;
+}
+
+.gw-texto .gw-solda .ada-tag__texto,
+.gw-texto .ftq-polir .ada-tag__texto {
+    font-size: 36px;
+}
+
+.gw-texto .gw-solda .ada-tag__tecla,
+.gw-texto .ftq-polir .ada-tag__tecla {
+    font-size: 25.5px;
+}
+
+.gw-texto .gw-solda .ada-tag__ass,
+.gw-texto .ftq-polir .ada-tag__ass {
+    font-size: 33px;
+}
+
+.gw-texto .gw-solda .gw-selo__texto,
+.gw-texto .ftq-polir .gw-selo__texto {
+    font-size: 39px;
+    letter-spacing: 1.5px;
+}
+
+.gw-texto .gw-pasta__titulo {
+    font-size: 50.6px;
+}
+
+.gw-texto .gw-pasta__sub {
+    font-size: 19.8px;
+}
+
+.gw-texto .gw-pasta__bilhete {
+    font-size: 26.4px;
+}
+
+.gw-texto .gw-pasta__nome {
+    font-size: 31.9px;
+}
+
+.gw-texto .gw-pasta__vendas {
+    font-size: 18.7px;
+}
+
+.gw-texto .gw-pasta__escolhido {
+    font-size: 34.1px;
+}
+
+.gw-texto .gw-pasta__rotulo {
+    font-size: 16.5px;
+    letter-spacing: 2px;
+}
+
+.gw-texto .gw-pasta__corte-nome {
+    font-size: 14.3px;
+}
+
+.gw-texto .gw-pasta__legenda {
+    font-size: 16.5px;
+}
+
+.gw-texto .gw-pasta__pecas {
+    font-size: 18.7px;
+}
+
+.gw-texto .gw-pasta__preco {
+    font-size: 15.4px;
+}
+
+.gw-texto .gw-pasta__gigantes {
+    font-size: 15.4px;
+    letter-spacing: 1.5px;
+}
+
+.gw-texto .gw-pasta__fixo {
+    font-size: 19.8px;
+}
+
+.gw-texto .gw-pasta__paga {
+    font-size: 24.2px;
+}
+
+.gw-texto .gw-pasta__extra {
+    font-size: 17.6px;
+}
+
+.gw-texto .gw-pasta__vidro-cab {
+    font-size: 15.4px;
+    letter-spacing: 1.5px;
+}
+
+.gw-texto .gw-pasta__vidro {
+    font-size: 18.7px;
+}
+
+.gw-texto .gw-pasta__situacao {
+    font-size: 18.7px;
+}
+
+.gw-texto .gw-pasta__botao-texto {
+    font-size: 25.3px;
+}
+
+.gw-texto .gw-pasta__aviso {
+    font-size: 18.7px;
+}
+
+.gw-texto .gw-op__titulo {
+    font-size: 70px;
+}
+
+.gw-texto .gw-op__aba-texto {
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-op__teclas {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__cab {
+    font-size: 57px;
+}
+
+.gw-texto .gw-op__grupo {
+    font-size: 27px;
+    letter-spacing: 3.8px;
+}
+
+.gw-texto .gw-op__intro {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__nome {
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-op__descricao {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__valor {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__ajuda-cab {
+    font-size: 27px;
+    letter-spacing: 3.8px;
+}
+
+.gw-texto .gw-op__ajuda-nome {
+    font-size: 42px;
+}
+
+.gw-texto .gw-op__ajuda-texto {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__ajuda-falta {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__ajuda-padrao {
+    font-size: 27px;
+}
+
+.gw-texto.gw-forma .gw-banner__recibo {
+    font-size: 33px;
+}
+
+.gw-texto.gw-forma .gw-refcanto__qd-texto {
+    font-size: 31.3px;
+}
+
+.gw-texto.gw-forma .gw-refcanto__texto {
+    font-size: 28.8px;
+}
+
+.gw-texto .gw-dicas-faixa {
+    left: 150px;
+    right: 540px;
+}
+
+.gw-texto .gw-pasta__grade {
+    top: 190px;
+}
