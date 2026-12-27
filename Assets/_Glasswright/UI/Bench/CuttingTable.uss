@@ -149,7 +149,7 @@ Label {
     font-size: 17px;
     color: rgba(30, 22, 18, 0.55);
     -unity-text-align: upper-right;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw10-pre {
@@ -157,7 +157,7 @@ Label {
     top: 707px;
     font-size: 19px;
     color: rgba(30, 22, 18, 0.7);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw10-rende {
@@ -230,7 +230,7 @@ Label {
     font-size: 19px;
     color: rgba(243, 234, 216, 0.55);
     -unity-text-align: upper-center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw10-teclas {

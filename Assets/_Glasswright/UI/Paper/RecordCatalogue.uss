@@ -618,7 +618,7 @@
     margin-right: auto;
     font-size: 24px;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-disco__cupom-preco {

@@ -1,0 +1,226 @@
+/* H · as opções de leitura (HTML: gw102_aplica na bancada e GW102.cssCasa/cssL8 na casa). A folha e as
+   classes entram na raiz de cada documento só com a opção ligada (LegibilityDocuments): no tema, ela perderia para a
+   folha de cada tela. */
+
+/* HTML: .gw102-forma, DM Sans 500. */
+.gw-forma {
+    --gw-letra-de-mao: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    --gw-letra-de-mao-forte: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+/* Na casa a letra de forma é menor que a de mão: nos papéis desenhados, 1,12 em vez de 1,3 (GWmao); nas telas, zoom 1
+   em vez de 1,18. Na bancada, e na carta do caderno, o tamanho não muda. */
+.gw-forma .gw-anexo-davy-linha {
+    font-size: 31px;
+}
+
+.gw-forma .gw-carta-assinatura {
+    font-size: 40.5px;
+}
+
+.gw-forma .gw-postal-linha {
+    font-size: 21.3px;
+}
+
+.gw-forma .gw-postal-assinatura {
+    font-size: 26.9px;
+}
+
+.gw-forma .gw-banner__recibo {
+    font-size: 22px;
+}
+
+.gw-forma .gw-fim__cartao-lugar {
+    font-size: 22px;
+}
+
+.gw-forma .gw-fim__cartao-texto {
+    font-size: 27.1px;
+}
+
+.gw-forma .gw-fim__cartao-assina {
+    font-size: 29.7px;
+}
+
+.gw-forma .gw-fim__endereco {
+    font-size: 23.7px;
+}
+
+.gw-forma .gw-loja__nota {
+    font-size: 15.3px;
+}
+
+.gw-forma .gw-loja__lista-nome {
+    font-size: 19.5px;
+}
+
+.gw-forma .gw-loja__lista-quanto {
+    font-size: 16.9px;
+}
+
+.gw-forma .gw-cad__lapis {
+    font-size: 16.9px;
+}
+
+.gw-forma .gw-est__ada {
+    font-size: 15.3px;
+}
+
+/* Menor que no HTML, para não encostar nos riscos ao lado. */
+.gw-forma .gw-est__quanto {
+    font-size: 18px;
+}
+
+.gw-forma .gw-est__lapis {
+    font-size: 14.4px;
+}
+
+.gw-forma .gw-est__pede-quanto {
+    font-size: 17.8px;
+}
+
+.gw-forma .gw-est__chegou {
+    font-size: 15.3px;
+}
+
+.gw-forma .gw-est__bilhete-titulo {
+    font-size: 17.8px;
+}
+
+.gw-forma .gw-est__bilhete-texto {
+    font-size: 16.9px;
+}
+
+.gw-forma .gw-est__galeria-texto {
+    font-size: 17.8px;
+}
+
+.gw-forma .gw-disco__mao {
+    font-size: 20.3px;
+}
+
+.gw-forma .gw-ferr__ada {
+    font-size: 18.6px;
+}
+
+.gw-forma .gw-loja__assinatura {
+    font-size: 22px;
+}
+
+.gw-forma .gw-loja__lapis {
+    font-size: 16.1px;
+}
+
+.gw-forma .gw-loja__livro-nota {
+    font-size: 14.4px;
+}
+
+.gw-forma .gw-loja__lista-pe {
+    font-size: 16.9px;
+}
+
+.gw-forma .gw-loja__lista-sub {
+    font-size: 16.9px;
+}
+
+.gw-forma .gw-loja__lista-titulo {
+    font-size: 19.5px;
+}
+
+/* Menor que no HTML, para a descrição do vidro caber em cima dos quadradinhos. */
+.gw-forma #loja-peca-nota {
+    font-size: 14px;
+}
+
+/* O cartão da referência fica no canto, ao lado da barra de dicas: menor, para a frase caber. */
+.gw-forma .gw-refcanto__qd-texto {
+    font-size: 25px;
+}
+
+.gw-forma .gw-refcanto__texto {
+    font-size: 23px;
+}
+
+/* HTML: .gw102-amplo, letter-spacing .03em e word-spacing .08em (aqui em px, pelo tamanho de cada texto). A entrelinha de
+   1,5 não tem equivalente no USS (Docs/desvios.md). Na bancada, tudo o que não tem espaço próprio herda da raiz. */
+.gw-amplo--mesa {
+    letter-spacing: 0.6px;
+    word-spacing: 1.6px;
+}
+
+.gw-amplo .gw-caption__text {
+    letter-spacing: 0.9px;
+    word-spacing: 2.4px;
+}
+
+.gw-amplo .gw-balloon__text {
+    letter-spacing: 0.84px;
+    word-spacing: 2.24px;
+}
+
+.gw-amplo .gw-banner__recibo {
+    letter-spacing: 0.78px;
+    word-spacing: 2.08px;
+}
+
+.gw-amplo .gw-cad__texto {
+    letter-spacing: 0.57px;
+    word-spacing: 1.52px;
+}
+
+.gw-amplo .gw-cad__carta-texto {
+    letter-spacing: 0.75px;
+    word-spacing: 2px;
+}
+
+.gw-amplo .gw-loja__fala-texto {
+    letter-spacing: 0.57px;
+    word-spacing: 1.52px;
+}
+
+.gw-amplo .gw-est__bilhete-texto {
+    letter-spacing: 0.6px;
+    word-spacing: 1.6px;
+}
+
+.gw-amplo .gw-disco__descricao {
+    letter-spacing: 0.63px;
+    word-spacing: 1.68px;
+}
+
+.gw-amplo .gw-gazeta__paragrafo {
+    letter-spacing: 0.63px;
+    word-spacing: 1.68px;
+}
+
+.gw-amplo .gw-conf__texto {
+    letter-spacing: 0.72px;
+    word-spacing: 1.92px;
+}
+
+/* HTML: .gw102-opaco, fundo #F4E7CB, tinta #24180E e um aro de 2 px (na bancada, #3A2410). */
+.gw-opaco .gw-caption,
+.gw-opaco .gw-verb,
+.gw-opaco .gw-screen-hint,
+.gw-opaco .gw-balloon {
+    background-color: #F4E7CB;
+    border-color: #24180E;
+    border-width: 2px;
+    color: #24180E;
+    opacity: 1;
+}
+
+.gw-opaco .gw-caption__text,
+.gw-opaco .gw-balloon__text,
+.gw-opaco .gw-balloon__name {
+    color: #24180E;
+}
+
+.gw-opaco .ada-tag,
+.gw-opaco .ftq-polir-dica,
+.gw-opaco .gw-dicas,
+.gw-opaco .t06-dica {
+    background-color: #F4E7CB;
+    border-color: #3A2410;
+    border-width: 2px;
+}

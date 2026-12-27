@@ -1,4 +1,5 @@
 using Glasswright.Core.House;
+using Glasswright.Framework.Legibility;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -19,6 +20,8 @@ namespace Glasswright.UI.House
         internal const int BodyStart = 36;
         internal const int BodyFloor = 22;
         private const float HandScale = 1.3f;
+        // HTML: GWmao com a letra de forma (v10.2).
+        private const float PrintScale = 1.12f;
 
         // HTML: o corpo cabe se y + altura < H − max(190, ficha + 150); a assinatura vai em
         // min(H − max(96, ficha + 70), y + 60) (linha de base). Sem ficha, a altura dela é 0.
@@ -207,7 +210,7 @@ namespace Glasswright.UI.House
         private void Apply(int size)
         {
             BodySize = size;
-            var font = Mathf.Round(size * HandScale);
+            var font = Mathf.Round(size * (LegibilityDocuments.Current.PrintLettering ? PrintScale : HandScale));
             foreach (var child in _body.Children())
             {
                 child.style.fontSize = font;

@@ -664,6 +664,7 @@ namespace Glasswright.App.House
         {
             DisposeSave();
             DisposeDisplay();
+            DisposeLegibility();
             DisposeInstall();
             DisposeMemories();
             if (_status != null)
@@ -810,6 +811,7 @@ namespace Glasswright.App.House
             UpdateSave();
             WatchFullScreenKey();
             SyncDisplay();
+            SyncLegibility();
             if (BenchOpen)
             {
                 UpdateBench();

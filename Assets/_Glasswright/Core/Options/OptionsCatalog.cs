@@ -13,6 +13,10 @@ namespace Glasswright.Core.Options
     {
         public const string Language = "acesso.idioma";
         public const string FullScreen = "visual.tela_cheia";
+        public const string PrintLettering = "acesso.fonte_legivel";
+        public const string TextSpacing = "acesso.espaco";
+        public const string TextBackground = "acesso.fundo_texto";
+        public const string Cursor = "acesso.cursor";
         public const string ColorCorrection = "acesso.daltonismo";
         public const string ReducedMotion = "acesso.movimento";
         public const string Brightness = "visual.brilho";
@@ -44,9 +48,13 @@ namespace Glasswright.Core.Options
             Aid("mesa.contador", null, "ligado", Off),
             Aid("mesa.radial_foco", Off, "ligado", Off),
 
+            Plain(OptionTab.Accessibility, PrintLettering, "desligada", "desligada", "ligada"),
+            Plain(OptionTab.Accessibility, TextSpacing, "normal", "normal", "amplo"),
+            Plain(OptionTab.Accessibility, TextBackground, "suave", "suave", "opaco"),
             Plain(OptionTab.Accessibility, ColorCorrection, "nenhum", "nenhum", "protan", "deutan", "tritan"),
             Plain(OptionTab.Accessibility, "acesso.simbolos", "desligados", "ligados", "desligados"),
             Plain(OptionTab.Accessibility, ReducedMotion, Off, "ligado", Off),
+            Plain(OptionTab.Accessibility, Cursor, "normal", "normal", "grande", "enorme"),
             Plain(OptionTab.Accessibility, "acesso.tempo_gestos", "normal", "normal", "folgado", "sem_pressa"),
             Plain(OptionTab.Accessibility, "acesso.alternar", Off, "ligado", Off),
             Plain(OptionTab.Accessibility, "acesso.gestos_clique", Off, "ligado", Off),

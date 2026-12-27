@@ -75,7 +75,7 @@
     margin: 0;
     padding: 0;
     white-space: normal;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 /* HTML: "— " + assinatura em GWmao(36) (Caveat 47 px) à direita, em W − 60. */
@@ -85,7 +85,7 @@
     margin: 0;
     padding: 0;
     font-size: 47px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
     -unity-text-align: upper-right;
 }
 

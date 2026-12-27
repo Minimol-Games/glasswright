@@ -8613,6 +8613,106 @@ MonoBehaviour:
     m_Localized: 120%
     m_Metadata:
       m_Items: []
+  - m_Id: 8865656166318080
+    m_Localized: Print lettering in letters
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945984
+    m_Localized: Swaps the handwriting in letters, notes and labels for a plain print font that is easier to read.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945985
+    m_Localized: Swaps the handwriting in letters, notes and labels for a plain print font that is easier to read.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945986
+    m_Localized: 'Default: Off. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945987
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945988
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945989
+    m_Localized: Letter and line spacing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945990
+    m_Localized: Wide opens up the letters and lines of long texts a little.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945991
+    m_Localized: Wide opens up the letters and lines of long texts a little.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945992
+    m_Localized: 'Default: Normal. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945993
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945994
+    m_Localized: Wide
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945995
+    m_Localized: Background behind text
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945996
+    m_Localized: Solid puts a flat background behind captions, speech and tips, so they read over any scene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945997
+    m_Localized: Solid puts a flat background behind captions, speech and tips, so they read over any scene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945998
+    m_Localized: 'Default: Soft. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945999
+    m_Localized: Soft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946000
+    m_Localized: Solid
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946001
+    m_Localized: Cursor size
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946002
+    m_Localized: A bigger, high-contrast cursor that is easier to find on the table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946003
+    m_Localized: A bigger, high-contrast cursor that is easier to find on the table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946004
+    m_Localized: 'Default: Normal. Applies to every slot; no way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946005
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946006
+    m_Localized: Large
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946007
+    m_Localized: Huge
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -8571,6 +8571,106 @@ MonoBehaviour:
     m_Key: options.visual.brilho.120
     m_Metadata:
       m_Items: []
+  - m_Id: 8865656166318080
+    m_Key: options.acesso.fonte_legivel.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945984
+    m_Key: options.acesso.fonte_legivel.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945985
+    m_Key: options.acesso.fonte_legivel.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945986
+    m_Key: options.acesso.fonte_legivel.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945987
+    m_Key: options.acesso.fonte_legivel.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945988
+    m_Key: options.acesso.fonte_legivel.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945989
+    m_Key: options.acesso.espaco.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945990
+    m_Key: options.acesso.espaco.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945991
+    m_Key: options.acesso.espaco.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945992
+    m_Key: options.acesso.espaco.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945993
+    m_Key: options.acesso.espaco.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945994
+    m_Key: options.acesso.espaco.amplo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945995
+    m_Key: options.acesso.fundo_texto.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945996
+    m_Key: options.acesso.fundo_texto.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945997
+    m_Key: options.acesso.fundo_texto.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945998
+    m_Key: options.acesso.fundo_texto.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945999
+    m_Key: options.acesso.fundo_texto.suave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946000
+    m_Key: options.acesso.fundo_texto.opaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946001
+    m_Key: options.acesso.cursor.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946002
+    m_Key: options.acesso.cursor.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946003
+    m_Key: options.acesso.cursor.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946004
+    m_Key: options.acesso.cursor.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946005
+    m_Key: options.acesso.cursor.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946006
+    m_Key: options.acesso.cursor.grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946007
+    m_Key: options.acesso.cursor.enorme
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

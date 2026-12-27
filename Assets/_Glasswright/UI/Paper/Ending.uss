@@ -67,13 +67,13 @@
     font-size: 26px;
     color: rgb(106, 90, 64);
     margin-bottom: 8px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-fim__cartao-texto {
     font-size: 32px;
     color: rgb(44, 36, 64);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-fim__cartao-assina {
@@ -81,7 +81,7 @@
     -unity-text-align: upper-right;
     color: rgb(44, 36, 64);
     margin-top: 6px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-fim__cartao-endereco {
@@ -126,7 +126,7 @@
     font-size: 28px;
     color: rgb(44, 36, 64);
     -unity-paragraph-spacing: 10px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-fim__guardar {
