@@ -78,6 +78,9 @@ namespace Glasswright.Core.House
         /// <summary>Quantas etiquetas a legenda do muro lista (HTML: NV.muroTexto, L.slice(-6)).</summary>
         public const int DispatchWallCaptionLabels = 6;
 
+        /// <summary>As etiquetas de papel que cabem no muro (HTML: L.slice(0, 12)).</summary>
+        public const int DispatchWallPapers = 12;
+
         /// <summary>
         /// O muro dos despachos (C03; HTML: NV.muroLista): as encomendas entregues, na ordem de de.o, com o dia do despacho
         /// (de.desp), e depois as vendas a Bath, na ordem de f.s.galJa. Vazio, a estação fica desligada (off).

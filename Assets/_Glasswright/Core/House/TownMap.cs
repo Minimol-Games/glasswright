@@ -71,6 +71,17 @@ namespace Glasswright.Core.House
             return s.Panels == PanelsLocation.Cart ? MapTagLine.Installation : MapTagLine.InProduction;
         }
 
+        /// <summary>O que há para fazer no destino, na etiqueta em foco (HTML: GWmv.acao).</summary>
+        public static MapTagAction TagAction(GameState s, IGameContent c, string id)
+        {
+            if (id == Home) return MapTagAction.GoHome;
+            if (id == GlassCo) return GlassCoFlow.IsOpen(s, c) ? MapTagAction.BuyGlass : MapTagAction.Closed;
+            if (s.Orders[id] == OrderStage.Delivered) return MapTagAction.SeeKeepsake;
+            if (s.CurrentOrder != id || !StationBlocks.NeedsTheTown(s)) return MapTagAction.NothingToday;
+            // HTML: 735725de, "o vitral ainda está na oficina", não aparece: medida a janela, Ch() já pede o caixote na carroça.
+            return s.Measured ? MapTagAction.InstallWindow : MapTagAction.MeasureWindow;
+        }
+
         // HTML: Sf.some((q) => q.id === de.lastDest).
         private static bool IsDestination(string id) =>
             id == Home || id == GlassCo || id == "E01" || id == "E02" || id == "E05";

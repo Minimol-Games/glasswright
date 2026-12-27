@@ -9039,6 +9039,30 @@ MonoBehaviour:
     m_Key: sheets.adaNote
     m_Metadata:
       m_Items: []
+  - m_Id: 9071328195674112
+    m_Key: map.action.buyGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923008
+    m_Key: map.action.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923009
+    m_Key: map.action.keepsake
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923010
+    m_Key: map.action.measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923012
+    m_Key: map.action.install
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923013
+    m_Key: map.action.nothing
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

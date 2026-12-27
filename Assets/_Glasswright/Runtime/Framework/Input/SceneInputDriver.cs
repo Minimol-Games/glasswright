@@ -57,6 +57,9 @@ namespace Glasswright.Framework.Input
         /// <summary>O hotspot com o foco (mouse em cima ou setas), ou null.</summary>
         public Hotspot Focused { get; private set; }
 
+        /// <summary>O ponteiro está em cima de um hotspot (HTML: n.over); as setas não mudam isto.</summary>
+        public bool PointerOver { get; private set; }
+
         public event Action<Hotspot> FocusChanged;
 
         public void Init(InputOwner owner, ReadingAdvance reading, IReadOnlyList<Hotspot> hotspots)
@@ -94,6 +97,7 @@ namespace Glasswright.Framework.Input
         public void SetHotspots(IReadOnlyList<Hotspot> hotspots)
         {
             SetFocus(null);
+            PointerOver = false;
             SetGesture(null);
             _hotspots = hotspots ?? Array.Empty<Hotspot>();
             foreach (var h in _hotspots) h.SetFocused(false);
@@ -191,6 +195,7 @@ namespace Glasswright.Framework.Input
             if (pos != _lastPointer && _owner.SceneAccepts(onScene))
             {
                 var hover = Pick(pos);
+                PointerOver = hover != null;
                 if (hover != null) SetFocus(hover);
             }
             _lastPointer = pos;

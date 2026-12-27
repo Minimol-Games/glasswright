@@ -1,0 +1,65 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/DispatchWallPaper.uss" />
+    <ui:VisualElement name="despachos" class="gw-despachos" picking-mode="Ignore">
+        <ui:VisualElement name="despacho-0" class="gw-despacho gw-despacho--0" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-1" class="gw-despacho gw-despacho--1" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-2" class="gw-despacho gw-despacho--2" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-3" class="gw-despacho gw-despacho--0" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-4" class="gw-despacho gw-despacho--1" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-5" class="gw-despacho gw-despacho--2" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-6" class="gw-despacho gw-despacho--0" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-7" class="gw-despacho gw-despacho--1" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-8" class="gw-despacho gw-despacho--2" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-9" class="gw-despacho gw-despacho--0" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-10" class="gw-despacho gw-despacho--1" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="despacho-11" class="gw-despacho gw-despacho--2" picking-mode="Ignore">
+            <ui:VisualElement class="gw-despacho-moldura" picking-mode="Ignore" />
+            <ui:Label name="despacho-lugar" class="gw-despacho-lugar" picking-mode="Ignore" />
+            <ui:Label name="despacho-detalhe" class="gw-despacho-detalhe" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

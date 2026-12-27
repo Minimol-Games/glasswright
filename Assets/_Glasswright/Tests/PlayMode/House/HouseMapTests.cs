@@ -112,6 +112,23 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen, "HTML: portão → mapa");
             Assert.AreSame(_boot.MapView.Pin(TownMap.Home).Hotspot, _boot.Input.Focused, "nada pendente: a lupa na oficina");
 
+            // HTML: NV.selo na etiqueta e na cabeça; GWmv.acao na etiqueta em foco.
+            var pin = _boot.MapView.Pin("E01");
+            var tag = pin.GetComponentInChildren<Glasswright.UI.House.MapTagView>();
+            Assert.IsTrue(tag.HasSeal, "o selo do cliente atendido");
+            Assert.IsNotNull(pin.HeadColor);
+            Color.RGBToHSV(pin.HeadColor.Value, out _, out var saturation, out _);
+            Assert.Greater(saturation, 0.3f, "a cabeça na cor do vitral");
+            Assert.IsFalse(_boot.MapView.Pin(TownMap.Home).GetComponentInChildren<Glasswright.UI.House.MapTagView>().HasSeal);
+            Assert.AreEqual("entregue", tag.LineText);
+            _boot.Input.Focus(pin.Hotspot);
+            yield return null;
+            Assert.AreEqual("ver a lembrança", tag.LineText, "HTML: 169f8ca2");
+            Assert.IsTrue(tag.ShowsAction);
+            _boot.Input.Focus(_boot.MapView.Pin(TownMap.Home).Hotspot);
+            yield return null;
+            Assert.AreEqual("entregue", tag.LineText, "sem o foco, a linha volta");
+
             _boot.TapMapPin("E01");
             yield return null;
             Assert.AreEqual("Padaria da Lucy · <b>entregue</b>. A lembrança está na parede de memórias.", Caption, "HTML: c6b38b50");

@@ -42,6 +42,26 @@
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
 }
 
+.gw-mapa-etiqueta--foco .gw-mapa-etiqueta-linha,
 .gw-mapa-etiqueta--acesa .gw-mapa-etiqueta-linha {
     color: rgb(138, 90, 0);
+}
+
+/* O selo do cliente atendido. HTML: strokeRect(e − 76, 10, 62, 66) com 4 px; a arte começa em y 12. A borda da
+   etiqueta (4 px) desloca os filhos absolutos. */
+.gw-mapa-etiqueta-selo {
+    display: none;
+    position: absolute;
+    left: 248px;
+    top: 4px;
+    width: 66px;
+    height: 70px;
+    border-width: 4px;
+}
+
+.gw-mapa-etiqueta-selo-arte {
+    display: none;
+    position: absolute;
+    top: 8px;
+    margin-left: -4px;
 }

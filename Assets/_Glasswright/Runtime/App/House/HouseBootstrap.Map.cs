@@ -1,6 +1,8 @@
 using System.Collections.Generic;
+using Glasswright.Bench.Rendering;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
 using Glasswright.House;
 using Glasswright.UI.House;
@@ -34,6 +36,17 @@ namespace Glasswright.App.House
         [Tooltip("A linha em itálico da etiqueta, na ordem do MapTagLine: voltar para casa, vidro e ferramentas, fechada por ora, entregue, carta na correspondência, instalação, medida · vitral em produção, visita e medição (HTML: z_, Sf[].sub e k_).")]
         [SerializeField] private LocalizedString[] _mapTagLines = new LocalizedString[0];
 
+        [Tooltip("A linha da etiqueta em foco, na ordem do MapTagAction: voltar para casa, comprar vidro, fechada, ver a lembrança, medir a janela, instalar o vitral, nada por aqui hoje (HTML: GWmv.acao).")]
+        [SerializeField] private LocalizedString[] _mapTagActions = new LocalizedString[0];
+
+        [Tooltip("Passa a arte do vitral para o selo do cliente atendido (HTML: z_, o filter do NV.selo).")]
+        [SerializeField] private Material _sepiaSeal;
+
+        private readonly Dictionary<string, RenderTexture> _sealArt = new Dictionary<string, RenderTexture>();
+        private readonly Dictionary<string, Color> _sealColors = new Dictionary<string, Color>();
+        private MapTagFocus _mapTagFocus;
+        private string _mapTagShown;
+
         /// <summary>A mesa do mapa aberta (null fora da tela).</summary>
         internal TownMapView MapView { get; private set; }
 
@@ -54,12 +67,66 @@ namespace Glasswright.App.House
                 // HTML: refreshPins → z_(…, l, t(l)), com t só para o cliente pendente.
                 var tag = pin.GetComponentInChildren<MapTagView>(true);
                 if (tag != null)
-                    tag.Show(MapName(pin.Id), TagLineText(TownMap.TagLine(State, _content, pin.Id)),
-                        client && TownMap.ClientPinLit(State, pin.Id));
+                {
+                    tag.Show(MapName(pin.Id), "", client && TownMap.ClientPinLit(State, pin.Id));
+                    ShowTagLine(pin, false);
+                }
+                if (client) ShowSeal(pin, tag);
+                else if (pin.Id == TownMap.GlassCo)
+                    pin.Tint(view.GlassCoHead(TownMap.GlassCoFirst(State, _content), GlassCoFlow.IsOpen(State, _content)));
             }
             _input.SetHotspots(hotspots);
             var focus = view.Pin(TownMap.FocusOnOpen(State, _content));
             if (focus != null && focus.Hotspot != null) _input.Focus(focus.Hotspot);
+            _mapTagShown = null;
+            _mapTagFocus = new MapTagFocus(FocusedPin()?.Id);
+        }
+
+        // HTML: GWmv.tick, só a etiqueta em foco (o resto do mapa vivo é outra fatia).
+        private void UpdateMapTags()
+        {
+            if (Navigation.Screen != ScreenIds.Map || MapView == null || _mapTagFocus == null) return;
+            var id = _mapTagFocus.Tick(FocusedPin()?.Id, _input.PointerOver, Time.realtimeSinceStartupAsDouble);
+            if (id == _mapTagShown) return;
+            if (_mapTagShown != null) ShowTagLine(MapView.Pin(_mapTagShown), false);
+            if (id != null) ShowTagLine(MapView.Pin(id), true);
+            _mapTagShown = id;
+        }
+
+        private MapPin FocusedPin()
+        {
+            foreach (var p in MapView.Pins)
+                if (p != null && p.Hotspot == _input.Focused && _input.Focused != null) return p;
+            return null;
+        }
+
+        private void ShowTagLine(MapPin pin, bool action)
+        {
+            var tag = pin.GetComponentInChildren<MapTagView>(true);
+            if (tag == null) return;
+            if (!action)
+            {
+                tag.ShowLine(TagLineText(TownMap.TagLine(State, _content, pin.Id)), false);
+                return;
+            }
+            var i = (int)TownMap.TagAction(State, _content, pin.Id);
+            tag.ShowLine(i < _mapTagActions.Length ? Text(_mapTagActions[i]) : "", true);
+        }
+
+        // HTML: NV.selo na etiqueta e na cabeça do alfinete do cliente atendido.
+        private void ShowSeal(MapPin pin, MapTagView tag)
+        {
+            var picture = State.Orders[pin.Id] == OrderStage.Delivered ? WindowPicture(pin.Id) : null;
+            if (picture == null)
+            {
+                pin.Tint(null);
+                if (tag != null) tag.ShowSeal(null, default);
+                return;
+            }
+            if (!_sealColors.TryGetValue(pin.Id, out var color)) _sealColors[pin.Id] = color = WindowArtSampler.SealOf(picture);
+            pin.Tint(color);
+            if (tag != null && _sepiaSeal != null)
+                tag.ShowSeal(ArtOf(_content.OrderStainedGlass(pin.Id), _sealArt, _sepiaSeal), color);
         }
 
         // HTML: o tap de cada rt do mapa.
