@@ -99,6 +99,45 @@ namespace Glasswright.PlayMode.Tests.App
         }
 
         [UnityTest]
+        public IEnumerator Options_AnotherLanguage_ReloadsTheHouseWithTheSameGame()
+        {
+            yield return Boot();
+            yield return new WaitForSecondsRealtime(0.4f);
+            _boot.DayCardScreen.Press();
+            yield return null;
+            _boot.State.Coins = 37;
+            var first = _boot;
+            _boot.OpenOptions();
+            var view = _boot.OptionsScreen;
+            for (var i = 0; i < 6 && view.Page.Rows[0].Values[0] != "Portugu\u00EAs"; i++)
+            {
+                Press(Keyboard.current.qKey);
+                yield return null;
+                Release(Keyboard.current.qKey);
+                yield return null;
+            }
+            Press(Keyboard.current.rightArrowKey);
+            yield return null;
+            Release(Keyboard.current.rightArrowKey);
+            Assert.AreEqual("Options", view.Page.Title, "a tela muda na hora");
+            Press(Keyboard.current.escapeKey);
+            yield return null;
+            Release(Keyboard.current.escapeKey);
+            for (var i = 0; i < 300 && (_boot == null || _boot == first); i++)
+            {
+                yield return null;
+                _boot = Object.FindAnyObjectByType<HouseBootstrap>();
+            }
+
+            Assert.AreNotSame(first, _boot, "HTML: location.replace");
+            yield return null;
+            Assert.AreEqual(37, _boot.State.Coins);
+            Assert.AreEqual("Pause", _boot.Status.PauseText);
+            Assert.IsFalse(_boot.DayCardScreen.Shown, "a chegada não volta");
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+        }
+
+        [UnityTest]
         public IEnumerator OpenBench_SaveNow_KeepsTheTableForTheNextBoot()
         {
             yield return Boot();

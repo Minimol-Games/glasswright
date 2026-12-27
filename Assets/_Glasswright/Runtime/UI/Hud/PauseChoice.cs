@@ -9,6 +9,9 @@ namespace Glasswright.UI.Hud
         /// <summary>"Caderno" (data-p="cad").</summary>
         Notebook,
 
+        /// <summary>"Opções" (data-p="opc").</summary>
+        Options,
+
         /// <summary>"Algo travou? Arrumar a oficina" (data-p="arrumar").</summary>
         Tidy,
 

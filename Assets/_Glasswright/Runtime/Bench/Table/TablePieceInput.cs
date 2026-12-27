@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Bench.Tools;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -26,7 +27,7 @@ namespace Glasswright.Bench.Table
     /// pointermove e pointerup com S = "soldar"): o botão esquerdo (ou A, no cursor) segura o ferro na junta, o
     /// ponteiro que apertou marca a junta sob ele, e soltar o botão solta a gota.
     /// </summary>
-    public sealed class TablePieceInput : MonoBehaviour
+    public sealed class TablePieceInput : MonoBehaviour, ISuspendable
     {
         [SerializeField] private TableCameraRig _rig;
 
@@ -434,9 +435,12 @@ namespace Glasswright.Bench.Table
             yield return _closeUp;
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
-            if (_table == null || _rig == null || Blocked) return;
+            if (_table == null || _rig == null || Blocked || Suspended) return;
             var cam = _rig.Model;
             var time = Time.unscaledTimeAsDouble;
             var changed = false;

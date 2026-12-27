@@ -69,6 +69,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Caderno", pause.ButtonText(1));
             Assert.AreEqual("Algo travou? Arrumar a oficina", pause.ButtonText(2));
             Assert.AreEqual("Controles", pause.ButtonText(3));
+            Assert.AreEqual("Op\u00E7\u00F5es", pause.ButtonText(6));
             Assert.AreEqual("Sair \u00E9 seguro. O jogo salva sozinho.", pause.SafeText);
             Assert.AreEqual(0, pause.FocusIndex, "o foco começa no Continuar");
             Assert.IsFalse(pause.HelpShown);

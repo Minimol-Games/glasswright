@@ -7639,6 +7639,806 @@ MonoBehaviour:
     m_Key: table-done.later-caption
     m_Metadata:
       m_Items: []
+  - m_Id: 8789964900696064
+    m_Key: options.oficio.visita.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932160
+    m_Key: options.oficio.visita.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932161
+    m_Key: options.oficio.visita.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932162
+    m_Key: options.oficio.visita.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932163
+    m_Key: options.oficio.visita.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932164
+    m_Key: options.oficio.visita.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932165
+    m_Key: options.oficio.medicao.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932166
+    m_Key: options.oficio.medicao.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932167
+    m_Key: options.oficio.medicao.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932168
+    m_Key: options.oficio.medicao.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932169
+    m_Key: options.oficio.medicao.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932170
+    m_Key: options.oficio.medicao.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126464
+    m_Key: options.oficio.corte.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126465
+    m_Key: options.oficio.corte.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126466
+    m_Key: options.oficio.corte.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126467
+    m_Key: options.oficio.corte.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126468
+    m_Key: options.oficio.corte.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126469
+    m_Key: options.oficio.corte.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126470
+    m_Key: options.oficio.limpeza.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126471
+    m_Key: options.oficio.limpeza.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126472
+    m_Key: options.oficio.limpeza.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126473
+    m_Key: options.oficio.limpeza.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126474
+    m_Key: options.oficio.limpeza.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126475
+    m_Key: options.oficio.limpeza.pular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126476
+    m_Key: options.oficio.solda.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126477
+    m_Key: options.oficio.solda.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126478
+    m_Key: options.oficio.solda.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126479
+    m_Key: options.oficio.solda.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126480
+    m_Key: options.oficio.solda.gesto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126481
+    m_Key: options.oficio.solda.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126482
+    m_Key: options.oficio.polimento.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126483
+    m_Key: options.oficio.polimento.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126484
+    m_Key: options.oficio.polimento.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126485
+    m_Key: options.oficio.polimento.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126486
+    m_Key: options.oficio.polimento.gesto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126487
+    m_Key: options.oficio.polimento.rapido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126488
+    m_Key: options.oficio.polimento.pular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126489
+    m_Key: options.oficio.cavalete.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126490
+    m_Key: options.oficio.cavalete.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126491
+    m_Key: options.oficio.cavalete.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126492
+    m_Key: options.oficio.cavalete.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126493
+    m_Key: options.oficio.cavalete.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126494
+    m_Key: options.oficio.cavalete.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126495
+    m_Key: options.oficio.instalacao.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126496
+    m_Key: options.oficio.instalacao.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126497
+    m_Key: options.oficio.instalacao.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126498
+    m_Key: options.oficio.instalacao.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126499
+    m_Key: options.oficio.instalacao.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126500
+    m_Key: options.oficio.instalacao.pular
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126501
+    m_Key: options.oficio.massa.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126502
+    m_Key: options.oficio.massa.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126503
+    m_Key: options.oficio.massa.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126504
+    m_Key: options.oficio.massa.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126505
+    m_Key: options.oficio.massa.completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126506
+    m_Key: options.oficio.massa.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126507
+    m_Key: options.oficio.separacao.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126508
+    m_Key: options.oficio.separacao.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126509
+    m_Key: options.oficio.separacao.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126510
+    m_Key: options.oficio.separacao.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126511
+    m_Key: options.oficio.separacao.automatica
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126512
+    m_Key: options.oficio.separacao.manual
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126513
+    m_Key: options.mesa.luz.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126514
+    m_Key: options.mesa.luz.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126515
+    m_Key: options.mesa.luz.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126516
+    m_Key: options.mesa.luz.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126517
+    m_Key: options.mesa.luz.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126518
+    m_Key: options.mesa.luz.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126519
+    m_Key: options.mesa.referencia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126520
+    m_Key: options.mesa.referencia.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126521
+    m_Key: options.mesa.referencia.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126522
+    m_Key: options.mesa.referencia.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126523
+    m_Key: options.mesa.referencia.mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126524
+    m_Key: options.mesa.referencia.janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126525
+    m_Key: options.mesa.referencia.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126526
+    m_Key: options.mesa.silhueta.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126527
+    m_Key: options.mesa.silhueta.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126528
+    m_Key: options.mesa.silhueta.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126529
+    m_Key: options.mesa.silhueta.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126530
+    m_Key: options.mesa.silhueta.visivel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126531
+    m_Key: options.mesa.silhueta.escondido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126532
+    m_Key: options.mesa.encaixe.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126533
+    m_Key: options.mesa.encaixe.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126534
+    m_Key: options.mesa.encaixe.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126535
+    m_Key: options.mesa.encaixe.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126536
+    m_Key: options.mesa.encaixe.tolerante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126537
+    m_Key: options.mesa.encaixe.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126538
+    m_Key: options.mesa.encaixe.exato
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126539
+    m_Key: options.mesa.rotacao.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126540
+    m_Key: options.mesa.rotacao.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126541
+    m_Key: options.mesa.rotacao.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126542
+    m_Key: options.mesa.rotacao.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126543
+    m_Key: options.mesa.rotacao.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126544
+    m_Key: options.mesa.rotacao.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126545
+    m_Key: options.mesa.viradas.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126546
+    m_Key: options.mesa.viradas.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126547
+    m_Key: options.mesa.viradas.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126548
+    m_Key: options.mesa.viradas.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126549
+    m_Key: options.mesa.viradas.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126550
+    m_Key: options.mesa.viradas.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126551
+    m_Key: options.mesa.bandejas.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126552
+    m_Key: options.mesa.bandejas.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126553
+    m_Key: options.mesa.bandejas.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126554
+    m_Key: options.mesa.bandejas.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126555
+    m_Key: options.mesa.bandejas.ligadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126556
+    m_Key: options.mesa.bandejas.compradas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126557
+    m_Key: options.mesa.bandejas.desligadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126558
+    m_Key: options.mesa.localizador.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126559
+    m_Key: options.mesa.localizador.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126560
+    m_Key: options.mesa.localizador.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126561
+    m_Key: options.mesa.localizador.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126562
+    m_Key: options.mesa.localizador.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126563
+    m_Key: options.mesa.localizador.comprado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126564
+    m_Key: options.mesa.localizador.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126565
+    m_Key: options.mesa.lupa.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126566
+    m_Key: options.mesa.lupa.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126567
+    m_Key: options.mesa.lupa.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126568
+    m_Key: options.mesa.lupa.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126569
+    m_Key: options.mesa.lupa.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126570
+    m_Key: options.mesa.lupa.comprada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126571
+    m_Key: options.mesa.lupa.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126572
+    m_Key: options.mesa.mao_guia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126573
+    m_Key: options.mesa.mao_guia.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126574
+    m_Key: options.mesa.mao_guia.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126575
+    m_Key: options.mesa.mao_guia.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126576
+    m_Key: options.mesa.mao_guia.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126577
+    m_Key: options.mesa.mao_guia.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126578
+    m_Key: options.mesa.contador.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126579
+    m_Key: options.mesa.contador.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126580
+    m_Key: options.mesa.contador.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126581
+    m_Key: options.mesa.contador.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126582
+    m_Key: options.mesa.contador.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126583
+    m_Key: options.mesa.contador.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126584
+    m_Key: options.mesa.radial_foco.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126585
+    m_Key: options.mesa.radial_foco.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126586
+    m_Key: options.mesa.radial_foco.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126587
+    m_Key: options.mesa.radial_foco.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126588
+    m_Key: options.mesa.radial_foco.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126589
+    m_Key: options.mesa.radial_foco.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126590
+    m_Key: options.acesso.simbolos.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126591
+    m_Key: options.acesso.simbolos.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126592
+    m_Key: options.acesso.simbolos.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126593
+    m_Key: options.acesso.simbolos.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126594
+    m_Key: options.acesso.simbolos.ligados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126595
+    m_Key: options.acesso.simbolos.desligados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126596
+    m_Key: options.acesso.tempo_gestos.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126597
+    m_Key: options.acesso.tempo_gestos.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126598
+    m_Key: options.acesso.tempo_gestos.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126599
+    m_Key: options.acesso.tempo_gestos.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126600
+    m_Key: options.acesso.tempo_gestos.normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126601
+    m_Key: options.acesso.tempo_gestos.folgado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126602
+    m_Key: options.acesso.tempo_gestos.sem_pressa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126603
+    m_Key: options.acesso.alternar.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126604
+    m_Key: options.acesso.alternar.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126605
+    m_Key: options.acesso.alternar.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126606
+    m_Key: options.acesso.alternar.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126607
+    m_Key: options.acesso.alternar.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126608
+    m_Key: options.acesso.alternar.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126609
+    m_Key: options.acesso.gestos_clique.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126610
+    m_Key: options.acesso.gestos_clique.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126611
+    m_Key: options.acesso.gestos_clique.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126612
+    m_Key: options.acesso.gestos_clique.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126613
+    m_Key: options.acesso.gestos_clique.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126614
+    m_Key: options.acesso.gestos_clique.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126615
+    m_Key: options.visual.tela_cheia.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126616
+    m_Key: options.visual.tela_cheia.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126617
+    m_Key: options.visual.tela_cheia.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126618
+    m_Key: options.visual.tela_cheia.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126619
+    m_Key: options.visual.tela_cheia.desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126620
+    m_Key: options.visual.tela_cheia.ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126621
+    m_Key: options.controles.inverter_roda.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126622
+    m_Key: options.controles.inverter_roda.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126623
+    m_Key: options.controles.inverter_roda.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126624
+    m_Key: options.controles.inverter_roda.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126625
+    m_Key: options.controles.inverter_roda.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126626
+    m_Key: options.controles.inverter_roda.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126627
+    m_Key: options.acesso.idioma.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126628
+    m_Key: options.acesso.idioma.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126629
+    m_Key: options.acesso.idioma.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126630
+    m_Key: options.acesso.idioma.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126631
+    m_Key: options.acesso.idioma.pt-BR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126632
+    m_Key: options.acesso.idioma.en
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126633
+    m_Key: options.acesso.idioma.es
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126634
+    m_Key: options.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126635
+    m_Key: options.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126636
+    m_Key: options.missing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126637
+    m_Key: options.tab.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126638
+    m_Key: options.tab.table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126639
+    m_Key: options.tab.accessibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126640
+    m_Key: options.tab.display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126641
+    m_Key: options.tab.controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126642
+    m_Key: options.tab.language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126643
+    m_Key: options.group.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126644
+    m_Key: options.group.others
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126645
+    m_Key: options.group.behavior
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126646
+    m_Key: options.group.aids
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126647
+    m_Key: options.craft.intro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126648
+    m_Key: options.craft.outro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126649
+    m_Key: options.keys
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126650
+    m_Key: options.keys.pad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126651
+    m_Key: pause.options
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

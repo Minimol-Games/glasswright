@@ -27,7 +27,10 @@ namespace Glasswright.Persistence
         public GameState State { get; }
 
         /// <summary>O jogo começou agora, sem save para continuar (HTML: NV.load → true).</summary>
-        public bool IsNew { get; }
+        public bool IsNew { get; private set; }
+
+        /// <summary>O jogo novo já começou: a casa que recarrega não mostra a chegada de novo.</summary>
+        public void MarkStarted() => IsNew = false;
 
         /// <summary>Falso quando não dá para gravar sem perder um save que não abriu.</summary>
         public bool CanSave => _service != null;

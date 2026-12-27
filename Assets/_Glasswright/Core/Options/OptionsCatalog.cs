@@ -1,0 +1,82 @@
+using System.Collections.Generic;
+using System.Linq;
+
+namespace Glasswright.Core.Options
+{
+    /// <summary>
+    /// E11 · as opções da tela, na ordem do HTML (Data/Html/common/options-screen.json, tirado da tela rodando). Só entram
+    /// as que o porte já obedece; as outras chegam com a feature delas (Docs/desvios.md).
+    /// </summary>
+    public static class OptionsCatalog
+    {
+        public const string Language = "acesso.idioma";
+        public const string FullScreen = "visual.tela_cheia";
+
+        private const string Off = "desligado";
+
+        public static IReadOnlyList<OptionEntry> All { get; } = new[]
+        {
+            Step("oficio.visita", "completa", "automatica"),
+            Step("oficio.medicao", "completa", "automatica"),
+            Step("oficio.corte", "completa", "automatica"),
+            Step("oficio.limpeza", "completa", "pular"),
+            Step("oficio.solda", "gesto", "automatica"),
+            Step("oficio.polimento", "gesto", "rapido", "pular"),
+            Step("oficio.cavalete", "completa", "automatica"),
+            Step("oficio.instalacao", "completa", "pular"),
+            Step("oficio.massa", "completa", "automatica"),
+            new OptionEntry(OptionTab.Craft, OptionGroup.CraftOthers, "oficio.separacao", null, "automatica", "manual"),
+
+            Behavior("mesa.luz", "ligada", "desligada"),
+            Behavior("mesa.referencia", "mesa", "janela", "desligada"),
+            Behavior("mesa.silhueta", "visivel", "escondido"),
+            Behavior("mesa.encaixe", "tolerante", "normal", "exato"),
+            Behavior("mesa.rotacao", "ligada", "desligada"),
+            Behavior("mesa.viradas", "ligada", "desligada"),
+            Aid("mesa.bandejas", null, "ligadas", "compradas", "desligadas"),
+            Aid("mesa.localizador", null, "ligado", "comprado", "desligado"),
+            Aid("mesa.lupa", null, "ligada", "comprada", "desligada"),
+            Aid("mesa.mao_guia", null, "ligada", "desligada"),
+            Aid("mesa.contador", null, "ligado", Off),
+            Aid("mesa.radial_foco", Off, "ligado", Off),
+
+            Plain(OptionTab.Accessibility, "acesso.simbolos", "desligados", "ligados", "desligados"),
+            Plain(OptionTab.Accessibility, "acesso.tempo_gestos", "normal", "normal", "folgado", "sem_pressa"),
+            Plain(OptionTab.Accessibility, "acesso.alternar", Off, "ligado", Off),
+            Plain(OptionTab.Accessibility, "acesso.gestos_clique", Off, "ligado", Off),
+
+            Plain(OptionTab.Display, FullScreen, "desligada", "desligada", "ligada"),
+            Plain(OptionTab.Controls, "controles.inverter_roda", Off, "ligado", Off),
+            Plain(OptionTab.Language, Language, "pt-BR", "pt-BR", "en", "es"),
+        };
+
+        // As ferramentas da loja de cada ajuda (HTML: ea).
+        private static readonly Dictionary<string, string[]> Store = new Dictionary<string, string[]>
+        {
+            ["mesa.bandejas"] = new[] { "L01", "L02" },
+            ["mesa.localizador"] = new[] { "L03" },
+            ["mesa.lupa"] = new[] { "L04" },
+        };
+
+        /// <summary>As opções de uma aba, na ordem da tela.</summary>
+        public static IReadOnlyList<OptionEntry> Of(OptionTab tab) => All.Where(o => o.Tab == tab).ToList();
+
+        /// <summary>
+        /// O valor "Quando tiver" ainda não faz nada: a oficina não tem a ferramenta (HTML: esmaecido, W e "compr").
+        /// </summary>
+        public static bool NeedsPurchase(string id, string value, ICollection<string> owned) =>
+            value != null && value.StartsWith("compr") && Store.TryGetValue(id, out var tools) && !tools.Any(owned.Contains);
+
+        private static OptionEntry Step(string id, params string[] values) =>
+            new OptionEntry(OptionTab.Craft, OptionGroup.CraftSteps, id, null, values);
+
+        private static OptionEntry Behavior(string id, params string[] values) =>
+            new OptionEntry(OptionTab.Table, OptionGroup.TableBehavior, id, null, values);
+
+        private static OptionEntry Aid(string id, string byDefault, params string[] values) =>
+            new OptionEntry(OptionTab.Table, OptionGroup.TableAids, id, byDefault, values);
+
+        private static OptionEntry Plain(OptionTab tab, string id, string byDefault, params string[] values) =>
+            new OptionEntry(tab, OptionGroup.None, id, byDefault, values);
+    }
+}

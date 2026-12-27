@@ -762,6 +762,9 @@ namespace Glasswright.App.House
                 case PauseChoice.Notebook:
                     OpenNotebook(); // HTML: St.go("caderno")
                     break;
+                case PauseChoice.Options:
+                    OpenOptions(); // HTML: opc → T10
+                    break;
                 case PauseChoice.Restart:
                     RestartBench(); // HTML: rec-sim → GW.benchRestart
                     break;
@@ -803,6 +806,7 @@ namespace Glasswright.App.House
         {
             Achievements.Check();
             UpdateSave();
+            WatchFullScreenKey();
             if (BenchOpen)
             {
                 UpdateBench();

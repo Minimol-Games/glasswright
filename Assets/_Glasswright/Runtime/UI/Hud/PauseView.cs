@@ -27,10 +27,12 @@ namespace Glasswright.UI.Hud
         private const int ControlsButton = 3;
         private const int LeaveButton = 4;
         private const int RestartButton = 5;
+        private const int OptionsButton = 6;
         private const string ConfirmClass = "gw-pausa--conf";
 
-        // A ordem na tela (e do foco pelas setas): Continuar, Recomeçar vitral, Caderno, Arrumar, Controles, Levantar.
-        private static readonly int[] ScreenOrder = { ContinueButton, RestartButton, NotebookButton, TidyButton,
+        // A ordem na tela (e do foco pelas setas): Continuar, Recomeçar vitral, Caderno, Opções, Arrumar, Controles,
+        // Levantar.
+        private static readonly int[] ScreenOrder = { ContinueButton, RestartButton, NotebookButton, OptionsButton, TidyButton,
             ControlsButton, LeaveButton };
 
         // HTML: .coin, var(--gw-latao) com o aro de dentro var(--gw-latao-escuro).
@@ -90,7 +92,7 @@ namespace Glasswright.UI.Hud
             {
                 root.Q<Button>("pausa-continuar"), root.Q<Button>("pausa-caderno"),
                 root.Q<Button>("pausa-arrumar"), root.Q<Button>("pausa-controles"), root.Q<Button>("pausa-levantar"),
-                root.Q<Button>("pausa-recomecar"),
+                root.Q<Button>("pausa-recomecar"), root.Q<Button>("pausa-opcoes"),
             };
             _box = root.Q("pausa-caixa");
             _confirmText = root.Q<Label>("pausa-conf-texto");
@@ -106,7 +108,7 @@ namespace Glasswright.UI.Hud
             if (_coin != null) _coin.generateVisualContent += DrawCoin;
         }
 
-        /// <summary>Os textos fixos: o título, os seis botões, o "Sair é seguro" e a ajuda das teclas.</summary>
+        /// <summary>Os textos fixos: o título, os sete botões, o "Sair é seguro" e a ajuda das teclas.</summary>
         public void SetTexts(string title, string[] buttons, string safe, string help)
         {
             if (_screen == null) OnEnable();
@@ -172,6 +174,7 @@ namespace Glasswright.UI.Hud
                 case ContinueButton: Close(PauseChoice.Continue); break;
                 case NotebookButton: Close(PauseChoice.Notebook); break;
                 case TidyButton: Close(PauseChoice.Tidy); break;
+                case OptionsButton: Close(PauseChoice.Options); break;
                 case LeaveButton: Close(PauseChoice.LeaveTable); break;
                 case ControlsButton: _help.ToggleInClassList(HelpOnClass); break; // HTML: ajuda, #gwHelp.toggle("on")
                 case RestartButton: // HTML: recomecar, a confirmação com o foco no Recomeçar

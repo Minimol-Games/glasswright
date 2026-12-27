@@ -2,6 +2,7 @@ using System;
 using System.Globalization;
 using Glasswright.Core.Bench.Tools;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using Glasswright.UI.Paper;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,7 +20,7 @@ namespace Glasswright.UI.Bench
     /// (bench.card.*). O "Entendi" vem do botão, do Enter, do Espaço, do Esc e do A ou B do gamepad
     /// (HTML: act e key); quem decide se já vale é a bancada.
     /// </summary>
-    public sealed class ToolCardView : MonoBehaviour, IToolCardScreen
+    public sealed class ToolCardView : MonoBehaviour, IToolCardScreen, ISuspendable
     {
         private const string HiddenClass = "gw-cartao-escondido";
         private const string WaitClass = "cartao__ok--espera";
@@ -104,9 +105,12 @@ namespace Glasswright.UI.Bench
         }
 
         // HTML: SCR.cartao.key, Enter, Espaço e Esc; o A e o B do gamepad fazem o mesmo.
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
-            if (!Shown) return;
+            if (!Shown || Suspended) return;
             var k = Keyboard.current;
             var pad = Gamepad.current;
             var pressed = k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame ||

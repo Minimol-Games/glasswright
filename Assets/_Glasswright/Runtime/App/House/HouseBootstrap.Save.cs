@@ -54,7 +54,9 @@ namespace Glasswright.App.House
 
         private void Start()
         {
-            if (_session != null && _session.IsNew) ShowArrival();
+            if (_session == null || !_session.IsNew) return;
+            _session.MarkStarted();
+            ShowArrival();
         }
 
         // HTML: NV.enterHouse(fresh): o cartão do dia 1 e, ao continuar, a legenda da chegada.

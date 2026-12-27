@@ -1,0 +1,26 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Options.uss" />
+    <ui:VisualElement name="op-tela" class="gw-op gw-op--oculto">
+        <ui:VisualElement name="op-fundo" class="gw-op__fundo" picking-mode="Ignore" />
+        <ui:VisualElement class="gw-op__palco" picking-mode="Ignore">
+            <ui:Button name="op-voltar" class="gw-op__voltar" focusable="false">
+                <ui:VisualElement name="op-seta" class="gw-op__seta" picking-mode="Ignore" />
+            </ui:Button>
+            <ui:Label name="op-titulo" class="gw-op__texto gw-op__titulo" picking-mode="Ignore" />
+            <ui:VisualElement name="op-abas" class="gw-op__abas" />
+            <ui:Label name="op-teclas" class="gw-op__texto gw-op__teclas" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-op__painel">
+                <ui:Label name="op-cab" class="gw-op__texto gw-op__cab" picking-mode="Ignore" />
+                <ui:ScrollView name="op-lista" class="gw-op__lista" horizontal-scroller-visibility="Hidden" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-op__ajuda" picking-mode="Ignore">
+                <ui:Label name="op-ajuda-cab" class="gw-op__texto gw-op__ajuda-cab" picking-mode="Ignore" />
+                <ui:Label name="op-ajuda-nome" class="gw-op__texto gw-op__ajuda-nome" picking-mode="Ignore" />
+                <ui:Label name="op-ajuda-texto" class="gw-op__texto gw-op__ajuda-texto" picking-mode="Ignore" />
+                <ui:Label name="op-ajuda-falta" class="gw-op__texto gw-op__ajuda-falta" picking-mode="Ignore" />
+                <ui:Label name="op-ajuda-padrao" class="gw-op__texto gw-op__ajuda-padrao" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,6 +1,7 @@
 using System;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Localization;
@@ -16,7 +17,7 @@ namespace Glasswright.UI.Bench
     /// Enter, Espaço e o A do gamepad apertam o botão. Os textos vêm da tabela UI (bench.end.*).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchEndPanelView : MonoBehaviour, IBenchEndPanel
+    public sealed class BenchEndPanelView : MonoBehaviour, IBenchEndPanel, ISuspendable
     {
         private const string HiddenClass = "gw-fim-escondido";
         private static readonly Color Gold = new Color32(0xF4, 0xD5, 0x8D, 0xFF); // HTML: --ouro-claro
@@ -91,9 +92,12 @@ namespace Glasswright.UI.Bench
         }
 
         // HTML: o botão primário com o foco: Enter e Espaço o apertam; o A do gamepad faz o mesmo.
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
-            if (!Shown) return;
+            if (!Shown || Suspended) return;
             var k = Keyboard.current;
             var pad = Gamepad.current;
             if (k != null && (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame ||
