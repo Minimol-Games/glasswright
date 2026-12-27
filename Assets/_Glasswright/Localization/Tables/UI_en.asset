@@ -8989,6 +8989,70 @@ MonoBehaviour:
     m_Localized: or
     m_Metadata:
       m_Items: []
+  - m_Id: 8997650502156288
+    m_Localized: Controller (gamepad)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984896
+    m_Localized: Cursor on the stick, A picks up and drops, LB and RB rotate, Start pauses.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984897
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984898
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984899
+    m_Localized: 'With this option on, connect a controller and press any button: a golden cursor appears.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984900
+    m_Localized: 'Controller connected: the stick moves the cursor, A picks up and drops, LB and RB rotate, X flips, Y opens the piles, holding LT selects, B goes back, Start pauses and the d-pad moves through menus.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984901
+    m_Localized: Camera corner
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984902
+    m_Localized: None
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984903
+    m_Localized: Bottom right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984904
+    m_Localized: Bottom left
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984905
+    m_Localized: Top right
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984906
+    m_Localized: A table corner where pieces never land, for your stream camera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984907
+    m_Localized: A table corner where pieces never land, for your stream camera.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984908
+    m_Localized: 'The controller works on every screen: the stick moves the cursor, A picks up and drops, LB and RB rotate, Y opens the piles, Start pauses. The buttons show on screen with your controller''s names (Xbox, Steam Deck, PlayStation or Nintendo).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984909
+    m_Localized: 'Default: None. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984910
+    m_Localized: 'Default: On. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

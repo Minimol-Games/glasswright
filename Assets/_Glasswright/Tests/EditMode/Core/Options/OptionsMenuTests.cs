@@ -91,6 +91,22 @@ namespace Glasswright.Core.Tests.Options
         }
 
         [Test]
+        public void IsGamepadOn_NewGame_IsOn_UntilTurnedOff()
+        {
+            var s = NewGameFactory.Create(HtmlContent.Instance);
+            Assert.IsTrue(OptionsCatalog.IsGamepadOn(s, HtmlContent.Instance));
+            s.Options.Remove(OptionsCatalog.Gamepad);
+            Assert.IsTrue(OptionsCatalog.IsGamepadOn(s, HtmlContent.Instance));
+
+            var menu = new OptionsMenu(s, HtmlContent.Instance, OptionTab.Controls);
+            menu.Focus(menu.Rows.Count - 1);
+            Assert.AreEqual(OptionsCatalog.Gamepad, menu.Selected.Id);
+            Assert.AreEqual("ligado", menu.ValueOf(menu.Selected));
+            menu.Step(1);
+            Assert.IsFalse(OptionsCatalog.IsGamepadOn(s, HtmlContent.Instance));
+        }
+
+        [Test]
         public void Choose_AccessibilityAndControls_ReachTheTable()
         {
             var c = HtmlContent.Instance;

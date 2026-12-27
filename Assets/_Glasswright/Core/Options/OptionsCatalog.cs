@@ -24,6 +24,8 @@ namespace Glasswright.Core.Options
         public const string LowPower = "acesso.baixo_consumo";
         public const string Brightness = "visual.brilho";
         public const string KeyboardShortcuts = "controles.atalhos";
+        public const string Gamepad = "controles.controle";
+        public const string CameraCorner = "streamer.canto";
 
         private const string Off = "desligado";
 
@@ -67,10 +69,12 @@ namespace Glasswright.Core.Options
             Plain(OptionTab.Accessibility, "acesso.gestos_clique", Off, "ligado", Off),
 
             Plain(OptionTab.Display, LowPower, Off, "ligado", Off),
+            Plain(OptionTab.Display, CameraCorner, "nenhum", "nenhum", "inf_dir", "inf_esq", "sup_dir"),
             Plain(OptionTab.Display, Brightness, "100", "80", "90", "100", "110", "120"),
             Plain(OptionTab.Display, FullScreen, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Controls, "controles.inverter_roda", Off, "ligado", Off),
             Plain(OptionTab.Controls, KeyboardShortcuts, "padrao", "remapear"),
+            Plain(OptionTab.Controls, Gamepad, "ligado", "ligado", Off),
             Plain(OptionTab.Language, Language, "pt-BR", "pt-BR", "en", "es"),
         };
 
@@ -87,6 +91,9 @@ namespace Glasswright.Core.Options
 
         /// <summary>Modo de baixo consumo ligado (HTML: R.baixoConsumo).</summary>
         public static bool IsLowPower(GameState s, IGameContent c) => OptionsFlow.Value(s, c, LowPower) == "ligado";
+
+        /// <summary>O jogo ouve o gamepad (HTML: Ft, controles.controle). Sem valor no save, ouve.</summary>
+        public static bool IsGamepadOn(GameState s, IGameContent c) => OptionsFlow.Value(s, c, Gamepad) != Off;
 
         /// <summary>Movimento reduzido ligado (HTML: R.movReduzido).</summary>
         public static bool IsMotionReduced(GameState s, IGameContent c) => OptionsFlow.Value(s, c, ReducedMotion) == "ligado";

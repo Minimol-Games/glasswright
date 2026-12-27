@@ -8947,6 +8947,70 @@ MonoBehaviour:
     m_Key: options.keys.or
     m_Metadata:
       m_Items: []
+  - m_Id: 8997650502156288
+    m_Key: options.controles.controle.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984896
+    m_Key: options.controles.controle.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984897
+    m_Key: options.controles.controle.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984898
+    m_Key: options.controles.controle.desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984899
+    m_Key: options.pad.later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984900
+    m_Key: options.pad.connected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984901
+    m_Key: options.streamer.canto.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984902
+    m_Key: options.streamer.canto.nenhum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984903
+    m_Key: options.streamer.canto.inf_dir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984904
+    m_Key: options.streamer.canto.inf_esq
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984905
+    m_Key: options.streamer.canto.sup_dir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984906
+    m_Key: options.streamer.canto.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984907
+    m_Key: options.streamer.canto.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984908
+    m_Key: options.controles.controle.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984909
+    m_Key: options.streamer.canto.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984910
+    m_Key: options.controles.controle.default
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

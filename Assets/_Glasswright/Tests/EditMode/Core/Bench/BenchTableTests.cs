@@ -53,6 +53,13 @@ namespace Glasswright.Core.Tests.Bench
                 Objective = (bool)o["objective"]!,
                 Saucer = (bool)o["saucer"]!,
                 Reserve = (bool)o["reserve"]!,
+                CameraCorner = (string)o["corner"] switch
+                {
+                    "inf_dir" => CameraCorner.BottomRight,
+                    "inf_esq" => CameraCorner.BottomLeft,
+                    "sup_dir" => CameraCorner.TopRight,
+                    _ => CameraCorner.None,
+                },
                 GridMasks = GridMasks(c),
             };
             var glass = HtmlWindows.Get((string)c["window"]);

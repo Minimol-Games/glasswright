@@ -69,6 +69,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Contorno claro nas peças e a madeira mais clara (HTML: acesso.contraste_ui "ligado", p9).</summary>
         public bool HighContrast { get; set; }
 
+        /// <summary>O canto que as peças evitam ao espalhar (HTML: streamer.canto).</summary>
+        public CameraCorner CameraCorner { get; set; }
+
         /// <summary>Menos brilho na mesa e na solda, e o tampo sem inclinação (HTML: R.baixoConsumo).</summary>
         public bool LowPower { get; set; }
 
@@ -110,6 +113,13 @@ namespace Glasswright.Core.Bench.Table
                 RightSpotGlow = Value("mesa.brilho") == "ligado",
                 FirstTableGlow = s.TableLevel != TableLevel.Challenge,
                 HighContrast = OptionsCatalog.IsHighContrast(s, c),
+                CameraCorner = Value(OptionsCatalog.CameraCorner) switch
+                {
+                    "inf_dir" => CameraCorner.BottomRight,
+                    "inf_esq" => CameraCorner.BottomLeft,
+                    "sup_dir" => CameraCorner.TopRight,
+                    _ => CameraCorner.None,
+                },
                 LowPower = OptionsCatalog.IsLowPower(s, c),
                 ReducedMotion = OptionsCatalog.IsMotionReduced(s, c),
             };

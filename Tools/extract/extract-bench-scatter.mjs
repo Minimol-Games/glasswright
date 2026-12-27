@@ -32,6 +32,10 @@ const CASES = [
   { name: "v04-classico-48-sem-giros", window: "V04", cut: "classico", size: 48, options: { rotation: false, flips: false } },
   { name: "v04-classico-48-zonas", window: "V04", cut: "classico", size: 48,
     options: { objective: true, saucer: true, reserve: true } },
+  // H · streamer.canto: o canto da câmera, que as peças evitam (ftq_zonasExtra).
+  { name: "v04-classico-48-canto-inf-dir", window: "V04", cut: "classico", size: 48, options: { corner: "inf_dir" } },
+  { name: "v04-classico-48-canto-inf-esq", window: "V04", cut: "classico", size: 48, options: { corner: "inf_esq" }, respread: 1 },
+  { name: "v04-classico-48-canto-sup-dir", window: "V04", cut: "classico", size: 48, options: { corner: "sup_dir" } },
   { name: "v04-classico-48-espalhar-2", window: "V04", cut: "classico", size: 48, respread: 2 },
   { name: "v04-classico-48-manual", window: "V04", cut: "classico", size: 48, options: { manual: true } },
   { name: "v01-radial-96", window: "V01", cut: "radial", size: 96, seed: 23 },
@@ -69,6 +73,7 @@ try {
     const r = await bench.evaluate((c) => {
       const X = window.__gwX, o = c.options;
       X.R.movReduzido = o.reduced;
+      X.f.s.opcoes["streamer.canto"] = o.corner ?? "nenhum";
       // Conta as arrumações em grade (_layout) do caso: zCasa ,6 também sai do empacotador.
       const P = X.C7.prototype, layout = P.__layout0 || (P.__layout0 = P._layout);
       let grid = 0;

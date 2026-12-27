@@ -177,6 +177,7 @@ namespace Glasswright.Core.Tests.Flow
             Assert.IsTrue(o.Counter);
             Assert.IsTrue(o.LightTable);
             Assert.IsTrue(o.RightSpotGlow && o.FirstTableGlow);
+            Assert.AreEqual(CameraCorner.None, o.CameraCorner);
 
             s.FirstSolderDone = s.SolderTutorialDone = true;
             foreach (var (id, value) in new[]
@@ -187,6 +188,7 @@ namespace Glasswright.Core.Tests.Flow
                          ("controles.inverter_roda", "ligado"), ("mesa.figuras", "desligadas"),
                          ("mesa.radial_foco", "ligado"), ("mesa.contador", "desligado"), ("mesa.luz", "desligada"),
                          ("mesa.silhueta", "escondido"), ("mesa.brilho", "desligado"),
+                         ("streamer.canto", "inf_esq"),
                      })
                 OptionsFlow.SetOption(s, C, id, value);
 
@@ -200,6 +202,7 @@ namespace Glasswright.Core.Tests.Flow
             Assert.AreEqual(GestureTime.NoRush, o.GestureTime);
             Assert.IsTrue(o.ToggleHold);
             Assert.IsFalse(o.RightSpotGlow);
+            Assert.AreEqual(CameraCorner.BottomLeft, o.CameraCorner);
             Assert.IsTrue(o.ColorSymbols);
             Assert.IsTrue(o.InvertWheel);
             Assert.IsFalse(o.Figures);

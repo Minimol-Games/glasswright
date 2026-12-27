@@ -132,13 +132,15 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(_boot.GlassCo.ReducedMotion);
 
             yield return Tap(_keyboard.eKey);
-            Assert.AreEqual("Brilho", view.Page.Rows[1].Name);
+            Assert.AreEqual("Brilho", view.Page.Rows[2].Name);
+            yield return Tap(_keyboard.downArrowKey);
             yield return Tap(_keyboard.downArrowKey);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual(1.1, _boot.ShownCorrection.Brightness, 1e-9);
             Assert.IsTrue(ScreenCorrectionGlobals.CorrectsImage);
             Assert.IsFalse(HasFilter(view), "HTML: na casa o brilho não mexe no texto");
 
+            yield return Tap(_keyboard.upArrowKey);
             yield return Tap(_keyboard.upArrowKey);
             Assert.AreEqual("Modo de baixo consumo", view.Page.HelpName);
             var (rate, vSync) = (Application.targetFrameRate, QualitySettings.vSyncCount);

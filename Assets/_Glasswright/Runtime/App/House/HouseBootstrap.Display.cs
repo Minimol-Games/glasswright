@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Glasswright.Core.Options;
+using Glasswright.Framework.Input;
 using Glasswright.Framework.Rendering;
 using UnityEngine;
 using UnityEngine.UIElements;
@@ -44,6 +45,7 @@ namespace Glasswright.App.House
         private void SyncDisplay()
         {
             SetLowPower(OptionsCatalog.IsLowPower(State, _content));
+            GamepadSwitch.Set(OptionsCatalog.IsGamepadOn(State, _content));
             var reduced = OptionsCatalog.IsMotionReduced(State, _content);
             if (reduced != ReducedMotion)
             {
@@ -88,6 +90,7 @@ namespace Glasswright.App.House
         private void DisposeDisplay()
         {
             _display = null;
+            GamepadSwitch.Set(true);
             SetLowPower(false);
             ScreenCorrectionGlobals.Set(ScreenCorrection.None, 1);
             if (_filtersPanels) FilterPanels(false);

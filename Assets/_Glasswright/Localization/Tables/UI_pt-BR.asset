@@ -8979,6 +8979,70 @@ MonoBehaviour:
     m_Localized: ou
     m_Metadata:
       m_Items: []
+  - m_Id: 8997650502156288
+    m_Localized: Controle (gamepad)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984896
+    m_Localized: "Cursor no anal\xF3gico, A pega e solta, LB e RB giram, Start pausa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984897
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984898
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984899
+    m_Localized: "Com a op\xE7\xE3o ligada, conecte um controle e aperte qualquer bot\xE3o: aparece um cursor dourado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984900
+    m_Localized: "Controle conectado: anal\xF3gico move o cursor, A pega e solta, LB e RB giram, X vira, Y abre os montes, LT segurado seleciona, B volta, Start pausa e o direcional anda pelos menus."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984901
+    m_Localized: "Canto da c\xE2mera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984902
+    m_Localized: Nenhum
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984903
+    m_Localized: Inferior direito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984904
+    m_Localized: Inferior esquerdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984905
+    m_Localized: Superior direito
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984906
+    m_Localized: "Um canto da mesa onde as pe\xE7as nunca caem, para a c\xE2mera da transmiss\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984907
+    m_Localized: "Um canto da mesa onde as pe\xE7as nunca caem, para a c\xE2mera da transmiss\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984908
+    m_Localized: "O controle funciona em todas as telas: anal\xF3gico move o cursor, A pega e solta, LB e RB giram, Y abre os montes, Start pausa. Os bot\xF5es aparecem na tela com os nomes do seu controle (Xbox, Steam Deck, PlayStation ou Nintendo)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984909
+    m_Localized: "Padr\xE3o: Nenhum. Nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984910
+    m_Localized: "Padr\xE3o: Ligado. Nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

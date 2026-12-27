@@ -8975,6 +8975,70 @@ MonoBehaviour:
     m_Localized: o
     m_Metadata:
       m_Items: []
+  - m_Id: 8997650502156288
+    m_Localized: Mando
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984896
+    m_Localized: Cursor en el stick, A toma y suelta, LB y RB giran, Start pausa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984897
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984898
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984899
+    m_Localized: "Con esta opci\xF3n activada, conecta un mando y pulsa cualquier bot\xF3n: aparece un cursor dorado."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984900
+    m_Localized: "Mando conectado: el stick mueve el cursor, A toma y suelta, LB y RB giran, X da vuelta, Y abre los montones, mantener LT selecciona, B vuelve, Start pausa y la cruceta recorre los men\xFAs."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984901
+    m_Localized: "Rinc\xF3n de la c\xE1mara"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984902
+    m_Localized: Ninguno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984903
+    m_Localized: Inferior derecho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984904
+    m_Localized: Inferior izquierdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984905
+    m_Localized: Superior derecho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984906
+    m_Localized: "Un rinc\xF3n de la mesa donde las piezas nunca caen, para la c\xE1mara de la transmisi\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984907
+    m_Localized: "Un rinc\xF3n de la mesa donde las piezas nunca caen, para la c\xE1mara de la transmisi\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984908
+    m_Localized: 'El mando funciona en todas las pantallas: el stick mueve el cursor, A toma y suelta, LB y RB giran, Y abre los montones, Start pausa. Los botones aparecen en pantalla con los nombres de tu mando (Xbox, Steam Deck, PlayStation o Nintendo).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984909
+    m_Localized: "Por defecto: Ninguno. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8997653131984910
+    m_Localized: "Por defecto: Activado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
