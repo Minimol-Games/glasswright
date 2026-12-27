@@ -5,6 +5,7 @@ using Glasswright.UI.Bench;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.DualShock;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
@@ -63,6 +64,19 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(view.ShowsGamepad);
             CollectionAssert.AreEqual(new[] { "A", "B", "LB", "RB", "Y" }, view.KeyTexts);
             Assert.AreEqual(view.Text("bench.hints.rotate"), view.ItemTexts[2]);
+
+            // Outro controle na mão: os nomes são os da marca dele (HTML: mo e Z8).
+            var dualShock = InputSystem.AddDevice<DualShockGamepad>();
+            Press(dualShock.rightShoulder);
+            yield return null;
+            Release(dualShock.rightShoulder);
+            yield return null;
+            CollectionAssert.AreEqual(new[] { "\u2715", "\u25CB", "L1", "R1", "\u25B3" }, view.KeyTexts);
+            Press(_gamepad.rightShoulder);
+            yield return null;
+            Release(_gamepad.rightShoulder);
+            yield return null;
+            CollectionAssert.AreEqual(new[] { "A", "B", "LB", "RB", "Y" }, view.KeyTexts);
 
             // O mouse que anda volta às teclas.
             Set(_mouse.delta, new Vector2(12, 0));

@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.Globalization;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
+using Glasswright.Framework.Input;
 using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -28,6 +30,7 @@ namespace Glasswright.UI.Paper
         private RackPage _page;
         private RackActions _actions;
         private bool _pad;
+        private PadFamily _padFamily;
         private int _shownFrame = -1;
 
         /// <summary>As folhas da família no catálogo do Sr. Hale, pelo índice.</summary>
@@ -145,8 +148,10 @@ namespace Glasswright.UI.Paper
 
         private void SetPad(bool pad)
         {
-            if (_pad == pad) return;
+            var family = PadButtons.Family;
+            if (_pad == pad && _padFamily == family) return;
             _pad = pad;
+            _padFamily = family;
             ShowKeys();
         }
 
@@ -288,8 +293,7 @@ namespace Glasswright.UI.Paper
             foreach (var g in _glyphs)
             {
                 if (g.Id != id) continue;
-                var s = _pad ? g.Pad : g.Keyboard;
-                return s == null || s.IsEmpty ? id : s.GetLocalizedString();
+                return g.Text(_pad);
             }
             return id;
         }

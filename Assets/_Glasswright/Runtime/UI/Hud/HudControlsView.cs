@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Glasswright.Framework.Input;
 using UnityEngine;
 using UnityEngine.UIElements;
 
@@ -112,10 +113,9 @@ namespace Glasswright.UI.Hud
             foreach (var g in _glyphs)
             {
                 if (g.Id != id) continue;
-                var s = pad ? g.Pad : g.Keyboard;
-                return s == null || s.IsEmpty ? id : s.GetLocalizedString();
+                return g.Text(pad);
             }
-            return id;
+            return pad ? PadButtons.Name(id) : id;
         }
 
         /// <summary>A janela em arco com a cruz do HTML (svg 26×30 do #back).</summary>

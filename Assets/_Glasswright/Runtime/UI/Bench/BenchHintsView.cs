@@ -29,6 +29,7 @@ namespace Glasswright.UI.Bench
         private StringTable _table;
         private IReadOnlyList<TableHintItem> _items;
         private bool _gamepad;
+        private PadFamily _family;
 
         /// <summary>A barra está à vista (para os testes).</summary>
         public bool Shown => _items != null && _root != null && !_root.ClassListContains(HiddenClass);
@@ -73,7 +74,9 @@ namespace Glasswright.UI.Bench
         /// <inheritdoc />
         public void Show(IReadOnlyList<TableHintItem> items, bool gamepad)
         {
-            if (ReferenceEquals(items, _items) && gamepad == _gamepad) return;
+            var family = PadButtons.Family;
+            if (ReferenceEquals(items, _items) && gamepad == _gamepad && family == _family) return;
+            _family = family;
             _items = items;
             _gamepad = gamepad;
             Refresh();
@@ -92,6 +95,8 @@ namespace Glasswright.UI.Bench
         {
             if (_root == null) return;
             _root.EnableInClassList(HiddenClass, _items == null);
+            _bar.EnableInClassList("gw-dicas--ps", _family == PadFamily.PlayStation);
+            _bar.EnableInClassList("gw-dicas--nin", _family == PadFamily.Nintendo);
             _bar.Clear();
             if (_items == null) return;
             for (var i = 0; i < _items.Count; i++)
@@ -103,10 +108,14 @@ namespace Glasswright.UI.Bench
                 it.EnableInClassList("gw-dicas__it--sem-tecla", item.Keys.Length == 0);
                 for (var k = 0; k < item.Keys.Length; k++)
                 {
-                    var key = MakeLabel(!_gamepad && _keys != null ? _keys.Relabel(item.Keys[k]) : item.Keys[k],
-                        "gw-dicas__tecla");
+                    var name = _gamepad ? PadButtonNames.Of(_family, item.Keys[k])
+                        : _keys != null ? _keys.Relabel(item.Keys[k]) : item.Keys[k];
+                    var key = MakeLabel(name, "gw-dicas__tecla");
                     key.AddToClassList(_gamepad ? "gw-dicas__glifo" : "gw-dicas__kbd");
                     key.EnableInClassList("gw-dicas__glifo--primeiro", _gamepad && k == 0);
+                    // HTML: G8, a cor é a do botão; os de mais de uma letra são pílulas.
+                    if (_gamepad)
+                        key.AddToClassList("gw-dicas__glifo--" + (item.Keys[k].Length > 1 ? "pilula" : item.Keys[k].ToLowerInvariant()));
                     it.Add(key);
                 }
                 it.Add(MakeLabel(Text(item.TextKey) ?? "", "gw-dicas__texto"));

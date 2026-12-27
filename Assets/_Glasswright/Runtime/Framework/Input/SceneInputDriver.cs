@@ -4,6 +4,7 @@ using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using UnityEngine.UIElements;
 
 namespace Glasswright.Framework.Input
@@ -128,12 +129,29 @@ namespace Glasswright.Framework.Input
             var now = Time.realtimeSinceStartupAsDouble;
             _reading.Tick(now);
             SyncDialogueLayer();
+            NoteDevice();
 
             HandlePointer(now);
             if (_dragging || _holding) HandleNudge(now);
             else HandleNavigate();
             HandleSubmit(now);
             SyncDialogueLayer();
+        }
+
+        // A08 · qualquer tecla mostra as teclas e qualquer botão (ou analógico) mostra os do controle, como na bancada do HTML.
+        private void NoteDevice()
+        {
+            var keyboard = Keyboard.current;
+            if (keyboard != null && keyboard.anyKey.wasPressedThisFrame) _reading.Use(InputVia.Keyboard);
+            var pad = Gamepad.current;
+            if (pad == null || !pad.wasUpdatedThisFrame) return;
+            var controls = pad.allControls;
+            for (var i = 0; i < controls.Count; i++)
+            {
+                if (!(controls[i] is ButtonControl button) || !button.wasPressedThisFrame) continue;
+                _reading.Use(InputVia.Gamepad);
+                return;
+            }
         }
 
         // A fala modal é uma camada do dono do clique (GWINPUT.topo → "fala").

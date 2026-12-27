@@ -79,8 +79,8 @@
     color: #2C2116;
 }
 
-/* HTML: .gp-glifo (28 de altura, mínimo 28 de largura, folga 0 6, canto 14, DM Sans 800 15 px, aqui o 700) com
-   :is(.gp-a, .gp-b, .gp-x, .gp-y) em #3A3842 e #F3EEE4; + .gp-glifo a 4 px. */
+/* HTML: .gp-glifo (28 de altura, mínimo 28 de largura, folga 0 6, canto 14, DM Sans 800 15 px, aqui o 700);
+   + .gp-glifo a 4 px. */
 .gw-dicas__glifo {
     min-width: 28px;
     height: 28px;
@@ -90,11 +90,64 @@
     border-bottom-width: 2px;
     border-color: rgba(0, 0, 0, 0.25);
     background-color: #3A3842;
-    color: #F3EEE4;
+    color: #FFFFFF;
     font-size: 15px;
     -unity-text-align: middle-center;
 }
 
 .gw-dicas__glifo--primeiro {
     margin-left: 0;
+}
+
+/* A08 · HTML: .gp-a, .gp-b, .gp-x, .gp-y e .gp-pilula; no controle da PlayStation (#palco.gp-ps) e no da Nintendo
+   (#palco.gp-nin) as cores são outras. */
+.gw-dicas__glifo--a {
+    background-color: #E2B866;
+    color: #2B1C11;
+}
+
+.gw-dicas__glifo--b {
+    background-color: #D9534F;
+}
+
+.gw-dicas__glifo--x {
+    background-color: #3A7BD5;
+}
+
+.gw-dicas__glifo--y {
+    background-color: #D9A23C;
+    color: #1B1306;
+}
+
+.gw-dicas__glifo--pilula {
+    min-width: 38px;
+    border-radius: 8px;
+}
+
+.gw-dicas--ps .gw-dicas__glifo--a {
+    background-color: #5B8DEF;
+    color: #FFFFFF;
+}
+
+.gw-dicas--ps .gw-dicas__glifo--b {
+    background-color: #E4545B;
+    color: #FFFFFF;
+}
+
+.gw-dicas--ps .gw-dicas__glifo--x {
+    background-color: #D46FC0;
+    color: #FFFFFF;
+}
+
+.gw-dicas--ps .gw-dicas__glifo--y {
+    background-color: #3FB58C;
+    color: #FFFFFF;
+}
+
+.gw-dicas--nin .gw-dicas__glifo--a,
+.gw-dicas--nin .gw-dicas__glifo--b,
+.gw-dicas--nin .gw-dicas__glifo--x,
+.gw-dicas--nin .gw-dicas__glifo--y {
+    background-color: #3A3842;
+    color: #F3EEE4;
 }

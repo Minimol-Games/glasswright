@@ -23,8 +23,8 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | A05 | Avanço de leitura | Igual | |
 | A06 | Picking e foco | Igual | |
 | A07 | Gestos contínuos | Afinada | Sem os sons contínuos (decisão 6) |
-| A08 | Input | Falta | Glifos por controle: a bancada do HTML troca os nomes dos botões para PlayStation e Nintendo (`mo`, `gp-ps`, `gp-nin`); aqui são sempre os do Xbox |
-| A09 | Cursor | Falta | A mão da Ada: o cursor é o do sistema, com as opções grande e enorme |
+| A08 | Input | Diferente | Os nomes dos botões seguem o controle (Xbox, PlayStation, Nintendo) no jogo todo; no HTML, só na bancada. As frases das Opções citam os do Xbox, como lá |
+| A09 | Cursor | Igual | O do sistema, com as opções grande e enorme. A mão da Ada nunca aparece na v10.3 |
 | A10 | Movimento reduzido | Afinada | A preferência do sistema operacional não é lida |
 | A11 | Save | Diferente | Save completo pelo Platform Toolkit (decisão 4). O menu inicial e os 3 espaços esperam decisão; quando o save falha, só o console avisa |
 | A12 | Auto-reparo | Afinada | O vigia de 3 s e a saída de quem fica sem vidro e sem xelins estão na casa; o Sr. Tobin só aparece na loja e no pátio, nos outros lugares a fala dele vem na legenda |
@@ -124,7 +124,6 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 ## O que falta, por ordem
 
-1. **A09, A08**: a mão da Ada e os glifos por controle.
-2. **E05, E08**: as demonstrações animadas.
-3. **C12, C05**: o mapa vivo e a poeira.
-4. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. **E05, E08**: as demonstrações animadas.
+2. **C12, C05**: o mapa vivo e a poeira.
+3. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.

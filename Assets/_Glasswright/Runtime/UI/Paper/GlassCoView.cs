@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using System.Globalization;
 using Glasswright.Core.Characters;
 using Glasswright.Core.Counter;
+using Glasswright.Core.Options;
+using Glasswright.Framework.Input;
 using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -61,6 +63,7 @@ namespace Glasswright.UI.Paper
         private GlassCoPage _page;
         private GlassCoActions _actions;
         private bool _pad;
+        private PadFamily _padFamily;
         private BlinkClock _blink;
         private VisualElement _haleBody;
         private VisualElement _haleHead;
@@ -256,8 +259,10 @@ namespace Glasswright.UI.Paper
 
         private void SetPad(bool pad)
         {
-            if (_pad == pad) return;
+            var family = PadButtons.Family;
+            if (_pad == pad && _padFamily == family) return;
             _pad = pad;
+            _padFamily = family;
             ShowKeys();
         }
 
@@ -509,8 +514,7 @@ namespace Glasswright.UI.Paper
             foreach (var g in _glyphs)
             {
                 if (g.Id != id) continue;
-                var s = _pad ? g.Pad : g.Keyboard;
-                return s == null || s.IsEmpty ? id : s.GetLocalizedString();
+                return g.Text(_pad);
             }
             return id;
         }
