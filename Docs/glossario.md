@@ -167,6 +167,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Tamanho do texto | `TextLegibility.TextPercent`; folhas geradas por `TextSizeSheets` | `acesso.texto`, `--ts` | H |
 | Papel que rola | `PaperScroll`; tamanho dos papéis em `TextLegibility.PaperPercentOf` | `overflow:auto`, `zL8` | H |
 | Alto contraste | `HighContrast` (`TextLegibility`, `TableSurface`, `BenchTableOptions`), classe `gw-contraste` | `acesso.contraste_ui`, `alto-contraste`, `p9` | H |
+| Baixo consumo | `LowPower` (`BenchTableOptions`, `TableSurface`, `TableCameraRig`, `TableSolderLayer`) | `acesso.baixo_consumo`, `R.baixoConsumo` | H |
 | Correção de cor (daltonismo) e brilho | `ScreenCorrection` | `GW102_CB`, `gw102_aplica` | H |
 | Luz do vitral aos pés do cliente | `WindowLight`, `SetFloorLight` | `GWBinst.cor`, `tinge` | F01 |
 | Expressão | `CharacterExpression` | `ex` | neutra, sorriso, preocupada, surpresa |
