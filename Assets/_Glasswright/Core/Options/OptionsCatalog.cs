@@ -13,6 +13,7 @@ namespace Glasswright.Core.Options
     {
         public const string Language = "acesso.idioma";
         public const string FullScreen = "visual.tela_cheia";
+        public const string TextSize = "acesso.texto";
         public const string PrintLettering = "acesso.fonte_legivel";
         public const string TextSpacing = "acesso.espaco";
         public const string TextBackground = "acesso.fundo_texto";
@@ -48,6 +49,7 @@ namespace Glasswright.Core.Options
             Aid("mesa.contador", null, "ligado", Off),
             Aid("mesa.radial_foco", Off, "ligado", Off),
 
+            Plain(OptionTab.Accessibility, TextSize, "100", "100", "125", "150", "175", "200"),
             Plain(OptionTab.Accessibility, PrintLettering, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Accessibility, TextSpacing, "normal", "normal", "amplo"),
             Plain(OptionTab.Accessibility, TextBackground, "suave", "suave", "opaco"),

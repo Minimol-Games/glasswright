@@ -32,6 +32,16 @@ namespace Glasswright.Core.Tests.Options
             Assert.AreEqual(new TextLegibility(print, wide, solid), TextLegibility.From(_state, C));
         }
 
+        [TestCase("100", 100)]
+        [TestCase("125", 125)]
+        [TestCase("200", 200)]
+        public void From_TextSize_GivesThePercent(string value, int percent)
+        {
+            _state.Options[OptionsCatalog.TextSize] = value;
+            Assert.AreEqual(new TextLegibility(false, false, false, percent), TextLegibility.From(_state, C));
+            Assert.AreEqual(percent, TextLegibility.From(_state, C).TextPercent);
+        }
+
         [TestCase("normal", CursorSize.Normal)]
         [TestCase("grande", CursorSize.Large)]
         [TestCase("enorme", CursorSize.Huge)]

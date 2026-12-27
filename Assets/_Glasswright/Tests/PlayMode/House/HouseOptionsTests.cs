@@ -111,9 +111,9 @@ namespace Glasswright.PlayMode.Tests.House
 
             yield return Tap(_keyboard.eKey);
             yield return Tap(_keyboard.eKey);
-            for (var i = 0; i < 3; i++) yield return Tap(_keyboard.downArrowKey);
+            for (var i = 0; i < 4; i++) yield return Tap(_keyboard.downArrowKey);
             Assert.AreEqual("Correção de cor (daltonismo)", view.Page.HelpName);
-            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[3].Values);
+            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[4].Values);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("protan", _boot.State.Options[OptionsCatalog.ColorCorrection]);
             Assert.IsTrue(_boot.ShownCorrection.CorrectsColor, "vale na hora");
@@ -156,8 +156,20 @@ namespace Glasswright.PlayMode.Tests.House
 
             yield return Tap(_keyboard.eKey);
             yield return Tap(_keyboard.eKey);
-            Assert.AreEqual("Letra de forma nas cartas", view.Page.Rows[0].Name);
-            CollectionAssert.AreEqual(new[] { "Desligada", "Ligada" }, view.Page.Rows[0].Values);
+            Assert.AreEqual("Tamanho do texto", view.Page.Rows[0].Name);
+            CollectionAssert.AreEqual(new[] { "100%", "125%", "150%", "175%", "200%" }, view.Page.Rows[0].Values);
+            var help = root.Q<Label>("op-ajuda-texto");
+            var size = help.resolvedStyle.fontSize;
+            yield return Tap(_keyboard.rightArrowKey);
+            yield return null;
+            Assert.AreEqual(size * 1.25f, help.resolvedStyle.fontSize, 0.06, "vale na hora");
+            yield return Tap(_keyboard.rightArrowKey);
+            yield return null;
+            Assert.AreEqual(size * 1.5f, help.resolvedStyle.fontSize, 0.06, "sai a folha anterior");
+
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Letra de forma nas cartas", view.Page.Rows[1].Name);
+            CollectionAssert.AreEqual(new[] { "Desligada", "Ligada" }, view.Page.Rows[1].Values);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("ligada", s.Options[OptionsCatalog.PrintLettering]);
             Assert.IsTrue(root.ClassListContains(LegibilityDocuments.PrintClass), "vale na hora");
@@ -187,6 +199,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNull(_boot.ShownCursor);
             Assert.IsFalse(root.ClassListContains(LegibilityDocuments.PrintClass) || root.ClassListContains(LegibilityDocuments.WideClass) ||
                 root.ClassListContains(LegibilityDocuments.SolidClass), "de volta ao padrão");
+            yield return null;
+            Assert.AreEqual(size, help.resolvedStyle.fontSize, 0.01);
         }
 
         [UnityTest]
