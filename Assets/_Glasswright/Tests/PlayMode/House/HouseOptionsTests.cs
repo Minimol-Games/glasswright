@@ -132,11 +132,21 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(_boot.GlassCo.ReducedMotion);
 
             yield return Tap(_keyboard.eKey);
-            Assert.AreEqual("Brilho", view.Page.Rows[0].Name);
+            Assert.AreEqual("Brilho", view.Page.Rows[1].Name);
+            yield return Tap(_keyboard.downArrowKey);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual(1.1, _boot.ShownCorrection.Brightness, 1e-9);
             Assert.IsTrue(ScreenCorrectionGlobals.CorrectsImage);
             Assert.IsFalse(HasFilter(view), "HTML: na casa o brilho não mexe no texto");
+
+            yield return Tap(_keyboard.upArrowKey);
+            Assert.AreEqual("Modo de baixo consumo", view.Page.HelpName);
+            var (rate, vSync) = (Application.targetFrameRate, QualitySettings.vSyncCount);
+            yield return Tap(_keyboard.leftArrowKey);
+            Assert.AreEqual(30, Application.targetFrameRate, "HTML: 30 quadros por segundo");
+            Assert.AreEqual(0, QualitySettings.vSyncCount, "com vSync o limite não vale");
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual((rate, vSync), (Application.targetFrameRate, QualitySettings.vSyncCount), "volta ao que era");
         }
 
         [UnityTest]
@@ -276,6 +286,7 @@ namespace Glasswright.PlayMode.Tests.House
             s.Options[OptionsCatalog.ReducedMotion] = "ligado";
             s.Options[OptionsCatalog.Brightness] = "120";
             s.Options[OptionsCatalog.HighContrast] = "ligado";
+            s.Options[OptionsCatalog.LowPower] = "ligado";
 
             var before = _boot.Bench.Table;
             yield return Tap(_keyboard.escapeKey);
@@ -283,7 +294,10 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreNotSame(before, _boot.Bench.Table, "a mesa reabre com as opções novas");
             Assert.IsTrue(_boot.Bench.Table.Pieces[0].Placed, "no mesmo ponto");
             Assert.IsTrue(rig.ReducedMotion, "a câmera vai direto");
-            Assert.IsTrue(Object.FindAnyObjectByType<Glasswright.Bench.Table.TableSurface>().HighContrast, "e as peças ganham o contorno");
+            var surface = Object.FindAnyObjectByType<Glasswright.Bench.Table.TableSurface>();
+            Assert.IsTrue(surface.HighContrast, "e as peças ganham o contorno");
+            Assert.IsTrue(surface.LowPower && surface.SolderLayer.LowPower && rig.LowPower, "e o brilho cai");
+            Assert.LessOrEqual(rig.PixelRatio, 1);
             Assert.IsFalse(rig.Model.Tilted, "HTML: GWTILT, sem o tampo inclinado");
             Assert.AreEqual(1.2f, Shader.GetGlobalFloat("_GwPanelBrightness"), 1e-6, "HTML: na bancada o brilho cobre o palco");
             yield return null;

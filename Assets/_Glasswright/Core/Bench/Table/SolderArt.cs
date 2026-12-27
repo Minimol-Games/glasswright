@@ -33,10 +33,11 @@ namespace Glasswright.Core.Bench.Table
         /// <paramref name="points"/> (também esvaziada) os pontos das linhas quebradas. Com
         /// <paramref name="reducedMotion"/>, sem o pulso da junta mais perto, sem o estalo da gota, sem o vapor e com o
         /// brilho do ferro parado (HTML: R.movReduzido). Em <paramref name="labels"/> (esvaziada antes, quando vem), os
-        /// rótulos de texto: a contagem das chaves e a dica do medidor.
+        /// rótulos de texto: a contagem das chaves e a dica do medidor. Com <paramref name="lowPower"/>, sem o vapor, sem
+        /// o calor em volta da gota nova, sem o brilho da faixa certa e com menos pó (HTML: R.baixoConsumo).
         /// </summary>
         public static void Draw(TableSolder solder, bool reducedMotion, List<CanvasShape> into, List<double2> points,
-            List<SolderLabel> labels = null)
+            List<SolderLabel> labels = null, bool lowPower = false)
         {
             into.Clear();
             points.Clear();
@@ -56,10 +57,10 @@ namespace Glasswright.Core.Bench.Table
             {
                 foreach (var j in keys)
                     if (j.Seated)
-                        Dust(into, j, kp);
+                        Dust(into, j, kp, lowPower);
                 foreach (var j in rest)
                     if (j.Seated)
-                        Dust(into, j, kp);
+                        Dust(into, j, kp, lowPower);
             }
 
             SolderJoint meterJoint = null;
@@ -98,7 +99,7 @@ namespace Glasswright.Core.Bench.Table
                     if (j.Seated)
                     {
                         Drop(into, j.Position, j.Age, j.Grade == SolderGrade.Good ? DropKind.Good : DropKind.Clean, r,
-                            al, reducedMotion);
+                            al, reducedMotion, lowPower);
                         continue;
                     }
                     if (end) continue;
@@ -150,19 +151,19 @@ namespace Glasswright.Core.Bench.Table
                 {
                     var k0 = 1 - f.Age / .4;
                     var at = f.Position + new double2(0, f.Age * 14 * (f.Runny ? 2 : 1));
-                    Drop(into, at, f.Age + .6, f.Runny ? DropKind.Fat : DropKind.Cold, r, k0 * al, reducedMotion);
+                    Drop(into, at, f.Age + .6, f.Runny ? DropKind.Fat : DropKind.Cold, r, k0 * al, reducedMotion, lowPower);
                 }
 
                 foreach (var j in rest)
                 {
                     if (!j.Seated || end && al <= 0) continue;
-                    Drop(into, j.Position, j.Age, DropKind.Clean, r * .8, al, reducedMotion);
+                    Drop(into, j.Position, j.Age, DropKind.Clean, r * .8, al, reducedMotion, lowPower);
                 }
             }
 
             Base(into, points);
             Iron(into, points, solder.Iron, solder.Target != null ? -.55 : -.7);
-            if (!reducedMotion) Steam(into, solder.Iron, solder.Time);
+            if (!reducedMotion && !lowPower) Steam(into, solder.Iron, solder.Time);
 
             // O brilho da ponta do ferro: seguro, pulsando; sobre uma junta, parado.
             var hover = solder.Hover != null && solder.Held == null && state == SolderState.Waiting;
@@ -178,7 +179,7 @@ namespace Glasswright.Core.Bench.Table
             }
 
             if (!end && al > 0 && meterJoint != null)
-                Meter(into, labels, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r);
+                Meter(into, labels, meterJoint.Position, meterFraction, meterHeld, solder.Band(meterJoint), r, lowPower);
 
             // Os chips das notas e dos avisos, até a luz (HTML: _gwChips).
             if (!end && labels != null)
@@ -273,13 +274,13 @@ namespace Glasswright.Core.Bench.Table
 
         // HTML: _gwGota, a gota quente (laranja) que esfria até a prata pela idade.
         private static void Drop(List<CanvasShape> into, double2 p, double age, DropKind kind, double r, double k0,
-            bool reducedMotion)
+            bool reducedMotion, bool lowPower)
         {
             var k = math.saturate(age / .6);
             bool cold = kind == DropKind.Cold, fat = kind == DropKind.Fat, good = kind == DropKind.Good;
             var pop = reducedMotion ? 1 : .82 + .18 * OutCubic(math.saturate(age / .14));
             var rr = r * (cold ? .62 : fat ? 1.2 : good ? .84 : .92) * pop;
-            if (k < 1)
+            if (k < 1 && !lowPower)
                 into.Add(CanvasShape.Arc(p, rr * 3, 0, Full, CanvasPaint.Radial(p, 0, p, rr * 3,
                         new ArtColorStop(0, ArtColor.Rgba(255, 206, 120, .9)),
                         new ArtColorStop(1, ArtColor.Rgba(255, 140, 40, 0))), (1 - k) * .7 * k0));
@@ -330,9 +331,9 @@ namespace Glasswright.Core.Bench.Table
         }
 
         // HTML: _gwPo, o pó que a gota deixa em volta (a fase de polir o tira); mais nas chaves com erro.
-        private static void Dust(List<CanvasShape> into, SolderJoint j, double k0)
+        private static void Dust(List<CanvasShape> into, SolderJoint j, double k0, bool lowPower)
         {
-            if (j.Age < .2 || k0 <= 0) return;
+            if (j.Age < .2 || k0 <= 0 || lowPower && !j.IsKey) return;
             var kk = math.saturate((j.Age - .2) / 1.1) * k0;
             var dirt = math.min(3, j.Dirt);
             var r = j.IsKey ? 62 + 15 * dirt : 42;
@@ -342,7 +343,7 @@ namespace Glasswright.Core.Bench.Table
                 new ArtColorStop(0, ArtColor.Rgba(234, 229, 219, JsToFixed(am, 3))),
                 new ArtColorStop(.55, ArtColor.Rgba(232, 226, 214, JsToFixed(am * .55, 3))),
                 new ArtColorStop(1, ArtColor.Rgba(232, 226, 214, 0))), 1));
-            if (!j.IsKey) return;
+            if (!j.IsKey || lowPower) return;
             var grain = CanvasPaint.Solid(ArtColor.Rgba(244, 240, 230, JsToFixed(.5 * kk, 3)));
             var s0 = (p.x * 13.7 + p.y * 7.3) % 6.28;
             for (var i = 0; i < 9; i++)
@@ -356,7 +357,7 @@ namespace Glasswright.Core.Bench.Table
 
         // HTML: _gwMedidor, o anel da volta com a faixa dourada, as marcas da faixa e, com o ferro seguro, o ponteiro.
         private static void Meter(List<CanvasShape> into, List<SolderLabel> labels, double2 p, double fr, bool active,
-            double2 w, double r)
+            double2 w, double r, bool lowPower)
         {
             var g = math.max(r + 28, 44);
             const double mg = SolderMeter.Margin;
@@ -373,7 +374,7 @@ namespace Glasswright.Core.Bench.Table
                     : SolderMeterText.Holding));
             }
             var alpha = active ? 1 : .8;
-            if (inside)
+            if (inside && !lowPower)
                 into.Add(CanvasShape.Arc(p, g * 1.7, 0, Full, CanvasPaint.Radial(p, g * .5, p, g * 1.7,
                     new ArtColorStop(0, ArtColor.Rgba(255, 226, 122, .55)),
                     new ArtColorStop(1, ArtColor.Rgba(255, 200, 90, 0))), alpha, lighter: true));

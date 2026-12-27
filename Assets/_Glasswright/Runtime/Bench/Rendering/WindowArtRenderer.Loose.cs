@@ -97,11 +97,13 @@ namespace Glasswright.Bench.Rendering
         /// <paramref name="target"/>), e a luz colorida delas vai para <paramref name="multiplyTarget"/> (o fator do
         /// multiply, 1 onde não há luz) e <paramref name="screenTarget"/> (o screen, 0 onde não há): quem compõe põe a
         /// luz entre as duas camadas (HTML: a sombra, a luz e a peça, nessa ordem). Sem elas, a luz não é desenhada.
+        /// Sem <paramref name="sheen"/>, as peças ficam sem a faixa de brilho (HTML: gwBrilho no baixo consumo).
         /// </summary>
         public void RenderLooseLayer(RenderTexture target, LoosePieceArt art, StainedGlass glass,
             IReadOnlyList<CutPiece> pieces, IReadOnlyList<double2> centers, IReadOnlyList<LoosePiece> loose,
             double zoom, double camX, double camY, double pixelRatio, LeadStripArt lead = null, double lidOpen = 1,
-            RenderTexture heldTarget = null, RenderTexture multiplyTarget = null, RenderTexture screenTarget = null)
+            RenderTexture heldTarget = null, RenderTexture multiplyTarget = null, RenderTexture screenTarget = null,
+            bool sheen = true)
         {
             if (_sprites == null) throw new InvalidOperationException("WindowArtStyle sem o shader das peças soltas.");
             var s = PieceSpriteLayout.BoardScale(glass);
@@ -140,6 +142,7 @@ namespace Glasswright.Bench.Rendering
                 LoosePieceDraws.Add(draws, piece, sprite, centers[i], s, q, art.Lit, camera);
                 foreach (var d in draws)
                 {
+                    if (!sheen && d.Sprite == LooseSprite.Specular) continue;
                     switch (d.Sprite)
                     {
                         case LooseSprite.Shadow:

@@ -8731,6 +8731,30 @@ MonoBehaviour:
     m_Key: options.acesso.contraste_ui.desligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8941706879598592
+    m_Key: options.acesso.baixo_consumo.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499328
+    m_Key: options.acesso.baixo_consumo.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499329
+    m_Key: options.acesso.baixo_consumo.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499330
+    m_Key: options.acesso.baixo_consumo.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499331
+    m_Key: options.acesso.baixo_consumo.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499332
+    m_Key: options.acesso.baixo_consumo.desligado
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

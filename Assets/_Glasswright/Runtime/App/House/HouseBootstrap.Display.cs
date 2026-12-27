@@ -6,7 +6,8 @@ using UnityEngine.UIElements;
 
 namespace Glasswright.App.House
 {
-    // H · a correção de cor, o brilho e o movimento reduzido, assim que a opção muda (HTML: gw102_aplica e R.movReduzido).
+    // H · a correção de cor, o brilho, o movimento reduzido e o baixo consumo, assim que a opção muda (HTML: gw102_aplica,
+    // R.movReduzido e R.baixoConsumo).
     public sealed partial class HouseBootstrap
     {
         [Header("Imagem e movimento (H)")]
@@ -18,14 +19,31 @@ namespace Glasswright.App.House
 
         private (ScreenCorrection Correction, bool Bench)? _display;
         private bool _filtersPanels;
+        private int _normalVSync;
+
+        // HTML: _r, no baixo consumo o quadro só anda depois de 1/31 s.
+        internal const int LowPowerFrameRate = 30;
 
         /// <summary>A correção à vista (para os testes).</summary>
         internal ScreenCorrection ShownCorrection => _display?.Correction ?? ScreenCorrection.None;
 
         internal bool ReducedMotion { get; private set; }
 
+        internal bool LowPower { get; private set; }
+
+        // O vSync manda no targetFrameRate, então sai enquanto o limite vale.
+        private void SetLowPower(bool on)
+        {
+            if (on == LowPower) return;
+            LowPower = on;
+            if (on) _normalVSync = QualitySettings.vSyncCount;
+            QualitySettings.vSyncCount = on ? 0 : _normalVSync;
+            Application.targetFrameRate = on ? LowPowerFrameRate : -1;
+        }
+
         private void SyncDisplay()
         {
+            SetLowPower(OptionsCatalog.IsLowPower(State, _content));
             var reduced = OptionsCatalog.IsMotionReduced(State, _content);
             if (reduced != ReducedMotion)
             {
@@ -70,6 +88,7 @@ namespace Glasswright.App.House
         private void DisposeDisplay()
         {
             _display = null;
+            SetLowPower(false);
             ScreenCorrectionGlobals.Set(ScreenCorrection.None, 1);
             if (_filtersPanels) FilterPanels(false);
             _filtersPanels = false;
