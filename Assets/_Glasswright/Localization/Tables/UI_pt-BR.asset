@@ -8603,6 +8603,106 @@ MonoBehaviour:
     m_Localized: 120%
     m_Metadata:
       m_Items: []
+  - m_Id: 8865656166318080
+    m_Localized: Letra de forma nas cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945984
+    m_Localized: "Troca a letra de m\xE3o das cartas, bilhetes e etiquetas por uma letra de forma, mais f\xE1cil de ler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945985
+    m_Localized: "Troca a letra de m\xE3o das cartas, bilhetes e etiquetas por uma letra de forma, mais f\xE1cil de ler."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945986
+    m_Localized: "Padr\xE3o: Desligada. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945987
+    m_Localized: Desligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945988
+    m_Localized: Ligada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945989
+    m_Localized: "Espa\xE7o entre letras e linhas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945990
+    m_Localized: Amplo abre um pouco as letras e as linhas dos textos longos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945991
+    m_Localized: Amplo abre um pouco as letras e as linhas dos textos longos.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945992
+    m_Localized: "Padr\xE3o: Normal. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945993
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945994
+    m_Localized: Amplo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945995
+    m_Localized: "Fundo atr\xE1s do texto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945996
+    m_Localized: "Opaco p\xF5e um fundo chapado atr\xE1s das legendas, falas e dicas, para ler sobre qualquer cena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945997
+    m_Localized: "Opaco p\xF5e um fundo chapado atr\xE1s das legendas, falas e dicas, para ler sobre qualquer cena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945998
+    m_Localized: "Padr\xE3o: Suave. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945999
+    m_Localized: Suave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946000
+    m_Localized: Opaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946001
+    m_Localized: Tamanho do cursor
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946002
+    m_Localized: "Um cursor maior e de alto contraste, mais f\xE1cil de achar na mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946003
+    m_Localized: "Um cursor maior e de alto contraste, mais f\xE1cil de achar na mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946004
+    m_Localized: "Padr\xE3o: Normal. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946005
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946006
+    m_Localized: Grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946007
+    m_Localized: Enorme
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

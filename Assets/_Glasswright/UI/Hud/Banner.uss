@@ -50,7 +50,7 @@
     color: rgb(43, 28, 17);
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw-banner__recibo--vazio {

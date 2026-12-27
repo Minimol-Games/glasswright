@@ -93,7 +93,7 @@
     -unity-text-align: upper-center;
     font-size: 18px;
     color: rgb(241, 230, 204);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-loja__folha {
@@ -262,7 +262,7 @@
     margin: 0;
     padding: 0;
     white-space: normal;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-loja__lapis {
@@ -337,7 +337,7 @@
     margin: 0;
     padding: 0;
     font-size: 23px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw-loja__lista-linha--feita .gw-loja__lista-nome {
@@ -359,13 +359,13 @@
     padding: 0;
     font-size: 20px;
     color: rgb(162, 59, 42);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw-loja__lista-linha--feita .gw-loja__lista-quanto,
 .gw-loja__lista-linha--baixa .gw-loja__lista-quanto {
     color: rgb(90, 70, 48);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-loja__lista-pe {

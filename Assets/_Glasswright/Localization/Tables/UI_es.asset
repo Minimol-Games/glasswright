@@ -8599,6 +8599,106 @@ MonoBehaviour:
     m_Localized: 120%
     m_Metadata:
       m_Items: []
+  - m_Id: 8865656166318080
+    m_Localized: Letra de imprenta en las cartas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945984
+    m_Localized: "Cambia la letra manuscrita de cartas, notas y etiquetas por una letra de imprenta, m\xE1s f\xE1cil de leer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945985
+    m_Localized: "Cambia la letra manuscrita de cartas, notas y etiquetas por una letra de imprenta, m\xE1s f\xE1cil de leer."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945986
+    m_Localized: "Por defecto: Desactivada. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945987
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945988
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945989
+    m_Localized: "Espacio entre letras y l\xEDneas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945990
+    m_Localized: "Amplio separa un poco las letras y las l\xEDneas de los textos largos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945991
+    m_Localized: "Amplio separa un poco las letras y las l\xEDneas de los textos largos."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945992
+    m_Localized: "Por defecto: Normal. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945993
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945994
+    m_Localized: Amplio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945995
+    m_Localized: "Fondo detr\xE1s del texto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945996
+    m_Localized: "Opaco pone un fondo liso detr\xE1s de subt\xEDtulos, di\xE1logos y pistas, para leer sobre cualquier escena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945997
+    m_Localized: "Opaco pone un fondo liso detr\xE1s de subt\xEDtulos, di\xE1logos y pistas, para leer sobre cualquier escena."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945998
+    m_Localized: "Por defecto: Suave. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323945999
+    m_Localized: Suave
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946000
+    m_Localized: Opaco
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946001
+    m_Localized: "Tama\xF1o del cursor"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946002
+    m_Localized: "Un cursor m\xE1s grande y de alto contraste, m\xE1s f\xE1cil de encontrar en la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946003
+    m_Localized: "Un cursor m\xE1s grande y de alto contraste, m\xE1s f\xE1cil de encontrar en la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946004
+    m_Localized: "Por defecto: Normal. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946005
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946006
+    m_Localized: Grande
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8865657323946007
+    m_Localized: Enorme
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -412,7 +412,7 @@
 }
 
 .gw-refcanto__qd-texto {
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
     font-size: 34px;
     color: #3A2413;
     opacity: .6;
@@ -463,7 +463,7 @@
 }
 
 .gw-refcanto__texto {
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
     font-size: 31px;
     color: #3A2413;
     text-shadow: 0 1px 0 rgba(255, 246, 225, .55);
@@ -564,7 +564,7 @@
     font-size: 24px;
     color: #2B1C11;
     white-space: normal;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .ada-tag__tecla {
@@ -586,7 +586,7 @@
     font-size: 22px;
     opacity: 0.85;
     color: #2B1C11;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 /* D10 · HTML: .t06-objetivo com .ftxA-preso e o papel do A-16: centrado, 100 px do topo, até 760 px, Georgia 600
@@ -628,5 +628,5 @@
     -unity-text-align: middle-center;
     -unity-text-outline-width: 0.4px;
     -unity-text-outline-color: rgba(0, 0, 0, 0.65);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }

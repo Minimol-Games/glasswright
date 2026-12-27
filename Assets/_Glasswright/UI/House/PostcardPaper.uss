@@ -45,7 +45,7 @@
     padding: 0;
     font-size: 24.7px;
     white-space: nowrap;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-postal-linha--medida {
@@ -61,7 +61,7 @@
     padding: 0;
     font-size: 31.2px;
     white-space: nowrap;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 /* HTML: italic 18px Georgia em (t·0,58 + 22, 140) e (…, 230), linhas de base. */

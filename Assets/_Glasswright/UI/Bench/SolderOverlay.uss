@@ -177,7 +177,7 @@
 .ada-tag__texto {
     margin: 0;
     padding: 0;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
     font-size: 24px;
     color: #2B1C11;
     white-space: normal;
@@ -201,7 +201,7 @@
 .ada-tag__ass {
     margin: 2px 0 0 0;
     padding: 0;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
     font-size: 22px;
     color: #2B1C11;
     opacity: 0.85;

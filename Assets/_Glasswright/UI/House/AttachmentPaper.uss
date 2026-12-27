@@ -30,7 +30,7 @@
     font-size: 36px;
     color: rgb(59, 74, 122);
     white-space: nowrap;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw-anexo-davy-linha--1 {

@@ -1,3 +1,4 @@
+using Glasswright.Framework.Legibility;
 using UnityEngine;
 using UnityEngine.Experimental.Rendering;
 using UnityEngine.UIElements;
@@ -11,10 +12,12 @@ namespace Glasswright.UI.House
     /// </summary>
     internal sealed class PaperTexture
     {
+        private readonly UIDocument _document;
         private readonly PanelSettings _settings;
 
         public PaperTexture(UIDocument document, Renderer sheet, int width, int height, float pixelRatio, string name)
         {
+            _document = document;
             _settings = Object.Instantiate(document.panelSettings);
             _settings.name = "PanelSettings_" + name;
             _settings.scaleMode = PanelScaleMode.ConstantPixelSize;
@@ -33,6 +36,7 @@ namespace Glasswright.UI.House
             Texture.Create();
             _settings.targetTexture = Texture;
             document.panelSettings = _settings;
+            LegibilityDocuments.Register(document);
             if (sheet == null) return;
             var block = new MaterialPropertyBlock();
             sheet.GetPropertyBlock(block);
@@ -44,6 +48,7 @@ namespace Glasswright.UI.House
 
         public void Release()
         {
+            LegibilityDocuments.Unregister(_document);
             _settings.targetTexture = null;
             Texture.Release();
             Object.Destroy(Texture);

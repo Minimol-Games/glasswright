@@ -197,7 +197,7 @@
     font-size: 25px;
     white-space: normal;
     rotate: -0.7deg;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .cartao__pe {

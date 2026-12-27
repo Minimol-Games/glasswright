@@ -209,7 +209,7 @@
 .gw-est__ada {
     font-size: 18px;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__colunas {
@@ -316,7 +316,7 @@
     font-size: 26px;
     white-space: nowrap;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__riscos {
@@ -345,7 +345,7 @@
 .gw-est__lapis {
     font-size: 17px;
     color: rgb(85, 80, 74);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__caminho .gw-est__lapis {
@@ -356,7 +356,7 @@
     margin: -2px 0 -4px 0;
     font-size: 21px;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__nada {
@@ -440,7 +440,7 @@
 .gw-est__chegou {
     font-size: 18px;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__pe {
@@ -499,13 +499,13 @@
 .gw-est__bilhete-titulo {
     font-size: 21px;
     color: rgb(58, 42, 28);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }
 
 .gw-est__bilhete-texto {
     font-size: 20px;
     color: rgb(58, 42, 28);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-est__galeria {
@@ -524,5 +524,5 @@
     border-color: rgb(63, 90, 69);
     font-size: 21px;
     color: rgb(63, 90, 69);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao-forte);
 }

@@ -310,7 +310,7 @@
     font-size: 20px;
     white-space: normal;
     color: rgb(85, 80, 74);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 /* HTML: .row9, .row9.kb. */
@@ -727,7 +727,7 @@
     padding: 0;
     white-space: normal;
     color: rgb(44, 61, 92);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    -unity-font: var(--gw-letra-de-mao);
 }
 
 .gw-cad__carta-saudacao {

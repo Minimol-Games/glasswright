@@ -6,6 +6,7 @@ using Glasswright.Core.House;
 using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Framework.Input;
+using Glasswright.Framework.Legibility;
 using Glasswright.Framework.Rendering;
 using NUnit.Framework;
 using UnityEngine;
@@ -110,8 +111,9 @@ namespace Glasswright.PlayMode.Tests.House
 
             yield return Tap(_keyboard.eKey);
             yield return Tap(_keyboard.eKey);
-            Assert.AreEqual("Correção de cor (daltonismo)", view.Page.Rows[0].Name);
-            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[0].Values);
+            for (var i = 0; i < 3; i++) yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Correção de cor (daltonismo)", view.Page.HelpName);
+            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[3].Values);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("protan", _boot.State.Options[OptionsCatalog.ColorCorrection]);
             Assert.IsTrue(_boot.ShownCorrection.CorrectsColor, "vale na hora");
@@ -135,6 +137,85 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(1.1, _boot.ShownCorrection.Brightness, 1e-9);
             Assert.IsTrue(ScreenCorrectionGlobals.CorrectsImage);
             Assert.IsFalse(HasFilter(view), "HTML: na casa o brilho não mexe no texto");
+        }
+
+        [UnityTest]
+        public IEnumerator Accessibility_ReadingAndCursor_ApplyAtOnce_ToScreensAndPapers()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            var letter = Object.FindAnyObjectByType<Glasswright.UI.House.LetterPaperView>(FindObjectsInactive.Include);
+            _boot.OpenPause();
+            _boot.Pause.Press(PauseOptions);
+            var view = _boot.OptionsScreen;
+            yield return null;
+            yield return null;
+            var root = view.GetComponent<UIDocument>().rootVisualElement;
+            Assert.IsFalse(root.ClassListContains(LegibilityDocuments.PrintClass));
+            Assert.IsNull(_boot.ShownCursor);
+
+            yield return Tap(_keyboard.eKey);
+            yield return Tap(_keyboard.eKey);
+            Assert.AreEqual("Letra de forma nas cartas", view.Page.Rows[0].Name);
+            CollectionAssert.AreEqual(new[] { "Desligada", "Ligada" }, view.Page.Rows[0].Values);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual("ligada", s.Options[OptionsCatalog.PrintLettering]);
+            Assert.IsTrue(root.ClassListContains(LegibilityDocuments.PrintClass), "vale na hora");
+            Assert.IsTrue(letter == null || letter.GetComponentInChildren<UIDocument>(true).rootVisualElement?
+                .ClassListContains(LegibilityDocuments.PrintClass) != false, "e nos papéis em textura");
+
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Espaço entre letras e linhas", view.Page.HelpName);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.IsTrue(root.ClassListContains(LegibilityDocuments.WideClass));
+            Assert.IsFalse(root.ClassListContains(LegibilityDocuments.WideBenchClass), "na casa, só os textos longos");
+
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Fundo atrás do texto", view.Page.HelpName);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.IsTrue(root.ClassListContains(LegibilityDocuments.SolidClass));
+
+            for (var i = 0; i < 4; i++) yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Tamanho do cursor", view.Page.HelpName);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual(48, _boot.ShownCursor.width);
+            yield return Tap(_keyboard.rightArrowKey);
+            Assert.AreEqual(72, _boot.ShownCursor.width);
+
+            s.Options.Clear();
+            yield return null;
+            Assert.IsNull(_boot.ShownCursor);
+            Assert.IsFalse(root.ClassListContains(LegibilityDocuments.PrintClass) || root.ClassListContains(LegibilityDocuments.WideClass) ||
+                root.ClassListContains(LegibilityDocuments.SolidClass), "de volta ao padrão");
+        }
+
+        [UnityTest]
+        public IEnumerator Legibility_Theme_ChangesTheHandwritingTheSpacingAndTheBackground()
+        {
+            yield return LoadScene();
+            var root = Object.FindObjectsByType<UIDocument>(FindObjectsInactive.Exclude)
+                .Select(d => d.rootVisualElement).First(r => r?.Q("caption") != null);
+            var caption = root.Q<Label>("caption-text");
+            var box = root.Q("caption");
+            var hand = new Label("Ada");
+            hand.AddToClassList("gw-banner__recibo");
+            foreach (var document in Object.FindObjectsByType<UIDocument>(FindObjectsInactive.Exclude))
+                if (document.rootVisualElement?.Q(className: "gw-banner") != null) document.rootVisualElement.Q(className: "gw-banner").Add(hand);
+            Assert.IsNotNull(hand.panel, "sem o banner na cena");
+            yield return null;
+            StringAssert.StartsWith("Caveat", hand.resolvedStyle.unityFont.name);
+            Assert.AreEqual(26, hand.resolvedStyle.fontSize, 0.01);
+
+            _boot.State.Options[OptionsCatalog.PrintLettering] = "ligada";
+            _boot.State.Options[OptionsCatalog.TextSpacing] = "amplo";
+            _boot.State.Options[OptionsCatalog.TextBackground] = "opaco";
+            yield return null;
+            yield return null;
+            StringAssert.StartsWith("DMSans", hand.resolvedStyle.unityFont.name);
+            Assert.AreEqual(22, hand.resolvedStyle.fontSize, 0.01, "HTML: zoom 1 em vez de 1,18");
+            Assert.AreEqual(0.9f, caption.resolvedStyle.letterSpacing, 0.01, "HTML: .03em");
+            Assert.AreEqual(new Color32(0x24, 0x18, 0x0E, 0xFF), (Color32)box.resolvedStyle.borderTopColor);
+            Assert.AreEqual(new Color32(0xF4, 0xE7, 0xCB, 0xFF), (Color32)box.resolvedStyle.backgroundColor);
         }
 
         private static bool HasFilter(Component view) =>

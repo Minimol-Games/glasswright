@@ -1,0 +1,6 @@
+/* A letra de mão das cartas, bilhetes e etiquetas (HTML: Caveat); a opção "Letra de forma" troca as variáveis
+   (Legibility.uss). */
+:root {
+    --gw-letra-de-mao: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+    --gw-letra-de-mao-forte: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-700-latin.ttf");
+}
