@@ -271,7 +271,7 @@ namespace Glasswright.App.House
 
         private void DisposeMemories()
         {
-            foreach (var made in new[] { _photoArt, _pictureArt })
+            foreach (var made in new[] { _photoArt, _pictureArt, _sealArt })
             {
                 foreach (var photo in made.Values)
                 {

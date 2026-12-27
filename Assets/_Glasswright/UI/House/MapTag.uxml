@@ -3,5 +3,7 @@
     <ui:VisualElement name="etiqueta" class="gw-mapa-etiqueta" picking-mode="Ignore">
         <ui:Label name="etiqueta-nome" class="gw-mapa-etiqueta-nome" picking-mode="Ignore" />
         <ui:Label name="etiqueta-linha" class="gw-mapa-etiqueta-linha" picking-mode="Ignore" />
+        <ui:VisualElement name="etiqueta-selo-arte" class="gw-mapa-etiqueta-selo-arte" picking-mode="Ignore" />
+        <ui:VisualElement name="etiqueta-selo" class="gw-mapa-etiqueta-selo" picking-mode="Ignore" />
     </ui:VisualElement>
 </ui:UXML>

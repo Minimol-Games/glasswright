@@ -290,6 +290,7 @@ MonoBehaviour:
   _id: E02
   _hotspot: {fileID: 6532664461596394206}
   _halo: {fileID: 4803691984223138126}
+  _head: {fileID: 4879222575696212925}
 --- !u!1 &1652038027951685010
 GameObject:
   m_ObjectHideFlags: 0
@@ -653,6 +654,7 @@ MonoBehaviour:
   _id: E01
   _hotspot: {fileID: 8783689060047691177}
   _halo: {fileID: 3443923793896842103}
+  _head: {fileID: 4555188387332406105}
 --- !u!1 &2392913019827542593
 GameObject:
   m_ObjectHideFlags: 0
@@ -763,6 +765,7 @@ MonoBehaviour:
   _id: casa
   _hotspot: {fileID: 2265750798366355340}
   _halo: {fileID: 7554734814276003213}
+  _head: {fileID: 7750300593899745419}
 --- !u!1 &2953766936630703992
 GameObject:
   m_ObjectHideFlags: 0
@@ -2361,6 +2364,7 @@ MonoBehaviour:
   _id: mapa
   _cameraAnchor: {fileID: 5929844672867089507}
   _orthographicSize: 0.59
+  _fieldOfView: 0
   _ambientSky: {r: 0.774, g: 0.794, b: 0.824, a: 0.858}
   _ambientGround: {r: 0.41, g: 0.404, b: 0.394, a: 0.858}
   _hotspots:
@@ -2369,6 +2373,7 @@ MonoBehaviour:
   - {fileID: 6532664461596394206}
   - {fileID: 5437471515189993258}
   - {fileID: 4041707902109152462}
+  _lighting: {fileID: 0}
 --- !u!114 &2131628947355236454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2387,6 +2392,9 @@ MonoBehaviour:
   - {fileID: 423490928082220963}
   - {fileID: 8438211635129057788}
   - {fileID: 2761047894844395172}
+  _glassCoFirst: {r: 0.8509804, g: 0.6627451, b: 0.22745098, a: 1}
+  _glassCoOpen: {r: 0.7882353, g: 0.6313726, b: 0.2901961, a: 1}
+  _glassCoClosed: {r: 0.2901961, g: 0.27450982, b: 0.2509804, a: 1}
 --- !u!1 &6584158602751782083
 GameObject:
   m_ObjectHideFlags: 0
@@ -2497,6 +2505,7 @@ MonoBehaviour:
   _id: forn
   _hotspot: {fileID: 5437471515189993258}
   _halo: {fileID: 8169236765314511842}
+  _head: {fileID: 3314046570670130628}
 --- !u!1 &6900756942387445467
 GameObject:
   m_ObjectHideFlags: 0
@@ -3057,6 +3066,7 @@ MonoBehaviour:
   _id: E05
   _hotspot: {fileID: 4041707902109152462}
   _halo: {fileID: 2010365108258667109}
+  _head: {fileID: 7641119266868144403}
 --- !u!1 &8678680281189775743
 GameObject:
   m_ObjectHideFlags: 0

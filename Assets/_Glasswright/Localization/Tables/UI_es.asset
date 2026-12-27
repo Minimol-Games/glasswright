@@ -9067,6 +9067,30 @@ MonoBehaviour:
     m_Localized: "<i>Nota de Ada, prendida en la s\xE1bana:</i> \u201CQuita todas las s\xE1banas antes de nada, por favor. Al gram\xF3fono no le gusta quedarse a oscuras, y a m\xED tampoco me gust\xF3 nunca.\u201D \u2014 A."
     m_Metadata:
       m_Items: []
+  - m_Id: 9071328195674112
+    m_Localized: comprar vidrio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923008
+    m_Localized: "cerrada \xB7 abre despu\xE9s de la 1.\xAA entrega"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923009
+    m_Localized: ver el recuerdo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923010
+    m_Localized: medir la ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923012
+    m_Localized: instalar el vitral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923013
+    m_Localized: "nada por aqu\xED hoy"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

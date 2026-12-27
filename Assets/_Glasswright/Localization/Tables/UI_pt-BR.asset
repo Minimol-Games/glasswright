@@ -9071,6 +9071,30 @@ MonoBehaviour:
     m_Localized: "<i>Bilhete da Ada, preso no len\xE7ol:</i> \u201CTire todos os len\xE7\xF3is antes de qualquer coisa, por favor. O gramofone n\xE3o gosta de ficar no escuro, e eu tamb\xE9m nunca gostei.\u201D \u2014 A."
     m_Metadata:
       m_Items: []
+  - m_Id: 9071328195674112
+    m_Localized: comprar vidro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923008
+    m_Localized: "fechada \xB7 abre depois da 1\xAA entrega"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923009
+    m_Localized: "ver a lembran\xE7a"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923010
+    m_Localized: medir a janela
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923012
+    m_Localized: instalar o vitral
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9071331546923013
+    m_Localized: nada por aqui hoje
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

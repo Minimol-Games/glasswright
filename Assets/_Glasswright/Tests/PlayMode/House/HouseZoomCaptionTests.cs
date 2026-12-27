@@ -241,6 +241,30 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator DispatchWall_OneLabelForEachCrate_UpToTwelve()
+        {
+            yield return LoadScene("pt-BR");
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            Assert.AreEqual(0, _boot.DispatchWall.Shown, "nada saiu");
+            _boot.State.Orders["E01"] = OrderStage.Delivered;
+            _boot.State.GallerySold["v04|radial|100"] = 7;
+            yield return null;
+            Assert.AreEqual(2, _boot.DispatchWall.Shown);
+            Assert.AreEqual("Padaria da Lucy", _boot.DispatchWall.TextOf(0));
+            Assert.AreEqual("Bath|Galeria Pembroke", _boot.DispatchWall.TextOf(1));
+            Assert.IsNotNull(_boot.DispatchWall.Texture);
+
+            _boot.Navigation.Enter(RoomIds.Shop);
+            yield return null;
+            for (var i = 0; i < 14; i++) _boot.State.GallerySold["v04|classico|" + i] = 8;
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            Assert.AreEqual(12, _boot.DispatchWall.Shown, "HTML: L.slice(0, 12)");
+            Assert.AreEqual("Padaria da Lucy", _boot.DispatchWall.TextOf(0), "o painel volta preenchido");
+        }
+
+        [UnityTest]
         public IEnumerator DispatchWall_InEnglish_ShortDateWithoutDe()
         {
             yield return LoadScene("en");

@@ -825,6 +825,8 @@ namespace Glasswright.App.House
             SyncStatus();
             SyncNail();
             SyncTobin();
+            SyncDispatchWall();
+            UpdateMapTags();
             WatchFirstPostman();
             UpdateMeasure();
             UpdateInstall();
@@ -2326,20 +2328,10 @@ namespace Glasswright.App.House
             var lines = new List<string>();
             foreach (var label in ZoomCaptions.DispatchWallCaption(State))
             {
-                string place, glass;
-                if (label.OrderId != null)
-                {
-                    var p = Array.Find(_orderPlaces, x => x.OrderId == label.OrderId);
-                    place = p.Place == null || p.Place.IsEmpty ? "" : p.Place.GetLocalizedString();
-                    glass = p.StainedGlass;
-                }
-                else
-                {
-                    place = _bathGallery.GetLocalizedString();
-                    glass = label.StainedGlass;
-                }
-                var line = place;
-                var name = StainedGlassName(glass);
+                var line = DispatchPlace(label);
+                var name = StainedGlassName(label.OrderId != null
+                    ? Array.Find(_orderPlaces, x => x.OrderId == label.OrderId).StainedGlass
+                    : label.StainedGlass);
                 if (!string.IsNullOrEmpty(name)) line += " · <i>" + name + "</i>";
                 if (label.Day > 0) line += " · " + ShortDate(label.Day);
                 lines.Add(line);
