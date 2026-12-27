@@ -166,6 +166,27 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator MailDesk_GamepadAlone_OpensAndAcceptsTheLetter_WithoutTheStick()
+        {
+            yield return LoadScene();
+            var pad = InputSystem.AddDevice<Gamepad>();
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.Order("E01"));
+            _boot.State.Orders["E01"] = OrderStage.Letter;
+            MailStation().Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            Assert.AreSame(_boot.MailDeskView.Letter, _boot.Input.Focused, "HTML: Qn, o primeiro alvo da tela");
+            for (var i = 0; i < 2; i++)
+            {
+                Press(pad.buttonSouth);
+                yield return null;
+                Release(pad.buttonSouth);
+                yield return null;
+            }
+            Assert.AreEqual(OrderStage.Accepted, _boot.State.Orders["E01"]);
+        }
+
+        [UnityTest]
         public IEnumerator MailDesk_LucysOrderLetter_ShowsHerTextAndAccepts()
         {
             yield return LoadScene();

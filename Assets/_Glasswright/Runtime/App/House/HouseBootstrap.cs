@@ -1188,6 +1188,12 @@ namespace Glasswright.App.House
         /// <summary>A confirmação (para os testes).</summary>
         internal ConfirmView Confirm => _confirm;
 
+        /// <summary>"Virar mesmo assim", o não da pergunta sem nada a caminho (para os testes).</summary>
+        internal string TurnAnywayText => TurnButton(5);
+
+        /// <summary>O sim do bilhete da Ada, que leva às opções (para os testes).</summary>
+        internal string CraftNoteOptionsText => CraftNote(CraftNoteText.OpenOptions);
+
         /// <summary>
         /// A placa pede para virar a folha: antes da primeira entrega, a legenda da Lucy; com cartas por abrir ou a
         /// charrete carregada, o atalho para lá; amanhã sem nada e encomenda aberta, "Ver no caderno" ou "Virar mesmo
@@ -1775,6 +1781,8 @@ namespace Glasswright.App.House
             };
             _input.SetHotspots(target == null ? Array.Empty<Hotspot>()
                 : plan ? new[] { target, view.Plan } : new[] { target });
+            // HTML: Qn, a tela sem foco fica com o primeiro alvo: Enter ou A já abre a carta.
+            if (target != null) _input.Focus(_planZoom ? view.Plan : target);
             if (desk.Step == MailDeskStep.Done && _mailLeaving != desk)
             {
                 _mailLeaving = desk;
