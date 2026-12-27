@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Framework.Input;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -16,7 +17,7 @@ namespace Glasswright.Bench.Table
     /// (<see cref="TableGamepadCursor"/>) na mesa vazia a arrasta, e gatilhos e analógico direito são a roda no
     /// cursor. Sem cursor ligado, o analógico esquerdo arrasta a mesa direto e o zoom é no centro da tela.
     /// </summary>
-    public sealed class TableCameraInput : MonoBehaviour
+    public sealed class TableCameraInput : MonoBehaviour, ISuspendable
     {
         // HTML: o Chrome no Windows dá deltaY = 100 por dente da roda.
         private const double BrowserPixelsPerNotch = 100;
@@ -83,9 +84,12 @@ namespace Glasswright.Bench.Table
             yield return _padMove;
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
-            if (_rig == null) return;
+            if (_rig == null || Suspended) return;
             var cam = _rig.Model;
             var pixel = Read<Vector2>(_point);
             var onTable = _rig.Viewport.Contains(new double2(pixel.x, pixel.y));

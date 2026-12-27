@@ -20,7 +20,7 @@ namespace Glasswright.UI.Bench
     /// (chaves bench.tools.*); as teclas, das ações do input.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchToolbarView : MonoBehaviour, IBenchToolbar
+    public sealed class BenchToolbarView : MonoBehaviour, IBenchToolbar, ISuspendable
     {
         private const string Hidden = "gw-escondido";
         private const string ButtonClass = "t06-ferr__botao";
@@ -570,6 +570,9 @@ namespace Glasswright.UI.Bench
             return picked != null && picked != _root && picked != _stage;
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
             if (_root?.panel == null) return;
@@ -590,7 +593,7 @@ namespace Glasswright.UI.Bench
                 var over = m != null && _ada.worldBound.Contains(ToPanel(m.position.ReadValue()));
                 _ada.EnableInClassList(SeeThroughClass, over);
             }
-            if (KitOpen && (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
+            if (KitOpen && !Suspended && (Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                             Gamepad.current?.buttonEast.wasPressedThisFrame == true))
                 CloseKit();
 

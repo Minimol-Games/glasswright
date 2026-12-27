@@ -7673,6 +7673,814 @@ MonoBehaviour:
     m_Localized: The panels wait on the table. The <b>crate</b> is in the yard.
     m_Metadata:
       m_Items: []
+  - m_Id: 8789964900696064
+    m_Localized: Talk at the visit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932160
+    m_Localized: Listen to the client, line by line, in their home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932161
+    m_Localized: "Listen to the client, line by line, in their home. I do it \xB7 you hear each line and click to go on. The house does it \xB7 the talk becomes a one-line summary."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932162
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932163
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932164
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932165
+    m_Localized: Measuring
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932166
+    m_Localized: Measure the opening with the tape.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932167
+    m_Localized: "Measure the opening with the tape. I do it \xB7 you stretch the tape and hit the mark. The house does it \xB7 the measurement is noted without the tape."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932168
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932169
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932170
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126464
+    m_Localized: Cutting table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126465
+    m_Localized: 'Choose the sheet for each colour and score the patterns. The house does it: pieces arrive cut, in the usual sheets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126466
+    m_Localized: 'Choose the sheet for each colour and score the patterns. The house does it: pieces arrive cut, in the usual sheets.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126467
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: I do it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126468
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126469
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126470
+    m_Localized: Cleaning the glass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126471
+    m_Localized: Clear the dust and soot from the old pieces.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126472
+    m_Localized: "Clear the dust and soot from the old pieces. I do it \xB7 you wipe each dirty piece. The house does it \xB7 the pieces come to the table clean."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126473
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126474
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126475
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126476
+    m_Localized: Soldering
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126477
+    m_Localized: Close the lead joints with the iron.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126478
+    m_Localized: "Close the lead joints with the iron. I do it \xB7 you bring the iron to each joint. The house does it \xB7 the joints close by themselves."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126479
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126480
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126481
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126482
+    m_Localized: Polishing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126483
+    m_Localized: After soldering, the window is covered in whiting powder; brushing reveals the shine. By hand, in one go, or the house does it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126484
+    m_Localized: After soldering, the window is covered in whiting powder; brushing reveals the shine. By hand, in one go, or the house does it.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126485
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126486
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126487
+    m_Localized: Quick
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126488
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126489
+    m_Localized: Check against the light
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126490
+    m_Localized: 'Take the window to the light easel before packing or installing. The house does it: the check is noted.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126491
+    m_Localized: 'Take the window to the light easel before packing or installing. The house does it: the check is noted.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126492
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: I do it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126493
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126494
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126495
+    m_Localized: Installing at the client's house
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126496
+    m_Localized: Set the window in the opening, before the light comes in.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126497
+    m_Localized: "Set the window in the opening, before the light comes in. I do it \xB7 you set the panel in the opening. The house does it \xB7 the panel is in place when you arrive."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126498
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126499
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126500
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126501
+    m_Localized: Glazing putty
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126502
+    m_Localized: 'Run the knife with putty around the glass, at the client''s house. The house does it: the putty goes on by itself.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126503
+    m_Localized: 'Run the knife with putty around the glass, at the client''s house. The house does it: the putty goes on by itself.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126504
+    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: I do it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126505
+    m_Localized: I do it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126506
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126507
+    m_Localized: Sorting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126508
+    m_Localized: Pieces spread out face up, or in a pile in the box.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126509
+    m_Localized: 'Automatic: the pieces arrive already spread out. Manual: they arrive in a pile in the box, and you spread them.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126510
+    m_Localized: "In each way to play: Unwind: The house does it \xB7 The full workshop: The house does it \xB7 Just assemble: The house does it"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126511
+    m_Localized: The house does it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126512
+    m_Localized: You sort
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126513
+    m_Localized: Light table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126514
+    m_Localized: Lights the glass from behind across the whole table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126515
+    m_Localized: The table lights the glass from behind and shows its true color. Off, everything is 45% darker.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126516
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: On \xB7 Just assemble: On"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126517
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126518
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126519
+    m_Localized: Reference
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126520
+    m_Localized: The drawing at 25% on the board, in a window, or none.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126521
+    m_Localized: The window's drawing at 25% on the board, in a window you can drag, or none.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126522
+    m_Localized: "At each table level: Relaxed: On the table \xB7 Normal: In a window \xB7 Challenge: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126523
+    m_Localized: On the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126524
+    m_Localized: In a window
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126525
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126526
+    m_Localized: Window outline
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126527
+    m_Localized: The window's drawing, dashed, on the board. Hidden at the Challenge table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126528
+    m_Localized: The window's drawing, dashed, on the board. Hidden at the Challenge table.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126529
+    m_Localized: "At each table level: Relaxed: Visible \xB7 Normal: Visible \xB7 Challenge: Hidden"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126530
+    m_Localized: Visible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126531
+    m_Localized: Hidden
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126532
+    m_Localized: Snap
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126533
+    m_Localized: 'How close a piece must be to snap: 36, 22 or 10 px.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126534
+    m_Localized: 'How close a piece must be to snap into place: 36, 22 or 10 pixels.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126535
+    m_Localized: "At each table level: Relaxed: Forgiving \xB7 Normal: Normal \xB7 Challenge: Exact"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126536
+    m_Localized: Forgiving
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126537
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126538
+    m_Localized: Exact
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126539
+    m_Localized: Piece rotation
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126540
+    m_Localized: "Pieces arrive rotated; R or the right button rotates 90\xB0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126541
+    m_Localized: "Pieces arrive rotated. R, the right button or the wheel while dragging rotate 90\xB0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126542
+    m_Localized: "At each table level: Relaxed: Off \xB7 Normal: Off \xB7 Challenge: On"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126543
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126544
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126545
+    m_Localized: Flipped pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126546
+    m_Localized: Two-sided pieces may arrive face down.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126547
+    m_Localized: Some pieces arrive face down, darker and mirrored. Double click flips the piece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126548
+    m_Localized: "At each table level: Relaxed: Off \xB7 Normal: Off \xB7 Challenge: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126549
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126550
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126551
+    m_Localized: Pile suggestions
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126552
+    m_Localized: 'Free piles are always there. The suggestions: always, only if bought in the shop, or never.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126553
+    m_Localized: 'Piles are for everyone, in any mode. This turns on the "Suggest piles" help (by color and by shape): always, when the workshop has it (bought or a gift), or never.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126554
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: When you have it \xB7 Just assemble: On"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126555
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126556
+    m_Localized: When you have it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126557
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126558
+    m_Localized: Locator
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126559
+    m_Localized: Always, only if bought, or never.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126560
+    m_Localized: 'Shows the area of the piece''s spot in three taps: quadrant, ninth and the outline.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126561
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: When you have it \xB7 Just assemble: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126562
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126563
+    m_Localized: When you have it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126564
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126565
+    m_Localized: Magnifier
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126566
+    m_Localized: Always, only if bought, or never.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126567
+    m_Localized: "A circle that magnifies what is under the cursor 2.5\xD7, without changing the table zoom."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126568
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: When you have it \xB7 Just assemble: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126569
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126570
+    m_Localized: When you have it
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126571
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126572
+    m_Localized: Guiding hand
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126573
+    m_Localized: Shows the gesture if nothing is picked up in 5 s, once per new cut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126574
+    m_Localized: A see-through hand shows the gesture if nothing is picked up in 5 s, once for each new cut.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126575
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: On \xB7 Just assemble: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126576
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126577
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126578
+    m_Localized: Piece counter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126579
+    m_Localized: "Shows \u201C7 of 16\u201D at the top of the workbench."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126580
+    m_Localized: "Shows how many pieces are in, like \u201C7 of 16\u201D, at the top of the workbench."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126581
+    m_Localized: "In each way to play: Unwind: On \xB7 The full workshop: On \xB7 Just assemble: On"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126582
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126583
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126584
+    m_Localized: Focused radial
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126585
+    m_Localized: In the Radial cut, pieces of the rings that are not active yet fade out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126586
+    m_Localized: In the Radial cut, pieces of the rings that are not active yet fade out.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126587
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126588
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126589
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126590
+    m_Localized: Color symbols
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126591
+    m_Localized: A symbol per color family in the trays and while holding Alt.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126592
+    m_Localized: Each color family gets a symbol in the trays. Holding Alt shows the symbol on every piece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126593
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126594
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126595
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126596
+    m_Localized: Gesture timing
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126597
+    m_Localized: 'Timed gestures, like soldering, get slower with a wider sweet spot. No rush: almost any moment works.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126598
+    m_Localized: 'Timed gestures, like soldering, get slower with a wider sweet spot. No rush: almost any moment works.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126599
+    m_Localized: 'Default: Normal. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126600
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126601
+    m_Localized: Relaxed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126602
+    m_Localized: No rush
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126603
+    m_Localized: Toggle instead of hold
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126604
+    m_Localized: One tap picks up the piece and another drops it; the piece against the light turns on and off with a tap.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126605
+    m_Localized: 'For those who tire of holding: one click (or A) picks up the piece and the next one drops it; the piece against the light turns on and off with a tap, no holding.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126606
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126607
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126608
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126609
+    m_Localized: Gestures by click
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126610
+    m_Localized: Cleaning and soldering by click, without dragging.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126611
+    m_Localized: 'Cleaning and soldering by clicking, no dragging: one click cleans the piece or does the whole soldering.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126612
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126613
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126614
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126615
+    m_Localized: Full screen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126616
+    m_Localized: Fills the whole screen. F11 also works.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126617
+    m_Localized: Fills the whole screen. F11 also works.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126618
+    m_Localized: No way to play changes this option.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126619
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126620
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126621
+    m_Localized: Invert the zoom wheel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126622
+    m_Localized: For those who prefer the other direction.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126623
+    m_Localized: Inverts the mouse wheel direction for the table zoom.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126624
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126625
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126626
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126627
+    m_Localized: Game language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126628
+    m_Localized: Changes all text. The game reloads to swap letters and notebook; your progress stays.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126629
+    m_Localized: Changes all text. The game reloads to swap letters and notebook; your progress stays.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126630
+    m_Localized: 'Default: your computer''s language. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126631
+    m_Localized: "Portugu\xEAs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126632
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126633
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126634
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126635
+    m_Localized: About this option
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126636
+    m_Localized: 'The workshop doesn''t have it yet: it comes from the shop (Workshop) or as a gift (Relax).'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126637
+    m_Localized: Gameplay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126638
+    m_Localized: Table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126639
+    m_Localized: Accessibility
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126640
+    m_Localized: Display
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126641
+    m_Localized: Controls
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126642
+    m_Localized: Language
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126643
+    m_Localized: Steps of the craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126644
+    m_Localized: Other craft settings
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126645
+    m_Localized: How the table behaves
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126646
+    m_Localized: Helpers and windows
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126647
+    m_Localized: By default you do everything with your own hands. Turn off here whatever tires you; the house does it for you.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126648
+    m_Localized: 'The table and the light at the client''s house can''t be turned off: they are the craft.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126649
+    m_Localized: 'Q and E: tabs
+
+      arrows: option and value
+
+      Esc: back'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126650
+    m_Localized: 'LB and RB: tabs
+
+      D-pad: option and value
+
+      B: back'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126651
+    m_Localized: Options
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

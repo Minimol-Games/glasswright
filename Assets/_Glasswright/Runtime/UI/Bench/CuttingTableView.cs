@@ -2,6 +2,7 @@ using System.Globalization;
 using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -23,7 +24,7 @@ namespace Glasswright.UI.Bench
     /// </list>
     /// O desenho é do <see cref="CuttingTableCanvas"/>. O aparecer (,35 s) e o sumir (,45 s) são a opacidade do palco.
     /// </summary>
-    public sealed class CuttingTableView : MonoBehaviour, ICuttingScreen
+    public sealed class CuttingTableView : MonoBehaviour, ICuttingScreen, ISuspendable
     {
         private const string HiddenClass = "gw10-escondido";
         private const string FamilyCurrentClass = "gw10-cor--vez";
@@ -172,11 +173,14 @@ namespace Glasswright.UI.Bench
             if (_canvas != null) _canvas.HoverSheet = index;
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
             var table = Table;
             if (table == null || _root == null) return;
-            ReadKeys(table);
+            if (!Suspended) ReadKeys(table);
             table.Update(Time.unscaledDeltaTime);
             if (table.Closed)
             {

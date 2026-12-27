@@ -18,7 +18,7 @@ namespace Glasswright.UI.Bench
     /// bench.piles.*). A bancada diz o que mostrar (<see cref="Show"/>) e recebe os pedidos (<see cref="Command"/>).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed partial class BenchPilesView : MonoBehaviour, IBenchPiles
+    public sealed partial class BenchPilesView : MonoBehaviour, IBenchPiles, ISuspendable
     {
         private const string Hidden = "gw-escondido";
         private const string RowClass = "t06-trilho__linha";
@@ -945,9 +945,12 @@ namespace Glasswright.UI.Bench
             CloseMenu();
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
-            if (_root?.panel == null) return;
+            if (_root?.panel == null || Suspended) return;
             var esc = Keyboard.current?.escapeKey.wasPressedThisFrame == true ||
                       Gamepad.current?.buttonEast.wasPressedThisFrame == true;
             // HTML: X1, o Esc fecha o menu, ou volta do monte aberto quando o foco está no trilho.

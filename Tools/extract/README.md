@@ -49,6 +49,7 @@ node extract-bench-polish.mjs     # polimento: o pó de giz real (gwPoPrepara) c
 node extract-bench-cursors.mjs    # cursores em SVG da bancada (o pano do polimento) → Art/Vector/Bench/Cursor_*.svg
 node extract-cutting.mjs         # mesa de corte: cor de cada folha (gw10_cor) e moldes arrumados na folha, rodando o código do HTML no Node → Tests/Golden/cutting.json
 node extract-bench-presets.mjs   # jeito de jogar e nível da mesa: opções governadas e o escopo de cada uma, roteiros de aplicarPreset/aplicarMesa/setOpcao/restaurarPreset → Data/Html/common/options.json, Tests/Golden/bench-presets.json
+node extract-options.mjs         # tela de Opções (T10) nas três línguas: abas, grupos, nomes, valores e ajudas → Data/Html/common/options-screen.json, Art/Vector/Paper/Options/Tab_*.svg
 node extract-glassco.mjs         # balcão da Glass Co.: visitas sorteadas, passo a passo (SCR.loja) → Tests/Golden/glassco.json
 node extract-tool-pictures.mjs   # figuras das cinco ferramentas da Glass Co. (GWL8 DEMOS), sem os rótulos → Art/Textures/Html/Tools/Tool_*.png
 node extract-achievements.mjs    # conquistas (Y0) em estados sorteados → Tests/Golden/achievements.json

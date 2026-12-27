@@ -1,5 +1,7 @@
 using System;
 using System.Threading.Tasks;
+using Glasswright.Core.Options;
+using Glasswright.Core.State;
 using Glasswright.Framework.Content;
 using Glasswright.Persistence;
 using UnityEngine;
@@ -36,6 +38,14 @@ namespace Glasswright.App
         // CONVENCOES §8: o Local Saving do Platform Toolkit; a conta da Steam entra com o pacote dela.
         private static async Task<ISaveStore> OpenLocalStore() => await PlatformToolkitSaveStore.CreateLocal();
 
+        // HTML: GW102.idioma(F.opcao("acesso.idioma"), !0); sem a opção no save, vale a língua do sistema.
+        private static void UseSavedLanguage(GameState state)
+        {
+            if (!state.Options.TryGetValue(OptionsCatalog.Language, out var code)) return;
+            var locale = LocalizationSettings.AvailableLocales.GetLocale(code);
+            if (locale != null) LocalizationSettings.SelectedLocale = locale;
+        }
+
         private async void Start()
         {
             SaveSession session;
@@ -50,6 +60,7 @@ namespace Glasswright.App
             if (session.LoadError != null) Debug.LogException(session.LoadError);
             await LocalizationSettings.InitializationOperation.Task;
             if (this == null) return;
+            UseSavedLanguage(session.State);
             Session = session;
             SceneManager.LoadScene(_houseScene);
         }

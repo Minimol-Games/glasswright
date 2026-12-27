@@ -14,7 +14,7 @@ namespace Glasswright.Bench.Table
     /// mapa Bench, ligadas no Inspector.
     /// </summary>
     [DefaultExecutionOrder(-50)]
-    public sealed class TableGamepadCursor : MonoBehaviour, IVirtualCursor
+    public sealed class TableGamepadCursor : MonoBehaviour, IVirtualCursor, ISuspendable
     {
         [SerializeField] private TableCameraRig _rig;
 
@@ -68,8 +68,12 @@ namespace Glasswright.Bench.Table
             yield return _press;
         }
 
+        /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
+        public bool Suspended { get; set; }
+
         private void Update()
         {
+            if (Suspended) return;
             var stick = _move != null && _move.action != null ? _move.action.ReadValue<Vector2>() : Vector2.zero;
             // O analógico tem y para cima; a tela lógica, para baixo.
             MovedThisFrame = Model.Move(new double2(stick.x, -stick.y), Time.unscaledDeltaTime);

@@ -1,0 +1,2264 @@
+{
+  "_source": "extract-options.mjs",
+  "tabs": {
+    "pt": [
+      {
+        "id": "Ofício",
+        "name": "Jogabilidade",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "Estas opções valem só para este jogo salvo: Jogo salvo 1."
+          },
+          {
+            "kind": "group",
+            "text": "Etapas do ofício"
+          },
+          {
+            "kind": "intro",
+            "text": "Por padrão você faz tudo com as próprias mãos. Desligue aqui o que cansar; a casa faz por você."
+          },
+          {
+            "kind": "option",
+            "id": "oficio.visita",
+            "name": "Conversa na visita",
+            "desc": "Ouvir o cliente, fala por fala, na casa dele.",
+            "help": ["Ouvir o cliente, fala por fala, na casa dele. Eu faço · você ouve cada fala e clica para seguir. A casa faz · a conversa vira um resumo de uma linha.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.medicao",
+            "name": "Medição",
+            "desc": "Tirar a medida do vão com a fita.",
+            "help": ["Tirar a medida do vão com a fita. Eu faço · você estica a fita e acerta a marca. A casa faz · a medida é anotada sem a fita.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.corte",
+            "name": "Mesa de corte",
+            "desc": "Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre.",
+            "help": ["Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: Eu faço"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.limpeza",
+            "name": "Limpeza dos vidros",
+            "desc": "Tirar o pó e a fuligem das peças antigas.",
+            "help": ["Tirar o pó e a fuligem das peças antigas. Eu faço · você passa o pano em cada peça suja. A casa faz · as peças já vêm limpas à mesa.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.solda",
+            "name": "Solda",
+            "desc": "Fechar as junções do chumbo com o ferro.",
+            "help": ["Fechar as junções do chumbo com o ferro. Eu faço · você leva o ferro a cada junção. A casa faz · as junções fecham sozinhas.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["gesto","automatica"],
+            "def": null,
+            "now": "gesto",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.polimento",
+            "name": "Polimento",
+            "desc": "Depois da solda, o vitral vem coberto de pó de giz; escovar revela o brilho. Com calma, num gesto, ou a casa faz.",
+            "help": ["Depois da solda, o vitral vem coberto de pó de giz; escovar revela o brilho. Com calma, num gesto, ou a casa faz.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["gesto","rapido","pular"],
+            "def": "gesto",
+            "now": "gesto",
+            "labels": ["Eu faço","Rápido","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.cavalete",
+            "name": "Conferir contra a luz",
+            "desc": "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada.",
+            "help": ["Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: Eu faço"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.instalacao",
+            "name": "Instalação na casa do cliente",
+            "desc": "Assentar o vitral no vão, antes de a luz entrar.",
+            "help": ["Assentar o vitral no vão, antes de a luz entrar. Eu faço · você assenta o painel no vão. A casa faz · o painel já está no lugar quando você chega.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: A casa faz"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.massa",
+            "name": "Massa de vidraceiro",
+            "desc": "Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha.",
+            "help": ["Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha.","Em cada jeito de jogar: Relaxar: Eu faço · A oficina completa: Eu faço · Só montar: Eu faço"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Eu faço","A casa faz"]
+          },
+          {
+            "kind": "intro",
+            "text": "A mesa e a luz na casa do cliente não se desligam: são o ofício."
+          },
+          {
+            "kind": "group",
+            "text": "Outros ajustes do ofício"
+          },
+          {
+            "kind": "option",
+            "id": "oficio.chegada",
+            "name": "Chegada do cliente",
+            "desc": "Cena no cômodo, só a carta no caderno, ou direto para a bancada.",
+            "help": ["Como o cliente aparece: a cena no cômodo com a janela quebrada, só a carta no caderno, ou nada, direto para a bancada.","Em cada jeito de jogar: Relaxar: Cena · A oficina completa: Cena · Só montar: direto à bancada"],
+            "values": ["cena","carta","pular"],
+            "def": null,
+            "now": "cena",
+            "labels": ["Cena","Só a carta","direto à bancada"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.separacao",
+            "name": "Separação",
+            "desc": "Peças espalhadas com a face para cima, ou num monte na caixa.",
+            "help": ["Automática: as peças já chegam espalhadas. Manual: chegam num monte na caixa, e você espalha.","Em cada jeito de jogar: Relaxar: A casa faz · A oficina completa: A casa faz · Só montar: A casa faz"],
+            "values": ["automatica","manual"],
+            "def": null,
+            "now": "automatica",
+            "labels": ["A casa faz","você separa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.entrega",
+            "name": "Entrega",
+            "desc": "Tela de resumo, ou só um aviso no canto. A recompensa é a mesma.",
+            "help": ["O resumo da recompensa, contado devagar, ou só um aviso no canto. A recompensa é sempre a mesma.","Em cada jeito de jogar: Relaxar: Resumo · A oficina completa: Resumo · Só montar: só um aviso"],
+            "values": ["resumo","pular"],
+            "def": null,
+            "now": "resumo",
+            "labels": ["Resumo","só um aviso"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.orientacao",
+            "name": "Orientação na oficina",
+            "desc": "Brilho no próximo passo e bilhetes da Ada quando você fica parado.",
+            "help": ["Na oficina, o próximo passo ganha um brilho de vidro; se você ficar parado, o brilho cresce e um bilhete da Ada se abre. Só bilhetes: sem brilho. Nenhuma: nada.","Em cada jeito de jogar: Relaxar: Completa · A oficina completa: Completa · Só montar: Nenhuma"],
+            "values": ["completa","bilhetes","nenhuma"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Completa","Só bilhetes","Nenhuma"]
+          }
+        ]
+      },
+      {
+        "id": "Mesa",
+        "name": "Mesa",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "Estas opções valem só para este jogo salvo: Jogo salvo 1."
+          },
+          {
+            "kind": "group",
+            "text": "Como a mesa se comporta"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.luz",
+            "name": "Mesa de luz",
+            "desc": "Acende o vidro por trás em toda a mesa.",
+            "help": ["A mesa acende o vidro por trás e mostra a cor verdadeira. Desligada, tudo fica 45% mais escuro.","Em cada jeito de jogar: Relaxar: Ligada · A oficina completa: Ligada · Só montar: Ligada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["Ligada","Desligada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.referencia",
+            "name": "Referência",
+            "desc": "O desenho a 25% no tabuleiro, numa janela, ou nenhum.",
+            "help": ["O desenho do vitral a 25% sobre o tabuleiro, numa janela que se arrasta, ou nenhum.","Em cada nível da mesa: Tranquila: Na mesa · Normal: Em janela · Desafio: Desligada"],
+            "values": ["mesa","janela","desligada"],
+            "def": null,
+            "now": "janela",
+            "labels": ["Na mesa","Em janela","Desligada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.silhueta",
+            "name": "Contorno da janela",
+            "desc": "O desenho da janela, tracejado, no tabuleiro. Escondido na mesa de Desafio.",
+            "help": ["O desenho da janela, tracejado, no tabuleiro. Escondido na mesa de Desafio.","Em cada nível da mesa: Tranquila: Visível · Normal: Visível · Desafio: Escondido"],
+            "values": ["visivel","escondido"],
+            "def": null,
+            "now": "visivel",
+            "labels": ["Visível","Escondido"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.encaixe",
+            "name": "Encaixe",
+            "desc": "Distância para a peça encaixar: 36, 22 ou 10 px.",
+            "help": ["A distância para a peça entrar no lugar: 36, 22 ou 10 pixels.","Em cada nível da mesa: Tranquila: Tolerante · Normal: Normal · Desafio: Exato"],
+            "values": ["tolerante","normal","exato"],
+            "def": null,
+            "now": "normal",
+            "labels": ["Tolerante","Normal","Exato"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.brilho",
+            "name": "Brilho de acerto",
+            "desc": "O lugar certo brilha antes de soltar a peça.",
+            "help": ["Quando a peça arrastada chega perto do lugar certo, o contorno do lugar brilha.","Em cada nível da mesa: Tranquila: Ligado · Normal: Ligado · Desafio: Desligado"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.rotacao",
+            "name": "Rotação de peças",
+            "desc": "Peças chegam giradas; R ou botão direito gira 90°.",
+            "help": ["As peças chegam giradas. R, o botão direito ou a roda durante o arraste giram 90°.","Em cada nível da mesa: Tranquila: Desligada · Normal: Desligada · Desafio: Ligada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["Ligada","Desligada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.viradas",
+            "name": "Peças viradas",
+            "desc": "Peças de dupla face podem vir de verso.",
+            "help": ["Algumas peças chegam de verso, mais escuras e espelhadas. Clique duplo vira a peça.","Em cada nível da mesa: Tranquila: Desligada · Normal: Desligada · Desafio: Desligada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["Ligada","Desligada"]
+          },
+          {
+            "kind": "group",
+            "text": "Ajudas e vitrais"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.bandejas",
+            "name": "Sugestões de montes",
+            "desc": "Os montes livres valem sempre. As sugestões: sempre, só se compradas na loja, ou nunca.",
+            "help": ["Os montes são de todos, em qualquer modo. Isto liga a ajuda \"Sugerir montes\" (pela cor e pela forma): sempre, quando a oficina tiver (comprada ou de presente), ou nunca.","A oficina ainda não tem: chega pela loja (Oficina) ou de presente (Relaxar).","Em cada jeito de jogar: Relaxar: Ligadas · A oficina completa: Quando tiver · Só montar: Ligadas"],
+            "values": ["ligadas","compradas","desligadas"],
+            "def": null,
+            "now": "compradas",
+            "labels": ["Ligadas","Quando tiver","Desligadas"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.localizador",
+            "name": "Localizador",
+            "desc": "Sempre, só se comprado, ou nunca.",
+            "help": ["Mostra a região do lugar da peça em três toques: quadrante, nono e o contorno.","A oficina ainda não tem: chega pela loja (Oficina) ou de presente (Relaxar).","Em cada jeito de jogar: Relaxar: Ligado · A oficina completa: Quando tiver · Só montar: Desligado"],
+            "values": ["ligado","comprado","desligado"],
+            "def": null,
+            "now": "comprado",
+            "labels": ["Ligado","Quando tiver","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.lupa",
+            "name": "Lupa",
+            "desc": "Sempre, só se comprada, ou nunca.",
+            "help": ["Um círculo que aumenta 2,5× o que está sob o cursor, sem mudar o zoom da mesa.","A oficina ainda não tem: chega pela loja (Oficina) ou de presente (Relaxar).","Em cada jeito de jogar: Relaxar: Ligada · A oficina completa: Quando tiver · Só montar: Desligada"],
+            "values": ["ligada","comprada","desligada"],
+            "def": null,
+            "now": "comprada",
+            "labels": ["Ligada","Quando tiver","Desligada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.mao_guia",
+            "name": "Mão-guia",
+            "desc": "Mostra o gesto se nada for pego em 5 s, uma vez por corte novo.",
+            "help": ["Uma mão translúcida mostra o gesto se nada for pego em 5 s, uma vez em cada corte novo.","Em cada jeito de jogar: Relaxar: Ligada · A oficina completa: Ligada · Só montar: Desligada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["Ligada","Desligada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.contador",
+            "name": "Contador de peças",
+            "desc": "Mostra “7 de 16” no alto da bancada.",
+            "help": ["Mostra quantas peças já entraram, como “7 de 16”, no alto da bancada.","Em cada jeito de jogar: Relaxar: Ligado · A oficina completa: Ligado · Só montar: Ligado"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.radial_foco",
+            "name": "Radial com foco",
+            "desc": "No corte Radial, as peças dos anéis que ainda não estão ativos ficam esmaecidas.",
+            "help": ["No corte Radial, as peças dos anéis que ainda não estão ativos ficam esmaecidas.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "campanha.vitrais",
+            "name": "Vitrais no modo livre",
+            "desc": "Abrem ao entregar, ou todos abertos desde o início.",
+            "help": ["No modo livre, os vitrais abrem ao entregar a encomenda, ou ficam todos abertos desde o início.","Em cada jeito de jogar: Relaxar: Campanha · A oficina completa: Campanha · Só montar: Todos abertos"],
+            "values": ["campanha","todos"],
+            "def": null,
+            "now": "campanha",
+            "labels": ["Campanha","Todos abertos"]
+          }
+        ]
+      },
+      {
+        "id": "Acessibilidade",
+        "name": "Acessibilidade",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.texto",
+            "name": "Tamanho do texto",
+            "desc": "Aumenta todo o texto do jogo: menus, legendas, cartas e caderno.",
+            "help": ["Escala o texto da interface. Os vitrais e as cartas não mudam de tamanho.","Padrão: 100%. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["100","125","150","175","200"],
+            "def": "100",
+            "now": "100",
+            "labels": ["100%","125%","150%","175%","200%"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fonte_legivel",
+            "name": "Letra de forma nas cartas",
+            "desc": "Troca a letra de mão das cartas, bilhetes e etiquetas por uma letra de forma, mais fácil de ler.",
+            "help": ["Troca a letra de mão das cartas, bilhetes e etiquetas por uma letra de forma, mais fácil de ler.","Padrão: Desligada. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Desligada","Ligada"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.espaco",
+            "name": "Espaço entre letras e linhas",
+            "desc": "Amplo abre um pouco as letras e as linhas dos textos longos.",
+            "help": ["Amplo abre um pouco as letras e as linhas dos textos longos.","Padrão: Normal. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["normal","amplo"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Amplo"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fundo_texto",
+            "name": "Fundo atrás do texto",
+            "desc": "Opaco põe um fundo chapado atrás das legendas, falas e dicas, para ler sobre qualquer cena.",
+            "help": ["Opaco põe um fundo chapado atrás das legendas, falas e dicas, para ler sobre qualquer cena.","Padrão: Suave. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["suave","opaco"],
+            "def": "suave",
+            "now": "suave",
+            "labels": ["Suave","Opaco"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.contraste_ui",
+            "name": "Interface em alto contraste",
+            "desc": "Bordas mais grossas e texto sobre fundo chapado.",
+            "help": ["Bordas mais grossas e texto sobre fundo chapado em toda a interface.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.daltonismo",
+            "name": "Correção de cor (daltonismo)",
+            "desc": "Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os símbolos de cor.",
+            "help": ["Ajusta as cores da tela para separar melhor os tons. Protanopia e deuteranopia: vermelho e verde. Tritanopia: azul e amarelo. Combine com os símbolos de cor.","Padrão: Nenhum. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["nenhum","protan","deutan","tritan"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["Nenhum","Protanopia","Deuteranopia","Tritanopia"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.simbolos",
+            "name": "Símbolos de cor",
+            "desc": "Um símbolo por família de cor nas bandejas e ao segurar Alt.",
+            "help": ["Cada família de cor ganha um símbolo nas bandejas. Segurar Alt mostra o símbolo sobre cada peça.","Padrão: Desligados. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligados","desligados"],
+            "def": "desligados",
+            "now": "desligados",
+            "labels": ["Ligados","Desligados"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.legendas",
+            "name": "Legendas de som",
+            "desc": "Uma legenda curta no pé da tela para sons que contam algo: sino, carimbo, mar, ronrom, acorde do vidro.",
+            "help": ["Uma legenda curta no pé da tela para sons que contam algo: sino, carimbo, mar, ronrom, acorde do vidro.","Padrão: Desligadas. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["desligadas","ligadas"],
+            "def": "desligadas",
+            "now": "desligadas",
+            "labels": ["Desligadas","Ligadas"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.movimento",
+            "name": "Movimento reduzido",
+            "desc": "Sem tremores, poeira nem câmera; transições viram cortes.",
+            "help": ["Sem tremores, poeira nem movimento de câmera. As transições viram cortes secos.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.cursor",
+            "name": "Tamanho do cursor",
+            "desc": "Um cursor maior e de alto contraste, mais fácil de achar na mesa.",
+            "help": ["Um cursor maior e de alto contraste, mais fácil de achar na mesa.","Padrão: Normal. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["normal","grande","enorme"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Grande","Enorme"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.tempo_gestos",
+            "name": "Tempo dos gestos",
+            "desc": "Gestos com tempo, como a solda, ficam mais lentos e com a faixa certa mais larga. Sem pressa: quase qualquer momento serve.",
+            "help": ["Gestos com tempo, como a solda, ficam mais lentos e com a faixa certa mais larga. Sem pressa: quase qualquer momento serve.","Padrão: Normal. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["normal","folgado","sem_pressa"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Folgado","Sem pressa"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.alternar",
+            "name": "Alternar em vez de segurar",
+            "desc": "Um toque pega a peça e outro solta; a peça contra a luz liga e desliga com um toque.",
+            "help": ["Para quem cansa de segurar: um clique (ou A) pega a peça e o próximo solta; a peça contra a luz liga e desliga com um toque, sem segurar.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.gestos_clique",
+            "name": "Gestos por clique",
+            "desc": "Limpeza e solda por clique, sem arrastar.",
+            "help": ["Limpeza e solda por clique, sem arrastar: um clique limpa a peça ou faz a solda inteira.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          }
+        ]
+      },
+      {
+        "id": "Visual e acesso",
+        "name": "Imagem",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.baixo_consumo",
+            "name": "Modo de baixo consumo",
+            "desc": "Menos brilho e partículas; 30 quadros por segundo.",
+            "help": ["Menos brilho e partículas, e 30 quadros por segundo. Bom para notebook na bateria.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "oficina.clima",
+            "name": "Tempo na janela",
+            "desc": "A janela da oficina muda com o dia do jogo: sol, chuva, neblina do mar ou fim de tarde. Ou fica sempre de dia, ou sempre de noite.",
+            "help": ["A janela da oficina muda com o dia do jogo: sol, chuva, neblina do mar ou fim de tarde. Ou fica sempre de dia, ou sempre de noite.","Padrão: Muda com o dia. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["muda","dia","noite"],
+            "def": "muda",
+            "now": "muda",
+            "labels": ["Muda com o dia","Sempre de dia","Sempre de noite"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.modo",
+            "name": "Modo streamer",
+            "desc": "Esconde a aba Feedback, o painel de revisão, os códigos de teste e “Relatar um problema”; aumenta papéis e avisos e deixa um canto livre para a câmera. O aviso de arte provisória continua.",
+            "help": ["Esconde a aba Feedback, o painel de revisão, os códigos de teste e “Relatar um problema”; aumenta papéis e avisos e deixa um canto livre para a câmera. O aviso de arte provisória continua.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["desligado","ligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Desligado","Ligado"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.canto",
+            "name": "Canto da câmera",
+            "desc": "Um canto da mesa onde as peças nunca caem, para a câmera da transmissão.",
+            "help": ["Um canto da mesa onde as peças nunca caem, para a câmera da transmissão.","Padrão: Nenhum. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["nenhum","inf_dir","inf_esq","sup_dir"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["Nenhum","Inferior direito","Inferior esquerdo","Superior direito"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.registro",
+            "name": "Registro de jogo",
+            "desc": "Guarda no seu save, sem nome, os tempos por etapa e as ajudas usadas, para você exportar.",
+            "help": ["Um registro anônimo no seu save: tempo de cada etapa (mais de 60 s sem mexer é pausa), ajudas usadas e até onde você chegou. Só sai quando você exporta.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.brilho",
+            "name": "Brilho",
+            "desc": "Clareia ou escurece a imagem do jogo, sem mexer no texto.",
+            "help": ["Clareia ou escurece a imagem do jogo, sem mexer no texto.","Padrão: 100%. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["80","90","100","110","120"],
+            "def": "100",
+            "now": "100",
+            "labels": ["80%","90%","100%","110%","120%"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.tela_cheia",
+            "name": "Tela cheia",
+            "desc": "Ocupa a tela inteira. F11 também funciona.",
+            "help": ["Ocupa a tela inteira. F11 também funciona.","Padrão: Desligada. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Desligada","Ligada"]
+          }
+        ]
+      },
+      {
+        "id": "Áudio",
+        "name": "Áudio",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "audio.geral",
+            "name": "Volume geral",
+            "desc": "Padrão 80.",
+            "help": ["O volume de tudo.","Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.musica",
+            "name": "Música",
+            "desc": "Padrão 70.",
+            "help": ["O volume da música.","Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["0–100"],
+            "def": 70,
+            "now": "70",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.efeitos",
+            "name": "Efeitos",
+            "desc": "Padrão 80.",
+            "help": ["O volume dos sons de vidro, pano, solda e interface.","Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.ambiente",
+            "name": "Ambiente",
+            "desc": "Padrão 60.",
+            "help": ["O volume do som de fundo de cada cômodo e da chuva na oficina.","Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["0–100"],
+            "def": 60,
+            "now": "60",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.mudo_fora",
+            "name": "Mudo fora de foco",
+            "desc": "Silencia quando a aba perde o foco.",
+            "help": ["Silencia o jogo quando a aba perde o foco.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.nome_faixa",
+            "name": "Nome da faixa",
+            "desc": "O nome do tema aparece num canto quando a música muda.",
+            "help": ["O nome do tema aparece num canto por 3 segundos quando a música muda.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.estereo",
+            "name": "Estéreo",
+            "desc": "Os sons das peças vêm do lado da tela onde elas estão.",
+            "help": ["Os sons das peças vêm do lado da tela onde elas estão, e os do cômodo andam de um lado ao outro. Mono junta tudo no centro.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","mono"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Mono"]
+          }
+        ]
+      },
+      {
+        "id": "Controles",
+        "name": "Controles",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "controles.inverter_roda",
+            "name": "Inverter a roda do zoom",
+            "desc": "Para quem prefere o sentido contrário.",
+            "help": ["Inverte o sentido da roda do mouse no zoom da mesa.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.atalhos",
+            "name": "Atalhos de teclado",
+            "desc": "Lista com as teclas; clique e aperte a nova tecla.",
+            "help": ["Inverte o sentido da roda do mouse no zoom da mesa.","Padrão: Desligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["remapear"],
+            "def": "padrao",
+            "now": "padrao",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "controles.controle",
+            "name": "Controle (gamepad)",
+            "desc": "Cursor no analógico, A pega e solta, LB e RB giram, Start pausa.",
+            "help": ["O controle funciona em todas as telas: analógico move o cursor, A pega e solta, LB e RB giram, Y abre os montes, Start pausa. Os botões aparecem na tela com os nomes do seu controle (Xbox, Steam Deck, PlayStation ou Nintendo).","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção.","Com a opção ligada, conecte um controle e aperte qualquer botão: aparece um cursor dourado."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.vibracao",
+            "name": "Vibração do controle",
+            "desc": "Um toque curto no encaixe e um zumbido leve na solda e no pano.",
+            "help": ["O controle vibra de leve no encaixe, na solda e no pano. Só com o controle em uso.","Padrão: Ligada. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligada","desligada"],
+            "def": "ligada",
+            "now": "ligada",
+            "labels": ["Ligada","Desligada"]
+          }
+        ]
+      },
+      {
+        "id": "Idioma",
+        "name": "Idioma",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.idioma",
+            "name": "Idioma do jogo",
+            "desc": "Muda todos os textos. O jogo recarrega para trocar as cartas e o caderno; o progresso fica.",
+            "help": ["Português ou inglês. Muda na hora, com a mesa aberta. Os outros idiomas aparecem esmaecidos.","Padrão: Português. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["pt-BR","en","es"],
+            "def": "pt-BR",
+            "now": "pt-BR",
+            "labels": ["Português","English","Español"]
+          }
+        ]
+      },
+      {
+        "id": "Testes",
+        "name": "Testes",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "testes.feedback",
+            "name": "Botão de feedback",
+            "desc": "O botão no canto (e a tecla F2) para escrever melhorias, problemas e o que agradou.",
+            "help": ["Mostra o botão Feedback no canto esquerdo e liga a tecla F2. Cada feedback leva onde você estava no jogo.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          },
+          {
+            "kind": "option",
+            "id": "testes.codigos",
+            "name": "Códigos de teste",
+            "desc": "Teclas para completar o vitral, ganhar xelins, entregar a encomenda e mais.",
+            "help": ["Para testar o protótipo depressa. Com os códigos ligados, as teclas da lista abaixo funcionam em qualquer tela. Para quem joga sem ser o dono do jogo, começam desligados.","Padrão: Ligado. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta opção."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Ligado","Desligado"]
+          }
+        ]
+      }
+    ],
+    "en": [
+      {
+        "id": "Ofício",
+        "name": "Gameplay",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "These options apply to this slot only. Slot 1."
+          },
+          {
+            "kind": "group",
+            "text": "Etapas do ofício"
+          },
+          {
+            "kind": "intro",
+            "text": "Por padrão você faz tudo com as próprias mãos. Desligue aqui o que cansar; a casa faz por você."
+          },
+          {
+            "kind": "option",
+            "id": "oficio.visita",
+            "name": "Conversa na visita",
+            "desc": "Ouvir o cliente, fala por fala, na casa dele.",
+            "help": ["Listen to the client, line by line, in their home. I do it · you hear each line and click to go on. The house does it · the talk becomes a one-line summary.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.medicao",
+            "name": "Medição",
+            "desc": "Tirar a medida do vão com a fita.",
+            "help": ["Measure the opening with the tape. I do it · you stretch the tape and hit the mark. The house does it · the measurement is noted without the tape.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.corte",
+            "name": "Cutting table",
+            "desc": "Choose the sheet for each colour and score the patterns. The house does it: pieces arrive cut, in the usual sheets.",
+            "help": ["Choose the sheet for each colour and score the patterns. The house does it: pieces arrive cut, in the usual sheets.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: I do it"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.limpeza",
+            "name": "Limpeza dos vidros",
+            "desc": "Tirar o pó e a fuligem das peças antigas.",
+            "help": ["Clear the dust and soot from the old pieces. I do it · you wipe each dirty piece. The house does it · the pieces come to the table clean.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.solda",
+            "name": "Solda",
+            "desc": "Fechar as junções do chumbo com o ferro.",
+            "help": ["Close the lead joints with the iron. I do it · you bring the iron to each joint. The house does it · the joints close by themselves.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["gesto","automatica"],
+            "def": null,
+            "now": "gesto",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.polimento",
+            "name": "Polishing",
+            "desc": "After soldering, the window is covered in whiting powder; brushing reveals the shine. By hand, quick (on its own) or skip.",
+            "help": ["After soldering, the window is covered in whiting powder; brushing reveals the shine. By hand, quick (on its own) or skip.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["gesto","rapido","pular"],
+            "def": "gesto",
+            "now": "gesto",
+            "labels": ["I do it","Quick","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.cavalete",
+            "name": "Check against the light",
+            "desc": "Take the window to the light easel before packing or installing. The house does it: the check is noted.",
+            "help": ["Take the window to the light easel before packing or installing. The house does it: the check is noted.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: I do it"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.instalacao",
+            "name": "Instalação na casa do cliente",
+            "desc": "Assentar o vitral no vão, antes de a luz entrar.",
+            "help": ["Set the window in the opening, before the light comes in. I do it · you set the panel in the opening. The house does it · the panel is in place when you arrive.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: The house does it"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.massa",
+            "name": "Glazing putty",
+            "desc": "Run the knife with putty around the glass, at the client's house. The house does it: the putty goes on by itself.",
+            "help": ["Run the knife with putty around the glass, at the client's house. The house does it: the putty goes on by itself.","In each way to play: Unwind: I do it · The full workshop: I do it · Just assemble: I do it"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["I do it","The house does it"]
+          },
+          {
+            "kind": "intro",
+            "text": "A mesa e a luz na casa do cliente não se desligam: são o ofício."
+          },
+          {
+            "kind": "group",
+            "text": "Outros ajustes do ofício"
+          },
+          {
+            "kind": "option",
+            "id": "oficio.chegada",
+            "name": "Client arrival",
+            "desc": "A scene in the room, just the letter in the notebook, or straight to the workbench.",
+            "help": ["How the client shows up: the scene in the room with the broken window, just the letter in the notebook, or nothing, straight to the workbench.","In each way to play: Unwind: Scene · The full workshop: Scene · Just assemble: straight to the bench"],
+            "values": ["cena","carta","pular"],
+            "def": null,
+            "now": "cena",
+            "labels": ["Scene","Letter only","straight to the bench"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.separacao",
+            "name": "Sorting",
+            "desc": "Pieces spread out face up, or in a pile in the box.",
+            "help": ["Automatic: the pieces arrive already spread out. Manual: they arrive in a pile in the box, and you spread them.","In each way to play: Unwind: The house does it · The full workshop: The house does it · Just assemble: The house does it"],
+            "values": ["automatica","manual"],
+            "def": null,
+            "now": "automatica",
+            "labels": ["The house does it","you sort"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.entrega",
+            "name": "Delivery",
+            "desc": "A summary screen, or just a notice in the corner. The reward is the same.",
+            "help": ["The reward summary, counted slowly, or just a notice in the corner. The reward is always the same.","In each way to play: Unwind: Summary · The full workshop: Summary · Just assemble: just a notice"],
+            "values": ["resumo","pular"],
+            "def": null,
+            "now": "resumo",
+            "labels": ["Summary","just a notice"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.orientacao",
+            "name": "Workshop guidance",
+            "desc": "A glint on the next step and Ada's notes when you stand still.",
+            "help": ["In the workshop, the next step gets a glint of glass; if you stand still, it grows and one of Ada's notes opens. Notes only: no glint. None: nothing.","In each way to play: Unwind: Full · The full workshop: Full · Just assemble: None"],
+            "values": ["completa","bilhetes","nenhuma"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Full","Notes only","None"]
+          }
+        ]
+      },
+      {
+        "id": "Mesa",
+        "name": "Table",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "These options apply to this slot only. Slot 1."
+          },
+          {
+            "kind": "group",
+            "text": "How the table behaves"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.luz",
+            "name": "Light table",
+            "desc": "Lights the glass from behind across the whole table.",
+            "help": ["The table lights the glass from behind and shows its true color. Off, everything is 45% darker.","In each way to play: Unwind: On · The full workshop: On · Just assemble: On"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.referencia",
+            "name": "Reference",
+            "desc": "The drawing at 25% on the board, in a window, or none.",
+            "help": ["The window's drawing at 25% on the board, in a window you can drag, or none.","At each table level: Relaxed: On the table · Normal: In a window · Challenge: Off"],
+            "values": ["mesa","janela","desligada"],
+            "def": null,
+            "now": "janela",
+            "labels": ["On the table","In a window","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.silhueta",
+            "name": "Window outline",
+            "desc": "The window's drawing, dashed, on the board. Hidden at the Challenge table.",
+            "help": ["The window's drawing, dashed, on the board. Hidden at the Challenge table.","At each table level: Relaxed: Visible · Normal: Visible · Challenge: Hidden"],
+            "values": ["visivel","escondido"],
+            "def": null,
+            "now": "visivel",
+            "labels": ["Visible","Hidden"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.encaixe",
+            "name": "Snap",
+            "desc": "How close a piece must be to snap: 36, 22 or 10 px.",
+            "help": ["How close a piece must be to snap into place: 36, 22 or 10 pixels.","At each table level: Relaxed: Forgiving · Normal: Normal · Challenge: Exact"],
+            "values": ["tolerante","normal","exato"],
+            "def": null,
+            "now": "normal",
+            "labels": ["Forgiving","Normal","Exact"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.brilho",
+            "name": "Right-spot glow",
+            "desc": "The right spot glows before you drop the piece.",
+            "help": ["When the dragged piece gets near its right spot, the outline of that spot glows.","At each table level: Relaxed: On · Normal: On · Challenge: Off"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.rotacao",
+            "name": "Piece rotation",
+            "desc": "Pieces arrive rotated; R or the right button rotates 90°.",
+            "help": ["Pieces arrive rotated. R, the right button or the wheel while dragging rotate 90°.","At each table level: Relaxed: Off · Normal: Off · Challenge: On"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.viradas",
+            "name": "Flipped pieces",
+            "desc": "Two-sided pieces may arrive face down.",
+            "help": ["Some pieces arrive face down, darker and mirrored. Double click flips the piece.","At each table level: Relaxed: Off · Normal: Off · Challenge: Off"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "group",
+            "text": "Helpers and windows"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.bandejas",
+            "name": "Pile suggestions",
+            "desc": "Free piles are always there. The suggestions: always, only if bought in the shop, or never.",
+            "help": ["Piles are for everyone, in any mode. This turns on the \"Suggest piles\" help (by color and by shape): always, when the workshop has it (bought or a gift), or never.","The workshop doesn't have it yet: it comes from the shop (Workshop) or as a gift (Relax).","In each way to play: Unwind: On · The full workshop: When you have it · Just assemble: On"],
+            "values": ["ligadas","compradas","desligadas"],
+            "def": null,
+            "now": "compradas",
+            "labels": ["On","When you have it","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.localizador",
+            "name": "Locator",
+            "desc": "Always, only if bought, or never.",
+            "help": ["Shows the area of the piece's spot in three taps: quadrant, ninth and the outline.","The workshop doesn't have it yet: it comes from the shop (Workshop) or as a gift (Relax).","In each way to play: Unwind: On · The full workshop: When you have it · Just assemble: Off"],
+            "values": ["ligado","comprado","desligado"],
+            "def": null,
+            "now": "comprado",
+            "labels": ["On","When you have it","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.lupa",
+            "name": "Magnifier",
+            "desc": "Always, only if bought, or never.",
+            "help": ["A circle that magnifies what is under the cursor 2.5×, without changing the table zoom.","The workshop doesn't have it yet: it comes from the shop (Workshop) or as a gift (Relax).","In each way to play: Unwind: On · The full workshop: When you have it · Just assemble: Off"],
+            "values": ["ligada","comprada","desligada"],
+            "def": null,
+            "now": "comprada",
+            "labels": ["On","When you have it","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.mao_guia",
+            "name": "Guiding hand",
+            "desc": "Shows the gesture if nothing is picked up in 5 s, once per new cut.",
+            "help": ["A see-through hand shows the gesture if nothing is picked up in 5 s, once for each new cut.","In each way to play: Unwind: On · The full workshop: On · Just assemble: Off"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.contador",
+            "name": "Piece counter",
+            "desc": "Shows “7 of 16” at the top of the workbench.",
+            "help": ["Shows how many pieces are in, like “7 of 16”, at the top of the workbench.","In each way to play: Unwind: On · The full workshop: On · Just assemble: On"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.radial_foco",
+            "name": "Focused radial",
+            "desc": "In the Radial cut, pieces of the rings that are not active yet fade out.",
+            "help": ["In the Radial cut, pieces of the rings that are not active yet fade out.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "campanha.vitrais",
+            "name": "Windows in free mode",
+            "desc": "They open when delivered, or all open from the start.",
+            "help": ["In free mode, windows open when you deliver the commission, or they are all open from the start.","In each way to play: Unwind: Campaign · The full workshop: Campaign · Just assemble: All open"],
+            "values": ["campanha","todos"],
+            "def": null,
+            "now": "campanha",
+            "labels": ["Campaign","All open"]
+          }
+        ]
+      },
+      {
+        "id": "Acessibilidade",
+        "name": "Accessibility",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.texto",
+            "name": "Text size",
+            "desc": "Makes all text in the game bigger: menus, captions, letters and notebook.",
+            "help": ["Scales the interface text. Windows and letters keep their size.","Default: 100%. Applies to every slot; no way to play changes this option."],
+            "values": ["100","125","150","175","200"],
+            "def": "100",
+            "now": "100",
+            "labels": ["100%","125%","150%","175%","200%"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fonte_legivel",
+            "name": "Print lettering in letters",
+            "desc": "Swaps the handwriting in letters, notes and labels for a plain print font that is easier to read.",
+            "help": ["Swaps the handwriting in letters, notes and labels for a plain print font that is easier to read.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Off","On"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.espaco",
+            "name": "Letter and line spacing",
+            "desc": "Wide opens up the letters and lines of long texts a little.",
+            "help": ["Wide opens up the letters and lines of long texts a little.","Default: Normal. Applies to every slot; no way to play changes this option."],
+            "values": ["normal","amplo"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Wide"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fundo_texto",
+            "name": "Background behind text",
+            "desc": "Solid puts a flat background behind captions, speech and tips, so they read over any scene.",
+            "help": ["Solid puts a flat background behind captions, speech and tips, so they read over any scene.","Default: Soft. Applies to every slot; no way to play changes this option."],
+            "values": ["suave","opaco"],
+            "def": "suave",
+            "now": "suave",
+            "labels": ["Soft","Solid"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.contraste_ui",
+            "name": "High-contrast interface",
+            "desc": "Thicker borders and text on solid backgrounds.",
+            "help": ["Thicker borders and text on solid backgrounds across the whole interface.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.daltonismo",
+            "name": "Colour correction (colour blindness)",
+            "desc": "Adjusts screen colours to tell hues apart. Protanopia and deuteranopia: red and green. Tritanopia: blue and yellow. Pair it with colour symbols.",
+            "help": ["Adjusts screen colours to tell hues apart. Protanopia and deuteranopia: red and green. Tritanopia: blue and yellow. Pair it with colour symbols.","Default: None. Applies to every slot; no way to play changes this option."],
+            "values": ["nenhum","protan","deutan","tritan"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["None","Protanopia","Deuteranopia","Tritanopia"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.simbolos",
+            "name": "Color symbols",
+            "desc": "A symbol per color family in the trays and while holding Alt.",
+            "help": ["Each color family gets a symbol in the trays. Holding Alt shows the symbol on every piece.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligados","desligados"],
+            "def": "desligados",
+            "now": "desligados",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.legendas",
+            "name": "Sound captions",
+            "desc": "A short caption at the bottom of the screen for sounds that tell you something: bell, stamp, sea, purr, glass chord.",
+            "help": ["A short caption at the bottom of the screen for sounds that tell you something: bell, stamp, sea, purr, glass chord.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["desligadas","ligadas"],
+            "def": "desligadas",
+            "now": "desligadas",
+            "labels": ["Off","On"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.movimento",
+            "name": "Reduced motion",
+            "desc": "No shaking, dust or camera; transitions become cuts.",
+            "help": ["No shaking, dust or camera movement. Transitions become hard cuts.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.cursor",
+            "name": "Cursor size",
+            "desc": "A bigger, high-contrast cursor that is easier to find on the table.",
+            "help": ["A bigger, high-contrast cursor that is easier to find on the table.","Default: Normal. Applies to every slot; no way to play changes this option."],
+            "values": ["normal","grande","enorme"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Large","Huge"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.tempo_gestos",
+            "name": "Gesture timing",
+            "desc": "Timed gestures, like soldering, get slower with a wider sweet spot. No rush: almost any moment works.",
+            "help": ["Timed gestures, like soldering, get slower with a wider sweet spot. No rush: almost any moment works.","Default: Normal. Applies to every slot; no way to play changes this option."],
+            "values": ["normal","folgado","sem_pressa"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Relaxed","No rush"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.alternar",
+            "name": "Toggle instead of hold",
+            "desc": "One tap picks up the piece and another drops it; the piece against the light turns on and off with a tap.",
+            "help": ["For those who tire of holding: one click (or A) picks up the piece and the next one drops it; the piece against the light turns on and off with a tap, no holding.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.gestos_clique",
+            "name": "Gestures by click",
+            "desc": "Cleaning and soldering by click, without dragging.",
+            "help": ["Cleaning and soldering by clicking, no dragging: one click cleans the piece or does the whole soldering.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          }
+        ]
+      },
+      {
+        "id": "Visual e acesso",
+        "name": "Display",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.baixo_consumo",
+            "name": "Low power mode",
+            "desc": "Less glow and fewer particles; 30 frames per second.",
+            "help": ["Less glow and fewer particles, at 30 frames per second. Good for a laptop on battery.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "oficina.clima",
+            "name": "Weather in the window",
+            "desc": "The workshop window changes with the game day: sun, rain, sea fog or late afternoon. Or it stays day, or night, all the time.",
+            "help": ["The workshop window changes with the game day: sun, rain, sea fog or late afternoon. Or it stays day, or night, all the time.","Default: Changes daily. Applies to every slot; no way to play changes this option."],
+            "values": ["muda","dia","noite"],
+            "def": "muda",
+            "now": "muda",
+            "labels": ["Changes daily","Always day","Always night"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.modo",
+            "name": "Streamer mode",
+            "desc": "Hides the Feedback tab, the review panel, test codes and “Report a problem”; enlarges notes and toasts and keeps a corner free for the camera. The placeholder-art notice stays.",
+            "help": ["Hides the Feedback tab, the review panel, test codes and “Report a problem”; enlarges notes and toasts and keeps a corner free for the camera. The placeholder-art notice stays.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["desligado","ligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Off","On"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.canto",
+            "name": "Camera corner",
+            "desc": "A table corner where pieces never land, for your stream camera.",
+            "help": ["A table corner where pieces never land, for your stream camera.","Default: None. Applies to every slot; no way to play changes this option."],
+            "values": ["nenhum","inf_dir","inf_esq","sup_dir"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["None","Bottom right","Bottom left","Top right"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.registro",
+            "name": "Play log",
+            "desc": "Keeps the stage times and the helpers you used in your save, with no name, for you to export.",
+            "help": ["An anonymous log in your save: how long each stage takes (over 60 s without moving is a pause), the helpers you used and how far you got. It only leaves when you export it.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.brilho",
+            "name": "Brightness",
+            "desc": "Brightens or darkens the game image without touching the text.",
+            "help": ["Brightens or darkens the game image without touching the text.","Default: 100%. Applies to every slot; no way to play changes this option."],
+            "values": ["80","90","100","110","120"],
+            "def": "100",
+            "now": "100",
+            "labels": ["80%","90%","100%","110%","120%"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.tela_cheia",
+            "name": "Full screen",
+            "desc": "Fills the whole screen. F11 also works.",
+            "help": ["Fills the whole screen. F11 also works.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Off","On"]
+          }
+        ]
+      },
+      {
+        "id": "Áudio",
+        "name": "Audio",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "audio.geral",
+            "name": "Master volume",
+            "desc": "Default 80.",
+            "help": ["The volume of everything.","Applies to every slot; no way to play changes this option."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.musica",
+            "name": "Music",
+            "desc": "Default 70.",
+            "help": ["The music volume.","Applies to every slot; no way to play changes this option."],
+            "values": ["0–100"],
+            "def": 70,
+            "now": "70",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.efeitos",
+            "name": "Effects",
+            "desc": "Default 80.",
+            "help": ["The volume of glass, cloth, soldering and interface sounds.","Applies to every slot; no way to play changes this option."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.ambiente",
+            "name": "Ambience",
+            "desc": "Default 60.",
+            "help": ["The volume of each room's background sound and of the rain in the workshop.","Applies to every slot; no way to play changes this option."],
+            "values": ["0–100"],
+            "def": 60,
+            "now": "60",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.mudo_fora",
+            "name": "Mute when unfocused",
+            "desc": "Silences the game when the tab loses focus.",
+            "help": ["Silences the game when the tab loses focus.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.nome_faixa",
+            "name": "Track name",
+            "desc": "The theme's name shows in a corner when the music changes.",
+            "help": ["The theme's name shows in a corner for 3 seconds when the music changes.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.estereo",
+            "name": "Stereo",
+            "desc": "Piece sounds come from the side of the screen where the pieces are.",
+            "help": ["Piece sounds come from the side of the screen where the pieces are, and room sounds move from side to side. Mono puts everything in the center.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","mono"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Mono"]
+          }
+        ]
+      },
+      {
+        "id": "Controles",
+        "name": "Controls",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "controles.inverter_roda",
+            "name": "Invert the zoom wheel",
+            "desc": "For those who prefer the other direction.",
+            "help": ["Inverts the mouse wheel direction for the table zoom.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.atalhos",
+            "name": "Keyboard shortcuts",
+            "desc": "A list of keys; click one and press the new key.",
+            "help": ["Inverts the mouse wheel direction for the table zoom.","Default: Off. Applies to every slot; no way to play changes this option."],
+            "values": ["remapear"],
+            "def": "padrao",
+            "now": "padrao",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "controles.controle",
+            "name": "Controller (gamepad)",
+            "desc": "Cursor on the stick, A picks up and drops, LB and RB rotate, Start pauses.",
+            "help": ["The controller works on every screen: the stick moves the cursor, A picks up and drops, LB and RB rotate, Y opens the piles, Start pauses. The buttons show on screen with your controller's names (Xbox, Steam Deck, PlayStation or Nintendo).","Default: On. Applies to every slot; no way to play changes this option.","With this option on, connect a controller and press any button: a golden cursor appears."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.vibracao",
+            "name": "Controller rumble",
+            "desc": "A short tap on a snap and a light hum while soldering and with the cloth.",
+            "help": ["The controller rumbles lightly on a snap, while soldering and with the cloth. Only while the controller is in use.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligada","desligada"],
+            "def": "ligada",
+            "now": "ligada",
+            "labels": ["On","Off"]
+          }
+        ]
+      },
+      {
+        "id": "Idioma",
+        "name": "Language",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.idioma",
+            "name": "Game language",
+            "desc": "Changes all text. The game reloads to swap letters and notebook; your progress stays.",
+            "help": ["Portuguese, English or Spanish. The game reloads in the chosen language, at the same point.","Default: Português. Applies to every slot; no way to play changes this option."],
+            "values": ["pt-BR","en","es"],
+            "def": "pt-BR",
+            "now": "en",
+            "labels": ["Português","English","Español"]
+          }
+        ]
+      },
+      {
+        "id": "Testes",
+        "name": "Testing",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "testes.feedback",
+            "name": "Feedback button",
+            "desc": "The button on the edge (and the F2 key) to write improvements, problems and what you liked.",
+            "help": ["Shows the Feedback button on the left edge and turns on the F2 key. Each piece of feedback carries where you were in the game.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          },
+          {
+            "kind": "option",
+            "id": "testes.codigos",
+            "name": "Test codes",
+            "desc": "Keys to complete the window, get shillings, deliver the commission and more.",
+            "help": ["For testing the prototype quickly. With codes on, the keys in the list below work on any screen. For anyone playing who is not the game's owner, they start off.","Default: On. Applies to every slot; no way to play changes this option."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["On","Off"]
+          }
+        ]
+      }
+    ],
+    "es": [
+      {
+        "id": "Ofício",
+        "name": "Juego",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "Estas opciones valen solo para esta ranura. Ranura 1."
+          },
+          {
+            "kind": "group",
+            "text": "Etapas do ofício"
+          },
+          {
+            "kind": "intro",
+            "text": "Por padrão você faz tudo com as próprias mãos. Desligue aqui o que cansar; a casa faz por você."
+          },
+          {
+            "kind": "option",
+            "id": "oficio.visita",
+            "name": "Conversa na visita",
+            "desc": "Ouvir o cliente, fala por fala, na casa dele.",
+            "help": ["Escuchar al cliente, frase por frase, en su casa. Lo hago yo · escuchas cada frase y haces clic para seguir. Lo hace la casa · la charla se vuelve un resumen de una línea.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.medicao",
+            "name": "Medição",
+            "desc": "Tirar a medida do vão com a fita.",
+            "help": ["Tomar la medida del vano con la cinta. Lo hago yo · estiras la cinta y aciertas la marca. Lo hace la casa · la medida se anota sin la cinta.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.corte",
+            "name": "Mesa de corte",
+            "desc": "Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre.",
+            "help": ["Escolher a folha de cada cor e riscar os moldes. A casa faz: as peças chegam cortadas, nas folhas de sempre.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hago yo"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.limpeza",
+            "name": "Limpeza dos vidros",
+            "desc": "Tirar o pó e a fuligem das peças antigas.",
+            "help": ["Quitar el polvo y el hollín de las piezas antiguas. Lo hago yo · pasas el paño por cada pieza sucia. Lo hace la casa · las piezas llegan limpias a la mesa.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.solda",
+            "name": "Solda",
+            "desc": "Fechar as junções do chumbo com o ferro.",
+            "help": ["Cerrar las juntas del plomo con el soldador. Lo hago yo · llevas el soldador a cada junta. Lo hace la casa · las juntas se cierran solas.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["gesto","automatica"],
+            "def": null,
+            "now": "gesto",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.polimento",
+            "name": "",
+            "desc": "",
+            "help": ["","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["gesto","rapido","pular"],
+            "def": "gesto",
+            "now": "gesto",
+            "labels": ["Lo hago yo","Rápido","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.cavalete",
+            "name": "Conferir contra a luz",
+            "desc": "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada.",
+            "help": ["Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a conferência é anotada.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hago yo"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.instalacao",
+            "name": "Instalação na casa do cliente",
+            "desc": "Assentar o vitral no vão, antes de a luz entrar.",
+            "help": ["Asentar el vitral en el vano, antes de que entre la luz. Lo hago yo · asientas el panel en el vano. Lo hace la casa · el panel ya está en su lugar cuando llegas.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hace la casa"],
+            "values": ["completa","pular"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.massa",
+            "name": "Massa de vidraceiro",
+            "desc": "Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha.",
+            "help": ["Correr a faca com a massa em volta do vidro, na casa do cliente. A casa faz: a massa corre sozinha.","En cada forma de jugar: Relajarse: Lo hago yo · El taller completo: Lo hago yo · Solo montar: Lo hago yo"],
+            "values": ["completa","automatica"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Lo hago yo","Lo hace la casa"]
+          },
+          {
+            "kind": "intro",
+            "text": "A mesa e a luz na casa do cliente não se desligam: são o ofício."
+          },
+          {
+            "kind": "group",
+            "text": "Outros ajustes do ofício"
+          },
+          {
+            "kind": "option",
+            "id": "oficio.chegada",
+            "name": "Llegada del cliente",
+            "desc": "Una escena en la estancia, solo la carta en el cuaderno, o directo al banco.",
+            "help": ["Cómo aparece el cliente: la escena en la estancia con la ventana rota, solo la carta en el cuaderno, o nada, directo al banco.","En cada forma de jugar: Relajarse: Escena · El taller completo: Escena · Solo montar: directo al banco"],
+            "values": ["cena","carta","pular"],
+            "def": null,
+            "now": "cena",
+            "labels": ["Escena","Solo la carta","directo al banco"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.separacao",
+            "name": "Separación",
+            "desc": "Piezas esparcidas boca arriba, o amontonadas en la caja.",
+            "help": ["Automática: las piezas llegan ya esparcidas. Manual: llegan amontonadas en la caja, y las esparces tú.","En cada forma de jugar: Relajarse: Lo hace la casa · El taller completo: Lo hace la casa · Solo montar: Lo hace la casa"],
+            "values": ["automatica","manual"],
+            "def": null,
+            "now": "automatica",
+            "labels": ["Lo hace la casa","tú separas"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.entrega",
+            "name": "Entrega",
+            "desc": "Una pantalla de resumen, o solo un aviso en la esquina. La recompensa es la misma.",
+            "help": ["El resumen de la recompensa, contado despacio, o solo un aviso en la esquina. La recompensa es siempre la misma.","En cada forma de jugar: Relajarse: Resumen · El taller completo: Resumen · Solo montar: solo un aviso"],
+            "values": ["resumo","pular"],
+            "def": null,
+            "now": "resumo",
+            "labels": ["Resumen","solo un aviso"]
+          },
+          {
+            "kind": "option",
+            "id": "oficio.orientacao",
+            "name": "Orientación en el taller",
+            "desc": "Un destello en el próximo paso y notas de Ada cuando te quedas quieto.",
+            "help": ["En el taller, el próximo paso recibe un destello de vidrio; si te quedas quieto, crece y se abre una nota de Ada. Solo notas: sin destello. Ninguna: nada.","En cada forma de jugar: Relajarse: Completa · El taller completo: Completa · Solo montar: Ninguna"],
+            "values": ["completa","bilhetes","nenhuma"],
+            "def": null,
+            "now": "completa",
+            "labels": ["Completa","Solo notas","Ninguna"]
+          }
+        ]
+      },
+      {
+        "id": "Mesa",
+        "name": "Mesa",
+        "rows": [
+          {
+            "kind": "intro",
+            "text": "Estas opciones valen solo para esta ranura. Ranura 1."
+          },
+          {
+            "kind": "group",
+            "text": "Cómo se comporta la mesa"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.luz",
+            "name": "Mesa de luz",
+            "desc": "Ilumina el vidrio desde atrás en toda la mesa.",
+            "help": ["La mesa ilumina el vidrio desde atrás y muestra su color real. Apagada, todo queda un 45% más oscuro.","En cada forma de jugar: Relajarse: Activada · El taller completo: Activada · Solo montar: Activada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["Activada","Desactivada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.referencia",
+            "name": "Referencia",
+            "desc": "El dibujo al 25% en el tablero, en una ventana, o ninguno.",
+            "help": ["El dibujo de la ventana al 25% en el tablero, en una ventana que se puede arrastrar, o ninguno.","En cada nivel de mesa: Tranquila: En la mesa · Normal: En una ventana · Desafío: Desactivada"],
+            "values": ["mesa","janela","desligada"],
+            "def": null,
+            "now": "janela",
+            "labels": ["En la mesa","En una ventana","Desactivada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.silhueta",
+            "name": "Contorno de la ventana",
+            "desc": "El dibujo de la ventana, punteado, en el tablero. Oculto en la mesa de Desafío.",
+            "help": ["El dibujo de la ventana, punteado, en el tablero. Oculto en la mesa de Desafío.","En cada nivel de mesa: Tranquila: Visible · Normal: Visible · Desafío: Oculto"],
+            "values": ["visivel","escondido"],
+            "def": null,
+            "now": "visivel",
+            "labels": ["Visible","Oculto"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.encaixe",
+            "name": "Encaje",
+            "desc": "Qué tan cerca tiene que estar una pieza para encajar: 36, 22 o 10 px.",
+            "help": ["Qué tan cerca tiene que estar una pieza para encajar: 36, 22 o 10 píxeles.","En cada nivel de mesa: Tranquila: Generoso · Normal: Normal · Desafío: Exacto"],
+            "values": ["tolerante","normal","exato"],
+            "def": null,
+            "now": "normal",
+            "labels": ["Generoso","Normal","Exacto"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.brilho",
+            "name": "Brillo del lugar correcto",
+            "desc": "El lugar correcto brilla antes de que sueltes la pieza.",
+            "help": ["Cuando la pieza arrastrada se acerca a su lugar, el contorno de ese lugar brilla.","En cada nivel de mesa: Tranquila: Activado · Normal: Activado · Desafío: Desactivado"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.rotacao",
+            "name": "Rotación de las piezas",
+            "desc": "Las piezas llegan giradas; R o el botón derecho giran 90°.",
+            "help": ["Las piezas llegan giradas. R, el botón derecho o la rueda mientras arrastras giran 90°.","En cada nivel de mesa: Tranquila: Desactivada · Normal: Desactivada · Desafío: Activada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["Activada","Desactivada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.viradas",
+            "name": "Piezas dadas vuelta",
+            "desc": "Las piezas de doble cara pueden llegar boca abajo.",
+            "help": ["Algunas piezas llegan boca abajo, más oscuras y en espejo. El doble clic les da la vuelta.","En cada nivel de mesa: Tranquila: Desactivada · Normal: Desactivada · Desafío: Desactivada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "desligada",
+            "labels": ["Activada","Desactivada"]
+          },
+          {
+            "kind": "group",
+            "text": "Ayudas y ventanas"
+          },
+          {
+            "kind": "option",
+            "id": "mesa.bandejas",
+            "name": "Sugerencia de montones",
+            "desc": "Los montones libres están siempre. Las sugerencias: siempre, solo si se compraron en la tienda, o nunca.",
+            "help": ["Los montones son para todos, en cualquier modo. Esto activa la ayuda “Sugerir montones” (por color y por forma): siempre, cuando el taller la tenga (comprada o de regalo), o nunca.","El taller todavía no la tiene: llega de la tienda (Taller) o de regalo (Relax).","En cada forma de jugar: Relajarse: Activadas · El taller completo: Cuando la tengas · Solo montar: Activadas"],
+            "values": ["ligadas","compradas","desligadas"],
+            "def": null,
+            "now": "compradas",
+            "labels": ["Activadas","Cuando la tengas","Desactivadas"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.localizador",
+            "name": "Localizador",
+            "desc": "Siempre, solo si se compró, o nunca.",
+            "help": ["Muestra la zona del lugar de la pieza en tres toques: cuadrante, noveno y contorno.","El taller todavía no la tiene: llega de la tienda (Taller) o de regalo (Relax).","En cada forma de jugar: Relajarse: Activado · El taller completo: Cuando lo tengas · Solo montar: Desactivado"],
+            "values": ["ligado","comprado","desligado"],
+            "def": null,
+            "now": "comprado",
+            "labels": ["Activado","Cuando lo tengas","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.lupa",
+            "name": "Lupa",
+            "desc": "Siempre, solo si se compró, o nunca.",
+            "help": ["Un círculo que agranda 2,5× lo que está bajo el cursor, sin cambiar el zoom de la mesa.","El taller todavía no la tiene: llega de la tienda (Taller) o de regalo (Relax).","En cada forma de jugar: Relajarse: Activada · El taller completo: Cuando la tengas · Solo montar: Desactivada"],
+            "values": ["ligada","comprada","desligada"],
+            "def": null,
+            "now": "comprada",
+            "labels": ["Activada","Cuando la tengas","Desactivada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.mao_guia",
+            "name": "Mano guía",
+            "desc": "Muestra el gesto si no tomas nada en 5 s, una vez por cada corte nuevo.",
+            "help": ["Una mano transparente muestra el gesto si no tomas nada en 5 s, una vez por cada corte nuevo.","En cada forma de jugar: Relajarse: Activada · El taller completo: Activada · Solo montar: Desactivada"],
+            "values": ["ligada","desligada"],
+            "def": null,
+            "now": "ligada",
+            "labels": ["Activada","Desactivada"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.contador",
+            "name": "Contador de piezas",
+            "desc": "Muestra “7 de 16” arriba del banco.",
+            "help": ["Muestra cuántas piezas ya entraron, como “7 de 16”, arriba del banco.","En cada forma de jugar: Relajarse: Activado · El taller completo: Activado · Solo montar: Activado"],
+            "values": ["ligado","desligado"],
+            "def": null,
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "mesa.radial_foco",
+            "name": "Radial enfocado",
+            "desc": "En el corte Radial, las piezas de los anillos que todavía no están activos se atenúan.",
+            "help": ["En el corte Radial, las piezas de los anillos que todavía no están activos se atenúan.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "campanha.vitrais",
+            "name": "Ventanas en modo libre",
+            "desc": "Se abren al entregarlas, o todas abiertas desde el principio.",
+            "help": ["En modo libre, las ventanas se abren al entregar el encargo, o están todas abiertas desde el principio.","En cada forma de jugar: Relajarse: Campaña · El taller completo: Campaña · Solo montar: Todas abiertas"],
+            "values": ["campanha","todos"],
+            "def": null,
+            "now": "campanha",
+            "labels": ["Campaña","Todas abiertas"]
+          }
+        ]
+      },
+      {
+        "id": "Acessibilidade",
+        "name": "Accesibilidad",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.texto",
+            "name": "Tamaño del texto",
+            "desc": "Agranda todo el texto del juego: menús, subtítulos, cartas y cuaderno.",
+            "help": ["Cambia el tamaño del texto de la interfaz. Las ventanas y las cartas mantienen su tamaño.","Por defecto: 100%. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["100","125","150","175","200"],
+            "def": "100",
+            "now": "100",
+            "labels": ["100%","125%","150%","175%","200%"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fonte_legivel",
+            "name": "Letra de imprenta en las cartas",
+            "desc": "Cambia la letra manuscrita de cartas, notas y etiquetas por una letra de imprenta, más fácil de leer.",
+            "help": ["Cambia la letra manuscrita de cartas, notas y etiquetas por una letra de imprenta, más fácil de leer.","Por defecto: Desactivada. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Desactivada","Activada"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.espaco",
+            "name": "Espacio entre letras y líneas",
+            "desc": "Amplio separa un poco las letras y las líneas de los textos largos.",
+            "help": ["Amplio separa un poco las letras y las líneas de los textos largos.","Por defecto: Normal. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["normal","amplo"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Amplio"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.fundo_texto",
+            "name": "Fondo detrás del texto",
+            "desc": "Opaco pone un fondo liso detrás de subtítulos, diálogos y pistas, para leer sobre cualquier escena.",
+            "help": ["Opaco pone un fondo liso detrás de subtítulos, diálogos y pistas, para leer sobre cualquier escena.","Por defecto: Suave. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["suave","opaco"],
+            "def": "suave",
+            "now": "suave",
+            "labels": ["Suave","Opaco"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.contraste_ui",
+            "name": "Interfaz de alto contraste",
+            "desc": "Bordes más gruesos y texto sobre fondo liso.",
+            "help": ["Bordes más gruesos y texto sobre fondo liso en toda la interfaz.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.daltonismo",
+            "name": "Corrección de color (daltonismo)",
+            "desc": "Ajusta los colores de la pantalla para distinguir mejor los tonos. Protanopía y deuteranopía: rojo y verde. Tritanopía: azul y amarillo. Combínalo con los símbolos de color.",
+            "help": ["Ajusta los colores de la pantalla para distinguir mejor los tonos. Protanopía y deuteranopía: rojo y verde. Tritanopía: azul y amarillo. Combínalo con los símbolos de color.","Por defecto: Ninguno. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["nenhum","protan","deutan","tritan"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["Ninguno","Protanopía","Deuteranopía","Tritanopía"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.simbolos",
+            "name": "Símbolos de color",
+            "desc": "Un símbolo por familia de color en las bandejas y al mantener Alt.",
+            "help": ["Cada familia de color recibe un símbolo en las bandejas. Mantener Alt muestra el símbolo en todas las piezas.","Por defecto: Desactivados. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligados","desligados"],
+            "def": "desligados",
+            "now": "desligados",
+            "labels": ["Activados","Desactivados"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.legendas",
+            "name": "",
+            "desc": "",
+            "help": ["","Por defecto: Desactivadas. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["desligadas","ligadas"],
+            "def": "desligadas",
+            "now": "desligadas",
+            "labels": ["Desactivadas","Activadas"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.movimento",
+            "name": "Movimiento reducido",
+            "desc": "Sin temblores, polvo ni cámara; las transiciones pasan a ser cortes.",
+            "help": ["Sin temblores, polvo ni movimiento de cámara. Las transiciones pasan a ser cortes secos.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.cursor",
+            "name": "Tamaño del cursor",
+            "desc": "Un cursor más grande y de alto contraste, más fácil de encontrar en la mesa.",
+            "help": ["Un cursor más grande y de alto contraste, más fácil de encontrar en la mesa.","Por defecto: Normal. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["normal","grande","enorme"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Grande","Enorme"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.tempo_gestos",
+            "name": "Tiempo de los gestos",
+            "desc": "Los gestos con tiempo, como la soldadura, son más lentos y con la franja correcta más ancha. Sin prisa: casi cualquier momento sirve.",
+            "help": ["Los gestos con tiempo, como la soldadura, son más lentos y con la franja correcta más ancha. Sin prisa: casi cualquier momento sirve.","Por defecto: Normal. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["normal","folgado","sem_pressa"],
+            "def": "normal",
+            "now": "normal",
+            "labels": ["Normal","Holgado","Sin prisa"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.alternar",
+            "name": "Alternar en vez de mantener",
+            "desc": "Un toque toma la pieza y otro la suelta; la pieza a contraluz se enciende y se apaga con un toque.",
+            "help": ["Para quien se cansa de mantener pulsado: un clic (o A) toma la pieza y el siguiente la suelta; la pieza a contraluz se enciende y se apaga con un toque, sin mantener.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.gestos_clique",
+            "name": "Gestos con clic",
+            "desc": "Limpieza y soldadura con clic, sin arrastrar.",
+            "help": ["Limpieza y soldadura con clic, sin arrastrar: un clic limpia la pieza o hace toda la soldadura.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          }
+        ]
+      },
+      {
+        "id": "Visual e acesso",
+        "name": "Pantalla",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.baixo_consumo",
+            "name": "Modo de bajo consumo",
+            "desc": "Menos brillo y menos partículas; 30 fotogramas por segundo.",
+            "help": ["Menos brillo y menos partículas, a 30 fotogramas por segundo. Ideal para un portátil con batería.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "oficina.clima",
+            "name": "",
+            "desc": "",
+            "help": ["","Por defecto: Muda com o dia. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["muda","dia","noite"],
+            "def": "muda",
+            "now": "muda",
+            "labels": ["Muda com o dia","Sempre de dia","Sempre de noite"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.modo",
+            "name": "",
+            "desc": "",
+            "help": ["","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["desligado","ligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Desactivado","Activado"]
+          },
+          {
+            "kind": "option",
+            "id": "streamer.canto",
+            "name": "",
+            "desc": "",
+            "help": ["","Por defecto: Ninguno. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["nenhum","inf_dir","inf_esq","sup_dir"],
+            "def": "nenhum",
+            "now": "nenhum",
+            "labels": ["Ninguno","Inferior direito","Inferior esquerdo","Superior direito"]
+          },
+          {
+            "kind": "option",
+            "id": "acesso.registro",
+            "name": "Registro de juego",
+            "desc": "Guarda en tu partida los tiempos de cada etapa y las ayudas usadas, sin nombre, para que lo exportes.",
+            "help": ["Un registro anónimo en tu partida: cuánto dura cada etapa (más de 60 s sin moverte cuenta como pausa), las ayudas que usaste y hasta dónde llegaste. Solo sale de aquí si lo exportas.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.brilho",
+            "name": "Brillo",
+            "desc": "Aclara u oscurece la imagen del juego, sin tocar el texto.",
+            "help": ["Aclara u oscurece la imagen del juego, sin tocar el texto.","Por defecto: 100%. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["80","90","100","110","120"],
+            "def": "100",
+            "now": "100",
+            "labels": ["80%","90%","100%","110%","120%"]
+          },
+          {
+            "kind": "option",
+            "id": "visual.tela_cheia",
+            "name": "Pantalla completa",
+            "desc": "Ocupa toda la pantalla. F11 también funciona.",
+            "help": ["Ocupa toda la pantalla. F11 también funciona.","Por defecto: Desactivada. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["desligada","ligada"],
+            "def": "desligada",
+            "now": "desligada",
+            "labels": ["Desactivada","Activada"]
+          }
+        ]
+      },
+      {
+        "id": "Áudio",
+        "name": "Audio",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "audio.geral",
+            "name": "Volumen general",
+            "desc": "Por defecto, 80.",
+            "help": ["El volumen de todo.","Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.musica",
+            "name": "Música",
+            "desc": "Por defecto, 70.",
+            "help": ["El volumen de la música.","Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["0–100"],
+            "def": 70,
+            "now": "70",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.efeitos",
+            "name": "Efectos",
+            "desc": "Por defecto, 80.",
+            "help": ["El volumen del vidrio, el paño, la soldadura y los sonidos de la interfaz.","Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["0–100"],
+            "def": 80,
+            "now": "80",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.ambiente",
+            "name": "Ambiente",
+            "desc": "Por defecto, 60.",
+            "help": ["El volumen del sonido de fondo de cada estancia y de la lluvia en el taller.","Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["0–100"],
+            "def": 60,
+            "now": "60",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "audio.mudo_fora",
+            "name": "Silenciar sin foco",
+            "desc": "Silencia el juego cuando la pestaña pierde el foco.",
+            "help": ["Silencia el juego cuando la pestaña pierde el foco.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.nome_faixa",
+            "name": "Nombre del tema",
+            "desc": "El nombre del tema aparece en una esquina cuando cambia la música.",
+            "help": ["El nombre del tema aparece en una esquina durante 3 segundos cuando cambia la música.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "audio.estereo",
+            "name": "Estéreo",
+            "desc": "Los sonidos de las piezas salen del lado de la pantalla donde están.",
+            "help": ["Los sonidos de las piezas salen del lado de la pantalla donde están, y los de la estancia van de un lado a otro. Mono pone todo en el centro.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","mono"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Mono"]
+          }
+        ]
+      },
+      {
+        "id": "Controles",
+        "name": "Controles",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "controles.inverter_roda",
+            "name": "Invertir la rueda del zoom",
+            "desc": "Para quien prefiere el otro sentido.",
+            "help": ["Invierte el sentido de la rueda del ratón para el zoom de la mesa.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "desligado",
+            "now": "desligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.atalhos",
+            "name": "Atajos de teclado",
+            "desc": "Una lista de teclas; haz clic en una y pulsa la tecla nueva.",
+            "help": ["Invierte el sentido de la rueda del ratón para el zoom de la mesa.","Por defecto: Desactivado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["remapear"],
+            "def": "padrao",
+            "now": "padrao",
+            "labels": []
+          },
+          {
+            "kind": "option",
+            "id": "controles.controle",
+            "name": "Mando",
+            "desc": "Cursor en el stick, A toma y suelta, LB y RB giran, Start pausa.",
+            "help": ["El mando funciona en todas las pantallas: el stick mueve el cursor, A toma y suelta, LB y RB giran, Y abre los montones, Start pausa. Los botones aparecen en pantalla con los nombres de tu mando (Xbox, Steam Deck, PlayStation o Nintendo).","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción.","Con esta opción activada, conecta un mando y pulsa cualquier botón: aparece un cursor dorado."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "controles.vibracao",
+            "name": "Vibración del mando",
+            "desc": "Un toque corto al encajar y un zumbido suave al soldar y con el paño.",
+            "help": ["El mando vibra un poco al encajar, al soldar y con el paño. Solo mientras usas el mando.","Por defecto: Activada. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligada","desligada"],
+            "def": "ligada",
+            "now": "ligada",
+            "labels": ["Activada","Desactivada"]
+          }
+        ]
+      },
+      {
+        "id": "Idioma",
+        "name": "Idioma",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "acesso.idioma",
+            "name": "Idioma del juego",
+            "desc": "Cambia todos los textos. El juego se recarga para cambiar cartas y cuaderno; tu progreso se mantiene.",
+            "help": ["Portugués, inglés o español. El juego se vuelve a cargar en el idioma elegido, en el mismo punto.","Por defecto: Português. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["pt-BR","en","es"],
+            "def": "pt-BR",
+            "now": "es",
+            "labels": ["Português","English","Español"]
+          }
+        ]
+      },
+      {
+        "id": "Testes",
+        "name": "Pruebas",
+        "rows": [
+          {
+            "kind": "option",
+            "id": "testes.feedback",
+            "name": "Botón de comentarios",
+            "desc": "El botón del borde (y la tecla F2) para escribir mejoras, problemas y lo que te gustó.",
+            "help": ["Muestra el botón de Comentarios en el borde izquierdo y activa la tecla F2. Cada comentario lleva el punto del juego donde estabas.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          },
+          {
+            "kind": "option",
+            "id": "testes.codigos",
+            "name": "Códigos de prueba",
+            "desc": "Teclas para completar la ventana, recibir chelines, entregar el encargo y más.",
+            "help": ["Para probar el prototipo rápido. Con los códigos activados, las teclas de la lista de abajo funcionan en cualquier pantalla. Para quien juega y no es dueño del juego, empiezan desactivados.","Por defecto: Activado. Vale para todas las ranuras; ninguna forma de jugar cambia esta opción."],
+            "values": ["ligado","desligado"],
+            "def": "ligado",
+            "now": "ligado",
+            "labels": ["Activado","Desactivado"]
+          }
+        ]
+      }
+    ]
+  }
+}

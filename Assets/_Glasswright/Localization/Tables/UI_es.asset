@@ -7667,6 +7667,806 @@ MonoBehaviour:
     m_Localized: "Los paneles esperan en la mesa. El <b>caj\xF3n</b> est\xE1 en el patio."
     m_Metadata:
       m_Items: []
+  - m_Id: 8789964900696064
+    m_Localized: Charla en la visita
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932160
+    m_Localized: Escuchar al cliente, frase por frase, en su casa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932161
+    m_Localized: "Escuchar al cliente, frase por frase, en su casa. Lo hago yo \xB7 escuchas cada frase y haces clic para seguir. Lo hace la casa \xB7 la charla se vuelve un resumen de una l\xEDnea."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932162
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932163
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932164
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932165
+    m_Localized: "Medici\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932166
+    m_Localized: Tomar la medida del vano con la cinta.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932167
+    m_Localized: "Tomar la medida del vano con la cinta. Lo hago yo \xB7 estiras la cinta y aciertas la marca. Lo hace la casa \xB7 la medida se anota sin la cinta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932168
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932169
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965315932170
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126464
+    m_Localized: Mesa de corte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126465
+    m_Localized: "Elegir la l\xE1mina de cada color y trazar las plantillas. Lo hace la casa: las piezas llegan cortadas, en las l\xE1minas de siempre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126466
+    m_Localized: "Elegir la l\xE1mina de cada color y trazar las plantillas. Lo hace la casa: las piezas llegan cortadas, en las l\xE1minas de siempre."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126467
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hago yo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126468
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126469
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126470
+    m_Localized: Limpieza de los vidrios
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126471
+    m_Localized: "Quitar el polvo y el holl\xEDn de las piezas antiguas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126472
+    m_Localized: "Quitar el polvo y el holl\xEDn de las piezas antiguas. Lo hago yo \xB7 pasas el pa\xF1o por cada pieza sucia. Lo hace la casa \xB7 las piezas llegan limpias a la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126473
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126474
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126475
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126476
+    m_Localized: Soldadura
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126477
+    m_Localized: Cerrar las juntas del plomo con el soldador.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126478
+    m_Localized: "Cerrar las juntas del plomo con el soldador. Lo hago yo \xB7 llevas el soldador a cada junta. Lo hace la casa \xB7 las juntas se cierran solas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126479
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126480
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126481
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126482
+    m_Localized: Pulido
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126483
+    m_Localized: "Despu\xE9s de soldar, el vitral queda cubierto de polvo de tiza; cepillarlo revela el brillo. Con calma, de un gesto, o lo hace la casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126484
+    m_Localized: "Despu\xE9s de soldar, el vitral queda cubierto de polvo de tiza; cepillarlo revela el brillo. Con calma, de un gesto, o lo hace la casa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126485
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126486
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126487
+    m_Localized: "R\xE1pido"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126488
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126489
+    m_Localized: Revisar a contraluz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126490
+    m_Localized: "Llevar el vitral al caballete de luz antes de embalar o instalar. Lo hace la casa: la revisi\xF3n queda anotada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126491
+    m_Localized: "Llevar el vitral al caballete de luz antes de embalar o instalar. Lo hace la casa: la revisi\xF3n queda anotada."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126492
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hago yo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126493
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126494
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126495
+    m_Localized: "Instalaci\xF3n en casa del cliente"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126496
+    m_Localized: Asentar el vitral en el vano, antes de que entre la luz.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126497
+    m_Localized: "Asentar el vitral en el vano, antes de que entre la luz. Lo hago yo \xB7 asientas el panel en el vano. Lo hace la casa \xB7 el panel ya est\xE1 en su lugar cuando llegas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126498
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126499
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126500
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126501
+    m_Localized: Masilla de vidriero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126502
+    m_Localized: "Pasar la esp\xE1tula con la masilla alrededor del vidrio, en casa del cliente. Lo hace la casa: la masilla corre sola."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126503
+    m_Localized: "Pasar la esp\xE1tula con la masilla alrededor del vidrio, en casa del cliente. Lo hace la casa: la masilla corre sola."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126504
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hago yo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126505
+    m_Localized: Lo hago yo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126506
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126507
+    m_Localized: "Separaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126508
+    m_Localized: Piezas esparcidas boca arriba, o amontonadas en la caja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126509
+    m_Localized: "Autom\xE1tica: las piezas llegan ya esparcidas. Manual: llegan amontonadas en la caja, y las esparces t\xFA."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126510
+    m_Localized: "En cada forma de jugar: Relajarse: Lo hace la casa \xB7 El taller completo: Lo hace la casa \xB7 Solo montar: Lo hace la casa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126511
+    m_Localized: Lo hace la casa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126512
+    m_Localized: "T\xFA separas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126513
+    m_Localized: Mesa de luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126514
+    m_Localized: "Ilumina el vidrio desde atr\xE1s en toda la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126515
+    m_Localized: "La mesa ilumina el vidrio desde atr\xE1s y muestra su color real. Apagada, todo queda un 45% m\xE1s oscuro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126516
+    m_Localized: "En cada forma de jugar: Relajarse: Activada \xB7 El taller completo: Activada \xB7 Solo montar: Activada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126517
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126518
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126519
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126520
+    m_Localized: El dibujo al 25% en el tablero, en una ventana, o ninguno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126521
+    m_Localized: El dibujo de la ventana al 25% en el tablero, en una ventana que se puede arrastrar, o ninguno.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126522
+    m_Localized: "En cada nivel de mesa: Tranquila: En la mesa \xB7 Normal: En una ventana \xB7 Desaf\xEDo: Desactivada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126523
+    m_Localized: En la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126524
+    m_Localized: En una ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126525
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126526
+    m_Localized: Contorno de la ventana
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126527
+    m_Localized: "El dibujo de la ventana, punteado, en el tablero. Oculto en la mesa de Desaf\xEDo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126528
+    m_Localized: "El dibujo de la ventana, punteado, en el tablero. Oculto en la mesa de Desaf\xEDo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126529
+    m_Localized: "En cada nivel de mesa: Tranquila: Visible \xB7 Normal: Visible \xB7 Desaf\xEDo: Oculto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126530
+    m_Localized: Visible
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126531
+    m_Localized: Oculto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126532
+    m_Localized: Encaje
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126533
+    m_Localized: "Qu\xE9 tan cerca tiene que estar una pieza para encajar: 36, 22 o 10 px."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126534
+    m_Localized: "Qu\xE9 tan cerca tiene que estar una pieza para encajar: 36, 22 o 10 p\xEDxeles."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126535
+    m_Localized: "En cada nivel de mesa: Tranquila: Generoso \xB7 Normal: Normal \xB7 Desaf\xEDo: Exacto"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126536
+    m_Localized: Generoso
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126537
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126538
+    m_Localized: Exacto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126539
+    m_Localized: "Rotaci\xF3n de las piezas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126540
+    m_Localized: "Las piezas llegan giradas; R o el bot\xF3n derecho giran 90\xB0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126541
+    m_Localized: "Las piezas llegan giradas. R, el bot\xF3n derecho o la rueda mientras arrastras giran 90\xB0."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126542
+    m_Localized: "En cada nivel de mesa: Tranquila: Desactivada \xB7 Normal: Desactivada \xB7 Desaf\xEDo: Activada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126543
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126544
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126545
+    m_Localized: Piezas dadas vuelta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126546
+    m_Localized: Las piezas de doble cara pueden llegar boca abajo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126547
+    m_Localized: "Algunas piezas llegan boca abajo, m\xE1s oscuras y en espejo. El doble clic les da la vuelta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126548
+    m_Localized: "En cada nivel de mesa: Tranquila: Desactivada \xB7 Normal: Desactivada \xB7 Desaf\xEDo: Desactivada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126549
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126550
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126551
+    m_Localized: Sugerencia de montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126552
+    m_Localized: "Los montones libres est\xE1n siempre. Las sugerencias: siempre, solo si se compraron en la tienda, o nunca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126553
+    m_Localized: "Los montones son para todos, en cualquier modo. Esto activa la ayuda \u201CSugerir montones\u201D (por color y por forma): siempre, cuando el taller la tenga (comprada o de regalo), o nunca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126554
+    m_Localized: "En cada forma de jugar: Relajarse: Activadas \xB7 El taller completo: Cuando la tengas \xB7 Solo montar: Activadas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126555
+    m_Localized: Activadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126556
+    m_Localized: Cuando la tengas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126557
+    m_Localized: Desactivadas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126558
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126559
+    m_Localized: "Siempre, solo si se compr\xF3, o nunca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126560
+    m_Localized: 'Muestra la zona del lugar de la pieza en tres toques: cuadrante, noveno y contorno.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126561
+    m_Localized: "En cada forma de jugar: Relajarse: Activado \xB7 El taller completo: Cuando lo tengas \xB7 Solo montar: Desactivado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126562
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126563
+    m_Localized: Cuando lo tengas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126564
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126565
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126566
+    m_Localized: "Siempre, solo si se compr\xF3, o nunca."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126567
+    m_Localized: "Un c\xEDrculo que agranda 2,5\xD7 lo que est\xE1 bajo el cursor, sin cambiar el zoom de la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126568
+    m_Localized: "En cada forma de jugar: Relajarse: Activada \xB7 El taller completo: Cuando la tengas \xB7 Solo montar: Desactivada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126569
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126570
+    m_Localized: Cuando la tengas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126571
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126572
+    m_Localized: "Mano gu\xEDa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126573
+    m_Localized: Muestra el gesto si no tomas nada en 5 s, una vez por cada corte nuevo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126574
+    m_Localized: Una mano transparente muestra el gesto si no tomas nada en 5 s, una vez por cada corte nuevo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126575
+    m_Localized: "En cada forma de jugar: Relajarse: Activada \xB7 El taller completo: Activada \xB7 Solo montar: Desactivada"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126576
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126577
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126578
+    m_Localized: Contador de piezas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126579
+    m_Localized: "Muestra \u201C7 de 16\u201D arriba del banco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126580
+    m_Localized: "Muestra cu\xE1ntas piezas ya entraron, como \u201C7 de 16\u201D, arriba del banco."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126581
+    m_Localized: "En cada forma de jugar: Relajarse: Activado \xB7 El taller completo: Activado \xB7 Solo montar: Activado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126582
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126583
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126584
+    m_Localized: Radial enfocado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126585
+    m_Localized: "En el corte Radial, las piezas de los anillos que todav\xEDa no est\xE1n activos se aten\xFAan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126586
+    m_Localized: "En el corte Radial, las piezas de los anillos que todav\xEDa no est\xE1n activos se aten\xFAan."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126587
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126588
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126589
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126590
+    m_Localized: "S\xEDmbolos de color"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126591
+    m_Localized: "Un s\xEDmbolo por familia de color en las bandejas y al mantener Alt."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126592
+    m_Localized: "Cada familia de color recibe un s\xEDmbolo en las bandejas. Mantener Alt muestra el s\xEDmbolo en todas las piezas."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126593
+    m_Localized: "Por defecto: Desactivados. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126594
+    m_Localized: Activados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126595
+    m_Localized: Desactivados
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126596
+    m_Localized: Tiempo de los gestos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126597
+    m_Localized: "Los gestos con tiempo, como la soldadura, son m\xE1s lentos y con la franja correcta m\xE1s ancha. Sin prisa: casi cualquier momento sirve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126598
+    m_Localized: "Los gestos con tiempo, como la soldadura, son m\xE1s lentos y con la franja correcta m\xE1s ancha. Sin prisa: casi cualquier momento sirve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126599
+    m_Localized: "Por defecto: Normal. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126600
+    m_Localized: Normal
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126601
+    m_Localized: Holgado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126602
+    m_Localized: Sin prisa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126603
+    m_Localized: Alternar en vez de mantener
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126604
+    m_Localized: Un toque toma la pieza y otro la suelta; la pieza a contraluz se enciende y se apaga con un toque.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126605
+    m_Localized: 'Para quien se cansa de mantener pulsado: un clic (o A) toma la pieza y el siguiente la suelta; la pieza a contraluz se enciende y se apaga con un toque, sin mantener.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126606
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126607
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126608
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126609
+    m_Localized: Gestos con clic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126610
+    m_Localized: Limpieza y soldadura con clic, sin arrastrar.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126611
+    m_Localized: 'Limpieza y soldadura con clic, sin arrastrar: un clic limpia la pieza o hace toda la soldadura.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126612
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126613
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126614
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126615
+    m_Localized: Pantalla completa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126616
+    m_Localized: "Ocupa toda la pantalla. F11 tambi\xE9n funciona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126617
+    m_Localized: "Ocupa toda la pantalla. F11 tambi\xE9n funciona."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126618
+    m_Localized: "Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126619
+    m_Localized: Desactivada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126620
+    m_Localized: Activada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126621
+    m_Localized: Invertir la rueda del zoom
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126622
+    m_Localized: Para quien prefiere el otro sentido.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126623
+    m_Localized: "Invierte el sentido de la rueda del rat\xF3n para el zoom de la mesa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126624
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126625
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126626
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126627
+    m_Localized: Idioma del juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126628
+    m_Localized: Cambia todos los textos. El juego se recarga para cambiar cartas y cuaderno; tu progreso se mantiene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126629
+    m_Localized: Cambia todos los textos. El juego se recarga para cambiar cartas y cuaderno; tu progreso se mantiene.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126630
+    m_Localized: "Por defecto: el idioma del ordenador. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126631
+    m_Localized: "Portugu\xEAs"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126632
+    m_Localized: English
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126633
+    m_Localized: "Espa\xF1ol"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126634
+    m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126635
+    m_Localized: "Ayuda de la opci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126636
+    m_Localized: "El taller todav\xEDa no la tiene: llega de la tienda (Taller) o de regalo (Relax)."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126637
+    m_Localized: Juego
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126638
+    m_Localized: Mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126639
+    m_Localized: Accesibilidad
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126640
+    m_Localized: Pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126641
+    m_Localized: Controles
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126642
+    m_Localized: Idioma
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126643
+    m_Localized: Etapas del oficio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126644
+    m_Localized: Otros ajustes del oficio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126645
+    m_Localized: "C\xF3mo se comporta la mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126646
+    m_Localized: Ayudas y ventanas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126647
+    m_Localized: "Por defecto lo haces todo con tus propias manos. Apaga aqu\xED lo que canse; la casa lo hace por ti."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126648
+    m_Localized: 'La mesa y la luz en casa del cliente no se apagan: son el oficio.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126649
+    m_Localized: "Q y E: pesta\xF1as\nflechas: opci\xF3n y valor\nEsc: volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126650
+    m_Localized: "LB y RB: pesta\xF1as\ncruceta: opci\xF3n y valor\nB: volver"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8789965320126651
+    m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

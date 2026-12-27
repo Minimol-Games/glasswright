@@ -104,6 +104,7 @@ namespace Glasswright.App.House
                 return;
             }
             BenchOpen = true;
+            _benchSuspended = false;
             BenchOrder = id;
             BenchBoard = board;
             Bench.Init(State);
@@ -185,7 +186,7 @@ namespace Glasswright.App.House
         // HTML: #gwBenchBack → GW.closeBench(!1); com a pausa aberta o véu dela cobre o botão.
         private void OnBenchBackClicked()
         {
-            if (_pause != null && _pause.Shown) return;
+            if (_pause != null && _pause.Shown || _optionsLayer != null) return;
             CloseBench();
         }
 
@@ -263,9 +264,22 @@ namespace Glasswright.App.House
         // HTML: GW.benchPause, Esc (ou Start) na bancada abre a pausa da casa com o "Levantar da mesa".
         private void UpdateBench()
         {
-            if (_pause == null || _pause.Shown) return;
+            SuspendBench(_pauseLayer != null || _optionsLayer != null);
+            if (_pause == null || _pause.Shown || _optionsLayer != null) return;
             if (Pressed(_back) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false))
                 OpenBenchPause();
+        }
+
+        private bool _benchSuspended;
+
+        // A mesa não ouve teclas nem ponteiro com a pausa ou as Opções por cima (HTML: o iframe perde o foco).
+        private void SuspendBench(bool on)
+        {
+            if (_benchSuspended == on) return;
+            _benchSuspended = on;
+            foreach (var root in _benchSceneLoaded.GetRootGameObjects())
+            foreach (var reader in root.GetComponentsInChildren<ISuspendable>(true))
+                reader.Suspended = on;
         }
 
         private void OpenBenchPause()
