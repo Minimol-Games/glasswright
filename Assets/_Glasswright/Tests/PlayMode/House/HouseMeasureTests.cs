@@ -57,7 +57,8 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Navigation.OpenScreen(ScreenIds.Map);
             _boot.Navigation.OpenScreen(ScreenIds.Visit);
             var clock = Time.realtimeSinceStartupAsDouble;
-            for (var i = 0; i < 3; i++) _boot.Reading.Advance(clock += 5);
+            // Três falas, e cada uma pede até dois cliques: completar a digitação e passar adiante (F03).
+            for (var i = 0; i < 6 && !_boot.Visit.CanMeasure; i++) _boot.Reading.Advance(clock += 5);
             Assert.IsTrue(_boot.Visit.CanMeasure);
             _boot.VisitRoom.Window.Activate();
             yield return null;

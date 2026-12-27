@@ -639,6 +639,7 @@ namespace Glasswright.App.House
 
             _input.Init(Owner, Reading, new List<Hotspot>());
             _captions.Init(Reading, _input);
+            InitCharacters();
             _input.SetOffRule(IsOff);
             foreach (var room in _house.Rooms)
             foreach (var h in room.Hotspots)
@@ -901,6 +902,7 @@ namespace Glasswright.App.House
             // HTML: a medição e a instalação usam a cena da visita (scene: H.scene), com outra câmera.
             var screen = _house.ShowScreen(id == ScreenIds.Measure || id == ScreenIds.Install ? ScreenIds.Visit : id);
             _captions.ShowScreenHint("");
+            _characters.Hide(); // HTML: exit da tela, Oe.portrait(null)
             // A cena da casa não recebe cliques enquanto a tela está aberta (HTML: ie.scene === "S").
             _input.SetHotspots(Array.Empty<Hotspot>());
             if (id == ScreenIds.Mail && screen.GetComponent<MailDeskView>() is { } desk) EnterMail(desk);
@@ -1926,6 +1928,7 @@ namespace Glasswright.App.House
         {
             GlassFlow.SettleAcceptedWithoutGlass(State, _content);
             _captions.ShowScreenHint("");
+            _characters.Hide();
             var room = _house.Show(id);
             _input.SetHotspots(room.Hotspots);
             RefreshMarker();

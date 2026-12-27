@@ -1,9 +1,9 @@
 using System.Collections.Generic;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
-using Glasswright.Framework.Reading;
 using Glasswright.House;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -11,8 +11,7 @@ using UnityEngine.Localization;
 namespace Glasswright.App.House
 {
     // C08 · a visita ao cliente da cidade: a conversa, uma fala por clique, e depois a janela e o objeto de história
-    // (HTML: ln("visita"), VisitSession no Core). Retrato e balão vêm com os personagens (Fase 6): por ora as falas
-    // passam pelo leitor de texto.
+    // (HTML: ln("visita"), VisitSession no Core). O cliente fala em cena, no balão (HouseBootstrap.Characters).
     public sealed partial class HouseBootstrap
     {
         [Header("Visita ao cliente (C08)")]
@@ -41,6 +40,7 @@ namespace Glasswright.App.House
                 _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
             if (Visit.Start()) LeaveCraftNote(CraftStage.Visit);
             SyncVisitHotspots();
+            ShowClient(Visit.OrderId, ClientCues.Talk(Visit.OrderId, Visit.Line));
             SayVisitLine();
         }
 
@@ -50,19 +50,13 @@ namespace Glasswright.App.House
             var session = Visit;
             var body = session.Quick ? QuickVisitLine() : VisitLine(session.OrderId, session.Line);
             if (body == null) return;
-            Reading.Open(new ReadingText
+            SayInBalloon(body, ClientCues.Talk(session.OrderId, session.Line), session.IsLastLine, () =>
             {
-                Kind = ReadingKind.Dialogue,
-                Body = body,
-                Last = session.IsLastLine,
-                OnAdvance = () =>
-                {
-                    if (Visit != session || Navigation.Screen != ScreenIds.Visit) return;
-                    session.Advance();
-                    if (session.Finished) SyncVisitHotspots();
-                    else SayVisitLine();
-                },
-            }, Time.realtimeSinceStartupAsDouble);
+                if (Visit != session || Navigation.Screen != ScreenIds.Visit) return;
+                session.Advance();
+                if (session.Finished) SyncVisitHotspots();
+                else SayVisitLine();
+            });
         }
 
         private LocalizedString QuickVisitLine() =>
@@ -97,8 +91,7 @@ namespace Glasswright.App.House
             if (h == VisitRoom.Story && h.Text != null && !h.Text.IsEmpty)
             {
                 // HTML: Oe.say(H.storyLine, …, v.ex.hist).
-                Reading.Open(new ReadingText { Kind = ReadingKind.Dialogue, Body = h.Text, Last = true },
-                    Time.realtimeSinceStartupAsDouble);
+                SayInBalloon(h.Text, ClientCues.Story(Visit.OrderId), last: true);
                 return;
             }
             // HTML: "Medir a janela" → St.go("medicao").

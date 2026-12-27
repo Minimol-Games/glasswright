@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -18,7 +19,7 @@ using UnityEngine.Localization;
 namespace Glasswright.App.House
 {
     // C10 · instalar o vitral no cômodo do cliente (HTML: ln("instal"); as regras em InstallSession no Core). Por ora, a
-    // chegada, os painéis no vão, a massa, o pano que cai e a entrega; o retrato do cliente vem com os personagens.
+    // chegada, os painéis no vão, a massa, o pano que cai e a entrega, com o cliente em cena.
     public sealed partial class HouseBootstrap
     {
         [Header("Instalação (C10)")]
@@ -167,8 +168,9 @@ namespace Glasswright.App.House
             if (memory) ShowMemory();
             SyncInstall();
             var line = LineOf(memory ? _memoryLines : _installArrival, orderId);
-            if (line != null)
-                Reading.Open(new ReadingText { Kind = ReadingKind.Dialogue, Body = line, Last = true }, Time.realtimeSinceStartupAsDouble);
+            // HTML: Oe.portrait(visOf().pt) e Oe.say(…, "neutra").
+            ShowClient(orderId, CharacterExpression.Neutral);
+            if (line != null) SayInBalloon(line, CharacterExpression.Neutral, last: true);
         }
 
         private static LocalizedString LineOf(VisitLines[] lines, string orderId)
@@ -353,6 +355,7 @@ namespace Glasswright.App.House
             var now = Time.realtimeSinceStartupAsDouble;
             if (Reading.Active != null) Reading.Close(now); // HTML: body.gwContempla esconde a legenda
             _captions.HideSeal();
+            _characters.Hide(); // HTML: Oe.portrait(null), a janela sozinha
             if (Installing.AskForNote) LeaveCraftNote(CraftStage.Install);
             LightTheWindow();
             VisitRoom.ReactToTheLight();
@@ -396,6 +399,7 @@ namespace Glasswright.App.House
                 State.Hour = HouseHour.Wrap(State.Hour + step);
                 _house.SetHour(State.Hour);
                 LightTheWindow();
+                _characters.SetHour(_house.Hour);
             }
         }
 
@@ -424,13 +428,14 @@ namespace Glasswright.App.House
             if (_status != null) _status.SetVisible(on);
         }
 
-        // HTML: GWshowCard, sem o retrato grande do cliente (Fase 6): 1 s calado e então a fala.
+        // HTML: GWshowCard, o cliente volta surpreso, 1 s calado, e então sorri e fala.
         private void ShowDelivery()
         {
             if (double.IsPositiveInfinity(_cardAt)) return;
             _cardAt = double.PositiveInfinity;
             SetInstallHud(true);
             _input.SetHotspots(Array.Empty<Hotspot>());
+            ShowClient(Installing.OrderId, CharacterExpression.Surprised);
             _clientSpeaksAt = Time.realtimeSinceStartupAsDouble + ClientSpeaksAfter;
         }
 
@@ -450,16 +455,10 @@ namespace Glasswright.App.House
                 {
                     Arguments = new object[] { Text(lines[0]) + " " + Text(_sheetRemarks[sheet]) },
                 };
-            Reading.Open(new ReadingText
+            SayInBalloon(body, CharacterExpression.Smile, line == lines.Length - 1, () =>
             {
-                Kind = ReadingKind.Dialogue,
-                Body = body,
-                Last = line == lines.Length - 1,
-                OnAdvance = () =>
-                {
-                    if (Installing == session && Navigation.Screen == ScreenIds.Install) SayDelivery(line + 1);
-                },
-            }, Time.realtimeSinceStartupAsDouble);
+                if (Installing == session && Navigation.Screen == ScreenIds.Install) SayDelivery(line + 1);
+            });
         }
 
         // HTML: Oe.banner(53a5e96e, GWentregaCorpo(res, eid), b8cb6f8b, …, "sideL") e, ao fechar, n.step = 99.

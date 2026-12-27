@@ -8463,6 +8463,26 @@ MonoBehaviour:
     m_Localized: Cerrar
     m_Metadata:
       m_Items: []
+  - m_Id: 8810741561720832
+    m_Localized: "Lucy Bunting \xB7 panadera"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312000
+    m_Localized: Familia Ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312001
+    m_Localized: "Irene Pascoe \xB7 sacristana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312002
+    m_Localized: "Sr. Tobin \xB7 carretero"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312003
+    m_Localized: "Sr. Pell \xB7 cartero"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

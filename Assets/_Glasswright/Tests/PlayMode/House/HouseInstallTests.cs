@@ -1,5 +1,6 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.Options;
@@ -274,10 +275,32 @@ namespace Glasswright.PlayMode.Tests.House
         public IEnumerator Reveal_SixSecondsOfLight_ThenTheClientSpeaks()
         {
             yield return ReachTheReveal("E05");
+            Assert.IsNull(_boot.Characters.Current, "a janela sozinha (HTML: Oe.portrait(null))");
             var at = Time.realtimeSinceStartupAsDouble;
-            while (_boot.Reading.Active == null && Time.realtimeSinceStartupAsDouble - at < 9) yield return null;
+            CharacterExpression? silent = null;
+            while (_boot.Reading.Active == null && Time.realtimeSinceStartupAsDouble - at < 9)
+            {
+                if (_boot.Characters.Current == CharacterId.Irene) silent = _boot.Characters.Expression;
+                yield return null;
+            }
+            Assert.AreEqual(CharacterExpression.Surprised, silent, "volta calada e surpresa (HTML: GWBinst.retrato)");
+            Assert.AreEqual(CharacterExpression.Smile, _boot.Characters.Expression, "e fala sorrindo");
             Assert.AreEqual(7, Time.realtimeSinceStartupAsDouble - at, 0.4, "HTML: Bt(6, GWshowCard) e Bt(1, Oe.say)");
             StringAssert.StartsWith("“Você achou que o sino tocou sozinho?", Caption, "de2c813d");
+        }
+
+        [UnityTest]
+        public IEnumerator Delivery_DavySpeaksForTheFamily_OnTiptoe()
+        {
+            yield return ReachTheReveal("E02");
+            _boot.InstallView.AnywhereSpot.Activate();
+            var until = Time.realtimeSinceStartupAsDouble + 3;
+            while (_boot.Reading.Active == null && Time.realtimeSinceStartupAsDouble < until) yield return null;
+            StringAssert.Contains("Davy:", Caption, "HTML: VIS.E02.fim (205e3b54)");
+            Assert.AreEqual(CharacterId.Ellery, _boot.Characters.Current);
+            Assert.IsTrue(_boot.Characters.FrontRaised, "HTML: GWFIG.davy(true)");
+            NextLine();
+            Assert.IsFalse(_boot.Characters.FrontRaised, "a segunda fala é da mãe");
         }
 
         [UnityTest]
