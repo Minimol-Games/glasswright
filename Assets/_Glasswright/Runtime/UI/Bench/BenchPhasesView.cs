@@ -17,7 +17,6 @@ namespace Glasswright.UI.Bench
     public sealed class BenchPhasesView : MonoBehaviour, IBenchPhases
     {
         private const string HiddenClass = "gw-fases-escondido";
-        private static readonly Color LockInk = new Color32(0x7A, 0x62, 0x43, 0xFF); // HTML: stroke %237A6243
 
         [SerializeField] private UIDocument _document;
 
@@ -144,7 +143,7 @@ namespace Glasswright.UI.Bench
         {
             var k = ctx.visualElement.contentRect.width / 24f;
             var p = ctx.painter2D;
-            p.strokeColor = LockInk;
+            p.strokeColor = ctx.visualElement.resolvedStyle.color; // BenchPhases.uss
             p.lineWidth = 2.2f * k;
             p.lineCap = LineCap.Round;
             p.lineJoin = LineJoin.Round;

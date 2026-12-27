@@ -8739,6 +8739,30 @@ MonoBehaviour:
     m_Localized: "Padr\xE3o: 100%. Vale para todos os jogos salvos; nenhum jeito de jogar muda esta op\xE7\xE3o."
     m_Metadata:
       m_Items: []
+  - m_Id: 8928072807907328
+    m_Localized: Interface em alto contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590336
+    m_Localized: Bordas mais grossas e texto sobre fundo chapado.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590337
+    m_Localized: "Bordas mais grossas e texto sobre fundo chapado na bancada, na pausa e nas op\xE7\xF5es. As pe\xE7as ganham um contorno claro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590338
+    m_Localized: "Padr\xE3o: Desligado. Nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590339
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590340
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

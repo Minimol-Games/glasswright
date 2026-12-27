@@ -9,12 +9,14 @@ namespace Glasswright.Core.Options
     {
         private readonly int _extraPercent;
 
-        public TextLegibility(bool printLettering, bool wideSpacing, bool solidBackground, int textPercent = 100)
+        public TextLegibility(bool printLettering, bool wideSpacing, bool solidBackground, int textPercent = 100,
+            bool highContrast = false)
         {
             _extraPercent = textPercent - 100;
             PrintLettering = printLettering;
             WideSpacing = wideSpacing;
             SolidBackground = solidBackground;
+            HighContrast = highContrast;
         }
 
         /// <summary>O tamanho do texto, em % (HTML: --ts e GW102.ts() × 100).</summary>
@@ -35,11 +37,15 @@ namespace Glasswright.Core.Options
         /// <summary>Fundo chapado atrás das legendas, falas e dicas.</summary>
         public bool SolidBackground { get; }
 
+        /// <summary>Bordas grossas e chapas lisas na bancada, na pausa e nas Opções.</summary>
+        public bool HighContrast { get; }
+
         public static TextLegibility From(GameState s, IGameContent c) => new TextLegibility(
             OptionsFlow.Value(s, c, OptionsCatalog.PrintLettering) == "ligada",
             OptionsFlow.Value(s, c, OptionsCatalog.TextSpacing) == "amplo",
             OptionsFlow.Value(s, c, OptionsCatalog.TextBackground) == "opaco",
-            int.TryParse(OptionsFlow.Value(s, c, OptionsCatalog.TextSize), out var percent) ? percent : 100);
+            int.TryParse(OptionsFlow.Value(s, c, OptionsCatalog.TextSize), out var percent) ? percent : 100,
+            OptionsCatalog.IsHighContrast(s, c));
 
         /// <summary>O tamanho do cursor das opções.</summary>
         public static CursorSize CursorOf(GameState s, IGameContent c) => OptionsFlow.Value(s, c, OptionsCatalog.Cursor) switch
@@ -50,11 +56,13 @@ namespace Glasswright.Core.Options
         };
 
         public bool Equals(TextLegibility other) => PrintLettering == other.PrintLettering &&
-            WideSpacing == other.WideSpacing && SolidBackground == other.SolidBackground && _extraPercent == other._extraPercent;
+            WideSpacing == other.WideSpacing && SolidBackground == other.SolidBackground && _extraPercent == other._extraPercent &&
+            HighContrast == other.HighContrast;
 
         public override bool Equals(object obj) => obj is TextLegibility other && Equals(other);
 
         public override int GetHashCode() =>
-            (PrintLettering ? 1 : 0) | (WideSpacing ? 2 : 0) | (SolidBackground ? 4 : 0) | (_extraPercent << 3);
+            (PrintLettering ? 1 : 0) | (WideSpacing ? 2 : 0) | (SolidBackground ? 4 : 0) | (HighContrast ? 8 : 0) |
+            (_extraPercent << 4);
     }
 }

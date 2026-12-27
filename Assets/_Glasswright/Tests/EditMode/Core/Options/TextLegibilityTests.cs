@@ -32,6 +32,16 @@ namespace Glasswright.Core.Tests.Options
             Assert.AreEqual(new TextLegibility(print, wide, solid), TextLegibility.From(_state, C));
         }
 
+        [Test]
+        public void From_HighContrast_IsItsOwnValue()
+        {
+            _state.Options[OptionsCatalog.HighContrast] = "ligado";
+            var high = TextLegibility.From(_state, C);
+            Assert.AreEqual(new TextLegibility(false, false, false, 100, true), high);
+            Assert.AreNotEqual(default(TextLegibility), high);
+            Assert.IsTrue(Glasswright.Core.Bench.Table.BenchTableOptions.From(_state, C).HighContrast);
+        }
+
         [TestCase("100", 100)]
         [TestCase("125", 125)]
         [TestCase("200", 200)]

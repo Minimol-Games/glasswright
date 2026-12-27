@@ -8735,6 +8735,30 @@ MonoBehaviour:
     m_Localized: "Por defecto: 100%. Vale para todas las ranuras; ninguna forma de jugar cambia esta opci\xF3n."
     m_Metadata:
       m_Items: []
+  - m_Id: 8928072807907328
+    m_Localized: Interfaz de alto contraste
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590336
+    m_Localized: "Bordes m\xE1s gruesos y texto sobre fondo liso."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590337
+    m_Localized: "Bordes m\xE1s gruesos y texto sobre fondo liso en el banco, en la pausa y en las opciones. Las piezas ganan un contorno claro."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590338
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590339
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590340
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

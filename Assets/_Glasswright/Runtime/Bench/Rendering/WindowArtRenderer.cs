@@ -127,14 +127,15 @@ namespace Glasswright.Bench.Rendering
         /// vitral recortada por peça com o acabamento da borda do corte. As peças se encaixam sem sobra, então uma
         /// textura serve a todas; cada peça mostra o pedaço dela (<see cref="PieceSpriteLayout"/>). Escala da mesa
         /// vezes <paramref name="quality"/>. No corte de chumbo dos desenhos v10 a arte vem sem chumbo (gw10_a6).
+        /// Com <paramref name="highContrast"/> cada peça ganha o contorno claro e escuro da opção de alto contraste.
         /// Quem chama é dono da textura (Release/Destroy).
         /// </summary>
         public RenderTexture RenderPieces(StainedGlass glass, CutKind cut, IReadOnlyList<CutPiece> pieces, double quality,
-            bool lit)
+            bool lit, bool highContrast = false)
         {
             var k = ClampScale(glass, PieceSpriteLayout.BoardScale(glass) * quality);
             var leadless = glass.OnePiecePerRegion && cut == CutKind.Lead; // HTML: e.v10 && corte === "chumbo"
-            using var plan = new PiecePlan(glass, cut, pieces, k, quality, lit, leadless, _maxChordError);
+            using var plan = new PiecePlan(glass, cut, pieces, k, quality, lit, leadless, highContrast, _maxChordError);
             return Render(glass, k, lit, !leadless, (cmd, r) => plan.Draw(cmd, r));
         }
 
@@ -982,10 +983,12 @@ namespace Glasswright.Bench.Rendering
             private readonly ArtMeshBuilder _strokesB = new ArtMeshBuilder();
             private readonly List<(int clip, List<(int mesh, Vector4 color, Vector2 offset)> layers)> _pieces =
                 new List<(int, List<(int, Vector4, Vector2)>)>();
+            private const double ContrastWidth = 7, ContrastCoreWidth = 2;
+
             private readonly Mesh _clips, _strokes;
 
             public PiecePlan(StainedGlass glass, CutKind cut, IReadOnlyList<CutPiece> pieces, double k, double q,
-                bool lit, bool leadless, double err)
+                bool lit, bool leadless, bool highContrast, double err)
             {
                 var d = glass.LeadWidth * k;
                 foreach (var piece in pieces)
@@ -1016,6 +1019,13 @@ namespace Glasswright.Bench.Rendering
                     {
                         Add(polys, true, 2.6 * q, Rgba(18, 16, 24, .62));
                         Add(polys, true, 1 * q, Rgba(255, 255, 255, .16), .8 * q);
+                    }
+                    // HTML: a6, nt (p9). Lá o traço sai metade para fora da peça; aqui a arte é uma só e ele é recortado
+                    // por ela, então os traços são mais largos (Docs/desvios.md, H).
+                    if (highContrast && !leadless)
+                    {
+                        Add(polys, true, ContrastWidth * q, Rgba(255, 255, 255, 1));
+                        Add(polys, true, ContrastCoreWidth * q, Rgba(19, 17, 27, 1));
                     }
                     _pieces.Add((clip, layers));
                 }

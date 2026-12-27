@@ -38,6 +38,16 @@
         "tx": 440,
         "ty": 300.5
       }
+    },
+    {
+      "name": "alto-contraste",
+      "lit": true,
+      "contrast": true,
+      "cam": {
+        "z": 0.78,
+        "tx": 211.2,
+        "ty": 118.8
+      }
     }
   ]
 }

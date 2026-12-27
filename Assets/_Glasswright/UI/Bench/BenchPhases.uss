@@ -69,6 +69,7 @@
     width: 15px;
     height: 15px;
     margin-right: 7px;
+    color: rgb(122, 98, 67); /* HTML: stroke %237A6243 */
 }
 
 /* HTML: span.sep ("·", #7A6243). */

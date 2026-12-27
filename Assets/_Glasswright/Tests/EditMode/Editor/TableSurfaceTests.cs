@@ -68,6 +68,7 @@ namespace Glasswright.Editor.Tests
         [TestCase("casa")]
         [TestCase("perto")]
         [TestCase("longe-apagada")]
+        [TestCase("alto-contraste")]
         public void Render_GoldenCamera_MatchesDesenharFundo(string name)
         {
             var c = ((JArray)GoldenFile["cases"]!).First(t => (string)t["name"]! == name);
@@ -82,6 +83,7 @@ namespace Glasswright.Editor.Tests
                 rig.Model.Tilted = false; // o golden é o canvas do fundo, antes do transform da mesa 3D
                 surface.Lit = (bool)c["lit"]!;
                 surface.TableLight = 1;
+                surface.HighContrast = (bool?)c["contrast"] ?? false;
                 var camera = rig.Camera;
                 camera.scene = root.scene;
                 camera.targetTexture = rt;

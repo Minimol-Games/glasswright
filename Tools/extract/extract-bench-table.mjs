@@ -8,7 +8,7 @@
 // - Assets/_Glasswright/Art/Textures/Html/Bench/Board_<Lit|LitDim|Unlit>.png: o tabuleiro sem a silhueta do vitral
 //   (mesa.silhueta escondido), com a sombra e a margem de 150 px, em q = 2 (2200 × 2200): mesa de luz acesa com a luz
 //   cheia (luzMesa 1), acesa com a luz no começo (luzMesa 0) e apagada.
-// - Assets/_Glasswright/Tests/Golden/bench-table.json: { source, pxr, quality, cases: [ { name, lit, cam } ] }
+// - Assets/_Glasswright/Tests/Golden/bench-table.json: { source, pxr, quality, cases: [ { name, lit, contrast?, cam } ] }
 // - Assets/_Glasswright/Tests/Golden/bench-table/<caso>.png: o fundo da mesa (_desenharFundo) com pxr 0,5
 //   (960 × 540) para cada câmera, para comparar o render da Unity.
 //
@@ -30,6 +30,7 @@ const CASES = [
   { name: "casa", lit: true, cam: { z: 0.78, tx: 211.2, ty: 118.8 } },
   { name: "perto", lit: true, cam: { z: 2.1, tx: -1350.5, ty: -610.25 } },
   { name: "longe-apagada", lit: false, cam: { z: 0.6, tx: 440, ty: 300.5 } },
+  { name: "alto-contraste", lit: true, contrast: true, cam: { z: 0.78, tx: 211.2, ty: 118.8 } },
 ];
 
 const replaceOnce = (html, from, to) => {
@@ -45,12 +46,12 @@ const toPng = `async (c) => {
   const s = new Uint8Array(await b.arrayBuffer()); let t = ""; for (const x of s) t += String.fromCharCode(x); return btoa(t);
 }`;
 
-// Uma mesa mínima: sem feltros, sem referência na mesa, corte clássico, silhueta escondida e contraste desligado.
-const table = `(q, luz) => {
+// Uma mesa mínima: sem feltros, sem referência na mesa, corte clássico, silhueta escondida e contraste desligado, salvo se pedido.
+const table = `(q, luz, alto) => {
   const m = Object.create(window.__gwX.C7.prototype);
   m.q = q; m.luzMesa = luz; m.feltros = []; m.refModo = null; m.corte = "classico"; m.v = {};
   m.silPath = new Path2D();
-  m.o = { opcao: (k) => k === "mesa.silhueta" ? "escondido" : k === "acesso.contraste_ui" ? "desligado" : null };
+  m.o = { opcao: (k) => k === "mesa.silhueta" ? "escondido" : k === "acesso.contraste_ui" ? (alto ? "ligado" : "desligado") : null };
   return m;
 }`;
 
@@ -70,7 +71,7 @@ try {
   mkdirSync(goldenDir, { recursive: true });
   for (const c of CASES)
     write(resolve(goldenDir, `${c.name}.png`), await bench.evaluate(`(async () => {
-      const m = (${table})(${BOARD_Q}, 1);
+      const m = (${table})(${BOARD_Q}, 1, ${!!c.contrast});
       m.cam = { ...${JSON.stringify(c.cam)}, zAlvo: ${c.cam.z}, txA: ${c.cam.tx}, tyA: ${c.cam.ty} };
       m._desenharFundo(${PXR}, ${c.lit}, -1);
       return (${toPng})(m._fundo);

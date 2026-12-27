@@ -606,6 +606,7 @@ namespace Glasswright.Bench.Table
             if (_cameraInput != null) _cameraInput.InvertWheel = o.InvertWheel;
             if (_surface == null) return;
             _surface.Lit = o.LightTable;
+            _surface.HighContrast = o.HighContrast;
             _surface.SilhouetteVisible = o.Silhouette;
         }
 
