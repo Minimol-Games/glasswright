@@ -102,10 +102,10 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | E02 | Glass Co. | Afinada | |
 | E03 | Registro da estante | Afinada | |
 | E04 | Discos e catálogo | Afinada | A prévia de 12 s não toca (decisão 6) |
-| E05 | Ferramentas da Ada | Falta | A demonstração é um desenho parado |
+| E05 | Ferramentas da Ada | Afinada | As sombras da demonstração são aproximadas |
 | E06 | Estante de pranchas | Afinada | |
 | E07 | Caderno da oficina | Afinada | |
-| E08 | Cartão de ferramenta | Falta | A demonstração é um desenho parado |
+| E08 | Cartão de ferramenta | Afinada | As sombras da demonstração são aproximadas; o papel entra por corte |
 | E09 | Pasta da galeria | Afinada | |
 | E10 | HUD | Afinada | |
 | E11 | Pausa e opções | Diferente | Sem a aba Testes e as opções que não mudam nada na v10.3; a aba Áudio espera o áudio e o registro de jogo espera decisão |
@@ -124,6 +124,5 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 ## O que falta, por ordem
 
-1. **E05, E08**: as demonstrações animadas.
-2. **C12, C05**: o mapa vivo e a poeira.
-3. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. **C12, C05**: o mapa vivo e a poeira.
+2. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
