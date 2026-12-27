@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Core.Bench.Tools;
+using Glasswright.Core.Options;
 using Glasswright.Framework.Bench;
 using Glasswright.Framework.Input;
 using UnityEngine;
@@ -20,7 +21,7 @@ namespace Glasswright.UI.Bench
     /// (chaves bench.tools.*); as teclas, das ações do input.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchToolbarView : MonoBehaviour, IBenchToolbar, ISuspendable
+    public sealed class BenchToolbarView : MonoBehaviour, IBenchToolbar, ISuspendable, IKeyLabels
     {
         private const string Hidden = "gw-escondido";
         private const string ButtonClass = "t06-ferr__botao";
@@ -355,7 +356,8 @@ namespace Glasswright.UI.Bench
             _refText.text = Text(_refShown.Shown ? "bench.reference.hide" : "bench.reference.show");
             _refLabel.tooltip = Text(_refShown.Shown ? "bench.reference.hide.aria" : "bench.reference.show.aria");
             var a = _referenceKey;
-            _refKey.text = a != null && a.action != null ? a.action.GetBindingDisplayString() : "Q";
+            _refKey.text = _keys != null ? _keys.Relabel("Q")
+                : a != null && a.action != null ? a.action.GetBindingDisplayString() : "Q";
         }
 
         // HTML: .gw-refcanto .qd, a borda tracejada; o UI Toolkit não tem borda tracejada, então ela é desenhada.
@@ -452,7 +454,7 @@ namespace Glasswright.UI.Bench
             _selbar.tooltip = Text("bench.selection.title");
             _selCount.text = Text("bench.selection.count", _drawn.Count);
             _selNew.text = Text("bench.selection.newPile");
-            _selNew.tooltip = "N";
+            _selNew.tooltip = Relabel("N");
             _selSpread.text = Text("bench.selection.spread");
             _selGather.text = Text("bench.selection.gather");
             _selClear.tooltip = Text("bench.selection.clear");
@@ -773,6 +775,21 @@ namespace Glasswright.UI.Bench
 
         private void CloseKit() => _kitPanel?.AddToClassList(Hidden);
 
+        private ShortcutLabels _keys;
+
+        /// <inheritdoc />
+        public void SetKeyLabels(ShortcutLabels labels)
+        {
+            _keys = labels;
+            _refTexts = false;
+            _countShown = -1;
+            if (_table == null) return;
+            RefreshNote();
+            FillKit();
+        }
+
+        private string Relabel(string key) => _keys != null ? _keys.Relabel(key) : key;
+
         // HTML: gw103_estojo, uma linha por ficha: nome e tecla, o que faz, de onde vem.
         private void FillKit()
         {
@@ -787,7 +804,7 @@ namespace Glasswright.UI.Bench
                 var name = new VisualElement();
                 name.AddToClassList("gw103-estojo__nome");
                 name.Add(LabelOf(Text($"bench.tools.kit.{row.Id}.name"), "gw103-estojo__nome-texto"));
-                var keyText = Text($"bench.tools.kit.{row.Id}.key");
+                var keyText = Relabel(Text($"bench.tools.kit.{row.Id}.key"));
                 if (keyText != "—") name.Add(LabelOf(keyText, "gw103-estojo__kbd"));
                 line.Add(name);
 

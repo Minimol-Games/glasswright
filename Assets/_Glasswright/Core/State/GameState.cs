@@ -226,6 +226,9 @@ namespace Glasswright.Core.State
         /// <summary>Opções de ofício e de mesa do jogo salvo: id → valor, ids e valores do HTML (f.s.opcoes).</summary>
         public Dictionary<string, string> Options { get; } = new Dictionary<string, string>();
 
+        /// <summary>H · as teclas de cada ação da bancada, vazio enquanto forem as de fábrica (HTML: s.atalhos).</summary>
+        public Dictionary<string, List<string>> Shortcuts { get; } = new Dictionary<string, List<string>>();
+
         // ---------- vidro ----------
 
         /// <summary>Vidro na estante, pedido, na charrete e cartas guardadas (de.vid).</summary>

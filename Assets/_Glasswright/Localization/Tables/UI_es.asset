@@ -8819,6 +8819,162 @@ MonoBehaviour:
     m_Localized: Desactivado
     m_Metadata:
       m_Items: []
+  - m_Id: 8981031902150656
+    m_Localized: "Girar 90\xB0"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652672
+    m_Localized: 'Ver solo: bordes'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652673
+    m_Localized: Referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652674
+    m_Localized: Esparcir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652675
+    m_Localized: Juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652676
+    m_Localized: Montones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652677
+    m_Localized: 'Ver solo: plomo'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652678
+    m_Localized: Localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652679
+    m_Localized: Lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652680
+    m_Localized: "Pa\xF1o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652681
+    m_Localized: "Pieza a contraluz \xB7 mover la mesa"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652682
+    m_Localized: Acercar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652683
+    m_Localized: Alejar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652684
+    m_Localized: Pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652685
+    m_Localized: Ajustar a la pantalla
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652686
+    m_Localized: Deshacer (con Ctrl; hasta 10 pasos)
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652687
+    m_Localized: "Mont\xF3n nuevo con la selecci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652688
+    m_Localized: Tomar y soltar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652689
+    m_Localized: "Bot\xF3n izquierdo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652690
+    m_Localized: "Girar 90\xB0 con el rat\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652691
+    m_Localized: "Bot\xF3n derecho"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652692
+    m_Localized: Dar vuelta la pieza
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652693
+    m_Localized: Doble clic
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652694
+    m_Localized: Seleccionar un grupo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652695
+    m_Localized: "May\xFAs + arrastrar en un espacio vac\xEDo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652696
+    m_Localized: Mover la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652697
+    m_Localized: "Bot\xF3n central"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652698
+    m_Localized: Atajos de teclado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652699
+    m_Localized: Una lista de teclas; haz clic en una y pulsa la tecla nueva.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652700
+    m_Localized: Click an action and press the new key. A key already in use swaps places with the old one.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652701
+    m_Localized: 'Tecla por defecto: {0}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652702
+    m_Localized: Restaurar teclas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652703
+    m_Localized: "Pulsa la tecla nueva\u2026"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652704
+    m_Localized: "La tecla {0} est\xE1 reservada. Elige otra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652705
+    m_Localized: '{0}: ahora en la tecla {1}.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652706
+    m_Localized: '{0} y {1} intercambiaron teclas.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652707
+    m_Localized: Teclas restauradas.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652708
+    m_Localized: Espacio
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652709
+    m_Localized: o
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

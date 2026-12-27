@@ -23,6 +23,7 @@ namespace Glasswright.Core.Options
         public const string ReducedMotion = "acesso.movimento";
         public const string LowPower = "acesso.baixo_consumo";
         public const string Brightness = "visual.brilho";
+        public const string KeyboardShortcuts = "controles.atalhos";
 
         private const string Off = "desligado";
 
@@ -69,6 +70,7 @@ namespace Glasswright.Core.Options
             Plain(OptionTab.Display, Brightness, "100", "80", "90", "100", "110", "120"),
             Plain(OptionTab.Display, FullScreen, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Controls, "controles.inverter_roda", Off, "ligado", Off),
+            Plain(OptionTab.Controls, KeyboardShortcuts, "padrao", "remapear"),
             Plain(OptionTab.Language, Language, "pt-BR", "pt-BR", "en", "es"),
         };
 

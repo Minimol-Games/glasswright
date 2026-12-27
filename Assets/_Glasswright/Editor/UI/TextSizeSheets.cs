@@ -43,7 +43,7 @@ namespace Glasswright.Editor.UI
         // O teto de quem não cabe em 200%, pelo começo da classe; vale a primeira linha que serve.
         private static readonly (string Prefix, int Max)[] Caps =
         {
-            (".gw-balloon", 150), (".gw-pausa", 150), (".gw-op__titulo", 125), (".gw-op__ajuda", 150),
+            (".gw-balloon", 150), (".gw-pausa", 150), (".gw-op__titulo", 125), (".gw-op__ajuda", 150), (".gw-op__tecla", 150),
             (".gw-dicas", 125), (".gw-levantar", 125), (".ada-tag", 200), (".gw103-estojo", 150), (".gw-pasta", 110),
         };
 

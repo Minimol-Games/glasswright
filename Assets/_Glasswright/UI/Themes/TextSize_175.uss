@@ -796,7 +796,7 @@
 }
 
 .gw-texto .gw-op__teclas {
-    font-size: 31.5px;
+    font-size: 27px;
 }
 
 .gw-texto .gw-op__cab {
@@ -821,6 +821,18 @@
 }
 
 .gw-texto .gw-op__valor {
+    font-size: 31.5px;
+}
+
+.gw-texto .gw-op__tecla-acao {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__tecla-nome {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__restaurar {
     font-size: 31.5px;
 }
 

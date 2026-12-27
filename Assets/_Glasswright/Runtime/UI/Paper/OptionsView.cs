@@ -15,6 +15,8 @@ namespace Glasswright.UI.Paper
         private const string TabClass = "gw-op__aba";
         private const string TabOnClass = "gw-op__aba--on";
         private const string RowOnClass = "gw-op__linha--on";
+        private const string CellOnClass = "gw-op__tecla--on";
+        private const string ListeningClass = "gw-op__tecla--ouvindo";
         private const string ValueOnClass = "gw-op__valor--on";
 
         // HTML: .t10, repeating-linear-gradient(92deg, …): duas tábuas de 78 px com 2 px de junta, quase em pé.
@@ -29,6 +31,8 @@ namespace Glasswright.UI.Paper
 
         private readonly List<VisualElement> _rows = new List<VisualElement>();
         private readonly List<List<Button>> _values = new List<List<Button>>();
+        private readonly List<VisualElement> _cells = new List<VisualElement>();
+        private readonly List<Label> _cellKeys = new List<Label>();
         private VisualElement _screen;
         private VisualElement _tabs;
         private ScrollView _list;
@@ -86,7 +90,13 @@ namespace Glasswright.UI.Paper
             _list.Clear();
             _rows.Clear();
             _values.Clear();
-            for (var i = 0; i < page.Rows.Length; i++) AddRow(page.Rows[i], i);
+            _cells.Clear();
+            _cellKeys.Clear();
+            for (var i = 0; i < page.Rows.Length; i++)
+            {
+                AddRow(page.Rows[i], i);
+                if (page.Shortcuts != null && page.Shortcuts.Row == i) AddShortcuts(page.Shortcuts);
+            }
             _list.scrollOffset = Vector2.zero;
             Refresh(page);
         }
@@ -98,10 +108,11 @@ namespace Glasswright.UI.Paper
             for (var i = 0; i < _tabs.childCount; i++) _tabs[i].EnableInClassList(TabOnClass, i == page.Tab);
             for (var i = 0; i < _rows.Count; i++)
             {
-                _rows[i].EnableInClassList(RowOnClass, i == page.Focused);
+                _rows[i].EnableInClassList(RowOnClass, i == page.Focused && (page.Shortcuts?.Focused ?? -1) < 0);
                 for (var v = 0; v < _values[i].Count; v++)
                     _values[i][v].EnableInClassList(ValueOnClass, v == page.Rows[i].Value);
             }
+            RefreshShortcuts(page.Shortcuts);
             Text("op-ajuda-cab", page.HelpHeading?.ToUpper());
             Text("op-ajuda-nome", page.HelpName);
             Text("op-ajuda-texto", page.Help);
@@ -111,7 +122,11 @@ namespace Glasswright.UI.Paper
             if (!scroll) return;
             // A primeira linha leva junto o cabeçalho dela.
             if (page.Focused == 0) _list.scrollOffset = Vector2.zero;
-            else _list.ScrollTo(_rows[page.Focused]);
+            else
+            {
+                var cell = page.Shortcuts?.Focused ?? -1;
+                _list.ScrollTo(cell >= 0 ? _cells[cell] : _rows[page.Focused]);
+            }
         }
 
         public void Close()
@@ -119,6 +134,68 @@ namespace Glasswright.UI.Paper
             if (!Shown) return;
             _screen.AddToClassList(HiddenClass);
             _actions = null;
+        }
+
+        private void RefreshShortcuts(ShortcutList list)
+        {
+            if (list == null) return;
+            for (var i = 0; i < _cells.Count; i++) _cells[i].EnableInClassList(CellOnClass, i == list.Focused);
+            for (var i = 0; i < _cellKeys.Count; i++)
+            {
+                _cells[i].EnableInClassList(ListeningClass, i == list.Listening);
+                _cellKeys[i].text = list.Cells[i].Key;
+            }
+        }
+
+        // HTML: w, a grade de duas colunas, as fixas no fim dela e o botão embaixo.
+        private void AddShortcuts(ShortcutList list)
+        {
+            var grid = Add(_list, "gw-op__teclado");
+            for (var i = 0; i < list.Cells.Length; i++)
+            {
+                var n = i;
+                var cell = new Button(() => _actions?.PressShortcut?.Invoke(n)) { focusable = false };
+                cell.RegisterCallback<PointerEnterEvent>(_ => _actions?.FocusShortcut?.Invoke(n));
+                _cellKeys.Add(AddCell(grid, cell, list.Cells[i]));
+                _cells.Add(cell);
+            }
+            foreach (var c in list.Fixed)
+            {
+                var cell = new VisualElement { pickingMode = PickingMode.Ignore };
+                cell.AddToClassList("gw-op__tecla--fixa");
+                AddCell(grid, cell, c);
+            }
+            var count = list.Cells.Length;
+            var restore = new Button(() => _actions?.PressShortcut?.Invoke(count)) { text = list.Restore, focusable = false };
+            restore.AddToClassList("gw-op__restaurar");
+            restore.RegisterCallback<PointerEnterEvent>(_ => _actions?.FocusShortcut?.Invoke(count));
+            _list.Add(restore);
+            _cells.Add(restore);
+        }
+
+        private static Label AddCell(VisualElement grid, VisualElement cell, ShortcutCell content)
+        {
+            cell.AddToClassList("gw-op__tecla");
+            AddLabel(cell, content.Name, "gw-op__tecla-acao");
+            AddLabel(cell, content.Key, "gw-op__tecla-nome");
+            grid.Add(cell);
+            return (Label)cell[1];
+        }
+
+        // HTML: R.capturaTecla, a primeira tecla apertada vai para a ação e para mais ninguém.
+        private void Listen()
+        {
+            var k = Keyboard.current;
+            if (k != null)
+                foreach (var key in k.allKeys)
+                    if (key != null && key.wasPressedThisFrame)
+                    {
+                        _actions?.Key?.Invoke(key.name);
+                        return;
+                    }
+            var pad = Gamepad.current;
+            if (pad != null && (pad.buttonEast.wasPressedThisFrame || pad.startButton.wasPressedThisFrame))
+                _actions?.Key?.Invoke(null);
         }
 
         private void AddRow(OptionsRow row, int index)
@@ -133,6 +210,7 @@ namespace Glasswright.UI.Paper
             AddLabel(text, row.Name, "gw-op__nome");
             AddLabel(text, row.Description, "gw-op__descricao");
             var values = Add(line, "gw-op__valores");
+            values.EnableInClassList("gw-op__valores--vazio", row.Values.Length == 0);
             var buttons = new List<Button>();
             for (var v = 0; v < row.Values.Length; v++)
             {
@@ -152,6 +230,11 @@ namespace Glasswright.UI.Paper
         {
             // A tecla que abriu a tela não escolhe nada no mesmo quadro.
             if (!Shown || Time.frameCount == _shownFrame) return;
+            if (_page?.Shortcuts != null && _page.Shortcuts.Listening >= 0)
+            {
+                Listen();
+                return;
+            }
             var k = Keyboard.current;
             if (k != null)
             {
@@ -159,8 +242,9 @@ namespace Glasswright.UI.Paper
                 if (k.escapeKey.wasPressedThisFrame || k.backspaceKey.wasPressedThisFrame) _actions?.Leave?.Invoke();
                 else if (k.downArrowKey.wasPressedThisFrame) _actions?.Move?.Invoke(1);
                 else if (k.upArrowKey.wasPressedThisFrame) _actions?.Move?.Invoke(-1);
-                else if (k.rightArrowKey.wasPressedThisFrame || k.enterKey.wasPressedThisFrame
-                         || k.numpadEnterKey.wasPressedThisFrame || k.spaceKey.wasPressedThisFrame) _actions?.Step?.Invoke(1);
+                else if (k.rightArrowKey.wasPressedThisFrame) _actions?.Step?.Invoke(1);
+                else if (k.enterKey.wasPressedThisFrame || k.numpadEnterKey.wasPressedThisFrame
+                         || k.spaceKey.wasPressedThisFrame) _actions?.Press?.Invoke();
                 else if (k.leftArrowKey.wasPressedThisFrame) _actions?.Step?.Invoke(-1);
                 else if (k.eKey.wasPressedThisFrame) _actions?.MoveTab?.Invoke(1);
                 else if (k.qKey.wasPressedThisFrame) _actions?.MoveTab?.Invoke(-1);
@@ -179,7 +263,8 @@ namespace Glasswright.UI.Paper
             if (leave) _actions?.Leave?.Invoke();
             else if (down) _actions?.Move?.Invoke(1);
             else if (up) _actions?.Move?.Invoke(-1);
-            else if (right || press) _actions?.Step?.Invoke(1);
+            else if (right) _actions?.Step?.Invoke(1);
+            else if (press) _actions?.Press?.Invoke();
             else if (left) _actions?.Step?.Invoke(-1);
             else if (next) _actions?.MoveTab?.Invoke(1);
             else if (previous) _actions?.MoveTab?.Invoke(-1);

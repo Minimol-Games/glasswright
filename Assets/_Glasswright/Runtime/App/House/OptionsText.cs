@@ -20,5 +20,12 @@ namespace Glasswright.App.House
         CraftOutro,
         Keys,
         PadKeys,
+        KeyListening,
+        KeyReserved,
+        KeySet,
+        KeysSwapped,
+        KeysRestored,
+        KeySpace,
+        KeyOr,
     }
 }

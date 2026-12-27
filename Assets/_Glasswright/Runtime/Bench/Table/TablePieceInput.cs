@@ -101,6 +101,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("Espaço (R3 no gamepad), segurado: ergue a peça sob o ponteiro contra a luz.")]
         [SerializeField] private InputActionReference _closeUp;
 
+        [Tooltip("D03 · o pano na mão, com vidro sujo na mesa (HTML: pano, C).")]
+        [SerializeField] private InputActionReference _cloth;
+
         [Tooltip("HTML: acesso.alternar: um toque ergue a peça e outro desce. Na mesa do jogo vem das opções.")]
         [SerializeField] private bool _toggleHold;
 
@@ -433,6 +436,7 @@ namespace Glasswright.Bench.Table
             yield return _locator;
             yield return _magnifier;
             yield return _closeUp;
+            yield return _cloth;
         }
 
         /// <summary>A pausa ou as Opções estão por cima (A04).</summary>
@@ -871,6 +875,7 @@ namespace Glasswright.Bench.Table
             if (Pressed(_piles)) changed |= Key(BenchTool.Piles, cam);
             if (Pressed(_locator)) changed |= Key(BenchTool.Locator, cam);
             if (Pressed(_magnifier)) changed |= Key(BenchTool.Magnifier, cam);
+            if (Assembling && Pressed(_cloth)) changed |= Key(BenchTool.Cloth, cam);
             // D08 · HTML: contra_luz no keydown e ys no keyup; W, ou a encaixada sob o ponteiro.
             if (Pressed(_closeUp))
                 CloseUp.Press(_table, HoverPiece, Pointer != null ? cam.ScreenToWorld(Pointer.Value) : (double2?)null,
@@ -901,6 +906,9 @@ namespace Glasswright.Bench.Table
         /// </summary>
         public bool Assembling => _table != null && _solder == null && _polish == null &&
                                   (_cleaning == null || _cleaning.Stage == BenchStage.Assemble);
+
+        /// <summary>A solda: a mesa não anda com o botão do meio (HTML: pointerdown com S === "soldar").</summary>
+        public bool Soldering => _solder != null;
 
         /// <summary>A mesa tem vidro sujo: o pano entra na barra (HTML: z()).</summary>
         public bool HasDirt => _cleaning != null && _cleaning.AnyDirty;

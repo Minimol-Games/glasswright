@@ -7,6 +7,7 @@ using Glasswright.Framework.Input;
 using Glasswright.Framework.Reading;
 using Glasswright.UI.Bench;
 using Glasswright.UI.Paper;
+using Glasswright.Core.Options;
 using UnityEngine;
 using UnityEngine.Localization;
 
@@ -115,6 +116,7 @@ namespace Glasswright.App.House
             _lesson = cardId;
             var openedAt = _lessonOpenedAt = Time.unscaledTimeAsDouble;
             _lessonCard.Confirmed += CloseLesson;
+            ShowShortcuts(_lessonCard.gameObject);
             _lessonCard.ShowLesson(card);
             try
             {
@@ -223,17 +225,19 @@ namespace Glasswright.App.House
         {
             page.CallKey = id switch
             {
-                "L04" => "L",
-                "L03" => "F",
-                "L01" or "L02" => "T",
-                ToolShelf.LeadFilter => "K",
-                ToolShelf.AgainstTheLight => Tool(ToolShelfText.CallSpace),
+                "L04" => KeyOf(Shortcuts.Magnifier),
+                "L03" => KeyOf(Shortcuts.Locator),
+                "L01" or "L02" => KeyOf(Shortcuts.Piles),
+                ToolShelf.LeadFilter => KeyOf(Shortcuts.Lead),
+                ToolShelf.AgainstTheLight => KeyNames.Of(Shortcuts.Keys(State, Shortcuts.CloseUp)[0], Tool(ToolShelfText.CallSpace)),
                 _ => null,
             };
             page.Call = Tool(page.CallKey != null ? ToolShelfText.CallKey
                 : id == ToolShelf.LightTable ? ToolShelfText.CallHere : ToolShelfText.CallAlways);
             if (id == ToolShelf.AgainstTheLight) page.CallAfter = Tool(ToolShelfText.CallHold);
         }
+
+        private string KeyOf(string shortcut) => KeyName(Shortcuts.Keys(State, shortcut)[0]);
 
         private string ToolSource(string id) => Tool(ToolShelf.IsFromTheKit(id) ? ToolShelfText.Kit : ToolShelfText.Bought);
 

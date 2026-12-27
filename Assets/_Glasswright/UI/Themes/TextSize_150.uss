@@ -824,6 +824,18 @@
     font-size: 27px;
 }
 
+.gw-texto .gw-op__tecla-acao {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__tecla-nome {
+    font-size: 27px;
+}
+
+.gw-texto .gw-op__restaurar {
+    font-size: 27px;
+}
+
 .gw-texto .gw-op__ajuda-cab {
     font-size: 27px;
     letter-spacing: 3.8px;

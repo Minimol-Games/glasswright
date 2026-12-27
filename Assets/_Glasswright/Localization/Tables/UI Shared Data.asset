@@ -8791,6 +8791,162 @@ MonoBehaviour:
     m_Key: options.mesa.brilho.desligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8981031902150656
+    m_Key: options.key.girar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652672
+    m_Key: options.key.borda
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652673
+    m_Key: options.key.referencia
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652674
+    m_Key: options.key.espalhar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652675
+    m_Key: options.key.juntar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652676
+    m_Key: options.key.bandejas
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652677
+    m_Key: options.key.chumbo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652678
+    m_Key: options.key.localizador
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652679
+    m_Key: options.key.lupa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652680
+    m_Key: options.key.pano
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652681
+    m_Key: options.key.contra_luz
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652682
+    m_Key: options.key.zoom_mais
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652683
+    m_Key: options.key.zoom_menos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652684
+    m_Key: options.key.pausa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652685
+    m_Key: options.key.ajustar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652686
+    m_Key: options.key.desfazer
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652687
+    m_Key: options.key.novo_monte
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652688
+    m_Key: options.key.fixed0.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652689
+    m_Key: options.key.fixed0.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652690
+    m_Key: options.key.fixed1.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652691
+    m_Key: options.key.fixed1.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652692
+    m_Key: options.key.fixed2.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652693
+    m_Key: options.key.fixed2.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652694
+    m_Key: options.key.fixed3.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652695
+    m_Key: options.key.fixed3.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652696
+    m_Key: options.key.fixed4.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652697
+    m_Key: options.key.fixed4.key
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652698
+    m_Key: options.controles.atalhos.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652699
+    m_Key: options.controles.atalhos.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652700
+    m_Key: options.controles.atalhos.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652701
+    m_Key: options.controles.atalhos.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652702
+    m_Key: options.controles.atalhos.remapear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652703
+    m_Key: options.keys.listening
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652704
+    m_Key: options.keys.reserved
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652705
+    m_Key: options.keys.set
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652706
+    m_Key: options.keys.swapped
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652707
+    m_Key: options.keys.restored
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652708
+    m_Key: options.keys.space
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8981034330652709
+    m_Key: options.keys.or
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
