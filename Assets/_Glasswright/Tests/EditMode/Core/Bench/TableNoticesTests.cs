@@ -54,5 +54,39 @@ namespace Glasswright.Core.Tests.Bench
             Assert.IsTrue(n.Advance(TableNotices.ExitSeconds));
             Assert.AreEqual(0, n.Shown.Count);
         }
+
+        [Test]
+        public void ShowAction_DoesNotTakeAPlace_AndActsOnceAsItLeaves()
+        {
+            var n = new TableNotices();
+            var times = 0;
+            n.ShowAction("lento", "sol", "Ligar", 12, () => times++);
+            n.Push("um");
+            n.Push("dois");
+            Assert.AreEqual(3, n.Shown.Count, "HTML: B0 não conta no m8");
+            Assert.AreEqual("Ligar", n.Shown[0].ActionText);
+            Assert.IsNull(n.Shown[1].ActionText);
+
+            n.Shown[1].Act();
+            Assert.IsFalse(n.Shown[1].Leaving, "sem botão nada acontece");
+            n.Shown[0].Act();
+            n.Shown[0].Act();
+            Assert.AreEqual(1, times);
+            Assert.IsTrue(n.Shown[0].Leaving);
+            n.Advance(TableNotices.ExitSeconds);
+            Assert.AreEqual("um", n.Shown[0].Text);
+        }
+
+        [Test]
+        public void ShowAction_Untouched_LeavesAfterItsTime()
+        {
+            var n = new TableNotices();
+            n.ShowAction("lento", "sol", "Ligar", 12, () => Assert.Fail("ninguém apertou"));
+            n.Advance(11.9);
+            Assert.IsFalse(n.Shown[0].Leaving);
+            n.Advance(.2);
+            Assert.IsTrue(n.Shown[0].Leaving);
+            n.Shown[0].Act();
+        }
     }
 }

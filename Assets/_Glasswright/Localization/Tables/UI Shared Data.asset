@@ -8755,6 +8755,18 @@ MonoBehaviour:
     m_Key: options.acesso.baixo_consumo.desligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8952992719863808
+    m_Key: bench.aviso.lento
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930368
+    m_Key: bench.aviso.lento.ligar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930369
+    m_Key: bench.aviso.lento.ligado
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

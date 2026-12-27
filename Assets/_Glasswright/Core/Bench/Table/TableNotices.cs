@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace Glasswright.Core.Bench.Table
@@ -44,6 +45,13 @@ namespace Glasswright.Core.Bench.Table
             return Pump();
         }
 
+        /// <summary>
+        /// Mostra na hora um aviso com botão, por <paramref name="seconds"/> segundos (HTML: B0). Ele não espera na fila
+        /// nem ocupa uma das vagas dela.
+        /// </summary>
+        public void ShowAction(string text, string icon, string actionText, double seconds, Action action) =>
+            _shown.Add(new TableNotice(text, icon, seconds, actionText, action));
+
         /// <summary>Anda <paramref name="dt"/> segundos. Devolve se a lista à vista mudou.</summary>
         public bool Advance(double dt)
         {
@@ -72,7 +80,11 @@ namespace Glasswright.Core.Bench.Table
         private bool Pump()
         {
             var changed = false;
-            while (_shown.Count < MaxShown && _waiting.Count > 0)
+            var taken = 0;
+            foreach (var n in _shown)
+                if (n.ActionText == null)
+                    taken++;
+            for (; taken < MaxShown && _waiting.Count > 0; taken++)
             {
                 _shown.Add(_waiting[0]);
                 _waiting.RemoveAt(0);

@@ -31,7 +31,6 @@ namespace Glasswright.Core.Bench.Table
         public const double CloseTime = .38;
 
         private readonly bool _reducedMotion;
-        private readonly bool _lowPower;
         private double2? _last;
         private bool _held;
         private bool _hintGone;
@@ -39,12 +38,15 @@ namespace Glasswright.Core.Bench.Table
         private double? _endTime;
         private bool _closed;
 
+        /// <summary>Baixo consumo: o pano não levanta poeira (HTML: R.baixoConsumo).</summary>
+        public bool LowPower { get; set; }
+
         public TablePolish(PolishDust dust, PolishMode mode, bool reducedMotion, bool lowPower)
         {
             Dust = dust;
             Mode = mode;
             _reducedMotion = reducedMotion;
-            _lowPower = lowPower;
+            LowPower = lowPower;
             // HTML: no rápido o laço de som já começa ligado, e o pointermove também escova até soltar.
             _held = mode == PolishMode.Quick;
         }
@@ -153,7 +155,7 @@ namespace Glasswright.Core.Bench.Table
         // HTML: escovar(x, y); o primeiro ponto depois do aperto escova só ele.
         private void Escovar(double2 point)
         {
-            var stroke = Dust.Brush(_last ?? point, point, _lowPower);
+            var stroke = Dust.Brush(_last ?? point, point, LowPower);
             _last = point;
             if (stroke.Progress > HintHideAfter) _hintGone = true;
             Brushed?.Invoke(stroke);

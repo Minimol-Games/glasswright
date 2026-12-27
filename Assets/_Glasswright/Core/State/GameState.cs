@@ -65,6 +65,9 @@ namespace Glasswright.Core.State
         /// <summary>D06 · o tutorial da solda acabou na primeira gota boa (f.s.flags.gwSoldaTut).</summary>
         public bool SolderTutorialDone { get; set; }
 
+        /// <summary>H · o aviso que sugere o baixo consumo já apareceu (f.s.flags.sugeriuBaixoConsumo).</summary>
+        public bool LowPowerSuggested { get; set; }
+
         /// <summary>D11 · os recordes de tempo, pela chave "vitral|corte|peças" (f.s.recordes).</summary>
         public Dictionary<string, TimeRecord> Records { get; } = new Dictionary<string, TimeRecord>();
 

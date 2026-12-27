@@ -8783,6 +8783,18 @@ MonoBehaviour:
     m_Localized: Desactivado
     m_Metadata:
       m_Items: []
+  - m_Id: 8952992719863808
+    m_Localized: El juego va a menos de 40 fotogramas por segundo. El modo de bajo consumo aligera todo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930368
+    m_Localized: Activar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930369
+    m_Localized: Modo de bajo consumo activado. Se desactiva en Opciones.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

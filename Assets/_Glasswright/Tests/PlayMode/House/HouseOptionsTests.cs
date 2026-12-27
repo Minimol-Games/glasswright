@@ -311,5 +311,49 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.qKey);
             Assert.AreNotEqual(reference, _boot.Bench.Table.Reference.Pressed, "a mesa volta a ouvir");
         }
+
+        [UnityTest]
+        public IEnumerator Bench_SlowFrames_SuggestLowPower_AndTheButtonTurnsItOn()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.ActiveBoard = new GalleryBoard { StainedGlass = "V02", Cut = "classico", Size = 48, Scale = "real", Pieces = 48, Value = 100 };
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return null;
+            _boot.House.Find(RoomIds.Workshop).Station("mesa").Activate();
+            for (var i = 0; i < 300 && !_boot.BenchOpen; i++) yield return null;
+            var notices = Object.FindAnyObjectByType<Glasswright.UI.Bench.BenchNoticesView>();
+            for (var i = 0; i < 300 && notices.Text("bench.aviso.lento") == null; i++) yield return null;
+
+            for (var i = 0; i < 190; i++) _boot.WatchFrameRate(.1f);
+            CollectionAssert.AreEqual(new[]
+            {
+                "O jogo está abaixo de 40 quadros por segundo. O modo de baixo consumo deixa tudo mais leve."
+            }, notices.ShownTexts, "HTML: avisos.quedaQuadros, uma vez");
+            Assert.IsTrue(s.LowPowerSuggested);
+            yield return null;
+            yield return null;
+
+            var button = notices.GetComponent<UIDocument>().rootVisualElement.Q<Button>(className: "aviso__btn");
+            Assert.AreEqual("Ligar", button.text);
+            var at = button.worldBound.center / button.panel.visualTree.layout.size;
+            var input = Object.FindAnyObjectByType<Glasswright.Bench.Table.TablePieceInput>();
+            var rig = Object.FindAnyObjectByType<Glasswright.Bench.Table.TableCameraRig>();
+            var pixel = new Vector2(at.x * Screen.width, (1 - at.y) * Screen.height);
+            Assert.IsTrue(input.OverInterface(rig.Viewport.ToLogical(new Unity.Mathematics.double2(pixel.x, pixel.y))), "o aperto fica com o aviso, não com a mesa");
+            using (var e = NavigationSubmitEvent.GetPooled())
+            {
+                e.target = button;
+                button.SendEvent(e);
+            }
+            yield return null;
+            Assert.AreEqual("ligado", s.Options[OptionsCatalog.LowPower]);
+            Assert.IsTrue(_boot.LowPower);
+            var surface = Object.FindAnyObjectByType<Glasswright.Bench.Table.TableSurface>();
+            Assert.IsTrue(surface.LowPower && surface.SolderLayer.LowPower && rig.LowPower, "na mesa aberta, sem reabrir");
+            CollectionAssert.AreEqual(new[] { "Modo de baixo consumo ligado. Desliga nas Opções." }, notices.ShownTexts);
+        }
     }
 }
