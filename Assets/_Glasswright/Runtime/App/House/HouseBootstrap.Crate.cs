@@ -56,6 +56,9 @@ namespace Glasswright.App.House
 
         [SerializeField] private LocalizedString _dispatchedHome;
 
+        [Tooltip("A linha da promoção no cartão da entrega: \"Amanhã a cidade inteira vai saber…\" (GW94GZ.cartao, GWt bc955fc0).")]
+        [SerializeField] private LocalizedString _promotionLine;
+
         [Tooltip("\"amanhã\", que vira \"na segunda\" na sexta (HTML: NV.fds).")]
         [SerializeField] private LocalizedString _tomorrowWord;
 
@@ -103,7 +106,7 @@ namespace Glasswright.App.House
                 TurnDay();
                 return;
             }
-            var lines = PaymentLine(order);
+            var lines = DeliveryLines(order);
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
             _captions.ShowScreenHint("");
             _banner.ShowText(Text(_dispatchedTitle), Format(_dispatchedBody, lines), Text(_dispatchedHome), () =>
@@ -112,6 +115,17 @@ namespace Glasswright.App.House
                 _bannerLayer = null;
                 TurnDay();
             });
+        }
+
+        /// <summary>
+        /// O pagamento que vem pelo correio e, com título novo, o jornal da manhã seguinte (HTML: GWentregaCorpo).
+        /// </summary>
+        private string DeliveryLines(string orderId)
+        {
+            var payment = PaymentLine(orderId);
+            if (State.PendingTitleOrder != orderId) return payment;
+            var news = WeekendWording.Apply(Text(_promotionLine), LocalizationSettings.SelectedLocale?.Identifier.Code, State.Day);
+            return payment.Length == 0 ? news : payment + "\n" + news;
         }
 
         /// <summary>"Lucy manda os xelins amanhã, pelo correio." (HTML: GWentregaCorpo, 440b0c1f).</summary>

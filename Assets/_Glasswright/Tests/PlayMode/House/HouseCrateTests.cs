@@ -143,6 +143,36 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator LetterOrder_WithANewTitle_PromisesTheGazette_OnMonday()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.GlassMode = GlassMode.Off;
+            s.Day = 3;
+            s.Accepted = true;
+            s.CurrentOrder = "E03";
+            s.Orders["E03"] = OrderStage.Built;
+            s.Built = true;
+            s.Lit = true;
+            s.Panels = PanelsLocation.Yard;
+            s.Prestige = _boot.Content.TitleThresholds[1] - 1;
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            var crate = _boot.House.Find(RoomIds.Yard).Station("caixote");
+            crate.Activate();
+            yield return null;
+            _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);
+            crate.Activate();
+            yield return null;
+            FinishSpeech();
+            yield return null;
+            Assert.AreEqual("E03", s.PendingTitleOrder);
+            StringAssert.EndsWith("\nSegunda a cidade inteira vai saber: isso sai na <b>Gazeta de Merrowby</b>.", _boot.Banner.TotalText,
+                "HTML: GWentregaCorpo com tituloNovo, numa sexta");
+        }
+
+        [UnityTest]
         public IEnumerator GalleryPanel_IsPacked_AndSentToBath_AndTheDayTurns()
         {
             yield return LoadScene();

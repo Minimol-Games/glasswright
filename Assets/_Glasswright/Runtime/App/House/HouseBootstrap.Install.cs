@@ -472,7 +472,7 @@ namespace Glasswright.App.House
                 return;
             }
             _bannerLayer ??= Owner.Open(InputLayer.Banner);
-            _banner.ShowCard(Text(_deliveredTitle), PaymentLine(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard);
+            _banner.ShowCard(Text(_deliveredTitle), DeliveryLines(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard);
         }
 
         // HTML: tv → Oe.clear(), n.step = 99 e NV.goHomeNextDay().
