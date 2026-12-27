@@ -164,6 +164,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Fim da demo / cena final / obrigado | `EndingFlow`, `EndingView` / `Finale` / `Thanks` | `NV.checkEnd` / `NV.cenaFinal` / D01 | B18, E13 |
 | Figura do personagem (corpo inteiro) | `CharacterStageView`, `CharacterArt`, `FigurePlacement` | `GWFIG`, `H.fig` | F01, F02; não confundir com `Figure`, a peça figurativa |
 | Expressão | `CharacterExpression` | `ex` | neutra, sorriso, preocupada, surpresa |
+| Quem aparece em casa (Sr. Tobin, Sr. Pell) / onde pisa | `VisitorRules` / `Room.VisitorSpot` | `tobinPresente`, `vidTobin`, `GWbatida`, `NV.carteiro` / `GWFIG.onde` | F02, C18; não confundir com a visita ao cliente (`Visit`) |
 | Balão de fala | `gw-balloon`, `SpeechTypewriter` | `Oe.say` | F03 |
 | Prego "a caminho" | `HudNailView`, `HudRules.Nail` | `GWL8prego` | E10 |
 | Catálogo de discos / cupom / canhoto | `RecordCatalogue`, `RecordCatalogueView` / `Coupon` / `CouponReceipt` | `SCR.discos` / `cupom` / `env` | E04: até três discos por cupom; o vale postal sai da lata na hora |
