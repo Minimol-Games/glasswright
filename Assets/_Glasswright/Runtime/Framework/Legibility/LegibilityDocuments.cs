@@ -15,6 +15,7 @@ namespace Glasswright.Framework.Legibility
         public const string WideClass = "gw-amplo";
         public const string WideBenchClass = "gw-amplo--mesa";
         public const string SolidClass = "gw-opaco";
+        public const string ContrastClass = "gw-contraste";
         public const string TextClass = "gw-texto";
 
         private static readonly List<UIDocument> Papers = new List<UIDocument>();
@@ -81,6 +82,7 @@ namespace Glasswright.Framework.Legibility
             root.EnableInClassList(WideClass, legibility.WideSpacing);
             root.EnableInClassList(WideBenchClass, legibility.WideSpacing && benchOpen);
             root.EnableInClassList(SolidClass, legibility.SolidBackground);
+            root.EnableInClassList(ContrastClass, legibility.HighContrast);
         }
     }
 }

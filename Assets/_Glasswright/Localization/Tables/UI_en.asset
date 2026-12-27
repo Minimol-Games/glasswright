@@ -8749,6 +8749,30 @@ MonoBehaviour:
     m_Localized: 'Default: 100%. Applies to every slot; no way to play changes this option.'
     m_Metadata:
       m_Items: []
+  - m_Id: 8928072807907328
+    m_Localized: High-contrast interface
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590336
+    m_Localized: Thicker borders and text on solid backgrounds.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590337
+    m_Localized: Thicker borders and text on solid backgrounds at the bench, in the pause menu and in the options. Pieces get a light outline.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590338
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590339
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8928074808590340
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

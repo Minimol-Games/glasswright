@@ -16,7 +16,7 @@ Shader "Glasswright/Bench/TableSurface"
         [NoScaleOffset] _BoardLitDim ("Tabuleiro aceso, luz no começo", 2D) = "clear" {}
         [NoScaleOffset] _BoardUnlit ("Tabuleiro apagado", 2D) = "clear" {}
         _Cam ("Câmera: zoom, tx, ty, pxr", Vector) = (1, 0, 0, 1)
-        _Light ("Luz: acesa (0/1), luzMesa", Vector) = (1, 1, 0, 0)
+        _Light ("Luz: acesa (0/1), luzMesa, alto contraste (0/1)", Vector) = (1, 1, 0, 0)
         [NoScaleOffset] _SilMask ("Silhueta: R preenchimento, G traço (canvas do tabuleiro)", 2D) = "black" {}
         [NoScaleOffset] _SilHalo ("Halo: R silhueta, G desfocada (J ± 40, escala 0,35)", 2D) = "black" {}
         [NoScaleOffset] _PlacedGlass ("Camada do vidro (J ± 40)", 2D) = "clear" {}
@@ -291,6 +291,8 @@ Shader "Glasswright/Bench/TableSurface"
                 c = Over(c, g.rgb / 255, g.a / 255);
                 float l = saturate((d.y - size.y * .55) / (size.y * .45));
                 c = Over(c, float3(18, 8, 2) / 255, .16 * l);
+                // HTML: _desenharFundo, acesso.contraste_ui: a madeira mais clara.
+                c = Over(c, float3(236, 226, 206) / 255, .28 * _Light.z);
 
                 // Os feltros sob as tiras de chumbo (HTML: _desenharFundo, depois da luz do tampo).
                 float2 feltWorld = (canvas - t) / z;

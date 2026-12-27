@@ -111,9 +111,9 @@ namespace Glasswright.PlayMode.Tests.House
 
             yield return Tap(_keyboard.eKey);
             yield return Tap(_keyboard.eKey);
-            for (var i = 0; i < 4; i++) yield return Tap(_keyboard.downArrowKey);
+            for (var i = 0; i < 5; i++) yield return Tap(_keyboard.downArrowKey);
             Assert.AreEqual("Correção de cor (daltonismo)", view.Page.HelpName);
-            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[4].Values);
+            CollectionAssert.AreEqual(new[] { "Nenhum", "Protanopia", "Deuteranopia", "Tritanopia" }, view.Page.Rows[5].Values);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("protan", _boot.State.Options[OptionsCatalog.ColorCorrection]);
             Assert.IsTrue(_boot.ShownCorrection.CorrectsColor, "vale na hora");
@@ -187,6 +187,15 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.rightArrowKey);
             Assert.IsTrue(root.ClassListContains(LegibilityDocuments.SolidClass));
 
+            yield return Tap(_keyboard.downArrowKey);
+            Assert.AreEqual("Interface em alto contraste", view.Page.HelpName);
+            var panel = root.Q(className: "gw-op__painel");
+            Assert.AreEqual(1, panel.resolvedStyle.borderLeftWidth, 0.01);
+            yield return Tap(_keyboard.leftArrowKey);
+            yield return null;
+            Assert.IsTrue(root.ClassListContains(LegibilityDocuments.ContrastClass));
+            Assert.AreEqual(3, panel.resolvedStyle.borderLeftWidth, 0.01, "HTML: bordas de 3 px");
+
             for (var i = 0; i < 4; i++) yield return Tap(_keyboard.downArrowKey);
             Assert.AreEqual("Tamanho do cursor", view.Page.HelpName);
             yield return Tap(_keyboard.rightArrowKey);
@@ -198,7 +207,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsNull(_boot.ShownCursor);
             Assert.IsFalse(root.ClassListContains(LegibilityDocuments.PrintClass) || root.ClassListContains(LegibilityDocuments.WideClass) ||
-                root.ClassListContains(LegibilityDocuments.SolidClass), "de volta ao padrão");
+                root.ClassListContains(LegibilityDocuments.SolidClass) || root.ClassListContains(LegibilityDocuments.ContrastClass), "de volta ao padrão");
             yield return null;
             Assert.AreEqual(size, help.resolvedStyle.fontSize, 0.01);
         }
@@ -266,6 +275,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsFalse(rig.ReducedMotion);
             s.Options[OptionsCatalog.ReducedMotion] = "ligado";
             s.Options[OptionsCatalog.Brightness] = "120";
+            s.Options[OptionsCatalog.HighContrast] = "ligado";
 
             var before = _boot.Bench.Table;
             yield return Tap(_keyboard.escapeKey);
@@ -273,6 +283,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreNotSame(before, _boot.Bench.Table, "a mesa reabre com as opções novas");
             Assert.IsTrue(_boot.Bench.Table.Pieces[0].Placed, "no mesmo ponto");
             Assert.IsTrue(rig.ReducedMotion, "a câmera vai direto");
+            Assert.IsTrue(Object.FindAnyObjectByType<Glasswright.Bench.Table.TableSurface>().HighContrast, "e as peças ganham o contorno");
             Assert.IsFalse(rig.Model.Tilted, "HTML: GWTILT, sem o tampo inclinado");
             Assert.AreEqual(1.2f, Shader.GetGlobalFloat("_GwPanelBrightness"), 1e-6, "HTML: na bancada o brilho cobre o palco");
             yield return null;

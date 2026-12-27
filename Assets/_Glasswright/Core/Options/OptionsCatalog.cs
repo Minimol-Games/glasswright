@@ -17,6 +17,7 @@ namespace Glasswright.Core.Options
         public const string PrintLettering = "acesso.fonte_legivel";
         public const string TextSpacing = "acesso.espaco";
         public const string TextBackground = "acesso.fundo_texto";
+        public const string HighContrast = "acesso.contraste_ui";
         public const string Cursor = "acesso.cursor";
         public const string ColorCorrection = "acesso.daltonismo";
         public const string ReducedMotion = "acesso.movimento";
@@ -53,6 +54,7 @@ namespace Glasswright.Core.Options
             Plain(OptionTab.Accessibility, PrintLettering, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Accessibility, TextSpacing, "normal", "normal", "amplo"),
             Plain(OptionTab.Accessibility, TextBackground, "suave", "suave", "opaco"),
+            Plain(OptionTab.Accessibility, HighContrast, Off, "ligado", Off),
             Plain(OptionTab.Accessibility, ColorCorrection, "nenhum", "nenhum", "protan", "deutan", "tritan"),
             Plain(OptionTab.Accessibility, "acesso.simbolos", "desligados", "ligados", "desligados"),
             Plain(OptionTab.Accessibility, ReducedMotion, Off, "ligado", Off),
@@ -74,6 +76,9 @@ namespace Glasswright.Core.Options
             ["mesa.localizador"] = new[] { "L03" },
             ["mesa.lupa"] = new[] { "L04" },
         };
+
+        /// <summary>Interface em alto contraste ligada (HTML: a classe alto-contraste do palco e p9).</summary>
+        public static bool IsHighContrast(GameState s, IGameContent c) => OptionsFlow.Value(s, c, HighContrast) == "ligado";
 
         /// <summary>Movimento reduzido ligado (HTML: R.movReduzido).</summary>
         public static bool IsMotionReduced(GameState s, IGameContent c) => OptionsFlow.Value(s, c, ReducedMotion) == "ligado";

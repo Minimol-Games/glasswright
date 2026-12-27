@@ -86,6 +86,7 @@ namespace Glasswright.Bench.Table
                  "as opções (E11).")]
         [SerializeField] private bool _silhouetteVisible = true;
 
+        private bool _highContrast;
         private MaterialPropertyBlock _props;
         private WindowArtRenderer _renderer;
         private readonly TableQuality _quality = new TableQuality();
@@ -146,6 +147,18 @@ namespace Glasswright.Bench.Table
         {
             get => _lit;
             set => _lit = value;
+        }
+
+        /// <summary>H · contorno claro nas peças e a madeira mais clara (HTML: acesso.contraste_ui, p9 e refazerPecas).</summary>
+        public bool HighContrast
+        {
+            get => _highContrast;
+            set
+            {
+                if (_highContrast == value) return;
+                _highContrast = value;
+                _artDirty = true;
+            }
         }
 
         public float TableLight
@@ -471,7 +484,7 @@ namespace Glasswright.Bench.Table
             _props.SetVector(CamId, new Vector4((float)z, (float)cam.X, (float)cam.Y, (float)_rig.PixelRatio));
             // HTML: luzMesa arredondada a 0,05 (Math.round(luzMesa · 20) / 20).
             var light = Mathf.Floor(_tableLight * 20 + .5f) / 20;
-            _props.SetVector(LightId, new Vector4(_lit ? 1 : 0, light, 0, 0));
+            _props.SetVector(LightId, new Vector4(_lit ? 1 : 0, light, _highContrast ? 1 : 0, 0));
             _props.SetVector(FeltsId, new Vector4(_felts.Count, 0, 0, 0));
             var box = GlassBox.Rect;
             _props.SetVector(BoxId, new Vector4(_glassBoxOpen < 1 ? 1 : 0, 0, 0, 0));
@@ -615,8 +628,8 @@ namespace Glasswright.Bench.Table
                 // acesa, a mistura fora do tabuleiro).
                 Free(ref _frontLit);
                 Free(ref _frontUnlit);
-                _frontLit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, true);
-                _frontUnlit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, false);
+                _frontLit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, true, _highContrast);
+                _frontUnlit = _renderer.RenderPieces(_glass, _cut, _pieces, _quality.Current, false, _highContrast);
                 _artDirty = false;
                 _layersDirty = true;
                 FreeLooseArt();

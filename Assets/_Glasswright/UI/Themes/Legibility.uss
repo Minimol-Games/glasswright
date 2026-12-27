@@ -224,3 +224,195 @@
     border-color: #3A2410;
     border-width: 2px;
 }
+
+/* HTML: #palco.alto-contraste, chapas pretas e bordas de 3 px. Lá a letra das chapas da bancada continua marrom-escura e
+   some no preto; aqui ela fica clara (Docs/desvios.md). O dourado do que está ativo não muda. */
+
+.gw-contraste .t06-topo,
+.gw-contraste .t06-fases,
+.gw-contraste .hud-caixa,
+.gw-contraste .t06-dica,
+.gw-contraste .t06-objetivo,
+.gw-contraste .t06-ref,
+.gw-contraste .t06-selbar,
+.gw-contraste .t06-band,
+.gw-contraste .t06-menu-monte,
+.gw-contraste .t06-sugestoes,
+.gw-contraste .t06-fim {
+    background-color: #000000;
+    border-color: #F4ECDC;
+    border-width: 3px;
+}
+
+.gw-contraste .t06-topo__nome,
+.gw-contraste .t06-topo__linha,
+.gw-contraste .t06-fases__f,
+.gw-contraste .t06-fases__f--trancada,
+.gw-contraste .t06-fases__sep,
+.gw-contraste .t06-fases__cadeado,
+.gw-contraste .t06-ferr__rotulo,
+.gw-contraste .t06-dica__texto,
+.gw-contraste .t06-dica__tecla,
+.gw-contraste .t06-verso__texto,
+.gw-contraste .t06-verso__todas,
+.gw-contraste .t06-objetivo,
+.gw-contraste .t06-selbar__n,
+.gw-contraste .gw103-ajuda__marca,
+.gw-contraste .t06-fim__p,
+.gw-contraste .t06-recorde,
+.gw-contraste .t06-trilho__titulo,
+.gw-contraste .t06-trilho__total,
+.gw-contraste .t06-trilho__vazio,
+.gw-contraste .t06-trilho__dica,
+.gw-contraste .t06-trilho__info,
+.gw-contraste .t06-trilho__n,
+.gw-contraste .t06-trilho__pag,
+.gw-contraste .t06-trilho__link,
+.gw-contraste .t06-trilho__mini,
+.gw-contraste .t06-trilho__seta,
+.gw-contraste .t06-menu-monte__sub,
+.gw-contraste .t06-sugestoes__sub,
+.gw-contraste .t06-sugestoes__secao,
+.gw-contraste .t06-sugestoes__n,
+.gw-contraste .t06-sugestoes__vazio {
+    color: #F4ECDC;
+}
+
+.gw-contraste .t06-dica__tecla,
+.gw-contraste .gw103-ajuda__marca {
+    border-color: #F4ECDC;
+}
+
+/* A borda come 2 px de cada lado: a barra alarga para os botões não encolherem. */
+.gw-contraste .t06-ferr {
+    left: 22px;
+    width: 116px;
+}
+
+.gw-contraste .t06-ferr__rotulo {
+    font-size: 17px;
+}
+
+.gw-contraste .t06-ferr__icone {
+    -unity-background-image-tint-color: #F4ECDC;
+}
+
+.gw-contraste .t06-fases__f--ativa {
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+.gw-contraste .t06-ferr__botao:hover,
+.gw-contraste .t06-ferr__botao--gp {
+    background-color: #3A2A1C;
+}
+
+.gw-contraste .t06-ferr__botao--apertado {
+    background-color: #E2B866;
+    border-color: #FFFFFF;
+}
+
+.gw-contraste .t06-ferr__botao--apertado .t06-ferr__icone {
+    -unity-background-image-tint-color: #000000;
+}
+
+.gw-contraste .t06-ferr__botao--apertado .t06-ferr__rotulo {
+    color: #000000;
+}
+
+.gw-contraste .t06-relogio,
+.gw-contraste .btn,
+.gw-contraste .t06-prep__btn,
+.gw-contraste .t06-fim__btn,
+.gw-contraste .t06-selbar__btn,
+.gw-contraste .t06-trilho__btn {
+    background-color: #000000;
+    border-color: #F4ECDC;
+    border-width: 3px;
+    color: #F4ECDC;
+}
+
+.gw-contraste .t06-trilho__link {
+    background-color: rgba(0, 0, 0, 0);
+    border-color: rgba(0, 0, 0, 0);
+}
+
+.gw-contraste .btn:hover,
+.gw-contraste .btn:focus,
+.gw-contraste .t06-relogio:hover,
+.gw-contraste .t06-prep__btn:hover,
+.gw-contraste .t06-prep__btn:focus,
+.gw-contraste .t06-fim__btn:hover,
+.gw-contraste .t06-fim__btn:focus,
+.gw-contraste .t06-selbar__btn:hover,
+.gw-contraste .t06-trilho__btn:hover,
+.gw-contraste .t06-trilho__btn:focus {
+    border-color: #E2B866;
+}
+
+.gw-contraste .t06-prep__btn--primario,
+.gw-contraste .t06-fim__btn--primario,
+.gw-contraste .t06-trilho__btn--primario {
+    background-color: #E2B866;
+    border-color: #FFFFFF;
+    border-width: 3px;
+    color: #000000;
+}
+
+.gw-contraste .aviso {
+    background-color: #000000;
+    border-color: #E2B866;
+    border-width: 3px;
+    color: #F4ECDC;
+}
+
+.gw-contraste .gw-refcanto__leg {
+    background-color: #000000;
+    opacity: 1;
+}
+
+.gw-contraste .gw-refcanto__kbd,
+.gw-contraste .gw-refcanto__texto {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.gw-contraste .gw103-estojo,
+.gw-contraste .gw-pausa {
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+/* A pausa e as Opções já são tinta escura no papel: só as bordas e a letra de apoio mudam. */
+.gw-contraste .gw-pausa__caixa,
+.gw-contraste .gw-pausa__botao,
+.gw-contraste .gw-op__voltar,
+.gw-contraste .gw-op__painel,
+.gw-contraste .gw-op__ajuda,
+.gw-contraste .gw-op__aba,
+.gw-contraste .gw-op__valores {
+    border-color: #2B1C11;
+    border-width: 3px;
+}
+
+.gw-contraste .gw-op__aba--on,
+.gw-contraste .gw-op__valor--on,
+.gw-contraste .gw-op__valor--on:hover {
+    border-color: #2B1C11;
+}
+
+.gw-contraste .gw-op__valor--on,
+.gw-contraste .gw-op__valor--on:hover {
+    border-width: 3px;
+}
+
+.gw-contraste .gw-pausa__meta-texto,
+.gw-contraste .gw-pausa__seguro,
+.gw-contraste .gw-op__painel .gw-op__texto,
+.gw-contraste .gw-op__ajuda .gw-op__texto,
+.gw-contraste .gw-op__grupo,
+.gw-contraste .gw-op__valor,
+.gw-contraste .gw-op__valor--falta,
+.gw-contraste .gw-op__ajuda-cab,
+.gw-contraste .gw-op__ajuda-falta {
+    color: #2B1C11;
+}

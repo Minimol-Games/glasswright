@@ -87,6 +87,17 @@ namespace Glasswright.Editor.Tests
                 PieceMinCloseFraction);
         }
 
+        [Test]
+        public void RenderPieces_HighContrast_AddsAWhiteRimToEachPiece()
+        {
+            // HTML: a6, nt. O branco puro só aparece com a opção.
+            var (glass, kind, pieces, quality) = GoldenCase("V04-classico-108");
+            int White(bool on) => Read(_renderer.RenderPieces(glass, kind, pieces, quality, false, on)).GetPixels32()
+                .Count(c => c.a > 250 && c.r > 245 && c.g > 245 && c.b > 245);
+            var off = White(false);
+            Assert.Greater(White(true), off + 5000);
+        }
+
         [TestCase("V04-classico-108", true), TestCase("V04-classico-108", false)]
         [TestCase("V02-chumbo-0", true), TestCase("V02-chumbo-0", false)]
         [TestCase("V08-estrutura-0", true), TestCase("V08-estrutura-0", false)]
