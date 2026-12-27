@@ -32,6 +32,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Nível da mesa | `TableLevel` (`Calm`, `Normal`, `Challenge`) | `f.s.mesa`, `H3`: tranquila, normal, desafio | |
 | Personalizado | `GameState.CustomPreset` | `preset === "personalizado"` | alguma opção fora do jeito e da mesa |
 | Opção (de ofício ou de mesa) | `GameOptionDefinition`, `GameState.Options` | `f2.opcoes`, `f.s.opcoes`, `Ftq.ops` | ids e valores ficam os do HTML (`mesa.encaixe` = `exato`) |
+| Opções (tela) | `OptionsCatalog`, `OptionsMenu`, `OptionsView`, `Screen_Options` | T10, `nl` | as abas são `OptionTab`; "A casa faz" segue no `CraftFlow` |
 | Mesa (de montagem) | `Table` | `mesa` | |
 | Peça | `Piece` | `peca`, `pecas` | |
 | Corte | `Cut`, `CutKind` | `corte`: `classico`, `radial`, `chumbo`, `estrutura` | `Classic`, `Radial`, `Lead`, `Structure` |
