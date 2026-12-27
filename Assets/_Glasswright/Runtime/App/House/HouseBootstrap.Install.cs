@@ -353,9 +353,7 @@ namespace Glasswright.App.House
             var now = Time.realtimeSinceStartupAsDouble;
             if (Reading.Active != null) Reading.Close(now); // HTML: body.gwContempla esconde a legenda
             _captions.HideSeal();
-            // O bilhete da Ada abre as Opções (E11), que ainda não existem: fica para a próxima vez. No HTML ele também
-            // não sai aqui, porque 4 s depois a tela da instalação ainda está aberta.
-            if (Installing.AskForNote) CraftFlow.NoteDeferred(State, CraftStage.Install);
+            if (Installing.AskForNote) LeaveCraftNote(CraftStage.Install);
             LightTheWindow();
             VisitRoom.ReactToTheLight();
             _house.CutScreenPerspective(InstallView.RevealCamera, (float)InstallLayout.RevealFieldOfView);

@@ -1549,6 +1549,48 @@ MonoBehaviour:
       m_FallbackState: 0
       m_WaitForCompletion: 0
       m_LocalVariables: []
+  _craftNoteTexts:
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8801742841872384
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8801743412297728
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8801743412297729
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8801743412297730
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  - m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 8801743412297731
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
+  _craftNoteDelay: 4
   _cratePacked:
     m_TableReference:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
@@ -7729,14 +7771,6 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
-      m_KeyId: 8789965320126489
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
       m_KeyId: 8789965320126495
       m_Key: 
     m_FallbackState: 0
@@ -7955,14 +7989,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
       m_KeyId: 8789965320126483
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
-      m_KeyId: 8789965320126490
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -8195,14 +8221,6 @@ MonoBehaviour:
   - m_TableReference:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
-      m_KeyId: 8789965320126491
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
       m_KeyId: 8789965320126497
       m_Key: 
     m_FallbackState: 0
@@ -8421,14 +8439,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
       m_KeyId: 8789965320126485
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
-      m_KeyId: 8789965320126492
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0
@@ -8710,22 +8720,6 @@ MonoBehaviour:
       m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
     m_TableEntryReference:
       m_KeyId: 8789965320126488
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
-      m_KeyId: 8789965320126493
-      m_Key: 
-    m_FallbackState: 0
-    m_WaitForCompletion: 0
-    m_LocalVariables: []
-  - m_TableReference:
-      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
-    m_TableEntryReference:
-      m_KeyId: 8789965320126494
       m_Key: 
     m_FallbackState: 0
     m_WaitForCompletion: 0

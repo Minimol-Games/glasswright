@@ -93,7 +93,7 @@ namespace Glasswright.App.House
             _optionsView.Refresh(OptionsContent());
         }
 
-        // HTML: na casa volta à pausa (NV.resume); na bancada, à mesa, com as opções novas. A camada sai no quadro seguinte,
+        // HTML: volta à casa, sem a pausa (NV.resume), ou à mesa, com as opções novas. A camada sai no quadro seguinte,
         // para a tecla que fechou a tela não chegar à casa.
         private async void LeaveOptions()
         {
@@ -118,7 +118,6 @@ namespace Glasswright.App.House
             }
             _optionsLayer?.Dispose();
             _optionsLayer = null;
-            if (!BenchOpen) OpenPause();
         }
 
         // Cartas, mapa e calendário são desenhados na língua em que a casa abriu: ela recarrega com a mesma partida (HTML:

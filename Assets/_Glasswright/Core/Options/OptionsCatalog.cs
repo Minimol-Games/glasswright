@@ -22,7 +22,6 @@ namespace Glasswright.Core.Options
             Step("oficio.limpeza", "completa", "pular"),
             Step("oficio.solda", "gesto", "automatica"),
             Step("oficio.polimento", "gesto", "rapido", "pular"),
-            Step("oficio.cavalete", "completa", "automatica"),
             Step("oficio.instalacao", "completa", "pular"),
             Step("oficio.massa", "completa", "automatica"),
             new OptionEntry(OptionTab.Craft, OptionGroup.CraftOthers, "oficio.separacao", null, "automatica", "manual"),

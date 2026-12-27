@@ -7787,30 +7787,6 @@ MonoBehaviour:
     m_Key: options.oficio.polimento.pular
     m_Metadata:
       m_Items: []
-  - m_Id: 8789965320126489
-    m_Key: options.oficio.cavalete.name
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126490
-    m_Key: options.oficio.cavalete.desc
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126491
-    m_Key: options.oficio.cavalete.help
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126492
-    m_Key: options.oficio.cavalete.default
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126493
-    m_Key: options.oficio.cavalete.completa
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126494
-    m_Key: options.oficio.cavalete.automatica
-    m_Metadata:
-      m_Items: []
   - m_Id: 8789965320126495
     m_Key: options.oficio.instalacao.name
     m_Metadata:
@@ -8437,6 +8413,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8789965320126651
     m_Key: pause.options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801742841872384
+    m_Key: craftnote.visit
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297728
+    m_Key: craftnote.measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297729
+    m_Key: craftnote.install
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297730
+    m_Key: craftnote.options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297731
+    m_Key: craftnote.close
     m_Metadata:
       m_Items: []
   m_Metadata:

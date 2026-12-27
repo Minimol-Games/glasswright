@@ -284,9 +284,8 @@ namespace Glasswright.App.House
         // HTML: "Guardar a ficha" → St.go("frente", { from: "porta" }).
         private void KeepMeasures()
         {
-            // O bilhete da Ada sobre "A casa faz" (B16) abre as Opções (E11), que ainda não existem: fica para depois.
             if (!Measuring.Finish(out var craftNote)) return;
-            if (craftNote) CraftFlow.NoteDeferred(State, CraftStage.Measure);
+            if (craftNote) LeaveCraftNote(CraftStage.Measure);
             CloseMeasureCaption();
             MeasureView.Hide();
             Navigation.Enter(RoomIds.Shop);

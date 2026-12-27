@@ -369,7 +369,7 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.State.StageRepeats[CraftStage.Install.ToString()] = 1;
             CloseLine();
             yield return WaitForStep(InstallStep.Revealed);
-            Assert.IsFalse(_boot.State.CraftNoteShown, "sem as Opções (E11) o bilhete não se perde");
+            Assert.IsFalse(_boot.State.CraftNoteShown, "com a tela da instalação aberta o bilhete não se perde");
         }
 
         [UnityTest]
