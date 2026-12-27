@@ -27,7 +27,7 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | A09 | Cursor | Falta | A mão da Ada: o cursor é o do sistema, com as opções grande e enorme |
 | A10 | Movimento reduzido | Afinada | A preferência do sistema operacional não é lida |
 | A11 | Save | Diferente | Save completo pelo Platform Toolkit (decisão 4). O menu inicial e os 3 espaços esperam decisão; quando o save falha, só o console avisa |
-| A12 | Auto-reparo | Falta | O reparo roda ao carregar e pela pausa ("Algo travou?"), mas não pelo vigia de 3 s; falta também o `vidCheckStuck`, que libera a galeria a quem fica sem vidro e sem xelins |
+| A12 | Auto-reparo | Afinada | O vigia de 3 s e a saída de quem fica sem vidro e sem xelins estão na casa; o Sr. Tobin só aparece na loja e no pátio, nos outros lugares a fala dele vem na legenda |
 | A13 | Trava de cena | Igual | |
 
 ## B · Campanha e economia
@@ -62,7 +62,7 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | C03 | Pátio | Falta | As etiquetas de papel coladas no muro (a legenda existe) |
 | C04 | Hora do dia | Afinada | Troca por corte |
 | C05 | Luz do vitral | Falta | A poeira em suspensão; a luz foi afinada a olho |
-| C06 | Lençóis | Falta | O bilhete da Ada no dia 2; o lençol some por corte |
+| C06 | Lençóis | Afinada | O lençol some por corte |
 | C07 | Cômodo do cliente | Afinada | |
 | C08 | Visita | Afinada | |
 | C09 | Medição | Afinada | |
@@ -124,10 +124,9 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 ## O que falta, por ordem
 
-1. **A12**: o vigia de 3 s e o `vidCheckStuck`. São as redes que evitam o jogador preso.
-2. **C06, C01**: o bilhete dos lençóis e o momento da loja.
-3. **C03, C12**: as etiquetas do muro; a ação e o selo na etiqueta do alfinete.
-4. **A09, A08**: a mão da Ada e os glifos por controle.
-5. **E05, E08**: as demonstrações animadas.
-6. **C12, C05**: o mapa vivo e a poeira.
-7. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. **C01**: o momento da loja.
+2. **C03, C12**: as etiquetas do muro; a ação e o selo na etiqueta do alfinete.
+3. **A09, A08**: a mão da Ada e os glifos por controle.
+4. **E05, E08**: as demonstrações animadas.
+5. **C12, C05**: o mapa vivo e a poeira.
+6. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
