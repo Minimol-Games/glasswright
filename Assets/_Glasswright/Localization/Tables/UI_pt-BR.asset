@@ -9047,6 +9047,30 @@ MonoBehaviour:
     m_Localized: "Amanh\xE3 a cidade inteira vai saber: isso sai na <b>Gazeta de Merrowby</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 9057483033051136
+    m_Localized: "A estante est\xE1 vazia e o bolso, leve? Eu j\xE1 passei por isso, e mais de uma vez. Abra a pasta da galeria e refa\xE7a um desenho. O resto vem."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328512
+    m_Localized: "<i>Bilhete do Sr. Hale:</i> \u201CDeixei no seu p\xE1tio o vidro que faltava. Fica fiado, e voc\xEA me paga quando puder.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328513
+    m_Localized: "Olhe, a Sra. Pembroke mandou isto de Bath por mim. Ela disse que era pra entregar na sua m\xE3o, e hoje ainda."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328514
+    m_Localized: "Dia livre: nenhuma encomenda hoje. Fa\xE7a um vitral para a galeria, ou <b>vire a folha no calend\xE1rio</b> para chamar o pr\xF3ximo dia."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328515
+    m_Localized: "Nada pendente. O <b>calend\xE1rio</b> vira a folha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328516
+    m_Localized: "<i>Bilhete da Ada, preso no len\xE7ol:</i> \u201CTire todos os len\xE7\xF3is antes de qualquer coisa, por favor. O gramofone n\xE3o gosta de ficar no escuro, e eu tamb\xE9m nunca gostei.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

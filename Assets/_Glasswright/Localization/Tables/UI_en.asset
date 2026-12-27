@@ -9057,6 +9057,30 @@ MonoBehaviour:
     m_Localized: "Tomorrow the whole town will know: it\u2019s going in the <b>Merrowby Gazette</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 9057483033051136
+    m_Localized: "Empty rack and a light purse? I\u2019ve been there, more than once. Open the gallery portfolio and make a design again. The rest will come."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328512
+    m_Localized: "<i>A note from Mr Hale:</i> \u201CI left the missing glass in your yard. It\u2019s on account, pay me when you can.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328513
+    m_Localized: Look, Mrs Pembroke sent this from Bath through me. She said to put it in your hand, and today too.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328514
+    m_Localized: 'Free day: no commission today. Make a window for the gallery, or <b>turn the calendar page</b> to bring on the next day.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328515
+    m_Localized: Nothing pending. The <b>calendar</b> turns the page.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328516
+    m_Localized: "<i>A note from Ada, pinned to the sheet:</i> \u201CTake off all the sheets before anything else, please. The gramophone doesn\u2019t like being in the dark, and neither did I.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

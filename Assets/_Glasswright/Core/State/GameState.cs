@@ -307,6 +307,9 @@ namespace Glasswright.Core.State
         /// <summary>O bilhete da Ada sobre "A casa faz" já foi mostrado (flags.gwT7.bilheteOficio10).</summary>
         public bool CraftNoteShown { get; set; }
 
+        /// <summary>O bilhete da Ada preso no lençol, na manhã do dia 2, já apareceu (flags.gwT7.bilheteLencois).</summary>
+        public bool SheetsNoteShown { get; set; }
+
         /// <summary>A sugestão da 1ª manhã livre já apareceu (de.ocioPrim).</summary>
         public bool IdleFirstShown { get; set; }
 

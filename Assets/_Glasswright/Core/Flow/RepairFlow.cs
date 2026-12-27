@@ -37,7 +37,7 @@ namespace Glasswright.Core.Flow
                 }
             }
             if (GuidanceRules.Exits(s, c).Count == 0 && !s.GalleryUnlocked && GuidanceRules.BuiltDesigns(s, c).Count > 0)
-                s.GalleryUnlocked = true; // NV.galLiberar(porSeguranca)
+                result.PembrokeLetter = GlassSafety.UnlockGallery(s); // NV.galLiberar(porSeguranca)
 
             // ---------- a casa (NV.arruma) ----------
             GlassFlow.Init(s, c);

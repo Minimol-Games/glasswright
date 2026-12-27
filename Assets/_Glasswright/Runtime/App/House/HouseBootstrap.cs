@@ -778,9 +778,10 @@ namespace Glasswright.App.House
                     break;
                 case PauseChoice.Tidy:
                     // HTML: NV.arruma("pausa") e a legenda a1ed607e.
-                    RepairFlow.Repair(State, _content);
+                    var repair = RepairFlow.Repair(State, _content);
                     Reading.Open(new ReadingText { Kind = ReadingKind.Caption, Modal = false, Body = _pauseTidied },
                         Time.realtimeSinceStartupAsDouble);
+                    ShowRepair(repair);
                     break;
             }
         }
@@ -830,6 +831,7 @@ namespace Glasswright.App.House
             TickSpring();
             UpdateGramophone();
             WatchEnding();
+            UpdateWatches();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
@@ -1055,6 +1057,8 @@ namespace Glasswright.App.House
                 : KeptMessageText(MailSession.LastMessage, MailSession.LastOrderId);
             if (!string.IsNullOrEmpty(text)) ShowPlain(text);
             if (MailSession.AdaGlassNoteDelay > 0) _ = AdaGlassNoteLater((float)MailSession.AdaGlassNoteDelay);
+            if (MailSession.LastMessage is MailKeptMessage.OrderGuarded or MailKeptMessage.OrderGuardedShortOfGlass)
+                _ = HelpWithoutGlassLater(MailSession.LastOrderId);
         }
 
         /// <summary>
@@ -1478,6 +1482,7 @@ namespace Glasswright.App.House
             _house.SetHour(State.Hour);
             Navigation.Enter(RoomIds.Shop);
             _ = MorningLater();
+            _ = SheetsNoteLater();
         }
 
         // HTML: Bt(0.6, …): a charrete no pátio ou a legenda da manhã.
@@ -1496,11 +1501,11 @@ namespace Glasswright.App.House
             await AnswerTheDoor();
         }
 
-        private void ShowMorningCaption()
+        internal void ShowMorningCaption()
         {
             if (Owner.Top != null) return;
             if (DayCard.CartInTheYard(State)) ShowPlain(Text(_morningGlass));
-            else
+            else if (!HelpWithoutGlass())
             {
                 var i = (int)DayCard.Morning(State, _content);
                 if (i < _morningCaptions.Length) ShowPlain(Text(_morningCaptions[i]));
