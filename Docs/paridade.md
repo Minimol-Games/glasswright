@@ -57,9 +57,9 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
-| C01 | Loja | Falta | O momento em que a loja da Glass Co. abre (`lojaMomento`); o resto usa os modelos Kenney (decisão 1) |
+| C01 | Loja | Afinada | Modelos Kenney (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
 | C02 | Oficina | Afinada | Kenney; sem o vapor e o brilho do fogão |
-| C03 | Pátio | Falta | As etiquetas de papel coladas no muro (a legenda existe) |
+| C03 | Pátio | Afinada | Modelos Kenney (decisão 1); a charrete troca de lugar por corte |
 | C04 | Hora do dia | Afinada | Troca por corte |
 | C05 | Luz do vitral | Falta | A poeira em suspensão; a luz foi afinada a olho |
 | C06 | Lençóis | Afinada | O lençol some por corte |
@@ -68,7 +68,7 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | C09 | Medição | Afinada | |
 | C10 | Instalação | Afinada | O gesto de puxar o pano não entra: na v10.3 ele cai sozinho |
 | C11 | Correspondência | Afinada | |
-| C12 | Mapa | Falta | O mapa vivo (nuvens, maré, barco, gaivotas, trem, pessoas), a ação e o selo na etiqueta do alfinete; a rota com a carroça é por corte |
+| C12 | Mapa | Falta | O mapa vivo (nuvens, maré, barco, gaivotas, trem, pessoas); a rota com a carroça é por corte |
 | C13 | Mesa de montagem | Afinada | A bancada abre por corte |
 | C14 | Descarga do vidro | Afinada | Sem os maços correndo |
 | C15 | Caixote | Diferente | A casa embala tudo; os gestos ficam para depois do porte, por decisão do time |
@@ -124,9 +124,7 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 ## O que falta, por ordem
 
-1. **C01**: o momento da loja.
-2. **C03, C12**: as etiquetas do muro; a ação e o selo na etiqueta do alfinete.
-3. **A09, A08**: a mão da Ada e os glifos por controle.
-4. **E05, E08**: as demonstrações animadas.
-5. **C12, C05**: o mapa vivo e a poeira.
-6. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. **A09, A08**: a mão da Ada e os glifos por controle.
+2. **E05, E08**: as demonstrações animadas.
+3. **C12, C05**: o mapa vivo e a poeira.
+4. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
