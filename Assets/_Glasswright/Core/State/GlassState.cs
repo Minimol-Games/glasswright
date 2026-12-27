@@ -21,6 +21,12 @@ namespace Glasswright.Core.State
         /// <summary>Encomenda aceita sem vidro, esperando a compra (semV).</summary>
         public string AcceptedWithoutGlass { get; set; }
 
+        /// <summary>O vidro chegou e o Sr. Tobin ainda não avisou à porta (fala).</summary>
+        public bool TobinHasNews { get; set; }
+
+        /// <summary>Quantas vezes o Sr. Tobin já avisou à porta; reveza as falas dele (nt).</summary>
+        public int TobinVisits { get; set; }
+
         /// <summary>Vidro recém-descarregado, ainda não visto na estante (novo).</summary>
         public bool JustArrived { get; set; }
 

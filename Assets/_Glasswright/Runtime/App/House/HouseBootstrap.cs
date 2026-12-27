@@ -817,6 +817,8 @@ namespace Glasswright.App.House
             SyncControls();
             SyncStatus();
             SyncNail();
+            SyncTobin();
+            WatchFirstPostman();
             UpdateMeasure();
             UpdateInstall();
             TickSpring();
@@ -1440,8 +1442,8 @@ namespace Glasswright.App.House
 
         /// <summary>
         /// Vira a folha: o dia novo (DayFlow), o cartão do dia com o que a manhã trouxe e, ao continuar, a loja de manhã
-        /// com a legenda da manhã. HTML: NV.virarDia("folha"). O Sr. Tobin à porta (NV.vidTobin), a batida do carteiro
-        /// e o momento da loja ainda não existem no porte.
+        /// com quem bate à porta e a legenda da manhã. HTML: NV.virarDia("folha"). O momento da loja ainda não existe
+        /// no porte.
         /// </summary>
         internal void TurnDay()
         {
@@ -1477,8 +1479,9 @@ namespace Glasswright.App.House
             {
                 return;
             }
-            // A manhã do jornal é só do jornal: a legenda espera o recorte (HTML: GW94.gzSolta).
-            ShowGazette(ShowMorningCaption);
+            // Quem bate à porta fala primeiro. A manhã do jornal é só do jornal: a legenda espera o recorte (HTML:
+            // GW94.gzSolta).
+            await AnswerTheDoor();
         }
 
         private void ShowMorningCaption()
@@ -2038,8 +2041,10 @@ namespace Glasswright.App.House
             {
                 var id = _house.Current.StationId(h);
                 if (id == CartStation)
-                    ShowPlain(CartCaptionText() + (State.ActiveBoard?.Stage == BoardStage.Crate
-                        ? "<br>" + GalleryCrate(GalleryCrateText.CartHasGlass) : ""));
+                {
+                    if (DayCard.CartInTheYard(State)) TobinAtTheCart(h, ShowCartCaption);
+                    else ShowCartCaption();
+                }
                 else if (id == MareStation) ShowPlain(_mareCaption.GetLocalizedString());
                 else if (id == DispatchWallStation) ShowPlain(DispatchWallCaptionText());
             }
@@ -2060,6 +2065,9 @@ namespace Glasswright.App.House
                 else if (h.GetComponent<PhotoView>() is { } photo) ShowPlain(PhotoCaptionText(photo));
             }
         }
+
+        private void ShowCartCaption() => ShowPlain(CartCaptionText() + (State.ActiveBoard?.Stage == BoardStage.Crate
+            ? "<br>" + GalleryCrate(GalleryCrateText.CartHasGlass) : ""));
 
         /// <summary>
         /// A ação da estação vista de perto (HTML: act). Chacoalhar a lata repete o saldo; o carinho no gato é Juice e

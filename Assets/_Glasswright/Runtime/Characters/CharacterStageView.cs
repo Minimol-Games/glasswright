@@ -59,6 +59,7 @@ namespace Glasswright.Characters
         private LocalizedString _speech;
         private LocalizedString _shownName;
         private SpeechTypewriter _typewriter;
+        private float _height;
 
         /// <summary>Quem está em cena, ou null.</summary>
         public CharacterId? Current => _art?.Id;
@@ -120,7 +121,8 @@ namespace Glasswright.Characters
         /// Põe um personagem em cena, com o pé em <paramref name="foot"/>; o mesmo que já está só troca de rosto. Entra
         /// por corte (HTML: Oe.portrait → GWFIG.mostra).
         /// </summary>
-        public void Show(CharacterId id, CharacterExpression expression, Transform foot)
+        /// <param name="height">A altura em metros naquele lugar, se não for a do personagem (HTML: fn.h).</param>
+        public void Show(CharacterId id, CharacterExpression expression, Transform foot, float? height = null)
         {
             var art = Array.Find(_characters, c => c.Id == id) ?? throw new ArgumentException("Personagem sem desenho: " + id);
             Expression = expression;
@@ -135,6 +137,7 @@ namespace Glasswright.Characters
                 Listen(ref _shownName, art.Name, OnName);
             }
             _foot = foot;
+            _height = height ?? art.Height;
             Refresh();
         }
 
@@ -195,7 +198,7 @@ namespace Glasswright.Characters
             if (!visible) return;
 
             Animate(now);
-            var placement = new FigurePlacement(OnPanel(panel, _foot.position), OnPanel(panel, _foot.position + Vector3.up * _art.Height));
+            var placement = new FigurePlacement(OnPanel(panel, _foot.position), OnPanel(panel, _foot.position + Vector3.up * _height));
             _figure.style.width = (float)placement.Size.x;
             _figure.style.height = (float)placement.Size.y;
             _figure.style.translate = At(placement.Position);

@@ -424,6 +424,7 @@ Transform:
   - {fileID: 7808485288115963139}
   - {fileID: 3566864260991803358}
   - {fileID: 3168398424008892679}
+  - {fileID: 3914426627934396398}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &2140673371325115181
@@ -474,6 +475,7 @@ MonoBehaviour:
   - vitr
   - gato
   _markHeights: []
+  _visitorSpot: {fileID: 3914426627934396398}
   _lighting: {fileID: 5302404059789311253}
 --- !u!114 &5302404059789311253
 MonoBehaviour:
@@ -887,6 +889,37 @@ Light:
   m_LightUnit: 1
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
+--- !u!1 &7874549589339033218
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3914426627934396398}
+  m_Layer: 0
+  m_Name: VisitorSpot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3914426627934396398
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7874549589339033218}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.6, y: 0, z: 4.2}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4602169849631487769}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8051186429509207315
 GameObject:
   m_ObjectHideFlags: 0

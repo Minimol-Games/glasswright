@@ -8487,6 +8487,30 @@ MonoBehaviour:
     m_Localized: "Sr. Pell \xB7 carteiro"
     m_Metadata:
       m_Items: []
+  - m_Id: 8826109990699008
+    m_Localized: "Bom dia! Trouxe o seu vidro. Subi a ladeira no passo da \xE9gua, e n\xE3o trincou nem uma folha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507904
+    m_Localized: "Isto aqui veio da Glass Co. O Hale n\xE3o economizou na palha, pode conferir \xE0 vontade."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507905
+    m_Localized: "Que manh\xE3 boa pra carregar vidro! Vou deixar tudo aqui no p\xE1tio, na sombra."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8826110720507906
+    m_Localized: "Toc, toc! Bom dia, \xE9 o Pell, do correio! S\xE3o nove em ponto, e hoje tem carta pra oficina."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828920660918272
+    m_Localized: "Bom dia! A senhora \xE9 a nova vitralista? A Ada me avisou que vinha gente nova. Eu sou o Pell, do correio, muito prazer! J\xE1 tem carta pra oficina, veja s\xF3. E amanh\xE3, \xE0s nove em ponto, eu passo de novo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8828921512361984
+    m_Localized: "Carta nova na <b>correspond\xEAncia</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

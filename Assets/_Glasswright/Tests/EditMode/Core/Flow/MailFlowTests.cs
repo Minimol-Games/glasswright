@@ -30,6 +30,12 @@ namespace Glasswright.Core.Tests.Flow
             MailFlow.ReadNext(s, C);
             Assert.AreEqual(1, s.Ftue);
             CollectionAssert.Contains(s.Notes, "carta");
+            Assert.AreEqual(0, s.Mail.Count, "a carta da Lucy só vem com o Sr. Pell");
+            Assert.IsTrue(MailFlow.FirstPostmanDue(s));
+            Assert.IsTrue(MailFlow.FirstPostman(s, C));
+            Assert.AreEqual(2, s.Ftue);
+            Assert.IsFalse(s.MailDone);
+            Assert.IsFalse(MailFlow.FirstPostman(s, C), "ele só se apresenta uma vez");
             Assert.AreEqual(1, s.Mail.Count);
             Assert.AreEqual(MailKind.Order, s.Mail[0].Kind);
             Assert.AreEqual("E01", s.Mail[0].OrderId);
