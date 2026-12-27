@@ -1,0 +1,40 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Characters/CharacterStage.uss" />
+    <ui:VisualElement name="stage" class="gw-stage" picking-mode="Ignore">
+        <ui:VisualElement name="figure" class="gw-figure gw-oculto" picking-mode="Ignore">
+            <ui:VisualElement class="gw-figure__layer gw-figure__shadow" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-figure__layer gw-figure__outline gw-figure__outline--right" picking-mode="Ignore">
+                <ui:VisualElement class="gw-figure__layer gw-figure__body" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-figure__layer gw-figure__outline gw-figure__outline--left" picking-mode="Ignore">
+                <ui:VisualElement class="gw-figure__layer gw-figure__body" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-figure__layer gw-figure__outline gw-figure__outline--down" picking-mode="Ignore">
+                <ui:VisualElement class="gw-figure__layer gw-figure__body" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-figure__layer gw-figure__outline gw-figure__outline--up" picking-mode="Ignore">
+                <ui:VisualElement class="gw-figure__layer gw-figure__body" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-figure__layer gw-figure__drawing" picking-mode="Ignore">
+                <ui:VisualElement class="gw-figure__layer gw-figure__body" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="balloon" class="gw-balloon gw-balloon--above gw-oculto" picking-mode="Ignore">
+            <ui:VisualElement name="balloon-tail" class="gw-balloon__tail" picking-mode="Ignore" />
+            <ui:Label name="balloon-name" class="gw-balloon__name" picking-mode="Ignore" />
+            <ui:Label name="balloon-text" class="gw-balloon__text" picking-mode="Ignore" />
+            <ui:Label name="balloon-hint" class="gw-balloon__hint" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

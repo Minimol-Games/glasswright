@@ -1,0 +1,154 @@
+/* F01–F03 · a figura de papel no cenário e o balão dela. HTML: GWFIG (#gwFigs, .gwFig, .gwBal). */
+
+.gw-stage {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+}
+
+.gw-oculto {
+    display: none;
+}
+
+.gw-figure {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+.gw-figure__layer {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Os desenhos têm 480 de largura: 40 a mais de cada lado dos 400 da figura, para o braço do Davy. */
+.gw-figure__shadow,
+.gw-figure__body,
+.gw-figure__head,
+.gw-figure__front {
+    left: -10%;
+    width: 120%;
+}
+
+.gw-figure__shadow {
+    background-image: url("project://database/Assets/_Glasswright/Art/Vector/Characters/Figure_Shadow.svg");
+}
+
+.gw-figure__body {
+    transform-origin: 50% 97%;
+}
+
+/* O contorno de papel recortado (HTML: quatro drop-shadow de 2,5 px, #2B1C11). */
+.gw-figure__outline .gw-figure__body,
+.gw-figure__outline .gw-figure__head,
+.gw-figure__outline .gw-figure__front {
+    -unity-background-image-tint-color: #2B1C11;
+}
+
+.gw-figure__outline--right {
+    left: 2.5px;
+}
+
+.gw-figure__outline--left {
+    left: -2.5px;
+}
+
+.gw-figure__outline--down {
+    top: 2.5px;
+}
+
+.gw-figure__outline--up {
+    top: -2.5px;
+}
+
+/* O tom da hora (HTML: saturate(.85) sepia() brightness() hue-rotate()). */
+.gw-figure--manha .gw-figure__drawing {
+    filter: grayscale(0.15) sepia(0.08) hue-rotate(-4deg);
+}
+
+.gw-figure--tarde .gw-figure__drawing {
+    filter: grayscale(0.15) sepia(0.1);
+}
+
+.gw-figure--noite .gw-figure__drawing {
+    filter: grayscale(0.15) sepia(0.28) tint(#F2F2F2) hue-rotate(6deg);
+}
+
+.gw-balloon {
+    position: absolute;
+    left: 0;
+    top: 0;
+    min-width: 275px;
+    max-width: 550px;
+    padding: 12px 21px 11px 21px;
+    background-color: #FBF3DC;
+    border-color: #CDBB95;
+    border-width: 2px;
+    border-radius: 18px;
+}
+
+.gw-balloon__name {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #8A6A3A;
+    margin: 0 0 4px 0;
+    padding: 0;
+}
+
+.gw-balloon__text {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+    font-size: 28px;
+    color: #24221F;
+    white-space: normal;
+    margin: 0;
+    padding: 0;
+}
+
+.gw-balloon__hint {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font-style: bold;
+    font-size: 15px;
+    align-self: flex-end;
+    margin: 8px 0 0 0;
+    color: var(--gw-papel-claro);
+    background-color: rgba(43, 28, 17, 0.92);
+    border-color: rgba(226, 184, 102, 0.45);
+    border-width: 1px;
+    border-radius: 14px;
+    padding: 4px 14px;
+}
+
+.gw-balloon__tail {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background-color: #FBF3DC;
+    border-color: #CDBB95;
+    border-right-width: 2px;
+    border-bottom-width: 2px;
+}
+
+.gw-balloon--above .gw-balloon__tail {
+    bottom: -11px;
+    translate: -50% 0;
+    rotate: 45deg;
+}
+
+.gw-balloon--right .gw-balloon__tail {
+    left: -11px;
+    translate: 0 -50%;
+    rotate: 135deg;
+}
+
+.gw-balloon--left .gw-balloon__tail {
+    right: -11px;
+    translate: 0 -50%;
+    rotate: -45deg;
+}

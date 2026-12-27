@@ -1,5 +1,6 @@
 using System.Collections;
 using Glasswright.App.House;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
@@ -161,6 +162,38 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.VisitRoom.Story.Activate();
             yield return null;
             StringAssert.StartsWith("“Essa é a corda do sino", Caption, "HTML: H.storyLine (191bb66b)");
+        }
+
+        [UnityTest]
+        public IEnumerator Lucy_StandsInTheKitchen_AndTypesHerLineInTheBalloon()
+        {
+            yield return OpenLucysVisit();
+            var stage = _boot.Characters;
+            Assert.AreEqual(CharacterId.Lucy, stage.Current, "HTML: visOf().pt");
+            Assert.AreEqual(CharacterExpression.Worried, stage.Expression, "HTML: VIS.E01.ex.ante[0]");
+            yield return null;
+            yield return null;
+            Assert.IsTrue(stage.BalloonShown);
+            Assert.AreEqual("LUCY BUNTING · PADEIRA", stage.BalloonName, "8c085f36");
+            StringAssert.Contains("<alpha=#00>", stage.BalloonText, "ainda digita");
+            Assert.IsTrue(string.IsNullOrEmpty(_boot.Captions.CurrentText), "a fala sai no balão, não na legenda");
+            Assert.Less(stage.BalloonRect.yMax, stage.FigureRect.yMin + stage.FigureRect.height * 0.12f, "o balão em cima da cabeça");
+            var foot = _boot.VisitRoom.ClientSpot.position;
+            Assert.AreEqual(Camera.main.WorldToViewportPoint(foot).x, stage.FigureRect.center.x / 1920f, 0.01f, "o pé no lugar da H.fig");
+
+            _boot.Reading.Advance(_clock += 5);
+            yield return null;
+            Assert.AreEqual(Caption, stage.BalloonText, "o 1º clique completa a fala");
+            Next();
+            Next();
+            Assert.AreEqual(CharacterExpression.Smile, stage.Expression, "HTML: VIS.E01.ex.ante[2]");
+            Next();
+            yield return null;
+            Assert.IsFalse(stage.BalloonShown, "a conversa acabou");
+            Assert.AreEqual(CharacterId.Lucy, stage.Current, "ela continua na cozinha");
+            _boot.GoBack();
+            yield return null;
+            Assert.IsNull(stage.Current, "HTML: exit, Oe.portrait(null)");
         }
 
         // Sem recarregar a cena, para a opção de Ofício ficar.

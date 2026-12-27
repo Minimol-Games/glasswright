@@ -17,6 +17,9 @@ namespace Glasswright.Framework.Reading
         /// <summary>O texto, na língua atual; a apresentação acompanha a troca de língua.</summary>
         public LocalizedString Body { get; set; }
 
+        /// <summary>A fala sai no balão de um personagem, e não na legenda (F03).</summary>
+        public bool InBalloon { get; set; }
+
         /// <summary>Digitação em curso, se houver (a.cur).</summary>
         public ITypewriter Typewriter { get; set; }
 

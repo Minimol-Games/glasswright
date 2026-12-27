@@ -1,0 +1,192 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8602025886532921674
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2169417269775679054}
+  - component: {fileID: 3839214620736702080}
+  - component: {fileID: 120630606912962384}
+  m_Layer: 0
+  m_Name: Character_Stage
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2169417269775679054
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8602025886532921674}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3839214620736702080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8602025886532921674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 19102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
+  m_PanelSettings: {fileID: 11400000, guid: b92c801e438f0994f90fae66e053527b, type: 2}
+  m_ParentUI: {fileID: 0}
+  sourceAsset: {fileID: 9197481963319205126, guid: 5608e0182ed5f534aab535b84fdb8711, type: 3}
+  m_SortingOrder: -2
+  m_Position: 0
+  m_WorldSpaceSizeMode: 1
+  m_WorldSpaceWidth: 1920
+  m_WorldSpaceHeight: 1080
+  m_PivotReferenceSize: 0
+  m_Pivot: 0
+  m_WorldSpaceCollider: {fileID: 0}
+--- !u!114 &120630606912962384
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8602025886532921674}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8fdcd7c87547af479b1bae8009980d0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Characters::Glasswright.Characters.CharacterStageView
+  _document: {fileID: 3839214620736702080}
+  _camera: {fileID: 0}
+  _characters:
+  - _id: 0
+    _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8810741561720832
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _height: 1.6
+    _body: {fileID: 7388822144124034973, guid: 12e4d023fc792ce449ee92fa024a787c, type: 3}
+    _heads:
+    - {fileID: 7388822144124034973, guid: f47130e5c29db274a88333a2498023c1, type: 3}
+    - {fileID: 7388822144124034973, guid: d4c5bf49b7fa7c9419cb71ed3614faf3, type: 3}
+    - {fileID: 7388822144124034973, guid: 70642b165271e3145b6e82351884308f, type: 3}
+    - {fileID: 7388822144124034973, guid: 24872e4e6a9a76646a2259feaee9ea64, type: 3}
+    _closedHeads:
+    - {fileID: 7388822144124034973, guid: 2af7b45c28e77d04f8963cd9962df0a9, type: 3}
+    - {fileID: 0}
+    - {fileID: 7388822144124034973, guid: e73e208d3d2f75242b76525bbd356635, type: 3}
+    - {fileID: 7388822144124034973, guid: 4d3f4852cc91cf44e8c4b957714ed6d0, type: 3}
+    _front: {fileID: 0}
+  - _id: 1
+    _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8810742157312000
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _height: 1.62
+    _body: {fileID: 7388822144124034973, guid: 496d6f5a43976614894247b4328bd03a, type: 3}
+    _heads:
+    - {fileID: 7388822144124034973, guid: fe1ebb94460ab9347bfcf31d57b127c4, type: 3}
+    - {fileID: 7388822144124034973, guid: 4cf2c6a5fd3154545bfa968709c1135d, type: 3}
+    - {fileID: 7388822144124034973, guid: 87067b14ba7ddb44fa2e89a86451cea3, type: 3}
+    - {fileID: 7388822144124034973, guid: 05f6b7daeb030ae42801ac91b94efeca, type: 3}
+    _closedHeads:
+    - {fileID: 7388822144124034973, guid: dd4171e5dbcb77e468475f82a95e1f7a, type: 3}
+    - {fileID: 0}
+    - {fileID: 7388822144124034973, guid: daac7f9a09a9b6c448aeaee0808e8e9c, type: 3}
+    - {fileID: 7388822144124034973, guid: 15352b783c21b744b9a2ec9f431a4358, type: 3}
+    _front: {fileID: 7388822144124034973, guid: 6c551a06fce575042989aa92fe1cffa7, type: 3}
+  - _id: 2
+    _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8810742157312001
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _height: 1.58
+    _body: {fileID: 7388822144124034973, guid: 36e06fcc13061be4f8d776e7a6dc8c66, type: 3}
+    _heads:
+    - {fileID: 7388822144124034973, guid: 1d2a5b96518aca34baad938f2a2fc872, type: 3}
+    - {fileID: 7388822144124034973, guid: 7e4f9e9571fceaf429672e9f606de434, type: 3}
+    - {fileID: 7388822144124034973, guid: 9d026171e5432844393e9176c7e73334, type: 3}
+    - {fileID: 7388822144124034973, guid: e1ab6ddd21536db44b7622014479f07a, type: 3}
+    _closedHeads:
+    - {fileID: 7388822144124034973, guid: da41d2a5ca90c7b48b0db20aa814fa69, type: 3}
+    - {fileID: 0}
+    - {fileID: 7388822144124034973, guid: f101dae5c68a66943a7bccba39ac3416, type: 3}
+    - {fileID: 7388822144124034973, guid: 6c20b8cb8ef9f85429ee403f9b7a9680, type: 3}
+    _front: {fileID: 0}
+  - _id: 3
+    _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8810742157312002
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _height: 1.74
+    _body: {fileID: 7388822144124034973, guid: c5bde3bd5bfe4774286ca58d29fa041a, type: 3}
+    _heads:
+    - {fileID: 7388822144124034973, guid: 9c44125460786474a925d149e20ea837, type: 3}
+    - {fileID: 7388822144124034973, guid: 07f11579ada2daa4488b774089713ebd, type: 3}
+    - {fileID: 7388822144124034973, guid: d949986d5c9cef141899e965d63d7f9a, type: 3}
+    - {fileID: 7388822144124034973, guid: 0944f74a1585b06499fc5972520569bd, type: 3}
+    _closedHeads:
+    - {fileID: 7388822144124034973, guid: c8ce6b4e8c994de4ea94ecf75e0e618f, type: 3}
+    - {fileID: 0}
+    - {fileID: 7388822144124034973, guid: 67ba8895073e48d4d9a4c5bdd369381a, type: 3}
+    - {fileID: 7388822144124034973, guid: 2c3371eb3f5854540a34026f41a179f3, type: 3}
+    _front: {fileID: 0}
+  - _id: 4
+    _name:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 8810742157312003
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    _height: 1.7
+    _body: {fileID: 7388822144124034973, guid: 8b2f9022529a2f841b7a0e87845cc5e7, type: 3}
+    _heads:
+    - {fileID: 7388822144124034973, guid: 827185428db25c34ca247734377caa9b, type: 3}
+    - {fileID: 7388822144124034973, guid: 478d4da2232cf404883444179f16a86e, type: 3}
+    - {fileID: 7388822144124034973, guid: b11888876634b9b4ea6d6ccf0ce7ed4b, type: 3}
+    - {fileID: 7388822144124034973, guid: afa49ffa9f007ff43a77805e2d07b684, type: 3}
+    _closedHeads:
+    - {fileID: 7388822144124034973, guid: bcd8887ef635f0a49a180155c355bb2d, type: 3}
+    - {fileID: 0}
+    - {fileID: 7388822144124034973, guid: 2f6d98a255d2f6541b23798f4ea75b4b, type: 3}
+    - {fileID: 7388822144124034973, guid: 8ac041e6d41e23c40bbd77701b19acee, type: 3}
+    _front: {fileID: 0}
+  _reducedMotion: 0
+  references:
+    version: 2
+    RefIds: []

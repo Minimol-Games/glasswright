@@ -148,15 +148,18 @@ namespace Glasswright.UI.Hud
             if (CurrentSeal != null && Time.realtimeSinceStartupAsDouble >= _sealUntil) HideSeal();
             if (_reading == null) return;
             if (_reading.Active != _shown) Show(_reading.Active);
-            if (_shown == null) return;
-            var hint = _hints[(int)_reading.Hint];
-            _hint.text = (hint ?? "") + HintSymbol;
+            if (_shown == null || _shown.InBalloon) return;
+            _hint.text = (HintText ?? "") + HintSymbol;
             _hint.style.display = _reading.HintVisible ? DisplayStyle.Flex : DisplayStyle.None;
         }
+
+        /// <summary>A dica do texto aberto, pelo último dispositivo; o balão do personagem usa a mesma.</summary>
+        public string HintText => _reading != null ? _hints[(int)_reading.Hint] : null;
 
         private void Show(ReadingText text)
         {
             _shown = text;
+            if (text != null && text.InBalloon) text = null; // o balão do personagem mostra a fala
             SetBody(text?.Body);
             if (text == null) _text.text = "";
             _box.style.display = text == null ? DisplayStyle.None : DisplayStyle.Flex;

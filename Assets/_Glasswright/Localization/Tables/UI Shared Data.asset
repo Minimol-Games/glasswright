@@ -8435,6 +8435,26 @@ MonoBehaviour:
     m_Key: craftnote.close
     m_Metadata:
       m_Items: []
+  - m_Id: 8810741561720832
+    m_Key: character.lucy
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312000
+    m_Key: character.ellery
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312001
+    m_Key: character.irene
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312002
+    m_Key: character.tobin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312003
+    m_Key: character.pell
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

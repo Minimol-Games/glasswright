@@ -52,6 +52,7 @@ node extract-bench-presets.mjs   # jeito de jogar e nível da mesa: opções gov
 node extract-options.mjs         # tela de Opções (T10) nas três línguas: abas, grupos, nomes, valores e ajudas → Data/Html/common/options-screen.json, Art/Vector/Paper/Options/Tab_*.svg
 node extract-glassco.mjs         # balcão da Glass Co.: visitas sorteadas, passo a passo (SCR.loja) → Tests/Golden/glassco.json
 node extract-tool-pictures.mjs   # figuras das cinco ferramentas da Glass Co. (GWL8 DEMOS), sem os rótulos → Art/Textures/Html/Tools/Tool_*.png
+node extract-characters.mjs      # personagens de corpo inteiro em camadas (GWFIG): corpo, rosto por expressão, olhos fechados → Art/Vector/Characters/Figure_*.svg
 node extract-achievements.mjs    # conquistas (Y0) em estados sorteados → Tests/Golden/achievements.json
 node capture-gallery.mjs  # galeria de prints da jogada completa → ../Ref/galeria/ (fora do repo, ~30 min)
 ```

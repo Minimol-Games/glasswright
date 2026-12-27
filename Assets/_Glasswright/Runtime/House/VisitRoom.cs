@@ -36,6 +36,9 @@ namespace Glasswright.House
         [Tooltip("O fogo do cômodo: forno, lareira ou velas (HTML: H.ovenL).")]
         [SerializeField] private Light _fire;
 
+        [Tooltip("Onde o cliente fica de pé (HTML: H.fig.position).")]
+        [SerializeField] private Transform _clientSpot;
+
         private float _fireIntensity = -1;
         private Vector3 _storyHome;
         private Quaternion _storyHomeRotation;
@@ -44,6 +47,7 @@ namespace Glasswright.House
         public string Id => _id;
         public float WorkLightIntensity => _workLightIntensity;
         public Vector2 WindowOrigin => _windowOrigin;
+        public Transform ClientSpot => _clientSpot;
         public Transform CameraAnchor => _cameraAnchor;
         public Hotspot Window => _window;
         public Hotspot Story => _story;

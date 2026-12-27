@@ -8467,6 +8467,26 @@ MonoBehaviour:
     m_Localized: Fechar
     m_Metadata:
       m_Items: []
+  - m_Id: 8810741561720832
+    m_Localized: "Lucy Bunting \xB7 padeira"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312000
+    m_Localized: "Fam\xEDlia Ellery"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312001
+    m_Localized: "Irene Pascoe \xB7 zeladora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312002
+    m_Localized: "Sr. Tobin \xB7 charreteiro"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8810742157312003
+    m_Localized: "Sr. Pell \xB7 carteiro"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
