@@ -13,6 +13,10 @@ o lugar certo (plano, convenções ou `desvios.md`).
 - 26/12/2026 · **Nome da empresa e do produto** (A11). O `ProjectSettings` ainda diz `DefaultCompany` e `Standalone`, e a pasta do
   save no PC usa os dois nomes. Trocar depois de distribuir um build faz os saves de quem testou sumirem. Quais nomes
   usar? Enquanto isso, nada foi mudado.
+- 26/12/2026 · **Botões da tela final** (B18). A tela do obrigado do HTML tem "Lista de desejos", que só mostra o aviso "no jogo
+  real, abre a página da Steam", e "Cinco perguntas", uma pesquisa cujas respostas ficam só no save. Opções: (a) a lista
+  de desejos abre a página da Steam, e falta o endereço dela; (b) também a pesquisa, e falta dizer para onde vão as
+  respostas; (c) nenhum dos dois. Enquanto isso, a tela tem só "Continuar no modo livre" e "Voltar à oficina".
 
 ## Decididas
 
