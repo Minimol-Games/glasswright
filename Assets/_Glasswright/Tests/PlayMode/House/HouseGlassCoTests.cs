@@ -122,6 +122,20 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Hale_Blinks_WhileHeWaits()
+        {
+            yield return EnterTheShop(900);
+            var open = Shop.HaleHead;
+            Assert.IsNotNull(open);
+            var until = Time.realtimeSinceStartupAsDouble + 5;
+            while (Shop.HaleHead == open && Time.realtimeSinceStartupAsDouble < until) yield return null;
+            StringAssert.EndsWith("_Blink", Shop.HaleHead.name, "HTML: GWRET.monta, de 1,5 a 4 s");
+            until = Time.realtimeSinceStartupAsDouble + 1;
+            while (Shop.HaleHead != open && Time.realtimeSinceStartupAsDouble < until) yield return null;
+            Assert.AreEqual(open, Shop.HaleHead, "e abre os olhos");
+        }
+
+        [UnityTest]
         public IEnumerator AddAndRing_PaysAndShowsTheReceipt_ThenGoesBackToTheMap()
         {
             yield return EnterTheShop(900);

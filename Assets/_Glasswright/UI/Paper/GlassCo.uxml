@@ -41,7 +41,10 @@
                 <ui:VisualElement name="loja-lista-linhas" />
                 <ui:Label name="loja-lista-pe" class="gw-loja__mao gw-loja__lista-pe" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:VisualElement name="loja-hale" class="gw-loja__hale" picking-mode="Ignore" />
+            <ui:VisualElement name="loja-hale" class="gw-loja__hale" picking-mode="Ignore">
+                <ui:VisualElement name="loja-hale-corpo" class="gw-loja__hale-camada gw-loja__hale-corpo" picking-mode="Ignore" />
+                <ui:VisualElement name="loja-hale-cabeca" class="gw-loja__hale-camada" picking-mode="Ignore" />
+            </ui:VisualElement>
             <ui:VisualElement name="loja-fala" class="gw-loja__fala">
                 <ui:Label name="loja-fala-texto" class="gw-loja__fala-texto" picking-mode="Ignore" />
                 <ui:Label name="loja-fala-quem" class="gw-loja__fala-quem" picking-mode="Ignore" />

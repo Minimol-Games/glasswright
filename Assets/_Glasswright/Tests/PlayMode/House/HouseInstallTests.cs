@@ -278,13 +278,23 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNull(_boot.Characters.Current, "a janela sozinha (HTML: Oe.portrait(null))");
             var at = Time.realtimeSinceStartupAsDouble;
             CharacterExpression? silent = null;
+            Color? light = null;
             while (_boot.Reading.Active == null && Time.realtimeSinceStartupAsDouble - at < 9)
             {
-                if (_boot.Characters.Current == CharacterId.Irene) silent = _boot.Characters.Expression;
+                if (_boot.Characters.Current == CharacterId.Irene)
+                {
+                    silent = _boot.Characters.Expression;
+                    light = _boot.Characters.FloorLight;
+                }
                 yield return null;
             }
             Assert.AreEqual(CharacterExpression.Surprised, silent, "volta calada e surpresa (HTML: GWBinst.retrato)");
             Assert.AreEqual(CharacterExpression.Smile, _boot.Characters.Expression, "e fala sorrindo");
+            Assert.IsNotNull(light, "a luz do vitral aos pés dela (HTML: GWRET.tinge)");
+            Assert.AreEqual(0x6c, light.Value.r * 255, 4, "HTML: GWBinst.cor() da E05 = #6c6c7c");
+            Assert.AreEqual(0x6c, light.Value.g * 255, 4);
+            Assert.AreEqual(0x7c, light.Value.b * 255, 4);
+            Assert.IsNotNull(_boot.Characters.FloorLight, "fica enquanto ela fala");
             Assert.AreEqual(7, Time.realtimeSinceStartupAsDouble - at, 0.4, "HTML: Bt(6, GWshowCard) e Bt(1, Oe.say)");
             StringAssert.StartsWith("“Você achou que o sino tocou sozinho?", Caption, "de2c813d");
         }

@@ -19,8 +19,7 @@ namespace Glasswright.Characters
         private const string HiddenClass = "gw-oculto";
         private const string HintSymbol = " ▾";
 
-        // HTML: animation gwRetRespF e gwRetResp2, 3,6 s; 0,7% de altura no corpo e 1,5 de 1000 na cabeça.
-        private const double BreathSeconds = 3.6;
+        // HTML: animation gwRetRespF e gwRetResp2; 0,7% de altura no corpo e 1,5 de 1000 na cabeça.
         private const float BreathStretch = 0.007f;
         private const float BreathLift = 0.15f;
 
@@ -47,6 +46,7 @@ namespace Glasswright.Characters
         private ReadingAdvance _reading;
         private Func<string> _hintText;
         private VisualElement _figure;
+        private VisualElement _light;
         private VisualElement _balloon;
         private VisualElement _tail;
         private Label _name;
@@ -85,6 +85,9 @@ namespace Glasswright.Characters
 
         internal VectorImage ShownHead => _shownHead;
 
+        /// <summary>A luz do vitral no chão, ou null (para os testes).</summary>
+        internal Color? FloorLight { get; private set; }
+
         /// <summary>O Davy está na ponta dos pés: é ele quem fala (para os testes).</summary>
         internal bool FrontRaised { get; private set; }
 
@@ -100,6 +103,7 @@ namespace Glasswright.Characters
             _blink ??= new BlinkClock(() => UnityEngine.Random.value);
             var root = _document.rootVisualElement;
             _figure = root.Q("figure");
+            _light = root.Q("figure-light");
             _balloon = root.Q("balloon");
             _tail = root.Q("balloon-tail");
             _name = root.Q<Label>("balloon-name");
@@ -154,6 +158,21 @@ namespace Glasswright.Characters
         }
 
         /// <summary>
+        /// A mancha de luz do vitral aos pés de quem está em cena, até ele sair; null apaga (HTML: GWRET.tinge, --tg).
+        /// </summary>
+        public void SetFloorLight(Color? light)
+        {
+            FloorLight = light;
+            if (_light == null) return;
+            _light.EnableInClassList(HiddenClass, light == null);
+            if (light is not { } c || c.maxColorComponent <= 0) return;
+            // No HTML a mancha só clareia o chão (mix-blend-mode: screen). Aqui o brilho da cor vai para a transparência, que
+            // dá o mesmo no canal mais forte e quase o mesmo nos outros.
+            var bright = c.maxColorComponent;
+            _light.style.unityBackgroundImageTintColor = new Color(c.r / bright, c.g / bright, c.b / bright, (float)WindowLight.Strength * bright);
+        }
+
+        /// <summary>
         /// Prepara o balão para uma fala e devolve a digitação dela, para o texto aberto no avanço de leitura. O balão
         /// aparece quando esse texto abre (HTML: Oe.say → GWFIG.balao e GWJUICE.digita).
         /// </summary>
@@ -174,6 +193,7 @@ namespace Glasswright.Characters
             _shownHead = null;
             _typewriter = null;
             FrontRaised = false;
+            SetFloorLight(null);
             Listen(ref _speech, null, OnSpeech);
             _figure?.AddToClassList(HiddenClass);
             _balloon?.AddToClassList(HiddenClass);
@@ -213,8 +233,7 @@ namespace Glasswright.Characters
                 _shownHead = head;
                 Paint(_heads, head);
             }
-            // HTML: ease-in-out do repouso ao meio do ciclo e de volta.
-            var breath = _reducedMotion ? 0 : (float)(0.5 - 0.5 * math.cos(2 * math.PI_DBL * (now - _enteredAt) / BreathSeconds));
+            var breath = _reducedMotion ? 0 : (float)BreathCycle.At(now - _enteredAt);
             var stretch = new Scale(new Vector3(1, 1 + BreathStretch * breath, 1));
             foreach (var b in _bodies) b.style.scale = stretch;
             var lift = new Translate(0, Length.Percent(-BreathLift * breath));

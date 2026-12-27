@@ -4,7 +4,8 @@ namespace Glasswright.Core.Characters
 {
     /// <summary>
     /// F01 · o piscar: 120 ms de olhos fechados a cada 3 a 6 s; uma vez em quatro vem uma segunda piscada, 160 ms depois,
-    /// de 110 ms. O primeiro piscar vem de 1,2 a 3,7 s depois de a figura entrar. HTML: GWRET.montaFull (blink).
+    /// de 110 ms. O primeiro piscar vem de 1,2 a 3,7 s depois de a figura entrar, ou de 1,5 a 4 s no retrato de busto.
+    /// HTML: GWRET.montaFull e GWRET.monta (blink).
     /// </summary>
     public sealed class BlinkClock
     {
@@ -12,6 +13,8 @@ namespace Glasswright.Core.Characters
         public const double SecondBlinkDelay = 0.16;
         public const double SecondClosedSeconds = 0.11;
         public const double SecondBlinkChance = 0.25;
+        public const double FirstBlinkFigure = 1.2;
+        public const double FirstBlinkBust = 1.5;
 
         private readonly Func<double> _random;
         private double _blinkAt;
@@ -22,10 +25,11 @@ namespace Glasswright.Core.Characters
         public BlinkClock(Func<double> random) => _random = random ?? throw new ArgumentNullException(nameof(random));
 
         /// <summary>A figura entrou agora.</summary>
-        public void Start(double now)
+        /// <param name="first">O mínimo até o primeiro piscar.</param>
+        public void Start(double now, double first = FirstBlinkFigure)
         {
             _blinkAt = double.NegativeInfinity;
-            _nextAt = now + 1.2 + _random() * 2.5;
+            _nextAt = now + first + _random() * 2.5;
         }
 
         /// <summary>Os olhos estão fechados neste instante. O tempo só anda para a frente.</summary>
