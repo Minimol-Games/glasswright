@@ -59,7 +59,7 @@ namespace Glasswright.Core.Flow
             if (b.Type == BeatType.End) return;
             if (index == 2)
             {
-                s.Mail.Add(MailItem.LetterFrom("pembroke"));
+                if (!GlassSafety.HasPembrokeLetter(s)) s.Mail.Add(MailItem.LetterFrom("pembroke"));
                 s.Mail.Add(MailItem.LetterFrom("lucy"));
                 s.GalleryUnlocked = true;
             }

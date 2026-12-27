@@ -9043,6 +9043,30 @@ MonoBehaviour:
     m_Localized: "Ma\xF1ana todo el pueblo lo sabr\xE1: sale en la <b>Gaceta de Merrowby</b>."
     m_Metadata:
       m_Items: []
+  - m_Id: 9057483033051136
+    m_Localized: "\xBFEl estante vac\xEDa y el bolsillo liviano? Yo pas\xE9 por eso, y m\xE1s de una vez. Abre la carpeta de la galer\xEDa y rehaz un dise\xF1o. Lo dem\xE1s llega."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328512
+    m_Localized: "<i>Nota del se\xF1or Hale:</i> \u201CDej\xE9 en su patio el vidrio que faltaba. Queda fiado, y me paga cuando pueda.\u201D"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328513
+    m_Localized: "Mira, la se\xF1ora Pembroke mand\xF3 esto desde Bath por m\xED. Dijo que te lo entregara en la mano, y hoy mismo."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328514
+    m_Localized: "D\xEDa libre: ning\xFAn encargo hoy. Haz un vitral para la galer\xEDa, o <b>pasa la hoja del calendario</b> para llamar al d\xEDa siguiente."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328515
+    m_Localized: Nada pendiente. El <b>calendario</b> pasa la hoja.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9057486363328516
+    m_Localized: "<i>Nota de Ada, prendida en la s\xE1bana:</i> \u201CQuita todas las s\xE1banas antes de nada, por favor. Al gram\xF3fono no le gusta quedarse a oscuras, y a m\xED tampoco me gust\xF3 nunca.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
