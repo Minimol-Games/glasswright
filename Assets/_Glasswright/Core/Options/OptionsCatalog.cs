@@ -42,6 +42,7 @@ namespace Glasswright.Core.Options
             Behavior("mesa.referencia", "mesa", "janela", "desligada"),
             Behavior("mesa.silhueta", "visivel", "escondido"),
             Behavior("mesa.encaixe", "tolerante", "normal", "exato"),
+            Behavior("mesa.brilho", "ligado", Off),
             Behavior("mesa.rotacao", "ligada", "desligada"),
             Behavior("mesa.viradas", "ligada", "desligada"),
             Aid("mesa.bandejas", null, "ligadas", "compradas", "desligadas"),

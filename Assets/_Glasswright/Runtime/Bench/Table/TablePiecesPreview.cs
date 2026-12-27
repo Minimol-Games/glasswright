@@ -104,6 +104,9 @@ namespace Glasswright.Bench.Table
         [Tooltip("Solda automática: a mesa fecha uma junta a cada ,5 s (HTML: oficio.solda \"automatica\").")]
         [SerializeField] private bool _automaticSolder;
 
+        [Tooltip("D04 · o lugar certo brilha quando a peça na mão chega perto (HTML: mesa.brilho).")]
+        [SerializeField] private bool _rightSpotGlow = true;
+
         [Tooltip("Tutorial da primeira solda: volta mais lenta e faixa larga até a primeira gota (HTML: !flags.gwSoldaTut).")]
         [SerializeField] private bool _solderTutorial;
 
@@ -592,6 +595,7 @@ namespace Glasswright.Bench.Table
             _automaticSolder = o.AutomaticSolder;
             _shortSolder = o.ShortSolder;
             _solderTutorial = o.SolderTutorial;
+            _rightSpotGlow = o.RightSpotGlow || o.FirstTableGlow && (_firstOrder || _toolTutorial);
             _polishMode = o.Polish;
             _houseCuts = o.HouseCuts;
             _clickGestures = o.ClickGestures;
@@ -1095,6 +1099,9 @@ namespace Glasswright.Bench.Table
                 }
             }
             AddLeadGrowth(m);
+            _rightSpot.Update(_table, _rightSpotGlow && _input != null && _input.Assembling, Time.unscaledTime,
+                _toolsReducedMotion);
+            AddRightSpot(m);
             AddSnapGlows(m);
             mats.ShowLocator(m, (float)(_rig != null ? _rig.PixelRatio : 1));
             if (_surface != null) _surface.Mats = mats.Layer;
@@ -1144,38 +1151,61 @@ namespace Glasswright.Bench.Table
             }
         }
 
-        // D04 · HTML: _desenharPisca (o clarão do contato, com o preenchimento) e _desenharFx do encaixe (o contorno que
-        // some), ambos d6 sobre o pathAlvo. Compostos com alfa comum na camada dos tapetes, como o localizador.
-        private void AddSnapGlows(LocatorMarks m)
+        /// <summary>O brilho do lugar certo (para os testes).</summary>
+        internal RightSpotGlow RightSpot => _rightSpot;
+
+        private readonly RightSpotGlow _rightSpot = new RightSpotGlow();
+
+        // D04 · HTML: _ftxAlvo, o preenchimento e o d6 sobre o pathAlvo.
+        private void AddRightSpot(LocatorMarks m)
         {
-            if (_table == null || _rig == null) return;
-            var cam = _rig.Model;
-            var z = (float)cam.Zoom;
+            if (_rightSpot.Piece == null || _rig == null) return;
+            var g = AddTargetGlow(m, _rightSpot.Piece);
+            g.Fill = Rgba(RightSpotGlow.FillRgb, _rightSpot.FillAlpha);
+            foreach (var layer in TableLocator.GlowLayers)
+                g.Layers.Add(((float)(RightSpotGlow.Width * layer.x * _rig.Model.Zoom),
+                    Rgba(RightSpotGlow.StrokeRgb, _rightSpot.StrokeAlpha * layer.y)));
+        }
+
+        // Um contorno novo com o alvo da peça.
+        private GlowOutline AddTargetGlow(LocatorMarks m, TablePiece piece)
+        {
             if (_targetPathsTable != _table)
             {
                 _targetPaths.Clear();
                 _targetPathsTable = _table;
             }
+            if (!_targetPaths.TryGetValue(piece, out var path))
+            {
+                var world = TableLocator.TargetPath(_table, piece);
+                _targetPaths[piece] = path = (world, world.Select(l => new Vector2[l.Length]).ToArray());
+            }
+            var cam = _rig.Model;
+            var g = m.AddGlow();
+            g.Closed = !piece.IsLead;
+            for (var i = 0; i < path.World.Length; i++)
+            {
+                var line = path.World[i];
+                var pts = path.Canvas[i];
+                for (var k = 0; k < line.Length; k++) pts[k] = CanvasPoint(line[k], cam);
+                g.Lines.Add(pts);
+            }
+            return g;
+        }
+
+        // D04 · HTML: _desenharPisca (o clarão do contato, com o preenchimento) e _desenharFx do encaixe (o contorno que
+        // some), ambos d6 sobre o pathAlvo. Compostos com alfa comum na camada dos tapetes, como o localizador.
+        private void AddSnapGlows(LocatorMarks m)
+        {
+            if (_table == null || _rig == null) return;
+            var z = (float)_rig.Model.Zoom;
             foreach (var e in _table.Effects)
             {
                 if (e.Kind == SnapEffectKind.Light || !e.Started) continue;
                 var flash = e.Kind == SnapEffectKind.Flash;
                 if (flash && e.FlashStrength <= 0) continue;
-                if (!_targetPaths.TryGetValue(e.Piece, out var path))
-                {
-                    var world = TableLocator.TargetPath(_table, e.Piece);
-                    _targetPaths[e.Piece] = path = (world, world.Select(l => new Vector2[l.Length]).ToArray());
-                }
-                var g = m.AddGlow();
-                g.Closed = !e.Piece.IsLead;
+                var g = AddTargetGlow(m, e.Piece);
                 g.Late = !flash;
-                for (var i = 0; i < path.World.Length; i++)
-                {
-                    var line = path.World[i];
-                    var pts = path.Canvas[i];
-                    for (var k = 0; k < line.Length; k++) pts[k] = CanvasPoint(line[k], cam);
-                    g.Lines.Add(pts);
-                }
                 var rgb = flash ? (_surface == null || _surface.Lit ? SnapEffect.FlashLitRgb : SnapEffect.FlashUnlitRgb)
                     : SnapEffect.SnapRgb;
                 if (flash) g.Fill = Rgba(SnapEffect.FlashFillRgb, e.FlashFillAlpha);

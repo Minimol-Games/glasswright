@@ -8767,6 +8767,30 @@ MonoBehaviour:
     m_Key: bench.aviso.lento.ligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8966015475941376
+    m_Key: options.mesa.brilho.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585792
+    m_Key: options.mesa.brilho.desc
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585793
+    m_Key: options.mesa.brilho.help
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585794
+    m_Key: options.mesa.brilho.default
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585795
+    m_Key: options.mesa.brilho.ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585796
+    m_Key: options.mesa.brilho.desligado
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
