@@ -7,7 +7,9 @@
         "Unity.InputSystem",
         "MoreMountains.Tools",
         "DOTween.Modules",
-        "Unity.Localization"
+        "Unity.Localization",
+        "Unity.RenderPipelines.Core.Runtime",
+        "Unity.RenderPipelines.Universal.Runtime"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

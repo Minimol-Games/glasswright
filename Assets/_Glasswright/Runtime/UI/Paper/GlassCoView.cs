@@ -72,6 +72,13 @@ namespace Glasswright.UI.Paper
         /// <summary>O que está na tela (testes).</summary>
         internal GlassCoPage Page => _page;
 
+        /// <summary>Movimento reduzido: o Sr. Hale não respira (A10).</summary>
+        public bool ReducedMotion
+        {
+            get => _reducedMotion;
+            set => _reducedMotion = value;
+        }
+
         /// <summary>A cabeça do Sr. Hale à vista, para ver se ele pisca (testes).</summary>
         internal VectorImage HaleHead { get; private set; }
 

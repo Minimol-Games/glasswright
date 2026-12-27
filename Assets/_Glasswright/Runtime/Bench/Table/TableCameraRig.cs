@@ -20,7 +20,7 @@ namespace Glasswright.Bench.Table
                  "movimento reduzido).")]
         [SerializeField] private bool _tilted = true;
 
-        [Tooltip("Movimento reduzido: a câmera vai direto ao alvo. Provisório até a opção global (A10).")]
+        [Tooltip("Movimento reduzido: a câmera vai direto ao alvo e o tampo não se inclina. No jogo vale a opção (A10).")]
         [SerializeField] private bool _reducedMotion;
 
         [Tooltip("Zoom de casa, em que as peças espalhadas cabem na tela (HTML: zCasa).")]
@@ -33,7 +33,18 @@ namespace Glasswright.Bench.Table
         public TableViewport Viewport { get; private set; } = TableViewport.Fit(TableLayout.ScreenWidth,
             TableLayout.ScreenHeight);
 
-        public bool ReducedMotion => _reducedMotion;
+        public bool ReducedMotion
+        {
+            get => _reducedMotion;
+            set
+            {
+                _reducedMotion = value;
+                Model.Tilted = Tilts;
+            }
+        }
+
+        // HTML: GWTILT, want = !movReduzido.
+        private bool Tilts => _tilted && !_reducedMotion;
 
         /// <summary>Pixels da tela por px lógico (HTML: R.pxr).</summary>
         public double PixelRatio => Viewport.Scale;
@@ -43,14 +54,14 @@ namespace Glasswright.Bench.Table
         private void Awake()
         {
             Model.HomeZoom = _homeZoom;
-            Model.Tilted = _tilted;
+            Model.Tilted = Tilts;
             Model.Center(true);
         }
 
         private void OnValidate()
         {
             Model.HomeZoom = _homeZoom;
-            Model.Tilted = _tilted;
+            Model.Tilted = Tilts;
         }
 
         /// <summary>
@@ -67,7 +78,7 @@ namespace Glasswright.Bench.Table
 
         private void LateUpdate()
         {
-            Model.Tilted = _tilted;
+            Model.Tilted = Tilts;
             Model.Update(Time.unscaledDeltaTime, _reducedMotion);
             var target = _camera != null ? _camera.targetTexture : null;
             Apply(target != null ? target.width : Screen.width, target != null ? target.height : Screen.height);
