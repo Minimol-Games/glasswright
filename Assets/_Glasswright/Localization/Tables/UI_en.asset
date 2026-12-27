@@ -8797,6 +8797,18 @@ MonoBehaviour:
     m_Localized: Off
     m_Metadata:
       m_Items: []
+  - m_Id: 8952992719863808
+    m_Localized: The game is running below 40 frames per second. Low power mode makes everything lighter.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930368
+    m_Localized: Turn on
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930369
+    m_Localized: Low power mode on. Turn it off in Options.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

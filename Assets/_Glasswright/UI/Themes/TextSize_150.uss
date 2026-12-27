@@ -390,6 +390,10 @@
     font-size: 30px;
 }
 
+.gw-texto .aviso__btn {
+    font-size: 28.5px;
+}
+
 .gw-texto .t06-fases__f {
     font-size: 26.3px;
 }

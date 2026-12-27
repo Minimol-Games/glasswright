@@ -602,20 +602,25 @@ namespace Glasswright.Bench.Table
             _counterOption = o.Counter;
             _cuttingReducedMotion = o.ReducedMotion;
             _toolsReducedMotion = o.ReducedMotion;
-            _lowPower = o.LowPower;
-            if (_rig != null)
-            {
-                _rig.ReducedMotion = o.ReducedMotion;
-                _rig.LowPower = o.LowPower;
-            }
+            SetLowPower(o.LowPower);
+            if (_rig != null) _rig.ReducedMotion = o.ReducedMotion;
             if (_input != null) _input.ToggleHold = o.ToggleHold;
             if (_cameraInput != null) _cameraInput.InvertWheel = o.InvertWheel;
             if (_surface == null) return;
             _surface.Lit = o.LightTable;
             _surface.HighContrast = o.HighContrast;
-            _surface.LowPower = o.LowPower;
-            if (_surface.SolderLayer != null) _surface.SolderLayer.LowPower = o.LowPower;
             _surface.SilhouetteVisible = o.Silhouette;
+        }
+
+        /// <summary>H · liga ou desliga o baixo consumo na mesa aberta (HTML: setOpcao, R.baixoConsumo).</summary>
+        public void SetLowPower(bool on)
+        {
+            _lowPower = on;
+            if (_rig != null) _rig.LowPower = on;
+            if (_polish != null) _polish.LowPower = on;
+            if (_surface == null) return;
+            _surface.LowPower = on;
+            if (_surface.SolderLayer != null) _surface.SolderLayer.LowPower = on;
         }
 
         private void OnEnable()
@@ -1603,6 +1608,25 @@ namespace Glasswright.Bench.Table
             if (open == _cardOpen) return;
             _cardOpen = open;
             SetBenchInput(!open && _cutting == null);
+        }
+
+        /// <summary>D11 · mostra o aviso da chave no canto (HTML: d2).</summary>
+        public void ShowNotice(string key, string icon)
+        {
+            if (!(_notices is IBenchNotices view) || !(view.Text(key) is { } text)) return;
+            if (_noticeQueue.Push(text, icon)) view.Show(_noticeQueue.Shown);
+        }
+
+        /// <summary>D11 · mostra um aviso com botão por <paramref name="seconds"/> segundos (HTML: B0).</summary>
+        public void ShowActionNotice(string key, string icon, string actionKey, double seconds, System.Action action)
+        {
+            if (!(_notices is IBenchNotices view) || !(view.Text(key) is { } text)) return;
+            _noticeQueue.ShowAction(text, icon, view.Text(actionKey), seconds, () =>
+            {
+                action();
+                view.Show(_noticeQueue.Shown);
+            });
+            view.Show(_noticeQueue.Shown);
         }
 
         // D11 · HTML: d1, o aviso do passo desfeito com o ícone "girar" (p.t06.desfeito[nome] || outro); sem passo, o

@@ -18,7 +18,8 @@
     transform-origin: left top;
 }
 
-/* HTML: #camada-avisos, coluna no canto de baixo à direita, 40 px das bordas, 12 px entre os avisos. */
+/* HTML: #camada-avisos, coluna no canto de baixo à direita, 40 px das bordas, 12 px entre os avisos.
+   Aqui são 80 px embaixo: a etiqueta "Levantar da mesa" cobria o botão do aviso. */
 .gw-camada-avisos {
     position: absolute;
     left: 0;
@@ -29,7 +30,7 @@
     justify-content: flex-end;
     align-items: flex-end;
     padding-right: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 80px;
 }
 
 /* HTML: .aviso, 560 de largura máxima, 64 de altura mínima, folga 14/22/14/18; papel #F6EBD3 → #EBDDBF (aqui a média),
@@ -65,3 +66,26 @@
     padding: 0;
 }
 
+/* HTML: .aviso.com-acao, 680 de largura máxima. */
+.aviso--com-acao {
+    max-width: 680px;
+}
+
+/* HTML: .aviso.com-acao .btn (pequeno primario), 48 de altura mínima, folga de 20 dos lados, canto 10, 19 px. */
+.aviso__btn {
+    flex-shrink: 0;
+    min-height: 48px;
+    margin: 0 0 0 22px;
+    padding: 0 20px;
+    border-width: 1.5px;
+    border-color: #8E6124;
+    border-radius: 10px;
+    background-color: #E4B252;
+    color: #2A1806;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.aviso__btn:hover {
+    background-color: #EBBC60;
+}

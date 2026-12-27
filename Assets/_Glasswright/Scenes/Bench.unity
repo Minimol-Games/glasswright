@@ -1360,7 +1360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: _overlays.Array.size
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: '_overlays.Array.data[0]'
@@ -1378,6 +1378,10 @@ PrefabInstance:
       propertyPath: '_overlays.Array.data[3]'
       value: 
       objectReference: {fileID: 805992763}
+    - target: {fileID: 7554433058504375566, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
+      propertyPath: '_overlays.Array.data[4]'
+      value: 
+      objectReference: {fileID: 1336190852}
     - target: {fileID: 7997230467990919042, guid: 626a6b94ba67c964cb40aff8c9123be0, type: 3}
       propertyPath: m_Name
       value: Table
@@ -1501,6 +1505,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6868288842671004730, guid: 2e4b541f182de9f449621522b4e8e6c0, type: 3}
+      propertyPath: _virtualCursor
+      value: 
+      objectReference: {fileID: 1309221734}
     - target: {fileID: 8512169966337933274, guid: 2e4b541f182de9f449621522b4e8e6c0, type: 3}
       propertyPath: m_Name
       value: Hud_BenchNotices

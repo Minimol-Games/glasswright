@@ -8787,6 +8787,18 @@ MonoBehaviour:
     m_Localized: Desligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8952992719863808
+    m_Localized: "O jogo est\xE1 abaixo de 40 quadros por segundo. O modo de baixo consumo deixa tudo mais leve."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930368
+    m_Localized: Ligar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8952994879930369
+    m_Localized: "Modo de baixo consumo ligado. Desliga nas Op\xE7\xF5es."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

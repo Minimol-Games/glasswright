@@ -266,6 +266,7 @@ namespace Glasswright.App.House
         {
             SuspendBench(_pauseLayer != null || _optionsLayer != null);
             if (_pause == null || _pause.Shown || _optionsLayer != null) return;
+            UpdateLowPowerHint();
             if (Pressed(_back) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false))
                 OpenBenchPause();
         }
