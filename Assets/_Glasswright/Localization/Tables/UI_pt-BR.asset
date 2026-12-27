@@ -9043,6 +9043,10 @@ MonoBehaviour:
     m_Localized: "Padr\xE3o: Ligado. Nenhum jeito de jogar muda esta op\xE7\xE3o."
     m_Metadata:
       m_Items: []
+  - m_Id: 9045987754409984
+    m_Localized: "Amanh\xE3 a cidade inteira vai saber: isso sai na <b>Gazeta de Merrowby</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -9053,6 +9053,10 @@ MonoBehaviour:
     m_Localized: 'Default: On. No way to play changes this option.'
     m_Metadata:
       m_Items: []
+  - m_Id: 9045987754409984
+    m_Localized: "Tomorrow the whole town will know: it\u2019s going in the <b>Merrowby Gazette</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

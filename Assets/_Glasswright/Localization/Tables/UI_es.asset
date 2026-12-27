@@ -9039,6 +9039,10 @@ MonoBehaviour:
     m_Localized: "Por defecto: Activado. Ninguna forma de jugar cambia esta opci\xF3n."
     m_Metadata:
       m_Items: []
+  - m_Id: 9045987754409984
+    m_Localized: "Ma\xF1ana todo el pueblo lo sabr\xE1: sale en la <b>Gaceta de Merrowby</b>."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

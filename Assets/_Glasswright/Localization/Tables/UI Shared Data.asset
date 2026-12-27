@@ -9011,6 +9011,10 @@ MonoBehaviour:
     m_Key: options.controles.controle.default
     m_Metadata:
       m_Items: []
+  - m_Id: 9045987754409984
+    m_Key: delivery.promotion
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

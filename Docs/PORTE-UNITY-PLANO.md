@@ -236,7 +236,7 @@ Cada fase termina num **checkpoint jogável/verificável**. A ordem segue as dep
 ### Fase 8 · Paridade e QA
 - Teste PlayMode automatizado dos dias 1–10 em PT/EN/ES (595 xelins no fim). Feito: `CampaignTests`, do jogo novo ao obrigado; a bancada é dada por acabada, e a casa mede, instala e passa a massa (essas etapas têm testes próprios).
 - Comparação de prints com a galeria de referência da Fase 0; lista de afinação (luz, vidro, fonte, câmera, tempo de animação).
-- Checklist de IDs deste documento: cada feature marcada como "igual", "afinada" ou "diferente (aprovada)".
+- Checklist de IDs deste documento: cada feature marcada como "igual", "afinada" ou "diferente (aprovada)". Feito em [paridade.md](paridade.md), que também lista o que falta.
 
 ---
 
