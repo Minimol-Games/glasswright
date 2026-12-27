@@ -20,6 +20,12 @@ namespace Glasswright.Core.Options
         /// <summary>O tamanho do texto, em % (HTML: --ts e GW102.ts() × 100).</summary>
         public int TextPercent => 100 + _extraPercent;
 
+        /// <summary>
+        /// Quanto crescem os papéis, em %, para um tamanho de texto: menos que o resto, porque o leiaute deles é fixo
+        /// (HTML: zL8 = 1 + (ts − 1) · 0,75).
+        /// </summary>
+        public static double PaperPercentOf(int textPercent) => 100 + (textPercent - 100) * 0.75;
+
         /// <summary>A letra de mão vira letra de forma.</summary>
         public bool PrintLettering { get; }
 

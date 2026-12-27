@@ -42,6 +42,12 @@ namespace Glasswright.Core.Tests.Options
             Assert.AreEqual(percent, TextLegibility.From(_state, C).TextPercent);
         }
 
+        [TestCase(100, 100)]
+        [TestCase(150, 137.5)]
+        [TestCase(200, 175)]
+        public void PaperPercentOf_GrowsThreeQuarters(int text, double paper) =>
+            Assert.AreEqual(paper, TextLegibility.PaperPercentOf(text), 1e-9);
+
         [TestCase("normal", CursorSize.Normal)]
         [TestCase("grande", CursorSize.Large)]
         [TestCase("enorme", CursorSize.Huge)]

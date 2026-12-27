@@ -187,8 +187,11 @@
 
 .gw-est__folha {
     flex-grow: 1;
-    padding: 12px 22px 10px 22px;
     background-color: rgb(243, 233, 209);
+}
+
+.gw-est__folha > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding: 12px 22px 10px 22px;
 }
 
 .gw-est__cab {

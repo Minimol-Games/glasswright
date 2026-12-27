@@ -40,6 +40,18 @@ namespace Glasswright.Editor.Tests
         }
 
         [Test]
+        public void Build_NotebookPage_GrowsLessThanTheText()
+        {
+            StringAssert.Contains(".gw-texto .gw-cad__folha .gw-cad__h2 {", TextSizeSheets.Build(200));
+            StringAssert.Contains("font-size: 59.5px;", TextSizeSheets.Build(200), "34 px × 1,75 (HTML: zL8)");
+            StringAssert.DoesNotContain(".gw-texto .gw-cad__titulo", TextSizeSheets.Build(200), "a barra do alto fica");
+        }
+
+        [Test]
+        public void Build_PrintLettering_KeepsItsOwnSizeInsideThePapers() =>
+            StringAssert.Contains(".gw-texto.gw-forma .gw-cad__folha .gw-cad__lapis {\n    font-size: 29.6px;", TextSizeSheets.Build(200), "16,9 px × 1,75");
+
+        [Test]
         public void Build_WhatDoesNotFit_StopsAtItsCap()
         {
             StringAssert.Contains(".gw-texto .gw-balloon__text {\n    font-size: 42px;", TextSizeSheets.Build(200), "28 px × 1,5");

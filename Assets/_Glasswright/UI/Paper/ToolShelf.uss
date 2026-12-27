@@ -287,8 +287,11 @@
     top: 76px;
     width: 562px;
     height: 768px;
-    padding: 22px 26px 18px 26px;
     background-color: rgb(243, 233, 209);
+}
+
+.gw-ferr__ficha > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {
+    padding: 22px 26px 18px 26px;
 }
 
 .gw-ferr__demo {

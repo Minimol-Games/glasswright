@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Text.RegularExpressions;
+using Glasswright.Core.Options;
 using UnityEditor;
 
 namespace Glasswright.Editor.UI
@@ -52,6 +53,35 @@ namespace Glasswright.Editor.UI
             ["Bench/BenchToolbar"] = 125, ["Bench/BenchPiles"] = 125, ["Bench/BenchEnd"] = 150,
         };
 
+        // Os papéis crescem menos e só em partes (HTML: cssL8), cada uma com a classe de fora como escopo, porque dividem
+        // classes. O balcão da Glass Co. não tem folga e fica como está. A mesma classe em dois escopos fica com o último.
+        private static readonly PaperRegion[] Papers =
+        {
+            new PaperRegion("Notebook", ".gw-cad__folha", 200, true, ".gw-cad__carta-nav", ".gw-cad__janela", ".gw-cad__mini-moldura"),
+            new PaperRegion("Notebook", ".gw-cad__abas", 112, true),
+            new PaperRegion("Notebook", ".gw-cad__dica-faixa", 112, true),
+            new PaperRegion("Notebook", ".gw-loja__pergunta", 150, true),
+            new PaperRegion("GlassCo", ".gw-loja__pergunta", 150, true),
+            new PaperRegion("Notebook", ".gw-loja__dica-faixa", 112, true),
+            new PaperRegion("GlassCo", ".gw-loja__dica-faixa", 112, true),
+            new PaperRegion("Notebook", ".gw-ferr__ficha", 200, true),
+            new PaperRegion("ToolShelf", ".gw-ferr__ficha", 200, true, ".gw-ferr__demo", ".gw-ferr__trilho", ".gw-ferr__botao"),
+            new PaperRegion("Notebook", ".gw-est__folha", 200, true),
+            new PaperRegion("RackLedger", ".gw-est__folha", 200, true),
+            new PaperRegion("RackLedger", ".gw-est__bilhete", 150, false),
+            new PaperRegion("RecordCatalogue", ".gw-disco", 110, false),
+            new PaperRegion("RecordCatalogue", ".gw-disco__canhoto", 130, true),
+            new PaperRegion("BoardShelf", ".gw-pran__ficha", 150, true),
+        };
+
+        // A tabela da estante tem quatro colunas de largura fixa, já encostadas: não cresce.
+        private static readonly string[] Table =
+        {
+            ".gw-est__linha", ".gw-est__coluna", ".gw-est__familia", ".gw-est__estoque", ".gw-est__caminho", ".gw-est__pede",
+            ".gw-est__contagem", ".gw-est__quanto", ".gw-est__riscos", ".gw-est__grupo", ".gw-est__mais", ".gw-est__lapis",
+            ".gw-est__nada", ".gw-est__falta", ".gw-est__ha", ".gw-est__ficha",
+        };
+
         // A solda e o polimento repetem classes das outras telas da mesa: as regras valem só dentro delas.
         private static readonly Dictionary<string, string[]> Scopes = new Dictionary<string, string[]>
         {
@@ -92,16 +122,17 @@ namespace Glasswright.Editor.UI
             var sheet = new StringBuilder();
             sheet.Append("/* H · tamanho do texto ").Append(percent)
                 .Append("%. Gerado por Glasswright/UI/Generate Text Size Sheets: não editar à mão. */\n");
-            var known = new Dictionary<string, int>();
+            var known = new List<Known>();
             var owners = new Dictionary<string, string>();
             foreach (var file in Boxes) Scale(sheet, file, percent, true, known, owners);
             foreach (var file in Letters) Scale(sheet, file, percent, false, known, owners);
+            foreach (var paper in Papers) ScalePaper(sheet, paper, TextLegibility.PaperPercentOf(percent), known);
             ScalePrintLettering(sheet, known);
-            return sheet.Append(Extras).ToString();
+            return sheet.Append(Extras).Append(PaperExtras(percent)).ToString();
         }
 
         private static void Scale(StringBuilder sheet, string file, int percent, bool boxes,
-            Dictionary<string, int> known, Dictionary<string, string> owners)
+            List<Known> known, Dictionary<string, string> owners)
         {
             foreach (var (selectors, body) in RulesOf(file))
             {
@@ -112,6 +143,7 @@ namespace Glasswright.Editor.UI
                 if (lines.Count == 0) continue;
                 if (Scopes.TryGetValue(file, out var scopes))
                 {
+                    foreach (var scope in scopes) Learn(known, scope, selectors, lines, own);
                     Write(sheet, scopes.SelectMany(scope => selectors.Select(s => "." + RootClass + " " + scope + " " + s)), lines);
                     continue;
                 }
@@ -121,8 +153,8 @@ namespace Glasswright.Editor.UI
                         if (owners.TryGetValue(LastClass(s), out var owner) && owner != file)
                             throw new InvalidOperationException($"{s} está em {owner} e em {file}: a folha é uma só, dê um escopo a uma delas.");
                         owners[LastClass(s)] = file;
-                        known[LastClass(s)] = own;
                     }
+                Learn(known, null, selectors, lines, own);
                 Write(sheet, selectors.Select(s => "." + RootClass + " " + s), lines);
             }
         }
@@ -134,16 +166,95 @@ namespace Glasswright.Editor.UI
             return FileCaps.TryGetValue(file, out var cap) ? cap : 200;
         }
 
-        // A letra de forma tem tamanhos próprios (Legibility.uss), que também crescem nas mesmas telas.
-        private static void ScalePrintLettering(StringBuilder sheet, Dictionary<string, int> known)
+        private static void ScalePaper(StringBuilder sheet, PaperRegion paper, double percent, List<Known> known)
+        {
+            foreach (var (selectors, body) in RulesOf("Paper/" + paper.File))
+            {
+                var mine = selectors.Where(s => !paper.Left.Any(s.StartsWith) && !s.Contains(".unity-") && s != paper.Scope).ToList();
+                if (mine.Count == 0) continue;
+                var table = Table.Any(t => mine[0] == t || mine[0].StartsWith(t + " ") || mine[0].StartsWith(t + "-"));
+                if (table) continue;
+                var own = Math.Min(percent, paper.Cap);
+                var lines = Lines(body, own, paper.Boxes);
+                if (lines.Count == 0) continue;
+                Learn(known, paper.Scope, mine, lines, own);
+                Write(sheet, mine.Select(s => "." + RootClass + " " + paper.Scope + " " + s), lines);
+            }
+        }
+
+        // O que só muda de lugar com o texto maior, em qualquer tamanho.
+        private static string PaperExtras(int percent)
+        {
+            var paper = TextLegibility.PaperPercentOf(percent);
+            var extras = "\n.gw-texto .gw-cad__folha .gw-cad__carta {\n    top: " + Times("36", paper) + ";\n}\n" +
+                         "\n.gw-texto .gw-cad__carta-nav .gw-cad__vazado-texto {\n    font-size: 20px;\n}\n" +
+                         "\n.gw-texto .gw-cad__folha .gw-cad__carta-nav > .gw-cad__botao-vazado {\n    height: 42px;\n    padding: 0 14px;\n}\n" +
+                         // HTML: .k-cad .steps, flex-wrap, e os passos com flex 0 0 22%.
+                         "\n.gw-texto .gw-cad__folha .gw-cad__trilha {\n    flex-wrap: wrap;\n}\n" +
+                         "\n.gw-texto .gw-cad__folha .gw-cad__marco {\n    flex-grow: 0;\n    flex-basis: 25%;\n    margin-bottom: 8px;\n}\n" +
+                         "\n.gw-texto .gw-cad__folha .gw-cad__vidro-linha {\n    flex-wrap: wrap;\n}\n" +
+                         "\n.gw-texto .gw-cad__folha .gw-cad__vidro-linha > Label {\n    flex-shrink: 0;\n}\n" +
+                         "\n.gw-texto .gw-est__folha .gw-est__cab {\n    white-space: normal;\n}\n" +
+                         "\n.gw-texto .gw-cad__folha .gw-cad__recortes {\n    flex-wrap: wrap;\n}\n";
+            // As três colunas da ficha viram linhas quando a palavra não cabe na largura.
+            if (percent >= 150)
+                extras += "\n.gw-texto .gw-ferr__ficha .gw-ferr__colunas {\n    flex-direction: column;\n}\n" +
+                          "\n.gw-texto .gw-ferr__ficha .gw-ferr__coluna {\n    width: auto;\n}\n";
+            return extras;
+        }
+
+        private static void Learn(List<Known> known, string scope, List<string> selectors, List<string> lines, double percent)
+        {
+            if (!lines.Any(l => l.StartsWith("font-size"))) return;
+            foreach (var s in selectors) known.Add(new Known(scope, LastClass(s), percent));
+        }
+
+        // A letra de forma tem tamanhos próprios (Legibility.uss), que também crescem nas mesmas telas e escopos.
+        private static void ScalePrintLettering(StringBuilder sheet, List<Known> known)
         {
             foreach (var (selectors, body) in RulesOf("Themes/Legibility"))
+                foreach (var s in selectors.Where(s => s.StartsWith(PrintClass)))
+                    foreach (var same in known.Where(k => k.Class == LastClass(s)).GroupBy(k => k.Scope))
+                    {
+                        var lines = Lines(body, same.Last().Percent, false).Where(l => l.StartsWith("font-size")).ToList();
+                        var scope = same.Key == null ? "" : same.Key + " ";
+                        if (lines.Count > 0)
+                            Write(sheet, new[] { "." + RootClass + PrintClass + scope + s.Substring(PrintClass.Length) }, lines);
+                    }
+        }
+
+        private readonly struct Known
+        {
+            public Known(string scope, string className, double percent)
             {
-                var mine = selectors.Where(s => s.StartsWith(PrintClass) && known.ContainsKey(LastClass(s))).ToList();
-                if (mine.Count == 0) continue;
-                var lines = Lines(body, mine.Min(s => known[LastClass(s)]), false).Where(l => l.StartsWith("font-size")).ToList();
-                if (lines.Count > 0) Write(sheet, mine.Select(s => "." + RootClass + s), lines);
+                Scope = scope;
+                Class = className;
+                Percent = percent;
             }
+
+            public string Scope { get; }
+            public string Class { get; }
+            public double Percent { get; }
+        }
+
+        private readonly struct PaperRegion
+        {
+            public PaperRegion(string file, string scope, int cap, bool boxes, params string[] left)
+            {
+                File = file;
+                Scope = scope;
+                Cap = cap;
+                Boxes = boxes;
+                Left = left;
+            }
+
+            public string File { get; }
+            public string Scope { get; }
+            public int Cap { get; }
+            public bool Boxes { get; }
+
+            /// <summary>O que não cresce: desenhos e peças de tamanho fixo.</summary>
+            public string[] Left { get; }
         }
 
         private static IEnumerable<(List<string> Selectors, string Body)> RulesOf(string file)
@@ -153,7 +264,7 @@ namespace Glasswright.Editor.UI
                 yield return (rule.Groups[1].Value.Split(',').Select(s => s.Trim()).ToList(), rule.Groups[2].Value);
         }
 
-        private static List<string> Lines(string body, int percent, bool boxes)
+        private static List<string> Lines(string body, double percent, bool boxes)
         {
             var lines = new List<string>();
             foreach (var declaration in body.Split(';'))
@@ -169,7 +280,7 @@ namespace Glasswright.Editor.UI
             return lines;
         }
 
-        private static string Times(string pixels, int percent)
+        private static string Times(string pixels, double percent)
         {
             var value = double.Parse(pixels, CultureInfo.InvariantCulture) * percent / 100;
             return (Math.Floor(value * 10 + 0.5) / 10).ToString(CultureInfo.InvariantCulture) + "px";

@@ -293,6 +293,33 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator BigText_ScrollsWhatDoesNotFit()
+        {
+            yield return LoadScene();
+            KeptLetters();
+            _boot.OpenNotebook();
+            yield return Tap(_keyboard.digit3Key);
+            yield return null;
+            var left = Notebook.PageOf("cad-esq");
+            var letter = Notebook.PageOf("cad-car-corpo");
+            Assert.AreEqual(0f, left.verticalScroller.highValue, 1f, "no tamanho normal nada rola");
+            Assert.AreEqual(0f, letter.verticalScroller.highValue, 1f);
+
+            _boot.State.Options[Glasswright.Core.Options.OptionsCatalog.TextSize] = "200";
+            for (var i = 0; i < 4; i++) yield return null;
+            Assert.Greater(left.verticalScroller.highValue, 50f, "a lista passa do pé da página");
+            for (var i = 0; i < 6; i++) yield return Tap(_keyboard.downArrowKey);
+            yield return null;
+            Assert.Greater(left.scrollOffset.y, 0f, "a carta escolhida fica à vista");
+
+            Assert.Greater(letter.verticalScroller.highValue, 1f, "a carta comprida também");
+            yield return Tap(_keyboard.pageDownKey);
+            Assert.Greater(letter.scrollOffset.y, 0f, "PageDown rola a carta");
+            yield return Tap(_keyboard.pageUpKey);
+            Assert.AreEqual(0f, letter.scrollOffset.y, 0.5f);
+        }
+
+        [UnityTest]
         public IEnumerator LettersTab_EnterOpensTheOrderOfTheLetter()
         {
             yield return LoadScene();
