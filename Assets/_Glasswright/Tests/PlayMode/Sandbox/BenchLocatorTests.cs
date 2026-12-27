@@ -147,5 +147,27 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assume.That(TableLocator.LastPiece(table), Is.SameAs(last), "o corte deixou outras peças sem lugar");
             Assert.IsNotNull(_mats.Layer, "a última peça brilha na camada dos tapetes");
         }
+
+        [UnityTest]
+        public IEnumerator RightSpot_HeldPieceNearItsPlace_Glows()
+        {
+            yield return Load(new string[0]);
+            var table = _preview.Table;
+            var piece = HoverOne();
+            yield return null;
+            Press(_mouse.leftButton);
+            yield return null;
+            Assert.AreSame(piece, table.Held);
+            Assert.IsNull(_preview.RightSpot.Piece, "longe do lugar");
+            Set(_mouse.position, Pixel(_rig.Model.WorldToScreen(piece.Target + table.SnapDistance)));
+            yield return null;
+            yield return null;
+            Assert.AreSame(piece, _preview.RightSpot.Piece, "HTML: brilhoAlvo");
+            Assert.IsNotNull(_mats.Layer);
+            Release(_mouse.leftButton);
+            yield return null;
+            yield return null;
+            Assert.IsNull(_preview.RightSpot.Piece);
+        }
     }
 }

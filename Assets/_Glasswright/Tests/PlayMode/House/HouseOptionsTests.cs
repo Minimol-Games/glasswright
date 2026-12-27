@@ -85,10 +85,10 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.eKey);
             Assert.AreEqual(1, view.Page.Tab);
             Assert.AreEqual("Mesa de luz", view.Page.Rows[0].Name);
-            for (var i = 0; i < 8; i++) yield return Tap(_keyboard.downArrowKey);
+            for (var i = 0; i < 9; i++) yield return Tap(_keyboard.downArrowKey);
             Assert.AreEqual("Lupa", view.Page.HelpName);
             StringAssert.StartsWith("A oficina ainda n\u00E3o tem", view.Page.Missing);
-            Assert.AreEqual(1, view.Page.Rows[8].Dimmed);
+            Assert.AreEqual(1, view.Page.Rows[9].Dimmed);
 
             yield return Tap(_keyboard.escapeKey);
             Assert.IsFalse(view.Shown);

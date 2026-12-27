@@ -8799,6 +8799,30 @@ MonoBehaviour:
     m_Localized: "Modo de baixo consumo ligado. Desliga nas Op\xE7\xF5es."
     m_Metadata:
       m_Items: []
+  - m_Id: 8966015475941376
+    m_Localized: Brilho de acerto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585792
+    m_Localized: "O lugar certo brilha antes de soltar a pe\xE7a."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585793
+    m_Localized: "Quando a pe\xE7a arrastada chega perto do lugar certo, o contorno do lugar brilha."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585794
+    m_Localized: "Em cada n\xEDvel da mesa: Tranquila: Ligado \xB7 Normal: Ligado \xB7 Desafio: Desligado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585795
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585796
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -57,6 +57,15 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>A silhueta do vitral no tabuleiro (HTML: mesa.silhueta, menos "escondido").</summary>
         public bool Silhouette { get; set; }
 
+        /// <summary>O lugar certo brilha com a peça perto (HTML: mesa.brilho "ligado").</summary>
+        public bool RightSpotGlow { get; set; }
+
+        /// <summary>
+        /// Na primeira encomenda e no tutorial o lugar brilha mesmo com a opção desligada, menos no Desafio (HTML:
+        /// ftxA_contorno).
+        /// </summary>
+        public bool FirstTableGlow { get; set; }
+
         /// <summary>Contorno claro nas peças e a madeira mais clara (HTML: acesso.contraste_ui "ligado", p9).</summary>
         public bool HighContrast { get; set; }
 
@@ -98,6 +107,8 @@ namespace Glasswright.Core.Bench.Table
                 Counter = Value("mesa.contador") == "ligado",
                 LightTable = Value("mesa.luz") == "ligada",
                 Silhouette = Value("mesa.silhueta") != "escondido",
+                RightSpotGlow = Value("mesa.brilho") == "ligado",
+                FirstTableGlow = s.TableLevel != TableLevel.Challenge,
                 HighContrast = OptionsCatalog.IsHighContrast(s, c),
                 LowPower = OptionsCatalog.IsLowPower(s, c),
                 ReducedMotion = OptionsCatalog.IsMotionReduced(s, c),

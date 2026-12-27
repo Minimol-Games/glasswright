@@ -8795,6 +8795,30 @@ MonoBehaviour:
     m_Localized: Modo de bajo consumo activado. Se desactiva en Opciones.
     m_Metadata:
       m_Items: []
+  - m_Id: 8966015475941376
+    m_Localized: Brillo del lugar correcto
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585792
+    m_Localized: El lugar correcto brilla antes de que sueltes la pieza.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585793
+    m_Localized: Cuando la pieza arrastrada se acerca a su lugar, el contorno de ese lugar brilla.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585794
+    m_Localized: "En cada nivel de mesa: Tranquila: Activado \xB7 Normal: Activado \xB7 Desaf\xEDo: Desactivado"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585795
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585796
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

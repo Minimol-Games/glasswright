@@ -8809,6 +8809,30 @@ MonoBehaviour:
     m_Localized: Low power mode on. Turn it off in Options.
     m_Metadata:
       m_Items: []
+  - m_Id: 8966015475941376
+    m_Localized: Right-spot glow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585792
+    m_Localized: The right spot glows before you drop the piece.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585793
+    m_Localized: When the dragged piece gets near its right spot, the outline of that spot glows.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585794
+    m_Localized: "At each table level: Relaxed: On \xB7 Normal: On \xB7 Challenge: Off"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585795
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8966017799585796
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
