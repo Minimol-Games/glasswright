@@ -41,8 +41,12 @@ namespace Glasswright.UI.Paper
         private bool _pad;
         private PadFamily _padFamily;
         private int _shownFrame = -1;
+        private ToolDemoFrame _demo;
 
         public bool Shown => _screen != null && !_screen.ClassListContains(HiddenClass);
+
+        /// <summary>A demonstração da ficha (testes).</summary>
+        internal ToolDemoFrame Demo => _demo;
 
         /// <summary>O que está na tela (testes).</summary>
         internal ToolShelfPage Page => _page;
@@ -68,6 +72,7 @@ namespace Glasswright.UI.Paper
             if (root == null) return;
             _screen = root.Q("ferr-tela");
             _sheet = root.Q<ScrollView>("ferr-ficha");
+            _demo = new ToolDemoFrame(root.Q("ferr-demo"));
             root.Q<Button>("ferr-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("ferr-convite").clicked += GoToTheShop;
             root.Q<Button>("ferr-chave").clicked += () => _actions?.Toggle?.Invoke();
@@ -84,6 +89,7 @@ namespace Glasswright.UI.Paper
             _pad = pad;
             _shownFrame = Time.frameCount;
             _screen.RemoveFromClassList(HiddenClass);
+            _demo.Restart();
             Refresh(page);
         }
 
@@ -107,6 +113,7 @@ namespace Glasswright.UI.Paper
         {
             if (!Shown) return;
             _screen.AddToClassList(HiddenClass);
+            _demo.Stop();
             _actions = null;
         }
 
@@ -213,7 +220,8 @@ namespace Glasswright.UI.Paper
 
         private void FillSheet()
         {
-            ToolDemo.Show(_screen.Q("ferr-demo"), At(_pictures, _page.Picture), _page.PictureCaptions);
+            _demo.ReducedMotion = _page.ReducedMotion;
+            _demo.Show(_page.Demo, At(_pictures, _page.Picture), _page.PictureCaptions, _page.DemoCaptions);
             Set("ferr-demo-rotulo", Caps(_page.PictureLabel));
             Set("ferr-nome", _page.Name);
             Set("ferr-faz", _page.Does);

@@ -35,6 +35,13 @@ namespace Glasswright.UI.Paper
         /// <summary>O que a figura diz, da esquerda para a direita.</summary>
         public string[] PictureCaptions = new string[0];
 
+        /// <summary>A demonstração em movimento (ToolDemo.OfTool) e o que ela diz em cada passo; vazio quando é sempre o mesmo.</summary>
+        public string Demo;
+        public string[] DemoCaptions = new string[0];
+
+        /// <summary>A figura fica parada (A10).</summary>
+        public bool ReducedMotion;
+
         public string Name;
         public string Does;
         public string WhereHeading;

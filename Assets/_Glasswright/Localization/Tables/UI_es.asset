@@ -9091,6 +9091,38 @@ MonoBehaviour:
     m_Localized: "nada por aqu\xED hoy"
     m_Metadata:
       m_Items: []
+  - m_Id: 9105831463124992
+    m_Localized: 'apagada: todo parece pardo|encendida: el color verdadero'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666944
+    m_Localized: todas las piezas|solo las de mucho plomo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666945
+    m_Localized: todas las piezas|solo las piezas del borde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666946
+    m_Localized: "sin el dise\xF1o|con el dise\xF1o a la vista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666947
+    m_Localized: "mant\xE9n pulsado y frota|limpio: el color vuelve"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666948
+    m_Localized: "E \xB7 esparcir|J \xB7 juntar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666949
+    m_Localized: "1 \xB7 el cuarto|2 \xB7 el noveno|3 \xB7 el punto|en su lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666950
+    m_Localized: "apoya en la junta|mant\xE9n\u2026|suelta en la franja dorada"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

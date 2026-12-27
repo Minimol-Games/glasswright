@@ -43,6 +43,9 @@ namespace Glasswright.App.House
         [Tooltip("O que a figura de cada uma diz, na mesma ordem, separado por \"|\".")]
         [SerializeField] private LocalizedString[] _toolDemos = new LocalizedString[0];
 
+        [Tooltip("O que a demonstração diz em cada passo, na mesma ordem, separado por \"|\"; vazio quando é sempre o mesmo.")]
+        [SerializeField] private LocalizedString[] _toolDemoSteps = new LocalizedString[0];
+
         [Tooltip("O nome de cada lição, na ordem do ToolCards.Order.")]
         [SerializeField] private LocalizedString[] _lessonNames = new LocalizedString[0];
 
@@ -117,6 +120,7 @@ namespace Glasswright.App.House
             var openedAt = _lessonOpenedAt = Time.unscaledTimeAsDouble;
             _lessonCard.Confirmed += CloseLesson;
             ShowShortcuts(_lessonCard.gameObject);
+            _lessonCard.ReducedMotion = ReducedMotion;
             _lessonCard.ShowLesson(card);
             try
             {
@@ -160,6 +164,10 @@ namespace Glasswright.App.House
                 Picture = index,
                 PictureLabel = Tool(ToolShelfText.PictureLabel),
                 PictureCaptions = At(_toolDemos, index).Split('|'),
+                Demo = ToolDemo.OfTool(id),
+                DemoCaptions = index < _toolDemoSteps.Length && !_toolDemoSteps[index].IsEmpty
+                    ? At(_toolDemoSteps, index).Split('|') : new string[0],
+                ReducedMotion = ReducedMotion,
                 Name = ToolName(index),
                 Does = ToolText(_kitDoes, _drawerDoes, index),
                 WhereHeading = Tool(ToolShelfText.WhereHeading),

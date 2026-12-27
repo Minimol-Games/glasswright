@@ -3,6 +3,7 @@ using System.Linq;
 using Glasswright.App.House;
 using Glasswright.Core.Bench.Tools;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.UI.Paper;
 using NUnit.Framework;
@@ -156,6 +157,31 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsFalse(Screen.Shown);
             Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen);
+        }
+
+        [UnityTest]
+        public IEnumerator Demo_Moves_SaysEachStep_AndStandsStillWithReducedMotion()
+        {
+            yield return Load();
+            _boot.OpenTools();
+            yield return null;
+            var demo = Screen.Demo;
+            Assert.IsTrue(demo.Playing);
+            demo.Seek(.1);
+            Assert.AreEqual("apagado: tudo parece pardo", demo.Caption);
+            demo.Seek(.7);
+            Assert.AreEqual("aceso: a cor verdadeira", demo.Caption);
+            yield return null;
+            yield return Tap(_keyboard.escapeKey);
+            Assert.IsFalse(demo.Playing, "fechada, nada anda");
+
+            _boot.State.Options[OptionsCatalog.ReducedMotion] = "ligado";
+            yield return null;
+            _boot.OpenTools();
+            yield return null;
+            Assert.IsFalse(demo.Playing);
+            Assert.AreEqual("aceso: a cor verdadeira", demo.Caption, "a figura parada é a do instante 0,7");
+            yield return Tap(_keyboard.escapeKey);
         }
 
         [UnityTest]

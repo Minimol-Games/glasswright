@@ -16,6 +16,9 @@ namespace Glasswright.Framework.Bench
         /// <summary>O "Entendi" perde o ar apagado (HTML: a classe espera sai).</summary>
         void SetReady(bool ready);
 
+        /// <summary>A demonstração fica parada (A10; HTML: red()).</summary>
+        bool ReducedMotion { set; }
+
         /// <summary>O jogador apertou o "Entendi".</summary>
         event Action Confirmed;
     }

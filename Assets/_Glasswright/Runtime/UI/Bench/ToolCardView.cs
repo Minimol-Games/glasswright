@@ -32,7 +32,8 @@ namespace Glasswright.UI.Bench
         [Tooltip("A tabela dos textos (UI): bench.card.*.")]
         [SerializeField] private LocalizedStringTable _texts;
 
-        [Tooltip("A figura de \"Como funciona\" de cada demonstração; as legendas são bench.demo.<demo>, separadas por \"|\".")]
+        [Tooltip("A figura de \"Como funciona\" de cada demonstração; as legendas são bench.demo.<demo>, separadas por \"|\", e as de cada passo, " +
+                 "bench.demo.<demo>.steps.")]
         [SerializeField] private ToolDemoPicture[] _pictures = new ToolDemoPicture[0];
 
         private VisualElement _root;
@@ -41,6 +42,8 @@ namespace Glasswright.UI.Bench
         private StringTable _table;
         private ToolCard _card;
         private bool _lesson;
+        private ToolDemoFrame _demo;
+        private bool _reducedMotion;
 
         /// <inheritdoc />
         public event Action Confirmed;
@@ -50,6 +53,20 @@ namespace Glasswright.UI.Bench
 
         /// <summary>O "Entendi" já tem cor cheia (para os testes).</summary>
         internal bool Ready => _ok != null && !_ok.ClassListContains(WaitClass);
+
+        /// <summary>A demonstração (para os testes).</summary>
+        internal ToolDemoFrame Demo => _demo;
+
+        /// <inheritdoc />
+        public bool ReducedMotion
+        {
+            set
+            {
+                if (value == _reducedMotion) return;
+                _reducedMotion = value;
+                Refresh();
+            }
+        }
 
         /// <summary>O texto de um elemento do cartão (para os testes); null escondido.</summary>
         internal string TextOf(string name)
@@ -75,6 +92,7 @@ namespace Glasswright.UI.Bench
             _card = card;
             _lesson = lesson;
             SetReady(false);
+            _demo?.Restart();
             Refresh();
         }
 
@@ -87,6 +105,8 @@ namespace Glasswright.UI.Bench
             if (_root == null) return;
             _stage = _root.Q("card-stage");
             _ok = _root.Q<Button>("card-ok");
+            _demo = new ToolDemoFrame(_root.Q("card-demo"));
+            _demo.Restart();
             _ok.clicked += OnOk;
             _root.RegisterCallback<GeometryChangedEvent>(_ => Fit());
             _texts.TableChanged += OnTable;
@@ -138,10 +158,17 @@ namespace Glasswright.UI.Bench
             if (_root == null) return;
             _root.EnableInClassList(HiddenClass, _card == null);
             _root.EnableInClassList(LessonClass, _lesson);
-            if (_card == null) return;
+            if (_card == null)
+            {
+                _demo.Stop();
+                return;
+            }
             var id = _card.Id;
             Set("card-stamp", Upper(Text(_lesson ? "bench.card.lesson.stamp" : "bench.card.stamp")));
-            ToolDemo.Show(_root.Q("card-demo"), PictureOf(_card.Demo), ToolDemo.Captions(Text("bench.demo." + _card.Demo)));
+            _demo.ReducedMotion = _reducedMotion;
+            var steps = "bench.demo." + _card.Demo + ".steps";
+            _demo.Show(_card.Demo, PictureOf(_card.Demo), ToolDemoFrame.Captions(Text("bench.demo." + _card.Demo)),
+                ToolDemoFrame.Captions(_table?.GetEntry(steps)?.GetLocalizedString()));
             Set("card-demo-label", Upper(Text("bench.card.demo")));
             Set("card-from", Upper(Text(_card.Store ? "bench.card.from.store" : "bench.card.from.kit")));
             Set("card-name", Text($"bench.card.{id}.name"));

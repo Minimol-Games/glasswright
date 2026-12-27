@@ -607,6 +607,7 @@ namespace Glasswright.Bench.Table
             _counterOption = o.Counter;
             _cuttingReducedMotion = o.ReducedMotion;
             _toolsReducedMotion = o.ReducedMotion;
+            if (_toolCard is IToolCardScreen toolCard) toolCard.ReducedMotion = o.ReducedMotion;
             _cameraCorner = o.CameraCorner;
             SetLowPower(o.LowPower);
             if (_rig != null) _rig.ReducedMotion = o.ReducedMotion;
