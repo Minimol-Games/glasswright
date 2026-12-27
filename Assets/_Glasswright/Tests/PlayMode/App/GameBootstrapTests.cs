@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using System.Threading.Tasks;
 using Glasswright.App;
 using Glasswright.App.House;
@@ -165,30 +164,6 @@ namespace Glasswright.PlayMode.Tests.App
 
             Assert.IsNotNull(_boot.State.BenchOrders["E01"].Table, "a mesa aberta foi para o save");
             Assert.Greater(_boot.State.BenchOrders["E01"].Table.Pieces.Count, 0);
-        }
-
-        private sealed class MemoryStore : ISaveStore
-        {
-            private readonly Dictionary<string, byte[]> _slots = new Dictionary<string, byte[]>();
-
-            public int Writes { get; private set; }
-
-            public Task<bool> Exists(string slot) => Task.FromResult(_slots.ContainsKey(slot));
-
-            public Task<byte[]> Read(string slot) => Task.FromResult(_slots[slot]);
-
-            public Task Write(string slot, byte[] data)
-            {
-                _slots[slot] = data;
-                Writes++;
-                return Task.CompletedTask;
-            }
-
-            public Task Delete(string slot)
-            {
-                _slots.Remove(slot);
-                return Task.CompletedTask;
-            }
         }
     }
 }
