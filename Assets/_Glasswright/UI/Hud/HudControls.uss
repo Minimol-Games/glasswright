@@ -13,7 +13,7 @@
     background-color: rgba(43, 28, 17, 0.92);
     border-color: rgba(226, 184, 102, 0.45);
     border-width: 1px;
-    border-radius: 999px;
+    border-radius: 18px; /* metade da altura: com 999px a Unity desenha uma elipse */
     color: var(--gw-papel-claro);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
     -unity-font-style: bold;

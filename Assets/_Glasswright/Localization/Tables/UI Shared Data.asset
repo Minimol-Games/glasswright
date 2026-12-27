@@ -7595,6 +7595,50 @@ MonoBehaviour:
     m_Key: ending.workshop
     m_Metadata:
       m_Items: []
+  - m_Id: 8779832657608704
+    m_Key: nail.glass-yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347328
+    m_Key: nail.glass-tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347329
+    m_Key: nail.parcel-post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347330
+    m_Key: nail.parcel-tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735936
+    m_Key: nail.record-post
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735937
+    m_Key: nail.record-day
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735938
+    m_Key: nail.payment-tomorrow
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735939
+    m_Key: table-done.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735940
+    m_Key: table-done.crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735941
+    m_Key: table-done.later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735942
+    m_Key: table-done.later-caption
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

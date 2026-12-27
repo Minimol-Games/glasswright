@@ -31,8 +31,8 @@
 
 /* HTML: #gwCoins, raio 999px à esquerda, sem a borda direita, padding-right .5em. */
 .gw-status__coins {
-    border-top-left-radius: 999px;
-    border-bottom-left-radius: 999px;
+    border-top-left-radius: 23px;
+    border-bottom-left-radius: 23px;
     border-right-width: 0;
     padding-right: 10px;
 }
@@ -62,8 +62,8 @@
 
 /* HTML: #gwDatePill, raio 999px à direita, sem a borda esquerda, padding-left .2em, cursor de botão. */
 .gw-status__date {
-    border-top-right-radius: 999px;
-    border-bottom-right-radius: 999px;
+    border-top-right-radius: 23px;
+    border-bottom-right-radius: 23px;
     border-left-width: 0;
     padding-left: 4px;
     margin: 0;
@@ -102,7 +102,7 @@
 /* HTML: #gwPauseBtn, pílula inteira com o ícone de duas barras (1.15em) e o texto "Pausa". */
 .gw-status__pause {
     margin-left: 9px;
-    border-radius: 999px;
+    border-radius: 23px;
 }
 
 .gw-status__pause:hover {

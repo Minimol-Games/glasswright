@@ -3,6 +3,7 @@
     <Style src="project://database/Assets/_Glasswright/UI/Hud/Captions.uss" />
     <Style src="project://database/Assets/_Glasswright/UI/Hud/HudControls.uss" />
     <Style src="project://database/Assets/_Glasswright/UI/Hud/HudStatus.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Hud/HudNail.uss" />
     <ui:VisualElement name="hud" class="gw-hud" picking-mode="Ignore">
         <ui:Label name="screen-hint" class="gw-screen-hint" picking-mode="Ignore" />
         <ui:Label name="seal" class="gw-seal" picking-mode="Ignore" />
@@ -22,6 +23,18 @@
             <ui:VisualElement name="status-pause" class="gw-status__pill gw-status__pause">
                 <ui:VisualElement name="status-pause-icon" class="gw-status__pause-icon" picking-mode="Ignore" />
                 <ui:Label name="status-pause-text" class="gw-status__date-text" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="nail" class="gw-nail" picking-mode="Ignore">
+            <ui:VisualElement name="nail-head" class="gw-nail__head" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-nail__tag" picking-mode="Ignore">
+                <ui:Label class="gw-nail__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-nail__tag" picking-mode="Ignore">
+                <ui:Label class="gw-nail__text" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:VisualElement class="gw-nail__tag" picking-mode="Ignore">
+                <ui:Label class="gw-nail__text" picking-mode="Ignore" />
             </ui:VisualElement>
         </ui:VisualElement>
         <ui:VisualElement name="back" class="gw-back">

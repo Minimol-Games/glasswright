@@ -210,6 +210,7 @@ namespace Glasswright.App.House
             SyncSheets();
             ShowPlain(Format(_benchBuilt, PanelCountText(WindowPanels.Count(
                 _content.StainedGlassShape(_content.OrderStainedGlass(State.CurrentOrder)).Height))));
+            AskForTheCrate();
         }
 
         /// <summary>
