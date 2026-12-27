@@ -7815,30 +7815,6 @@ MonoBehaviour:
     m_Localized: Lo hace la casa
     m_Metadata:
       m_Items: []
-  - m_Id: 8789965320126489
-    m_Localized: Revisar a contraluz
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126490
-    m_Localized: "Llevar el vitral al caballete de luz antes de embalar o instalar. Lo hace la casa: la revisi\xF3n queda anotada."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126491
-    m_Localized: "Llevar el vitral al caballete de luz antes de embalar o instalar. Lo hace la casa: la revisi\xF3n queda anotada."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126492
-    m_Localized: "En cada forma de jugar: Relajarse: Lo hago yo \xB7 El taller completo: Lo hago yo \xB7 Solo montar: Lo hago yo"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126493
-    m_Localized: Lo hago yo
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126494
-    m_Localized: Lo hace la casa
-    m_Metadata:
-      m_Items: []
   - m_Id: 8789965320126495
     m_Localized: "Instalaci\xF3n en casa del cliente"
     m_Metadata:
@@ -8465,6 +8441,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8789965320126651
     m_Localized: Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801742841872384
+    m_Localized: "<i>Nota de Ada:</i> \u201CSi la charla en la visita te cansa la mano, deja que lo haga la casa. No es pereza; es saber d\xF3nde poner la atenci\xF3n.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297728
+    m_Localized: "<i>Nota de Ada:</i> \u201CSi la medici\xF3n te cansa la mano, deja que lo haga la casa. No es pereza; es saber d\xF3nde poner la atenci\xF3n.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297729
+    m_Localized: "<i>Nota de Ada:</i> \u201CSi la instalaci\xF3n te cansa la mano, deja que lo haga la casa. No es pereza; es saber d\xF3nde poner la atenci\xF3n.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297730
+    m_Localized: Abrir Opciones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297731
+    m_Localized: Cerrar
     m_Metadata:
       m_Items: []
   references:

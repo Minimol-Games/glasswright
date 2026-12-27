@@ -7819,30 +7819,6 @@ MonoBehaviour:
     m_Localized: A casa faz
     m_Metadata:
       m_Items: []
-  - m_Id: 8789965320126489
-    m_Localized: Conferir contra a luz
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126490
-    m_Localized: "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a confer\xEAncia \xE9 anotada."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126491
-    m_Localized: "Levar o vitral ao cavalete de luz antes de embalar ou instalar. A casa faz: a confer\xEAncia \xE9 anotada."
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126492
-    m_Localized: "Em cada jeito de jogar: Relaxar: Eu fa\xE7o \xB7 A oficina completa: Eu fa\xE7o \xB7 S\xF3 montar: Eu fa\xE7o"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126493
-    m_Localized: "Eu fa\xE7o"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126494
-    m_Localized: A casa faz
-    m_Metadata:
-      m_Items: []
   - m_Id: 8789965320126495
     m_Localized: "Instala\xE7\xE3o na casa do cliente"
     m_Metadata:
@@ -8469,6 +8445,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8789965320126651
     m_Localized: "Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801742841872384
+    m_Localized: "<i>Bilhete da Ada:</i> \u201CSe a conversa na visita cansar a m\xE3o, deixe que a casa fa\xE7a. N\xE3o \xE9 pregui\xE7a; \xE9 saber onde gastar a aten\xE7\xE3o.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297728
+    m_Localized: "<i>Bilhete da Ada:</i> \u201CSe a medi\xE7\xE3o cansar a m\xE3o, deixe que a casa fa\xE7a. N\xE3o \xE9 pregui\xE7a; \xE9 saber onde gastar a aten\xE7\xE3o.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297729
+    m_Localized: "<i>Bilhete da Ada:</i> \u201CSe a instala\xE7\xE3o cansar a m\xE3o, deixe que a casa fa\xE7a. N\xE3o \xE9 pregui\xE7a; \xE9 saber onde gastar a aten\xE7\xE3o.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297730
+    m_Localized: "Abrir Op\xE7\xF5es"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297731
+    m_Localized: Fechar
     m_Metadata:
       m_Items: []
   references:

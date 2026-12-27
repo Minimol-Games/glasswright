@@ -7821,30 +7821,6 @@ MonoBehaviour:
     m_Localized: The house does it
     m_Metadata:
       m_Items: []
-  - m_Id: 8789965320126489
-    m_Localized: Check against the light
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126490
-    m_Localized: 'Take the window to the light easel before packing or installing. The house does it: the check is noted.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126491
-    m_Localized: 'Take the window to the light easel before packing or installing. The house does it: the check is noted.'
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126492
-    m_Localized: "In each way to play: Unwind: I do it \xB7 The full workshop: I do it \xB7 Just assemble: I do it"
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126493
-    m_Localized: I do it
-    m_Metadata:
-      m_Items: []
-  - m_Id: 8789965320126494
-    m_Localized: The house does it
-    m_Metadata:
-      m_Items: []
   - m_Id: 8789965320126495
     m_Localized: Installing at the client's house
     m_Metadata:
@@ -8479,6 +8455,26 @@ MonoBehaviour:
       m_Items: []
   - m_Id: 8789965320126651
     m_Localized: Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801742841872384
+    m_Localized: "<i>A note from Ada:</i> \u201CIf the talk on the visit tires your hand, let the house do it. It isn\u2019t laziness; it\u2019s knowing where to spend your attention.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297728
+    m_Localized: "<i>A note from Ada:</i> \u201CIf the measuring tires your hand, let the house do it. It isn\u2019t laziness; it\u2019s knowing where to spend your attention.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297729
+    m_Localized: "<i>A note from Ada:</i> \u201CIf the installation tires your hand, let the house do it. It isn\u2019t laziness; it\u2019s knowing where to spend your attention.\u201D \u2014 A."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297730
+    m_Localized: Open Options
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8801743412297731
+    m_Localized: Close
     m_Metadata:
       m_Items: []
   references:

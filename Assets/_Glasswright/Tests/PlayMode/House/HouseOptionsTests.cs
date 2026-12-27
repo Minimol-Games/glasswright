@@ -15,7 +15,7 @@ using UnityEngine.TestTools;
 namespace Glasswright.PlayMode.Tests.House
 {
     /// <summary>
-    /// E11 · as Opções pela pausa: as abas, a troca dos valores pelas teclas, a ajuda, a volta à pausa e, na bancada, a mesa
+    /// E11 · as Opções pela pausa: as abas, a troca dos valores pelas teclas, a ajuda, a volta à casa e, na bancada, a mesa
     /// com as opções novas e surda às teclas enquanto a tela está aberta (HTML: T10).
     /// </summary>
     public sealed class HouseOptionsTests : InputTestFixture
@@ -56,7 +56,7 @@ namespace Glasswright.PlayMode.Tests.House
         private const int PauseOptions = 6;
 
         [UnityTest]
-        public IEnumerator PauseOptions_KeysChangeValuesAndTabs_AndEscGoesBackToThePause()
+        public IEnumerator PauseOptions_KeysChangeValuesAndTabs_AndEscGoesBackToTheHouse()
         {
             yield return LoadScene();
             _boot.OpenPause();
@@ -88,9 +88,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.escapeKey);
             Assert.IsFalse(view.Shown);
             yield return null;
-            Assert.IsTrue(_boot.Pause.Shown, "HTML: NV.resume");
-            yield return Tap(_keyboard.escapeKey);
-            yield return null;
+            Assert.IsFalse(_boot.Pause.Shown, "HTML: NV.resume, direto à casa");
             Assert.IsNull(_boot.Owner.Top);
         }
 

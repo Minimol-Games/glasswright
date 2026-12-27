@@ -190,6 +190,28 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
         }
 
+        [UnityTest]
+        public IEnumerator SecondMeasure_AdasNote_OpensTheOptions()
+        {
+            yield return Open("E01", "automatica");
+            _boot.State.StageRepeats[CraftStage.Measure.ToString()] = 1;
+            for (var i = 0; i < 600 && _boot.Input.Focused?.Verb?.GetLocalizedString() != "Guardar a ficha"; i++) yield return null;
+            _boot.Input.Focused.Activate();
+            Assert.AreEqual(RoomIds.Shop, _boot.Navigation.Current);
+            Assert.IsFalse(_boot.State.CraftNoteShown, "sair durante a espera não perde o bilhete");
+            yield return new WaitForSecondsRealtime(4.3f);
+            Assert.IsTrue(_boot.Confirm.Shown, "HTML: Bt(4, NV.conf)");
+            StringAssert.Contains("Se a medi\u00E7\u00E3o cansar a m\u00E3o", _boot.Confirm.Text);
+            Assert.AreEqual("Abrir Op\u00E7\u00F5es", _boot.Confirm.OkText);
+            Assert.IsTrue(_boot.State.CraftNoteShown);
+            yield return new WaitForSecondsRealtime(0.5f);
+            _boot.Confirm.MoveFocus();
+            if (_boot.Confirm.FocusIndex != 0) _boot.Confirm.MoveFocus();
+            _boot.Confirm.PressFocused();
+            Assert.IsTrue(_boot.OptionsScreen.Shown);
+            Assert.AreEqual(0, _boot.OptionsScreen.Page.Tab, "HTML: aba Of\u00EDcio");
+        }
+
         // Mede a cota da vez com a mão certa e devolve o passo seguinte.
         private IEnumerator MeasureRight()
         {
