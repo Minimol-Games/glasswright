@@ -170,6 +170,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Baixo consumo | `LowPower` (`BenchTableOptions`, `TableSurface`, `TableCameraRig`, `TableSolderLayer`) | `acesso.baixo_consumo`, `R.baixoConsumo` | H |
 | Aviso do baixo consumo | `LowPowerHint`, `GameState.LowPowerSuggested` | `_e`, `quedaQuadros`, `sugeriuBaixoConsumo` | H: sugere o modo uma vez, quando a bancada fica lenta |
 | Brilho de acerto | `RightSpotGlow` | `mesa.brilho`, `brilhoAlvo`, `_ftxAlvo` | D04: o lugar certo acende com a peça perto |
+| Canto da câmera | `CameraCorner` | `streamer.canto` | O canto da mesa que as peças evitam, para a câmera de quem transmite |
 | Atalhos de teclado | `Shortcuts` | `controles.atalhos`, `c4` | As teclas das ações da bancada, que o jogador troca nas Opções |
 | Correção de cor (daltonismo) e brilho | `ScreenCorrection` | `GW102_CB`, `gw102_aplica` | H |
 | Luz do vitral aos pés do cliente | `WindowLight`, `SetFloorLight` | `GWBinst.cor`, `tinge` | F01 |

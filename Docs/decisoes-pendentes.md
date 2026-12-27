@@ -17,6 +17,9 @@ o lugar certo (plano, convenções ou `desvios.md`).
   real, abre a página da Steam", e "Cinco perguntas", uma pesquisa cujas respostas ficam só no save. Opções: (a) a lista
   de desejos abre a página da Steam, e falta o endereço dela; (b) também a pesquisa, e falta dizer para onde vão as
   respostas; (c) nenhum dos dois. Enquanto isso, a tela tem só "Continuar no modo livre" e "Voltar à oficina".
+- 27/12/2026 · **Registro de jogo** (H, `acesso.registro`). O HTML guarda no save, sem nome, o tempo de cada etapa e as ajudas
+  usadas, para o jogador exportar um arquivo e mandar a quem testa. Opções: (a) portar o registro e a exportação; (b) usar
+  um serviço de estatísticas depois do porte; (c) não ter. Enquanto isso, a opção não aparece e nada é registrado.
 
 ## Decididas
 
