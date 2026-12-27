@@ -1,5 +1,7 @@
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Options;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -14,7 +16,7 @@ namespace Glasswright.UI.Bench
     /// (bench.gesture.rotate).
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchGestureLabelView : MonoBehaviour, IBenchGestureLabel
+    public sealed class BenchGestureLabelView : MonoBehaviour, IBenchGestureLabel, IKeyLabels
     {
         private const string HiddenClass = "gw-girar-escondido";
 
@@ -82,8 +84,17 @@ namespace Glasswright.UI.Bench
         private void UpdateText()
         {
             if (_pill == null) return;
-            _pill.text = GestureLabel.FixedText(_gamepad) ??
-                         Text("bench.gesture.rotate", GestureLabel.RotateKey) ?? GestureLabel.RotateKey;
+            var key = _keys != null ? _keys.Relabel(GestureLabel.RotateKey) : GestureLabel.RotateKey;
+            _pill.text = GestureLabel.FixedText(_gamepad) ?? Text("bench.gesture.rotate", key) ?? key;
+        }
+
+        private ShortcutLabels _keys;
+
+        /// <inheritdoc />
+        public void SetKeyLabels(ShortcutLabels labels)
+        {
+            _keys = labels;
+            UpdateText();
         }
 
         // A tela lógica de 1920 × 1080 cabe na janela (como as barras da mesa).

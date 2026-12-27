@@ -56,16 +56,32 @@ namespace Glasswright.App.House
                 MoveTab = direction => AtTheOptions(() => _options.MoveTab(direction)),
                 Move = direction =>
                 {
+                    _shortcutMessage = null;
                     _options.Move(direction);
                     _optionsView.Refresh(OptionsContent(), true);
                 },
                 Focus = row =>
                 {
-                    if (row == _options.Index) return;
+                    if (row == _options.Index && _options.Shortcut < 0 || _listening >= 0) return;
+                    _shortcutMessage = null;
                     _options.Focus(row);
                     _optionsView.Refresh(OptionsContent());
                 },
-                Step = direction => AfterChoosing(_options.Step(direction)),
+                Step = direction => AfterChoosing(_options.Step(direction), true),
+                Press = () =>
+                {
+                    if (_options.Shortcut >= 0) PressShortcut(_options.Shortcut);
+                    else AfterChoosing(_options.Step(1));
+                },
+                FocusShortcut = shortcut =>
+                {
+                    if (shortcut == _options.Shortcut || _listening >= 0) return;
+                    _shortcutMessage = null;
+                    _options.FocusShortcut(shortcut);
+                    _optionsView.Refresh(OptionsContent());
+                },
+                PressShortcut = PressShortcut,
+                Key = OnShortcutKey,
                 Choose = (row, value) => AfterChoosing(_options.Choose(row, value)),
                 Leave = LeaveOptions,
             });
@@ -73,12 +89,13 @@ namespace Glasswright.App.House
 
         private void AtTheOptions(Action act)
         {
+            StopListening();
             act();
             _optionsView.Rebuild(OptionsContent());
         }
 
         // As opções da mesa e do ofício valem quando a etapa delas chega; a tela cheia e a língua, na hora.
-        private void AfterChoosing(bool changed)
+        private void AfterChoosing(bool changed, bool scroll = false)
         {
             var id = _options.Selected.Id;
             if (changed && id == OptionsCatalog.FullScreen)
@@ -90,7 +107,8 @@ namespace Glasswright.App.House
                 _optionsView.Rebuild(OptionsContent());
                 return;
             }
-            _optionsView.Refresh(OptionsContent());
+            if (_options.Shortcut >= 0) _shortcutMessage = null;
+            _optionsView.Refresh(OptionsContent(), scroll && _options.Shortcut >= 0);
         }
 
         // HTML: volta à casa, sem a pausa (NV.resume), ou à mesa, com as opções novas. A camada sai no quadro seguinte,
@@ -99,10 +117,12 @@ namespace Glasswright.App.House
         {
             if (_options == null) return;
             var changed = _options.Changed;
+            StopListening();
             _options = null;
             _optionsView.Close();
             if (BenchOpen && changed)
             {
+                ShowShortcuts(_benchSceneLoaded.GetRootGameObjects());
                 KeepTable();
                 ShowTable(null);
             }
@@ -148,7 +168,7 @@ namespace Glasswright.App.House
             for (var i = 0; i < tabs.Length; i++) tabs[i] = Options(OptionsText.TabCraft + i);
             var selected = _options.Selected;
             var at = CatalogIndex(selected);
-            return new OptionsPage
+            var page = new OptionsPage
             {
                 Title = Options(OptionsText.Title),
                 Tabs = tabs,
@@ -163,7 +183,10 @@ namespace Glasswright.App.House
                 Defaults = At(_optionDefaults, at),
                 Keys = Options(OptionsText.Keys),
                 PadKeys = Options(OptionsText.PadKeys),
+                Shortcuts = ShortcutsContent(),
             };
+            if (selected.Id == OptionsCatalog.KeyboardShortcuts) DescribeShortcut(page, at);
+            return page;
         }
 
         private OptionsRow[] OptionRows()
@@ -180,6 +203,11 @@ namespace Glasswright.App.House
                     Description = At(_optionDescriptions, at),
                     Values = new string[o.Values.Count],
                 };
+                if (o.Id == OptionsCatalog.KeyboardShortcuts)
+                {
+                    row.Values = new string[0];
+                    continue;
+                }
                 var first = FirstValueIndex(at);
                 for (var v = 0; v < o.Values.Count; v++)
                 {

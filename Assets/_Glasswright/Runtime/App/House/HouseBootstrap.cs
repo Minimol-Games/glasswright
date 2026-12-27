@@ -632,6 +632,7 @@ namespace Glasswright.App.House
         private void Awake()
         {
             State = TakeSavedState();
+            ApplyShortcuts();
             StartAchievements();
             Navigation = new RoomNavigation(State);
             Owner = new InputOwner();
@@ -705,6 +706,7 @@ namespace Glasswright.App.House
             yield return _previousHour;
             yield return _nextHour;
             yield return _notebookKey;
+            yield return _benchPauseKey;
         }
 
         private (int coins, int day, bool folded, bool early, Locale locale) _statusKey = (-1, -1, false, false, null);

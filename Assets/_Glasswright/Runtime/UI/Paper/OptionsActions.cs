@@ -23,6 +23,18 @@ namespace Glasswright.UI.Paper
         /// <summary>Escolhe um valor de uma linha.</summary>
         public Action<int, int> Choose;
 
+        /// <summary>Enter, Espaço ou A na linha em foco.</summary>
+        public Action Press;
+
+        /// <summary>O ponteiro entrou numa tecla da lista, ou no botão de restaurar.</summary>
+        public Action<int> FocusShortcut;
+
+        /// <summary>O clique numa tecla da lista, ou no botão de restaurar.</summary>
+        public Action<int> PressShortcut;
+
+        /// <summary>A tecla nova, pelo nome do Input System; null desiste (B do gamepad).</summary>
+        public Action<string> Key;
+
         public Action Leave;
     }
 }

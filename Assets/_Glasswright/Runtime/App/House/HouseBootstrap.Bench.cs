@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Glasswright.Bench.Table;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
+using Glasswright.Core.Options;
 using Glasswright.Core.State;
 using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
@@ -108,6 +109,7 @@ namespace Glasswright.App.House
             BenchOrder = id;
             BenchBoard = board;
             Bench.Init(State);
+            ShowShortcuts(_benchSceneLoaded.GetRootGameObjects());
             Bench.OrderFinished += OnBenchOrderFinished;
             if (_benchBack != null)
             {
@@ -267,9 +269,13 @@ namespace Glasswright.App.House
             SuspendBench(_pauseLayer != null || _optionsLayer != null);
             if (_pause == null || _pause.Shown || _optionsLayer != null) return;
             UpdateLowPowerHint();
-            if (Pressed(_back) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false))
+            if (Pressed(_back) && !BackspaceIsAShortcut() || Pressed(_benchPauseKey) || (Gamepad.current?.startButton.wasPressedThisFrame ?? false))
                 OpenBenchPause();
         }
+
+        // O Backspace também volta na casa; na mesa ele pode ser a tecla de outra ação.
+        private bool BackspaceIsAShortcut() => (Keyboard.current?.backspaceKey.wasPressedThisFrame ?? false) &&
+            Shortcuts.ActionOf(State, "backspace") is string id && id != Shortcuts.Pause;
 
         private bool _benchSuspended;
 

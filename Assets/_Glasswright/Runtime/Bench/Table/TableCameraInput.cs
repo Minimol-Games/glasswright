@@ -34,6 +34,9 @@ namespace Glasswright.Bench.Table
         [SerializeField] private InputActionReference _point;
         [SerializeField] private InputActionReference _press;
         [SerializeField] private InputActionReference _scroll;
+
+        [Tooltip("O botão do meio leva a mesa, mesmo por cima das peças (HTML: button === 1).")]
+        [SerializeField] private InputActionReference _panButton;
         [SerializeField] private InputActionReference _modifier;
         [SerializeField] private InputActionReference _zoomIn;
         [SerializeField] private InputActionReference _zoomOut;
@@ -56,6 +59,7 @@ namespace Glasswright.Bench.Table
         private readonly TableDrag _drag = new TableDrag();
         private readonly TablePad _pad = new TablePad();
         private double2 _pointer = new double2(TableLayout.ScreenWidth / 2, TableLayout.ScreenHeight / 2);
+        private bool _dragByMiddle;
         private bool _dragByPad;
 
         private void OnEnable()
@@ -74,6 +78,7 @@ namespace Glasswright.Bench.Table
             yield return _point;
             yield return _press;
             yield return _scroll;
+            yield return _panButton;
             yield return _modifier;
             yield return _zoomIn;
             yield return _zoomOut;
@@ -109,7 +114,19 @@ namespace Glasswright.Bench.Table
                 _dragByPad = true;
             }
 
-            if (_dragByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press)) _drag.End();
+            if (Pressed(_panButton) && onTable &&
+                !(_pieces != null && (_pieces.Soldering || _pieces.OverInterface(_pointer))))
+            {
+                _drag.Begin(_pointer);
+                _dragByPad = false;
+                _dragByMiddle = true;
+            }
+
+            if (_dragByMiddle ? Released(_panButton) : _dragByPad ? !pad || _cursor.ReleasedThisFrame : Released(_press))
+            {
+                _drag.End();
+                _dragByMiddle = false;
+            }
             var pan = _drag.Move(_dragByPad && pad ? _cursor.Position : _pointer);
             if (!pan.Equals(double2.zero)) cam.Pan(pan);
 

@@ -10,6 +10,9 @@ namespace Glasswright.UI.Paper
         public int Tab;
         public OptionsRow[] Rows = Array.Empty<OptionsRow>();
         public int Focused;
+
+        /// <summary>Os atalhos de teclado, ou null fora da aba deles.</summary>
+        public ShortcutList Shortcuts;
         public string HelpHeading;
         public string HelpName;
 

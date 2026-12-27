@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using Glasswright.Core.Bench.Table;
+using Glasswright.Core.Options;
 using Glasswright.Framework.Bench;
+using Glasswright.Framework.Input;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Tables;
@@ -14,7 +16,7 @@ namespace Glasswright.UI.Bench
     /// itens a cada quadro; a barra só é refeita quando eles mudam.
     /// </summary>
     [RequireComponent(typeof(UIDocument))]
-    public sealed class BenchHintsView : MonoBehaviour, IBenchHints
+    public sealed class BenchHintsView : MonoBehaviour, IBenchHints, IKeyLabels
     {
         private const string HiddenClass = "gw-dicas-escondido";
 
@@ -77,6 +79,15 @@ namespace Glasswright.UI.Bench
             Refresh();
         }
 
+        private ShortcutLabels _keys;
+
+        /// <inheritdoc />
+        public void SetKeyLabels(ShortcutLabels labels)
+        {
+            _keys = labels;
+            Refresh();
+        }
+
         private void Refresh()
         {
             if (_root == null) return;
@@ -92,7 +103,8 @@ namespace Glasswright.UI.Bench
                 it.EnableInClassList("gw-dicas__it--sem-tecla", item.Keys.Length == 0);
                 for (var k = 0; k < item.Keys.Length; k++)
                 {
-                    var key = MakeLabel(item.Keys[k], "gw-dicas__tecla");
+                    var key = MakeLabel(!_gamepad && _keys != null ? _keys.Relabel(item.Keys[k]) : item.Keys[k],
+                        "gw-dicas__tecla");
                     key.AddToClassList(_gamepad ? "gw-dicas__glifo" : "gw-dicas__kbd");
                     key.EnableInClassList("gw-dicas__glifo--primeiro", _gamepad && k == 0);
                     it.Add(key);

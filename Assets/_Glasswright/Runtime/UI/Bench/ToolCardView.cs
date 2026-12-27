@@ -1,6 +1,7 @@
 using System;
 using System.Globalization;
 using Glasswright.Core.Bench.Tools;
+using Glasswright.Core.Options;
 using Glasswright.Framework.Bench;
 using Glasswright.Framework.Input;
 using Glasswright.UI.Paper;
@@ -20,7 +21,7 @@ namespace Glasswright.UI.Bench
     /// (bench.card.*). O "Entendi" vem do botão, do Enter, do Espaço, do Esc e do A ou B do gamepad
     /// (HTML: act e key); quem decide se já vale é a bancada.
     /// </summary>
-    public sealed class ToolCardView : MonoBehaviour, IToolCardScreen, ISuspendable
+    public sealed class ToolCardView : MonoBehaviour, IToolCardScreen, ISuspendable, IKeyLabels
     {
         private const string HiddenClass = "gw-cartao-escondido";
         private const string WaitClass = "cartao__ok--espera";
@@ -121,6 +122,17 @@ namespace Glasswright.UI.Bench
 
         private void OnOk() => Confirmed?.Invoke();
 
+        private ShortcutLabels _keys;
+
+        /// <inheritdoc />
+        public void SetKeyLabels(ShortcutLabels labels)
+        {
+            _keys = labels;
+            Refresh();
+        }
+
+        private string Relabel(string key) => _keys != null ? _keys.Relabel(key) : key;
+
         private void Refresh()
         {
             if (_root == null) return;
@@ -139,9 +151,9 @@ namespace Glasswright.UI.Bench
             // HTML: "Tecla " + KEY(tecla) + (tecla2 ? " e " + KEY(tecla2) : "") + " " + como + ".".
             var key = _card.Key != null;
             Set("card-key-word", key ? Text("bench.card.key").TrimEnd() : null);
-            Set("card-key", _card.Key);
+            Set("card-key", Relabel(_card.Key));
             Set("card-and", _card.Key2 != null ? Text("bench.card.and").Trim() : null);
-            Set("card-key2", _card.Key2);
+            Set("card-key2", Relabel(_card.Key2));
             Set("card-how", Text($"bench.card.{id}.how") + ".");
             Set("card-ada", $"“{Text($"bench.card.{id}.ada")}” — A.");
             Set("card-later", Text(_lesson ? "bench.card.lesson.later" : "bench.card.later"));

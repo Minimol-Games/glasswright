@@ -691,6 +691,7 @@ MonoBehaviour:
   _point: {fileID: -7062343183234178504, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _press: {fileID: 6070785748809224981, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _scroll: {fileID: 3583632061388961538, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _panButton: {fileID: 3699162603782849055, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _modifier: {fileID: -4039236447463291790, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _zoomIn: {fileID: -4651643395580005693, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _zoomOut: {fileID: -298858269518946763, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
@@ -738,6 +739,7 @@ MonoBehaviour:
   _locator: {fileID: 9136309386254389512, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _magnifier: {fileID: -7835239049555238371, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _closeUp: {fileID: -3027094251284269290, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _cloth: {fileID: 2565047863705569509, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _toggleHold: 0
 --- !u!114 &5749191956410586202
 MonoBehaviour:
