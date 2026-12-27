@@ -815,6 +815,7 @@ namespace Glasswright.App.House
             UpdateInstall();
             TickSpring();
             UpdateGramophone();
+            WatchEnding();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
             if (Owner == null || Owner.Top != null) return;
             if (Navigation.Screen != null)
@@ -1642,7 +1643,7 @@ namespace Glasswright.App.House
             {
                 var i = Array.IndexOf(GlassFlow.Families, f);
                 var name = i >= 0 && i < _glassFamilies.Length ? _glassFamilies[i].GetLocalizedString() : f;
-                var color = i >= 0 && i < _glassFamilyColors.Length ? _glassFamilyColors[i] : Color.gray;
+                var color = FamilyColor(f);
                 var label = name + " " + GlassRules.FormatSquareMeters(card.Need.Get(f), separator);
                 var missing = card.Shortfall.Get(f);
                 var shortText = missing > 0

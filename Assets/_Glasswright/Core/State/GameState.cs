@@ -26,6 +26,9 @@ namespace Glasswright.Core.State
         /// <summary>A demo terminou: as seis janelas acesas já foram vistas (de.fim).</summary>
         public bool End { get; set; }
 
+        /// <summary>O último postal da Ada, sobre as seis janelas, já foi guardado (flags.gwT7.postalFinal).</summary>
+        public bool FinalPostcardRead { get; set; }
+
         /// <summary>Etapa do tutorial da casa: 0 antes da carta da Ada, 1 depois (de.ftue).</summary>
         public int Ftue { get; set; }
 

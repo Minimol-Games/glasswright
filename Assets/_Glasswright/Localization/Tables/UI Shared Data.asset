@@ -7523,6 +7523,78 @@ MonoBehaviour:
     m_Key: gazette.note4
     m_Metadata:
       m_Items: []
+  - m_Id: 8772210390892544
+    m_Key: ending.postcardHeader
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991296
+    m_Key: ending.postcardPlace
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991297
+    m_Key: ending.postcardBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991298
+    m_Key: ending.postcardSignature
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991299
+    m_Key: ending.postmark
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991300
+    m_Key: ending.postcardAddress
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991301
+    m_Key: ending.postcardButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991302
+    m_Key: ending.bannerTitle
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991303
+    m_Key: ending.bannerBody
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991304
+    m_Key: ending.bannerButton
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991305
+    m_Key: ending.finaleHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991306
+    m_Key: ending.finalePhrase
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991307
+    m_Key: ending.finaleSkip
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991308
+    m_Key: ending.thanks
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991309
+    m_Key: ending.fullGameHeading
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991310
+    m_Key: ending.fullGameItems
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991311
+    m_Key: ending.freeMode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8772210759991312
+    m_Key: ending.workshop
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -1,0 +1,54 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/Themes/Glasswright.uss" />
+    <Style src="project://database/Assets/_Glasswright/UI/Paper/Ending.uss" />
+    <ui:VisualElement name="fim-tela" class="gw-fim gw-fim--oculto">
+        <ui:VisualElement name="fim-postal" class="gw-fim__postal gw-fim--oculto">
+            <ui:VisualElement class="gw-fim__cartao">
+                <ui:Label name="fim-postal-cab" class="gw-fim__texto gw-fim__cartao-cab" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-fim__cartao-lados">
+                    <ui:VisualElement class="gw-fim__cartao-escrito">
+                        <ui:Label name="fim-postal-lugar" class="gw-fim__texto gw-fim__cartao-lugar" picking-mode="Ignore" />
+                        <ui:Label name="fim-postal-texto" class="gw-fim__texto gw-fim__cartao-texto" picking-mode="Ignore" />
+                        <ui:Label name="fim-postal-assina" class="gw-fim__texto gw-fim__cartao-assina" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                    <ui:VisualElement class="gw-fim__cartao-endereco">
+                        <ui:VisualElement name="fim-selo" class="gw-fim__selo" picking-mode="Ignore" />
+                        <ui:VisualElement name="fim-carimbo-aro" class="gw-fim__carimbo-aro" picking-mode="Ignore">
+                            <ui:Label name="fim-carimbo" class="gw-fim__texto gw-fim__carimbo" picking-mode="Ignore" />
+                        </ui:VisualElement>
+                        <ui:Label name="fim-postal-endereco" class="gw-fim__texto gw-fim__endereco" picking-mode="Ignore" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:Button name="fim-postal-guardar" class="gw-fim__guardar" focusable="false">
+                <ui:Label name="fim-postal-guardar-tecla" class="gw-fim__texto gw-fim__tecla" picking-mode="Ignore" />
+                <ui:Label name="fim-postal-guardar-texto" class="gw-fim__texto gw-fim__guardar-texto" picking-mode="Ignore" />
+            </ui:Button>
+        </ui:VisualElement>
+        <ui:VisualElement name="fim-cena" class="gw-fim__cena gw-fim--oculto">
+            <ui:Label name="fim-cena-cab" class="gw-fim__texto gw-fim__cena-cab" picking-mode="Ignore" />
+            <ui:VisualElement name="fim-janelas" class="gw-fim__janelas" picking-mode="Ignore" />
+            <ui:VisualElement name="fim-azul" class="gw-fim__azul" picking-mode="Ignore" />
+            <ui:Label name="fim-cena-frase" class="gw-fim__texto gw-fim__cena-frase" picking-mode="Ignore" />
+            <ui:VisualElement name="fim-pular" class="gw-fim__pular" picking-mode="Ignore">
+                <ui:VisualElement name="fim-pular-cheio" class="gw-fim__pular-cheio" picking-mode="Ignore" />
+                <ui:Label name="fim-pular-texto" class="gw-fim__texto gw-fim__pular-texto" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="fim-obrigado" class="gw-fim__obrigado gw-fim--oculto">
+            <ui:VisualElement class="gw-fim__palco">
+                <ui:VisualElement name="fim-halo" class="gw-fim__halo" picking-mode="Ignore" />
+                <ui:VisualElement name="fim-rosacea" class="gw-fim__rosacea" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-fim__completo">
+                    <ui:Label name="fim-completo-cab" class="gw-fim__texto gw-fim__completo-cab" picking-mode="Ignore" />
+                    <ui:VisualElement name="fim-completo" />
+                </ui:VisualElement>
+                <ui:Label name="fim-obrigado-texto" class="gw-fim__texto gw-fim__obrigado-texto" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-fim__botoes">
+                    <ui:Button name="fim-livre" class="gw-fim__botao" focusable="false" />
+                    <ui:Button name="fim-oficina" class="gw-fim__botao" focusable="false" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>
