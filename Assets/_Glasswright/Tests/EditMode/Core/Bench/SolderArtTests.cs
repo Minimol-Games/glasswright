@@ -38,6 +38,7 @@ namespace Glasswright.Core.Tests.Bench
             var solder = new TableSolder(plan, (string)c["mode"] == "automatica", (bool)c["click"]!,
                 (bool)c["tutorial"]!, GestureTime.Normal);
             var reduced = (bool)c["reduced"]!;
+            var low = (bool?)c["low"] ?? false;
             var q = (double)c["network"]!["q"]!;
             var shapes = new List<CanvasShape>();
             var points = new List<double2>();
@@ -63,7 +64,7 @@ namespace Glasswright.Core.Tests.Bench
                         break;
                 }
 
-                SolderArt.Draw(solder, reduced, shapes, points, labels);
+                SolderArt.Draw(solder, reduced, shapes, points, labels, low);
                 var draw = (JArray)s["draw"]!;
                 var at = $"passo {i} ({s["op"]})";
                 CheckLabels((JArray)s["labels"]!, labels, at);

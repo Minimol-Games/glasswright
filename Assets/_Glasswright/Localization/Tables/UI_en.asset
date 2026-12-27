@@ -8773,6 +8773,30 @@ MonoBehaviour:
     m_Localized: Off
     m_Metadata:
       m_Items: []
+  - m_Id: 8941706879598592
+    m_Localized: Low power mode
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499328
+    m_Localized: Less glow at the bench; 30 frames per second.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499329
+    m_Localized: 30 frames per second in the whole game. At the bench, less glow on the glass and the solder, and the table lies flat. Good for a laptop on battery.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499330
+    m_Localized: 'Default: Off. No way to play changes this option.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499331
+    m_Localized: On
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499332
+    m_Localized: Off
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

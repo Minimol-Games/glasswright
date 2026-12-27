@@ -40,7 +40,11 @@ namespace Glasswright.Core.Bench.Table
         public static double ArtAlpha(double time, bool reducedMotion) =>
             time < 0 ? 0 : reducedMotion ? 1 : GlassBox.Ease(math.saturate(time / Duration));
 
-        /// <summary>O alfa do florescer com o acender <paramref name="glow"/> (HTML: Math.min(,42, ,42·acesa)).</summary>
-        public static double BloomAlpha(double glow) => math.min(MaxBloom, MaxBloom * glow);
+        /// <summary>
+        /// O alfa do florescer com o acender <paramref name="glow"/> (HTML: Math.min(,42, ,42·acesa)), a ,6 no baixo
+        /// consumo.
+        /// </summary>
+        public static double BloomAlpha(double glow, bool lowPower = false) =>
+            math.min(MaxBloom, MaxBloom * glow) * (lowPower ? .6 : 1);
     }
 }

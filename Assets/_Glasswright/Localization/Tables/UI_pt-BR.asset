@@ -8763,6 +8763,30 @@ MonoBehaviour:
     m_Localized: Desligado
     m_Metadata:
       m_Items: []
+  - m_Id: 8941706879598592
+    m_Localized: Modo de baixo consumo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499328
+    m_Localized: Menos brilho na bancada; 30 quadros por segundo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499329
+    m_Localized: "30 quadros por segundo no jogo todo. Na bancada, menos brilho no vidro e na solda, e a mesa fica sem inclina\xE7\xE3o. Bom para notebook na bateria."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499330
+    m_Localized: "Padr\xE3o: Desligado. Nenhum jeito de jogar muda esta op\xE7\xE3o."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499331
+    m_Localized: Ligado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499332
+    m_Localized: Desligado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

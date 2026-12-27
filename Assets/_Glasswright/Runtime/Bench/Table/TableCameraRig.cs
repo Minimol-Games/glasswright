@@ -26,6 +26,8 @@ namespace Glasswright.Bench.Table
         [Tooltip("Zoom de casa, em que as peças espalhadas cabem na tela (HTML: zCasa).")]
         [SerializeField, Range(.3f, 2.5f)] private float _homeZoom = 1;
 
+        private bool _lowPower;
+
         /// <summary>A câmera da mesa (zoom, translação e alvo).</summary>
         public TableCamera Model { get; } = new TableCamera();
 
@@ -43,11 +45,22 @@ namespace Glasswright.Bench.Table
             }
         }
 
-        // HTML: GWTILT, want = !movReduzido.
-        private bool Tilts => _tilted && !_reducedMotion;
+        /// <summary>H · o tampo não se inclina e a arte da mesa é feita a 1 px por px lógico, no máximo.</summary>
+        public bool LowPower
+        {
+            get => _lowPower;
+            set
+            {
+                _lowPower = value;
+                Model.Tilted = Tilts;
+            }
+        }
 
-        /// <summary>Pixels da tela por px lógico (HTML: R.pxr).</summary>
-        public double PixelRatio => Viewport.Scale;
+        // HTML: GWTILT, want = !baixoConsumo && !movReduzido.
+        private bool Tilts => _tilted && !_reducedMotion && !_lowPower;
+
+        /// <summary>Pixels da tela por px lógico (HTML: R.pxr, até 1 no baixo consumo).</summary>
+        public double PixelRatio => _lowPower ? System.Math.Min(1, Viewport.Scale) : Viewport.Scale;
 
         public Camera Camera => _camera;
 

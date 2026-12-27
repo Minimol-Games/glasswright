@@ -60,6 +60,9 @@ namespace Glasswright.Core.Bench.Table
         /// <summary>Contorno claro nas peças e a madeira mais clara (HTML: acesso.contraste_ui "ligado", p9).</summary>
         public bool HighContrast { get; set; }
 
+        /// <summary>Menos brilho na mesa e na solda, e o tampo sem inclinação (HTML: R.baixoConsumo).</summary>
+        public bool LowPower { get; set; }
+
         /// <summary>A câmera, a mesa de corte e as ferramentas trocam por corte (HTML: R.movReduzido).</summary>
         public bool ReducedMotion { get; set; }
 
@@ -96,6 +99,7 @@ namespace Glasswright.Core.Bench.Table
                 LightTable = Value("mesa.luz") == "ligada",
                 Silhouette = Value("mesa.silhueta") != "escondido",
                 HighContrast = OptionsCatalog.IsHighContrast(s, c),
+                LowPower = OptionsCatalog.IsLowPower(s, c),
                 ReducedMotion = OptionsCatalog.IsMotionReduced(s, c),
             };
         }

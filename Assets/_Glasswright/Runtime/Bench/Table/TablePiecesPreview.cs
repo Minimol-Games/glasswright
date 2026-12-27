@@ -274,6 +274,7 @@ namespace Glasswright.Bench.Table
         };
 
         private readonly List<BenchTool> _pressed = new List<BenchTool>();
+        private bool _lowPower;
         private readonly PilesPanel _pilesPanel = new PilesPanel();
         private readonly List<PileRow> _pileRowPool = new List<PileRow>();
         private readonly Dictionary<TablePile, PileRow> _pileRows = new Dictionary<TablePile, PileRow>();
@@ -601,12 +602,19 @@ namespace Glasswright.Bench.Table
             _counterOption = o.Counter;
             _cuttingReducedMotion = o.ReducedMotion;
             _toolsReducedMotion = o.ReducedMotion;
-            if (_rig != null) _rig.ReducedMotion = o.ReducedMotion;
+            _lowPower = o.LowPower;
+            if (_rig != null)
+            {
+                _rig.ReducedMotion = o.ReducedMotion;
+                _rig.LowPower = o.LowPower;
+            }
             if (_input != null) _input.ToggleHold = o.ToggleHold;
             if (_cameraInput != null) _cameraInput.InvertWheel = o.InvertWheel;
             if (_surface == null) return;
             _surface.Lit = o.LightTable;
             _surface.HighContrast = o.HighContrast;
+            _surface.LowPower = o.LowPower;
+            if (_surface.SolderLayer != null) _surface.SolderLayer.LowPower = o.LowPower;
             _surface.SilhouetteVisible = o.Silhouette;
         }
 
@@ -1454,7 +1462,7 @@ namespace Glasswright.Bench.Table
             }
             var origin = TableBoardFit.For(_glass).Origin;
             var dust = new PolishDust(_glass, _cut, PolishPoint.From(solder.Plan, origin));
-            _polish = new TablePolish(dust, _polishMode, _table.Setup.ReducedMotion, false);
+            _polish = new TablePolish(dust, _polishMode, _table.Setup.ReducedMotion, _lowPower);
             _polish.Closed += OnPolishClosed;
             _cleaning?.BeginPolish();
             if (_input != null) _input.SetPolish(_polish, origin);

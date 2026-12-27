@@ -73,6 +73,10 @@ namespace Glasswright.Core.Tests.Bench
             Assert.AreEqual(expected, TableCompletion.BloomAlpha(glow), 1e-12);
 
         [Test]
+        public void BloomAlpha_LowPower_Is60Percent() =>
+            Assert.AreEqual(.42 * .6, TableCompletion.BloomAlpha(1, true), 1e-12);
+
+        [Test]
         public void Glow_TimeOver06Clamped()
         {
             Assert.AreEqual(0, TableCompletion.Glow(-1));

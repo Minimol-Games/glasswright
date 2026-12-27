@@ -8759,6 +8759,30 @@ MonoBehaviour:
     m_Localized: Desactivado
     m_Metadata:
       m_Items: []
+  - m_Id: 8941706879598592
+    m_Localized: Modo de bajo consumo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499328
+    m_Localized: Menos brillo en el banco; 30 fotogramas por segundo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499329
+    m_Localized: "30 fotogramas por segundo en todo el juego. En el banco, menos brillo en el vidrio y la soldadura, y la mesa queda sin inclinaci\xF3n. Ideal para un port\xE1til con bater\xEDa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499330
+    m_Localized: "Por defecto: Desactivado. Ninguna forma de jugar cambia esta opci\xF3n."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499331
+    m_Localized: Activado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8941709014499332
+    m_Localized: Desactivado
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

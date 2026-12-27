@@ -21,6 +21,7 @@ namespace Glasswright.Core.Options
         public const string Cursor = "acesso.cursor";
         public const string ColorCorrection = "acesso.daltonismo";
         public const string ReducedMotion = "acesso.movimento";
+        public const string LowPower = "acesso.baixo_consumo";
         public const string Brightness = "visual.brilho";
 
         private const string Off = "desligado";
@@ -63,6 +64,7 @@ namespace Glasswright.Core.Options
             Plain(OptionTab.Accessibility, "acesso.alternar", Off, "ligado", Off),
             Plain(OptionTab.Accessibility, "acesso.gestos_clique", Off, "ligado", Off),
 
+            Plain(OptionTab.Display, LowPower, Off, "ligado", Off),
             Plain(OptionTab.Display, Brightness, "100", "80", "90", "100", "110", "120"),
             Plain(OptionTab.Display, FullScreen, "desligada", "desligada", "ligada"),
             Plain(OptionTab.Controls, "controles.inverter_roda", Off, "ligado", Off),
@@ -79,6 +81,9 @@ namespace Glasswright.Core.Options
 
         /// <summary>Interface em alto contraste ligada (HTML: a classe alto-contraste do palco e p9).</summary>
         public static bool IsHighContrast(GameState s, IGameContent c) => OptionsFlow.Value(s, c, HighContrast) == "ligado";
+
+        /// <summary>Modo de baixo consumo ligado (HTML: R.baixoConsumo).</summary>
+        public static bool IsLowPower(GameState s, IGameContent c) => OptionsFlow.Value(s, c, LowPower) == "ligado";
 
         /// <summary>Movimento reduzido ligado (HTML: R.movReduzido).</summary>
         public static bool IsMotionReduced(GameState s, IGameContent c) => OptionsFlow.Value(s, c, ReducedMotion) == "ligado";

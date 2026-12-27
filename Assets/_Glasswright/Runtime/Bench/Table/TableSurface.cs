@@ -86,7 +86,7 @@ namespace Glasswright.Bench.Table
                  "as opções (E11).")]
         [SerializeField] private bool _silhouetteVisible = true;
 
-        private bool _highContrast;
+        private bool _highContrast, _lowPower;
         private MaterialPropertyBlock _props;
         private WindowArtRenderer _renderer;
         private readonly TableQuality _quality = new TableQuality();
@@ -147,6 +147,18 @@ namespace Glasswright.Bench.Table
         {
             get => _lit;
             set => _lit = value;
+        }
+
+        /// <summary>H · sem o bloom e as faixas de brilho do vidro, e o florescer a ,6 (HTML: R.baixoConsumo).</summary>
+        public bool LowPower
+        {
+            get => _lowPower;
+            set
+            {
+                if (_lowPower == value) return;
+                _lowPower = value;
+                _layersDirty = _looseDirty = true;
+            }
         }
 
         /// <summary>H · contorno claro nas peças e a madeira mais clara (HTML: acesso.contraste_ui, p9 e refazerPecas).</summary>
@@ -556,15 +568,15 @@ namespace Glasswright.Bench.Table
             }
             _props.SetTexture(PlacedGlassId, _layerGlass);
             _props.SetTexture(PlacedGlowId, _layerGlow);
-            _props.SetTexture(BloomId, _bloom);
+            if (_bloom != null) _props.SetTexture(BloomId, _bloom);
             var complete = _placed.Count == _pieces.Count;
             var glow = !_lit || complete ? 0
                 : _rig.ReducedMotion ? GlowReduced
                 : GlowBase + GlowSwing * math.sin(Time.unscaledTimeAsDouble * GlowSpeed);
             // O fator do vidro principal (FTQ_FATOR_VIDRO) fica em 1 até o catálogo trazer o vidro_principal.
             // D05 · o pulso do momento de janela (HTML: v._ftqPulso no gw103_janela).
-            var bloom = _lit ? BoardBloom.Alpha(_tableLight, null, TableWindowMoment.PulseAge(_completeTime)) : 0;
-            _props.SetVector(LayersId, new Vector4(1, (float)glow, (float)bloom, _lit ? 1 : 0));
+            var bloom = _lit && !_lowPower ? BoardBloom.Alpha(_tableLight, null, TableWindowMoment.PulseAge(_completeTime)) : 0;
+            _props.SetVector(LayersId, new Vector4(1, (float)glow, (float)bloom, _lit && !_lowPower ? 1 : 0));
             SetSheen(cam);
         }
 
@@ -573,7 +585,7 @@ namespace Glasswright.Bench.Table
         private void SetCompletion()
         {
             var art = TableCompletion.ArtAlpha(_completeTime, _rig.ReducedMotion);
-            var bloom = _lit && _completeBloom != null ? TableCompletion.BloomAlpha(TableCompletion.Glow(_completeTime)) : 0;
+            var bloom = _lit && _completeBloom != null ? TableCompletion.BloomAlpha(TableCompletion.Glow(_completeTime), _lowPower) : 0;
             var fit = TableBoardFit.For(_glass);
             if (_completeArt != null)
             {
@@ -689,7 +701,7 @@ namespace Glasswright.Bench.Table
                 {
                     _layerGlass = _renderer.RenderPlacedLayers(lit ? _frontLit : _frontUnlit, _glass, _pieces, _placed,
                         _quality.Current, out _layerGlow);
-                    _bloom = _renderer.RenderBloom(_layerGlass);
+                    if (!_lowPower) _bloom = _renderer.RenderBloom(_layerGlass);
                 }
                 _layersDirty = false;
             }
@@ -753,7 +765,7 @@ namespace Glasswright.Bench.Table
             if (dirt != _looseDirtVersion) _looseDirty = true;
             if (!_looseDirty && view.Equals(_looseView)) return;
             _renderer.RenderLooseLayer(_looseLayer, _looseArt, _glass, _pieces, _centers, _loose, cam.Zoom, cam.X,
-                cam.Y, pxr, _leadArt, _glassBoxOpen, _looseHeld, _looseMultiply, _looseScreen);
+                cam.Y, pxr, _leadArt, _glassBoxOpen, _looseHeld, _looseMultiply, _looseScreen, !_lowPower);
             _looseView = view;
             _looseDirty = false;
             _looseDirtVersion = dirt;

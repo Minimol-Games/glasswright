@@ -67,6 +67,9 @@ namespace Glasswright.Bench.Table
             set => _reducedMotion = value;
         }
 
+        /// <summary>H · sem vapor nem brilhos (HTML: R.baixoConsumo).</summary>
+        public bool LowPower { get; set; }
+
         /// <summary>
         /// O canvas da rede (<see cref="WindowArtRenderer.RenderSolderNetwork"/>) feito na qualidade
         /// <paramref name="quality"/>; null enquanto não há rede. Quem passa continua dono da textura.
@@ -122,7 +125,7 @@ namespace Glasswright.Bench.Table
             _network.Clear();
             _after.Clear();
             _shapeMesh.Indices = _before;
-            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes, _points, _labels);
+            if (_solder != null) SolderArt.Draw(_solder, _reducedMotion, _shapes, _points, _labels, LowPower);
             else
             {
                 _shapes.Clear();

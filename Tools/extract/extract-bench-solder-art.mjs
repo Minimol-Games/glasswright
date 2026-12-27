@@ -11,7 +11,7 @@
 // (CONVENCOES §11).
 //
 // Saída: Assets/_Glasswright/Tests/Golden/bench-solder-art.json:
-//   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, network, steps: [
+//   { source, dt, cases: [ { name, window, cut, size, pieces, short, mode, click, tutorial, reduced, low?, network, steps: [
 //   { op, x, y, n, draw, labels, seal? } ] } ] }; labels: [ ["box", "f" | "s", x, y, w, h, r, tinta, largura, alfa] |
 //   ["text", texto, x, y, fonte, alinhamento, linha de base, tinta, alfa, largura medida] ]; seal: [texto]; network = { pad, q, width, height, strokes: [ [largura, cor, filtro, junção, ponta] ],
 //   paths: [ [ [x, y]… ] ], closed: [bool] } (o canvas da rede, em px da mesa); draw: [ [tipo, mistura, alfa, largura,
@@ -61,6 +61,8 @@ const GESTURE = [
 ];
 const CASES = [
   { name: "v04-gesto", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", steps: GESTURE },
+  { name: "v04-gesto-baixo-consumo", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", low: true,
+    steps: GESTURE },
   { name: "v04-gesto-reduzido", window: "V04", cut: "classico", size: 48, short: true, mode: "gesto", reduced: true,
     steps: GESTURE },
   {
@@ -108,7 +110,7 @@ try {
     const { pieces, steps, network } = await bench.evaluate(({ c, dt }) => {
       const X = window.__gwX;
       X.R.movReduzido = !!c.reduced;
-      X.R.baixoConsumo = false;
+      X.R.baixoConsumo = !!c.low;
       X.f.s.flags.gwSoldaTut = !c.tutorial;
       let root = document.querySelector(".t06");
       if (!root) {
@@ -258,7 +260,7 @@ try {
     const rl = (l) => l[0] === "box" ? ["box", l[1], ...l.slice(2, 7).map(r6), rp(l[7]), r6(l[8]), r6(l[9])]
       : ["text", l[1], r6(l[2]), r6(l[3]), l[4], l[5], l[6], rp(l[7]), r6(l[8]), r6(l[9])];
     cases.push({ name: c.name, window: c.window, cut: c.cut, size: c.size, pieces, short: !!c.short, mode: c.mode,
-      click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced,
+      click: !!c.click, tutorial: !!c.tutorial, reduced: !!c.reduced, ...(c.low && { low: true }),
       network: { ...network, paths: network.paths.map((p) => p.map((q) => q.map(r6))) },
       steps: steps.map((s) => ({ op: s.op, x: s.x == null ? undefined : r6(s.x), y: s.y == null ? undefined : r6(s.y),
         n: s.n, draw: s.draw.map(rd), labels: s.labels.map(rl), seal: s.seal })) });
