@@ -9095,6 +9095,38 @@ MonoBehaviour:
     m_Localized: nada por aqui hoje
     m_Metadata:
       m_Items: []
+  - m_Id: 9105831463124992
+    m_Localized: 'apagado: tudo parece pardo|aceso: a cor verdadeira'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666944
+    m_Localized: "todas as pe\xE7as|s\xF3 as de muito chumbo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666945
+    m_Localized: "todas as pe\xE7as|s\xF3 as pe\xE7as da borda"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666946
+    m_Localized: "sem o desenho|com o desenho \xE0 vista"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666947
+    m_Localized: 'segure e esfregue|limpo: a cor volta'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666948
+    m_Localized: "E \xB7 espalhar|J \xB7 juntar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666949
+    m_Localized: "1 \xB7 o quarto|2 \xB7 o nono|3 \xB7 o ponto|no lugar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666950
+    m_Localized: "encoste na jun\xE7\xE3o|segure\u2026|solte na faixa dourada"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -9105,6 +9105,38 @@ MonoBehaviour:
     m_Localized: nothing here today
     m_Metadata:
       m_Items: []
+  - m_Id: 9105831463124992
+    m_Localized: 'off: everything looks drab|on: the true colour'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666944
+    m_Localized: all pieces|only the leaded ones
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666945
+    m_Localized: all pieces|only the edge pieces
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666946
+    m_Localized: without the design|with the design in view
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666947
+    m_Localized: 'hold and rub|clean: the colour comes back'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666948
+    m_Localized: "E \xB7 spread|J \xB7 gather"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666949
+    m_Localized: "1 \xB7 the quarter|2 \xB7 the ninth|3 \xB7 the spot|in place"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666950
+    m_Localized: "touch the joint|hold\u2026|let go in the golden band"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

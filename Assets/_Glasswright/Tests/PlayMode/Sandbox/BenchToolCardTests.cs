@@ -90,6 +90,11 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.AreEqual("“Comece pela borda. Quem cerca o desenho já sabe onde ele mora.” — A.",
                 _card.TextOf("card-ada"));
             Assert.AreEqual("Entendi", _card.TextOf("card-ok-text"));
+            Assert.IsTrue(_card.Demo.Playing);
+            _card.Demo.Seek(.1);
+            Assert.AreEqual("todas as peças", _card.Demo.Caption);
+            _card.Demo.Seek(.7);
+            Assert.AreEqual("só as peças da borda", _card.Demo.Caption);
             Assert.IsFalse(_input.enabled, "o papel cobre a mesa e segura o teclado");
             Assert.IsNull(_bar.Element("tools-border"), "a borda só entra no Entendi");
             Assert.IsNull(_bar.AdaNoteText);
@@ -102,6 +107,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             Assert.IsTrue(_card.Ready);
             yield return Tap(_keyboard.enterKey);
             Assert.IsFalse(_card.Shown);
+            Assert.IsFalse(_card.Demo.Playing);
             Assert.IsTrue(_input.enabled);
             CollectionAssert.Contains(_preview.IntroState.ToolCardsSeen, "borda");
             Assert.IsNotNull(_bar.Element("tools-border"));

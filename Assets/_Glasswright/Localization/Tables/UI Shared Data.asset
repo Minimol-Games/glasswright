@@ -9063,6 +9063,38 @@ MonoBehaviour:
     m_Key: map.action.nothing
     m_Metadata:
       m_Items: []
+  - m_Id: 9105831463124992
+    m_Key: bench.demo.luz.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666944
+    m_Key: bench.demo.chumbo.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666945
+    m_Key: bench.demo.borda.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666946
+    m_Key: bench.demo.ref.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666947
+    m_Key: bench.demo.panoc.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666948
+    m_Key: bench.demo.espalhar.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666949
+    m_Key: bench.demo.local.steps
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9105835187666950
+    m_Key: bench.demo.ferro.steps
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:
