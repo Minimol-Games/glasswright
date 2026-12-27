@@ -436,6 +436,8 @@ namespace Glasswright.App.House
             SetInstallHud(true);
             _input.SetHotspots(Array.Empty<Hotspot>());
             ShowClient(Installing.OrderId, CharacterExpression.Surprised);
+            // HTML: GWBinst.retrato(…, !0), a cor do vitral aos pés do cliente.
+            if (_installArt != null) _characters.SetFloorLight(WindowArtSampler.LightOf(_installArt));
             _clientSpeaksAt = Time.realtimeSinceStartupAsDouble + ClientSpeaksAfter;
         }
 

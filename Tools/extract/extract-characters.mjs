@@ -3,7 +3,10 @@
 // põe por CSS (sobrancelhas, inclinação da cabeça, pálpebras) saem escritas em cada desenho. O quadro tem 40 a mais de
 // cada lado, porque o braço do Davy passa dos 400 do HTML (svg.gwRet{overflow:visible}).
 //
-// Saída: Assets/_Glasswright/Art/Vector/Characters/Figure_*.svg
+// O Sr. Hale só existe de busto, no balcão da Glass Co. (GWRET.svg), sem o fundo. O lápis dele fica na orelha: no HTML,
+// o transform-box do CSS o põe flutuando ao lado da cabeça (Docs/desvios.md, E02).
+//
+// Saída: Assets/_Glasswright/Art/Vector/Characters/Figure_*.svg e Hale_*.svg
 // Uso:   node extract-characters.mjs
 import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -22,12 +25,13 @@ const drawings = await page.evaluate(({ people, faces }) => {
   host.style.cssText = "position:fixed;left:0;top:0;width:400px;height:1000px";
   document.body.appendChild(host);
 
-  const layer = (id, face, blink, part) => {
-    host.innerHTML = window.__blk.GWRET.svgFull(id, face);
+  const layer = (id, face, blink, part, bust = false) => {
+    host.innerHTML = window.__blk.GWRET[bust ? "svg" : "svgFull"](id, face);
     const svg = host.querySelector("svg.gwRet");
     svg.classList.toggle("pisca", blink);
     // A matriz de cada elemento com transformação, em relação ao pai (inclui a do CSS).
-    const moved = [...svg.querySelectorAll("*")].filter((e) => getComputedStyle(e).transform !== "none")
+    const pencil = (e) => bust && e.tagName === "rect" && /^rotate/.test(e.getAttribute("transform") ?? "");
+    const moved = [...svg.querySelectorAll("*")].filter((e) => getComputedStyle(e).transform !== "none" && !pencil(e))
       .map((e) => [e, e.parentNode.getCTM().inverse().multiply(e.getCTM())]);
     const hidden = [...svg.querySelectorAll("*")].filter((e) => getComputedStyle(e).display === "none");
     // Pálpebras abertas têm altura zero: não se desenham.
@@ -40,6 +44,10 @@ const drawings = await page.evaluate(({ people, faces }) => {
       : [svg.querySelector("#" + part)];
     pick.forEach((r) => [r, ...r.querySelectorAll("*")].forEach((e) => ["style", "id", "class"].forEach((a) => e.removeAttribute(a))));
     const inner = pick.map((e) => e.outerHTML).join("").replaceAll(' xmlns="http://www.w3.org/2000/svg"', "");
+    if (bust) {
+      const solid = inner.replace(/fill="rgba\((\d+),(\d+),(\d+),([\d.]+)\)"/g, 'fill="rgb($1,$2,$3)" fill-opacity="$4"');
+      return `<svg width="400" height="480" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">${solid}</svg>\n`;
+    }
     return inner && `<svg width="480" height="1000" viewBox="-40 0 480 1000" xmlns="http://www.w3.org/2000/svg">${inner}</svg>\n`;
   };
 
@@ -54,10 +62,16 @@ const drawings = await page.evaluate(({ people, faces }) => {
       if (face !== "sorriso") files[`Figure_${name}_${english}_Blink`] = layer(id, face, true, "cabeca");
     }
   }
+  files.Hale_Body = layer("hale", "neutra", false, "corpo", true);
+  for (const [face, english] of Object.entries(faces)) {
+    if (face === "surpresa") continue; // o balcão não usa
+    files[`Hale_${english}`] = layer("hale", face, false, "cabeca", true);
+    if (face !== "sorriso") files[`Hale_${english}_Blink`] = layer("hale", face, true, "cabeca", true);
+  }
   return files;
 }, { people, faces });
 await browser.close();
 
 mkdirSync(out, { recursive: true });
-for (const [name, svg] of Object.entries(drawings)) writeFileSync(resolve(out, name + ".svg"), "<!-- HTML: GWRET.svgFull -->\n" + svg, "utf8");
+for (const [name, svg] of Object.entries(drawings)) writeFileSync(resolve(out, name + ".svg"), `<!-- HTML: GWRET.svg${name.startsWith("Hale") ? "" : "Full"} -->\n` + svg, "utf8");
 console.log(`${Object.keys(drawings).length} desenhos: ${Object.keys(drawings).filter((n) => /Front|Shadow/.test(n)).join(" ")}`);

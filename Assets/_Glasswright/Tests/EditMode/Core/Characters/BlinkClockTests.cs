@@ -27,6 +27,16 @@ namespace Glasswright.Core.Tests.Characters
         }
 
         [Test]
+        public void IsClosed_Bust_BlinksFirstAfter1500msPlusTheDraw()
+        {
+            var draws = new Queue<double>(new[] { 0.4, 0.9, 0 });
+            var clock = new BlinkClock(() => draws.Dequeue());
+            clock.Start(0, BlinkClock.FirstBlinkBust);
+            Assert.IsFalse(clock.IsClosed(2.49));
+            Assert.IsTrue(clock.IsClosed(2.5));
+        }
+
+        [Test]
         public void IsClosed_OneInFour_BlinksAgain160msLater()
         {
             var clock = Clock(0, 0.24, 0);

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using Glasswright.Core.Characters;
 using Glasswright.Core.Counter;
 using Glasswright.UI.Hud;
 using UnityEngine;
@@ -40,8 +41,17 @@ namespace Glasswright.UI.Paper
         [Tooltip("Os glifos das teclas: A, B, less, more, tab, pay, del, gallery e talk (HTML: KEY).")]
         [SerializeField] private HudKeyGlyph[] _glyphs = new HudKeyGlyph[0];
 
-        [Tooltip("O Sr. Hale, na ordem do HaleFace (HTML: GWRET hale).")]
+        [Tooltip("O corpo do Sr. Hale (HTML: GWRET hale, #corpo).")]
+        [SerializeField] private VectorImage _body;
+
+        [Tooltip("As cabeças do Sr. Hale, na ordem do HaleFace (HTML: GWRET hale, #cabeca).")]
         [SerializeField] private VectorImage[] _faces = new VectorImage[0];
+
+        [Tooltip("As mesmas de olhos fechados; vazia onde a expressão já fecha os olhos.")]
+        [SerializeField] private VectorImage[] _closedFaces = new VectorImage[0];
+
+        [Tooltip("O Sr. Hale não respira (A10).")]
+        [SerializeField] private bool _reducedMotion;
 
         [Tooltip("A figura de cada ferramenta, na ordem das gavetas (HTML: icoCanvas).")]
         [SerializeField] private Texture2D[] _toolPictures = new Texture2D[0];
@@ -51,12 +61,19 @@ namespace Glasswright.UI.Paper
         private GlassCoPage _page;
         private GlassCoActions _actions;
         private bool _pad;
+        private BlinkClock _blink;
+        private VisualElement _haleBody;
+        private VisualElement _haleHead;
+        private double _haleSince;
         private int _shownFrame = -1;
 
         public bool Shown => _screen != null && !_screen.ClassListContains(HiddenClass);
 
         /// <summary>O que está na tela (testes).</summary>
         internal GlassCoPage Page => _page;
+
+        /// <summary>A cabeça do Sr. Hale à vista, para ver se ele pisca (testes).</summary>
+        internal VectorImage HaleHead { get; private set; }
 
         /// <summary>A linha das teclas por extenso (testes).</summary>
         internal string HintText { get; private set; }
@@ -76,6 +93,10 @@ namespace Glasswright.UI.Paper
             if (root == null) return;
             _screen = root.Q("loja-tela");
             _stage = root.Q("loja-palco");
+            _haleBody = root.Q("loja-hale-corpo");
+            _haleHead = root.Q("loja-hale-cabeca");
+            if (_body != null) _haleBody.style.backgroundImage = Background.FromVectorImage(_body);
+            HaleHead = null;
             _stage.RegisterCallback<GeometryChangedEvent>(_ => _screen.EnableInClassList(TallClass, _stage.layout.height > TallStage));
             root.Q<Button>("loja-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("loja-por").clicked += () =>
@@ -111,6 +132,9 @@ namespace Glasswright.UI.Paper
             _actions = actions;
             _pad = pad;
             _shownFrame = Time.frameCount;
+            _haleSince = Time.realtimeSinceStartupAsDouble;
+            _blink ??= new BlinkClock(() => UnityEngine.Random.value);
+            _blink.Start(_haleSince, BlinkClock.FirstBlinkBust);
             _screen.RemoveFromClassList(HiddenClass);
             Refresh(page);
         }
@@ -134,8 +158,7 @@ namespace Glasswright.UI.Paper
             FillTray();
             FillBook();
             Set("loja-fala-texto", page.Speech);
-            if ((int)page.Face < _faces.Length)
-                _screen.Q("loja-hale").style.backgroundImage = Background.FromVectorImage(_faces[(int)page.Face]);
+            MoveHale();
             var bell = _screen.Q("loja-sineta");
             bell.EnableInClassList("gw-loja__sineta--parada", !page.BellEnabled);
             Set("loja-sineta-texto", page.Bell);
@@ -151,8 +174,26 @@ namespace Glasswright.UI.Paper
             _actions = null;
         }
 
+        // HTML: GWRET.monta (piscar), gwRetResp (1,2% de altura no corpo) e gwRetResp2 (1,5 de 480 na cabeça).
+        private void MoveHale()
+        {
+            var now = Time.realtimeSinceStartupAsDouble;
+            var i = (int)_page.Face;
+            var closed = _blink != null && _blink.IsClosed(now) && i < _closedFaces.Length ? _closedFaces[i] : null;
+            var head = closed != null ? closed : i < _faces.Length ? _faces[i] : null;
+            if (head != null && head != HaleHead)
+            {
+                HaleHead = head;
+                _haleHead.style.backgroundImage = Background.FromVectorImage(head);
+            }
+            var breath = _reducedMotion ? 0 : (float)BreathCycle.At(now - _haleSince);
+            _haleBody.style.scale = new Scale(new Vector3(1, 1 + 0.012f * breath, 1));
+            _haleHead.style.translate = new Translate(0, Length.Percent(-1.5f / 480 * 100 * breath));
+        }
+
         private void Update()
         {
+            if (Shown && _page != null) MoveHale();
             // O clique ou a tecla que abriu a loja não escolhe nada no mesmo quadro.
             if (!Shown || Time.frameCount == _shownFrame) return;
             var k = Keyboard.current;

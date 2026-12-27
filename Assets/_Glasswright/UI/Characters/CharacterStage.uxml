@@ -29,6 +29,7 @@
                 <ui:VisualElement class="gw-figure__layer gw-figure__head" picking-mode="Ignore" />
                 <ui:VisualElement class="gw-figure__layer gw-figure__front" picking-mode="Ignore" />
             </ui:VisualElement>
+            <ui:VisualElement name="figure-light" class="gw-figure__light gw-oculto" picking-mode="Ignore" />
         </ui:VisualElement>
         <ui:VisualElement name="balloon" class="gw-balloon gw-balloon--above gw-oculto" picking-mode="Ignore">
             <ui:VisualElement name="balloon-tail" class="gw-balloon__tail" picking-mode="Ignore" />

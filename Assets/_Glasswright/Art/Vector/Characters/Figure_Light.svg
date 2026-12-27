@@ -1,0 +1,2 @@
+<!-- HTML: .gwFig::after, radial-gradient(ellipse, cor, transparent 70%); branca, tingida pela cor do vitral -->
+<svg width="352" height="70" viewBox="0 0 352 70" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="g" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(176 35) scale(176 35)"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><ellipse cx="176" cy="35" rx="176" ry="35" fill="url(#g)"/></svg>
