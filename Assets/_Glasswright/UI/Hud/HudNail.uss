@@ -1,0 +1,33 @@
+/* E10 · o prego "a caminho" (HTML: #gwL8Prego, right 1.1em, top 4.6em, gap .22em): a cabeça de latão e até três
+   etiquetas com a ponta para a esquerda, desenhadas no código. #cfe0c4 quando já chegou. */
+.gw-nail {
+    position: absolute;
+    right: 22px;
+    top: 92px;
+    display: none;
+    align-items: flex-end;
+}
+
+.gw-nail--on {
+    display: flex;
+}
+
+.gw-nail__head {
+    width: 10px;
+    height: 10px;
+    margin-right: 12px;
+}
+
+.gw-nail__tag {
+    margin-top: 4px;
+    padding: 3px 14px 3px 22px;
+}
+
+.gw-nail__text {
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+    white-space: nowrap;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}

@@ -18,5 +18,26 @@ namespace Glasswright.Core.Tests.House
             Assert.IsFalse(HudRules.Early(s));
             Assert.IsFalse(HudRules.Early(new GameState { Accepted = true }));
         }
+
+        [Test]
+        public void Nail_ShowsTheFirstThreeThingsOnTheWay()
+        {
+            var s = new GameState();
+            Assert.IsEmpty(HudRules.Nail(s), "nada pago: sem prego");
+            s.Pending.Add(new PendingPayment { OrderId = "E01" });
+            var tags = HudRules.Nail(s);
+            Assert.AreEqual(1, tags.Count);
+            Assert.AreEqual(ArrivingKind.Payment, tags[0].Kind);
+
+            s.PackagesMailed.Add("lupa");
+            s.Package.Add("pano");
+            s.OrderedRecords.Add(new RecordOrder { RecordId = "d1", ArrivalDay = 4 });
+            tags = HudRules.Nail(s);
+            Assert.AreEqual(HudRules.NailTags, tags.Count, "o vale fica de fora: no máximo três linhas");
+            Assert.AreEqual(ArrivingKind.Package, tags[0].Kind);
+            Assert.IsTrue(tags[0].Arrived, "o que chegou vem antes");
+            Assert.AreEqual(ArrivingKind.Record, tags[2].Kind);
+            Assert.AreEqual(4, tags[2].Day);
+        }
     }
 }

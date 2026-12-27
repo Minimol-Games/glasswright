@@ -7623,6 +7623,50 @@ MonoBehaviour:
     m_Localized: Volver al taller
     m_Metadata:
       m_Items: []
+  - m_Id: 8779832657608704
+    m_Localized: "Vidrio \xB7 en el patio"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347328
+    m_Localized: "Vidrio \xB7 ma\xF1ana temprano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347329
+    m_Localized: "Paquete \xB7 en el correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347330
+    m_Localized: "Paquete \xB7 ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735936
+    m_Localized: "Disco \xB7 en el correo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735937
+    m_Localized: "Disco \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735938
+    m_Localized: "Giro \xB7 ma\xF1ana"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735939
+    m_Localized: Vitral montado
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735940
+    m_Localized: "Llevar al caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735941
+    m_Localized: "Dejar para despu\xE9s"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735942
+    m_Localized: "Los paneles esperan en la mesa. El <b>caj\xF3n</b> est\xE1 en el patio."
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

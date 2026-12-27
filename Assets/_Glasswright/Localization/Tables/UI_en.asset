@@ -7629,6 +7629,50 @@ MonoBehaviour:
     m_Localized: Back to the workshop
     m_Metadata:
       m_Items: []
+  - m_Id: 8779832657608704
+    m_Localized: "Glass \xB7 in the yard"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347328
+    m_Localized: "Glass \xB7 early tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347329
+    m_Localized: "Parcel \xB7 in the post"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779832997347330
+    m_Localized: "Parcel \xB7 tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735936
+    m_Localized: "Record \xB7 in the post"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735937
+    m_Localized: "Record \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735938
+    m_Localized: "Postal order \xB7 tomorrow"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735939
+    m_Localized: Window assembled
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735940
+    m_Localized: Take it to the crate
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735941
+    m_Localized: Leave it for later
+    m_Metadata:
+      m_Items: []
+  - m_Id: 8779833005735942
+    m_Localized: The panels wait on the table. The <b>crate</b> is in the yard.
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

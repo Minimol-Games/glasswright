@@ -207,6 +207,12 @@ namespace Glasswright.PlayMode.Tests.House
             var panels = _boot.PanelCountText(Glasswright.Core.Windows.WindowPanels.Count(
                 _boot.Content.StainedGlassShape("V01").Height));
             StringAssert.StartsWith("<b>Vitral montado.</b> " + panels + " sobre o cartão.", _boot.Reading.Active?.Body.GetLocalizedString());
+            Assert.IsTrue(_boot.Confirm.Shown, "HTML: NV.nextStep, o cartão do próximo passo");
+            yield return new WaitForSecondsRealtime(0.5f); // o cartão só aceita depois de um instante
+            yield return Tap(_keyboard.enterKey);
+            Assert.IsFalse(_boot.Confirm.Shown);
+            Assert.AreEqual(PanelsLocation.Yard, s.Panels, "Levar ao caixote: NV.cavIr");
+            Assert.AreEqual(RoomIds.Yard, _boot.Navigation.Current);
             for (var i = 0; i < 300 && SceneManager.GetSceneByName("Bench").isLoaded; i++) yield return null;
             Assert.IsFalse(SceneManager.GetSceneByName("Bench").isLoaded);
         }

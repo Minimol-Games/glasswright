@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using Glasswright.Core.Notebook;
 using Glasswright.Core.State;
 
 namespace Glasswright.Core.House
@@ -18,6 +20,17 @@ namespace Glasswright.Core.House
                 if (stage != OrderStage.NotArrived && stage != OrderStage.Letter) return false;
             }
             return true;
+        }
+
+        /// <summary>Quantas etiquetas cabem no prego (HTML: NV.aCaminho().slice(0, 3)).</summary>
+        public const int NailTags = 3;
+
+        /// <summary>As etiquetas do prego do HUD: o que já foi pago e ainda não está na mão (HTML: GWL8prego).</summary>
+        public static List<ArrivalTag> Nail(GameState s)
+        {
+            var tags = TodayPage.Arrivals(s);
+            if (tags.Count > NailTags) tags.RemoveRange(NailTags, tags.Count - NailTags);
+            return tags;
         }
     }
 }

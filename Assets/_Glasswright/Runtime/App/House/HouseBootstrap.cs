@@ -811,6 +811,7 @@ namespace Glasswright.App.House
             SyncVerbs();
             SyncControls();
             SyncStatus();
+            SyncNail();
             UpdateMeasure();
             UpdateInstall();
             TickSpring();
@@ -1766,7 +1767,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord, Locale locale) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1786,7 +1787,7 @@ namespace Glasswright.App.House
             var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept || cargo,
-                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord);
+                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;

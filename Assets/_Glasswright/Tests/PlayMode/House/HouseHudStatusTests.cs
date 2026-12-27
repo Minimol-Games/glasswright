@@ -63,6 +63,47 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Nail_ListsWhatIsPaidAndNotHere()
+        {
+            yield return LoadScene();
+            var nail = _boot.Nail;
+            var s = _boot.State;
+            s.Day = 3; // sexta: "amanhã" vira segunda
+            s.Pending.Add(new PendingPayment { OrderId = "E01" });
+            s.PackagesMailed.Add("lupa");
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.IsFalse(nail.Shown, "HTML: body.gwHudCedo esconde o prego");
+
+            s.Accepted = true;
+            yield return null;
+            Assert.IsTrue(nail.Shown);
+            Assert.AreEqual(2, nail.Count);
+            Assert.AreEqual("Pacote · no correio", nail.TagText(0));
+            Assert.IsTrue(nail.TagArrived(0));
+            Assert.AreEqual("Vale · segunda", nail.TagText(1));
+            Assert.IsFalse(nail.TagArrived(1));
+
+            s.Pending.Clear();
+            s.PackagesMailed.Clear();
+            yield return new WaitForSecondsRealtime(1f);
+            Assert.IsFalse(nail.Shown, "nada a caminho: sem prego");
+        }
+
+        [UnityTest]
+        public IEnumerator Pills_FollowTheLanguage()
+        {
+            yield return LoadScene();
+            yield return null;
+            var pills = Object.FindAnyObjectByType<Glasswright.UI.Hud.HudControlsView>();
+            CollectionAssert.Contains(pills.PillTexts, "Y Caderno");
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("en");
+            yield return null;
+            yield return null;
+            CollectionAssert.DoesNotContain(pills.PillTexts, "Y Caderno", "a dica trocou de língua com o resto");
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale("pt-BR");
+        }
+
+        [UnityTest]
         public IEnumerator DatePill_OpensTheCalendarPanel()
         {
             yield return LoadScene();
