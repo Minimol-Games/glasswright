@@ -1,0 +1,8 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/SignPaper.uss" />
+    <ui:VisualElement name="placa" class="gw-placa" picking-mode="Ignore">
+        <ui:VisualElement class="gw-placa-moldura" picking-mode="Ignore" />
+        <ui:Label name="placa-texto" class="gw-placa-texto" picking-mode="Ignore" />
+        <ui:Label name="placa-detalhe" class="gw-placa-detalhe" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

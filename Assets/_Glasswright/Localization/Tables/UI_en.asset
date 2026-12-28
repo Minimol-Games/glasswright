@@ -9177,6 +9177,34 @@ MonoBehaviour:
     m_Localized: Quay
     m_Metadata:
       m_Items: []
+  - m_Id: 9268929847263232
+    m_Localized: WORKSHOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987520
+    m_Localized: SHOP
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987521
+    m_Localized: YARD
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987522
+    m_Localized: OPEN
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987523
+    m_Localized: CLOSED
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987524
+    m_Localized: "Ada\u2019s sample"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987525
+    m_Localized: "150 \xD7 200 cm"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
