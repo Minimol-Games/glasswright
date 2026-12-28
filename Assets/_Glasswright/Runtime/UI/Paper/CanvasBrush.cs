@@ -4,10 +4,11 @@ using UnityEngine.UIElements;
 namespace Glasswright.UI.Paper
 {
     /// <summary>
-    /// E05, E08 · o pincel das demonstrações: o Painter2D com o que elas usam do canvas do HTML e ele não tem (translate,
-    /// rotate, scale, globalAlpha, sombra borrada, gradiente radial e muitos pontos de uma vez).
+    /// E05, E08, C12 · o pincel dos desenhos em movimento: o Painter2D com o que eles usam do canvas do HTML e ele não tem
+    /// (translate, rotate, scale, globalAlpha, sombra borrada, gradiente radial e muitos pontos de uma vez). Uma forma que
+    /// termina em curva não leva Close: ele risca uma linha até o canto do desenho.
     /// </summary>
-    internal sealed class ToolDemoBrush
+    internal sealed class CanvasBrush
     {
         private const int DotSides = 8, GlowSides = 48;
 
@@ -20,7 +21,7 @@ namespace Glasswright.UI.Paper
         private Vector2 _origin;
         private float _cos = 1, _sin, _scale = 1;
 
-        public ToolDemoBrush(MeshGenerationContext context)
+        public CanvasBrush(MeshGenerationContext context)
         {
             _context = context;
             _p = context.painter2D;

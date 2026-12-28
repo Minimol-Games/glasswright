@@ -32,7 +32,7 @@ namespace Glasswright.UI.Paper
             _stage = Layer(ToolDemoArt.Width, ToolDemoArt.Height);
             _stage.style.transformOrigin = new TransformOrigin(0, 0);
             _canvas = Layer(ToolDemoArt.Width, ToolDemoArt.Height);
-            _canvas.generateVisualContent += c => ToolDemoArt.Draw(new ToolDemoBrush(c), _demo, _t);
+            _canvas.generateVisualContent += c => ToolDemoArt.Draw(new CanvasBrush(c), _demo, _t);
             _stage.Add(_canvas);
 
             // A lente é uma janela redonda para o mesmo desenho, ampliado (HTML: clip).
@@ -44,11 +44,11 @@ namespace Glasswright.UI.Paper
             _inside = Layer(ToolDemoArt.Width, ToolDemoArt.Height);
             _inside.style.transformOrigin = new TransformOrigin(0, 0);
             _inside.style.scale = new Scale(Vector3.one * ToolDemoArt.LensZoom);
-            _inside.generateVisualContent += c => ToolDemoArt.Draw(new ToolDemoBrush(c), _demo, _t);
+            _inside.generateVisualContent += c => ToolDemoArt.Draw(new CanvasBrush(c), _demo, _t);
             _lens.Add(_inside);
             _stage.Add(_lens);
             _rim = Layer(RimBox, RimBox);
-            _rim.generateVisualContent += c => ToolDemoArt.DrawLensRim(new ToolDemoBrush(c), Vector2.one * RimBox / 2);
+            _rim.generateVisualContent += c => ToolDemoArt.DrawLensRim(new CanvasBrush(c), Vector2.one * RimBox / 2);
             _stage.Add(_rim);
             frame.Insert(0, _stage);
 
