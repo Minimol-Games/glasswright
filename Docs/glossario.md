@@ -185,3 +185,4 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Nível de ferramentas | `ToolLevel` | `ferrNiv` | vitrais que passaram pela bancada |
 | Jogador roteirizado | `ScriptedPlayer` (testes) | `tests/v10/auto3.js` | |
 | Estado do jogo | `GameState` | `de` + `f.s` | |
+| Miniatura do peitoril | `SillMini` | `ge.sillMinis`, `sillRefresh` | C01: as seis do janelão da loja, que viram os vitrais entregues |

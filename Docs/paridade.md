@@ -57,11 +57,11 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
-| C01 | Loja | Falta | O janelão com os três vitrais pendurados, a vidraça e as miniaturas dos vitrais entregues no peitoril; as estações sem modelo no Kenney (quadro, placa, calendário, gato…) ainda são caixas lisas, sem desenho nem texto. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
+| C01 | Loja | Falta | As estações sem modelo no Kenney (quadro, placa, calendário, gato…) ainda são caixas lisas, sem desenho nem texto; as vigas do teto, os lambris, a bandeira de vidro da porta da rua e a cadeira; as paredes estão mais claras que no HTML. O janelão está pronto. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
 | C02 | Oficina | Falta | A vidraça da janela com a rua ao fundo e o vitral encostado ao lado dela. Kenney no resto; sem o vapor e o brilho do fogão |
 | C03 | Pátio | Afinada | Modelos Kenney (decisão 1); a charrete troca de lugar por corte |
 | C04 | Hora do dia | Afinada | Troca por corte |
-| C05 | Luz do vitral | Falta | Os feixes coloridos e a mancha de cor no chão da loja, e o feixe e a mancha da oficina. A janela instalada no cliente e a poeira estão prontas; a luz foi afinada a olho |
+| C05 | Luz do vitral | Falta | O feixe e a mancha da oficina. A loja, a janela instalada no cliente e a poeira estão prontas; a luz foi afinada a olho |
 | C06 | Lençóis | Afinada | O lençol some por corte |
 | C07 | Cômodo do cliente | Afinada | |
 | C08 | Visita | Afinada | |
@@ -124,7 +124,6 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 ## O que falta, por ordem
 
-1. **C01, C05**: o janelão da loja, com os vitrais, as miniaturas, os feixes e a mancha de cor no chão.
-2. **C02, C05**: a janela da oficina, com a vidraça, o vitral ao lado, o feixe e a mancha.
-3. **C01–C03**: o desenho e o texto das estações que ainda são caixas lisas.
-4. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. **C02, C05**: a janela da oficina, com a vidraça, o vitral ao lado, o feixe e a mancha.
+2. **C01–C03**: o desenho e o texto das estações que ainda são caixas lisas, as vigas, os lambris e a claridade das paredes.
+3. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
