@@ -1235,6 +1235,7 @@ GameObject:
   - component: {fileID: 5066927001726747998}
   - component: {fileID: 7461436644896531413}
   - component: {fileID: 4745463274683113897}
+  - component: {fileID: 4913681310628825740}
   m_Layer: 0
   m_Name: Room_Yard
   m_TagString: Untagged
@@ -1350,6 +1351,34 @@ MonoBehaviour:
     - 2.1124377
     - 1.9098592
     - 3.055775
+--- !u!114 &4913681310628825740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6973235260319271759}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f43b44289b7fdea4fac568b7314c84ac, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.YardOrderView
+  _panels:
+  - {fileID: 5841929819792854503}
+  - {fileID: 8365738189336936407}
+  - {fileID: 6271743394308059945}
+  _panelBrightness:
+  - 0.8
+  - 0.82
+  - 0.3
+  _crate: {fileID: 1994588409354929972}
+  _lidOnGround: {fileID: 1611073487351529976}
+  _closed: {fileID: 189855511896046756}
+  _marks: {fileID: 1275248167303879768}
+  _cart: {fileID: 8234141764578673365}
+  _cratePlace: {fileID: 7527941947554507515}
+  _cargo: {fileID: 7329694967919529685}
+  _cargoGlass: {fileID: 2267549609937553687}
 --- !u!1 &7573796472788773917
 GameObject:
   m_ObjectHideFlags: 0
@@ -1932,6 +1961,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4713246ae8027d46a86d563c8474eb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Picking.Hotspot
+--- !u!23 &2267549609937553687 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 1440934482820172510, guid: 2c0513cf7fb2acf47852afd0401d3fc1, type: 3}
+  m_PrefabInstance: {fileID: 903198345680176073}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &7329694967919529685 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7579699601862757660, guid: 2c0513cf7fb2acf47852afd0401d3fc1, type: 3}
+  m_PrefabInstance: {fileID: 903198345680176073}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &7527941947554507515 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7273402789932525874, guid: 2c0513cf7fb2acf47852afd0401d3fc1, type: 3}
+  m_PrefabInstance: {fileID: 903198345680176073}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &8234141764578673365 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9137032142450540828, guid: 2c0513cf7fb2acf47852afd0401d3fc1, type: 3}
+  m_PrefabInstance: {fileID: 903198345680176073}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1252812621115482108
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4269,6 +4318,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
+--- !u!1 &189855511896046756 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7775765340877999198, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
+  m_PrefabInstance: {fileID: 7587318475449004282}
+  m_PrefabAsset: {fileID: 0}
 --- !u!114 &464813386166392530 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8014376246142969384, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
@@ -4283,6 +4337,21 @@ MonoBehaviour:
 --- !u!4 &801854521004729426 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7091853864640599208, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
+  m_PrefabInstance: {fileID: 7587318475449004282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1275248167303879768 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8717005733368491170, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
+  m_PrefabInstance: {fileID: 7587318475449004282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1611073487351529976 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 9155887557400473858, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
+  m_PrefabInstance: {fileID: 7587318475449004282}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1994588409354929972 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8279202036383430606, guid: 27c5fcf553748e347af894dd76a87e04, type: 3}
   m_PrefabInstance: {fileID: 7587318475449004282}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &7722387584408917771
@@ -4561,6 +4630,39 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8979315977783394248, guid: 0d1c834d601b06849a1e65e05f42e63d, type: 3}
   m_PrefabInstance: {fileID: 8249838332654634218}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5841929819792854503 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2553510722483259661, guid: 0d1c834d601b06849a1e65e05f42e63d, type: 3}
+  m_PrefabInstance: {fileID: 8249838332654634218}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
+--- !u!114 &6271743394308059945 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2699034012443588547, guid: 0d1c834d601b06849a1e65e05f42e63d, type: 3}
+  m_PrefabInstance: {fileID: 8249838332654634218}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
+--- !u!114 &8365738189336936407 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 460566515689667389, guid: 0d1c834d601b06849a1e65e05f42e63d, type: 3}
+  m_PrefabInstance: {fileID: 8249838332654634218}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
 --- !u!1001 &8739095513306615531
 PrefabInstance:
   m_ObjectHideFlags: 0

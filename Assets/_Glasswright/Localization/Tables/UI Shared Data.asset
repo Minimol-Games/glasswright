@@ -9239,6 +9239,38 @@ MonoBehaviour:
     m_Key: photo1889.place
     m_Metadata:
       m_Items: []
+  - m_Id: 9416059484274688
+    m_Key: crate.stamp
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248384
+    m_Key: crate.label.to
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248385
+    m_Key: crate.label.from
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636992
+    m_Key: crate.label.letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636993
+    m_Key: crate.label.city
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636994
+    m_Key: crate.label.to.E03
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636995
+    m_Key: crate.label.to.E06
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636996
+    m_Key: crate.label.to.E09
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

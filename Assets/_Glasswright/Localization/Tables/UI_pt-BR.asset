@@ -9271,6 +9271,38 @@ MonoBehaviour:
     m_Localized: "Merrowby-on-Sea \xB7 ver\xE3o de 1889"
     m_Metadata:
       m_Items: []
+  - m_Id: 9416059484274688
+    m_Localized: "FR\xC1GIL"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248384
+    m_Localized: 'Para: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248385
+    m_Localized: "De: Oficina de vitrais \xB7 Merrowby"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636992
+    m_Localized: "{0} \xB7 vidro \xB7 fr\xE1gil"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636993
+    m_Localized: "{0} \xB7 vitral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636994
+    m_Localized: "Escola para Mo\xE7as \xB7 Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636995
+    m_Localized: "Hotel Belvedere \xB7 Lowhaven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636996
+    m_Localized: Farol de Porthwenna
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

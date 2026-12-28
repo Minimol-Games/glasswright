@@ -135,3 +135,24 @@
     font-size: 22px;
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
 }
+
+/* O carimbo FRÁGIL do caixote: 420 × 130, só a tinta, com traço de 8 px. */
+.gw-placa--fragil {
+    width: 420px;
+    height: 130px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.gw-placa--fragil .gw-placa-moldura {
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-color: rgb(29, 27, 25);
+}
+
+.gw-placa--fragil .gw-placa-texto {
+    color: rgb(29, 27, 25);
+    font-size: 94px;
+    -unity-text-auto-size: best-fit 50px 94px;
+}

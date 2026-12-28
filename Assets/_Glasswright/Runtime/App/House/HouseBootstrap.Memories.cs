@@ -245,14 +245,16 @@ namespace Glasswright.App.House
         // E06 · a de uma prancha da estante, com ou sem encomenda (HTML: SCR.pran pinta).
         private RenderTexture GlassPicture(string stainedGlass) => ArtOf(stainedGlass, _pictureArt, null);
 
-        private RenderTexture ArtOf(string stainedGlass, Dictionary<string, RenderTexture> made, Material filter)
+        // Os painéis do pátio decodificam o sRGB no shader (WindowPanel), então a textura deles guarda os bytes crus.
+        private RenderTexture ArtOf(string stainedGlass, Dictionary<string, RenderTexture> made, Material filter, bool forPanels = false)
         {
             if (made.TryGetValue(stainedGlass, out var done)) return done;
             if (_windowArtStyle == null) return null;
             var glass = _stainedGlassCatalog.Get(stainedGlass.ToUpperInvariant());
             _installArtRenderer ??= new WindowArtRenderer(_windowArtStyle);
             var art = _installArtRenderer.Render(glass, PhotoArtSide / math.max(glass.Width, glass.Height), true);
-            var photo = new RenderTexture(art.width, art.height, GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None)
+            var photo = new RenderTexture(art.width, art.height,
+                forPanels ? GraphicsFormat.R8G8B8A8_UNorm : GraphicsFormat.R8G8B8A8_SRGB, GraphicsFormat.None)
             {
                 name = (filter != null ? "MemoryPhoto_" : "WindowPicture_") + stainedGlass,
                 useMipMap = true,
@@ -271,7 +273,7 @@ namespace Glasswright.App.House
 
         private void DisposeMemories()
         {
-            foreach (var made in new[] { _photoArt, _pictureArt, _sealArt, _drawingArt })
+            foreach (var made in new[] { _photoArt, _pictureArt, _sealArt, _drawingArt, _panelArt })
             {
                 foreach (var photo in made.Values)
                 {

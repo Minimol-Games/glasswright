@@ -85,7 +85,7 @@ Câmera `(3,6; 1,8; 6,4)`, fov 42. 6 estações, 5 luzes, 228 malhas de cenário
 | `muro` | Muro dos despachos | 2,60×0,90×0,00 @ (2,75; 1,85; -4,38) | (parede do muro) | Etiquetas em canvas, até 12 |
 | (cenário) | Lâmpadas do portão e da porta | — | procedural | *(montado)* Lampiões do HTML no portão, na parede e na rua (`Prop_WallLantern`, `Prop_StreetLamp`), claros por hora |
 | (cenário) | Rua ao fundo | — | Building `floor` (cinza) + Modular `building-sample-house-a/b/c` | *(montado)* Quatro casas nas caixas do HTML (z −15,2…−13,2) |
-| (cenário) | Cavalete de painéis | — | procedural | *(montado)* O cavalete vazio (`Prop_YardEasel`); os painéis montados à espera do caixote faltam |
+| (cenário) | Cavalete de painéis | — | procedural | *(montado)* `Prop_YardEasel`, com os painéis da encomenda enquanto esperam o caixote |
 
 ---
 

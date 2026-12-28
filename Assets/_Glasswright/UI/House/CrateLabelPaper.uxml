@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/CrateLabelPaper.uss" />
+    <ui:VisualElement name="etiqueta" class="gw-etiqueta" picking-mode="Ignore">
+        <ui:VisualElement class="gw-etiqueta-moldura" picking-mode="Ignore" />
+        <ui:Label name="etiqueta-0" class="gw-etiqueta-linha gw-etiqueta-linha--0" picking-mode="Ignore" />
+        <ui:Label name="etiqueta-1" class="gw-etiqueta-linha gw-etiqueta-linha--1" picking-mode="Ignore" />
+        <ui:Label name="etiqueta-2" class="gw-etiqueta-linha gw-etiqueta-linha--2" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
