@@ -1,4 +1,4 @@
-// C01 · extrai as artes do janelão da loja, pintadas pelo próprio código do HTML (L0, x_, df, __ e o m das miniaturas).
+// C01 · extrai as artes do janelão da loja, da bandeira da porta da rua (transom) e do estudo emoldurado (study), pintadas pelo próprio código do HTML (L0, x_, df, __ e o m das miniaturas).
 //
 //   Assets/_Glasswright/Art/Textures/Html/ShopWindow/*.png
 //
@@ -18,11 +18,13 @@ const cut = (from, to, near = 0) => {
 };
 const art = cut("var re = {\n      red:", "function v_(n, e) {");
 const mini = cut("m = (y, T) => (E, P) => {", ";\n    ([", html.indexOf("ge.win = {"));
+// A bandeira da porta da rua: o canvas de 260 × 110 e os sete raios (o E do bloco da porta).
+const transom = cut("let E = en(260, 110)", "(ge.transomMat =").replace(/,\s*$/, "").replace(/\((P\.strokeRect)/, "$1");
 const kite = cut("function GW94kite() {", "function GW94kiteGeo(");
 
 const browser = await chromium.launch({ executablePath: findBrowser(), headless: true });
 const page = await browser.newPage();
-const images = await page.evaluate(([art, mini, kite]) => {
+const images = await page.evaluate(([art, mini, kite, transom]) => {
   const en = (w, h) => Object.assign(document.createElement("canvas"), { width: w, height: h });
   const st = (a, b, t) => a + (b - a) * t;
   return new Function("en", "st", `${art}; ${kite}; let ${mini};
@@ -55,9 +57,15 @@ const images = await page.evaluate(([art, mini, kite]) => {
     r.strokeStyle = "#2a2622"; r.lineWidth = 0.022 * R; r.beginPath(); r.arc(128, 128, 0.179 * R, 0, 7); r.stroke();
     GW94kitePath(r, 128, 128, 2.86 * 1.2 * R); r.fillStyle = "#2a2622"; r.fill();
     GW94kitePath(g, 128, 128, 2.86 * R); g.fillStyle = "#3f6ee0"; g.fill();
+    { ${transom}; out["transom"] = E; }
+    // O estudo emoldurado da parede esquerda: o vitral azul desbotado no papel (bloco do gramofone).
+    const study = en(250, 360), k = study.getContext("2d");
+    k.fillStyle = "#e9e3d5"; k.fillRect(0, 0, 250, 360);
+    k.filter = "grayscale(1) brightness(1.5) contrast(0.8)"; k.globalAlpha = 0.75; k.drawImage(df(210, 300), 20, 24, 210, 300);
+    out["study"] = study;
     out["rosette"] = rosette; out["rosette-glass"] = glass;
     return Object.fromEntries(Object.entries(out).map(([k, c]) => [k, c.toDataURL("image/png")]));`)(en, st);
-}, [art, mini, kite]);
+}, [art, mini, kite, transom]);
 await browser.close();
 
 const dir = resolve(repoRoot, "Assets", "_Glasswright", "Art", "Textures", "Html", "ShopWindow");

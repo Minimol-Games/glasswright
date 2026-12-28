@@ -34,12 +34,12 @@ Câmera `(0,55; 3,1; 6,9)`, fov 50. 15 estações, 7 luzes (spot com cookie, hem
 |---|---|---|---|---|
 | `ofi` | Porta da Oficina | 1,42×3,03×2,04 @ (-3,58; 1,52; -3,00) | Furniture `doorwayOpen` | *(montado)* O vão é uma célula a menos na parede da casca |
 | `vit` | Gramofone | 1,72×1,86×1,83 @ (-3,83; 1,80; -0,05) | (procedural) | *(montado)* Todo em primitivas do HTML, na loja e na tela de perto (`Screen_Gramophone`, C17), que tem o gabinete de carvalho próprio com as 12 divisórias; o `sideTableDrawers` não é usado |
-| `porta` | Porta da rua · Mapa | 1,46×3,10×0,20 @ (2,60; 1,55; -4,30) | Furniture `doorwayFront` | Escala Y ~1,5 |
+| `porta` | Porta da rua · Mapa | 1,46×3,10×0,20 @ (2,60; 1,55; -4,30) | procedural | *(montado)* Primitivas do HTML: o `doorwayFront` não tem a bandeira de vidro |
 | `quadro` | Quadro de encomendas | 0,06×1,24×1,56 @ (3,95; 2,05; -3,25) | procedural | Cortiça com papéis (texturas em canvas) |
 | `placa` | Placa da porta | 0,92×0,59×0,01 @ (1,22; 1,69; -4,30) | procedural | Texto ABERTO/FECHADO em textura |
 | `cal` | Calendário | 0,04×0,95×0,75 @ (3,95; 2,30; -2,02) | procedural | Folha em canvas, "balançar" |
 | `mem` | Parede de memórias | 1,45×1,19×0,06 @ (-3,00; 2,00; -4,33) | procedural | 6 molduras (C16) |
-| `prat` | Prateleira de ferramentas | 0,50×1,50×1,50 @ (3,76; 0,75; 1,90) | Furniture `bookcaseOpen` ×2 (girado) | *(montado)* Duas lado a lado para não esticar 1,9×. Ferramentas compradas aparecem nela |
+| `prat` | Prateleira de ferramentas | 0,50×1,50×1,50 @ (3,76; 0,75; 1,90) | Furniture `bookcaseOpen` ×2 (girado) | *(montado)* `Prop_BookcaseOpen_Dark`, na madeira do HTML; tampo, rolos de papel e caixa em primitivas (`Prop_ShelfTop`). Duas lado a lado para não esticar 1,9×. Ferramentas compradas aparecem nela |
 | `foto` | Foto de 1889 | 0,96×0,80×0,04 @ (-3,00; 3,62; -4,34) | procedural | Vira para o verso |
 | `cor` | Correspondência | 0,93×0,08×0,70 @ (-1,45; 1,02; 1,60) | procedural (pilha de cartas) | Fica sobre o balcão |
 | `vidi` | Desenho da encomenda | 1,10×0,44×1,07 @ (0,16; 1,20; 1,22) | procedural | Croqui em canvas |
@@ -47,7 +47,7 @@ Câmera `(0,55; 3,1; 6,9)`, fov 50. 15 estações, 7 luzes (spot com cookie, hem
 | `lata` | Lata de xelins | 0,17×0,18×0,17 @ (2,00; 1,07; 1,25) | procedural (cilindro) + Prototype `coin` | Moedas 0/5/11/18 conforme o saldo |
 | `vitr` | Vitrine da loja | 0,74×1,34×0,08 @ (-0,75; 2,85; -4,36) | procedural | Vitral aceso |
 | `gato` | Gato | 0,81×0,29×0,75 @ (-0,55; 0,14; -2,43) | procedural | Não há gato no Kenney; muda de lugar por hora |
-| (cenário) | Balcão | 6,4×0,9×1,7 @ (0; 0,45; 1,85) | Furniture `kitchenCabinet` 7×2 | *(montado)* Gavetas viradas para a câmera; tampo do HTML (6,5×0,08×1,9) em primitiva |
+| (cenário) | Balcão | 6,4×0,9×1,7 @ (0; 0,45; 1,85) | Furniture `kitchenCabinet` 7×2 | *(montado)* Madeira escura do HTML no material. Gavetas viradas para a câmera; tampo do HTML (6,5×0,08×1,9) em primitiva |
 | (cenário) | Lâmpada de querosene | — | Furniture `lampRoundTable` | Vidro emissivo controlado pela hora |
 | (cenário) | Presentes dos clientes | — | procedural / Furniture `pottedPlant`, `books` | Pão, livro, concha, coroa, desenho, postal |
 
