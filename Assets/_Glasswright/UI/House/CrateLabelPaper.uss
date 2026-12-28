@@ -1,0 +1,50 @@
+/* C15 · a etiqueta do caixote, 300 × 150. HTML: Mf(n, e, t, i). */
+.gw-etiqueta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 150px;
+    overflow: hidden;
+    background-color: rgb(239, 233, 220);
+}
+
+/* HTML: strokeRect(8, 8, w - 16, h - 16) com 3 px. */
+.gw-etiqueta-moldura {
+    position: absolute;
+    left: 6.5px;
+    top: 6.5px;
+    right: 6.5px;
+    bottom: 6.5px;
+    border-width: 3px;
+    border-color: rgb(60, 56, 51);
+}
+
+/* HTML: Georgia em itálico, de 28 a 14 px para caber em 256 px, com a linha de base em 46 + 38 · r. */
+.gw-etiqueta-linha {
+    position: absolute;
+    left: 22px;
+    width: 256px;
+    height: 36px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    font-size: 30px;
+    -unity-text-auto-size: best-fit 14px 30px;
+    color: rgb(43, 41, 39);
+}
+
+.gw-etiqueta-linha--0 {
+    top: 19px;
+}
+
+.gw-etiqueta-linha--1 {
+    top: 57px;
+}
+
+.gw-etiqueta-linha--2 {
+    top: 95px;
+}

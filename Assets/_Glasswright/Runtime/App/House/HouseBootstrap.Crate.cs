@@ -100,6 +100,7 @@ namespace Glasswright.App.House
         {
             var order = State.CurrentOrder;
             if (crate.Dispatch() == null) return;
+            _cartLeftOn = State.Day;
             RefreshMarker();
             if (_banner == null)
             {

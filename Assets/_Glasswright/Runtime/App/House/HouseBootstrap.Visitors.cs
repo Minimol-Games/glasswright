@@ -50,7 +50,7 @@ namespace Glasswright.App.House
         private void SyncTobin()
         {
             if (Navigation == null || Navigation.Current != RoomIds.Yard || Navigation.Screen != null) return;
-            var there = VisitorRules.TobinInTheYard(State) || Time.unscaledTime < _tobinStaysUntil;
+            var there = !CartLeftToday && (VisitorRules.TobinInTheYard(State) || Time.unscaledTime < _tobinStaysUntil);
             if (there && _characters.Current == null) ShowTobin();
             else if (!there && _characters.Current != null && !(Reading.Active is { InBalloon: true })) _characters.Hide();
         }

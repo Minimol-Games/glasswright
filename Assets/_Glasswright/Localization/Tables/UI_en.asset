@@ -9281,6 +9281,38 @@ MonoBehaviour:
     m_Localized: "Merrowby-on-Sea \xB7 summer of 1889"
     m_Metadata:
       m_Items: []
+  - m_Id: 9416059484274688
+    m_Localized: FRAGILE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248384
+    m_Localized: 'To: {0}'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065247248385
+    m_Localized: "From: Stained-glass workshop \xB7 Merrowby"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636992
+    m_Localized: "{0} \xB7 glass \xB7 fragile"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636993
+    m_Localized: "{0} \xB7 window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636994
+    m_Localized: "Girls' School \xB7 Brackenford"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636995
+    m_Localized: "Hotel Belvedere \xB7 Lowhaven"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9416065255636996
+    m_Localized: Porthwenna Lighthouse
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

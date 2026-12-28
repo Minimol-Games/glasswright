@@ -60,9 +60,12 @@ namespace Glasswright.App.House
         private void SendToBath()
         {
             var line = GalleryCrateText.TobinFirst + State.GalleryShipments % TobinBathLines;
+            _bathCrateLoaded = true;
             TobinSays("\u201C" + BathText(line) + "\u201D", last: true, () =>
             {
+                _bathCrateLoaded = false;
                 if (GalleryFlow.Ship(State) != ShipResult.Shipped) return;
+                _cartLeftOn = State.Day;
                 RefreshMarker();
                 SayModal(BathText(GalleryCrateText.Sent), TurnDay);
             });
