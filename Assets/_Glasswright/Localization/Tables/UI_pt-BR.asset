@@ -9127,6 +9127,46 @@ MonoBehaviour:
     m_Localized: "encoste na jun\xE7\xE3o|segure\u2026|solte na faixa dourada"
     m_Metadata:
       m_Items: []
+  - m_Id: 9143345817223168
+    m_Localized: 'Falta vidro: {0}. Compre na <b>Merrowby Glass Co.</b>, pelo mapa.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560704
+    m_Localized: "Pr\xF3xima parada: {0} ({1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560705
+    m_Localized: Nada para fazer na cidade. Volte para casa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560706
+    m_Localized: "Encomenda de {0}: sem visita \xB7 as medidas v\xEAm na planta"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560707
+    m_Localized: "Nada para entregar ainda \xB7 o vitral da {0} ainda est\xE1 na oficina"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560708
+    m_Localized: "Dia livre. A Merrowby Glass Co. est\xE1 aberta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560709
+    m_Localized: "Merrowby Glass Co. aberta \xB7 vidro e ferramentas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560710
+    m_Localized: Nada para fazer na cidade. As encomendas chegam pelo correio.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560711
+    m_Localized: "Esta\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560712
+    m_Localized: Cais
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

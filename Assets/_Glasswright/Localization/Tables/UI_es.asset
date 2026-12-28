@@ -9123,6 +9123,46 @@ MonoBehaviour:
     m_Localized: "apoya en la junta|mant\xE9n\u2026|suelta en la franja dorada"
     m_Metadata:
       m_Items: []
+  - m_Id: 9143345817223168
+    m_Localized: "Falta vidrio: {0}. C\xF3mpralo en la <b>Merrowby Glass Co.</b>, en el mapa."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560704
+    m_Localized: "Pr\xF3xima parada: {0} ({1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560705
+    m_Localized: Nada que hacer en el pueblo. Vuelve a casa.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560706
+    m_Localized: "Encargo de {0}: sin visita \xB7 las medidas vienen en el plano"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560707
+    m_Localized: "Nada que entregar todav\xEDa \xB7 el vitral para {0} sigue en el taller"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560708
+    m_Localized: "D\xEDa libre. La Merrowby Glass Co. est\xE1 abierta."
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560709
+    m_Localized: "Merrowby Glass Co. abierta \xB7 vidrio y herramientas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560710
+    m_Localized: Nada que hacer en el pueblo. Los encargos llegan por correo.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560711
+    m_Localized: "Estaci\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560712
+    m_Localized: Muelle
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

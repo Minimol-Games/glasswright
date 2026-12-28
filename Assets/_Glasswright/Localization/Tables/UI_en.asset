@@ -9137,6 +9137,46 @@ MonoBehaviour:
     m_Localized: "touch the joint|hold\u2026|let go in the golden band"
     m_Metadata:
       m_Items: []
+  - m_Id: 9143345817223168
+    m_Localized: 'Glass missing: {0}. Buy it at the <b>Merrowby Glass Co.</b>, on the map.'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560704
+    m_Localized: 'Next stop: {0} ({1})'
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560705
+    m_Localized: Nothing to do in town. Go back home.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560706
+    m_Localized: "Commission from {0}: no visit \xB7 the measurements come on the plan"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560707
+    m_Localized: "Nothing to deliver yet \xB7 the window for {0} is still in the workshop"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560708
+    m_Localized: Free day. The Merrowby Glass Co. is open.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560709
+    m_Localized: "Merrowby Glass Co. open \xB7 glass and tools"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560710
+    m_Localized: Nothing to do in town. Commissions arrive by post.
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560711
+    m_Localized: Station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560712
+    m_Localized: Quay
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

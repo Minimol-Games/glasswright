@@ -39,6 +39,9 @@ namespace Glasswright.App.House
         [Tooltip("A linha da etiqueta em foco, na ordem do MapTagAction: voltar para casa, comprar vidro, fechada, ver a lembrança, medir a janela, instalar o vitral, nada por aqui hoje (HTML: GWmv.acao).")]
         [SerializeField] private LocalizedString[] _mapTagActions = new LocalizedString[0];
 
+        [Tooltip("A dica no alto do mapa, uma por MapHint, na ordem do enum (HTML: hint0). {0} e {1} como no enum.")]
+        [SerializeField] private LocalizedString[] _mapHints = new LocalizedString[0];
+
         [Tooltip("Passa a arte do vitral para o selo do cliente atendido (HTML: z_, o filter do NV.selo).")]
         [SerializeField] private Material _sepiaSeal;
 
@@ -47,6 +50,9 @@ namespace Glasswright.App.House
         private MapTagFocus _mapTagFocus;
         private string _mapTagShown;
         private LivingMapView _livingMap;
+
+        // De onde se voltou ao mapa; null vindo da casa (HTML: NV.mapaPos).
+        private string _mapCameFrom;
 
         /// <summary>A mesa do mapa aberta (null fora da tela).</summary>
         internal TownMapView MapView { get; private set; }
@@ -85,8 +91,29 @@ namespace Glasswright.App.House
             _mapTagFocus = new MapTagFocus(FocusedPin()?.Id);
             _livingMap = view.GetComponentInChildren<LivingMapView>();
             if (_livingMap != null) _livingMap.Enter(_house.Hour, State.Day, shownPins);
+            var overlay = view.GetComponentInChildren<MapOverlayView>();
+            if (overlay != null)
+                overlay.Show(_mapCameFrom ?? TownMap.Home, TownMap.Postcards(State, _content), card => PlaceOf(card.OrderId));
+            _mapCameFrom = null;
+            ShowMapHint();
             _input.ScenePressed -= TouchLivingMap;
             _input.ScenePressed += TouchLivingMap;
+        }
+
+        private void ShowMapHint()
+        {
+            var hint = TownMap.Hint(State, _content);
+            var i = (int)hint;
+            if (i >= _mapHints.Length) return;
+            var order = State.CurrentOrder;
+            _captions.ShowScreenHint(hint switch
+            {
+                MapHint.BuyGlass => Format(_mapHints[i], GlassList(GlassFlow.Shortfall(State, _content, GuidanceRules.GlassTarget(State)))),
+                MapHint.NextStop => Format(_mapHints[i], MapName(order), TagLineText(TownMap.TagLine(State, _content, order))),
+                MapHint.ByLetter => Format(_mapHints[i], PlaceOf(order)),
+                MapHint.StillInWorkshop => Format(_mapHints[i], ClientNames.First(OrderClient(order))),
+                _ => Text(_mapHints[i]),
+            });
         }
 
         // HTML: GWmv.brincar, o sino e as gaivotas, só com o ponteiro.
@@ -106,6 +133,7 @@ namespace Glasswright.App.House
             if (_mapTagShown != null) ShowTagLine(MapView.Pin(_mapTagShown), false);
             if (id != null) ShowTagLine(MapView.Pin(id), true);
             _mapTagShown = id;
+            ShowMapHint(); // HTML: a dica é refeita a cada troca de foco; o vidro pode ter sido pago no balcão.
         }
 
         private MapPin FocusedPin()

@@ -97,6 +97,41 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Overlay_ShowsAdaWhereSheIs_ThePostcards_AndTheHint()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = "E01";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Accepted;
+            s.Orders["E03"] = OrderStage.Delivered;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            var overlay = _boot.MapView.GetComponentInChildren<Glasswright.UI.House.MapOverlayView>();
+            Assert.IsNotNull(overlay.Texture);
+            Assert.AreEqual(TownMap.Home, overlay.AdaAt, "HTML: vindo da casa");
+            Assert.AreEqual("Estação", overlay.LabelText("camada-estacao"));
+            Assert.AreEqual("Cais", overlay.LabelText("camada-cais"));
+            Assert.AreEqual("Brackenford", overlay.LabelText("postal-cidade-0"));
+            Assert.IsNull(overlay.LabelText("postal-cidade-1"), "sem outra entrega para fora");
+            var hint = UnityEngine.UIElements.UQueryExtensions.Q<UnityEngine.UIElements.Label>(
+                Object.FindAnyObjectByType<Glasswright.UI.Hud.CaptionView>().GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement, "screen-hint");
+            Assert.AreEqual("Próxima parada: Padaria da Lucy (visita e medição)", hint.text);
+
+            _boot.TapMapPin("E01");
+            yield return null;
+            Assert.AreEqual(ScreenIds.Visit, _boot.Navigation.Screen);
+            _boot.GoBack();
+            yield return null;
+            Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen);
+            Assert.AreEqual("E01", overlay.AdaAt, "HTML: NV.mapaPos, de volta da visita");
+        }
+
+        [UnityTest]
         public IEnumerator LivingMap_Moves_AnswersThePointer_AndStandsStillWithReducedMotion()
         {
             yield return LoadScene();
