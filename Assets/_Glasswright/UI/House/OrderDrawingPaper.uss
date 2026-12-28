@@ -1,0 +1,111 @@
+/* C01 · o desenho da encomenda, 380 × 500 (HTML: O0). Georgia → Cormorant Garamond, com a letra 10% maior; cada caixa de
+   texto é centrada na linha de base do canvas. */
+.gw-desenho {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 500px;
+    overflow: hidden;
+    background-color: rgb(240, 228, 196);
+}
+
+.gw-desenho-folha {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 380px;
+    height: 500px;
+}
+
+.gw-desenho-texto {
+    position: absolute;
+    left: 9px;
+    width: 362px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+    color: rgb(74, 68, 58);
+}
+
+.gw-desenho-italico {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+/* Linha de base em 35. */
+.gw-desenho-titulo {
+    top: 7px;
+    height: 40px;
+    font-size: 28.6px;
+    -unity-text-auto-size: best-fit 14px 28.6px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    color: rgb(74, 63, 44);
+}
+
+.gw-desenho-vazio {
+    top: 221px;
+    height: 40px;
+    font-size: 27.5px;
+    -unity-text-auto-size: best-fit 14px 27.5px;
+    color: rgb(138, 126, 102);
+}
+
+.gw-desenho-vitral {
+    position: absolute;
+    opacity: 0.8;
+    -unity-background-scale-mode: stretch-to-fill;
+}
+
+.gw-desenho-cota {
+    position: absolute;
+    width: 200px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    font-size: 23px;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    color: rgb(59, 42, 20);
+}
+
+.gw-desenho-cota--falta {
+    color: rgb(162, 59, 42);
+}
+
+.gw-desenho-precisao {
+    font-size: 15.5px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-desenho-nascente {
+    font-size: 15.5px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    color: rgba(96, 88, 74, 0.75);
+}
+
+/* Linha de base em 457,5. */
+.gw-desenho-encomenda {
+    top: 429px;
+    height: 40px;
+    font-size: 27.5px;
+    -unity-text-auto-size: best-fit 14px 27.5px;
+}
+
+/* Linha de base em 486; a letra diminui para caber em 95% da largura. */
+.gw-desenho-medida {
+    top: 465px;
+    height: 28px;
+    font-size: 22px;
+    -unity-text-auto-size: best-fit 11px 22px;
+}
+
+.gw-desenho-medida--falta {
+    color: rgba(90, 84, 72, 0.8);
+}
+
+.gw-desenho--oculto {
+    display: none;
+}

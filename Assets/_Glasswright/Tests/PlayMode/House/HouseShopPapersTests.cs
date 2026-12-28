@@ -12,7 +12,10 @@ using UnityEngine.TestTools;
 
 namespace Glasswright.PlayMode.Tests.House
 {
-    /// <summary>C01 · a folha do calendário e o quadro de encomendas. HTML: ge.calT e ew.</summary>
+    /// <summary>
+    /// C01 · a folha do calendário, o quadro de encomendas, o desenho da encomenda e a foto de 1889. HTML: ge.calT, ew, O0 e
+    /// GW94fotoDraw.
+    /// </summary>
     public sealed class HouseShopPapersTests : InputTestFixture
     {
         private const string ScenePath = "Assets/_Glasswright/Scenes/House.unity";
@@ -133,10 +136,62 @@ namespace Glasswright.PlayMode.Tests.House
             StringAssert.Contains("|VIDRIO LISTO|", board.MainText(), "o quadro segue a língua");
         }
 
+        [UnityTest]
+        public IEnumerator Drawing_FollowsTheMeasure()
+        {
+            yield return Load("pt-BR");
+            var drawing = _boot.OrderDrawing;
+            AssertOnSheet(drawing, drawing.Texture);
+            Assert.AreEqual("Nenhum desenho por enquanto", drawing.Shown);
+
+            var s = _boot.State;
+            s.CurrentOrder = "E01";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            yield return Frames();
+            StringAssert.Contains("|?|?|", drawing.Shown);
+            StringAssert.EndsWith("|escala 1:10 · ? × ? · falta medir", drawing.Shown);
+
+            s.Measured = true;
+            s.MeasuredDay = 2;
+            s.MeasureGrades["w"] = MeasureGrade.Exact;
+            yield return Frames();
+            StringAssert.Contains(" cm ±0,5%|", drawing.Shown.Replace("· ", ""));
+            StringAssert.EndsWith(" cm · medido em 4 de abril", drawing.Shown);
+
+            _boot.Navigation.Enter(RoomIds.Workshop);
+            yield return Frames();
+            _boot.Navigation.Enter(RoomIds.Shop);
+            yield return Frames();
+            StringAssert.EndsWith(" cm · medido em 4 de abril", drawing.Shown, "a volta ao cômodo refaz o painel");
+
+            s.CurrentOrder = "E03";
+            s.CurrentKind = OrderKind.Letter;
+            yield return Speak("en");
+            yield return Frames();
+            StringAssert.Contains(" · measurement sent by ", drawing.Shown);
+            StringAssert.DoesNotContain("±", drawing.Shown, "HTML: carta não tem precisão");
+        }
+
+        [UnityTest]
+        public IEnumerator Photo_ShowsThePictureAndAdasHandwriting()
+        {
+            yield return Load("pt-BR");
+            var station = _boot.House.Find(RoomIds.Shop).Station("foto");
+            var front = station.transform.Find("Model/Front");
+            Assert.AreEqual("photo-1889", front.GetComponent<Renderer>().sharedMaterial.GetTexture("_BaseMap").name);
+            var back = _boot.PhotoBackPaper;
+            AssertOnSheet(back, back.Texture);
+            Assert.AreEqual("A melhor aprendiz que tive.|A oficina sempre foi um pouco sua.|Merrowby-on-Sea · verão de 1889", back.Shown);
+            yield return Speak("en");
+            yield return Frames();
+            StringAssert.EndsWith("|Merrowby-on-Sea · summer of 1889", back.Shown);
+        }
+
         private static void AssertOnSheet(Component view, Texture texture)
         {
             Assert.IsNotNull(texture);
-            foreach (var r in view.GetComponentsInChildren<Renderer>())
+            foreach (var r in view.GetComponentsInChildren<Renderer>(true))
             {
                 var block = new MaterialPropertyBlock();
                 r.GetPropertyBlock(block);

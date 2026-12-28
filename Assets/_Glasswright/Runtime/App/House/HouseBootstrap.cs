@@ -2191,6 +2191,7 @@ namespace Glasswright.App.House
         private const string MareStation = "egua";
         private const string BoardStation = "quadro";
         private const string DrawingStation = "vidi";
+        private const string PhotoStation = "foto";
 
         // HTML: correio enter → Bt(0.45, next/finish); n.finish → Bt(1.4, St.leave).
         internal const float MailEnterDelay = 0.45f;

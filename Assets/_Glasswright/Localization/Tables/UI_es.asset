@@ -9243,6 +9243,30 @@ MonoBehaviour:
     m_Localized: ENTREGADO
     m_Metadata:
       m_Items: []
+  - m_Id: 9315728465231872
+    m_Localized: "Dise\xF1o del encargo"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9315733703917568
+    m_Localized: "Ning\xFAn dise\xF1o por ahora"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9315733703917569
+    m_Localized: "escala 1:10 \xB7 {0} \xB7 falta medir"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9315733703917570
+    m_Localized: "{0} \xB7 medida enviada por {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9315733703917571
+    m_Localized: "{0} \xB7 medido el {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9315733703917572
+    m_Localized: "Merrowby-on-Sea \xB7 verano de 1889"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

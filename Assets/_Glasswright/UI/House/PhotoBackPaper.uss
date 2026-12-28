@@ -1,0 +1,68 @@
+/* C01 · o verso da foto de 1889, 300 × 244 (HTML: GW94fotoDraw, verso). GWmao(26) e GWmao(19) = Caveat a 33,8 e 24,7 px. */
+.gw-verso {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 300px;
+    height: 244px;
+    overflow: hidden;
+    background-color: rgb(226, 214, 184);
+}
+
+.gw-verso-filete {
+    position: absolute;
+    left: 8.5px;
+    top: 8.5px;
+    right: 8.5px;
+    bottom: 8.5px;
+    border-width: 3px;
+    border-color: rgba(90, 70, 40, 0.35);
+}
+
+/* A primeira linha de base cai em 0,34 da altura (83 px). */
+.gw-verso-escrita {
+    position: absolute;
+    left: 0;
+    top: 51px;
+    width: 300px;
+    align-items: center;
+}
+
+.gw-verso-letra {
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    -unity-text-align: upper-center;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/Caveat-500-latin.ttf");
+}
+
+.gw-verso-primeira {
+    width: 240px;
+    font-size: 33.8px;
+    color: rgb(58, 46, 30);
+}
+
+.gw-verso-segunda {
+    width: 230px;
+    margin-top: 8px;
+    font-size: 24.7px;
+    color: rgb(74, 60, 40);
+}
+
+/* Linha de base em 216. */
+.gw-verso-lugar {
+    position: absolute;
+    left: 20px;
+    top: 199px;
+    width: 260px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    font-size: 16.5px;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    color: rgb(106, 90, 64);
+}

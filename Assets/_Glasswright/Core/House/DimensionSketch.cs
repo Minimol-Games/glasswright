@@ -5,8 +5,8 @@ using Unity.Mathematics;
 namespace Glasswright.Core.House
 {
     /// <summary>
-    /// C09 · onde cai cada traço do croqui da ficha: o contorno da janela, a corda da nascente e as linhas de cota, em px
-    /// do canvas de 620 de largura. HTML: GWcroqui e GWcotasDraw.
+    /// C09, C01 · onde cai cada traço do croqui da ficha (e do desenho da encomenda): o contorno da janela, a corda da
+    /// nascente e as linhas de cota, em px do canvas (620 de largura na ficha). HTML: GWcroqui e GWcotasDraw.
     /// </summary>
     public sealed class DimensionSketch
     {
@@ -28,14 +28,18 @@ namespace Glasswright.Core.House
             var h = shape.Height * _scale;
             Window = new double4(2 * u + (roomW - w) / 2, 1.6 * u + (roomH - h) / 2, w, h);
             _columnX = Window.x + w + 1.3 * u;
-            if (silhouette == null || silhouette.Count < 3)
-                silhouette = new[]
-                {
-                    new double2(0, 0), new double2(shape.Width, 0),
-                    new double2(shape.Width, shape.Height), new double2(0, shape.Height),
-                };
-            Outline = new double2[silhouette.Count];
-            for (var i = 0; i < Outline.Length; i++) Outline[i] = Window.xy + silhouette[i] * _scale;
+            Outline = Trace(silhouette);
+        }
+
+        /// <summary>O mesmo desenho com a janela num lugar e numa escala dados (HTML: O0 chama GWcotasDraw direto).</summary>
+        public DimensionSketch(WindowShape shape, IReadOnlyList<double2> silhouette, double2 at, double scale, double unit)
+        {
+            _shape = shape;
+            Unit = unit;
+            _scale = scale;
+            Window = new double4(at, shape.Width * scale, shape.Height * scale);
+            _columnX = Window.x + Window.z + 1.3 * unit;
+            Outline = Trace(silhouette);
         }
 
         /// <summary>A unidade das medidas do desenho (HTML: u = W/26).</summary>
@@ -80,6 +84,19 @@ namespace Glasswright.Core.House
                     var end = known ? left + d.Real / 0.15 * _scale : left + Window.z * 0.5;
                     return new SketchLine(d.Kind, new double2(left, ry), new double2(end, ry));
             }
+        }
+
+        private double2[] Trace(IReadOnlyList<double2> silhouette)
+        {
+            if (silhouette == null || silhouette.Count < 3)
+                silhouette = new[]
+                {
+                    new double2(0, 0), new double2(_shape.Width, 0),
+                    new double2(_shape.Width, _shape.Height), new double2(0, _shape.Height),
+                };
+            var outline = new double2[silhouette.Count];
+            for (var i = 0; i < outline.Length; i++) outline[i] = Window.xy + silhouette[i] * _scale;
+            return outline;
         }
     }
 }

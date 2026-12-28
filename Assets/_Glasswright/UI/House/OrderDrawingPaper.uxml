@@ -1,0 +1,23 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/OrderDrawingPaper.uss" />
+    <ui:VisualElement name="desenho" class="gw-desenho" picking-mode="Ignore">
+        <ui:Label name="desenho-titulo" class="gw-desenho-texto gw-desenho-titulo" picking-mode="Ignore" />
+        <ui:Label name="desenho-vazio" class="gw-desenho-texto gw-desenho-italico gw-desenho-vazio" picking-mode="Ignore" />
+        <ui:VisualElement name="desenho-folha" class="gw-desenho-folha" picking-mode="Ignore">
+            <ui:VisualElement name="desenho-vitral" class="gw-desenho-vitral" picking-mode="Ignore" />
+            <ui:VisualElement name="desenho-tinta" class="gw-desenho-folha" picking-mode="Ignore">
+                <ui:Label name="desenho-nascente" class="gw-desenho-cota gw-desenho-nascente" picking-mode="Ignore" />
+                <ui:Label name="desenho-cota-0" class="gw-desenho-cota" picking-mode="Ignore" />
+                <ui:Label name="desenho-precisao-0" class="gw-desenho-cota gw-desenho-precisao" picking-mode="Ignore" />
+                <ui:Label name="desenho-cota-1" class="gw-desenho-cota" picking-mode="Ignore" />
+                <ui:Label name="desenho-precisao-1" class="gw-desenho-cota gw-desenho-precisao" picking-mode="Ignore" />
+                <ui:Label name="desenho-cota-2" class="gw-desenho-cota" picking-mode="Ignore" />
+                <ui:Label name="desenho-precisao-2" class="gw-desenho-cota gw-desenho-precisao" picking-mode="Ignore" />
+                <ui:Label name="desenho-cota-3" class="gw-desenho-cota" picking-mode="Ignore" />
+                <ui:Label name="desenho-precisao-3" class="gw-desenho-cota gw-desenho-precisao" picking-mode="Ignore" />
+            </ui:VisualElement>
+            <ui:Label name="desenho-encomenda" class="gw-desenho-texto gw-desenho-italico gw-desenho-encomenda" picking-mode="Ignore" />
+            <ui:Label name="desenho-medida" class="gw-desenho-texto gw-desenho-medida" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

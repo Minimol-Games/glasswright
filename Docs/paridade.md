@@ -57,7 +57,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
-| C01 | Loja | Falta | A foto de 1889, a parede de memórias, o desenho da encomenda e o gato ainda são caixas lisas, sem desenho nem texto; faltam a bandeira de vidro da porta da rua e a cadeira. O janelão, o piso, as vigas, os rodapés, os lambris, as placas, o calendário e o quadro de encomendas estão prontos. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
+| C01 | Loja | Falta | O mural de memórias visto da loja e o gato ainda são caixas lisas, sem desenho; faltam a bandeira de vidro da porta da rua e a cadeira. O janelão, o piso, as vigas, os rodapés, os lambris, as placas, o calendário, o quadro de encomendas, a foto de 1889 e o desenho da encomenda estão prontos. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
 | C02 | Oficina | Falta | A chaminé, a lâmpada pendurada e a bancada lateral com os rolos de chumbo. A janela, o piso, os lambris, as placas e a etiqueta da amostra da Ada estão prontos. Kenney no resto; sem o vapor e o brilho do fogão |
 | C03 | Pátio | Afinada | Modelos Kenney (decisão 1); a charrete troca de lugar por corte |
 | C04 | Hora do dia | Afinada | Troca por corte. A claridade vem da conta do HTML, com o mesmo tom final e a vinheta |
