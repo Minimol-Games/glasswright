@@ -52,6 +52,7 @@ namespace Glasswright.App.House
                 ReducedMotion = reduced;
                 if (_characters != null) _characters.ReducedMotion = reduced;
                 if (_glassCo != null) _glassCo.ReducedMotion = reduced;
+                _house.HoldDust(reduced);
             }
             var display = (ScreenCorrection.From(State, _content), BenchOpen);
             if (!display.Equals(_display))

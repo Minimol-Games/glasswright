@@ -119,6 +119,20 @@ namespace Glasswright.House
             _camera.fieldOfView = room.FieldOfView;
         }
 
+        /// <summary>Movimento reduzido (A10): a poeira na luz fica parada, em todos os cômodos e telas.</summary>
+        public void HoldDust(bool still)
+        {
+            foreach (var r in _rooms)
+                if (r != null) HoldDust(r, still);
+            foreach (var x in _screens)
+                if (x != null) HoldDust(x, still);
+        }
+
+        private static void HoldDust(Component place, bool still)
+        {
+            foreach (var dust in place.GetComponentsInChildren<SunDust>(true)) dust.Still = still;
+        }
+
         /// <summary>Mostra o cômodo e corta a câmera para ele.</summary>
         public Room Show(string id)
         {

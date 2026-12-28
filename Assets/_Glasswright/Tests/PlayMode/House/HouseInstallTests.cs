@@ -237,6 +237,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(1.5, Time.realtimeSinceStartupAsDouble - at, 0.25, "HTML: Bt(1.5, n.GWpanoCai)");
             Assert.IsFalse(view.Covered);
             Assert.IsTrue(view.Reveal.Shown, "o sol entra pela janela");
+            Assert.AreEqual(220 * 4, view.Reveal.GetComponentInChildren<Glasswright.House.SunDust>().Mesh.vertexCount, "a poeira na luz (HTML: bh(220, r, 6))");
             Assert.AreEqual(OrderStage.Delivered, _boot.State.Orders["E01"], "HTML: NV.deliver");
             Assert.AreEqual(PanelsLocation.Installed, _boot.State.Panels);
             Assert.IsFalse(Hud.Visible, "HTML: body.gwContempla");
