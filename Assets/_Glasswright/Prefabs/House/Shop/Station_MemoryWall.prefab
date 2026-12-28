@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 748956855344400505}
   - component: {fileID: 492244969384080254}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -66,7 +66,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 1aeafa73e75fb6b4b8ed993943d2756c, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -314,7 +314,7 @@ GameObject:
   - component: {fileID: 7081737658247140047}
   - component: {fileID: 7884216736943910075}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_5
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -368,7 +368,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 743234b4213086446b8eab2e33fd5ea1, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -494,7 +494,7 @@ GameObject:
   - component: {fileID: 6099213193109742734}
   - component: {fileID: 6115318764031980134}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -548,7 +548,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 282dad703c701da418137c8a32d95eea, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -584,7 +584,7 @@ GameObject:
   - component: {fileID: 5846346343337258756}
   - component: {fileID: 1588150662061481495}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -638,7 +638,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 0f6aec04ac3b9fb41a6e93d54e4a26fc, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -674,7 +674,7 @@ GameObject:
   - component: {fileID: 6650830460987515707}
   - component: {fileID: 8483425068682642322}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -728,7 +728,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 856aa0a0a762c4344ad69b043912454a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -764,7 +764,7 @@ GameObject:
   - component: {fileID: 7128789667521553353}
   - component: {fileID: 6561978687000599686}
   m_Layer: 0
-  m_Name: Quad
+  m_Name: Paper_2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -818,7 +818,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 247ac7f17dad816419df159537de0d06, type: 2}
+  - {fileID: 2100000, guid: 2ef023adb436ae140aa9af63c471a98e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
