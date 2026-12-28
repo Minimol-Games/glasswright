@@ -19,13 +19,13 @@ namespace Glasswright.House
         [Tooltip("Cor do sol (HTML: sun).")]
         public Color SunColor = Color.white;
 
-        [Tooltip("Intensidade do sol (HTML: sunI × fator do cômodo).")]
+        [Tooltip("Intensidade do sol (HTML: sunI ÷ pi).")]
         public float SunIntensity = 1f;
 
         [Tooltip("Cor do céu da luz hemisférica (HTML: hemiSky).")]
         public Color AmbientSky = Color.white;
 
-        [Tooltip("Intensidade da hemisférica (HTML: hemi); multiplica o céu, o horizonte e o chão do ambiente.")]
+        [Tooltip("Intensidade da hemisférica, como no HTML (hemi).")]
         public float AmbientIntensity = 1f;
 
         [Tooltip("Intensidade de cada luz do cômodo, na ordem de RoomHourLighting.Lights (HTML: fill, front, lamp…).")]

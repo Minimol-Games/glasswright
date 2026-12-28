@@ -118,6 +118,9 @@ namespace Glasswright.App.House
         /// <summary>A medição aberta (null antes da primeira).</summary>
         internal MeasureSession Measuring { get; private set; }
 
+        // HTML: só a visita multiplica a hemisférica por 2,6.
+        private const float MeasureAmbient = 1 / 2.6f;
+
         internal MeasureView MeasureView { get; private set; }
 
         private bool MeasureAuto => CraftFlow.IsAuto(State, CraftStage.Measure);
@@ -134,6 +137,7 @@ namespace Glasswright.App.House
             Measuring = new MeasureSession(State, shape);
             var o = VisitRoom.WindowOrigin;
             view.Show(new MeasureLayout(shape, new double2(o.x, o.y)), VisitRoom.WorkLightIntensity);
+            view.GetComponent<HouseScreen>()?.ApplyAmbient(MeasureAmbient * VisitRoom.AmbientBoost);
             _house.CutScreenPerspective(view.CameraAnchor, view.FieldOfView);
             CloseMeasureCaption();
             _measureAutoAt = MeasureAuto ? Time.realtimeSinceStartupAsDouble + MeasureAutoDelay : double.PositiveInfinity;

@@ -1,7 +1,6 @@
 using System.Collections.Generic;
 using Glasswright.Framework.Picking;
 using UnityEngine;
-using UnityEngine.Rendering;
 
 namespace Glasswright.House
 {
@@ -23,11 +22,14 @@ namespace Glasswright.House
         [Tooltip("Campo de visão vertical da câmera em perspectiva; 0 é a câmera ortográfica (HTML: camDef.fov, como a visita).")]
         [SerializeField] private float _fieldOfView;
 
-        [Tooltip("Luz hemisférica da tela: cor do céu × intensidade (HTML: HemisphereLight).")]
+        [Tooltip("Luz hemisférica da tela: cor do céu (HTML: HemisphereLight).")]
         [SerializeField] private Color _ambientSky = Color.white;
 
-        [Tooltip("Luz hemisférica da tela: cor do chão × intensidade.")]
+        [Tooltip("Luz hemisférica da tela: cor do chão.")]
         [SerializeField] private Color _ambientGround = Color.gray;
+
+        [Tooltip("Luz hemisférica da tela: a intensidade do HTML, antes da divisão por pi.")]
+        [SerializeField] private float _ambientIntensity = 1;
 
         [Tooltip("O que se clica na tela (a carta no centro, o papel aberto…).")]
         [SerializeField] private Hotspot[] _hotspots = new Hotspot[0];
@@ -51,10 +53,7 @@ namespace Glasswright.House
         /// <summary>Põe a luz ambiente da tela (trilight, como os cômodos), mais fraca ou mais forte que a dela.</summary>
         public void ApplyAmbient(float strength = 1)
         {
-            RenderSettings.ambientMode = AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = _ambientSky * strength;
-            RenderSettings.ambientGroundColor = _ambientGround * strength;
-            RenderSettings.ambientEquatorColor = Color.Lerp(_ambientSky, _ambientGround, 0.5f) * strength;
+            HemisphereAmbient.Apply(_ambientSky, _ambientGround, _ambientIntensity * strength);
         }
     }
 }

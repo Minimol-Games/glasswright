@@ -2925,7 +2925,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.65882355, b: 0.3764706, a: 1}
-  m_Intensity: 0.02275
+  m_Intensity: 0.020690141
   m_Range: 2.2
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -4062,14 +4062,17 @@ MonoBehaviour:
   _id: correio
   _cameraAnchor: {fileID: 4234793878305113087}
   _orthographicSize: 0.525
-  _ambientSky: {r: 0.7738823, g: 0.7940706, b: 0.8243529, a: 0.858}
-  _ambientGround: {r: 0.41049412, g: 0.4037647, b: 0.3936706, a: 0.858}
+  _fieldOfView: 0
+  _ambientSky: {r: 0.9019608, g: 0.9254902, b: 0.9607843, a: 1}
+  _ambientGround: {r: 0.47843137, g: 0.47058824, b: 0.45882353, a: 1}
+  _ambientIntensity: 0.858
   _hotspots:
   - {fileID: 1997703777171531181}
   - {fileID: 8047028388749395914}
   - {fileID: 6027911325595162744}
   - {fileID: 7742424593577852313}
   - {fileID: 5579252024443319522}
+  _lighting: {fileID: 0}
 --- !u!114 &6426895599267344188
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4250,7 +4253,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.9490196, b: 0.8627451, a: 1}
-  m_Intensity: 0.89100003
+  m_Intensity: 0.9453803
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208

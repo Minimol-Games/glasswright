@@ -27,6 +27,9 @@ namespace Glasswright.House
         [Tooltip("A luz de trabalho da medição (HTML: H.work 2,2, ou 2,2 · 1,2 na cozinha; dividida por pi na URP).")]
         [SerializeField] private float _workLightIntensity = 0.7f;
 
+        [Tooltip("A luz ambiente do cômodo, em relação à da tela (HTML: a cozinha tem 1,6 até a revelação).")]
+        [SerializeField] private float _ambientBoost = 1;
+
         [Tooltip("A claridade que entra pela janela quebrada; some com o pano da instalação (HTML: H.sun).")]
         [SerializeField] private Light _windowLight;
 
@@ -46,6 +49,7 @@ namespace Glasswright.House
 
         public string Id => _id;
         public float WorkLightIntensity => _workLightIntensity;
+        public float AmbientBoost => _ambientBoost;
         public Vector2 WindowOrigin => _windowOrigin;
         public Transform ClientSpot => _clientSpot;
         public Transform CameraAnchor => _cameraAnchor;

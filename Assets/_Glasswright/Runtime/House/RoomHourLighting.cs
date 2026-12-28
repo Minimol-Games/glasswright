@@ -20,7 +20,7 @@ namespace Glasswright.House
         [Tooltip("As outras luzes do cômodo que mudam com a hora, na ordem das intensidades de cada hora.")]
         [SerializeField] private Light[] _lights = new Light[0];
 
-        [Tooltip("Cor do chão da luz hemisférica (HTML: groundColor #8a6a4a), multiplicada pela intensidade da hora.")]
+        [Tooltip("Cor do chão da luz hemisférica (HTML: groundColor #8a6a4a).")]
         [SerializeField] private Color _ground = new Color(0.541f, 0.416f, 0.29f);
 
         [Tooltip("Manhã, tarde e noite (HTML: ENV[0], ENV[1], ENV[2]).")]
@@ -52,18 +52,12 @@ namespace Glasswright.House
         }
 
         /// <summary>
-        /// Ambiente trilight da cena na hora aplicada: céu e chão da hemisférica vezes a intensidade, e o horizonte
-        /// entre os dois.
+        /// Ambiente trilight da cena na hora aplicada (<see cref="HemisphereAmbient"/>).
         /// </summary>
         public void ApplyAmbient()
         {
             var h = _hours[Hour < 0 ? 0 : Hour];
-            var sky = h.AmbientSky * h.AmbientIntensity;
-            var ground = _ground * h.AmbientIntensity;
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = sky;
-            RenderSettings.ambientGroundColor = ground;
-            RenderSettings.ambientEquatorColor = Color.Lerp(sky, ground, 0.5f);
+            HemisphereAmbient.Apply(h.AmbientSky, _ground, h.AmbientIntensity);
         }
     }
 }
