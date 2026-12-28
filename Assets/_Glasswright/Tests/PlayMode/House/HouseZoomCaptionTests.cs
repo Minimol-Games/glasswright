@@ -211,6 +211,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Mr Tobin’s mare waits by the cart, in no hurry.", OpenYardCaption("egua"));
 
             var mare = _boot.House.Find(RoomIds.Yard).Station("egua");
+            Assert.IsEmpty(mare.transform.Find("Model").GetComponentsInChildren<Renderer>(true),
+                "HTML: a estação é uma caixa invisível; a égua que se vê é a da charrete");
             mare.Activate();
             Assert.AreEqual("<b>Hfff…</b> The mare noses at your hand. <i>A small pleasure, no reward.</i>",
                 _boot.Reading.Active.Body.GetLocalizedString());
