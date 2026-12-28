@@ -1969,6 +1969,7 @@ namespace Glasswright.App.House
             SyncShopWindow();
             SyncCat();
             SyncRack();
+            SyncToolBoard();
             SyncSheets();
         }
 
@@ -2462,6 +2463,13 @@ namespace Glasswright.App.House
         {
             var rack = _house.Find(RoomIds.Workshop)?.Station(RackStation)?.GetComponent<GlassRackView>();
             if (rack != null) rack.Sync(State.Glass);
+        }
+
+        /// <summary>A prateleira sob o quadro mostra as ferramentas que já chegaram (HTML: NV.t6Tools).</summary>
+        internal void SyncToolBoard()
+        {
+            var board = _house.Find(RoomIds.Workshop)?.Station(ToolBoardStation)?.GetComponent<ToolBoardView>();
+            if (board != null) board.Sync(State);
         }
 
         /// <summary>O gato vai ao lugar da hora (HTML: catSync, chamado ao mudar a hora e ao montar a loja).</summary>

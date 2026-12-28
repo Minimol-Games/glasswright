@@ -36,6 +36,20 @@ namespace Glasswright.Core.Tests.House
         }
 
         [Test]
+        public void IsAtTheWorkshop_OnlyWhatWasBoughtAndHasArrived()
+        {
+            var s = WithTools();
+            Assert.IsTrue(ToolShelf.IsAtTheWorkshop(s, "L04"));
+            Assert.IsFalse(ToolShelf.IsAtTheWorkshop(s, "L02"), "no pacote de amanhã");
+            Assert.IsFalse(ToolShelf.IsAtTheWorkshop(s, "L01"), "não foi comprada");
+            s.Package.Clear();
+            s.PackagesMailed.Add("L02");
+            Assert.IsFalse(ToolShelf.IsAtTheWorkshop(s, "L02"), "fechada na correspondência");
+            s.PackagesMailed.Clear();
+            Assert.IsTrue(ToolShelf.IsAtTheWorkshop(s, "L02"));
+        }
+
+        [Test]
         public void Tools_PutWhatIsOnTheWayLast()
         {
             var shelf = new ToolShelf(WithTools(), C);

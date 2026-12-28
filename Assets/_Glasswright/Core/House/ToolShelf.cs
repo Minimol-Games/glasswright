@@ -69,6 +69,10 @@ namespace Glasswright.Core.House
         /// <summary>As lições da bancada para rever (HTML: cartVistos).</summary>
         public IReadOnlyList<string> Lessons => ToolCards.Order.Where(IsLessonSeen).ToList();
 
+        /// <summary>C02 · a ferramenta comprada já chegou e fica na prateleira da oficina (HTML: t6Tools).</summary>
+        public static bool IsAtTheWorkshop(GameState state, string toolId) =>
+            state.OwnedTools.Contains(toolId) && !IsOnTheWay(state, toolId);
+
         public static bool IsFromTheKit(string toolId) => Kit.Contains(toolId);
 
         public ToolShelfState StateOf(string toolId) =>
@@ -117,7 +121,10 @@ namespace Glasswright.Core.House
             return true;
         }
 
-        private bool IsOnTheWay(string toolId) => _state.Package.Contains(toolId) || _state.PackagesMailed.Contains(toolId);
+        private bool IsOnTheWay(string toolId) => IsOnTheWay(_state, toolId);
+
+        private static bool IsOnTheWay(GameState state, string toolId) =>
+            state.Package.Contains(toolId) || state.PackagesMailed.Contains(toolId);
 
         private bool IsLessonSeen(string cardId) => _state.ToolCardsSeen.Contains(ToolCards.Get(cardId).Group);
 

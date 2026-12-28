@@ -20,6 +20,11 @@ o lugar certo (plano, convenções ou `desvios.md`).
 - 27/12/2026 · **Registro de jogo** (H, `acesso.registro`). O HTML guarda no save, sem nome, o tempo de cada etapa e as ajudas
   usadas, para o jogador exportar um arquivo e mandar a quem testa. Opções: (a) portar o registro e a exportação; (b) usar
   um serviço de estatísticas depois do porte; (c) não ter. Enquanto isso, a opção não aparece e nada é registrado.
+- 28/12/2026 · **Móveis Kenney na oficina** (C02). Pela decisão 1 do plano, o fogão, as portas, os banquinhos e a mesa da
+  oficina são modelos Kenney. Em foto, o fogão parece um fogão de cozinha moderno e a porta tem vidro e maçaneta atuais,
+  enquanto o HTML mostra um fogão a lenha de tijolo e uma porta de madeira de 1907. Opções: (a) trocar só o fogão e as
+  portas pelas primitivas do HTML; (b) trocar todos os móveis da oficina; (c) manter os Kenney. Enquanto isso, eles
+  ficam como estão.
 
 ## Decididas
 
