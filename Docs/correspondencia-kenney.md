@@ -8,7 +8,7 @@ Liga cada estação e peça de cenário da casa 3D do HTML a um modelo Kenney (o
 - **Procedural** = recriar o objeto do HTML (primitivas e números do JSON), com material URP nosso. Obrigatório para o que é mecânica (decisão 1): janela com a silhueta do vitral, massa, pano, lençóis, cookie e feixe de luz, painéis, caixote/palha/pregos.
 - Kits disponíveis: Furniture (140), Building (79), Modular Buildings (108), Prototype (145), City Kit Roads (95). O Furniture é contemporâneo; peças anacrônicas para 1907 (TV, micro-ondas, computador) não entram.
 
-Status: **montado na Fase 4** (cena `Scenes/House`, prefabs em `Prefabs/House/` e `Prefabs/Props/`). Cada `Station_*` é uma variante do `Hotspot` no centro da caixa de clique do HTML; cada modelo usado é um `Prop_*` (variante do fbx) e as cores da casca são variantes com material próprio (`Prop_Wall_Plaster`, `Prop_Floor_Boards`…). As linhas marcadas *(montado)* registram o que ficou na cena; o que ficou procedural usa por enquanto as primitivas do three.js (ver `Docs/desvios.md`).
+Status: **montado na Fase 4** (cena `Scenes/House`, prefabs em `Prefabs/House/` e `Prefabs/Props/`). Cada `Station_*` é uma variante do `Hotspot` no centro da caixa de clique do HTML; cada modelo usado é um `Prop_*` (variante do fbx) e as cores da casca são variantes com material próprio (`Prop_Wall_Plaster`, `Prop_Wall_Facade`…); os pisos e os muros de tijolo são primitivas com as texturas do HTML. As linhas marcadas *(montado)* registram o que ficou na cena; o que ficou procedural usa por enquanto as primitivas do three.js (ver `Docs/desvios.md`).
 
 ---
 
