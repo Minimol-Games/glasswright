@@ -51,6 +51,9 @@ namespace Glasswright.House
                 if (_lights[i] != null) _lights[i].intensity = h.Intensities[i];
         }
 
+        /// <summary>A cor atrás de tudo na hora aplicada (HTML: scene.background, We.bg no pátio).</summary>
+        public Color Backdrop => _hours[Hour < 0 ? 0 : Hour].Backdrop;
+
         /// <summary>
         /// Ambiente trilight da cena na hora aplicada (<see cref="HemisphereAmbient"/>).
         /// </summary>

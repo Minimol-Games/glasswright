@@ -77,15 +77,15 @@ Câmera `(3,6; 1,8; 6,4)`, fov 42. 6 estações, 5 luzes, 228 malhas de cenário
 
 | Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
 |---|---|---|---|---|
-| `oficina` | Porta da Oficina | 1,21×3,46×4,20 @ (-4,08; 1,73; -1,55) | Furniture `doorwayOpen` | *(montado)* No vão de 1,9×2,75 da fachada (Building `wall`, duas fileiras). As folhas abertas da porta ficam para depois |
-| `portao` | Portão da rua · Mapa | 3,47×4,69×1,90 @ (-0,60; 2,39; -4,53) | Building `column` (pilares, na casca) | *(montado)* Folhas do portão em primitivas do HTML; o arco (toro) fica para depois. Vão do portão também é clicável |
-| `carroca` | Charrete do Sr. Tobin | 5,81×2,29×2,66 @ (0,47; 1,14; -2,03) | procedural | Não há charrete; entra 2,2 s, sai 1,6 s; carga de vidro e caixote |
+| `oficina` | Porta da Oficina | 1,21×3,46×4,20 @ (-4,08; 1,73; -1,55) | procedural | *(montado)* Primitivas do HTML no vão de 1,9×2,75 da fachada (Building `wall`, duas fileiras): folhas de tábua, batente e o fundo pintado. O `doorwayOpen` não tem as folhas |
+| `portao` | Portão da rua · Mapa | 3,47×4,69×1,90 @ (-0,60; 2,39; -4,53) | Building `column` (pilares, na casca) | *(montado)* Folhas, arco e lampião em primitivas do HTML. Vão do portão também é clicável |
+| `carroca` | Charrete do Sr. Tobin | 5,81×2,29×2,66 @ (0,47; 1,14; -2,03) | procedural | *(montado)* Primitivas do HTML, com a égua. Não há charrete; entra 2,2 s, sai 1,6 s; carga de vidro e caixote |
 | `egua` | A égua do Sr. Tobin | 2,64×1,70×1,34 @ (-1,13; 1,25; -1,33) | procedural | *(montado)* Só a caixa do clique, sem modelo: a égua que se vê é a da charrete, em primitivas, como no HTML |
-| `caixote` | Caixote · expedição | 1,90×0,92×0,84 @ (-0,20; 0,46; 1,20) | Prototype `crate` ×2 como casca | *(montado)* **Divisórias, tampa, pregos e palha procedurais** (C15) |
+| `caixote` | Caixote · expedição | 1,90×0,92×0,84 @ (-0,20; 0,46; 1,20) | procedural | *(montado)* Caixote aberto de tábuas, com as divisórias e a tampa no chão. O `crate` é uma grade de metal, sem relação com a do HTML |
 | `muro` | Muro dos despachos | 2,60×0,90×0,00 @ (2,75; 1,85; -4,38) | (parede do muro) | Etiquetas em canvas, até 12 |
-| (cenário) | Lâmpadas do portão e da porta | — | City `light-curved` (escala ×~4) | Intensidade por hora |
+| (cenário) | Lâmpadas do portão e da porta | — | procedural | *(montado)* Lampiões do HTML no portão, na parede e na rua (`Prop_WallLantern`, `Prop_StreetLamp`), claros por hora |
 | (cenário) | Rua ao fundo | — | Building `floor` (cinza) + Modular `building-sample-house-a/b/c` | *(montado)* Quatro casas nas caixas do HTML (z −15,2…−13,2) |
-| (cenário) | Cavalete de painéis | — | procedural | Painéis montados esperando o caixote |
+| (cenário) | Cavalete de painéis | — | procedural | *(montado)* O cavalete vazio (`Prop_YardEasel`); os painéis montados à espera do caixote faltam |
 
 ---
 

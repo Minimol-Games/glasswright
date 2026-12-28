@@ -28,6 +28,9 @@ namespace Glasswright.House
         [Tooltip("Intensidade da hemisférica, como no HTML (hemi).")]
         public float AmbientIntensity = 1f;
 
+        [Tooltip("Cor lisa atrás de tudo: o céu do pátio (HTML: bg) ou o quase preto dos lugares fechados.")]
+        public Color Backdrop = new Color32(0x0c, 0x0c, 0x0e, 0xff);
+
         [Tooltip("Intensidade de cada luz do cômodo, na ordem de RoomHourLighting.Lights (HTML: fill, front, lamp…).")]
         public float[] Intensities = new float[0];
     }

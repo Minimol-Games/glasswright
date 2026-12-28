@@ -15,6 +15,7 @@ node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → 
 node extract-autochrome.mjs  # placa Autochrome da parede de memórias → Art/Textures/Html/autochrome.png
 node extract-photo-1889.mjs   # frente da foto de 1889 da loja → Art/Textures/Html/photo-1889.png
 node extract-memory-wall.mjs  # papéis da parede de memórias vista da loja → Art/Textures/Html/MemoryWall/
+node extract-yard.mjs         # fundo da porta da oficina vista do pátio → Art/Textures/Html/yard-workshop-door.png
 node extract-shop-window.mjs # vidraça, vitrais, miniaturas e luz do janelão da loja → Art/Textures/Html/ShopWindow/
 node extract-workshop-window.mjs # rua, amostra da Ada e luz da janela da oficina → Art/Textures/Html/WorkshopWindow/
 node extract-room-surfaces.mjs # tábuas dos pisos, pedra e tijolo do pátio → Art/Textures/Html/Rooms/
