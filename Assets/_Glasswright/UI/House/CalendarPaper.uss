@@ -1,0 +1,57 @@
+/* C01 · a folha do calendário, 256 × 320 (HTML: ge.calT). Georgia → Cormorant Garamond, com a letra 10% maior; cada caixa
+   é centrada na linha de base do canvas. */
+.gw-folha {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 256px;
+    height: 320px;
+    overflow: hidden;
+    background-color: rgb(244, 239, 228);
+}
+
+.gw-folha-texto {
+    position: absolute;
+    left: 0;
+    width: 256px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+.gw-folha-mes {
+    top: 0;
+    height: 64px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 33px;
+    -unity-text-auto-size: best-fit 18px 33px;
+    color: rgb(244, 239, 228);
+    background-color: rgb(58, 56, 53);
+}
+
+.gw-folha-dia {
+    top: 62px;
+    height: 200px;
+    font-size: 165px;
+    color: rgb(43, 41, 39);
+}
+
+.gw-folha-semana {
+    top: 250px;
+    height: 34px;
+    font-size: 25px;
+    color: rgb(106, 101, 94);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-folha-dobra {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 256px;
+    height: 320px;
+}

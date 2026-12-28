@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/CalendarPaper.uss" />
+    <ui:VisualElement name="folha" class="gw-folha" picking-mode="Ignore">
+        <ui:Label name="folha-mes" class="gw-folha-texto gw-folha-mes" picking-mode="Ignore" />
+        <ui:Label name="folha-dia" class="gw-folha-texto gw-folha-dia" picking-mode="Ignore" />
+        <ui:Label name="folha-semana" class="gw-folha-texto gw-folha-semana" picking-mode="Ignore" />
+        <ui:VisualElement name="folha-dobra" class="gw-folha-dobra" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

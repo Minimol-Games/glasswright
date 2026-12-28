@@ -1,0 +1,32 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/OrderBoardPaper.uss" />
+    <ui:VisualElement name="quadro" class="gw-quadro" picking-mode="Ignore">
+        <ui:Label name="quadro-titulo" class="gw-quadro-texto gw-quadro-titulo" picking-mode="Ignore" />
+        <ui:VisualElement name="quadro-ficha" class="gw-quadro-ficha gw-quadro-principal" picking-mode="Ignore">
+            <ui:Label name="quadro-cliente" class="gw-quadro-texto gw-quadro-italico gw-quadro-cliente" picking-mode="Ignore" />
+            <ui:Label name="quadro-passo-0" class="gw-quadro-texto gw-quadro-passo gw-quadro-passo--0" picking-mode="Ignore" />
+            <ui:Label name="quadro-passo-1" class="gw-quadro-texto gw-quadro-passo gw-quadro-passo--1" picking-mode="Ignore" />
+            <ui:Label name="quadro-passo-2" class="gw-quadro-texto gw-quadro-passo gw-quadro-passo--2" picking-mode="Ignore" />
+            <ui:Label name="quadro-passo-3" class="gw-quadro-texto gw-quadro-passo gw-quadro-passo--3" picking-mode="Ignore" />
+            <ui:Label name="quadro-lugar" class="gw-quadro-texto gw-quadro-lugar" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-quadro-alfinete" picking-mode="Ignore"><ui:VisualElement class="gw-quadro-brilho" picking-mode="Ignore" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:Label name="quadro-pronto" class="gw-quadro-texto gw-quadro-pronto" picking-mode="Ignore" />
+        <ui:VisualElement name="quadro-nota" class="gw-quadro-nota" picking-mode="Ignore">
+            <ui:Label name="quadro-espera" class="gw-quadro-texto gw-quadro-italico gw-quadro-espera" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-quadro-prego" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="quadro-entregue-0" class="gw-quadro-ficha gw-quadro-entregue gw-quadro-entregue--0" picking-mode="Ignore">
+            <ui:Label name="entregue-cliente" class="gw-quadro-texto gw-quadro-italico gw-entregue-cliente" picking-mode="Ignore" />
+            <ui:Label name="entregue-titulo" class="gw-quadro-texto gw-entregue-titulo" picking-mode="Ignore" />
+            <ui:Label name="entregue-carimbo" class="gw-quadro-texto gw-entregue-carimbo" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-quadro-alfinete" picking-mode="Ignore"><ui:VisualElement class="gw-quadro-brilho" picking-mode="Ignore" /></ui:VisualElement>
+        </ui:VisualElement>
+        <ui:VisualElement name="quadro-entregue-1" class="gw-quadro-ficha gw-quadro-entregue gw-quadro-entregue--1" picking-mode="Ignore">
+            <ui:Label name="entregue-cliente" class="gw-quadro-texto gw-quadro-italico gw-entregue-cliente" picking-mode="Ignore" />
+            <ui:Label name="entregue-titulo" class="gw-quadro-texto gw-entregue-titulo" picking-mode="Ignore" />
+            <ui:Label name="entregue-carimbo" class="gw-quadro-texto gw-entregue-carimbo" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-quadro-alfinete" picking-mode="Ignore"><ui:VisualElement class="gw-quadro-brilho" picking-mode="Ignore" /></ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

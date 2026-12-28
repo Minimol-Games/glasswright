@@ -9163,6 +9163,58 @@ MonoBehaviour:
     m_Key: sign.sampleSize
     m_Metadata:
       m_Items: []
+  - m_Id: 9290857563717632
+    m_Key: orderBoard.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190656
+    m_Key: orderBoard.step.measured
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190657
+    m_Key: orderBoard.step.table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190658
+    m_Key: orderBoard.step.packed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190659
+    m_Key: orderBoard.step.fitted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190660
+    m_Key: orderBoard.byLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190661
+    m_Key: orderBoard.glassReady
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190662
+    m_Key: orderBoard.waiting.az
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190663
+    m_Key: orderBoard.waiting.rb
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190664
+    m_Key: orderBoard.waiting.am
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190665
+    m_Key: orderBoard.waiting.vd
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190666
+    m_Key: orderBoard.waiting.cl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190667
+    m_Key: orderBoard.delivered
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

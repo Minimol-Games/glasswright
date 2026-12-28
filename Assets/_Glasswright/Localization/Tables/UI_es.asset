@@ -9191,6 +9191,58 @@ MonoBehaviour:
     m_Localized: "150 \xD7 200 cm"
     m_Metadata:
       m_Items: []
+  - m_Id: 9290857563717632
+    m_Localized: ENCARGOS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190656
+    m_Localized: Medida
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190657
+    m_Localized: En la mesa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190658
+    m_Localized: Embalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190659
+    m_Localized: Instalada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190660
+    m_Localized: por carta
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190661
+    m_Localized: VIDRIO LISTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190662
+    m_Localized: espera el azul
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190663
+    m_Localized: "espera el rub\xED"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190664
+    m_Localized: "espera el \xE1mbar"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190665
+    m_Localized: espera el verde
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190666
+    m_Localized: espera el claro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190667
+    m_Localized: ENTREGADO
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
