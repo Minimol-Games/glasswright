@@ -1963,6 +1963,7 @@ namespace Glasswright.App.House
             _input.SetHotspots(room.Hotspots);
             RefreshMarker();
             SyncTin();
+            SyncShopWindow();
             SyncCat();
             SyncRack();
             SyncSheets();
@@ -2151,6 +2152,14 @@ namespace Glasswright.App.House
         {
             var tin = _house.Find(RoomIds.Shop)?.Station(TinStation)?.GetComponent<CoinTinView>();
             if (tin != null) tin.Sync(State.Coins);
+        }
+
+        /// <summary>O peitoril do janelão mostra os vitrais entregues (HTML: ge.sillRefresh, chamado pelo sync da loja).</summary>
+        internal void SyncShopWindow()
+        {
+            if (Navigation.Current != RoomIds.Shop) return;
+            var window = _house.Find(RoomIds.Shop)?.GetComponentInChildren<ShopWindowView>(true);
+            if (window != null) window.ShowDelivered(SillMini.Delivered(State, _content).ConvertAll<Texture>(WindowPicture));
         }
 
         /// <summary>

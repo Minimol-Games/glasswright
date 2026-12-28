@@ -6,6 +6,7 @@ Shader "Glasswright/House/LightGlow"
     {
         _BaseColor ("Colour", Color) = (1, 1, 1, 1)
         _Opacity ("Opacity", Float) = 0
+        [Toggle(_FADE)] _Fade ("Beam: fades from v = 1 to v = 0", Float) = 0
         [Toggle(_HALO)] _Halo ("Halo: radial gradient with a clear centre", Float) = 0
     }
 
@@ -20,12 +21,13 @@ Shader "Glasswright/House/LightGlow"
             HLSLPROGRAM
             #pragma vertex Vert
             #pragma fragment Frag
-            #pragma shader_feature_local _HALO
+            #pragma shader_feature_local _ _HALO _FADE
             #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
 
             CBUFFER_START(UnityPerMaterial)
             float4 _BaseColor;
             float _Opacity;
+            float _Fade;
             float _Halo;
             CBUFFER_END
 
@@ -49,6 +51,9 @@ Shader "Glasswright/House/LightGlow"
                 a = r < 0.52 ? 0.42 * saturate((r - 0.42) / 0.1)
                     : r < 0.7 ? lerp(0.42, 0.14, (r - 0.52) / 0.18)
                     : 0.14 * saturate((1 - r) / 0.3);
+                #elif defined(_FADE)
+                // HTML: Fo, a cor do vértice na janela e preto na ponta.
+                a = i.uv.y;
                 #endif
                 return float4(_BaseColor.rgb * a * _Opacity, 0);
             }
