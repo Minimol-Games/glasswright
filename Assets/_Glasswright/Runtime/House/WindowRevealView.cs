@@ -40,6 +40,9 @@ namespace Glasswright.House
         [Tooltip("O feixe; a malha é feita da janela até 5,5 m na direção do sol (HTML: H.beam).")]
         [SerializeField] private MeshFilter _beam;
 
+        [Tooltip("A poeira na luz, do tamanho do vão (HTML: H.dust).")]
+        [SerializeField] private SunDust _dust;
+
         [Tooltip("O fundo claro atrás do vidro, um quad de 1 × 1 m (HTML: H.backdrop).")]
         [SerializeField] private Renderer _backdrop;
 
@@ -102,6 +105,10 @@ namespace Glasswright.House
             beam.enabled = _beamOpacity[hour] > 0.003f;
             SetProperty(beam, p => p.SetFloat(OpacityId, _beamOpacity[hour]));
             BuildBeam(layout, sun.localRotation * Vector3.forward * BeamLength);
+
+            // HTML: bh(220, r, 6), que sai de 0 a 0,92 da altura do vão e não passa de 0,03 do chão.
+            var middle = layout.Center.y - layout.Height * 0.04;
+            _dust.Fit(Local(new double3(layout.Center.x, middle, 0)), width, height, (float)(0.03 - middle));
         }
 
         public void Hide()
