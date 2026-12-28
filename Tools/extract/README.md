@@ -13,6 +13,7 @@ node extract-data.mjs     # dados do jogo rodando → Assets/_Glasswright/Data/H
 node extract-texts.mjs    # textos da casa e da bancada → Data/Html/common/
 node extract-assets.mjs   # fontes (woff2 → ttf) e imagens (webp → png) → Art/Fonts/Html, Art/Textures/Html
 node extract-autochrome.mjs  # placa Autochrome da parede de memórias → Art/Textures/Html/autochrome.png
+node extract-photo-1889.mjs   # frente da foto de 1889 da loja → Art/Textures/Html/photo-1889.png
 node extract-shop-window.mjs # vidraça, vitrais, miniaturas e luz do janelão da loja → Art/Textures/Html/ShopWindow/
 node extract-workshop-window.mjs # rua, amostra da Ada e luz da janela da oficina → Art/Textures/Html/WorkshopWindow/
 node extract-room-surfaces.mjs # tábuas dos pisos, pedra e tijolo do pátio → Art/Textures/Html/Rooms/

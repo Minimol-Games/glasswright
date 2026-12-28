@@ -20,13 +20,8 @@ namespace Glasswright.UI.House
         private const string MissingClass = "gw-ficha__cota--falta";
         private const string PencilClass = "gw-ficha__cota--lapis";
 
-        // Da linha de base ao topo da caixa do Label: a ascendente da Cormorant Garamond.
-        private const float Ascent = 0.924f;
         private const float MainSize = 35, SmallSize = 25, LabelWidth = 300;
 
-        private static readonly Color Ink = new Color(59 / 255f, 42 / 255f, 20 / 255f);
-        private static readonly Color Pen = new Color(96 / 255f, 88 / 255f, 74 / 255f, 0.75f);
-        private static readonly Color Focus = new Color(122 / 255f, 74 / 255f, 16 / 255f);
         private static readonly Color GlassFill = new Color(150 / 255f, 138 / 255f, 112 / 255f, 0.13f);
         private static readonly Color OutlineColor = new Color(93 / 255f, 86 / 255f, 74 / 255f);
 
@@ -121,7 +116,7 @@ namespace Glasswright.UI.House
             _springLabel.text = _springing.GetLocalizedString();
             var u = (float)sketch.Unit;
             _springLabel.style.left = (float)sketch.Window.x + u * 0.5f;
-            _springLabel.style.top = (float)sketch.SpringY - u * 0.4f - Ascent * SmallSize;
+            _springLabel.style.top = (float)sketch.SpringY - u * 0.4f - DimensionInk.Ascent * SmallSize;
             _root.RemoveFromClassList(HiddenClass);
             Refresh(keepGlyph);
         }
@@ -169,7 +164,7 @@ namespace Glasswright.UI.House
         {
             if (!Shown || grade == MeasureGrade.Far) return;
             _seal.text = (grade == MeasureGrade.Fair ? _fairSeal.GetLocalizedString()
-                : Format(grade == MeasureGrade.Exact ? _exactSeal : _goodSeal, Precision(kind, grade))).ToUpper(Culture());
+                : Format(grade == MeasureGrade.Exact ? _exactSeal : _goodSeal, DimensionInk.Precision(kind, grade, Culture()))).ToUpper(Culture());
             SetVisible(_seal, true);
         }
 
@@ -195,56 +190,12 @@ namespace Glasswright.UI.House
                 Center(i, d);
                 return;
             }
-            SetVisible(precision, true);
-            var line = _sketch.Line(d, true);
-            var at = Anchor(line);
-            var u = (float)_sketch.Unit;
-            var text = Precision(d.Kind, grade.Value);
-            if (line.Vertical)
-            {
-                precision.text = "\u00B7 " + text;
-                Place(value, at, MainSize, LabelWidth + 0.15f * u, TextAnchor.UpperRight, true);
-                Place(precision, at, SmallSize, -0.15f * u, TextAnchor.UpperLeft, true);
-            }
-            else
-            {
-                precision.text = text;
-                Place(value, at, MainSize, LabelWidth / 2, TextAnchor.UpperCenter, false);
-                Place(precision, at + new Vector2(0, 1.05f * u), SmallSize, LabelWidth / 2, TextAnchor.UpperCenter, false);
-            }
+            DimensionInk.Write(_sketch, d, true, value, precision, DimensionInk.Precision(d.Kind, grade.Value, Culture()),
+                MainSize, SmallSize, LabelWidth);
         }
 
-        private void Center(int i, WindowDimension d)
-        {
-            var line = _sketch.Line(d, i < _session.Step && _pencil != d.Kind);
-            Place(_values[i], Anchor(line), MainSize, LabelWidth / 2, TextAnchor.UpperCenter, line.Vertical);
-        }
-
-        // HTML: 1,15u à direita da coluna, no meio dela; ou 1,45u abaixo da linha.
-        private Vector2 Anchor(SketchLine line)
-        {
-            var u = (float)_sketch.Unit;
-            var mid = (line.From + line.To) / 2;
-            return line.Vertical ? new Vector2((float)mid.x + 1.15f * u, (float)mid.y) : new Vector2((float)mid.x, (float)mid.y + 1.45f * u);
-        }
-
-        // Põe a linha de base do texto na âncora; o girado roda −90° em volta dela.
-        private static void Place(Label label, Vector2 at, float size, float originX, TextAnchor align, bool rotated)
-        {
-            label.style.left = at.x - originX;
-            label.style.top = at.y - Ascent * size;
-            label.style.unityTextAlign = align;
-            label.style.transformOrigin = new TransformOrigin(originX, Ascent * size);
-            label.style.rotate = new Rotate(Angle.Degrees(rotated ? -90 : 0));
-        }
-
-        // HTML: NV.precTxt.
-        private string Precision(DimensionKind kind, MeasureGrade grade)
-        {
-            if (kind == DimensionKind.Radius)
-                return "\u00B1" + (grade == MeasureGrade.Exact ? 1 : grade == MeasureGrade.Good ? 2 : 4) + " cm";
-            return "\u00B1" + (grade == MeasureGrade.Exact ? 0.5 : grade == MeasureGrade.Good ? 1 : 3).ToString("0.#", Culture()) + "%";
-        }
+        private void Center(int i, WindowDimension d) => DimensionInk.Write(_sketch, d, i < _session.Step && _pencil != d.Kind,
+            _values[i], _precisions[i], null, MainSize, SmallSize, LabelWidth);
 
         // HTML: NV.arcoNome.
         private string ArchName()
@@ -267,7 +218,7 @@ namespace Glasswright.UI.House
             p.BeginPath();
             for (var i = 0; i < _sketch.Outline.Length; i++)
             {
-                var v = V(_sketch.Outline[i]);
+                var v = DimensionInk.V(_sketch.Outline[i]);
                 if (i == 0) p.MoveTo(v);
                 else p.LineTo(v);
             }
@@ -278,71 +229,12 @@ namespace Glasswright.UI.House
             p.lineWidth = u * 0.14f;
             p.lineJoin = LineJoin.Round;
             p.Stroke();
-            if (_sketch.Arched) DrawSpringing(p, u);
-            for (var i = 0; i < _session.Dimensions.Count; i++) DrawDimension(p, u, i);
-        }
-
-        // HTML: a corda da nascente, de imposta a imposta, com os dois blocos de pedra.
-        private void DrawSpringing(Painter2D p, float u)
-        {
-            float left = (float)_sketch.Window.x, right = left + (float)_sketch.Window.z, y = (float)_sketch.SpringY;
-            p.strokeColor = Pen;
-            p.lineWidth = u * 0.07f;
-            p.BeginPath();
-            Dashed(p, new Vector2(left - u * 0.5f, y), new Vector2((float)_sketch.SpringEndX, y), u * 0.35f, u * 0.35f);
-            p.Stroke();
-            p.fillColor = Pen;
-            foreach (var x in new[] { left, right })
+            if (_sketch.Arched) DimensionInk.DrawSpringing(p, _sketch);
+            for (var i = 0; i < _session.Dimensions.Count; i++)
             {
-                p.BeginPath();
-                p.MoveTo(new Vector2(x - u * 0.35f, y - u * 0.2f));
-                p.LineTo(new Vector2(x + u * 0.35f, y - u * 0.2f));
-                p.LineTo(new Vector2(x + u * 0.35f, y + u * 0.2f));
-                p.LineTo(new Vector2(x - u * 0.35f, y + u * 0.2f));
-                p.ClosePath();
-                p.Fill();
+                var d = _session.Dimensions[i];
+                DimensionInk.DrawDimension(p, _sketch, d, i < _session.Step && _pencil != d.Kind, !_session.Done && i == _session.Step);
             }
-        }
-
-        private void DrawDimension(Painter2D p, float u, int i)
-        {
-            var d = _session.Dimensions[i];
-            var known = i < _session.Step && _pencil != d.Kind;
-            var focus = !_session.Done && i == _session.Step;
-            var line = _sketch.Line(d, known);
-            Vector2 a = V(line.From), b = V(line.To);
-            p.strokeColor = known ? Ink : focus ? Focus : Pen;
-            p.lineWidth = u * (known || focus ? 0.11f : 0.08f);
-            p.BeginPath();
-            if (known) Segment(p, a, b);
-            else Dashed(p, a, b, u * 0.5f, u * 0.4f);
-            var tick = line.Vertical ? new Vector2(u * 0.4f, 0) : new Vector2(0, u * 0.4f);
-            Segment(p, a - tick, a + tick);
-            Segment(p, b - tick, b + tick);
-            p.Stroke();
-            if (!known || d.Kind != DimensionKind.Radius) return;
-            // HTML: o X na ponta seca do compasso.
-            p.lineWidth = u * 0.1f;
-            p.BeginPath();
-            Segment(p, b + new Vector2(-u, -u) * 0.4f, b + new Vector2(u, u) * 0.4f);
-            Segment(p, b + new Vector2(u, -u) * 0.4f, b + new Vector2(-u, u) * 0.4f);
-            p.Stroke();
-        }
-
-        private static Vector2 V(double2 v) => new Vector2((float)v.x, (float)v.y);
-
-        private static void Segment(Painter2D p, Vector2 a, Vector2 b)
-        {
-            p.MoveTo(a);
-            p.LineTo(b);
-        }
-
-        private static void Dashed(Painter2D p, Vector2 a, Vector2 b, float dash, float gap)
-        {
-            var length = Vector2.Distance(a, b);
-            if (length <= 0) return;
-            var dir = (b - a) / length;
-            for (var t = 0f; t < length; t += dash + gap) Segment(p, a + dir * t, a + dir * Mathf.Min(t + dash, length));
         }
     }
 }

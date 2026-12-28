@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Glasswright.Core.Calendar;
 using Glasswright.Core.Flow;
 using Glasswright.Core.House;
@@ -10,13 +11,26 @@ using UnityEngine.Localization.Settings;
 
 namespace Glasswright.App.House
 {
-    // C01 · a folha do calendário e o quadro de encomendas da loja (HTML: ge.calT e r.quadroT).
+    // C01 · os papéis da loja: a folha do calendário, o quadro de encomendas, o desenho da encomenda e o verso da foto
+    // de 1889 (HTML: ge.calT, r.quadroT, ge.vidiT e ge.fotoT).
     public sealed partial class HouseBootstrap
     {
         private CalendarPaperView _calendarPaper;
         private OrderBoardPaperView _orderBoardPaper;
         private (int Day, bool NothingPending, Locale Locale) _calendarPaperKey;
         private (string Order, int Progress, string Guarded, string WaitingFor, int Delivered, Locale Locale) _orderBoardKey;
+
+        private readonly Dictionary<string, RenderTexture> _drawingArt = new Dictionary<string, RenderTexture>();
+        private OrderDrawingPaperView _orderDrawing;
+        private PhotoBackPaperView _photoBackPaper;
+        private (string Order, bool NotMeasured, OrderKind? Kind, int Day, Locale Locale)? _orderDrawingKey;
+        private Locale _photoBackLocale;
+
+        /// <summary>O desenho da encomenda (para os testes).</summary>
+        internal OrderDrawingPaperView OrderDrawing => _orderDrawing;
+
+        /// <summary>O verso da foto de 1889 (para os testes).</summary>
+        internal PhotoBackPaperView PhotoBackPaper => _photoBackPaper;
 
         /// <summary>A folha do calendário (para os testes).</summary>
         internal CalendarPaperView CalendarPaper => _calendarPaper;
@@ -31,9 +45,44 @@ namespace Glasswright.App.House
             var shop = _house.Find(RoomIds.Shop);
             if (_calendarPaper == null) _calendarPaper = shop?.Station(CalendarStation)?.GetComponentInChildren<CalendarPaperView>(true);
             if (_orderBoardPaper == null) _orderBoardPaper = shop?.Station(BoardStation)?.GetComponentInChildren<OrderBoardPaperView>(true);
+            if (_orderDrawing == null) _orderDrawing = shop?.Station(DrawingStation)?.GetComponentInChildren<OrderDrawingPaperView>(true);
+            if (_photoBackPaper == null) _photoBackPaper = shop?.Station(PhotoStation)?.GetComponentInChildren<PhotoBackPaperView>(true);
             var locale = LocalizationSettings.SelectedLocale;
             if (_calendarPaper != null) SyncCalendarPaper(locale);
             if (_orderBoardPaper != null) SyncOrderBoard(locale);
+            if (_orderDrawing != null) SyncOrderDrawing(locale);
+            if (_photoBackPaper != null && _photoBackLocale != locale)
+            {
+                _photoBackLocale = locale;
+                _photoBackPaper.Write();
+            }
+        }
+
+        private void SyncOrderDrawing(Locale locale)
+        {
+            var d = ZoomCaptions.Drawing(State, _content);
+            var day = State.MeasuredDay ?? State.Day;
+            var key = (d.OrderId, d.NotMeasured, d.OrderId != null ? State.CurrentKind : (OrderKind?)null, day, locale);
+            if (_orderDrawingKey == key) return;
+            _orderDrawingKey = key;
+            if (d.OrderId == null)
+            {
+                _orderDrawing.Show(null);
+                return;
+            }
+            var glass = _content.OrderStainedGlass(d.OrderId);
+            _orderDrawing.Show(new OrderDrawingPage
+            {
+                Sketch = new OrderDrawingSketch(_content.StainedGlassShape(glass)),
+                NotMeasured = d.NotMeasured,
+                ByLetter = d.ByLetter,
+                Grades = State.MeasureGrades,
+                Art = _stainedGlassCatalog != null ? ArtOf(glass, _drawingArt, _orderDrawing.ArtFilter) : null,
+                Title = OrderTitle(d.OrderId),
+                Size = SizeText(d.Size),
+                Client = OrderClient(d.OrderId),
+                MeasuredOn = ShortDate(Math.Max(1, day)),
+            });
         }
 
         private void SyncCalendarPaper(Locale locale)

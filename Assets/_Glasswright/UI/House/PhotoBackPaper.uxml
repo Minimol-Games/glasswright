@@ -1,0 +1,11 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/PhotoBackPaper.uss" />
+    <ui:VisualElement name="verso" class="gw-verso" picking-mode="Ignore">
+        <ui:VisualElement class="gw-verso-filete" picking-mode="Ignore" />
+        <ui:VisualElement class="gw-verso-escrita" picking-mode="Ignore">
+            <ui:Label name="verso-primeira" class="gw-verso-letra gw-verso-primeira" picking-mode="Ignore" />
+            <ui:Label name="verso-segunda" class="gw-verso-letra gw-verso-segunda" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:Label name="verso-lugar" class="gw-verso-lugar" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
