@@ -9135,6 +9135,34 @@ MonoBehaviour:
     m_Key: map.quay
     m_Metadata:
       m_Items: []
+  - m_Id: 9268929847263232
+    m_Key: sign.workshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987520
+    m_Key: sign.shop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987521
+    m_Key: sign.yard
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987522
+    m_Key: sign.open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987523
+    m_Key: sign.closed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987524
+    m_Key: sign.sample
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987525
+    m_Key: sign.sampleSize
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

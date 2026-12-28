@@ -9167,6 +9167,34 @@ MonoBehaviour:
     m_Localized: Cais
     m_Metadata:
       m_Items: []
+  - m_Id: 9268929847263232
+    m_Localized: OFICINA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987520
+    m_Localized: LOJA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987521
+    m_Localized: "P\xC1TIO"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987522
+    m_Localized: ABERTO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987523
+    m_Localized: FECHADO
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987524
+    m_Localized: Amostra da Ada
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9268934762987525
+    m_Localized: "150 \xD7 200 cm"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

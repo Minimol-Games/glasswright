@@ -1,0 +1,137 @@
+/* C01, C02, C03 · as placas da casa, no tamanho dos canvas do HTML. Georgia → Cormorant Garamond, com a letra 10% maior
+   para a mesma altura de maiúscula. A base é a placa pendurada (yf): 512 de largura, altura pela tábua. */
+.gw-placa {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 512px;
+    height: 146px;
+    overflow: hidden;
+    background-color: rgb(236, 230, 216);
+}
+
+/* HTML: strokeRect(8, 8, w - 16, h - 16) com 8 px, metade para cada lado da linha. */
+.gw-placa-moldura {
+    position: absolute;
+    left: 4px;
+    top: 4px;
+    right: 4px;
+    bottom: 4px;
+    border-width: 8px;
+    border-color: rgb(43, 41, 39);
+}
+
+.gw-placa-texto,
+.gw-placa-detalhe {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-center;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    color: rgb(43, 41, 39);
+}
+
+.gw-placa-texto {
+    top: 12px;
+    bottom: 12px;
+    font-size: 90px;
+    -unity-text-auto-size: best-fit 40px 90px;
+}
+
+.gw-placa-detalhe {
+    display: none;
+}
+
+/* LOJA: a tábua é mais curta (0,7 × 0,26 m). */
+.gw-placa--curta {
+    height: 190px;
+}
+
+.gw-placa--curta .gw-placa-texto {
+    font-size: 116px;
+    -unity-text-auto-size: best-fit 50px 116px;
+}
+
+/* PÁTIO: 256 × 72, traço de 5 px, letra de 42 px. */
+.gw-placa--patio {
+    width: 256px;
+    height: 72px;
+}
+
+.gw-placa--patio .gw-placa-moldura {
+    left: 2.5px;
+    top: 2.5px;
+    right: 2.5px;
+    bottom: 2.5px;
+    border-width: 5px;
+}
+
+.gw-placa--patio .gw-placa-texto {
+    top: 6px;
+    bottom: 6px;
+    font-size: 46px;
+    -unity-text-auto-size: best-fit 20px 46px;
+}
+
+/* A placa da porta da rua: 368 × 160, lacre quando fechada e verde quando aberta, traço dourado de 10 px. */
+.gw-placa--porta {
+    width: 368px;
+    height: 160px;
+    background-color: rgb(162, 59, 42);
+}
+
+.gw-placa--porta.gw-placa--aberta {
+    background-color: rgb(63, 90, 69);
+}
+
+.gw-placa--porta .gw-placa-moldura {
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-width: 10px;
+    border-color: rgb(201, 161, 74);
+}
+
+.gw-placa--porta .gw-placa-texto {
+    color: rgb(241, 230, 204);
+    font-size: 72px;
+    -unity-text-auto-size: best-fit 36px 72px;
+}
+
+/* A etiqueta da amostra da Ada: 250 × 80, sem moldura, com a medida embaixo. */
+.gw-placa--amostra {
+    width: 250px;
+    height: 80px;
+}
+
+.gw-placa--amostra .gw-placa-moldura {
+    display: none;
+}
+
+.gw-placa--amostra .gw-placa-texto,
+.gw-placa--amostra .gw-placa-detalhe {
+    left: 6px;
+    right: 6px;
+    color: rgb(60, 56, 51);
+}
+
+.gw-placa--amostra .gw-placa-texto {
+    top: 8px;
+    bottom: 38px;
+    font-size: 27px;
+    -unity-text-auto-size: best-fit 16px 27px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+}
+
+.gw-placa--amostra .gw-placa-detalhe {
+    display: flex;
+    top: 40px;
+    bottom: 8px;
+    font-size: 22px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
+}
