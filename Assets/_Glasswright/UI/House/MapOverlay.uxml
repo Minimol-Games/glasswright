@@ -1,0 +1,24 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/MapOverlay.uss" />
+    <ui:VisualElement name="camada" class="gw-camada" picking-mode="Ignore">
+        <ui:VisualElement name="camada-desenho" class="gw-camada-desenho" picking-mode="Ignore" />
+        <ui:VisualElement class="gw-camada-placa" picking-mode="Ignore">
+            <ui:Label name="camada-estacao" class="gw-camada-lugar" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement class="gw-camada-cais" picking-mode="Ignore">
+            <ui:Label name="camada-cais" class="gw-camada-lugar" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="postal-0" class="gw-camada-postal gw-camada-postal--0" picking-mode="Ignore">
+            <ui:Label name="postal-cidade-0" class="gw-camada-cidade" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-camada-alfinete" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="postal-1" class="gw-camada-postal gw-camada-postal--1" picking-mode="Ignore">
+            <ui:Label name="postal-cidade-1" class="gw-camada-cidade" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-camada-alfinete" picking-mode="Ignore" />
+        </ui:VisualElement>
+        <ui:VisualElement name="postal-2" class="gw-camada-postal gw-camada-postal--2" picking-mode="Ignore">
+            <ui:Label name="postal-cidade-2" class="gw-camada-cidade" picking-mode="Ignore" />
+            <ui:VisualElement class="gw-camada-alfinete" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

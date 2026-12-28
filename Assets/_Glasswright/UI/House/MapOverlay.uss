@@ -1,0 +1,104 @@
+/* C12 · a camada por cima da planta, canvas de 1000 × 614 (HTML: NV.mapaOvDraw). Georgia → Cormorant Garamond. O desenho
+   é do MapOverlayView; aqui só as placas e os postais. */
+.gw-camada {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1000px;
+    height: 614px;
+}
+
+.gw-camada-desenho {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* HTML: fillRect(i(.68) − 104, s(.06) + 26, 96, 22) #F8EED6, contorno 1,5. */
+.gw-camada-placa {
+    position: absolute;
+    left: 848.5px;
+    top: 372.3px;
+    width: 97.5px;
+    height: 23.5px;
+    justify-content: center;
+    background-color: rgb(248, 238, 214);
+    border-width: 1.5px;
+    border-color: rgb(74, 68, 58);
+}
+
+/* HTML: fillText("Cais", i(−.12), s(.31) − 14). */
+.gw-camada-cais {
+    position: absolute;
+    left: 370px;
+    top: 484px;
+    width: 100px;
+    height: 22px;
+    justify-content: center;
+}
+
+/* HTML: 700 15px, centrado. */
+.gw-camada-lugar {
+    margin: 0;
+    padding: 0;
+    font-size: 17px;
+    color: rgb(58, 42, 28);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    -unity-font-definition: initial;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* HTML: 92 × 34 em (−46, −16), #F6EFDC, contorno 2, girado ∓0,05 rad. */
+.gw-camada-postal {
+    position: absolute;
+    width: 94px;
+    height: 36px;
+    justify-content: center;
+    background-color: rgb(246, 239, 220);
+    border-width: 2px;
+    border-color: rgb(74, 68, 58);
+}
+
+.gw-camada-postal--0 {
+    left: 439.7px;
+    top: 19.7px;
+    rotate: -2.86deg;
+}
+
+.gw-camada-postal--1 {
+    left: 633px;
+    top: 13px;
+    rotate: 2.86deg;
+}
+
+.gw-camada-postal--2 {
+    left: 819.7px;
+    top: 19.7px;
+    rotate: -2.86deg;
+}
+
+/* HTML: italic 16px, #4A443A. */
+.gw-camada-cidade {
+    margin: 0;
+    padding: 0;
+    font-size: 18px;
+    color: rgb(74, 68, 58);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    -unity-font-definition: initial;
+    -unity-text-align: middle-center;
+    white-space: nowrap;
+}
+
+/* HTML: arc(0, −17, 4) #B3122E. */
+.gw-camada-alfinete {
+    position: absolute;
+    left: 41px;
+    top: -6px;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: rgb(179, 18, 46);
+}

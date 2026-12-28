@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Glasswright.Core.Content;
 using Glasswright.Core.Flow;
 using Glasswright.Core.State;
@@ -81,6 +82,36 @@ namespace Glasswright.Core.House
             // HTML: 735725de, "o vitral ainda está na oficina", não aparece: medida a janela, Ch() já pede o caixote na carroça.
             return s.Measured ? MapTagAction.InstallWindow : MapTagAction.MeasureWindow;
         }
+
+        /// <summary>A dica no alto da tela (HTML: hint0).</summary>
+        public static MapHint Hint(GameState s, IGameContent c)
+        {
+            var needsTheTown = StationBlocks.NeedsTheTown(s);
+            var target = GuidanceRules.GlassTarget(s);
+            if (!needsTheTown && target != null && !GlassFlow.HasGlassFor(s, c, target) && s.Glass.Ordered == null && s.Glass.Cargo == null)
+                return MapHint.BuyGlass;
+            if (needsTheTown) return MapHint.NextStop;
+            if (s.Accepted)
+                return s.Installed ? MapHint.GoHome : s.CurrentKind == OrderKind.Letter ? MapHint.ByLetter : MapHint.StillInWorkshop;
+            if (!GlassCoFlow.IsOpen(s, c)) return MapHint.NothingToDo;
+            return GuidanceRules.IsFreeDay(s, c) ? MapHint.FreeDay : MapHint.GlassCoOpen;
+        }
+
+        /// <summary>
+        /// Os postais dos clientes de fora já atendidos, na ordem das encomendas. Só o da E09 vai de barco (HTML: o envio
+        /// com "barco", "vapor", "navio", "cais" ou "mar").
+        /// </summary>
+        public static List<MapPostcard> Postcards(GameState s, IGameContent c)
+        {
+            var cards = new List<MapPostcard>();
+            foreach (var id in c.OrderSequence)
+                if (!c.IsCityOrder(id) && s.Orders[id] == OrderStage.Delivered)
+                    cards.Add(new MapPostcard(id, cards.Count % PostcardSlots, id == "E09"));
+            return cards;
+        }
+
+        /// <summary>Quantos postais cabem no alto do mapa.</summary>
+        public const int PostcardSlots = 3;
 
         // HTML: Sf.some((q) => q.id === de.lastDest).
         private static bool IsDestination(string id) =>

@@ -42,6 +42,7 @@ namespace Glasswright.UI.House
                 case "pad": art.Bakery(); break;
                 case "davy": art.Ellery(); break;
                 case "cap": art.Chapel(); break;
+                case "est": art.Station(); break;
             }
             p.lineJoin = LineJoin.Miter;
         }
@@ -203,6 +204,19 @@ namespace Glasswright.UI.House
             R(-26, -22, 14, 22, Door);
             R(14, -22, 12, 12, Lamp);
             O(-52, -18, 16, new Color32(0x6f, 0x9a, 0x5a, 0xff));
+        }
+
+        private void Station()
+        {
+            var wall = (Color)new Color32(0xd9, 0xb4, 0x8a, 0xff);
+            R(-52, -40, 104, 40, wall);
+            Poly(new Color32(0x7a, 0x4a, 0x3a, 0xff), Ink, 2.2f, (-62, -40), (62, -40), (48, -60), (-48, -60));
+            R(-10, -78, 20, 26, wall);
+            O(0, -66, 7, Cream);
+            Lines(Ink, 2.2f, (0, -66, 0, -70), (0, -66, 3, -66));
+            R(-40, -26, 14, 26, Lamp);
+            R(-12, -26, 24, 18, Lamp);
+            R(26, -26, 14, 26, Lamp);
         }
 
         private void Chapel()

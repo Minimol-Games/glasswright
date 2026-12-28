@@ -903,6 +903,7 @@ namespace Glasswright.App.House
             var screen = Navigation.BackScreen;
             if (screen != null)
             {
+                if (screen == ScreenIds.Map) _mapCameFrom = State.CurrentOrder;
                 Navigation.OpenScreen(screen);
                 return;
             }

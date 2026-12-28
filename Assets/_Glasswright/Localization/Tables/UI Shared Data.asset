@@ -9095,6 +9095,46 @@ MonoBehaviour:
     m_Key: bench.demo.ferro.steps
     m_Metadata:
       m_Items: []
+  - m_Id: 9143345817223168
+    m_Key: map.hint.buyGlass
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560704
+    m_Key: map.hint.nextStop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560705
+    m_Key: map.hint.goHome
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560706
+    m_Key: map.hint.byLetter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560707
+    m_Key: map.hint.stillInWorkshop
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560708
+    m_Key: map.hint.freeDay
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560709
+    m_Key: map.hint.glassCoOpen
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560710
+    m_Key: map.hint.nothingToDo
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560711
+    m_Key: map.station
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9143349839560712
+    m_Key: map.quay
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

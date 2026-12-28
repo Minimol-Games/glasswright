@@ -179,31 +179,10 @@ namespace Glasswright.UI.House
                 Vector2 start = P(-.75, .3), middle = P(.05, .3), end = P(.75, .3);
                 b.Begin();
                 var walked = -(float)(t * 3) * (m % 2 == 1 ? 1 : -1);
-                walked = Dashes(b, start, P(-.4, .22), P(-.2, .36), middle, walked);
-                Dashes(b, middle, P(.3, .25), P(.5, .36), end, walked);
+                walked = b.Dashes(start, P(-.4, .22), P(-.2, .36), middle, 14, 18, walked);
+                b.Dashes(middle, P(.3, .25), P(.5, .36), end, 14, 18, walked);
                 b.Stroke(Ink(.38f - m * .05f), 1.5f);
             }
-        }
-
-        // HTML: setLineDash([14, 18]) com lineDashOffset; o Painter2D não traceja. Devolve onde o tracejado parou.
-        private static float Dashes(CanvasBrush b, Vector2 a, Vector2 c1, Vector2 c2, Vector2 z, float walked)
-        {
-            const int steps = 160;
-            const float on = 14, period = 32;
-            var last = a;
-            var drawing = false;
-            for (var i = 1; i <= steps; i++)
-            {
-                float u = i / (float)steps, v = 1 - u;
-                var next = v * v * v * a + 3 * v * v * u * c1 + 3 * v * u * u * c2 + u * u * u * z;
-                walked += Vector2.Distance(last, next);
-                var dash = Mathf.Repeat(walked, period) < on;
-                if (dash && !drawing) b.Move(last.x, last.y);
-                if (dash) b.Line(next.x, next.y);
-                drawing = dash;
-                last = next;
-            }
-            return walked;
         }
 
         private void Boat(CanvasBrush b, double t)
@@ -213,14 +192,7 @@ namespace Glasswright.UI.House
             {
                 var f = (float)((t * .5 + k * .5) % 1);
                 b.Alpha = (1 - f) * (_still ? .6f : 1);
-                b.Begin();
-                for (var i = 0; i <= 28; i++)
-                {
-                    var a = Mathf.PI * 2 * i / 28;
-                    var p = new Vector2(x + Mathf.Cos(a) * (22 + f * 12), y + Mathf.Sin(a) * (4 + f * 3));
-                    if (i == 0) b.Move(p.x, p.y);
-                    else b.Line(p.x, p.y);
-                }
+                b.Ellipse(x, y, 22 + f * 12, 4 + f * 3);
                 b.Stroke(Ink(.4f), 1.2f);
             }
             b.Alpha = 1;

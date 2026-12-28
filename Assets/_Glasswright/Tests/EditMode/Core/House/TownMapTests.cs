@@ -1,4 +1,5 @@
 using Glasswright.Core.Flow;
+using Glasswright.Core.Glass;
 using Glasswright.Core.House;
 using Glasswright.Core.State;
 using Glasswright.Core.Tests.Support;
@@ -32,6 +33,52 @@ namespace Glasswright.Core.Tests.House
             Assert.IsFalse(TownMap.ClientPinShown(s, "E01"), "HTML: de.o[id] !== \"carta\"");
             s.Orders["E01"] = OrderStage.Accepted;
             Assert.IsTrue(TownMap.ClientPinShown(s, "E01"));
+        }
+
+        [Test]
+        public void Hint_FollowsTheOrderAndTheGlass()
+        {
+            var s = Accepted("E01");
+            Assert.AreEqual(MapHint.NextStop, TownMap.Hint(s, C), "visita");
+            s.Measured = true;
+            Assert.AreEqual(MapHint.StillInWorkshop, TownMap.Hint(s, C), "medida, o vitral na oficina");
+            s.CurrentKind = OrderKind.Letter;
+            Assert.AreEqual(MapHint.ByLetter, TownMap.Hint(s, C));
+            s.CurrentKind = OrderKind.City;
+            s.Panels = PanelsLocation.Cart;
+            Assert.AreEqual(MapHint.NextStop, TownMap.Hint(s, C), "instalação");
+            s.Installed = true;
+            Assert.AreEqual(MapHint.GoHome, TownMap.Hint(s, C));
+
+            s = NewGameFactory.Create(C);
+            s.Mail.Clear();
+            Assert.AreEqual(MapHint.NothingToDo, TownMap.Hint(s, C), "Glass Co. ainda fechada");
+        }
+
+        [Test]
+        public void Hint_GuardedLetterShortOfGlass_PointsToTheGlassCo_UntilItIsOrdered()
+        {
+            var s = NewGameFactory.Create(C);
+            s.Mail.Clear();
+            GlassFlow.Init(s, C);
+            foreach (var f in GlassFlow.Families) s.Glass.Stock.Set(f, 0);
+            s.Orders["E02"] = OrderStage.Letter;
+            s.Glass.Guarded.Add("E02");
+            Assert.AreEqual(MapHint.BuyGlass, TownMap.Hint(s, C));
+            s.Glass.Ordered = new GlassAmounts().Set("az", 1);
+            Assert.AreNotEqual(MapHint.BuyGlass, TownMap.Hint(s, C), "HTML: !de.vid.pedido");
+        }
+
+        [Test]
+        public void Postcards_OnlyDeliveredLetterOrders_TheMailBoatLeavesFromTheQuay()
+        {
+            var s = NewGameFactory.Create(C);
+            Assert.IsEmpty(TownMap.Postcards(s, C));
+            foreach (var id in new[] { "E01", "E03", "E06", "E09" }) s.Orders[id] = OrderStage.Delivered;
+            var cards = TownMap.Postcards(s, C);
+            CollectionAssert.AreEqual(new[] { "E03", "E06", "E09" }, cards.ConvertAll(p => p.OrderId));
+            CollectionAssert.AreEqual(new[] { 0, 1, 2 }, cards.ConvertAll(p => p.Slot));
+            CollectionAssert.AreEqual(new[] { false, false, true }, cards.ConvertAll(p => p.BySea));
         }
 
         [Test]
