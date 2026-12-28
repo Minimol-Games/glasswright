@@ -46,6 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Glasswright.House::Glasswright.House.HouseView
   _camera: {fileID: 1681032471561238053}
+  _tone: {fileID: 729821078013132200}
   _marker: {fileID: 7905888216008869057}
   _markAbove: 0.32
   _rooms: []
@@ -16853,6 +16854,7 @@ GameObject:
   - component: {fileID: 1681032471561238053}
   - component: {fileID: 6344110446763581884}
   - component: {fileID: 973773405277633163}
+  - component: {fileID: 729821078013132200}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -16978,6 +16980,18 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &729821078013132200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5896108046912465892}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1feb5a299f9b42458a03d07272e666e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Rendering.NeutralToneCamera
 --- !u!1 &5923699467553922965
 GameObject:
   m_ObjectHideFlags: 0

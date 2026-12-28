@@ -155,7 +155,7 @@ namespace Glasswright.App.House
             VisitRoom.CoverWindow();
             if (view.GetComponent<HouseScreen>() is { } screen)
             {
-                screen.ApplyAmbient(InstallAmbient);
+                screen.ApplyAmbient(InstallAmbient * VisitRoom.AmbientBoost);
                 if (VisitRoom.CameraAnchor != null) _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
             }
             var o = VisitRoom.WindowOrigin;

@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
+using Glasswright.Core.House;
 using Glasswright.Framework.Picking;
+using Glasswright.Framework.Rendering;
 using UnityEngine;
 
 namespace Glasswright.House
@@ -12,6 +14,9 @@ namespace Glasswright.House
     public sealed class HouseView : MonoBehaviour
     {
         [SerializeField] private Camera _camera;
+
+        [Tooltip("O tom final da imagem da casa, com a vinheta (no objeto da câmera).")]
+        [SerializeField] private NeutralToneCamera _tone;
 
         [Tooltip("O marcador do próximo passo (HTML: marker, esfera laranja sobre a estação).")]
         [SerializeField] private Transform _marker;
@@ -55,7 +60,7 @@ namespace Glasswright.House
         /// </summary>
         public void SetHour(int hour)
         {
-            Hour = Glasswright.Core.House.HouseHour.Wrap(hour);
+            Hour = HouseHour.Wrap(hour);
             foreach (var r in _rooms)
                 if (r != null && r.Lighting != null) r.Lighting.Apply(Hour);
             if (Current != null && Current.Lighting != null) Current.Lighting.ApplyAmbient();
@@ -101,6 +106,7 @@ namespace Glasswright.House
             _camera.transform.SetPositionAndRotation(zoom.View.position, zoom.View.rotation);
             _camera.fieldOfView = zoom.FieldOfView;
             Zoomed = station;
+            RefreshVignette();
             return true;
         }
 
@@ -109,6 +115,7 @@ namespace Glasswright.House
         {
             Zoomed = null;
             if (Current != null) CutToRoom(Current);
+            RefreshVignette();
         }
 
         private void CutToRoom(Room room)
@@ -145,6 +152,7 @@ namespace Glasswright.House
             Zoomed = null;
             CutToRoom(room);
             Current = room;
+            RefreshVignette();
             if (room.Lighting != null)
             {
                 if (room.Lighting.Hour != Hour) room.Lighting.Apply(Hour);
@@ -211,6 +219,16 @@ namespace Glasswright.House
             foreach (var x in _screens)
                 if (x != null) x.gameObject.SetActive(x == screen);
             CurrentScreen = screen;
+            RefreshVignette();
+        }
+
+        // HTML: body.gwPaper esconde a vinheta no mapa, nas memórias e de perto no quadro e na foto.
+        private void RefreshVignette()
+        {
+            if (_tone == null) return;
+            var near = Zoomed != null && Current != null ? Current.StationId(Zoomed) : null;
+            var screen = CurrentScreen != null ? CurrentScreen.Id : null;
+            _tone.Vignette = screen != ScreenIds.Map && screen != ScreenIds.Memories && near != "quadro" && near != "foto";
         }
     }
 }

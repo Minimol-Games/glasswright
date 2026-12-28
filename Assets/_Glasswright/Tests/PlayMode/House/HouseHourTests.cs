@@ -69,8 +69,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(HouseHour.Morning, _boot.House.Hour);
             foreach (var room in _boot.House.Rooms) AssertRoomAt(room, HouseHour.Morning);
             var shop = _boot.House.Find(RoomIds.Shop).Lighting.Hours[HouseHour.Morning];
-            Assert.AreEqual(5.6f * 0.3f, shop.SunIntensity, 1e-4f, "sunI da manhã da loja × 0,3");
-            AssertColor(shop.AmbientSky * shop.AmbientIntensity, RenderSettings.ambientSkyColor, "céu do ambiente");
+            Assert.AreEqual(5.6f / Mathf.PI, shop.SunIntensity, 1e-4f, "sunI da manhã da loja ÷ pi");
+            AssertColor((shop.AmbientSky.linear * (shop.AmbientIntensity / Mathf.PI)).gamma, RenderSettings.ambientSkyColor, "céu do ambiente");
         }
 
         [UnityTest]
@@ -81,13 +81,13 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.House.SetHour(HouseHour.Night);
             foreach (var room in _boot.House.Rooms) AssertRoomAt(room, HouseHour.Night);
             var shopLamp = _boot.House.Find(RoomIds.Shop).Lighting.Lights[2];
-            Assert.AreEqual(4.2f * 0.35f, shopLamp.intensity, 1e-4f, "lampião da loja à noite (lamp 4,2 × 0,35)");
+            Assert.AreEqual(4.2f / Mathf.PI, shopLamp.intensity, 1e-4f, "lampião da loja à noite (lamp 4,2 ÷ pi)");
             var shopNight = _boot.House.Find(RoomIds.Shop).Lighting.Hours[HouseHour.Night];
-            AssertColor(shopNight.AmbientSky * shopNight.AmbientIntensity, RenderSettings.ambientSkyColor, "ambiente da loja");
+            AssertColor((shopNight.AmbientSky.linear * (shopNight.AmbientIntensity / Mathf.PI)).gamma, RenderSettings.ambientSkyColor, "ambiente da loja");
 
             _boot.Navigation.Enter(RoomIds.Workshop);
             var workshopNight = _boot.House.Find(RoomIds.Workshop).Lighting.Hours[HouseHour.Night];
-            AssertColor(workshopNight.AmbientSky * workshopNight.AmbientIntensity, RenderSettings.ambientSkyColor, "ambiente da oficina");
+            AssertColor((workshopNight.AmbientSky.linear * (workshopNight.AmbientIntensity / Mathf.PI)).gamma, RenderSettings.ambientSkyColor, "ambiente da oficina");
 
             _boot.House.SetHour(HouseHour.Night + 1);
             Assert.AreEqual(HouseHour.Morning, _boot.House.Hour, "depois da noite volta à manhã");

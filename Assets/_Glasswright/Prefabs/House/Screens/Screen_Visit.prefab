@@ -725,8 +725,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.604, b: 0.29, a: 1}
-  m_Intensity: 0.6
-  m_Range: 6
+  m_Intensity: 0.35014087
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -865,8 +865,9 @@ MonoBehaviour:
   _cameraAnchor: {fileID: 9125710830891723834}
   _orthographicSize: 0.525
   _fieldOfView: 40
-  _ambientSky: {r: 0.48125002, g: 0.4939, b: 0.52195, a: 0.55}
-  _ambientGround: {r: 0.29755002, g: 0.22880001, b: 0.1595, a: 0.55}
+  _ambientSky: {r: 0.87399995, g: 0.8981818, b: 0.9490909, a: 1}
+  _ambientGround: {r: 0.541, g: 0.416, b: 0.29, a: 1}
+  _ambientIntensity: 1.8199999
   _hotspots:
   - {fileID: 2730280131219297005}
   - {fileID: 6190963081773172413}
@@ -2833,6 +2834,7 @@ MonoBehaviour:
   _cameraAnchor: {fileID: 0}
   _windowOrigin: {x: -0.55, y: 1.05}
   _workLightIntensity: 0.84
+  _ambientBoost: 1.6
   _windowLight: {fileID: 5346381459423976267}
   _storyInTheLight: {fileID: 8774972479504813007}
   _fire: {fileID: 4929603000901949769}
@@ -3638,8 +3640,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.604, b: 0.29, a: 1}
-  m_Intensity: 0.6
-  m_Range: 6
+  m_Intensity: 0.19098593
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -5759,8 +5761,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.604, b: 0.29, a: 1}
-  m_Intensity: 0.6
-  m_Range: 6
+  m_Intensity: 0.19098593
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -9310,7 +9312,7 @@ Light:
   m_Type: 2
   m_Color: {r: 1, g: 0.8862745, b: 0.7529412, a: 1}
   m_Intensity: 1
-  m_Range: 10
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -14502,27 +14504,27 @@ MonoBehaviour:
   - Azimuth: -40
     Elevation: 37
     SunColor: {r: 1, g: 0.8862745, b: 0.72156864, a: 1}
-    SunIntensity: 5.28
+    SunIntensity: 2.100845
     AmbientSky: {r: 0.8627451, g: 0.9019608, b: 0.9411765, a: 1}
-    AmbientIntensity: 0.5978
+    AmbientIntensity: 0.85400003
     Intensities:
-    - 0.98
+    - 1.0705234
   - Azimuth: 15
     Elevation: 36
     SunColor: {r: 1, g: 0.8784314, b: 0.68235296, a: 1}
-    SunIntensity: 5.92
+    SunIntensity: 2.355493
     AmbientSky: {r: 0.94509804, g: 0.92156863, b: 0.8666667, a: 1}
-    AmbientIntensity: 0.52948
+    AmbientIntensity: 0.75640005
     Intensities:
-    - 1.26
+    - 1.3763872
   - Azimuth: -12
     Elevation: 42
     SunColor: {r: 0.56078434, g: 0.6392157, b: 0.78431374, a: 1}
-    SunIntensity: 0.88000005
+    SunIntensity: 0.35014087
     AmbientSky: {r: 0.24313726, g: 0.3137255, b: 0.47058824, a: 1}
-    AmbientIntensity: 0.18788
+    AmbientIntensity: 0.2684
     Intensities:
-    - 0.08400001
+    - 0.09175915
 --- !u!1 &5744005218918138381
 GameObject:
   m_ObjectHideFlags: 0
@@ -16039,6 +16041,7 @@ MonoBehaviour:
   _cameraAnchor: {fileID: 2884128366657904602}
   _windowOrigin: {x: -0.55, y: 1.12}
   _workLightIntensity: 0.7
+  _ambientBoost: 1
   _windowLight: {fileID: 3764825686986540490}
   _storyInTheLight: {fileID: 0}
   _fire: {fileID: 353196753650336624}
@@ -18243,6 +18246,7 @@ MonoBehaviour:
   _cameraAnchor: {fileID: 0}
   _windowOrigin: {x: -0.55, y: 0.86}
   _workLightIntensity: 0.7
+  _ambientBoost: 1
   _windowLight: {fileID: 2889271163512286197}
   _storyInTheLight: {fileID: 0}
   _fire: {fileID: 3222910292724656465}

@@ -1496,7 +1496,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.949, b: 0.863, a: 1}
-  m_Intensity: 0.93
+  m_Intensity: 0.8880845
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -1593,7 +1593,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.659, b: 0.376, a: 1}
-  m_Intensity: 0.0245
+  m_Intensity: 0.022281691
   m_Range: 2.4
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -2652,8 +2652,9 @@ MonoBehaviour:
   _cameraAnchor: {fileID: 5929844672867089507}
   _orthographicSize: 0.59
   _fieldOfView: 0
-  _ambientSky: {r: 0.774, g: 0.794, b: 0.824, a: 0.858}
-  _ambientGround: {r: 0.41, g: 0.404, b: 0.394, a: 0.858}
+  _ambientSky: {r: 0.9019608, g: 0.9254902, b: 0.9607843, a: 1}
+  _ambientGround: {r: 0.47843137, g: 0.47058824, b: 0.45882353, a: 1}
+  _ambientIntensity: 0.88000005
   _hotspots:
   - {fileID: 2265750798366355340}
   - {fileID: 8783689060047691177}

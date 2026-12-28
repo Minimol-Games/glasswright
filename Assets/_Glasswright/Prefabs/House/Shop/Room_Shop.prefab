@@ -43,8 +43,8 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 1, g: 0.92156863, b: 0.8117647, a: 1}
-  m_Intensity: 3.85
-  m_Range: 10
+  m_Intensity: 5.0514817
+  m_Range: 30
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
@@ -140,7 +140,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.9137255, g: 0.9411765, b: 1, a: 1}
-  m_Intensity: 1.5749999
+  m_Intensity: 2.2648144
   m_Range: 6.5
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -219,7 +219,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1437491578850663139}
   serializedVersion: 2
-  m_LocalRotation: {x: -0.019945113, y: 0.97624975, z: -0.18976304, w: -0.10260909}
+  m_LocalRotation: {x: -0.01994498, y: 0.97624975, z: -0.18976372, w: -0.102608025}
   m_LocalPosition: {x: 2.3344, y: 8.3437, z: 18.9108}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -236,8 +236,8 @@ Light:
   m_Enabled: 1
   serializedVersion: 13
   m_Type: 1
-  m_Color: {r: 1, g: 0.7882353, b: 0.5411765, a: 1}
-  m_Intensity: 1.98
+  m_Color: {r: 1, g: 0.78823525, b: 0.5411764, a: 1}
+  m_Intensity: 2.100845
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -501,36 +501,36 @@ MonoBehaviour:
   - Azimuth: 22
     Elevation: 40
     SunColor: {r: 1, g: 0.88627446, b: 0.7215686, a: 1}
-    SunIntensity: 1.6800001
+    SunIntensity: 1.7825353
     AmbientSky: {r: 0.862745, g: 0.90196073, b: 0.9411764, a: 1}
     AmbientIntensity: 1.15
     Intensities:
-    - 0.7
-    - 5.25
+    - 0.22281691
+    - 6.8883843
     - 0
-    - 1.75
+    - 2.5164604
   - Azimuth: -12
     Elevation: 22
     SunColor: {r: 1, g: 0.78823525, b: 0.5411764, a: 1}
-    SunIntensity: 1.98
+    SunIntensity: 2.100845
     AmbientSky: {r: 0.945098, g: 0.9215686, b: 0.8666666, a: 1}
     AmbientIntensity: 0.95
     Intensities:
-    - 0.6
-    - 3.85
+    - 0.19098593
+    - 5.0514817
     - 0
-    - 1.5749999
+    - 2.2648144
   - Azimuth: 8
     Elevation: 44
     SunColor: {r: 0.5607843, g: 0.6392156, b: 0.7843137, a: 1}
-    SunIntensity: 0.78000003
+    SunIntensity: 0.82760566
     AmbientSky: {r: 0.24313721, g: 0.31372544, b: 0.4705882, a: 1}
     AmbientIntensity: 0.42
     Intensities:
     - 0
-    - 0.84000003
-    - 1.4699999
-    - 0.21000001
+    - 1.1021415
+    - 1.3369014
+    - 0.30197525
 --- !u!1 &3085622533597118511
 GameObject:
   m_ObjectHideFlags: 0
@@ -574,7 +574,7 @@ Light:
   serializedVersion: 13
   m_Type: 1
   m_Color: {r: 1, g: 0.91764706, b: 0.78431374, a: 1}
-  m_Intensity: 0.6
+  m_Intensity: 0.19098593
   m_Range: 10
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
@@ -834,7 +834,7 @@ Light:
   serializedVersion: 13
   m_Type: 2
   m_Color: {r: 0.2901961, g: 0.47058824, b: 1, a: 1}
-  m_Intensity: 0.42
+  m_Intensity: 0.38197187
   m_Range: 3
   m_SpotAngle: 30
   m_InnerSpotAngle: 21.80208
