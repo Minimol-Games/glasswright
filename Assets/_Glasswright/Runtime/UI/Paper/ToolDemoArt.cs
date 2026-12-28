@@ -32,7 +32,7 @@ namespace Glasswright.UI.Paper
             return new Vector2(Width / 2 + Mathf.Cos(a) * 90, Height / 2 + Mathf.Sin(a * 2) * 40);
         }
 
-        public static void Draw(ToolDemoBrush b, string demo, double t)
+        public static void Draw(CanvasBrush b, string demo, double t)
         {
             switch (demo)
             {
@@ -54,7 +54,7 @@ namespace Glasswright.UI.Paper
         }
 
         /// <summary>O aro e o cabo da lupa, com o centro da lente em <paramref name="at"/>.</summary>
-        public static void DrawLensRim(ToolDemoBrush b, Vector2 at)
+        public static void DrawLensRim(CanvasBrush b, Vector2 at)
         {
             b.Circle(at.x, at.y, LensRadius);
             b.Stroke(Brass, 7);
@@ -66,7 +66,7 @@ namespace Glasswright.UI.Paper
             b.Stroke(Hex(0x3A2416), 11, true);
         }
 
-        private static void Magnifier(ToolDemoBrush b)
+        private static void Magnifier(CanvasBrush b)
         {
             Table(b);
             const float ox = Width / 2 - 100, oy = Height / 2 - 60;
@@ -81,7 +81,7 @@ namespace Glasswright.UI.Paper
             b.Stroke(Lead, 1);
         }
 
-        private static void SoftCloth(ToolDemoBrush b, double t)
+        private static void SoftCloth(CanvasBrush b, double t)
         {
             Table(b);
             const float ox = Width / 2 - 100, oy = Height / 2 - 60, reach = 46;
@@ -114,7 +114,7 @@ namespace Glasswright.UI.Paper
             b.Pop(saved);
         }
 
-        private static void Sort(ToolDemoBrush b, string demo, double t, int groups)
+        private static void Sort(CanvasBrush b, string demo, double t, int groups)
         {
             Table(b);
             var k = Effect(demo, t);
@@ -133,7 +133,7 @@ namespace Glasswright.UI.Paper
             }
         }
 
-        private static void Locator(ToolDemoBrush b, double t)
+        private static void Locator(CanvasBrush b, double t)
         {
             Table(b);
             const float w = 260, h = 156, ox = Width / 2 - w / 2 + 30, oy = Height / 2 - h / 2 - 6;
@@ -176,7 +176,7 @@ namespace Glasswright.UI.Paper
             Piece(b, 7, Vector2.Lerp(new Vector2(34, Height - 44), new Vector2(tx, ty), k), .4f * (1 - k), shadow: 8 * (1 - k) + 1);
         }
 
-        private static void LightTable(ToolDemoBrush b, double t)
+        private static void LightTable(CanvasBrush b, double t)
         {
             var k = Effect("luz", t);
             Table(b);
@@ -191,7 +191,7 @@ namespace Glasswright.UI.Paper
                 Piece(b, i, Scattered(i), Turn(ToolDemo.Pieces[i]), glow: 14 * k, dark: .62f * (1 - k));
         }
 
-        private static void LeadFilter(ToolDemoBrush b, double t)
+        private static void LeadFilter(CanvasBrush b, double t)
         {
             var k = Effect("chumbo", t);
             Table(b);
@@ -204,7 +204,7 @@ namespace Glasswright.UI.Paper
             }
         }
 
-        private static void AgainstTheLight(ToolDemoBrush b, double t)
+        private static void AgainstTheLight(CanvasBrush b, double t)
         {
             const int held = 6;
             var k = Effect("contra", t);
@@ -217,7 +217,7 @@ namespace Glasswright.UI.Paper
                 shadow: 18 * k, glow: 20 * k);
         }
 
-        private static void Border(ToolDemoBrush b, double t)
+        private static void Border(CanvasBrush b, double t)
         {
             var k = Effect("borda", t);
             Table(b);
@@ -229,7 +229,7 @@ namespace Glasswright.UI.Paper
             }
         }
 
-        private static void Reference(ToolDemoBrush b, double t)
+        private static void Reference(CanvasBrush b, double t)
         {
             Table(b);
             const float ox = Width / 2 - 150, oy = Height / 2 - 70;
@@ -259,7 +259,7 @@ namespace Glasswright.UI.Paper
                 shadow: 8 * (1 - kk) + 1);
         }
 
-        private static void Cleaning(ToolDemoBrush b, double t)
+        private static void Cleaning(CanvasBrush b, double t)
         {
             const int cleaned = 6;
             const float cx = Width / 2, cy = Height / 2 - 12, zoom = 3.1f;
@@ -285,7 +285,7 @@ namespace Glasswright.UI.Paper
             b.Pop(saved);
         }
 
-        private static void Spread(ToolDemoBrush b, double t)
+        private static void Spread(CanvasBrush b, double t)
         {
             const int columns = 5;
             Table(b);
@@ -299,7 +299,7 @@ namespace Glasswright.UI.Paper
             }
         }
 
-        private static void Piles(ToolDemoBrush b, double t)
+        private static void Piles(CanvasBrush b, double t)
         {
             const int piles = 3;
             const float wide = 96, tall = (Height - 60) / piles;
@@ -326,7 +326,7 @@ namespace Glasswright.UI.Paper
             b.Stroke(Hex(0x2B1C11), 1.5f);
         }
 
-        private static void Iron(ToolDemoBrush b, double t)
+        private static void Iron(CanvasBrush b, double t)
         {
             Table(b);
             const float cx = Width / 2 - 50, cy = Height / 2 - 6, start = -Mathf.PI / 2, turn = Mathf.PI * 2;
@@ -377,14 +377,14 @@ namespace Glasswright.UI.Paper
             b.Pop(saved);
         }
 
-        private static void Pane(ToolDemoBrush b, Color color, float x, float y)
+        private static void Pane(CanvasBrush b, Color color, float x, float y)
         {
             b.Rect(x, y, 88, 58);
             b.Fill(color);
         }
 
         // HTML: table, a madeira ou, com a mesa de luz acesa, o tampo claro.
-        private static void Table(ToolDemoBrush b, bool lit = false)
+        private static void Table(CanvasBrush b, bool lit = false)
         {
             var top = lit ? Hex(0xE9DCB4) : Wood;
             b.Rect(0, 0, Width, Height);
@@ -398,7 +398,7 @@ namespace Glasswright.UI.Paper
             b.Stroke(lit ? Over(top, Color.white, .5f) : Over(top, Color.black, .14f), 1);
         }
 
-        private static void Tray(ToolDemoBrush b, float x, float y, float w, float h, float shown)
+        private static void Tray(CanvasBrush b, float x, float y, float w, float h, float shown)
         {
             if (shown <= 0) return;
             b.Rect(x, y, w, h, 6);
@@ -407,7 +407,7 @@ namespace Glasswright.UI.Paper
         }
 
         // O pano: quatro curvas em volta do centro.
-        private static void Rag(ToolDemoBrush b, float x, float y, float topY, float sideX)
+        private static void Rag(CanvasBrush b, float x, float y, float topY, float sideX)
         {
             b.Begin();
             b.Move(-x, -y);
@@ -420,13 +420,13 @@ namespace Glasswright.UI.Paper
             b.Stroke(Brown, 2, true);
         }
 
-        private static void Mounted(ToolDemoBrush b, float ox, float oy)
+        private static void Mounted(CanvasBrush b, float ox, float oy)
         {
             for (var i = 0; i < ToolDemo.Pieces.Count; i++) Piece(b, i, Home(i, ox, oy));
         }
 
         // HTML: piece. O brilho da cor, quando há, toma o lugar da sombra e fica com o deslocamento dela.
-        private static void Piece(ToolDemoBrush b, int index, Vector2 at, float rotation = 0, float scale = 1, float alpha = 1,
+        private static void Piece(CanvasBrush b, int index, Vector2 at, float rotation = 0, float scale = 1, float alpha = 1,
             float shadow = 0, float glow = 0, float dark = 0, float width = 2.5f, Color? stroke = null)
         {
             var outline = Outlines[index];

@@ -63,6 +63,9 @@ namespace Glasswright.Framework.Input
 
         public event Action<Hotspot> FocusChanged;
 
+        /// <summary>O ponteiro apertou a cena livre, com o raio da câmera (HTML: pointerdown com GWINPUT.cena).</summary>
+        public event Action<Ray> ScenePressed;
+
         public void Init(InputOwner owner, ReadingAdvance reading, IReadOnlyList<Hotspot> hotspots)
         {
             _owner = owner ?? throw new ArgumentNullException(nameof(owner));
@@ -178,6 +181,7 @@ namespace Glasswright.Framework.Input
                 var via = click.activeControl?.device is Touchscreen ? InputVia.Touch : InputVia.Mouse;
                 _reading.PointerDown(via, now);
                 _owner.PointerDown(onScene, pos);
+                if (_owner.SceneAccepts(onScene)) ScenePressed?.Invoke(_camera.ScreenPointToRay(pos));
                 _trackPressed = _track != null && _owner.SceneAccepts(onScene);
                 if (_gesture != null && _track == null && !_holding && _owner.SceneAccepts(onScene) && Pick(pos) == _gesture.Handle) BeginDrag(pos, now);
             }

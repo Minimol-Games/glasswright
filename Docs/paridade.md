@@ -68,7 +68,7 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 | C09 | Medição | Afinada | |
 | C10 | Instalação | Afinada | O gesto de puxar o pano não entra: na v10.3 ele cai sozinho |
 | C11 | Correspondência | Afinada | |
-| C12 | Mapa | Falta | O mapa vivo (nuvens, maré, barco, gaivotas, trem, pessoas); a rota com a carroça é por corte |
+| C12 | Mapa | Falta | A camada parada por cima da planta (`NV.mapaOv`): a estação com o trilho, o cais com o barco, os postais dos clientes de fora e a Ada ao lado da casa onde está; e a pílula "Próxima parada". A rota pelas ruas é por corte |
 | C13 | Mesa de montagem | Afinada | A bancada abre por corte |
 | C14 | Descarga do vidro | Afinada | Sem os maços correndo |
 | C15 | Caixote | Diferente | A casa embala tudo; os gestos ficam para depois do porte, por decisão do time |
@@ -124,5 +124,5 @@ O estado vem do código, dos testes e dos desvios. **Ainda não houve** compara�
 
 ## O que falta, por ordem
 
-1. **C12, C05**: o mapa vivo e a poeira.
+1. **C12, C05**: a estação, o cais, os postais e a Ada no mapa, a pílula "Próxima parada"; e a poeira.
 2. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.

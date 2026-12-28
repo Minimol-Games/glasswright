@@ -46,6 +46,7 @@ namespace Glasswright.App.House
         private readonly Dictionary<string, Color> _sealColors = new Dictionary<string, Color>();
         private MapTagFocus _mapTagFocus;
         private string _mapTagShown;
+        private LivingMapView _livingMap;
 
         /// <summary>A mesa do mapa aberta (null fora da tela).</summary>
         internal TownMapView MapView { get; private set; }
@@ -55,12 +56,14 @@ namespace Glasswright.App.House
         {
             MapView = view;
             var hotspots = new List<Hotspot>();
+            var shownPins = new List<string>();
             foreach (var pin in view.Pins)
             {
                 if (pin == null) continue;
                 var client = pin.Id != TownMap.Home && pin.Id != TownMap.GlassCo;
                 var shown = !client || TownMap.ClientPinShown(State, pin.Id);
                 pin.Show(shown);
+                if (shown) shownPins.Add(pin.Id);
                 pin.Light(client ? TownMap.ClientPinLit(State, pin.Id)
                     : pin.Id == TownMap.GlassCo && TownMap.GlassCoFirst(State, _content));
                 if (shown && pin.Hotspot != null) hotspots.Add(pin.Hotspot);
@@ -80,13 +83,25 @@ namespace Glasswright.App.House
             if (focus != null && focus.Hotspot != null) _input.Focus(focus.Hotspot);
             _mapTagShown = null;
             _mapTagFocus = new MapTagFocus(FocusedPin()?.Id);
+            _livingMap = view.GetComponentInChildren<LivingMapView>();
+            if (_livingMap != null) _livingMap.Enter(_house.Hour, State.Day, shownPins);
+            _input.ScenePressed -= TouchLivingMap;
+            _input.ScenePressed += TouchLivingMap;
         }
 
-        // HTML: GWmv.tick, só a etiqueta em foco (o resto do mapa vivo é outra fatia).
-        private void UpdateMapTags()
+        // HTML: GWmv.brincar, o sino e as gaivotas, só com o ponteiro.
+        private void TouchLivingMap(Ray ray)
+        {
+            if (Navigation.Screen == ScreenIds.Map && _livingMap != null) _livingMap.Touch(ray);
+        }
+
+        // HTML: GWmv.tick, a tinta que se mexe e a etiqueta em foco.
+        private void UpdateMap()
         {
             if (Navigation.Screen != ScreenIds.Map || MapView == null || _mapTagFocus == null) return;
             var id = _mapTagFocus.Tick(FocusedPin()?.Id, _input.PointerOver, Time.realtimeSinceStartupAsDouble);
+            if (_livingMap != null)
+                _livingMap.Tick(Time.unscaledDeltaTime, _house.Hour, LivingMapTown.Of(State), id != null, ReducedMotion);
             if (id == _mapTagShown) return;
             if (_mapTagShown != null) ShowTagLine(MapView.Pin(_mapTagShown), false);
             if (id != null) ShowTagLine(MapView.Pin(id), true);

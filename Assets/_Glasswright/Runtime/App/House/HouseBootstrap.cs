@@ -827,7 +827,7 @@ namespace Glasswright.App.House
             SyncNail();
             SyncTobin();
             SyncDispatchWall();
-            UpdateMapTags();
+            UpdateMap();
             WatchFirstPostman();
             UpdateMeasure();
             UpdateInstall();

@@ -97,6 +97,49 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator LivingMap_Moves_AnswersThePointer_AndStandsStillWithReducedMotion()
+        {
+            yield return LoadScene();
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 2;
+            s.CurrentOrder = "E01";
+            s.CurrentKind = OrderKind.City;
+            s.Accepted = true;
+            s.Orders["E01"] = OrderStage.Accepted;
+            _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
+            yield return null;
+            var living = _boot.MapView.GetComponentInChildren<Glasswright.UI.House.LivingMapView>();
+            Assert.IsNotNull(living.Texture, "HTML: ft(750, 460) sobre o papel");
+            var until = Time.unscaledTimeAsDouble + 1.5;
+            while (Time.unscaledTimeAsDouble < until) yield return null;
+            Assert.Greater(living.Life.Time, 1);
+            Assert.Greater(living.Drawings, 2, "redesenha 10 vezes por segundo");
+
+            // O clique no sino da capela, na posição dele na tela.
+            var bell = LivingMapPlan.Bell;
+            var sheet = living.transform;
+            var world = sheet.TransformPoint((float)(bell.x / LivingMapPlan.Width - .5), (float)(.5 - bell.y / LivingMapPlan.Height), 0);
+            var mouse = Mouse.current;
+            Set(mouse.position, Camera.main.WorldToScreenPoint(world));
+            yield return null;
+            Press(mouse.leftButton);
+            yield return null;
+            Release(mouse.leftButton);
+            yield return null;
+            Assert.IsNotNull(living.Life.BellAt, "HTML: GWmv.brincar");
+
+            s.Options[Glasswright.Core.Options.OptionsCatalog.ReducedMotion] = "ligado";
+            yield return null;
+            yield return null;
+            var drawings = living.Drawings;
+            until = Time.unscaledTimeAsDouble + .5;
+            while (Time.unscaledTimeAsDouble < until) yield return null;
+            Assert.AreEqual(drawings, living.Drawings, "parado, um desenho só");
+        }
+
+        [UnityTest]
         public IEnumerator Gate_OpensTheMap_DeliveredClientPointsToTheMemories()
         {
             yield return LoadScene();
