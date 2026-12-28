@@ -32,6 +32,8 @@ namespace Glasswright.UI.House
                 filterMode = FilterMode.Trilinear,
                 useMipMap = true,
                 autoGenerateMips = true,
+                // Os papéis da parede são vistos quase de lado (HTML: ai, anisotropy = 4).
+                anisoLevel = 4,
             };
             Texture.Create();
             _settings.targetTexture = Texture;

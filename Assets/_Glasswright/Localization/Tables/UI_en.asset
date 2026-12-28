@@ -9205,6 +9205,58 @@ MonoBehaviour:
     m_Localized: "150 \xD7 200 cm"
     m_Metadata:
       m_Items: []
+  - m_Id: 9290857563717632
+    m_Localized: COMMISSIONS
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190656
+    m_Localized: Measure
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190657
+    m_Localized: On the table
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190658
+    m_Localized: Packed
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190659
+    m_Localized: Fitted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190660
+    m_Localized: by letter
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190661
+    m_Localized: GLASS READY
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190662
+    m_Localized: waiting for blue
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190663
+    m_Localized: waiting for ruby
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190664
+    m_Localized: waiting for amber
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190665
+    m_Localized: waiting for green
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190666
+    m_Localized: waiting for clear
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9290862517190667
+    m_Localized: DELIVERED
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
