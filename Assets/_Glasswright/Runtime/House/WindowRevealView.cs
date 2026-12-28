@@ -1,7 +1,6 @@
 using Glasswright.Core.House;
 using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.Rendering.Universal;
 
 namespace Glasswright.House
 {
@@ -12,16 +11,9 @@ namespace Glasswright.House
     /// </summary>
     public sealed class WindowRevealView : MonoBehaviour
     {
-        private const int CookieSize = 1024;
-
-        // HTML: s * 1.12, a folga do cone em volta da diagonal do vão.
-        private const float CookieMargin = 1.12f;
-
         // HTML: H.beam.userData.update(H.sun.dir, 5.5).
         private const float BeamLength = 5.5f;
 
-        private static readonly int ToWindowId = Shader.PropertyToID("_ToWindow");
-        private static readonly int SizesId = Shader.PropertyToID("_Sizes");
         private static readonly int OpacityId = Shader.PropertyToID("_Opacity");
         private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
 
@@ -61,8 +53,7 @@ namespace Glasswright.House
         [Tooltip("O z local da face da parede.")]
         [SerializeField] private float _wallZ = 3;
 
-        private RenderTexture _cookie;
-        private Material _projector;
+        private SunCookie _cookie;
         private Mesh _beamMesh;
         private MaterialPropertyBlock _props;
 
@@ -89,7 +80,8 @@ namespace Glasswright.House
 
             var sun = _lighting.Sun.transform;
             sun.localPosition = center;
-            ProjectArt(art, sun, width, height);
+            _cookie ??= new SunCookie(_cookieMaterial);
+            _cookie.Project(_lighting.Sun, art, width, height);
 
             var pane = _pane[hour];
             _backdrop.transform.localPosition = Local(new double3(layout.Center, -0.32));
@@ -114,69 +106,22 @@ namespace Glasswright.House
         public void Hide()
         {
             _root.SetActive(false);
-            ReleaseCookie();
+            _cookie?.Release();
         }
 
         private void OnDestroy()
         {
-            ReleaseCookie();
+            _cookie?.Dispose();
             if (_beamMesh != null) Destroy(_beamMesh);
-            if (_projector != null) Destroy(_projector);
-        }
-
-        private void ReleaseCookie()
-        {
-            if (_cookie == null) return;
-            _lighting.Sun.cookie = null;
-            _cookie.Release();
-            Destroy(_cookie);
-            _cookie = null;
-        }
-
-        // HTML: na.redraw. O sol a 16 m quase não abre: aqui os raios são paralelos, e a janela vira um paralelogramo no
-        // plano da luz. A matriz faz o caminho de volta, do plano da luz ao da janela, ao longo do raio.
-        private void ProjectArt(Texture art, Transform sun, float width, float height)
-        {
-            ReleaseCookie();
-            var side = Mathf.Sqrt(width * width + height * height) * CookieMargin;
-            _cookie = new RenderTexture(CookieSize, CookieSize, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB)
-            {
-                name = "SunCookie",
-                wrapMode = TextureWrapMode.Clamp,
-            };
-            var r = sun.localRotation * Vector3.right;
-            var u = sun.localRotation * Vector3.up;
-            var f = sun.localRotation * Vector3.forward;
-            // Uma cópia, para não mudar o material do projeto.
-            if (_projector == null) _projector = new Material(_cookieMaterial);
-            _projector.SetVector(ToWindowId, new Vector4(
-                r.x - r.z * f.x / f.z, u.x - u.z * f.x / f.z,
-                r.y - r.z * f.y / f.z, u.y - u.z * f.y / f.z));
-            _projector.SetVector(SizesId, new Vector4(side, width, height));
-            Graphics.Blit(art != null ? art : Texture2D.blackTexture, _cookie, _projector);
-            var light = _lighting.Sun;
-            light.cookie = _cookie;
-            light.GetComponent<UniversalAdditionalLightData>().lightCookieSize = new Vector2(side, side);
         }
 
         // HTML: Fo, a caixa sem tampas da janela (até 0,8 da altura) ao longo do sol.
         private void BuildBeam(InstallLayout layout, Vector3 along)
         {
             if (_beamMesh == null) _beamMesh = new Mesh { name = "SunBeam" };
-            var x0 = layout.Center.x - layout.Width / 2;
-            var x1 = x0 + layout.Width;
-            var y0 = layout.Center.y - layout.Height / 2;
-            var y1 = y0 + layout.Height * 0.8;
-            var v = new Vector3[8];
-            v[0] = Local(new double3(x0, y0, 0.05));
-            v[1] = Local(new double3(x1, y0, 0.05));
-            v[2] = Local(new double3(x1, y1, 0.05));
-            v[3] = Local(new double3(x0, y1, 0.05));
-            for (var i = 0; i < 4; i++) v[i + 4] = v[i] + along;
-            _beamMesh.Clear();
-            _beamMesh.vertices = v;
-            _beamMesh.triangles = new[] { 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7 };
-            _beamMesh.RecalculateBounds();
+            var corner = Local(new double3(layout.Center.x - layout.Width / 2, layout.Center.y - layout.Height / 2, 0.05));
+            SunBeamMesh.Build(_beamMesh, new Rect(corner.x, corner.y, (float)layout.Width, (float)(layout.Height * 0.8)),
+                corner.z, along);
             _beam.sharedMesh = _beamMesh;
         }
 
