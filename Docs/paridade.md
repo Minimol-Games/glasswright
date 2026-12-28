@@ -57,8 +57,8 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
-| C01 | Loja | Falta | As estações sem modelo no Kenney (quadro, placa, calendário, gato…) ainda são caixas lisas, sem desenho nem texto; as vigas do teto, os lambris, a bandeira de vidro da porta da rua e a cadeira. O janelão está pronto. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
-| C02 | Oficina | Falta | As placas (PÁTIO, LOJA) e a etiqueta da amostra da Ada, os lambris, a chaminé, a lâmpada pendurada e a bancada lateral com os rolos de chumbo. A janela está pronta. Kenney no resto; sem o vapor e o brilho do fogão |
+| C01 | Loja | Falta | As estações sem modelo no Kenney (quadro, placa, calendário, gato…) ainda são caixas lisas, sem desenho nem texto; faltam a bandeira de vidro da porta da rua e a cadeira. O janelão, o piso, as vigas, os rodapés e os lambris estão prontos. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
+| C02 | Oficina | Falta | As placas (PÁTIO, LOJA) e a etiqueta da amostra da Ada, a chaminé, a lâmpada pendurada e a bancada lateral com os rolos de chumbo. A janela, o piso e os lambris estão prontos. Kenney no resto; sem o vapor e o brilho do fogão |
 | C03 | Pátio | Afinada | Modelos Kenney (decisão 1); a charrete troca de lugar por corte |
 | C04 | Hora do dia | Afinada | Troca por corte. A claridade vem da conta do HTML, com o mesmo tom final e a vinheta |
 | C05 | Luz do vitral | Afinada | Só a opacidade dos feixes foi afinada a olho |
@@ -124,5 +124,5 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 ## O que falta, por ordem
 
-1. **C01–C03**: o desenho e o texto das estações que ainda são caixas lisas, as vigas e os lambris.
+1. **C01–C03**: o desenho e o texto das estações que ainda são caixas lisas, e as placas.
 2. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
