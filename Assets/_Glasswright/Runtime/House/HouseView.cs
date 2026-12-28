@@ -15,6 +15,9 @@ namespace Glasswright.House
     {
         [SerializeField] private Camera _camera;
 
+        [Tooltip("O fundo das telas sem luz por hora (HTML: scene.background 0x0b0b0d).")]
+        [SerializeField] private Color _closedBackdrop = new Color32(0x0b, 0x0b, 0x0d, 0xff);
+
         [Tooltip("O tom final da imagem da casa, com a vinheta (no objeto da câmera).")]
         [SerializeField] private NeutralToneCamera _tone;
 
@@ -63,7 +66,7 @@ namespace Glasswright.House
             Hour = HouseHour.Wrap(hour);
             foreach (var r in _rooms)
                 if (r != null && r.Lighting != null) r.Lighting.Apply(Hour);
-            if (Current != null && Current.Lighting != null) Current.Lighting.ApplyAmbient();
+            if (Current != null && Current.Lighting != null) ApplyScene(Current.Lighting);
         }
 
         public Transform Marker => _marker;
@@ -156,7 +159,7 @@ namespace Glasswright.House
             if (room.Lighting != null)
             {
                 if (room.Lighting.Hour != Hour) room.Lighting.Apply(Hour);
-                room.Lighting.ApplyAmbient();
+                ApplyScene(room.Lighting);
             }
             return room;
         }
@@ -189,10 +192,20 @@ namespace Glasswright.House
             if (screen.Lighting != null)
             {
                 screen.Lighting.Apply(Hour);
-                screen.Lighting.ApplyAmbient();
+                ApplyScene(screen.Lighting);
             }
-            else screen.ApplyAmbient();
+            else
+            {
+                screen.ApplyAmbient();
+                _camera.backgroundColor = _closedBackdrop;
+            }
             return screen;
+        }
+
+        private void ApplyScene(RoomHourLighting lighting)
+        {
+            lighting.ApplyAmbient();
+            _camera.backgroundColor = lighting.Backdrop;
         }
 
         /// <summary>Corta a câmera em perspectiva da tela para outra pose (o cômodo do cliente com outro peitoril).</summary>

@@ -504,6 +504,7 @@ MonoBehaviour:
     SunIntensity: 1.7825353
     AmbientSky: {r: 0.862745, g: 0.90196073, b: 0.9411764, a: 1}
     AmbientIntensity: 1.15
+    Backdrop: {r: 0.047058824, g: 0.047058824, b: 0.05490196, a: 1}
     Intensities:
     - 0.22281691
     - 6.8883843
@@ -515,6 +516,7 @@ MonoBehaviour:
     SunIntensity: 2.100845
     AmbientSky: {r: 0.945098, g: 0.9215686, b: 0.8666666, a: 1}
     AmbientIntensity: 0.95
+    Backdrop: {r: 0.047058824, g: 0.047058824, b: 0.05490196, a: 1}
     Intensities:
     - 0.19098593
     - 5.0514817
@@ -526,6 +528,7 @@ MonoBehaviour:
     SunIntensity: 0.82760566
     AmbientSky: {r: 0.24313721, g: 0.31372544, b: 0.4705882, a: 1}
     AmbientIntensity: 0.42
+    Backdrop: {r: 0.047058824, g: 0.047058824, b: 0.05490196, a: 1}
     Intensities:
     - 0
     - 1.1021415
