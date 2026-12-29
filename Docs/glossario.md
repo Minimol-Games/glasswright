@@ -20,6 +20,7 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Pedido (avulso, modo livre) | `CommissionRequest` | `pedido`, `P01`…, `Xa` | |
 | Galeria (de Bath) / Pembroke | `Gallery` | `gal`, `galValor` | |
 | Prancha | `Board` | `prs`, `gal` | encomenda (fita vermelha) ou galeria (fita verde) |
+| Cartão 1:1 | `Cartoon` | `r.cartT`, `r.cartIn` | C13: o desenho do vitral no tamanho real, na mesa de montagem; não é o cartão de ferramenta (`ToolCard`) |
 | Estante de pranchas | `BoardRack` | `PRS_MAX` | |
 | Etapa da prancha | `BoardStage` (`Card`, `Built`, `Crate`) | `gal.estado`: cartao, montado, caixote | |
 | Prancha da galeria | `GalleryBoard` | `de.gal`, itens de `de.prs` | chave da estante `vitral\|corte\|tamanho\|escala`; chave da venda `vitral\|corte\|peças` |

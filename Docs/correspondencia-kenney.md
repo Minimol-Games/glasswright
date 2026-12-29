@@ -59,9 +59,9 @@ Câmera `(-3,3; 3,7; 8,2)`, fov 44, alvo `(0,35; 1,0; -1,6)`. 7 estações, 8 lu
 
 | Estação | Nome no HTML | Caixa no HTML (L×A×P @ centro) | Kenney | Observação |
 |---|---|---|---|---|
-| `mesa` | Mesa de montagem | 2,40×0,95×3,41 @ (-0,50; 0,47; 1,39) | Furniture `table` ×2 (girado) | *(montado)* Duas mesas lado a lado no tampo 2,4×2,3 a 0,86 m (escala ~1,35); banquinhos Furniture `stoolBar` no cenário. Abre a bancada (câmera desce até ela) |
+| `mesa` | Mesa de montagem | 2,40×0,95×3,41 @ (-0,50; 0,47; 1,39) | Furniture `table` ×2 (girado) | *(montado)* Duas mesas lado a lado no tampo 2,4×2,3 a 0,86 m (escala ~1,35); banquinhos Furniture `stoolBar` no cenário. Em cima, primitivas do HTML: o cartão 1:1, as ferramentas e, ao lado, o carrinho de peças. Abre a bancada (câmera desce até ela) |
 | `vidros` | Estante de vidro | 0,81×2,70×4,16 @ (4,08; 1,43; -1,95) | Furniture `bookcaseOpen` ×3 em fila | *(montado)* A estante tem 2,5 m; os 4,16 m da caixa incluem a prateleira das compras, que no HTML é do mesmo grupo. Esticadas ~1,5× na altura. **Folhas de vidro procedurais** (até 8 níveis por família) |
-| `cav` | Estante de pranchas | 1,25×1,24×0,96 @ (-1,76; 0,62; -2,90) | Furniture `bookcaseOpenLow` ×2 | *(montado)* Até 0,69 m, a altura do tampo do HTML. Tábuas da encomenda e da galeria (v10.3) |
+| `cav` | Estante de pranchas | 1,25×1,24×0,96 @ (-1,76; 0,62; -2,90) | Furniture `bookcaseOpenLow` ×2 | *(montado)* Até 0,69 m, a altura do tampo do HTML. Em cima, primitivas do HTML: a pasta da galeria e, atrás, até 3 pranchas |
 | `quadro` | Quadro de ferramentas | 0,03×0,95×1,50 @ (4,46; 1,75; -0,60) | procedural | *(montado)* Tábua, desenho das ferramentas (textura do HTML) e prateleirinha com as compras; o desenho cobre a tábua inteira, e o `paneling` não apareceria |
 | `forno` | Fogão a lenha | 1,42×5,60×1,37 @ (-3,75; 2,80; -3,77) | Furniture `kitchenStove` + chaminé do HTML | *(montado)* A chaminé e a chaleira são os cilindros do HTML. Brasa e vapor procedurais |
 | `loja` | Porta para a Loja | 0,89×2,79×1,16 @ (4,06; 1,40; 1,00) | Furniture `doorwayFront` | *(montado)* Porta fechada na parede, como no HTML |
