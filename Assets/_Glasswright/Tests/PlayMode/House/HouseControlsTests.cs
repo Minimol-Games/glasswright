@@ -126,6 +126,67 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Screens_ShowTheBackButton_AndHideTheStatusCorner()
+        {
+            // HTML: j0, #back "Voltar" em toda tela 3D e #gwHud s\u00F3 na cena "A".
+            yield return LoadScene();
+            _boot.State.Accepted = true;
+            yield return null;
+            Assert.IsTrue(_boot.Status.Shown);
+            _boot.Navigation.OpenScreen(ScreenIds.Map);
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Esc Voltar", _boot.Controls.BackText);
+            Assert.IsFalse(_boot.Status.Shown);
+            Assert.IsFalse(_boot.Status.PauseShown);
+            Assert.IsNull(_boot.Captions.Frame, "HTML: noFrame nos alfinetes");
+
+            yield return new WaitForSecondsRealtime(.4f);
+            Assert.IsNull(_boot.Owner.Top);
+            _boot.Controls.ClickBack();
+            yield return null;
+            yield return null;
+            Assert.IsNull(_boot.Navigation.Screen, "o bot\u00E3o clica como o Esc");
+            Assert.IsTrue(_boot.Status.Shown);
+        }
+
+        [UnityTest]
+        public IEnumerator Frame_SurroundsTheFocus_OnTheScreensOnly()
+        {
+            // HTML: GWfocoForma, a moldura tracejada; nos c\u00F4modos basta o contorno.
+            yield return LoadScene();
+            _boot.Input.Focus(Station(RoomIds.Shop, "porta"));
+            yield return null;
+            yield return null;
+            Assert.IsNull(_boot.Captions.Frame);
+
+            _boot.Navigation.OpenScreen(ScreenIds.Gramophone);
+            yield return null;
+            yield return null;
+            var focus = _boot.Input.Focused;
+            Assert.IsNotNull(focus);
+            Assert.IsTrue(focus.TryGetVisibleBounds(out var bounds));
+            var frame = _boot.Captions.Frame;
+            Assert.IsNotNull(frame, focus.name);
+            var center = _boot.Input.Camera.WorldToViewportPoint(bounds.center);
+            Assert.IsTrue(frame.Value.Contains(new Vector2(center.x * 100, (1 - center.y) * 100)));
+
+            // HTML: obj: a.crank com hit: v, a moldura segue a manivela e n\u00E3o a caixa do clique.
+            _boot.Gramophone.CrankSpot.SetFocused(true);
+            Assert.IsTrue(_boot.Gramophone.CrankSpot.TryGetVisibleBounds(out var crank));
+            var drawn = _boot.Gramophone.Crank.GetComponentInChildren<Renderer>().bounds;
+            foreach (var r in _boot.Gramophone.Crank.GetComponentsInChildren<Renderer>()) drawn.Encapsulate(r.bounds);
+            Assert.Less(Vector3.Distance(drawn.size, crank.size), 1e-3f);
+            _boot.Gramophone.CrankSpot.SetFocused(false);
+
+            _boot.Confirm.Show("?", "Sim", () => { }, "N\u00E3o", () => { });
+            yield return null;
+            yield return null;
+            Assert.IsNull(_boot.Captions.Frame, "HTML: body.gwNextOpen");
+            Assert.IsNull(_boot.Captions.CurrentLabel);
+        }
+
+        [UnityTest]
         public IEnumerator Pills_NameTheButtons_AsThePadInHand()
         {
             yield return LoadScene();

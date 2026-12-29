@@ -718,7 +718,7 @@ namespace Glasswright.App.House
             yield return _benchPauseKey;
         }
 
-        private (int coins, int day, bool folded, bool early, Locale locale) _statusKey = (-1, -1, false, false, null);
+        private (int coins, int day, bool folded, bool early, bool room, Locale locale) _statusKey = (-1, -1, false, false, false, null);
 
         /// <summary>O canto do HUD (para os testes).</summary>
         internal HudStatusView Status => _status;
@@ -728,11 +728,12 @@ namespace Glasswright.App.House
         {
             if (_status == null || State == null) return;
             var key = (State.Coins, State.Day, IdleWatch.NothingPending(State, _content), HudRules.Early(State),
-                LocalizationSettings.SelectedLocale);
+                Navigation?.Screen == null, LocalizationSettings.SelectedLocale);
             if (key == _statusKey) return;
             _statusKey = key;
             _status.Show(key.Item1, Text(_statusUnit), ShortDate(State.Day), key.Item3, key.Item4);
             _status.SetPauseText(Text(_pauseTitle));
+            _status.SetInRoom(key.Item5);
         }
 
         private IDisposable _pauseLayer;
@@ -850,7 +851,12 @@ namespace Glasswright.App.House
             WatchEnding();
             UpdateWatches();
             // Com fala aberta ou outra camada por cima, as teclas da casa não valem (HTML: NV.paused, NV.cine, cena "S").
-            if (Owner == null || Owner.Top != null) return;
+            if (Owner == null) return;
+            if (Owner.Top != null)
+            {
+                _ownerBusyAt = Time.realtimeSinceStartupAsDouble;
+                return;
+            }
             if (Navigation.Screen != null)
             {
                 // Numa tela 3D, Q/E não trocam de cômodo e Esc (B) volta ao cômodo (HTML: K0 só na cena "A"; tv).
@@ -1818,7 +1824,7 @@ namespace Glasswright.App.House
             }
         }
 
-        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord, Locale locale, PadFamily family) _controlsKey;
+        private (string room, string screen, Hotspot zoomed, Hotspot focus, bool pad, int visited, bool flipped, bool accept, LocalizedString verb, InstallPill pill, bool CanChangeRecord, Locale locale, PadFamily family, (bool covered, bool hidden) off) _controlsKey;
         private readonly List<HudPill> _pills = new List<HudPill>();
         private static readonly string[] KeyA = { "A" };
         private static readonly string[] KeyB = { "B" };
@@ -1827,27 +1833,45 @@ namespace Glasswright.App.House
         /// <summary>
         /// As pílulas de controle e o botão de voltar, refeitos só quando o que mostram muda (HTML: If). No cômodo: A com o
         /// verbo da estação em foco, LB/RB com mais de um cômodo visitado e B com o cômodo anterior; de perto: A com a ação
-        /// (ou o carinho) e B para voltar. Nas telas 3D somem, menos as da própria tela (HTML: pills).
+        /// (ou o carinho) e B para voltar. Nas telas 3D, à esquerda, só as da própria tela (HTML: pills) e a do alvo sem
+        /// etiqueta; o botão de voltar fica sempre.
         /// </summary>
         private void SyncControls()
         {
             if (_controls == null || Navigation == null) return;
+            // HTML: body.gwNextOpen, o cartão que espera a resposta esconde a etiqueta, a moldura e as pílulas.
+            var covered = _confirm != null && _confirm.Shown;
+            _captions.SetCovered(covered);
+            _captions.SetFraming(Navigation.Screen != null);
             var zoomed = _house.Zoomed;
             var photo = zoomed != null ? zoomed.GetComponent<PhotoView>() : null;
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
             var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept || cargo,
-                zoomed == null && FocusActs() ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale, PadButtons.Family);
+                zoomed == null && FocusActs() ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale, PadButtons.Family, (covered, _hudHidden));
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;
             _pills.Clear();
             if (Navigation.Screen != null)
             {
-                _controls.Hide();
-                if (key.CanChangeRecord) _pills.Add(new HudPill(KeysHour, Text(_pillChangeRecord), null));
-                if (AddInstallPill(_pills, key.Item10) || key.CanChangeRecord) _controls.Show(_pills, pad);
+                // HTML: body.gwContempla, sem o voltar e sem as pílulas.
+                if (_hudHidden)
+                {
+                    _controls.Hide();
+                    return;
+                }
+                if (!covered)
+                {
+                    var spot = _input.Focused;
+                    if (spot != null && spot.LabelPlacement == LabelPlacement.CornerPill && spot.Verb != null && !spot.Verb.IsEmpty)
+                        _pills.Add(new HudPill(KeyA, spot.Verb.GetLocalizedString(), spot.Activate));
+                    if (key.CanChangeRecord) _pills.Add(new HudPill(KeysHour, Text(_pillChangeRecord), null));
+                    AddInstallPill(_pills, key.Item10);
+                }
+                _controls.Show(_pills, pad, true);
+                _controls.ShowBack(Text(_backButton), pad, OnScreenBackClicked);
                 return;
             }
             var backTarget = Navigation.BackTarget;
@@ -1857,6 +1881,7 @@ namespace Glasswright.App.House
                 if (act != null) _pills.Add(new HudPill(KeyA, act, () => Act(zoomed)));
                 else if (IsPet(zoomed)) _pills.Add(new HudPill(KeyA, Format(_pillPet, "").Trim(), () => Act(zoomed)));
                 _pills.Add(new HudPill(KeyB, Format(_pillBack, "").Trim(), Unzoom));
+                if (covered) _pills.Clear();
                 _controls.Show(_pills, pad);
                 _controls.ShowBack(Text(_backButton), pad, Unzoom);
                 return;
@@ -1869,8 +1894,20 @@ namespace Glasswright.App.House
             if (_notebook != null && Navigation.Current == RoomIds.Shop)
                 _pills.Add(new HudPill(KeyNotebook, Format(_pillNotebook, "").Trim(), OpenNotebook));
             if (backTarget != null) _pills.Add(new HudPill(KeyB, RoomName(backTarget), GoBack));
+            if (covered) _pills.Clear();
             _controls.Show(_pills, pad);
             _controls.ShowBack(backTarget != null ? RoomName(backTarget) : null, pad, GoBack);
+        }
+
+        // O clique que só fechou a fala da frente não sai da tela.
+        private const double BackAfterSpeechSeconds = .25;
+        private double _ownerBusyAt = double.NegativeInfinity;
+
+        // HTML: o clique no #back é o mesmo que o Esc (em → tv).
+        private void OnScreenBackClicked()
+        {
+            if (Owner == null || Owner.Top != null || Time.realtimeSinceStartupAsDouble - _ownerBusyAt < BackAfterSpeechSeconds) return;
+            GoBack();
         }
 
         private string ZoomStation(Hotspot h) => _house.Current != null ? _house.Current.StationId(h) : null;

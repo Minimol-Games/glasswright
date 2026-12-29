@@ -34,6 +34,9 @@ namespace Glasswright.Framework.Picking
         [Tooltip("Deslocamento a partir do ponto do foco, em % da tela, para a direita e para baixo (HTML: GWmapLbl).")]
         [SerializeField] private Vector2 _labelShift;
 
+        [Tooltip("O objeto que a etiqueta e a moldura seguem, quando este é só a área do clique (HTML: obj e hit); vazio usa o próprio.")]
+        [SerializeField] private Transform _shape;
+
         private readonly List<Renderer> _renderers = new List<Renderer>();
         private readonly List<Collider> _colliders = new List<Collider>();
 
@@ -97,6 +100,7 @@ namespace Glasswright.Framework.Picking
             _renderers.RemoveAll(r => r is ParticleSystemRenderer
                 || (_focusMarker != null && r.transform.IsChildOf(_focusMarker.transform))
                 || r.GetComponentInParent<Hotspot>(true) != this);
+            if (_shape != null) _shape.GetComponentsInChildren(true, _renderers);
             GetComponentsInChildren(true, _colliders);
             _colliders.RemoveAll(c => c.GetComponentInParent<Hotspot>(true) != this);
         }

@@ -183,7 +183,9 @@ namespace Glasswright.App.House
             spots.Add(Gramophone.CatalogueSpot);
             _input.SetHotspots(spots);
             if (_crankShown) _input.SetGesture(new CrankGesture(Gramophone, WindSpring));
-            if (focus != null && spots.Contains(focus)) _input.Focus(focus);
+            // HTML: Qn, a tela nunca fica sem foco: a manivela cansada, a agulha parada ou a primeira capa.
+            _input.Focus(focus != null && spots.Contains(focus) ? focus
+                : _crankShown ? Gramophone.CrankSpot : playing ? spots[0] : Gramophone.ArmSpot);
             _captions.ShowScreenHint(!playing ? Text(_needleHint) : State.OwnedRecords.Count > 1 ? Text(_changeHint) : "");
         }
 

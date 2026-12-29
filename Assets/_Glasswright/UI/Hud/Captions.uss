@@ -88,6 +88,12 @@
     opacity: 0.7;
 }
 
+/* HTML: #gwFocoForma, a moldura do alvo em foco nas telas 3D (desenhada no código). */
+.gw-focus-frame {
+    position: absolute;
+    display: none;
+}
+
 .gw-caption {
     width: 900px;
     max-width: 90%;

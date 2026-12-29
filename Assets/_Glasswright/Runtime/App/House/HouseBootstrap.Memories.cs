@@ -135,7 +135,7 @@ namespace Glasswright.App.House
                 if (MemoryWall.ItemAt(State, k) != null) shown.Add(spots[k]);
             shown.Add(Wall.PlateSpot);
             _input.SetHotspots(shown);
-            if (focus >= 0) _input.Focus(spots[focus]);
+            _input.Focus(focus >= 0 ? spots[focus] : Wall.PlateSpot); // HTML: Qn, a tela nunca fica sem foco
             _captions.ShowScreenHint(Text(State.Wall.Count > 0 ? _memoryHint : _memoryEmptyHint));
         }
 

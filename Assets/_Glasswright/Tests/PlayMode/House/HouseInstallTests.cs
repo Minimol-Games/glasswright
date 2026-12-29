@@ -379,6 +379,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return ReachTheReveal("E01");
             Assert.AreEqual(HouseHour.Afternoon, _boot.State.Hour, "quem sai de manhã chega à tarde");
             Assert.IsEmpty(_boot.Controls.PillTexts, "a contemplação não tem pílulas");
+            Assert.IsTrue(string.IsNullOrEmpty(_boot.Controls.BackText), "HTML: body.gwContempla #back");
             var afternoon = _boot.InstallView.Reveal.Sun.intensity;
             Press(_keyboard.rightArrowKey);
             yield return null;
