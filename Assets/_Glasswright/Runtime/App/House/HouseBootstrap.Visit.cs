@@ -35,14 +35,29 @@ namespace Glasswright.App.House
             if (view.GetComponent<MeasureView>() is { } measure) measure.Hide();
             Visit = new VisitSession(State, State.CurrentOrder);
             VisitRoom = view.Show(Visit.Room);
-            // HTML: H.CAM.front sobe com o centro da janela (cy); a capela tem o peitoril mais alto.
-            if (VisitRoom != null && VisitRoom.CameraAnchor != null && view.GetComponent<HouseScreen>() is { } screen)
-                _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
-            if (VisitRoom != null) view.GetComponent<HouseScreen>()?.ApplyAmbient(VisitRoom.AmbientBoost);
+            if (VisitRoom != null)
+            {
+                FrameClientRoom(view);
+                LightClientRoom(view, ClientRoomMode.Visit);
+            }
             if (Visit.Start()) LeaveCraftNote(CraftStage.Visit);
             SyncVisitHotspots();
             ShowClient(Visit.OrderId, ClientCues.Talk(Visit.OrderId, Visit.Line));
             SayVisitLine();
+        }
+
+        // HTML: H.CAM.front sobe com o centro da janela (cy) e abre na capela, que tem o peitoril mais alto.
+        private void FrameClientRoom(Component view)
+        {
+            if (VisitRoom.CameraAnchor == null || view.GetComponent<HouseScreen>() is not { } screen) return;
+            _house.CutScreenPerspective(VisitRoom.CameraAnchor, VisitRoom.FieldOfView > 0 ? VisitRoom.FieldOfView : screen.FieldOfView);
+        }
+
+        // HTML: Wo(), com a hora do dia; a tela tem a cor do céu, com intensidade 1.
+        private void LightClientRoom(Component screen, ClientRoomMode mode)
+        {
+            var sky = VisitRoom.ApplyLight(State.Hour, mode);
+            screen.GetComponent<HouseScreen>()?.ApplyAmbient(sky);
         }
 
         // HTML: GWsay(i) ou, com "A casa faz", Oe.say(NV.etapaLinha("vis")); o fim da fala chama a próxima.

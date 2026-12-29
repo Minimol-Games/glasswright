@@ -14,6 +14,7 @@ namespace Glasswright.House
         {
             var up = sky.linear * (intensity / Mathf.PI);
             var down = ground.linear * (intensity / Mathf.PI);
+            RenderSettings.reflectionIntensity = 0; // o three.js não tem scene.environment: nada reflete o céu padrão da Unity
             RenderSettings.ambientMode = AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = up.gamma;
             RenderSettings.ambientGroundColor = down.gamma;

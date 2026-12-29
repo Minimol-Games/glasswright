@@ -187,3 +187,4 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Jogador roteirizado | `ScriptedPlayer` (testes) | `tests/v10/auto3.js` | |
 | Estado do jogo | `GameState` | `de` + `f.s` | |
 | Miniatura do peitoril | `SillMini` | `ge.sillMinis`, `sillRefresh` | C01: as seis do janelão da loja, que viram os vitrais entregues |
+| Escada de mão | `StepLadder` | o grupo ao lado da janela em `buildClient` | C07: nos três cômodos dos clientes |
