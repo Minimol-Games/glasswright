@@ -88,7 +88,10 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsFalse(s.End);
 
             yield return Until(() => _boot.Banner.Shown);
+            yield return null;
             Assert.AreEqual("As seis janelas acesas", _boot.Banner.TitleText);
+            Assert.AreEqual(.72f, _boot.Banner.TopFraction, .002f, "HTML: Oe.banner(…, \"72%\"), a borda de cima");
+            Assert.AreEqual("Enter", _boot.Banner.KeyText, "HTML: He(\"A\") no botão");
             Assert.IsTrue(s.End);
             _boot.Banner.Press();
             Assert.IsTrue(end.FinaleShown);

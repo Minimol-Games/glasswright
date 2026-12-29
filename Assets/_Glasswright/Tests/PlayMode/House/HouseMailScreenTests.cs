@@ -449,6 +449,9 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(MailDeskStep.Open, _boot.MailSession.Step, "o barbante solto");
             Assert.IsTrue(banner.Shown);
             Assert.AreEqual("Um bilhete junto com as moedas", banner.TitleText);
+            yield return null;
+            Assert.AreEqual(.66f, banner.TopFraction, .002f, "HTML: Oe.banner(…, \"66%\"), a borda de cima");
+            Assert.LessOrEqual(banner.BottomFraction, 1.001f, "o botão fica na tela");
             StringAssert.StartsWith("Para a vitralista: 85 xelins, que eu contei duas vezes", banner.ReceiptText);
             StringAssert.StartsWith("85 xelins \u00B7 ", banner.TotalText, "o total e o nome da janela");
             Assert.AreEqual("Guardar na lata", banner.ButtonText);

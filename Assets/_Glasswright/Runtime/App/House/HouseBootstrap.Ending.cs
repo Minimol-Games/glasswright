@@ -4,6 +4,7 @@ using Glasswright.Core.Flow;
 using Glasswright.Core.House;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Reading;
+using Glasswright.UI.Hud;
 using Glasswright.UI.Paper;
 using UnityEngine;
 using UnityEngine.Localization;
@@ -70,14 +71,14 @@ namespace Glasswright.App.House
                 ShowFinale();
                 return;
             }
-            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            OpenBanner();
             _captions.ShowScreenHint("");
             _banner.ShowText(Ending(EndingText.BannerTitle), Ending(EndingText.BannerBody), Ending(EndingText.BannerButton), () =>
             {
                 ShowFinale();
                 _bannerLayer?.Dispose();
                 _bannerLayer = null;
-            });
+            }, BannerPlace.LowStrip);
         }
 
         internal void ShowFinale()

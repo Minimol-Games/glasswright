@@ -465,8 +465,9 @@ namespace Glasswright.App.House
                 CloseDeliveryCard();
                 return;
             }
-            _bannerLayer ??= Owner.Open(InputLayer.Banner);
-            _banner.ShowCard(Text(_deliveredTitle), DeliveryLines(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard);
+            OpenBanner();
+            _banner.ShowText(Text(_deliveredTitle), DeliveryLines(Installing.OrderId), Text(_deliveredButton), CloseDeliveryCard,
+                BannerPlace.WindowCard);
         }
 
         // HTML: tv → Oe.clear(), n.step = 99 e NV.goHomeNextDay().

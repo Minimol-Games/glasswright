@@ -1,6 +1,6 @@
-/* C11 · o banner da casa (HTML: #banner, Oe.banner): uma faixa de papel #F1E6CC de largura inteira que some nas
-   pontas (gradiente 0 → 14% → 86% → 100%, feito no código), com um fio #B88A3A em cima e embaixo; o título na fonte
-   de exibição, o texto e o botão verde. O maço de pagamento o abre em top 66%. */
+/* C11 · o banner da casa (HTML: #banner, Oe.banner): uma faixa de papel de largura inteira que some nas pontas, ou um
+   cartão ao lado, desenhados pelo BannerArt; o título na fonte de exibição, o texto e o botão verde.
+   1em do HTML = 1% da largura do palco = 19,2px a 1920. A Georgia vira a Cormorant, que é menor. */
 .gw-banner-tela {
     position: absolute;
     left: 0;
@@ -13,47 +13,52 @@
     display: none;
 }
 
-/* HTML: #banner top 50,5%, height 12,5% (aqui a altura mínima: o recibo cresce a faixa), gap .2em; o maço usa 66%. */
+/* HTML: #banner:not(.side), a borda de cima a 66%, min-height 12,5%, padding .7em 4%, gap .2em. */
 .gw-banner {
     position: absolute;
     left: 0;
     right: 0;
     top: 66%;
     min-height: 12.5%;
-    padding: 14px 0;
+    padding: 13px 77px;
     align-items: center;
     justify-content: center;
-    translate: 0 -50%;
 }
 
-/* HTML: .bt, Cormorant Garamond 700 a max(30px, 2,5em), letter-spacing .03em, tinta. */
+/* HTML: Oe.banner(…, "72%"), o fim da demo. */
+.gw-banner--baixo {
+    top: 72%;
+}
+
+/* HTML: .bt, 700 2,5em/1,05, letter-spacing .03em; as margens tiram a folga da linha da fonte. */
 .gw-banner__titulo {
-    margin: 0 0 4px 0;
+    margin: -4px 0 0 0;
     padding: 0;
-    font-size: 40px;
-    letter-spacing: 1.2px;
+    font-size: 48px;
+    letter-spacing: 2.4px;
     color: var(--gw-tinta);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
 }
 
-/* HTML: .gw10recibo, papel #FBF4E2 → #EEDFBE, tinta #2B1C11, Caveat 600 a 1,35em, girado −1,2°, sombra. */
-.gw-banner__recibo {
-    max-width: 760px;
-    margin: 3px 0 11px 0;
-    padding: 9px 14px;
-    background-color: rgb(245, 234, 208);
-    border-radius: 2px;
-    border-bottom-width: 2px;
-    border-color: rgba(0, 0, 0, 0.25);
+/* HTML: .gw10recibo, Caveat 600 a 1,35em do texto, padding .55em .8em, margin .2em 0 .7em, girado −1,2°. */
+.gw-banner__bilhete {
+    max-width: 1336px;
+    margin: 6px 0 26px 0;
+    padding: 17px 25px;
     rotate: -1.2deg;
-    font-size: 26px;
+}
+
+.gw-banner__recibo {
+    margin: 0;
+    padding: 0;
+    font-size: 31px;
     color: rgb(43, 28, 17);
     white-space: normal;
     -unity-text-align: middle-center;
     -unity-font: var(--gw-letra-de-mao-forte);
 }
 
-.gw-banner__recibo--vazio {
+.gw-banner__bilhete--vazio {
     display: none;
 }
 
@@ -62,73 +67,98 @@
     display: none;
 }
 
-/* HTML: .bs, Georgia a max(17px, 1,2em), tinta-2, centrado. */
+/* HTML: .bs, 1,2em, tinta-2, centrado, gap .5em até o botão. */
 .gw-banner__valor {
     flex-direction: row;
     align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
 }
 
-/* HTML: .coin, 1em de diâmetro: aro #8A6420, anel de papel e miolo #B88A3A (as bordas saem do código). */
+/* HTML: .coin, 1em do texto. */
 .gw-banner__moeda {
-    width: 19px;
-    height: 19px;
-    margin-right: 6px;
+    width: 23px;
+    height: 23px;
+    margin-right: 7px;
 }
 
 .gw-banner__total {
-    max-width: 900px;
+    max-width: 1300px;
     margin: 0;
     padding: 0;
     white-space: normal;
     -unity-text-align: middle-center;
-    font-size: 19px;
+    -unity-paragraph-spacing: 6px;
+    font-size: 25.5px;
+    letter-spacing: 0.5px;
     color: var(--gw-tinta-2);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
 
-/* HTML: #bannerBtn, 700 a max(17px, 1,05em), #3F5A45 com borda e sombra #253A2B, raio 6px, min-height 2,4em. */
+/* HTML: #bannerBtn, 1,05em do texto, padding .3em 1.1em, min-height 2,4em, raio 6px, sombra 0 2px 0 #253A2B. */
 .gw-banner__botao {
+    flex-direction: row;
+    align-items: center;
     margin: 0;
-    min-height: 41px;
-    padding: 5px 19px;
-    font-size: 18px;
-    color: rgb(251, 244, 224);
+    min-height: 60px;
+    padding: 5px 26px;
     background-color: rgb(63, 90, 69);
     border-width: 1px;
     border-bottom-width: 3px;
     border-color: rgb(37, 58, 43);
     border-radius: 6px;
+}
+
+.gw-banner__botao-texto {
+    margin: 0 0 0 5px;
+    padding: 0;
+    font-size: 30px;
+    letter-spacing: 0.7px;
+    color: rgb(251, 244, 224);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
 }
 
-.gw-banner__botao:hover,
-.gw-banner__botao:focus {
+.gw-banner__botao:hover {
     background-color: rgb(74, 106, 81);
 }
 
-/* HTML: #banner.side.sideL, um cartão de papel de 19em à direita, com o alto a 19em e a 12,5em da borda. */
+/* HTML: #banner.side.sideL, 19em de largura, a 19em do alto e 12,5em da direita, padding 1.1em 1em 1.2em, gap .55em. */
 .gw-banner--lado {
     left: auto;
-    right: 200px;
-    top: 304px;
-    width: 304px;
-    padding: 18px 16px 19px 16px;
-    translate: 0 0;
-    background-color: var(--gw-papel);
-    border-width: 1px;
-    border-bottom-width: 3px;
-    border-color: rgb(201, 179, 134);
-    border-radius: 10px;
+    right: 240px;
+    top: 365px;
+    width: 365px;
+    min-height: 0;
+    padding: 22px 20px 24px 20px;
+}
+
+/* HTML: #banner.side, a 21,5em do alto e 1,6em da direita. */
+.gw-banner--patio {
+    right: 31px;
+    top: 413px;
 }
 
 .gw-banner--lado .gw-banner__titulo {
-    font-size: 27px;
+    margin: -2px 0 8px 0;
+    font-size: 32.5px;
+    letter-spacing: 1.8px;
     white-space: normal;
     -unity-text-align: middle-center;
 }
 
+.gw-banner--lado .gw-banner__valor {
+    align-self: stretch;
+}
+
 .gw-banner--lado .gw-banner__total {
-    max-width: 268px;
-    font-size: 18px;
+    max-width: 323px;
+    font-size: 24px;
+    -unity-text-align: upper-left;
+}
+
+.gw-banner--lado .gw-banner__botao {
+    min-height: 55px;
+}
+
+.gw-banner--lado .gw-banner__botao-texto {
+    font-size: 28px;
 }

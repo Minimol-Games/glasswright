@@ -132,6 +132,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(OrderStage.Delivered, s.Orders["E03"], "HTML: NV.depart → NV.deliver(eid)");
             var banner = _boot.Banner;
             Assert.IsTrue(banner.Shown);
+            Assert.IsTrue(banner.IsCard, "HTML: Oe.banner(…, \"side\"), o cartão na borda direita");
             Assert.AreEqual("Despachado", banner.TitleText);
             StringAssert.Contains("O caixote seguiu. A resposta vem pelo correio.", banner.TotalText);
             StringAssert.Contains("manda os xelins amanhã, pelo correio.", banner.TotalText, "HTML: GWentregaCorpo");
