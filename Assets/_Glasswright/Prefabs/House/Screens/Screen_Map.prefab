@@ -272,6 +272,8 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 1
+  _labelShift: {x: 10, y: 5.4}
   references:
     version: 2
     RefIds: []
@@ -638,6 +640,8 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 1
+  _labelShift: {x: 0, y: 6.9}
   references:
     version: 2
     RefIds: []
@@ -749,6 +753,8 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 1
+  _labelShift: {x: 0, y: 6.9}
   references:
     version: 2
     RefIds: []
@@ -2775,6 +2781,8 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 1
+  _labelShift: {x: 0, y: 6.9}
   references:
     version: 2
     RefIds: []
@@ -3336,6 +3344,8 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 1
+  _labelShift: {x: 0, y: 6.9}
   references:
     version: 2
     RefIds: []

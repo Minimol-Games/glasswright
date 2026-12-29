@@ -1,9 +1,9 @@
 namespace Glasswright.Core.House
 {
-    /// <summary>O verbo que a estação mostra no foco e na pílula, quando ele muda com o estado (HTML: GWverboCasa).</summary>
+    /// <summary>O verbo da estação na pílula do A (HTML: GWverboCasa).</summary>
     public enum StationVerb
     {
-        /// <summary>O verbo próprio da estação (f.verb).</summary>
+        /// <summary>Uma estação que o HTML não conhece: fica com o nome dela.</summary>
         Own = 0,
 
         /// <summary>Estação coberta: "Puxar o lençol" (e1a7a0e3).</summary>
@@ -38,5 +38,50 @@ namespace Glasswright.Core.House
 
         /// <summary>Charrete com o caixote da galeria à espera: "Despachar para Bath" (4701167b).</summary>
         SendToBath,
+
+        /// <summary>A correspondência: "Abrir" (bf763df7).</summary>
+        Open,
+
+        /// <summary>"Abrir o caderno" (e90815dc).</summary>
+        OpenTheNotebook,
+
+        /// <summary>A porta da rua e o portão: "Abrir o mapa" (9a4863d2).</summary>
+        OpenTheMap,
+
+        /// <summary>"Olhar as memórias" (083a81e2).</summary>
+        LookAtTheMemories,
+
+        /// <summary>A prateleira da loja: "Ver as ferramentas" (95055313).</summary>
+        SeeTheTools,
+
+        /// <summary>"Ver o gramofone" (82c60619).</summary>
+        SeeTheGramophone,
+
+        /// <summary>A estante de vidro e a de pranchas: "Ver a estante" (6004807e).</summary>
+        SeeTheRack,
+
+        /// <summary>"Fazer carinho" (e7100dc1).</summary>
+        StrokeTheCat,
+
+        /// <summary>"Olhar a lata" (9d10065c).</summary>
+        LookAtTheTin,
+
+        /// <summary>O quadro de encomendas e o de ferramentas: "Olhar o quadro" (dc6b9a06).</summary>
+        LookAtTheBoard,
+
+        /// <summary>"Olhar o calendário" (d51c5de7).</summary>
+        LookAtTheCalendar,
+
+        /// <summary>"Olhar a foto" (69573c02).</summary>
+        LookAtThePhoto,
+
+        /// <summary>"Olhar a placa" (8c376142).</summary>
+        LookAtTheSign,
+
+        /// <summary>As portas entre os cômodos: "Atravessar" (e0e7746c).</summary>
+        Cross,
+
+        /// <summary>As outras estações que se veem de perto: "Olhar" (30fc6a99).</summary>
+        Look,
     }
 }

@@ -9333,6 +9333,86 @@ MonoBehaviour:
     m_Localized: NOTEBOOK
     m_Metadata:
       m_Items: []
+  - m_Id: 9617599339855872
+    m_Localized: Open
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606910574592
+    m_Localized: Open the notebook
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963200
+    m_Localized: Open the map
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963201
+    m_Localized: Look at the memories
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963202
+    m_Localized: See the gramophone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963203
+    m_Localized: See the rack
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963204
+    m_Localized: Stroke the cat
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963205
+    m_Localized: Look at the tin
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963206
+    m_Localized: Look at the board
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963207
+    m_Localized: Look at the sign
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963208
+    m_Localized: Cross
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963209
+    m_Localized: "Pull the sheet \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963210
+    m_Localized: "Post \xB7 no new letters"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963211
+    m_Localized: "Tin \xB7 {0} shillings"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963212
+    m_Localized: "Cart \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963213
+    m_Localized: "Table \xB7 panels ready for the crate"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963214
+    m_Localized: "Table \xB7 resume ({0} of {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963215
+    m_Localized: "Table \xB7 assemble the window"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963216
+    m_Localized: DOOR
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963217
+    m_Localized: "Crate \xB7 dispatch"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

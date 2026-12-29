@@ -99,11 +99,8 @@ namespace Glasswright.UI.Hud
         private string AddKey(VisualElement parent, string id, bool pad)
         {
             var text = Glyph(id, pad);
-            var key = new Label(text);
-            key.AddToClassList("gw-key");
-            key.EnableInClassList("gw-key--pad", pad);
-            key.EnableInClassList("gw-key--wide", pad && text.Length > 1);
-            key.EnableInClassList("gw-key--a", id == "A");
+            var key = new Label();
+            HudKeyLabel.Set(key, id, text, pad);
             parent.Add(key);
             return text;
         }

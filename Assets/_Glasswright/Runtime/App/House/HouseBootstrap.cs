@@ -334,6 +334,13 @@ namespace Glasswright.App.House
             + "(HTML: GWverboCasa).")]
         [SerializeField] private LocalizedString[] _verbTexts = new LocalizedString[0];
 
+        [Tooltip("A etiqueta da estação em foco, uma por StationLabel a partir de PullSheet: 66e4baf0, ee9f58b3, be05d51f, "
+            + "7555704d, f518a07a, f4b69b75, 0a08744f (HTML: st.dyn, GW.benchLabel).")]
+        [SerializeField] private LocalizedString[] _labelTexts = new LocalizedString[0];
+
+        [Tooltip("O \"Porta\" na frente do nome das passagens (9515b8f4).")]
+        [SerializeField] private LocalizedString _doorTag;
+
         [Tooltip("O lugar de cada encomenda presencial (HTML: NV.lugar): E01, E02, E05.")]
         [SerializeField] private MailNameText[] _placeNames = new MailNameText[0];
 
@@ -641,6 +648,7 @@ namespace Glasswright.App.House
 
             _input.Init(Owner, Reading, new List<Hotspot>());
             _captions.Init(Reading, _input);
+            _input.FocusChanged += _ => SyncFocusLabel();
             InitCharacters();
             _input.SetOffRule(IsOff);
             foreach (var room in _house.Rooms)
@@ -822,6 +830,7 @@ namespace Glasswright.App.House
                 return;
             }
             SyncVerbs();
+            SyncFocusLabel();
             SyncControls();
             SyncStatus();
             SyncNail();
@@ -1829,7 +1838,7 @@ namespace Glasswright.App.House
             var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);
             var key = (Navigation.Current, Navigation.Screen, zoomed, zoomed == null ? _input.Focused : null,
                 Reading.LastVia == InputVia.Gamepad, State.VisitedRooms.Count, photo != null && photo.Flipped, accept || cargo,
-                zoomed == null ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale, PadButtons.Family);
+                zoomed == null && FocusActs() ? _input.Focused?.Verb : null, CurrentInstallPill(), CanChangeRecord, LocalizationSettings.SelectedLocale, PadButtons.Family);
             if (key.Equals(_controlsKey)) return;
             _controlsKey = key;
             var pad = key.Item5;
@@ -1853,7 +1862,7 @@ namespace Glasswright.App.House
                 return;
             }
             var focus = _input.Focused;
-            if (focus != null && focus.Verb != null && !focus.Verb.IsEmpty)
+            if (focus != null && FocusActs() && focus.Verb != null && !focus.Verb.IsEmpty)
                 _pills.Add(new HudPill(KeyA, focus.Verb.GetLocalizedString(), focus.Activate));
             if (State.VisitedRooms.Count > 1) _pills.Add(new HudPill(KeysRooms, Format(_pillRooms, "", "").Trim(), null));
             // HTML: If: na loja, Y Caderno no lugar do B.
@@ -1944,6 +1953,50 @@ namespace Glasswright.App.House
                 var index = (int)verb - 1;
                 h.SetVerb(verb == StationVerb.Own || index >= _verbTexts.Length ? _ownVerbs[h] : _verbTexts[index]);
             }
+        }
+
+        // HTML: If, a pílula do A some na estação que não faz nada (dyn sem dynA).
+        private bool FocusActs()
+        {
+            var id = FocusedStation();
+            return id == null || StationLabels.ShowsTheKey(StationLabels.For(State, Navigation.Current, id));
+        }
+
+        // O id da estação do cômodo em foco; null nas telas e de perto.
+        private string FocusedStation() =>
+            State == null || Navigation == null || Navigation.Screen != null || _house.Zoomed != null || _house.Current == null
+            || _input.Focused == null ? null : _house.Current.StationId(_input.Focused);
+
+        private (Hotspot focus, StationLabel label, int a, int b, Locale locale) _labelKey;
+
+        /// <summary>
+        /// A etiqueta em cima da estação em foco: o nome dela ou o que o estado diz (HTML: st.name, st.dyn, GW.benchLabel).
+        /// Refeita só quando muda.
+        /// </summary>
+        private void SyncFocusLabel()
+        {
+            var id = FocusedStation();
+            if (id == null)
+            {
+                _labelKey = default;
+                return;
+            }
+            var focus = _input.Focused;
+            var label = StationLabels.For(State, Navigation.Current, id);
+            var (a, b) = label == StationLabel.TinCoins ? (State.Coins, 0)
+                : label == StationLabel.TableResume ? StationLabels.BenchCount(State) : (0, 0);
+            var key = (focus, label, a, b, LocalizationSettings.SelectedLocale);
+            if (key.Equals(_labelKey)) return;
+            _labelKey = key;
+            // O texto do prefab é o nome da estação; o verbo entra por cima dele no SyncVerbs.
+            var name = Text(_ownVerbs.TryGetValue(focus, out var own) ? own : focus.Verb);
+            var index = (int)label - 1;
+            var text = index < 0 || index >= _labelTexts.Length ? name
+                : label == StationLabel.PullSheet ? Format(_labelTexts[index], name)
+                : label == StationLabel.CartToUnload ? Format(_labelTexts[index], Unloading(UnloadText.Unload))
+                : Format(_labelTexts[index], a, b);
+            var door = StationLabels.IsDoor(Navigation.Current, id) ? Text(_doorTag) : null;
+            _captions.ShowStationLabel(text, door, StationLabels.ShowsTheKey(label));
         }
 
         private string PlaceName(string orderId)

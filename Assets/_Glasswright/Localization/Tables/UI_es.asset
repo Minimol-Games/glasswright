@@ -9319,6 +9319,86 @@ MonoBehaviour:
     m_Localized: CUADERNO
     m_Metadata:
       m_Items: []
+  - m_Id: 9617599339855872
+    m_Localized: Abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606910574592
+    m_Localized: Abrir el cuaderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963200
+    m_Localized: Abrir el mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963201
+    m_Localized: Mirar los recuerdos
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963202
+    m_Localized: "Ver el gram\xF3fono"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963203
+    m_Localized: Ver el estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963204
+    m_Localized: Acariciar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963205
+    m_Localized: Mirar la lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963206
+    m_Localized: Mirar el tablero
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963207
+    m_Localized: Mirar el cartel
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963208
+    m_Localized: Cruzar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963209
+    m_Localized: "Tirar de la s\xE1bana \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963210
+    m_Localized: "Correspondencia \xB7 sin cartas nuevas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963211
+    m_Localized: "Lata \xB7 {0} chelines"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963212
+    m_Localized: "Carro \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963213
+    m_Localized: "Mesa \xB7 paneles listos para el caj\xF3n"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963214
+    m_Localized: "Mesa \xB7 retomar ({0} de {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963215
+    m_Localized: "Mesa \xB7 montar el vitral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963216
+    m_Localized: PUERTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963217
+    m_Localized: "Caj\xF3n \xB7 expedici\xF3n"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

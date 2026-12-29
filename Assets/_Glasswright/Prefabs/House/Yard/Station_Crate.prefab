@@ -3080,7 +3080,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6402355636110925374, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
       propertyPath: _verb.m_TableEntryReference.m_KeyId
-      value: 3246888908128280
+      value: 9617606918963217
       objectReference: {fileID: 0}
     - target: {fileID: 6402355636110925374, guid: 9914e92108c16ab4fa9e3cd1f00dce9f, type: 3}
       propertyPath: _verb.m_TableReference.m_TableCollectionName

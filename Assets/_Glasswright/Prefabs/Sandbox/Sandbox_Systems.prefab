@@ -123,6 +123,26 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _keyA:
+    Id: A
+    Keyboard:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7624175107604492
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
+    Pad:
+      m_TableReference:
+        m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+      m_TableEntryReference:
+        m_KeyId: 7624175107604493
+        m_Key: 
+      m_FallbackState: 0
+      m_WaitForCompletion: 0
+      m_LocalVariables: []
   references:
     version: 2
     RefIds: []
@@ -302,6 +322,7 @@ MonoBehaviour:
   _click: {fileID: -8450312241769344904, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _navigate: {fileID: 6702472010857376301, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _submit: {fileID: -3034132040573233035, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
+  _fine: {fileID: 0}
   _overlays:
   - {fileID: 4500345725882644004}
   _navigateThreshold: 0.5

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using Glasswright.App.House;
 using Glasswright.Core.House;
+using Glasswright.Core.State;
 using Glasswright.Framework.Picking;
 using Glasswright.House;
 using NUnit.Framework;
@@ -65,6 +66,66 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Label_NamesTheStationOverIt_AndThePillSaysTheVerb()
+        {
+            // HTML: #label do hub (nome e tecla, no topo da caixa do objeto) e If (GWverboCasa).
+            yield return LoadScene();
+            var door = Station(RoomIds.Shop, "porta");
+            _boot.Input.Focus(door);
+            yield return null;
+            yield return null;
+            Assert.AreEqual("Porta da rua \u00B7 Mapa Enter", _boot.Captions.CurrentLabel);
+            Assert.AreEqual("Enter Abrir o mapa", _boot.Controls.PillTexts[0]);
+
+            Assert.IsTrue(door.TryGetVisibleBounds(out var box));
+            var top = _boot.Input.Camera.WorldToViewportPoint(new Vector3(box.center.x, box.max.y, box.center.z));
+            Assert.AreEqual(top.x, _boot.Captions.LabelPoint.x, .01f);
+            Assert.AreEqual(1 - top.y, _boot.Captions.LabelPoint.y, .01f);
+
+            _boot.Input.Focus(Station(RoomIds.Shop, "ofi"));
+            yield return null;
+            Assert.AreEqual("PORTA Oficina Enter", _boot.Captions.CurrentLabel, "HTML: st.kind room");
+            Assert.AreEqual("Enter Atravessar", _boot.Controls.PillTexts[0]);
+        }
+
+        [UnityTest]
+        public IEnumerator Label_FollowsTheState()
+        {
+            yield return LoadScene();
+            _boot.State.Coins = 40;
+            _boot.Input.Focus(Station(RoomIds.Shop, "lata"));
+            yield return null;
+            Assert.AreEqual("Lata \u00B7 40 xelins Enter", _boot.Captions.CurrentLabel, "HTML: be05d51f");
+
+            _boot.State.MailDone = true;
+            _boot.Input.Focus(Station(RoomIds.Shop, "cor"));
+            yield return null;
+            Assert.AreEqual("Correspond\u00EAncia \u00B7 sem cartas novas", _boot.Captions.CurrentLabel, "sem a tecla");
+            Assert.IsFalse(_boot.Controls.PillTexts.Any(t => t.Contains("Abrir")), "HTML: dyn sem dynA, sem a p\u00EDlula");
+
+            _boot.State.Sheets["vit"] = 1;
+            _boot.Input.Focus(Station(RoomIds.Shop, "vit"));
+            yield return null;
+            Assert.AreEqual("Puxar o len\u00E7ol \u00B7 Gramofone Enter", _boot.Captions.CurrentLabel);
+            Assert.AreEqual("Enter Puxar o len\u00E7ol", _boot.Controls.PillTexts[0]);
+        }
+
+        [UnityTest]
+        public IEnumerator Label_OnTheMailDesk_StaysAtTheFoot_WithTheKeyFirst()
+        {
+            // HTML: lblX 50, lblY 99, para n\u00E3o cobrir a carta.
+            yield return LoadScene();
+            _boot.State.MailDone = false;
+            _boot.State.Mail.Clear();
+            _boot.State.Mail.Add(MailItem.LetterFrom("ada2"));
+            Station(RoomIds.Shop, "cor").Activate();
+            yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
+            yield return null;
+            Assert.AreEqual("Enter Abrir a carta", _boot.Captions.CurrentLabel);
+            Assert.AreEqual(new Vector2(.5f, .99f), _boot.Captions.LabelPoint);
+        }
+
+        [UnityTest]
         public IEnumerator Pills_NameTheButtons_AsThePadInHand()
         {
             yield return LoadScene();
@@ -76,6 +137,7 @@ namespace Glasswright.PlayMode.Tests.House
             Release(pad.dpad.right);
             yield return null;
             CollectionAssert.Contains(_boot.Controls.PillTexts, "L1 R1 C\u00F4modos");
+            StringAssert.EndsWith(" \u2715", _boot.Captions.CurrentLabel, "HTML: Ji.ps.A");
             Assert.AreEqual("\u25CB Loja", _boot.Controls.BackText, "HTML: Ji.ps.B");
         }
 
