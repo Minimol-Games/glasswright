@@ -1,4 +1,6 @@
+using Glasswright.Core.House;
 using Glasswright.Framework.Picking;
+using Unity.Mathematics;
 using UnityEngine;
 
 namespace Glasswright.House
@@ -9,6 +11,11 @@ namespace Glasswright.House
     /// </summary>
     public sealed class VisitRoom : MonoBehaviour
     {
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+
+        // A janela fica no fundo, como na loja e na oficina (HouseHour.SunEuler).
+        private const double SunYaw = 180;
+
         [Tooltip("O cômodo, o mesmo nome do HTML: cozinha, sala ou capela (NV.cidade).")]
         [SerializeField] private string _id;
 
@@ -21,14 +28,14 @@ namespace Glasswright.House
         [Tooltip("Opcional: a câmera do cômodo, quando o peitoril muda o enquadramento (HTML: H.CAM.front com cy).")]
         [SerializeField] private Transform _cameraAnchor;
 
+        [Tooltip("Opcional: o campo de visão do cômodo; 0 usa o da tela (HTML: H.CAM.front.fov, 44 na capela).")]
+        [SerializeField] private float _fieldOfView;
+
         [Tooltip("O centro do vão em x e a altura do peitoril, em metros (HTML: H.win.cx, sill).")]
         [SerializeField] private Vector2 _windowOrigin = new Vector2(-0.55f, 1.05f);
 
         [Tooltip("A luz de trabalho da medição (HTML: H.work 2,2, ou 2,2 · 1,2 na cozinha; dividida por pi na URP).")]
         [SerializeField] private float _workLightIntensity = 0.7f;
-
-        [Tooltip("A luz ambiente do cômodo, em relação à da tela (HTML: a cozinha tem 1,6 até a revelação).")]
-        [SerializeField] private float _ambientBoost = 1;
 
         [Tooltip("A claridade que entra pela janela quebrada; some com o pano da instalação (HTML: H.sun).")]
         [SerializeField] private Light _windowLight;
@@ -42,17 +49,29 @@ namespace Glasswright.House
         [Tooltip("Onde o cliente fica de pé (HTML: H.fig.position).")]
         [SerializeField] private Transform _clientSpot;
 
-        private float _fireIntensity = -1;
+        [Tooltip("O que brilha com o fogo: a boca do forno, a lareira, a chama da vela (HTML: H.ovenMat).")]
+        [SerializeField] private Renderer[] _embers = new Renderer[0];
+
+        [Tooltip("O céu atrás do vão (HTML: H.backdrop).")]
+        [SerializeField] private Renderer _backdrop;
+
+        [Tooltip("A luz de trabalho durante a conversa; a medição e a instalação têm a delas (HTML: H.work na visita).")]
+        [SerializeField] private Light _visitLight;
+
+        [Tooltip("Opcional: o rebote quente do forno, até a revelação (HTML: H.bounce na cozinha).")]
+        [SerializeField] private Light _bounce;
+
+        private MaterialPropertyBlock _props;
         private Vector3 _storyHome;
         private Quaternion _storyHomeRotation;
         private bool _reacted;
 
         public string Id => _id;
         public float WorkLightIntensity => _workLightIntensity;
-        public float AmbientBoost => _ambientBoost;
         public Vector2 WindowOrigin => _windowOrigin;
         public Transform ClientSpot => _clientSpot;
         public Transform CameraAnchor => _cameraAnchor;
+        public float FieldOfView => _fieldOfView;
         public Hotspot Window => _window;
         public Hotspot Story => _story;
 
@@ -79,18 +98,39 @@ namespace Glasswright.House
             t.SetPositionAndRotation(_storyInTheLight.position, _storyInTheLight.rotation);
         }
 
-        /// <summary>O fogo mais forte ou mais fraco, em relação ao da visita (HTML: H.ovenL.intensity = n.oven).</summary>
-        public void SetFire(float amount)
+        /// <summary>
+        /// A luz do cômodo na hora do dia e no que se faz nele (<see cref="ClientRoomLight"/>), e a do céu, que vale para
+        /// a cena toda, na unidade do HTML. HTML: Wo().
+        /// </summary>
+        public float ApplyLight(int hour, ClientRoomMode mode)
         {
-            if (_fire == null) return;
-            if (_fireIntensity < 0) _fireIntensity = _fire.intensity;
-            _fire.intensity = _fireIntensity * amount;
+            if (_windowLight != null)
+            {
+                var e = HouseHour.SunEuler(ClientRoomLight.SunDirection(hour).x, ClientRoomLight.SunDirection(hour).y, SunYaw);
+                _windowLight.transform.rotation = Quaternion.Euler((float)e.x, (float)e.y, 0);
+                _windowLight.intensity = OverPi(ClientRoomLight.Sun(hour));
+            }
+            if (_fire != null) _fire.intensity = OverPi(ClientRoomLight.Fire(hour, mode, _id));
+            if (_visitLight != null) _visitLight.enabled = mode == ClientRoomMode.Visit;
+            if (_bounce != null) _bounce.enabled = ClientRoomLight.Bounce(mode, _id) > 0;
+            foreach (var r in _embers) Glow(r, ClientRoomLight.Ember(hour));
+            if (_backdrop != null) Glow(_backdrop, ClientRoomLight.Backdrop(hour));
+            return (float)ClientRoomLight.Sky(hour, mode, _id);
         }
+
+        private void Glow(Renderer target, double3 light)
+        {
+            _props ??= new MaterialPropertyBlock();
+            _props.SetVector(BaseColorId, new Vector4((float)light.x, (float)light.y, (float)light.z, 1));
+            target.SetPropertyBlock(_props);
+        }
+
+        // HTML: BRDF_Lambert divide por pi.
+        private static float OverPi(double intensity) => (float)(intensity / System.Math.PI);
 
         // HTML: H.react(0), ao entrar.
         private void Settle()
         {
-            SetFire(1);
             if (!_reacted) return;
             _reacted = false;
             _story.transform.localPosition = _storyHome;

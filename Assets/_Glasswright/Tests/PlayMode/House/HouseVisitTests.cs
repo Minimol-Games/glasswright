@@ -1,4 +1,5 @@
 using System.Collections;
+using System.Linq;
 using Glasswright.App.House;
 using Glasswright.Core.Characters;
 using Glasswright.Core.Flow;
@@ -154,6 +155,7 @@ namespace Glasswright.PlayMode.Tests.House
             var cam = Camera.main.transform;
             Assert.AreEqual(_boot.VisitRoom.CameraAnchor.position.y, cam.position.y, 1e-4,
                 "HTML: H.CAM.front sobe com o centro da janela alta da capela");
+            Assert.AreEqual(44, Camera.main.fieldOfView, 1e-3, "HTML: H.CAM.front.fov na capela");
             Next();
             Next();
             Next();
@@ -194,6 +196,40 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.GoBack();
             yield return null;
             Assert.IsNull(stage.Current, "HTML: exit, Oe.portrait(null)");
+        }
+
+        [UnityTest]
+        public IEnumerator TheRooms_KeepTheStepLadderByTheWindow()
+        {
+            yield return OpenLucysVisit();
+            foreach (var room in _boot.VisitView.Rooms)
+            {
+                var ladder = room.transform.Find("Prop_StepLadder");
+                Assert.IsNotNull(ladder, room.Id + ": HTML: o grupo da escada em buildClient");
+                var half = room.Id == "cozinha" ? 0.45f : room.Id == "sala" ? 0.39f : 0.285f;
+                Assert.AreEqual(room.WindowOrigin.x + half + 0.75f, ladder.localPosition.x, 0.01f, "HTML: r.cx + r.w / 2 + 0,75");
+                Assert.AreEqual(2.38f, ladder.localPosition.z, 1e-3f, "HTML: i + 0,62");
+                Assert.AreEqual(1.74f, ladder.GetComponentsInChildren<Renderer>(true).Max(r => r.transform.localPosition.y), 0.03f, "o topo a 1,72 m");
+            }
+            Assert.IsNotNull(_boot.VisitRoom.transform.Find("Cat/Tail"), "HTML: mkCat, a cauda");
+        }
+
+        [UnityTest]
+        public IEnumerator TheKitchen_IsLitByTheHour()
+        {
+            yield return OpenLucysVisit();
+            var room = _boot.VisitRoom;
+            var hour = _boot.State.Hour;
+            var lights = room.transform.Find("Lights");
+            Assert.AreEqual(7.5 / System.Math.PI, lights.Find("WindowLight").GetComponent<Light>().intensity, 1e-3, "HTML: 5 · 1,5");
+            Assert.AreEqual(ClientRoomLight.Fire(hour, ClientRoomMode.Visit, room.Id) / System.Math.PI,
+                lights.Find("OvenLight").GetComponent<Light>().intensity, 1e-3, "HTML: H.ovenL");
+            Assert.IsTrue(lights.Find("WorkLight").GetComponent<Light>().enabled, "HTML: H.work 2,1 na visita");
+            Assert.IsTrue(lights.Find("BounceLight").GetComponent<Light>().enabled, "HTML: H.bounce 2,2 na cozinha");
+            var glow = new MaterialPropertyBlock();
+            room.transform.Find("Oven/Glow").GetComponent<Renderer>().GetPropertyBlock(glow);
+            Assert.AreEqual(0, RenderSettings.reflectionIntensity, "HTML: sem scene.environment");
+            Assert.AreEqual((float)ClientRoomLight.Ember(hour).x, glow.GetVector("_BaseColor").x, 1e-4, "HTML: H.ovenMat");
         }
 
         // Sem recarregar a cena, para a opção de Ofício ficar.

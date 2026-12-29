@@ -122,9 +122,6 @@ namespace Glasswright.App.House
         // HTML: os painéis entram em sequência com um gesto, Bt(0.15) e 0,75 s de subida cada.
         private const double NextPanelSeconds = 0.9;
 
-        // HTML: REVEL-02 e o céu ambiente da visita, 1,25 contra 2,6.
-        private const float InstallAmbient = 1.25f / 2.6f;
-
         private WindowArtRenderer _installArtRenderer;
         private RenderTexture _installArt;
         private double _installAutoAt = double.PositiveInfinity;
@@ -153,11 +150,8 @@ namespace Glasswright.App.House
             Installing = new InstallSession(State, _content, orderId, memory);
             VisitRoom = rooms.Show(VisitSession.RoomOf(orderId));
             VisitRoom.CoverWindow();
-            if (view.GetComponent<HouseScreen>() is { } screen)
-            {
-                screen.ApplyAmbient(InstallAmbient * VisitRoom.AmbientBoost);
-                if (VisitRoom.CameraAnchor != null) _house.CutScreenPerspective(VisitRoom.CameraAnchor, screen.FieldOfView);
-            }
+            LightClientRoom(view, ClientRoomMode.Covered);
+            FrameClientRoom(view);
             var o = VisitRoom.WindowOrigin;
             var layout = new InstallLayout(_content.StainedGlassShape(_content.OrderStainedGlass(orderId)), new double2(o.x, o.y));
             var glass = OrderGlass(orderId);
@@ -369,7 +363,7 @@ namespace Glasswright.App.House
         private void LightTheWindow()
         {
             InstallView.Uncover(State.Hour);
-            VisitRoom.SetFire(InstallView.Reveal.FireBrightness);
+            VisitRoom.ApplyLight(State.Hour, ClientRoomMode.Revealed); // o céu é o da janela acesa
         }
 
         // HTML: pills(n); as da revelação somem com o HUD na contemplação.

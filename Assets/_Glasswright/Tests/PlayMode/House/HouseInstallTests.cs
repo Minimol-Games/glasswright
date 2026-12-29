@@ -387,6 +387,8 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.AreEqual(HouseHour.Night, _boot.State.Hour, "HTML: St.setHour(St.hour() + 1)");
             Assert.Less(_boot.InstallView.Reveal.Sun.intensity, afternoon * 0.5f);
+            Assert.AreEqual(5 / System.Math.PI, _boot.VisitRoom.transform.Find("Lights/OvenLight").GetComponent<Light>().intensity, 1e-3,
+                "HTML: n.oven à noite, sem o reforço da cozinha");
             Press(_keyboard.leftArrowKey);
             yield return null;
             Release(_keyboard.leftArrowKey);
