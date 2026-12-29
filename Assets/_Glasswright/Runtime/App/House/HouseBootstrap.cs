@@ -828,6 +828,7 @@ namespace Glasswright.App.House
             SyncTobin();
             SyncDispatchWall();
             SyncYardOrder();
+            SyncWorkshopTable();
             SyncDoorSign();
             SyncShopPapers();
             UpdateMap();

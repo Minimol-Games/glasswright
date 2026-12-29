@@ -11606,6 +11606,7 @@ MonoBehaviour:
   _tobinDelay: 0.5
   _knockDelay: 0.8
   _tobinLingers: 4.5
+  _cartoonFigures: {fileID: 11400000, guid: 80fb60a01ae9fcd4e8bb6dc1fc410e06, type: 2}
   _crateLabelTo:
     m_TableReference:
       m_TableCollectionName: UI

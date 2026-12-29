@@ -1,0 +1,62 @@
+/* C13 · o papel de escala do carrinho de peças, 620 × 300. HTML: bf. */
+.gw-escala {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 620px;
+    height: 300px;
+    overflow: hidden;
+    background-color: rgb(239, 233, 220);
+}
+
+/* HTML: strokeRect(5, 5, w - 10, h - 10) com 3 px. */
+.gw-escala-moldura {
+    position: absolute;
+    left: 3.5px;
+    top: 3.5px;
+    right: 3.5px;
+    bottom: 3.5px;
+    border-width: 3px;
+    border-color: rgb(138, 132, 120);
+}
+
+.gw-escala-tinta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* HTML: Georgia em negrito, com as linhas de base em 70, 148 e 288. */
+.gw-escala-linha {
+    position: absolute;
+    right: 12px;
+    height: 60px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+    color: rgb(47, 44, 40);
+}
+
+.gw-escala-linha--medida {
+    top: 25px;
+    font-size: 50px;
+    -unity-text-auto-size: best-fit 24px 50px;
+}
+
+.gw-escala-linha--pessoa {
+    top: 104px;
+    font-size: 46px;
+    -unity-text-auto-size: best-fit 24px 46px;
+}
+
+.gw-escala-linha--paineis {
+    top: 245px;
+    font-size: 42px;
+    -unity-text-auto-size: best-fit 24px 42px;
+    color: rgb(95, 90, 82);
+}

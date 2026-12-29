@@ -58,7 +58,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
 | C01 | Loja | Falta | A corneta do gramofone e a lamparina a óleo, como no HTML. O mural de memórias, o gato, a porta da rua com a bandeira, a cadeira, a mesa do gramofone, o banco, a arandela, o estudo emoldurado, o janelão, o piso, as vigas, os rodapés, os lambris, as placas, o calendário, o quadro de encomendas, a foto de 1889 e o desenho da encomenda estão prontos. Modelos Kenney no resto (decisão 1). O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
-| C02 | Oficina | Falta | A pasta da galeria com as pranchas atrás e o que fica sobre a mesa de montagem (o cartão, o carrinho de peças e as ferramentas de solda). A janela, o piso, as placas, a chaminé, a lâmpada, a bancada de chumbo, as escadas e o quadro de ferramentas estão prontos. Kenney no resto; sem o vapor e o brilho do fogão |
+| C02 | Oficina | Falta | O vapor da chaleira e o brilho da brasa. As peças do cenário, a mesa com o cartão e o carrinho, a pasta da galeria e as pranchas estão prontas. Kenney nos móveis |
 | C03 | Pátio | Diferente | Casas da rua do Kenney (decisão 1); a charrete chega e sai por corte |
 | C04 | Hora do dia | Afinada | Troca por corte. A claridade vem da conta do HTML, com o mesmo tom final e a vinheta |
 | C05 | Luz do vitral | Afinada | Só a opacidade dos feixes foi afinada a olho |
@@ -69,7 +69,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | C10 | Instalação | Afinada | O gesto de puxar o pano não entra: na v10.3 ele cai sozinho |
 | C11 | Correspondência | Afinada | |
 | C12 | Mapa | Afinada | A Ada troca de lugar por corte, sem a rota a tinta pelas ruas |
-| C13 | Mesa de montagem | Afinada | A bancada abre por corte |
+| C13 | Mesa de montagem | Afinada | A bancada abre por corte; o cartão 1:1 segue o vitral em curso |
 | C14 | Descarga do vidro | Afinada | Sem os maços correndo |
 | C15 | Caixote | Diferente | A casa embala tudo; os gestos ficam para depois do porte, por decisão do time |
 | C16 | Caderno 3D e memórias | Diferente | Só o caderno de papel, que na v10.3 sempre cobre o 3D |

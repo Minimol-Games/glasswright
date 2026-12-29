@@ -9271,6 +9271,22 @@ MonoBehaviour:
     m_Key: crate.label.to.E09
     m_Metadata:
       m_Items: []
+  - m_Id: 9472519576649728
+    m_Key: workshop.cartoon
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219648
+    m_Key: workshop.person
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219649
+    m_Key: gallery.folder.label
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219650
+    m_Key: gallery.folder.label.place
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -108,6 +108,7 @@ GameObject:
   - component: {fileID: 901473628871138319}
   - component: {fileID: 9117549452412944080}
   - component: {fileID: 8521601431739576867}
+  - component: {fileID: 7607475238192868656}
   m_Layer: 0
   m_Name: Room_Workshop
   m_TagString: Untagged
@@ -234,6 +235,35 @@ MonoBehaviour:
     - 1.7507043
     - 0.13776769
     - 0.9549296
+--- !u!114 &7607475238192868656
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1137660164306139595}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c083be615a9db2c49b85c60f887f2e68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WorkshopTableView
+  _cartoon: {fileID: 7634945016038139160}
+  _sheet: {fileID: 2188464746846294820}
+  _pins:
+  - {fileID: 1043342524729451784}
+  - {fileID: 5312219421451864311}
+  - {fileID: 1711973440166623621}
+  - {fileID: 4268724416062894652}
+  _panels:
+  - {fileID: 6806933948576547917}
+  - {fileID: 8071636319795402439}
+  - {fileID: 1476133023955553600}
+  _panelBrightness: 0.85
+  _kit: {fileID: 3079023333311984873}
+  _boards:
+  - {fileID: 1560412913839291115}
+  - {fileID: 2025678504070362981}
+  - {fileID: 3375616103322456507}
 --- !u!1 &1500194883481725629
 GameObject:
   m_ObjectHideFlags: 0
@@ -2388,9 +2418,24 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a4713246ae8027d46a86d563c8474eb0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Glasswright.Framework::Glasswright.Framework.Picking.Hotspot
+--- !u!1 &1560412913839291115 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1624433760769446576, guid: 8bf8b0eb1bd4d7749954ead8e999b5ce, type: 3}
+  m_PrefabInstance: {fileID: 228723299583141979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &2025678504070362981 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2247350626994364222, guid: 8bf8b0eb1bd4d7749954ead8e999b5ce, type: 3}
+  m_PrefabInstance: {fileID: 228723299583141979}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2243994267337070586 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2020095624810184609, guid: 8bf8b0eb1bd4d7749954ead8e999b5ce, type: 3}
+  m_PrefabInstance: {fileID: 228723299583141979}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3375616103322456507 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3311287393371142624, guid: 8bf8b0eb1bd4d7749954ead8e999b5ce, type: 3}
   m_PrefabInstance: {fileID: 228723299583141979}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &265357936786450569
@@ -5820,6 +5865,74 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+--- !u!4 &1043342524729451784 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 4900146929448818464, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1476133023955553600 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6775143363144482664, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
+--- !u!4 &1711973440166623621 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6753223584828787629, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &2188464746846294820 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 6063145561382936844, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &3079023333311984873 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6971713770355246785, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4268724416062894652 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 8162754436225908756, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &5312219421451864311 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 270964466426559199, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6806933948576547917 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1444940284830529125, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
+--- !u!4 &7634945016038139160 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2562167612400064304, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &8071636319795402439 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4214900462735959279, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
+  m_PrefabInstance: {fileID: 5366711668158657064}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fd32316c36a03f148974aa1fc12d4eeb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.House::Glasswright.House.WindowPanelView
 --- !u!4 &8492995093011862863 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4586720361622660967, guid: 3746f5fa21ca85942a72600fda491059, type: 3}
