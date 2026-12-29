@@ -1774,6 +1774,7 @@ namespace Glasswright.App.House
             var view = MailDeskView;
             _captions.ShowScreenHint(_banner != null && _banner.Shown ? "" : MailHintText(desk.Hint));
             view.ShowPile(desk.PileSheets);
+            if (desk.Current is { } sealedBy && ColorUtility.TryParseHtmlString(MailDesk.SealColor(sealedBy), out var seal)) view.ShowSeal(seal);
             var plan = desk.Step == MailDeskStep.Open && CurrentHasPlan(desk);
             if (!plan) _planZoom = false;
             view.ShowCentre(desk.Step, desk.CurrentKeep, CurrentAttachment(desk) != LetterAttachment.None, plan, desk.CurrentObject);

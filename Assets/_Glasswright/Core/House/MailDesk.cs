@@ -24,6 +24,18 @@ namespace Glasswright.Core.House
         public static int PileSheets(int mailCount, bool letterOut) =>
             math.clamp(mailCount - (letterOut ? 1 : 0), 0, PileSize);
 
+        /// <summary>
+        /// A cor do lacre pelo remetente: Lucy terracota, Ellery azul, Irene lilás e os demais vermelho.
+        /// HTML: GWdX.selo (o pacote e o disco vêm no maço, sem lacre).
+        /// </summary>
+        public static string SealColor(MailItem item) => item?.OrderId switch
+        {
+            "E01" => "#b5653a",
+            "E02" => "#4f7a8a",
+            "E05" => "#7d5a7a",
+            _ => "#9a2a25",
+        };
+
         /// <summary>O objeto que leva o item ao centro. HTML: kindObj (pag, pres, disco → g; postal → S; resto → l).</summary>
         public static MailDeskObject ObjectFor(MailKind kind) => kind switch
         {

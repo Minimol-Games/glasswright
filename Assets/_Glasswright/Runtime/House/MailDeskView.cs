@@ -62,7 +62,53 @@ namespace Glasswright.House
         [Tooltip("Puxar o barbante (GWt 941a8af3).")]
         [SerializeField] private LocalizedString _pullVerb;
 
+        [Header("Carta fechada (HTML: a, n.spHome e o lacre d)")]
+        [Tooltip("A espátula, na posição de descanso do prefab.")]
+        [SerializeField] private Transform _spatula;
+
+        [Tooltip("Onde a espátula espera com a ponta na aba do envelope (HTML: n.next, (−0,19; 0,03; 0,04)).")]
+        [SerializeField] private Transform _spatulaAtFlap;
+
+        [Tooltip("O lacre, com a cor do remetente (HTML: GWdX.selo).")]
+        [SerializeField] private Renderer _seal;
+
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+
+        private MaterialPropertyBlock _sealBlock;
+        private Vector3 _spatulaHome;
+        private Quaternion _spatulaHomeTurn;
+
         public Hotspot Bundle => _bundle;
+
+        public Transform Spatula => _spatula;
+
+        /// <summary>A cor do lacre da carta fechada.</summary>
+        public Color SealColor { get; private set; }
+
+        private void Awake()
+        {
+            if (_spatula == null) return;
+            _spatulaHome = _spatula.position;
+            _spatulaHomeTurn = _spatula.rotation;
+        }
+
+        /// <summary>Pinta o lacre da carta fechada.</summary>
+        public void ShowSeal(Color color)
+        {
+            SealColor = color;
+            if (_seal == null) return;
+            _sealBlock ??= new MaterialPropertyBlock();
+            _sealBlock.SetColor(BaseColor, color);
+            _seal.SetPropertyBlock(_sealBlock);
+        }
+
+        // A espátula troca de lugar por corte (decisão 6).
+        private void PlaceSpatula(bool atFlap)
+        {
+            if (_spatula == null || _spatulaAtFlap == null) return;
+            _spatula.SetPositionAndRotation(atFlap ? _spatulaAtFlap.position : _spatulaHome,
+                atFlap ? _spatulaAtFlap.rotation : _spatulaHomeTurn);
+        }
 
         [Header("Postal (HTML: S, 0,24 × 0,15 m)")]
         [Tooltip("O postal da Ada no centro: a frente para cima; virado (180° em x) mostra o verso.")]
@@ -154,6 +200,7 @@ namespace Glasswright.House
                     _ => _readVerb,
                 });
             if (_letter != null) _letter.gameObject.SetActive(step == MailDeskStep.Ready);
+            PlaceSpatula(step == MailDeskStep.Ready);
             if (_paper != null) _paper.gameObject.SetActive(step == MailDeskStep.Open);
             if (_attachment != null) _attachment.SetActive(step == MailDeskStep.Open && attachment);
             if (_attachmentClick != null) _attachmentClick.SetActive(step == MailDeskStep.Open && attachment);

@@ -9319,6 +9319,10 @@ MonoBehaviour:
     m_Localized: "\xB7 BATH \xB7"
     m_Metadata:
       m_Items: []
+  - m_Id: 9582992426958848
+    m_Localized: CADERNO
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:
