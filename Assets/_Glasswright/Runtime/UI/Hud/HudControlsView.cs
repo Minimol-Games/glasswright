@@ -28,6 +28,11 @@ namespace Glasswright.UI.Hud
         /// <summary>O texto de cada pílula à vista, com os glifos na frente ("Enter Chacoalhar"), para os testes.</summary>
         internal IReadOnlyList<string> PillTexts => _texts;
 
+        /// <summary>As pílulas estão no canto da esquerda (para os testes).</summary>
+        internal bool OnTheLeft => _pills != null && _pills.ClassListContains(LeftClass);
+
+        private const string LeftClass = "gw-pills--left";
+
         /// <summary>O texto do botão de voltar ("Esc Loja"), ou null escondido.</summary>
         internal string BackText { get; private set; }
 
@@ -57,13 +62,17 @@ namespace Glasswright.UI.Hud
             ShowBack(null, false, null);
         }
 
-        /// <summary>Troca as pílulas. <paramref name="pad"/> escolhe os glifos do gamepad.</summary>
-        public void Show(IReadOnlyList<HudPill> pills, bool pad)
+        /// <summary>
+        /// Troca as pílulas. <paramref name="pad"/> escolhe os glifos do gamepad; <paramref name="left"/> as põe no canto da
+        /// esquerda, como nas telas 3D (HTML: #pills.left).
+        /// </summary>
+        public void Show(IReadOnlyList<HudPill> pills, bool pad, bool left = false)
         {
             _shown.Clear();
             _texts.Clear();
             if (_pills == null) return;
             _pills.Clear();
+            _pills.EnableInClassList(LeftClass, left);
             foreach (var p in pills)
             {
                 var pill = new VisualElement();

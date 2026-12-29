@@ -655,7 +655,7 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
-  _labelPlacement: 2
+  _labelPlacement: 0
   _labelShift: {x: 0, y: 0}
   references:
     version: 2

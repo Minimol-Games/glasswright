@@ -2351,6 +2351,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -2448,6 +2451,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -3610,6 +3616,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -4132,6 +4141,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 1474207105899506550}
   references:
     version: 2
     RefIds: []
@@ -5935,6 +5947,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -6603,6 +6618,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -8359,6 +8377,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -9656,6 +9677,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -9929,6 +9953,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -10957,6 +10984,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -11140,6 +11170,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -12382,6 +12415,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -12475,6 +12511,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -12928,6 +12967,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -13111,6 +13153,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -14534,6 +14579,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []
@@ -15359,6 +15407,9 @@ MonoBehaviour:
   _kind: 0
   _focusMarker: {fileID: 0}
   _anchor: {fileID: 0}
+  _labelPlacement: 0
+  _labelShift: {x: 0, y: 0}
+  _shape: {fileID: 0}
   references:
     version: 2
     RefIds: []

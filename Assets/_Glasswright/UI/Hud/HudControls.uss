@@ -6,6 +6,12 @@
     flex-direction: row;
 }
 
+/* Nas telas 3D, no canto da esquerda (HTML: #pills.left). */
+.gw-pills--left {
+    right: auto;
+    left: 150px;
+}
+
 .gw-pill,
 .gw-back {
     flex-direction: row;

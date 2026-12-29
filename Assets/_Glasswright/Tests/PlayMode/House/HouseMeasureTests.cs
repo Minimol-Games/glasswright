@@ -374,6 +374,10 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("±0,5% · MEDIDA JUSTA", card.SealText, "632108e0");
             Assert.AreEqual("", card.SumText, "sem arco não há soma");
             StringAssert.EndsWith("Guardar a ficha · vai para o caderno e para a oficina", card.FooterText);
+            yield return null;
+            Assert.IsNull(_boot.Captions.CurrentLabel, "HTML: G0(), sem etiqueta");
+            CollectionAssert.Contains(_boot.Controls.PillTexts, "Enter Guardar a ficha");
+            Assert.IsTrue(_boot.Controls.OnTheLeft, "HTML: #pills.left");
             _boot.MeasureView.KeepSpot.Activate();
             yield return null;
             yield return null;

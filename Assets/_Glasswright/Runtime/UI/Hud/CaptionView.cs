@@ -40,6 +40,9 @@ namespace Glasswright.UI.Hud
         private Label _text;
         private Label _hint;
         private VisualElement _verb;
+        private VisualElement _frame;
+        private bool _framing;
+        private bool _covered;
         private Label _verbDoor;
         private Label _verbText;
         private Label _verbKey;
@@ -67,7 +70,7 @@ namespace Glasswright.UI.Hud
         {
             get
             {
-                if (_verb == null || _verb.style.display == DisplayStyle.None) return null;
+                if (_verb == null || _covered || _verb.style.display == DisplayStyle.None) return null;
                 var parts = new List<string>();
                 foreach (var child in _verb.Children())
                     if (child is Label l && l.style.display != DisplayStyle.None) parts.Add(l.text);
@@ -77,6 +80,22 @@ namespace Glasswright.UI.Hud
 
         /// <summary>O ponto da etiqueta na tela, em frações da largura e da altura a partir do alto (para os testes).</summary>
         internal Vector2 LabelPoint { get; private set; }
+
+        /// <summary>A moldura do foco, em % da tela a partir do alto, ou null escondida (para os testes).</summary>
+        internal Rect? Frame { get; private set; }
+
+        /// <summary>
+        /// Liga a moldura em volta do alvo em foco: só nas telas 3D; nos cômodos basta o contorno. HTML: GWfocoForma.
+        /// </summary>
+        public void SetFraming(bool on) => _framing = on;
+
+        /// <summary>Esconde a etiqueta e a moldura enquanto um cartão espera a resposta (HTML: body.gwNextOpen).</summary>
+        public void SetCovered(bool on)
+        {
+            if (_covered == on || _verb == null) return;
+            _covered = on;
+            _verb.style.visibility = on ? Visibility.Hidden : Visibility.Visible;
+        }
 
         /// <summary>O rótulo do foco está apagado (para os testes).</summary>
         internal bool VerbDimmed => _verb != null && _verb.ClassListContains(DimClass);
@@ -144,6 +163,10 @@ namespace Glasswright.UI.Hud
             _text = root.Q<Label>("caption-text");
             _hint = root.Q<Label>("caption-hint");
             _verb = root.Q("verb");
+            _covered = false;
+            _frame = root.Q("focus-frame");
+            if (_frame != null) _frame.generateVisualContent += FocusFrameDrawing.Draw;
+            HideFrame();
             _verbDoor = root.Q<Label>("verb-door");
             _verbText = root.Q<Label>("verb-text");
             _verbKey = root.Q<Label>("verb-key");
@@ -265,9 +288,46 @@ namespace Glasswright.UI.Hud
 
         private void LateUpdate()
         {
-            if (_verb == null || _focused == null || _verb.style.display == DisplayStyle.None) return;
+            if (_verb == null) return;
+            if (_focused == null || _covered || _verb.style.display == DisplayStyle.None)
+            {
+                HideFrame();
+                return;
+            }
             SyncKey();
             PlaceLabel();
+            PlaceFrame();
+        }
+
+        // HTML: S_ (GWbox) → GWfocoForma; o mapa (noFrame) e a carta (hero) ficam sem ela.
+        private void PlaceFrame()
+        {
+            var camera = _input != null ? _input.Camera : null;
+            if (!_framing || camera == null || _focused.LabelPlacement != LabelPlacement.AboveTheObject
+                || !_focused.TryGetVisibleBounds(out var bounds))
+            {
+                HideFrame();
+                return;
+            }
+            var box = ScreenBox(camera, bounds);
+            if (!FocusFrame.TryPlace(Rect.MinMaxRect(box.xMin * 100, box.yMin * 100, box.xMax * 100, box.yMax * 100), out var frame))
+            {
+                HideFrame();
+                return;
+            }
+            if (Frame == frame) return;
+            Frame = frame;
+            _frame.style.display = DisplayStyle.Flex;
+            _frame.style.left = Length.Percent(frame.xMin);
+            _frame.style.top = Length.Percent(frame.yMin);
+            _frame.style.width = Length.Percent(frame.width);
+            _frame.style.height = Length.Percent(frame.height);
+        }
+
+        private void HideFrame()
+        {
+            Frame = null;
+            if (_frame != null) _frame.style.display = DisplayStyle.None;
         }
 
         // HTML: Z_, com o #label do hub (o topo da caixa medida no foco, entre 9% e 96%) e o das telas (S_, entre 15% e 94%).
@@ -304,7 +364,14 @@ namespace Glasswright.UI.Hud
                 return new Vector2(top.x, Mathf.Clamp(1 - top.y, .09f, .96f));
             }
             if (!_focused.TryGetVisibleBounds(out var b)) return foot;
-            float left = float.MaxValue, right = float.MinValue, high = float.MinValue;
+            var box = ScreenBox(camera, b);
+            return new Vector2(box.center.x, Mathf.Clamp(box.yMin, .15f, .94f));
+        }
+
+        // A caixa na tela dos oito cantos, em frações a partir do alto.
+        private static Rect ScreenBox(Camera camera, Bounds b)
+        {
+            float left = float.MaxValue, right = float.MinValue, high = float.MinValue, low = float.MaxValue;
             for (var i = 0; i < 8; i++)
             {
                 var p = camera.WorldToViewportPoint(new Vector3((i & 1) != 0 ? b.max.x : b.min.x,
@@ -312,8 +379,9 @@ namespace Glasswright.UI.Hud
                 left = Mathf.Min(left, p.x);
                 right = Mathf.Max(right, p.x);
                 high = Mathf.Max(high, p.y);
+                low = Mathf.Min(low, p.y);
             }
-            return new Vector2((left + right) / 2, Mathf.Clamp(1 - high, .15f, .94f));
+            return Rect.MinMaxRect(left, 1 - high, right, 1 - low);
         }
 
         // O verbo da estação em foco mudou com o estado (HTML: GWverboCasa, lido a cada quadro).
@@ -331,7 +399,8 @@ namespace Glasswright.UI.Hud
         {
             if (_stationLabel) return;
             _verbText.text = value;
-            _verb.style.display = string.IsNullOrEmpty(value) ? DisplayStyle.None : DisplayStyle.Flex;
+            var hidden = string.IsNullOrEmpty(value) || _focused != null && _focused.LabelPlacement == LabelPlacement.CornerPill;
+            _verb.style.display = hidden ? DisplayStyle.None : DisplayStyle.Flex;
         }
     }
 }

@@ -11,5 +11,8 @@ namespace Glasswright.Framework.Picking
 
         /// <summary>Fixa no meio do rodapé (HTML: lblX 50, lblY 99), para não cobrir a carta.</summary>
         ScreenFoot,
+
+        /// <summary>Sem etiqueta: a tecla e o verbo vão para a pílula do canto (HTML: o alvo vazio, G0()).</summary>
+        CornerPill,
     }
 }

@@ -37,7 +37,8 @@ namespace Glasswright.UI.Hud
         /// <summary>O clique na pílula da Pausa (HTML: #gwPauseBtn → NV.pause(!0)).</summary>
         public event Action PauseClicked;
 
-        internal bool Shown => _root != null && !_root.ClassListContains(EarlyClass);
+        internal bool Shown => PauseShown && !_root.ClassListContains(EarlyClass);
+        internal bool PauseShown => _root != null && _root.style.display != DisplayStyle.None;
         internal string CountText => _count?.text;
         internal string UnitText => _unit?.text;
         internal string DateText => _dateText?.text;
@@ -76,6 +77,13 @@ namespace Glasswright.UI.Hud
         {
             var root = _document != null ? _document.rootVisualElement : null;
             if (root != null) root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+        }
+
+        /// <summary>O canto só existe nos cômodos (HTML: #gwHud some com a cena "S").</summary>
+        public void SetInRoom(bool on)
+        {
+            if (_root == null) OnEnable();
+            if (_root != null) _root.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
         }
 
         /// <summary>O texto da pílula da Pausa.</summary>

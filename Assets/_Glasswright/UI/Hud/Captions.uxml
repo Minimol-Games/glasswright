@@ -7,6 +7,7 @@
     <ui:VisualElement name="hud" class="gw-hud" picking-mode="Ignore">
         <ui:Label name="screen-hint" class="gw-screen-hint" picking-mode="Ignore" />
         <ui:Label name="seal" class="gw-seal" picking-mode="Ignore" />
+        <ui:VisualElement name="focus-frame" class="gw-focus-frame" picking-mode="Ignore" />
         <ui:VisualElement name="verb" class="gw-verb" picking-mode="Ignore">
             <ui:Label name="verb-door" class="gw-verb__door" picking-mode="Ignore" />
             <ui:Label name="verb-text" class="gw-verb__text" picking-mode="Ignore" />
