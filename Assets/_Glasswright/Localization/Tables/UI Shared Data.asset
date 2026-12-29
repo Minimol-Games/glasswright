@@ -9287,6 +9287,10 @@ MonoBehaviour:
     m_Key: gallery.folder.label.place
     m_Metadata:
       m_Items: []
+  - m_Id: 9582992426958848
+    m_Key: mail.notebook
+    m_Metadata:
+      m_Items: []
   m_Metadata:
     m_Items: []
   m_KeyGenerator:

@@ -27,6 +27,16 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(expected, MailDesk.PileSheets(mail, letterOut));
         }
 
+        [TestCase("E01", "#b5653a")]
+        [TestCase("E02", "#4f7a8a")]
+        [TestCase("E05", "#7d5a7a")]
+        [TestCase("E03", "#9a2a25")]
+        [TestCase(null, "#9a2a25")]
+        public void SealColor_FollowsTheSender(string order, string expected)
+        {
+            Assert.AreEqual(expected, MailDesk.SealColor(new MailItem { Kind = MailKind.Order, OrderId = order }));
+        }
+
         private static HtmlContent C => HtmlContent.Instance;
 
         private static GameState Game()

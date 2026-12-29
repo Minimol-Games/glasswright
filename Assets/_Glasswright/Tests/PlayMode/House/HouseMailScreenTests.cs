@@ -123,9 +123,13 @@ namespace Glasswright.PlayMode.Tests.House
             var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
             Assert.AreEqual(1, desk.VisibleSheets, "a carta espera na pilha");
             Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            var home = desk.Spatula.position;
+            Assert.AreEqual("CADERNO", desk.GetComponentInChildren<SignPaperView>().Shown, "a etiqueta do caderno");
 
             yield return new WaitForSeconds(HouseBootstrap.MailEnterDelay + 0.1f);
             Assert.AreEqual(MailDeskStep.Ready, _boot.MailSession.Step, "a carta vem ao centro (HTML: n.next)");
+            Assert.AreEqual(-0.19f, desk.transform.InverseTransformPoint(desk.Spatula.position).x, 1e-3f, "a espátula espera na aba");
+            Assert.AreEqual("9A2A25", ColorUtility.ToHtmlStringRGB(desk.SealColor), "o lacre vermelho da Ada (HTML: GWdX.selo)");
             Assert.IsTrue(desk.Letter.gameObject.activeInHierarchy);
             Assert.AreEqual(0, desk.VisibleSheets, "a do centro sai da pilha");
 
@@ -133,6 +137,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual(MailDeskStep.Open, _boot.MailSession.Step);
             Assert.IsTrue(desk.Paper.gameObject.activeInHierarchy, "a carta aberta na mesa");
             Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            Assert.AreEqual(home, desk.Spatula.position, "aberta a carta, a espátula volta ao descanso");
             var cam = Camera.main;
             Assert.AreEqual(0.324f, cam.orthographicSize, 1e-3f, "de perto para ler (HTML: zoomRead carta, zoom 1,62)");
             yield return null;
@@ -433,6 +438,7 @@ namespace Glasswright.PlayMode.Tests.House
             var desk = _boot.House.CurrentScreen.GetComponent<MailDeskView>();
             Assert.IsTrue(desk.Bundle.gameObject.activeSelf, "o maço no lugar da carta");
             Assert.IsFalse(desk.Letter.gameObject.activeSelf);
+            Assert.IsTrue(desk.Bundle.transform.Find("Hand").gameObject.activeInHierarchy, "a mão na ponta do barbante (HTML: n.hand)");
             Assert.AreEqual("Puxe a ponta do barbante", _boot.Captions.CurrentScreenHint);
 
             // HTML: rt "Puxar o barbante" → Oe.banner(d86c77d8, recibo + total, "Guardar na lata").

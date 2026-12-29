@@ -193,3 +193,22 @@
     bottom: 9px;
     font-size: 22px;
 }
+
+/* A etiqueta do caderno na mesa do correio: 340 × 100, papel claro, sem moldura, letra de 44 px. */
+.gw-placa--caderno {
+    width: 340px;
+    height: 100px;
+    background-color: rgb(239, 233, 220);
+}
+
+.gw-placa--caderno .gw-placa-moldura {
+    display: none;
+}
+
+.gw-placa--caderno .gw-placa-texto {
+    top: 10px;
+    bottom: 10px;
+    color: rgb(60, 56, 51);
+    font-size: 50px;
+    -unity-text-auto-size: best-fit 28px 50px;
+}
