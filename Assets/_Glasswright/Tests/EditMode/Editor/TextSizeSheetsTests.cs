@@ -19,8 +19,8 @@ namespace Glasswright.Editor.Tests
         public void Build_HouseCaption_GrowsLetterAndBox()
         {
             var sheet = TextSizeSheets.Build(150);
-            StringAssert.Contains(".gw-texto .gw-caption__text {\n    font-size: 45px;", sheet);
-            StringAssert.Contains(".gw-texto .gw-caption {\n    width: 1350px;", sheet);
+            StringAssert.Contains(".gw-texto .gw-caption__text {\n    font-size: 30px;", sheet);
+            StringAssert.Contains(".gw-texto .gw-caption {\n    max-width: 1080px;", sheet);
         }
 
         [Test]

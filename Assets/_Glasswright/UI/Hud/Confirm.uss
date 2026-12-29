@@ -50,8 +50,7 @@
     background-color: rgb(226, 209, 168);
     color: var(--gw-tinta);
     font-size: 18px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    -unity-font-style: bold;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-conf__botao--foco {

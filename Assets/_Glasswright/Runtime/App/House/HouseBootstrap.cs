@@ -1852,6 +1852,8 @@ namespace Glasswright.App.House
             _captions.SetCovered(covered);
             _captions.SetFraming(Navigation.Screen != null);
             var zoomed = _house.Zoomed;
+            _captions.SetOverPaper(zoomed != null ? ZoomStation(zoomed) is BoardStation or PhotoStation
+                : Navigation.Screen is ScreenIds.Map or ScreenIds.Memories);
             var photo = zoomed != null ? zoomed.GetComponent<PhotoView>() : null;
             var accept = zoomed != null && ZoomStation(zoomed) == BoardStation && ZoomCaptions.BoardAcceptable(State, _content) != null;
             var cargo = zoomed != null && ZoomStation(zoomed) == CartStation && DayCard.CartInTheYard(State);

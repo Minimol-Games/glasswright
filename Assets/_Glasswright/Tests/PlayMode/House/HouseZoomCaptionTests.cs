@@ -115,6 +115,9 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("<i>“Summer of 1889: Ada, her master, an older apprentice, and you, nine years old, clinging"
                 + " to the blue glass.”</i><br><size=83%>Behind you, the shop window, the same as today.</size>",
                 _boot.Reading.Active.Body.GetLocalizedString());
+            yield return null;
+            yield return null;
+            Assert.AreEqual(20, _boot.Captions.CaptionBottom, 1, "HTML: body.gwPaper #caption, bottom 1.2em");
 
             station.Activate();
             Assert.IsTrue(photo.Flipped);
@@ -219,6 +222,9 @@ namespace Glasswright.PlayMode.Tests.House
             mare.Activate();
             Assert.AreEqual("“The last delivery arrived in one piece. She and I took it slow.” <i>— Mr Tobin</i>",
                 _boot.Reading.Active.Body.GetLocalizedString(), "F[(2 + 1) % 4]");
+            yield return null;
+            yield return null;
+            Assert.AreEqual(110, _boot.Captions.CaptionBottom, 1, "HTML: #caption, bottom 6.5em de 17px");
             _boot.Unzoom();
         }
     

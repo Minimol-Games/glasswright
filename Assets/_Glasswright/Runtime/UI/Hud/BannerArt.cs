@@ -15,9 +15,7 @@ namespace Glasswright.UI.Hud
         // HTML: .coin, aro #8A6420, anel de papel e miolo #B88A3A.
         private static readonly Color CoinRim = new Color32(0x8A, 0x64, 0x20, 255);
 
-        // HTML: #banner.side, borda #C9B386, raio .6em, sombra 0 2px 0 #B9A274 e 0 10px 24px rgba(20, 12, 6, .45).
-        private const float CardRadius = 11.5f;
-        private static readonly Color CardEdge = new Color32(0xC9, 0xB3, 0x86, 255), CardSide = new Color32(0xB9, 0xA2, 0x74, 255);
+        private const float CardRadius = 11.5f; // HTML: #banner.side, raio .6em
 
         // HTML: .gw10recibo, linear-gradient(#FBF4E2, #EEDFBE), sombra 0 2px 7px rgba(0, 0, 0, .45).
         private static readonly Color NoteTop = new Color32(0xFB, 0xF4, 0xE2, 255), NoteBottom = new Color32(0xEE, 0xDF, 0xBE, 255);
@@ -32,20 +30,7 @@ namespace Glasswright.UI.Hud
             Fade(ctx, new Rect(0, size.y - 1, size.x, 1), Rule);
         }
 
-        internal static void DrawCard(MeshGenerationContext ctx)
-        {
-            var size = ctx.visualElement.layout.size;
-            if (!(size.x > 0) || !(size.y > 0)) return;
-            var brush = new CanvasBrush(ctx);
-            SoftShadow.Draw(ctx, new Rect(0, 10, size.x, size.y),
-                new Color(20 / 255f, 12 / 255f, 6 / 255f, SoftShadow.DarkAlpha(.45f)), 24);
-            brush.Rect(0, 2, size.x, size.y, CardRadius);
-            brush.Fill(CardSide);
-            brush.Rect(0, 0, size.x, size.y, CardRadius);
-            brush.Fill(CardEdge);
-            brush.Rect(1, 1, size.x - 2, size.y - 2, CardRadius - 1);
-            brush.Fill(Paper);
-        }
+        internal static void DrawCard(MeshGenerationContext ctx) => PaperCard.Draw(ctx, CardRadius);
 
         internal static void DrawNote(MeshGenerationContext ctx)
         {

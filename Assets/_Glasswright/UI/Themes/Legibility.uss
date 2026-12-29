@@ -149,8 +149,8 @@
 }
 
 .gw-amplo .gw-caption__text {
-    letter-spacing: 0.9px;
-    word-spacing: 2.4px;
+    letter-spacing: 0.6px;
+    word-spacing: 1.6px;
 }
 
 .gw-amplo .gw-balloon__text {

@@ -80,7 +80,11 @@
 }
 
 .gw-texto .gw-hud {
-    padding-bottom: 84px;
+    padding-bottom: 192.5px;
+}
+
+.gw-texto .gw-hud--papel {
+    padding-bottom: 35px;
 }
 
 .gw-texto .gw-screen-hint {
@@ -117,18 +121,17 @@
 }
 
 .gw-texto .gw-caption {
-    width: 1575px;
-    padding: 35px 49px;
-    border-radius: 10.5px;
+    max-width: 1260px;
+    padding: 21px 38.5px;
 }
 
 .gw-texto .gw-caption__text {
-    font-size: 52.5px;
+    font-size: 35px;
 }
 
 .gw-texto .gw-caption__hint {
     font-size: 26.3px;
-    margin-top: 14px;
+    margin: 14px 0 0 0;
     border-radius: 24.5px;
     padding: 7px 24.5px;
 }
