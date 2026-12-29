@@ -48,7 +48,7 @@ Câmera `(0,55; 3,1; 6,9)`, fov 50. 15 estações, 7 luzes (spot com cookie, hem
 | `vitr` | Vitrine da loja | 0,74×1,34×0,08 @ (-0,75; 2,85; -4,36) | procedural | Vitral aceso |
 | `gato` | Gato | 0,81×0,29×0,75 @ (-0,55; 0,14; -2,43) | procedural | Não há gato no Kenney; muda de lugar por hora |
 | (cenário) | Balcão | 6,4×0,9×1,7 @ (0; 0,45; 1,85) | Furniture `kitchenCabinet` 7×2 | *(montado)* Madeira escura do HTML no material. Gavetas viradas para a câmera; tampo do HTML (6,5×0,08×1,9) em primitiva |
-| (cenário) | Lâmpada de querosene | — | Furniture `lampRoundTable` | Vidro emissivo controlado pela hora |
+| (cenário) | Lâmpada de querosene | — | procedural | *(montado)* A lamparina do HTML (`Prop_OilLamp`); o `lampRoundTable` é um abajur elétrico. Vidro claro pela hora |
 | (cenário) | Presentes dos clientes | — | procedural / Furniture `pottedPlant`, `books` | Pão, livro, concha, coroa, desenho, postal |
 
 ---
