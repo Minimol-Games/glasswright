@@ -1,6 +1,8 @@
 using System.Collections;
+using System.Linq;
 using Glasswright.App.House;
 using Glasswright.Core.House;
+using Glasswright.House;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -98,6 +100,93 @@ namespace Glasswright.PlayMode.Tests.House
             var table = In("Scenery/Prop_GramophoneTable");
             var gramophone = In("Stations/Station_Gramophone/Model");
             Assert.AreEqual(gramophone.min.y, table.max.y, 0.03f, "o gramofone apoia na mesa");
+        }
+
+        [UnityTest]
+        public IEnumerator Gramophone_HasTheHorn_FacingTheCounter()
+        {
+            yield return LoadScene();
+            var horn = _room.Find("Stations/Station_Gramophone/Model/Gramophone/Horn");
+            Assert.IsNotNull(horn, "a corneta");
+            var mesh = horn.GetComponent<MeshFilter>().sharedMesh;
+            Assert.IsNotNull(mesh);
+            // HTML: a boca a 0,558 do pescoço, na escala 1,75, com o gramofone virado 0,95 rad.
+            var mouth = horn.TransformPoint(0, 0.558f, 0) - _room.position;
+            Assert.Less(Vector3.Distance(new Vector3(-3.70f, 2.126f, -0.376f), mouth), 0.01f, mouth.ToString("F3"));
+            var top = mesh.vertices.Max(v => horn.TransformPoint(v).y) - _room.position.y;
+            Assert.AreEqual(2.55f, top, 0.02f, "a borda da boca");
+        }
+
+        [UnityTest]
+        public IEnumerator Gramophone_TurnsWhileItPlays_WithTheColourOfTheRecord()
+        {
+            yield return LoadScene();
+            var view = _room.GetComponentInChildren<ShopGramophoneView>(true);
+            yield return null;
+            ColorUtility.TryParseHtmlString("#e9e4d9", out var house);
+            AreClose((Vector4)house.linear, Light(view.Label), "Manhã na Oficina");
+            var before = view.Platter.localRotation;
+            yield return new WaitForSeconds(0.1f);
+            Assert.Greater(Quaternion.Angle(before, view.Platter.localRotation), 1, "tocando");
+
+            _boot.State.RecordPlaying = false;
+            _boot.State.RecordOnPlatter = "padaria";
+            yield return null;
+            yield return null;
+            ColorUtility.TryParseHtmlString("#e7b24c", out var bakery);
+            AreClose((Vector4)bakery.linear, Light(view.Label), "Valsa das Sete");
+            before = view.Platter.localRotation;
+            yield return new WaitForSeconds(0.1f);
+            Assert.AreEqual(0, Quaternion.Angle(before, view.Platter.localRotation), 0.01f, "parado");
+        }
+
+        [UnityTest]
+        public IEnumerator OilLamp_StandsOnTheCounter_AndLightsAtNight()
+        {
+            yield return LoadScene();
+            Assert.IsNull(_room.Find("Scenery/Prop_LampRoundTable"), "o abajur não é de 1907");
+            var lamp = _room.Find("Scenery/Prop_OilLamp");
+            Assert.IsNotNull(lamp);
+            Assert.Less(Vector3.Distance(new Vector3(-2.75f, 0.98f, -1.45f), lamp.position - _room.position), 1e-3f);
+            var low = float.MaxValue;
+            var high = float.MinValue;
+            foreach (var f in lamp.GetComponentsInChildren<MeshFilter>())
+                foreach (var v in f.sharedMesh.vertices)
+                {
+                    var y = f.transform.TransformPoint(v).y - lamp.position.y;
+                    low = Mathf.Min(low, y);
+                    high = Mathf.Max(high, y);
+                }
+            Assert.AreEqual(0, low, 2e-3f, "apoia no balcão");
+            Assert.AreEqual(0.618f, high, 2e-3f, "HTML: a alça, 0,5 + 0,11 + 0,008");
+            var glass = Part("Scenery/Prop_OilLamp/Glass");
+            AreClose(new Vector3(0.55f, 0.53f, 0.5f), Light(glass), "apagada");
+            _boot.House.SetHour(HouseHour.Night);
+            yield return null;
+            AreClose(new Vector3(1.474f, 1.118f, 0.668f), Light(glass), "HTML: lamp 4,2");
+        }
+
+        [UnityTest]
+        public IEnumerator WorkshopNook_FillsTheDoorway_WithTheWindowOfTheHour()
+        {
+            yield return LoadScene();
+            const string Nook = "Scenery/Prop_WorkshopNook/";
+            var window = Part(Nook + "Window");
+            Assert.Less(Vector3.Distance(new Vector3(-5.75f, 2.3f, 7.19f), window.bounds.center - _room.position), 1e-3f);
+            AreClose(new Vector3(1.05f, 1.07f, 1.1f), Light(window), "HTML: alc 5");
+            _boot.House.SetHour(HouseHour.Night);
+            yield return null;
+            AreClose(new Vector3(0.302f, 0.322f, 0.396f), Light(window), "HTML: alc 0,6");
+
+            // Do balcão, tudo o que se vê pelo vão (z 2,1 a 3,9; 2,45 m) bate no canto da oficina.
+            var walls = new[] { "Wall_Back", "Wall_Left", "Ceiling", "Floor" }.Select(n => Part(Nook + n).bounds).ToArray();
+            var eye = _boot.House.Current.transform.position + new Vector3(0.1f, 2, -6.5f);
+            foreach (var z in new[] { 2.2f, 3f, 3.8f })
+                foreach (var y in new[] { 0.3f, 1.2f, 2.4f })
+                {
+                    var ray = new Ray(eye, _room.position + new Vector3(-4, y, z) - eye);
+                    Assert.IsTrue(walls.Any(b => b.IntersectRay(ray)), $"buraco em z {z}, y {y}");
+                }
         }
 
         [UnityTest]

@@ -48,7 +48,12 @@ namespace Glasswright.House
                 _sun.intensity = h.SunIntensity;
             }
             for (var i = 0; i < _lights.Length && i < h.Intensities.Length; i++)
-                if (_lights[i] != null) _lights[i].intensity = h.Intensities[i];
+            {
+                if (_lights[i] == null) continue;
+                _lights[i].intensity = h.Intensities[i];
+                // Luz a zero sai da conta (e da sombra) da câmera.
+                _lights[i].enabled = h.Intensities[i] > 0;
+            }
         }
 
         /// <summary>A cor atrás de tudo na hora aplicada (HTML: scene.background, We.bg no pátio).</summary>
