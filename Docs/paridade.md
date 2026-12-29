@@ -10,7 +10,7 @@ O estado de cada ID do [plano](PORTE-UNITY-PLANO.md#1-inventário-de-features), 
 | **Falta** | Uma parte que o HTML tem ainda não está no jogo; a linha diz qual |
 | **Fora** | Sem fase no porte, por decisão |
 
-O estado vem do código, dos testes e dos desvios. A comparação lado a lado com as imagens da galeria de referência (`Ref/galeria`) **está em curso** (já feita no mapa, na loja, na oficina, no pátio, nas casas dos clientes, na instalação, no correio, no cartão do dia, na mesa de corte e nas faixas de aviso), e não houve partida com gamepad físico nem no Steam Deck: "igual" e "afinada" não garantem isso.
+O estado vem do código, dos testes e dos desvios. A comparação lado a lado com as imagens da galeria de referência (`Ref/galeria`) **está em curso** (já feita no mapa, na loja, na oficina, no pátio, nas casas dos clientes, na instalação, no correio, no cartão do dia, na mesa de corte, nas faixas de aviso e na legenda), e não houve partida com gamepad físico nem no Steam Deck: "igual" e "afinada" não garantem isso.
 
 ## A · Fundação
 

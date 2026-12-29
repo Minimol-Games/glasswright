@@ -248,7 +248,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             StringAssert.StartsWith("DMSans", hand.resolvedStyle.unityFont.name);
             Assert.AreEqual(26, hand.resolvedStyle.fontSize, 0.01, "HTML: zoom 1 em vez de 1,18");
-            Assert.AreEqual(0.9f, caption.resolvedStyle.letterSpacing, 0.01, "HTML: .03em");
+            Assert.AreEqual(0.6f, caption.resolvedStyle.letterSpacing, 0.01, "HTML: .03em");
             Assert.AreEqual(new Color32(0x24, 0x18, 0x0E, 0xFF), (Color32)box.resolvedStyle.borderTopColor);
             Assert.AreEqual(new Color32(0xF4, 0xE7, 0xCB, 0xFF), (Color32)box.resolvedStyle.backgroundColor);
         }

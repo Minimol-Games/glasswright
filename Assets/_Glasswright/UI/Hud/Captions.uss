@@ -3,7 +3,12 @@
     flex-grow: 1;
     justify-content: flex-end;
     align-items: center;
-    padding-bottom: 48px;
+    padding-bottom: 110px;
+}
+
+/* HTML: body.gwPaper #caption, bottom 1.2em: no mapa, na parede de memórias, no quadro e na foto de perto. */
+.gw-hud--papel {
+    padding-bottom: 20px;
 }
 
 /* A dica no alto da tela (HTML: #hint, top 1,5em, pílula #2B1C11 a 92%, DM Sans 600 a clamp(15px,1,25vw,18px),
@@ -11,8 +16,7 @@
 .gw-screen-hint {
     position: absolute;
     top: 24px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    -unity-font-style: bold;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
     font-size: 18px;
     color: var(--gw-papel-claro);
     background-color: rgba(43, 28, 17, 0.92);
@@ -55,8 +59,7 @@
     margin-top: -12px;
     flex-direction: row;
     align-items: center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    -unity-font-style: bold;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
     font-size: 18px;
     color: var(--gw-papel-claro);
     background-color: rgba(43, 28, 17, 0.92);
@@ -94,35 +97,32 @@
     display: none;
 }
 
+/* HTML: #caption, o papel com fio #C9B386, raio 4px e sombra (PaperCard, no código), padding .7em 1.3em, no máximo
+   720px, a 6,5em de 17px do pé da tela. */
 .gw-caption {
-    width: 900px;
-    max-width: 90%;
-    padding: 20px 28px;
-    background-color: var(--gw-papel);
-    border-color: var(--gw-papel-sombra);
-    border-width: 1px;
-    border-radius: 6px;
+    max-width: 720px;
+    padding: 12px 22px;
+    align-items: center;
 }
 
-.gw-caption--modal {
-    background-color: var(--gw-papel-claro);
-}
-
+/* HTML: 17px/1.4 Georgia, centrado; a Cormorant é menor. */
 .gw-caption__text {
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-latin.ttf");
-    font-size: 30px;
+    margin: 0;
+    padding: 0;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
+    font-size: 20px;
     color: var(--gw-tinta);
     white-space: normal;
+    -unity-text-align: middle-center;
 }
 
+/* HTML: #caption .gwDica, 600 15px/1.2, padding .28em .95em, .55em abaixo do texto, no meio. */
 .gw-caption__hint {
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    -unity-font-style: bold;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
     font-size: 15px;
-    align-self: flex-end;
-    margin-top: 8px;
+    margin: 8px 0 0 0;
     color: var(--gw-papel-claro);
-    background-color: rgba(43, 28, 17, 0.92);
+    background-color: rgb(59, 44, 32); /* HTML: rgba(43, 28, 17, .92) já sobre o papel */
     border-color: rgba(226, 184, 102, 0.45);
     border-width: 1px;
     border-radius: 14px;

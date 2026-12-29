@@ -123,13 +123,12 @@
 }
 
 .gw-balloon__hint {
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    -unity-font-style: bold;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
     font-size: 15px;
     align-self: flex-end;
     margin: 8px 0 0 0;
     color: var(--gw-papel-claro);
-    background-color: rgba(43, 28, 17, 0.92);
+    background-color: rgb(59, 44, 32); /* HTML: rgba(43, 28, 17, .92) já sobre o papel */
     border-color: rgba(226, 184, 102, 0.45);
     border-width: 1px;
     border-radius: 14px;

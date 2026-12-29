@@ -4,6 +4,7 @@ using Glasswright.Core.Options;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.Framework.Reading;
+using Glasswright.UI.Paper;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -43,6 +44,7 @@ namespace Glasswright.UI.Hud
         private VisualElement _frame;
         private bool _framing;
         private bool _covered;
+        private VisualElement _hud;
         private Label _verbDoor;
         private Label _verbText;
         private Label _verbKey;
@@ -95,6 +97,20 @@ namespace Glasswright.UI.Hud
             if (_covered == on || _verb == null) return;
             _covered = on;
             _verb.style.visibility = on ? Visibility.Hidden : Visibility.Visible;
+        }
+
+        /// <summary>Desce a legenda para o pé da tela, sobre os papéis de perto (HTML: body.gwPaper).</summary>
+        public void SetOverPaper(bool on) => _hud?.EnableInClassList(PaperClass, on);
+
+        /// <summary>Do pé da legenda ao pé da tela (para os testes).</summary>
+        internal float CaptionBottom => _hud.layout.height - _box.layout.yMax;
+
+        private const string PaperClass = "gw-hud--papel";
+
+        // Com o fundo opaco das opções, o USS pinta a caixa e o papel não entra.
+        private void DrawPaper(MeshGenerationContext ctx)
+        {
+            if (!(_box.resolvedStyle.backgroundColor.a > 0)) PaperCard.Draw(ctx, 4);
         }
 
         /// <summary>O rótulo do foco está apagado (para os testes).</summary>
@@ -160,6 +176,8 @@ namespace Glasswright.UI.Hud
         {
             var root = _document.rootVisualElement;
             _box = root.Q("caption");
+            if (_box != null) _box.generateVisualContent += DrawPaper;
+            _hud = root.Q("hud");
             _text = root.Q<Label>("caption-text");
             _hint = root.Q<Label>("caption-hint");
             _verb = root.Q("verb");
@@ -188,6 +206,7 @@ namespace Glasswright.UI.Hud
 
         private void OnDisable()
         {
+            if (_box != null) _box.generateVisualContent -= DrawPaper;
             SetBody(null);
             SetVerb(null);
             if (_input != null) _input.FocusChanged -= OnFocusChanged;
@@ -221,7 +240,6 @@ namespace Glasswright.UI.Hud
             SetBody(text?.Body);
             if (text == null) _text.text = "";
             _box.style.display = text == null ? DisplayStyle.None : DisplayStyle.Flex;
-            _box.EnableInClassList("gw-caption--modal", text != null && text.Modal);
             // Legenda não modal deixa o clique atravessar até a cena (A05).
             _box.pickingMode = text != null && text.Modal ? PickingMode.Position : PickingMode.Ignore;
             _hint.style.display = DisplayStyle.None;
