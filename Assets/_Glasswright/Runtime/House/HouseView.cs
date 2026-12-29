@@ -129,7 +129,7 @@ namespace Glasswright.House
             _camera.fieldOfView = room.FieldOfView;
         }
 
-        /// <summary>Movimento reduzido (A10): a poeira e o facho azul da vitrine ficam parados, em todos os cômodos e telas.</summary>
+        /// <summary>Movimento reduzido (A10): a poeira, o facho azul da vitrine e o fogão ficam parados, em todos os cômodos e telas.</summary>
         public void HoldDust(bool still)
         {
             foreach (var r in _rooms)
@@ -142,6 +142,7 @@ namespace Glasswright.House
         {
             foreach (var dust in place.GetComponentsInChildren<SunDust>(true)) dust.Still = still;
             foreach (var window in place.GetComponentsInChildren<ShopWindowView>(true)) window.Still = still;
+            foreach (var stove in place.GetComponentsInChildren<StoveView>(true)) stove.Still = still;
         }
 
         /// <summary>Mostra o cômodo e corta a câmera para ele.</summary>

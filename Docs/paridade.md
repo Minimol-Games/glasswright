@@ -58,7 +58,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | ID | Feature | Estado | O que falta ou muda |
 |---|---|---|---|
 | C01 | Loja | Afinada | O canto da oficina visto pela porta, o gramofone com a corneta, a lamparina a óleo, o mural de memórias, o gato, a porta da rua com a bandeira, a cadeira, a mesa do gramofone, o banco, a arandela, o estudo emoldurado, o janelão, o piso, as vigas, os rodapés, os lambris, as placas, o calendário, o quadro de encomendas, a foto de 1889 e o desenho da encomenda estão prontos. Modelos Kenney no resto (decisão 1). Os presentes dos clientes não entram: a lista deles (`de.gifts`) nunca é preenchida na v10.3. O momento em que a loja da Glass Co. abre (`lojaMomento`) nunca acontece na v10.3 |
-| C02 | Oficina | Falta | O vapor da chaleira e o brilho da brasa. As peças do cenário, a mesa com o cartão e o carrinho, a pasta da galeria e as pranchas estão prontas. Kenney nos móveis |
+| C02 | Oficina | Afinada | As peças do cenário, a mesa com o cartão e o carrinho, a pasta da galeria, as pranchas, o fogão com a brasa que respira e o vapor da chaleira, e o pátio visto pela porta estão prontos. Kenney nos móveis (o fogão, as portas e os bancos esperam uma decisão) |
 | C03 | Pátio | Diferente | Casas da rua do Kenney (decisão 1); a charrete chega e sai por corte |
 | C04 | Hora do dia | Afinada | Troca por corte. A claridade vem da conta do HTML, com o mesmo tom final e a vinheta |
 | C05 | Luz do vitral | Afinada | Só a opacidade dos feixes foi afinada a olho |
@@ -124,5 +124,4 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 
 ## O que falta, por ordem
 
-1. **C02**: o que a linha dela diz que falta na oficina.
-2. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.
+1. Comparar cada tela com a galeria de referência e jogar com gamepad físico e no Steam Deck.

@@ -2113,9 +2113,13 @@ namespace Glasswright.App.House
             else if (h.GetComponent<PhotoView>() is { } photo) FlipPhoto(photo);
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == MareStation) PatMare();
             else if (Navigation.Current == RoomIds.Yard && _house.Current.StationId(h) == CartStation) UnloadTheCart();
-            else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet));
+            else if (h.GetComponent<ShopCatView>() != null) ShowPlain(Text(_catPet)); // HTML: j_ (o rabo e o ronronar ficam com o Juice)
             else if (Navigation.Current == RoomIds.Workshop && _house.Current.StationId(h) == StoveStation)
-                ShowPlain(Text(_kettle)); // HTML: GWchaleira (o vapor, o balanço da chaleira e o brilho do forno ficam com o Juice) // HTML: j_ (o rabo e o ronronar ficam com o Juice)
+            {
+                // HTML: GWchaleira (o balanço da chaleira fica com o Juice).
+                h.GetComponent<StoveView>().Boil();
+                ShowPlain(Text(_kettle));
+            }
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == BoardStation) AcceptFromBoard();
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == SignStation) ProposeDayTurn();
             else if (Navigation.Current == RoomIds.Shop && _house.Current.StationId(h) == CalendarStation) OpenCalendarPanel();
