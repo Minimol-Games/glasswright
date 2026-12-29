@@ -1493,15 +1493,16 @@ namespace Glasswright.App.House
             DayFlow.TurnDay(State, _content);
             _dayLayer ??= Owner.Open(InputLayer.Day);
             var date = CalendarRules.DateOfDay(State.Day);
-            _dayCard.Show(date.Day.ToString(), LongDate(State.Day), DayCardLine(before), DayCardTapText(), OnDayCardClosed);
+            _dayCard.Show(date.Day.ToString(), null, LongDate(State.Day), DayCardLine(before), OnDayCardClosed);
+            SetDayCardTap();
         }
 
         // HTML: He("A"), o botão A pelo último dispositivo, com o nome dele no controle em uso (A08).
         private string GlyphA() =>
             Reading.LastVia == InputVia.Gamepad ? PadButtons.Name(Text(_glyphAPad)) : Text(_glyphAKeyboard);
 
-        private string DayCardTapText() =>
-            GlyphA() + " " + Text(_dayCardTap) + " \u25BE";
+        private void SetDayCardTap() =>
+            _dayCard.SetTap(GlyphA(), Reading.LastVia == InputVia.Gamepad, Text(_dayCardTap) + " \u25BE");
 
         private void OnDayCardClosed()
         {

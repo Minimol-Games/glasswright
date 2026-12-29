@@ -303,6 +303,7 @@ namespace Glasswright.PlayMode.Tests.House
             var bar = Object.FindAnyObjectByType<BenchTopBarView>();
             var cutting = Object.FindAnyObjectByType<CuttingTableView>();
             StringAssert.StartsWith("A janela da cozinha · ", cutting.TextOf("cut-subtitle"));
+            Assert.IsNotNull(cutting.SwatchOf(0), "HTML: textura(x, …, 54, 54), a folha de vidro na amostra");
             OptionsFlow.SetOption(s, _boot.Content, "oficio.corte", "automatica");
             _boot.RestartBench();
             for (var i = 0; i < 30 && bar.TextOf("topo-title") == null; i++) yield return null;

@@ -40,10 +40,13 @@ namespace Glasswright.Core.Bench.Rendering
         /// Cor da região <paramref name="regionIndex"/> do desenho com a variação de cada peça: um sorteio em ±6 %
         /// (±11 % no V01 e no V10) que clareia ou escurece. HTML: bancada Ci, com a semente = índice da região (Le).
         /// </summary>
-        public static string RegionTint(StainedGlass glass, int regionIndex)
+        public static string RegionTint(StainedGlass glass, int regionIndex) => RegionTint(glass, regionIndex, regionIndex);
+
+        /// <summary>O mesmo com a semente à parte (HTML: Ci(r, a, s), s = folha + 3 na mesa de corte).</summary>
+        public static string RegionTint(StainedGlass glass, int regionIndex, int seedIndex)
         {
             // HTML: C2(Q1(id) ^ índice·2654435761); o produto é exato em double e o ^ fica com os 32 bits de baixo.
-            var seed = unchecked(CutHash.Fnv1a(glass.Id) ^ (uint)(regionIndex * 2654435761L));
+            var seed = unchecked(CutHash.Fnv1a(glass.Id) ^ (uint)(seedIndex * 2654435761L));
             var amplitude = glass.Id == "V01" || glass.Id == "V10" ? .11 : .06; // HTML: wi
             var s = new CutRandom(seed).Between(-amplitude, amplitude);
             var color = glass.Regions[regionIndex].Color;

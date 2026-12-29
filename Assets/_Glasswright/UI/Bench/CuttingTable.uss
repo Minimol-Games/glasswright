@@ -65,7 +65,7 @@ Label {
     top: 157px;
     font-size: 15px;
     color: rgba(243, 234, 216, 0.6);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw10-rotulo--cores {
@@ -165,7 +165,7 @@ Label {
     top: 762px;
     font-size: 16px;
     color: rgba(243, 234, 216, 0.7);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw10-rende-texto {
@@ -248,7 +248,7 @@ Label {
     font-size: 16px;
     color: rgba(243, 234, 216, 0.45);
     -unity-text-align: upper-center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw10-monte__nome--cheio {
@@ -266,7 +266,7 @@ Label {
     background-color: #F3EAD8;
     color: #2B1E16;
     font-size: 21px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
     -unity-text-align: middle-center;
 }
 

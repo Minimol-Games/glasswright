@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
+using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench;
 using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Cuts;
@@ -339,6 +340,7 @@ namespace Glasswright.Bench.Table
         private StainedGlass _glass;
         private BenchCut _benchCut;
         private CuttingTable _cutting;
+        private CuttingSheetTextures _cuttingSheets;
         private bool _dirty;
 
         /// <summary>A mesa aberta, ou null.</summary>
@@ -696,6 +698,8 @@ namespace Glasswright.Bench.Table
                 bar.SelectionCommand -= OnSelectionCommand;
             }
         }
+
+        private void OnDestroy() => _cuttingSheets?.Dispose();
 
         private void OnToolClicked(BenchTool tool) => _input?.UseTool(tool);
 
@@ -1433,7 +1437,10 @@ namespace Glasswright.Bench.Table
             var polygons = new Dictionary<int, IReadOnlyList<double2[]>>();
             foreach (var p in _cutting.Families.SelectMany(f => _cutting.Layout(f).Spots))
                 polygons[p.Pattern.Piece] = _benchCut.Pieces[p.Pattern.Piece].Piece.Polygons;
-            screen.Open(_cutting, new CuttingArt(_glass, polygons), _orderTitle ?? _glass.Id);
+            var art = new CuttingArt(_glass, polygons);
+            _cuttingSheets?.Dispose();
+            _cuttingSheets = _surface != null ? _surface.CuttingSheets(art) : null;
+            screen.Open(_cutting, art, _orderTitle ?? _glass.Id, _cuttingSheets);
             SetBenchInput(false);
         }
 
@@ -1457,6 +1464,8 @@ namespace Glasswright.Bench.Table
             if (_cutting == null) return;
             if (_cuttingScreen is ICuttingScreen screen && screen.Table == _cutting) screen.Close();
             _cutting = null;
+            _cuttingSheets?.Dispose();
+            _cuttingSheets = null;
             SetBenchInput(!_cardOpen);
         }
 

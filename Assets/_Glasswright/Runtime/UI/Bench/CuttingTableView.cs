@@ -35,6 +35,7 @@ namespace Glasswright.UI.Bench
         private const string ScoreClass = "gw10-botao--riscar";
         private const string TakeClass = "gw10-botao--levar";
         private const int MaxFamilies = 6;
+        private const int SwatchSize = 54; // HTML: textura(x, …, 54, 54)
 
         [SerializeField] private UIDocument _document;
 
@@ -77,6 +78,7 @@ namespace Glasswright.UI.Bench
         private readonly VisualElement[] _sheets = new VisualElement[3];
         private readonly Label[] _sheetNameLabels = new Label[3];
         private CuttingArt _art;
+        private ICuttingSheets _glass;
         private string _orderTitle;
         private int _hoverFamily = -1;
 
@@ -99,15 +101,17 @@ namespace Glasswright.UI.Bench
         internal VisualElement Element(string name) => _root?.Q(name);
 
         /// <inheritdoc />
-        public void Open(CuttingTable table, CuttingArt art, string title)
+        public void Open(CuttingTable table, CuttingArt art, string title, ICuttingSheets sheets = null)
         {
             Table = table;
+            _glass = sheets;
             _art = art;
             _orderTitle = title;
             if (_canvas != null)
             {
                 _canvas.Table = table;
                 _canvas.Art = art;
+                _canvas.Sheets = sheets;
             }
             if (_root != null) _root.style.display = DisplayStyle.Flex;
             Refresh();
@@ -117,7 +121,15 @@ namespace Glasswright.UI.Bench
         public void Close()
         {
             Table = null;
-            if (_canvas != null) _canvas.Table = null;
+            _glass = null;
+            if (_canvas != null)
+            {
+                _canvas.Table = null;
+                _canvas.Sheets = null;
+            }
+            // As folhas são da bancada, que as solta: nada aqui continua a apontar para elas.
+            foreach (var row in _families)
+                if (row != null) row.ElementAt(0).style.backgroundImage = StyleKeyword.None;
             if (_root != null) _root.style.display = DisplayStyle.None;
         }
 
@@ -138,6 +150,7 @@ namespace Glasswright.UI.Bench
                 _families[j].RegisterCallback<PointerDownEvent>(_ => OnFamily(index));
                 _families[j].RegisterCallback<PointerEnterEvent>(_ => _hoverFamily = index);
                 _families[j].RegisterCallback<PointerLeaveEvent>(_ => { if (_hoverFamily == index) _hoverFamily = -1; });
+                _root.Q($"cut-family-{j}-check").generateVisualContent += DrawCheck;
                 _pileLabels[j] = _root.Q<Label>($"cut-pile-{j}");
             }
             for (var j = 0; j < 3; j++)
@@ -153,13 +166,26 @@ namespace Glasswright.UI.Bench
             _root.RegisterCallback<WheelEvent>(e => e.StopPropagation());
             _root.RegisterCallback<GeometryChangedEvent>(_ => Fit());
             if (Table == null) _root.style.display = DisplayStyle.None;
-            else Open(Table, _art, _orderTitle);
+            else Open(Table, _art, _orderTitle, _glass);
         }
 
         private void OnDisable()
         {
             if (_houseButton != null) _houseButton.clicked -= OnHouse;
             if (_mainButton != null) _mainButton.clicked -= OnMain;
+        }
+
+        // HTML: o visto, #F3EAD8 de 3 px.
+        private static void DrawCheck(MeshGenerationContext ctx)
+        {
+            var p = ctx.painter2D;
+            p.strokeColor = new Color32(0xF3, 0xEA, 0xD8, 255);
+            p.lineWidth = 3;
+            p.BeginPath();
+            p.MoveTo(new Vector2(6, 13));
+            p.LineTo(new Vector2(11, 19));
+            p.LineTo(new Vector2(21, 7));
+            p.Stroke();
         }
 
         private void OnHouse() => Table?.HouseCut();
@@ -259,8 +285,10 @@ namespace Glasswright.UI.Bench
                 row.EnableInClassList(FamilyCurrentClass, current);
                 row.EnableInClassList(FamilyHoverClass, !current && _hoverFamily == j);
                 row.EnableInClassList(FamilyDoneClass, table.IsDone(f));
-                row.Q("cut-family-" + j + "-swatch").style.backgroundColor =
-                    CuttingTableCanvas.SheetColor(_art, f, table.Chosen(f));
+                var swatch = row.Q("cut-family-" + j + "-swatch");
+                swatch.style.backgroundColor = CuttingTableCanvas.SheetColor(_art, f, table.Chosen(f));
+                if (_glass?.Sheet(f, table.Chosen(f), SwatchSize, SwatchSize) is RenderTexture glass)
+                    swatch.style.backgroundImage = Background.FromRenderTexture(glass);
                 var name = _familyNames[(int)f].GetLocalizedString();
                 row.Q<Label>("cut-family-" + j + "-name").text = name;
                 row.Q<Label>("cut-family-" + j + "-line").text = table.IsDone(f)
@@ -309,8 +337,15 @@ namespace Glasswright.UI.Bench
                 : table.Phase == CuttingPhase.Scoring ? _scoring.GetLocalizedString()
                 : _breaking.GetLocalizedString();
             _mainButton.SetEnabled(done ? !table.Finished : table.CanChoose);
+            _canvas.ButtonShadows.Clear();
+            foreach (var button in new[] { _houseButton, _mainButton })
+                if (button.enabledSelf && button.layout.width > 0) _canvas.ButtonShadows.Add(button.layout);
             _canvas.MarkDirtyRepaint();
         }
+
+        /// <summary>A folha de vidro na amostra de uma cor (para os testes); null com a cor lisa.</summary>
+        internal RenderTexture SwatchOf(int family) =>
+            _root?.Q("cut-family-" + family + "-swatch").style.backgroundImage.value.renderTexture;
 
         private void SetText(string name, string text) => _root.Q<Label>(name).text = text;
 

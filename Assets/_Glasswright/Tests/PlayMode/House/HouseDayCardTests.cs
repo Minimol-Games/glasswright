@@ -108,7 +108,9 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsTrue(card.Shown, "o cartão do dia aparece");
             Assert.AreEqual(4, s.Day, "o dia virou");
             Assert.AreEqual("8", card.NumberText, "a sexta vira para a segunda, 8 de abril");
-            StringAssert.Contains("8 de abril", card.DateText);
+            Assert.IsNull(card.TitleText, "com a folha não há título");
+            Assert.AreEqual("SEGUNDA-FEIRA, 8 DE ABRIL DE 1907", card.DateText);
+            Assert.AreEqual("Enter clique para seguir \u25BE", card.TapText);
 
             card.Press();
             Assert.IsTrue(card.Shown, "o toque só vale depois de 350 ms");

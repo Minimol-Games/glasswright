@@ -86,6 +86,7 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             yield return null;
             yield return null;
             Assert.IsTrue(view.Shown);
+            Assert.IsNull(view.SwatchOf(0), "sem as folhas da bancada, a cor lisa");
             Assert.AreEqual("Mesa de corte", view.TextOf("cut-title"));
             Assert.AreEqual("A cozinha · escolha a folha de cada cor e corte os moldes", view.TextOf("cut-subtitle"));
             Assert.AreEqual("Vermelhos", view.TextOf("cut-family-0-name"), "a ordem da mesa: vermelhos antes de azuis");

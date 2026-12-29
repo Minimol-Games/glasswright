@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Linq;
 using Glasswright.Bench.Rendering;
 using Glasswright.Core.Bench.Cuts;
+using Glasswright.Core.Bench.Cutting;
 using Glasswright.Core.Bench.Rendering;
 using Glasswright.Core.Bench.Table;
 using Glasswright.Framework.Bench;
@@ -279,6 +280,14 @@ namespace Glasswright.Bench.Table
             _referenceThumbK = k;
             _referenceThumbLit = _lit;
             return _referenceThumb;
+        }
+
+        /// <summary>D02 · as folhas de vidro da mesa de corte de <paramref name="art"/>; quem chama as solta.</summary>
+        public CuttingSheetTextures CuttingSheets(CuttingArt art)
+        {
+            if (_style == null) return null;
+            _renderer ??= new WindowArtRenderer(_style);
+            return new CuttingSheetTextures(_renderer, art);
         }
 
         /// <summary>
