@@ -831,6 +831,7 @@ namespace Glasswright.App.House
             SyncWorkshopTable();
             SyncDoorSign();
             SyncShopPapers();
+            SyncShopGramophone();
             UpdateMap();
             WatchFirstPostman();
             UpdateMeasure();

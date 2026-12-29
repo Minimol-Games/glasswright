@@ -74,6 +74,21 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Night_EveryLitLampReallyShines()
+        {
+            yield return LoadScene();
+            _boot.House.SetHour(HouseHour.Night);
+            foreach (var id in new[] { RoomIds.Shop, RoomIds.Workshop, RoomIds.Yard })
+            {
+                _boot.Navigation.Enter(id);
+                foreach (var light in _boot.House.Find(id).Lighting.Lights)
+                    Assert.AreEqual(light.intensity > 0, light.isActiveAndEnabled, $"{id}: {light.name}");
+            }
+            var lamp = _boot.House.Find(RoomIds.Shop).Lighting.Lights[2];
+            Assert.AreNotEqual(LightShadows.None, lamp.shadows, "HTML: lampL faz sombra à noite");
+        }
+
+        [UnityTest]
         public IEnumerator SetHour_Night_LightsTheLampsAndDarkensTheRoomOnShow()
         {
             yield return LoadScene();
