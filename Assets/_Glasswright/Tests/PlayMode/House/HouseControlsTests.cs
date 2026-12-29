@@ -128,7 +128,7 @@ namespace Glasswright.PlayMode.Tests.House
         [UnityTest]
         public IEnumerator CloseUp_TheStove_HeatsTheKettle()
         {
-            // HTML: forno act GWchaleira (o vapor e o balanço ficam com o Juice).
+            // HTML: forno act GWchaleira (o balanço fica com o Juice).
             yield return LoadScene();
             _boot.Navigation.Enter(RoomIds.Workshop);
             yield return null;
@@ -139,6 +139,7 @@ namespace Glasswright.PlayMode.Tests.House
             _boot.Controls.ClickPill(0);
             Assert.AreEqual("A \u00E1gua canta no fog\u00E3o. Um ch\u00E1, na caneca que a Ada deixou.",
                 _boot.Reading.Active?.Body.GetLocalizedString());
+            Assert.IsTrue(_boot.House.Current.GetComponentInChildren<Glasswright.House.StoveView>().Boiling, "o vapor sobe");
         }
     }
 }
