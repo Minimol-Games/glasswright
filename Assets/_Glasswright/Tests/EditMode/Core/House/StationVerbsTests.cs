@@ -64,12 +64,12 @@ namespace Glasswright.Core.Tests.House
             Assert.AreEqual(StationVerb.PackEverything, For(s, RoomIds.Yard, "caixote"), "prancha por montar não ocupa o caixote");
             s.ActiveBoard.Stage = BoardStage.Built;
             Assert.AreEqual(StationVerb.PackForBath, For(s, RoomIds.Yard, "caixote"));
-            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "carroca"));
+            Assert.AreEqual(StationVerb.Look, For(s, RoomIds.Yard, "carroca"));
             s.ActiveBoard.Stage = BoardStage.Crate;
             Assert.AreEqual(StationVerb.SeeTheCrate, For(s, RoomIds.Yard, "caixote"));
             Assert.AreEqual(StationVerb.SendToBath, For(s, RoomIds.Yard, "carroca"));
             s.Glass = new GlassState { Cargo = new GlassAmounts().Set("az", 0.2) };
-            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "carroca"), "primeiro o vidro");
+            Assert.AreEqual(StationVerb.Look, For(s, RoomIds.Yard, "carroca"), "primeiro o vidro");
         }
 
         [Test]
@@ -83,15 +83,27 @@ namespace Glasswright.Core.Tests.House
             s.CurrentOrder = "E03";
             Assert.AreEqual(StationVerb.SendWithTobin, For(s, RoomIds.Yard, "caixote"), "encomenda por carta");
             s.Panels = PanelsLocation.Cart;
-            Assert.AreEqual(StationVerb.Own, For(s, RoomIds.Yard, "caixote"), "o caixote já saiu do chão");
-            Assert.AreEqual(StationVerb.Own, For(new GameState { Panels = PanelsLocation.Yard }, RoomIds.Yard, "caixote"), "sem encomenda");
+            Assert.AreEqual(StationVerb.SeeTheCrate, For(s, RoomIds.Yard, "caixote"), "o caixote já saiu do chão");
+            Assert.AreEqual(StationVerb.SeeTheCrate, For(new GameState { Panels = PanelsLocation.Yard }, RoomIds.Yard, "caixote"), "sem encomenda");
         }
 
-        [TestCase(RoomIds.Workshop, "vidros")]
-        [TestCase(RoomIds.Shop, "lata")]
-        public void For_OtherStations_KeepTheirOwnVerb(string room, string station)
+        // HTML: GWverboCasa, na ordem dele: porta de cômodo, GWVERBOS e "Olhar".
+        [TestCase(RoomIds.Shop, "ofi", StationVerb.Cross)]
+        [TestCase(RoomIds.Shop, "porta", StationVerb.OpenTheMap)]
+        [TestCase(RoomIds.Shop, "cor", StationVerb.Open)]
+        [TestCase(RoomIds.Shop, "lata", StationVerb.LookAtTheTin)]
+        [TestCase(RoomIds.Shop, "gato", StationVerb.StrokeTheCat)]
+        [TestCase(RoomIds.Shop, "vidi", StationVerb.Look)]
+        [TestCase(RoomIds.Workshop, "vidros", StationVerb.SeeTheRack)]
+        [TestCase(RoomIds.Workshop, "cav", StationVerb.SeeTheRack)]
+        [TestCase(RoomIds.Workshop, "quadro", StationVerb.LookAtTheBoard)]
+        [TestCase(RoomIds.Workshop, "patio", StationVerb.Cross)]
+        [TestCase(RoomIds.Yard, "portao", StationVerb.OpenTheMap)]
+        [TestCase(RoomIds.Yard, "egua", StationVerb.Look)]
+        [TestCase(RoomIds.Yard, "nada", StationVerb.Own)]
+        public void For_OtherStations_HaveTheVerbOfTheTable(string room, string station, StationVerb verb)
         {
-            Assert.AreEqual(StationVerb.Own, For(new GameState(), room, station));
+            Assert.AreEqual(verb, For(new GameState(), room, station));
         }
     }
 }

@@ -16,12 +16,43 @@ namespace Glasswright.Core.House
         {
             if (DustSheets.IsCovered(s, room, station)) return StationVerb.PullSheet;
             if (room == RoomIds.Yard && station == "caixote") return Crate(s, c);
-            if (room == RoomIds.Yard && station == "carroca") return GalleryFlow.CanShip(s) ? StationVerb.SendToBath : StationVerb.Own;
-            if (room != RoomIds.Workshop || station != "mesa") return StationVerb.Own;
+            if (room == RoomIds.Yard && station == "carroca") return GalleryFlow.CanShip(s) ? StationVerb.SendToBath : StationVerb.Look;
+            if (room != RoomIds.Workshop || station != "mesa") return Fixed(room, station);
             if (GalleryOwnsTheTable(s))
                 return s.ActiveBoard.Stage == BoardStage.Built ? StationVerb.TakeToTheCrate : StationVerb.BuildTheGalleryWindow;
             if (StationBlocks.For(s, c, room, station) != StationBlock.None) return StationVerb.SeeWhatsMissing;
             return s.Panels == PanelsLocation.Table ? StationVerb.TakeToTheCrate : StationVerb.BuildTheWindow;
+        }
+
+        // HTML: f.kind === "room" ("Atravessar"), GWVERBOS e, sem verbo na tabela, "Olhar" para as de perto (kind "zoom").
+        // A estante de pranchas (cav) tem o verbo do NV.galVerbo, "Ver a estante", e não o "Abrir a pasta" da tabela.
+        private static StationVerb Fixed(string room, string station)
+        {
+            if (StationLabels.IsDoor(room, station)) return StationVerb.Cross;
+            switch (station)
+            {
+                case "cor": return StationVerb.Open;
+                case "cad": return StationVerb.OpenTheNotebook;
+                case "porta":
+                case "portao": return StationVerb.OpenTheMap;
+                case "mem": return StationVerb.LookAtTheMemories;
+                case "prat": return StationVerb.SeeTheTools;
+                case "vit": return StationVerb.SeeTheGramophone;
+                case "vidros":
+                case "cav": return StationVerb.SeeTheRack;
+                case "gato": return StationVerb.StrokeTheCat;
+                case "lata": return StationVerb.LookAtTheTin;
+                case "quadro": return StationVerb.LookAtTheBoard;
+                case "cal": return StationVerb.LookAtTheCalendar;
+                case "foto": return StationVerb.LookAtThePhoto;
+                case "placa": return StationVerb.LookAtTheSign;
+                case "vidi":
+                case "vitr":
+                case "forno":
+                case "egua":
+                case "muro": return StationVerb.Look;
+                default: return StationVerb.Own;
+            }
         }
 
         // HTML: NV.galVerbo com o NV.galCede: a encomenda só fica com o verbo quando a prancha já saiu da mesa.
@@ -34,9 +65,9 @@ namespace Glasswright.Core.House
         {
             if (s.ActiveBoard?.Stage == BoardStage.Built) return StationVerb.PackForBath;
             if (s.ActiveBoard?.Stage == BoardStage.Crate) return StationVerb.SeeTheCrate;
-            if (string.IsNullOrEmpty(s.CurrentOrder)) return StationVerb.Own;
+            if (string.IsNullOrEmpty(s.CurrentOrder)) return StationVerb.SeeTheCrate;
             if (s.Panels == PanelsLocation.Yard) return StationVerb.PackEverything;
-            if (s.Panels != PanelsLocation.Crate) return StationVerb.Own;
+            if (s.Panels != PanelsLocation.Crate) return StationVerb.SeeTheCrate;
             return c.IsCityOrder(s.CurrentOrder) ? StationVerb.LoadTheCart : StationVerb.SendWithTobin;
         }
     }

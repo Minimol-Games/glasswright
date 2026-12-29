@@ -81,10 +81,22 @@
 }
 
 .gw-texto .gw-verb {
-    font-size: 27.5px;
+    margin-top: -15px;
+    font-size: 22.5px;
     border-radius: 22.5px;
-    padding: 5px 22.5px;
-    margin-bottom: 20px;
+    padding: 7.5px 20px;
+}
+
+.gw-texto .gw-verb__text {
+    margin: 0 3.8px;
+}
+
+.gw-texto .gw-verb__door {
+    padding: 1.3px 8.8px;
+    margin: 0 5px 0 0;
+    font-size: 16.3px;
+    letter-spacing: 1.3px;
+    border-radius: 11.3px;
 }
 
 .gw-texto .gw-caption {

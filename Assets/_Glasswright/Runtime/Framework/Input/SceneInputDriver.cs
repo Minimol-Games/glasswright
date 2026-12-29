@@ -58,6 +58,9 @@ namespace Glasswright.Framework.Input
         /// <summary>O hotspot com o foco (mouse em cima ou setas), ou null.</summary>
         public Hotspot Focused { get; private set; }
 
+        /// <summary>A câmera da cena, a mesma do clique (a etiqueta do foco se projeta por ela).</summary>
+        public Camera Camera => _camera;
+
         /// <summary>O ponteiro está em cima de um hotspot (HTML: n.over); as setas não mudam isto.</summary>
         public bool PointerOver { get; private set; }
 

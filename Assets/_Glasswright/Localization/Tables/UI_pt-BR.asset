@@ -9323,6 +9323,86 @@ MonoBehaviour:
     m_Localized: CADERNO
     m_Metadata:
       m_Items: []
+  - m_Id: 9617599339855872
+    m_Localized: Abrir
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606910574592
+    m_Localized: Abrir o caderno
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963200
+    m_Localized: Abrir o mapa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963201
+    m_Localized: "Olhar as mem\xF3rias"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963202
+    m_Localized: Ver o gramofone
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963203
+    m_Localized: Ver a estante
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963204
+    m_Localized: Fazer carinho
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963205
+    m_Localized: Olhar a lata
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963206
+    m_Localized: Olhar o quadro
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963207
+    m_Localized: Olhar a placa
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963208
+    m_Localized: Atravessar
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963209
+    m_Localized: "Puxar o len\xE7ol \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963210
+    m_Localized: "Correspond\xEAncia \xB7 sem cartas novas"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963211
+    m_Localized: "Lata \xB7 {0} xelins"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963212
+    m_Localized: "Charrete \xB7 {0}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963213
+    m_Localized: "Mesa \xB7 pain\xE9is prontos para o caixote"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963214
+    m_Localized: "Mesa \xB7 retomar ({0} de {1})"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963215
+    m_Localized: "Mesa \xB7 montar o vitral"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963216
+    m_Localized: PORTA
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9617606918963217
+    m_Localized: "Caixote \xB7 expedi\xE7\xE3o"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

@@ -45,14 +45,42 @@
     rotate: -9deg;
 }
 
+/* A etiqueta do foco (HTML: #label): em cima do objeto, no lugar que o CaptionView calcula. A tecla fica depois do nome
+   da estação e antes do verbo das telas. */
 .gw-verb {
+    position: absolute;
+    left: 50%;
+    top: 99%;
+    translate: -50% -135%;
+    margin-top: -12px;
+    flex-direction: row;
+    align-items: center;
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
-    font-size: 22px;
+    -unity-font-style: bold;
+    font-size: 18px;
     color: var(--gw-papel-claro);
-    background-color: rgba(43, 28, 17, 0.75);
+    background-color: rgba(43, 28, 17, 0.92);
+    border-color: rgba(226, 184, 102, 0.45);
+    border-width: 1px;
     border-radius: 18px;
-    padding: 4px 18px;
-    margin-bottom: 16px;
+    padding: 6px 16px;
+    white-space: nowrap;
+}
+
+.gw-verb__text {
+    padding: 0;
+    margin: 0 3px;
+}
+
+/* HTML: #label .dr, o "Porta" das passagens. */
+.gw-verb__door {
+    padding: 1px 7px;
+    margin: 0 4px 0 0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #1D1B19;
+    background-color: #FFF6DF;
+    border-radius: 9px;
 }
 
 /* HTML: #label.on.gwDim{opacity:.7} (a mesa e a estante bloqueadas) */
