@@ -6,8 +6,8 @@ using UnityEngine.UIElements;
 namespace Glasswright.UI.Hud
 {
     /// <summary>
-    /// C18 · o cartão do dia: fundo escuro, a folha do calendário com o número do dia, a data longa e a linha do que a
-    /// manhã trouxe. Fica até o toque (clique, Enter, Espaço, A), aceito depois de 350 ms; a dica de toque aparece em
+    /// C18 · o cartão do dia: o papel sobre a madeira (<see cref="DayCardArt"/>), com a folha do calendário e o número do
+    /// dia, a data longa e a linha do que a manhã trouxe; na chegada, o nome da cidade no lugar da folha. Fica até o toque (clique, Enter, Espaço, A), aceito depois de 350 ms; a dica de toque aparece em
     /// 1,5 s. Nada some por tempo (A05). HTML: NV.dayCard, #gwDay, .gwCal, .gwLinha, .gwTap.
     /// </summary>
     public sealed class DayCardView : MonoBehaviour
@@ -27,16 +27,29 @@ namespace Glasswright.UI.Hud
         private Label _number;
         private Label _date;
         private Label _line;
-        private Label _tap;
+        private Label _title;
+        private VisualElement _paper;
+        private VisualElement _leaf;
+        private VisualElement _tap;
+        private Label _tapKey;
+        private Label _tapText;
         private Action _onClose;
         private float _shownAt;
 
         public bool Shown => _screen != null && !_screen.ClassListContains(HiddenClass);
 
-        internal string NumberText => _number?.text;
+        /// <summary>O número na folha do calendário; null sem a folha.</summary>
+        internal string NumberText => HasLeaf ? _number.text : null;
+
+        /// <summary>O título no lugar da folha; null com ela.</summary>
+        internal string TitleText => _title != null && !HasLeaf ? _title.text : null;
+
+        internal string TapText => _tapKey?.text + " " + _tapText?.text;
         internal string DateText => _date?.text;
         internal string LineText => _line?.text;
         internal bool TapShown => _tap != null && !_tap.ClassListContains(TapHiddenClass);
+
+        private bool HasLeaf => _leaf != null && _leaf.style.display != DisplayStyle.None;
 
         private void OnEnable()
         {
@@ -45,25 +58,59 @@ namespace Glasswright.UI.Hud
             _number = root.Q<Label>("dia-numero");
             _date = root.Q<Label>("dia-data");
             _line = root.Q<Label>("dia-linha");
-            _tap = root.Q<Label>("dia-toque");
-            _screen?.RegisterCallback<PointerDownEvent>(OnPointerDown);
+            _title = root.Q<Label>("dia-titulo");
+            _paper = root.Q("dia-caixa");
+            _leaf = root.Q("dia-folha");
+            _tap = root.Q("dia-toque");
+            _tapKey = root.Q<Label>("dia-toque-tecla");
+            _tapText = root.Q<Label>("dia-toque-texto");
+            if (_screen == null) return;
+            _screen.RegisterCallback<PointerDownEvent>(OnPointerDown);
+            _screen.generateVisualContent += DayCardArt.DrawWall;
+            _paper.generateVisualContent += DrawPaper;
+            _leaf.RegisterCallback<GeometryChangedEvent>(OnLeafMoved);
         }
 
-        private void OnDisable() => _screen?.UnregisterCallback<PointerDownEvent>(OnPointerDown);
+        private void OnDisable()
+        {
+            if (_screen == null) return;
+            _screen.UnregisterCallback<PointerDownEvent>(OnPointerDown);
+            _screen.generateVisualContent -= DayCardArt.DrawWall;
+            _paper.generateVisualContent -= DrawPaper;
+            _leaf.UnregisterCallback<GeometryChangedEvent>(OnLeafMoved);
+        }
 
-        /// <summary>Mostra o cartão; o toque chama <paramref name="onClose"/> uma vez e fecha.</summary>
-        public void Show(string number, string date, string line, string tap, Action onClose)
+        private void DrawPaper(MeshGenerationContext ctx) => DayCardArt.DrawPaper(ctx, HasLeaf ? _leaf.layout : (Rect?)null);
+
+        private void OnLeafMoved(GeometryChangedEvent e) => _paper.MarkDirtyRepaint();
+
+        /// <summary>A dica de toque: a tecla (ou o botão do gamepad) e o texto (HTML: He("A"), GWDLG.legenda).</summary>
+        public void SetTap(string glyph, bool pad, string text)
+        {
+            if (_screen == null) OnEnable();
+            HudKeyLabel.Set(_tapKey, "A", glyph ?? "", pad);
+            _tapText.text = text ?? "";
+        }
+
+        /// <summary>
+        /// Mostra o cartão; o toque chama <paramref name="onClose"/> uma vez e fecha. Com <paramref name="number"/>, a folha
+        /// do calendário; sem ele, o <paramref name="title"/> (HTML: linha == null).
+        /// </summary>
+        public void Show(string number, string title, string date, string line, Action onClose)
         {
             if (_screen == null) OnEnable();
             _number.text = number ?? "";
-            _date.text = date ?? "";
+            _leaf.style.display = number != null ? DisplayStyle.Flex : DisplayStyle.None;
+            _title.text = title ?? "";
+            _title.style.display = number != null ? DisplayStyle.None : DisplayStyle.Flex;
+            _date.text = (date ?? "").ToUpperInvariant(); // HTML: text-transform
             _line.text = line ?? "";
             _line.style.display = string.IsNullOrEmpty(line) ? DisplayStyle.None : DisplayStyle.Flex;
-            _tap.text = tap ?? "";
             _tap.AddToClassList(TapHiddenClass);
             _onClose = onClose;
             _shownAt = Time.unscaledTime;
             _screen.RemoveFromClassList(HiddenClass);
+            _paper.MarkDirtyRepaint();
         }
 
         /// <summary>Continua, se o cartão já aceita o toque (HTML: end, só com ok).</summary>

@@ -10487,6 +10487,15 @@ MonoBehaviour:
     m_FallbackState: 0
     m_WaitForCompletion: 0
     m_LocalVariables: []
+  _arrivalTown:
+    m_TableReference:
+      m_TableCollectionName: GUID:03bd086075ba3654994cd53275c33f1a
+    m_TableEntryReference:
+      m_KeyId: 9747208920268800
+      m_Key: 
+    m_FallbackState: 0
+    m_WaitForCompletion: 0
+    m_LocalVariables: []
   _benchPauseKey: {fileID: 8924333423138257606, guid: d18a6ed39f6ef15479d7f1bec7ccd0ad, type: 3}
   _shortcutNames:
   - m_TableReference:

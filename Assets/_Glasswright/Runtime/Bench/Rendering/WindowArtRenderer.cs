@@ -754,9 +754,13 @@ namespace Glasswright.Bench.Rendering
             private readonly List<ShapePlan> _details = new List<ShapePlan>();
             private readonly List<ShapePlan> _motif = new List<ShapePlan>();
 
+            private readonly int _seed;
+
+            /// <param name="seed">A semente da primeira região; as outras seguem (HTML: s do Ei).</param>
             public Plan(StainedGlass glass, double k, bool lit, double artW, double artH, double maxChordError,
-                bool withLead)
+                bool withLead, int seed = 0)
             {
+                _seed = seed;
                 _withLead = withLead;
                 _glass = glass;
                 _k = k;
@@ -789,7 +793,7 @@ namespace Glasswright.Bench.Rendering
                     var pts = Scaled(region.Points);
                     scaledRegions.Add(pts);
                     _regions.Add(new RegionPlan(_glass, i, _k, pts, _fillsB.Add(Triangulator.Triangulate(new[] { pts })),
-                        this, leadWidth, bevel));
+                        this, leadWidth, bevel, _seed + i));
                 }
 
                 foreach (var p in _glass.Paint) // grisalha: cada traço com a sua largura
@@ -938,6 +942,25 @@ namespace Glasswright.Bench.Rendering
                 if (!_lit) DrawUnlitVeil(cmd, r);
             }
 
+            /// <summary>
+            /// D02 · só o vidro das regiões, sem chumbo, reflexo nem moldura, com o brilho em diagonal da folha por cima
+            /// (HTML: textura da mesa de corte, Ei e o gradiente).
+            /// </summary>
+            public void DrawSheet(CommandBuffer cmd, WindowArtRenderer r, RenderTexture target, RenderTexture copy)
+            {
+                r.Solid(cmd, _fills, _silhouette, SilhouetteFill, Rgba(LeadDark));
+                foreach (var region in _regions) region.DrawBase(cmd, r, _fills, _strokes, _lit);
+                r.Resolve(cmd, target, copy);
+                cmd.SetGlobalTexture(ArtCopyId, copy);
+                cmd.SetRenderTarget(target);
+                SetCanvasMatrices(cmd, target.width, target.height);
+                foreach (var region in _regions) region.DrawSoftLight(cmd, r, _fills, _lit);
+                foreach (var region in _regions) region.DrawBevel(cmd, r, _fills, _strokes, _lit);
+                r.Gradient(cmd, _fills, _quad, SilhouetteOver, false, Vector2.zero,
+                    new Vector2((float)_artW, (float)_artH), new[] { 0f, .5f, 1f },
+                    new[] { Rgba(255, 255, 255, .16), Rgba(255, 255, 255, 0), Rgba(0, 0, 0, .12) });
+            }
+
             private void DrawLead(CommandBuffer cmd, WindowArtRenderer r, double g)
             {
                 r.Stroke(cmd, _strokes, _leadBody, SilhouetteOnce, Rgba(LeadDark));
@@ -1084,7 +1107,7 @@ namespace Glasswright.Bench.Rendering
             private readonly float _bevel;
 
             public RegionPlan(StainedGlass glass, int index, double k, double2[] pts, int fill, Plan plan,
-                double leadWidth, double bevel)
+                double leadWidth, double bevel, int seed)
             {
                 _fill = fill;
                 _k = k;
@@ -1101,8 +1124,8 @@ namespace Glasswright.Bench.Rendering
                 double x = minX * k, y = minY * k, w = bw * k, h = bh * k;
                 _bounds = new Vector4((float)x, (float)y, (float)w, (float)h);
 
-                var tint = GlassColors.RegionTint(glass, index);
-                var layers = GlassPatternLayers.For(region.Glass, index);
+                var tint = GlassColors.RegionTint(glass, index, seed);
+                var layers = GlassPatternLayers.For(region.Glass, seed);
                 var patterns = layers.Where(l => l.Pattern != GlassPattern.SoftLight).ToList();
                 if (patterns.Count > 0) _offsets = new Vector4((float)patterns[0].Offset.x, (float)patterns[0].Offset.y, 0, 0);
                 if (patterns.Count > 1) _offsets.z = (float)patterns[1].Offset.x;

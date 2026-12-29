@@ -27,6 +27,9 @@ namespace Glasswright.App.House
         [Tooltip("A legenda da chegada, depois do cartão do primeiro dia (NV.enterHouse, GWt 2423a43c).")]
         [SerializeField] private LocalizedString _arrivalCaption;
 
+        [Tooltip("O nome da cidade no cartão da chegada (NV.enterHouse, dayCard(\"Merrowby-on-Sea\", …)).")]
+        [SerializeField] private LocalizedString _arrivalTown;
+
         private SaveSession _session;
         private (string room, string screen, InputLayer? top, bool bench, int day, int coins, string order, PanelsLocation panels) _saveKey;
         private float _nextTableSave;
@@ -64,7 +67,8 @@ namespace Glasswright.App.House
         {
             if (_dayCard == null || _dayCard.Shown) return;
             _dayLayer ??= Owner.Open(InputLayer.Day);
-            _dayCard.Show(CalendarRules.DateOfDay(State.Day).Day.ToString(), LongDate(State.Day), "", DayCardTapText(), () =>
+            SetDayCardTap();
+            _dayCard.Show(null, Text(_arrivalTown), LongDate(State.Day), null, () =>
             {
                 _dayLayer?.Dispose();
                 _dayLayer = null;

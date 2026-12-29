@@ -67,7 +67,9 @@ namespace Glasswright.PlayMode.Tests.App
 
             Assert.AreEqual(1, _boot.State.Mail.Count, "a carta da Ada");
             Assert.IsTrue(_boot.DayCardScreen.Shown, "HTML: NV.dayCard(…, NV.dataTxt(1).longo)");
-            Assert.AreEqual("3", _boot.DayCardScreen.NumberText);
+            Assert.IsNull(_boot.DayCardScreen.NumberText, "HTML: sem linha não há folha do calendário");
+            Assert.AreEqual("Merrowby-on-Sea", _boot.DayCardScreen.TitleText);
+            Assert.AreEqual("QUARTA-FEIRA, 3 DE ABRIL DE 1907", _boot.DayCardScreen.DateText);
             yield return new WaitForSecondsRealtime(0.4f);
             _boot.DayCardScreen.Press();
             yield return null;

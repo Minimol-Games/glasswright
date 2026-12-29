@@ -12,8 +12,11 @@ namespace Glasswright.Framework.Bench
         /// <summary>A mesa aberta; null fechada.</summary>
         CuttingTable Table { get; }
 
-        /// <summary>Abre a mesa de corte da encomenda <paramref name="title"/> (HTML: M2[eid].titulo).</summary>
-        void Open(CuttingTable table, CuttingArt art, string title);
+        /// <summary>
+        /// Abre a mesa de corte da encomenda <paramref name="title"/> (HTML: M2[eid].titulo), com as folhas de
+        /// <paramref name="sheets"/>; sem elas, cada folha é de cor lisa.
+        /// </summary>
+        void Open(CuttingTable table, CuttingArt art, string title, ICuttingSheets sheets = null);
 
         /// <summary>Fecha na hora, sem levar (HTML: fechar(true), ao sair da bancada).</summary>
         void Close();
