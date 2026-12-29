@@ -156,3 +156,40 @@
     font-size: 94px;
     -unity-text-auto-size: best-fit 50px 94px;
 }
+
+/* A etiqueta de latão da pasta da galeria: 256 × 80, com moldura de 4 px e "BATH" embaixo. */
+.gw-placa--pasta {
+    width: 256px;
+    height: 80px;
+    background-color: rgb(201, 162, 78);
+}
+
+.gw-placa--pasta .gw-placa-moldura {
+    left: 3px;
+    top: 3px;
+    right: 3px;
+    bottom: 3px;
+    border-width: 4px;
+    border-color: rgb(90, 66, 34);
+}
+
+.gw-placa--pasta .gw-placa-texto,
+.gw-placa--pasta .gw-placa-detalhe {
+    left: 10px;
+    right: 10px;
+    color: rgb(42, 24, 6);
+}
+
+.gw-placa--pasta .gw-placa-texto {
+    top: 9px;
+    bottom: 35px;
+    font-size: 30px;
+    -unity-text-auto-size: best-fit 16px 30px;
+}
+
+.gw-placa--pasta .gw-placa-detalhe {
+    display: flex;
+    top: 41px;
+    bottom: 9px;
+    font-size: 22px;
+}

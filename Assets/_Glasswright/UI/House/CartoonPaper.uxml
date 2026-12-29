@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/CartoonPaper.uss" />
+    <ui:VisualElement name="cartao" class="gw-cartao" picking-mode="Ignore">
+        <ui:VisualElement name="cartao-vitral" class="gw-cartao-vitral" picking-mode="Ignore" />
+        <ui:VisualElement name="cartao-cor" class="gw-cartao-tinta" picking-mode="Ignore" />
+        <ui:VisualElement name="cartao-tinta" class="gw-cartao-tinta" picking-mode="Ignore" />
+        <ui:Label name="cartao-medida" class="gw-cartao-medida" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>

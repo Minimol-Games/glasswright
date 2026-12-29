@@ -9313,6 +9313,22 @@ MonoBehaviour:
     m_Localized: Porthwenna Lighthouse
     m_Metadata:
       m_Items: []
+  - m_Id: 9472519576649728
+    m_Localized: "1:1 cartoon \xB7 {0} \xB7 {1}"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219648
+    m_Localized: "\u2190 1.70 m"
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219649
+    m_Localized: PEMBROKE
+    m_Metadata:
+      m_Items: []
+  - m_Id: 9472525784219650
+    m_Localized: "\xB7 BATH \xB7"
+    m_Metadata:
+      m_Items: []
   references:
     version: 2
     RefIds:

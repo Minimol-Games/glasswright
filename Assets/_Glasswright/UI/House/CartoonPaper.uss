@@ -1,0 +1,40 @@
+/* C13 · o cartão 1:1 da mesa de montagem, 492 de largura; a altura segue o vitral. HTML: r.cartT. */
+.gw-cartao {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 492px;
+    height: 604px;
+    overflow: hidden;
+    background-color: rgb(243, 238, 226);
+}
+
+/* HTML: globalAlpha = 0.5. */
+.gw-cartao-vitral {
+    position: absolute;
+    opacity: 0.5;
+    background-size: 100% 100%;
+}
+
+.gw-cartao-tinta {
+    position: absolute;
+    left: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+}
+
+/* HTML: itálico de 15 px em Georgia, com a linha de base a 5 px do pé. */
+.gw-cartao-medida {
+    position: absolute;
+    bottom: 0;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+    -unity-text-align: middle-left;
+    -unity-font-definition: initial;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    font-size: 16.5px;
+    color: rgb(106, 101, 92);
+}

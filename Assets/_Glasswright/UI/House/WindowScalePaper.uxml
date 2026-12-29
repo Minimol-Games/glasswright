@@ -1,0 +1,10 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/_Glasswright/UI/House/WindowScalePaper.uss" />
+    <ui:VisualElement name="escala" class="gw-escala" picking-mode="Ignore">
+        <ui:VisualElement class="gw-escala-moldura" picking-mode="Ignore" />
+        <ui:VisualElement name="escala-tinta" class="gw-escala-tinta" picking-mode="Ignore" />
+        <ui:Label name="escala-medida" class="gw-escala-linha gw-escala-linha--medida" picking-mode="Ignore" />
+        <ui:Label name="escala-pessoa" class="gw-escala-linha gw-escala-linha--pessoa" picking-mode="Ignore" />
+        <ui:Label name="escala-paineis" class="gw-escala-linha gw-escala-linha--paineis" picking-mode="Ignore" />
+    </ui:VisualElement>
+</ui:UXML>
