@@ -335,6 +335,7 @@ namespace Glasswright.PlayMode.Tests.House
             NextLine();
             yield return null;
             Assert.IsTrue(Banner.Shown);
+            Assert.IsTrue(Banner.IsCard, "HTML: Oe.banner(…, \"sideL\")");
             Assert.AreEqual("A janela está no lugar", Banner.TitleText, "53a5e96e");
             Assert.AreEqual("<span>Lucy manda os xelins amanhã, pelo correio.</span>".Replace("<span>", "").Replace("</span>", ""),
                 Banner.TotalText.Replace("<span>", "").Replace("</span>", ""), "HTML: GWentregaCorpo");

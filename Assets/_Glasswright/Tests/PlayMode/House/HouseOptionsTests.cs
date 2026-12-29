@@ -239,7 +239,7 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.IsNotNull(hand.panel, "sem o banner na cena");
             yield return null;
             StringAssert.StartsWith("Caveat", hand.resolvedStyle.unityFont.name);
-            Assert.AreEqual(26, hand.resolvedStyle.fontSize, 0.01);
+            Assert.AreEqual(31, hand.resolvedStyle.fontSize, 0.01);
 
             _boot.State.Options[OptionsCatalog.PrintLettering] = "ligada";
             _boot.State.Options[OptionsCatalog.TextSpacing] = "amplo";
@@ -247,7 +247,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             yield return null;
             StringAssert.StartsWith("DMSans", hand.resolvedStyle.unityFont.name);
-            Assert.AreEqual(22, hand.resolvedStyle.fontSize, 0.01, "HTML: zoom 1 em vez de 1,18");
+            Assert.AreEqual(26, hand.resolvedStyle.fontSize, 0.01, "HTML: zoom 1 em vez de 1,18");
             Assert.AreEqual(0.9f, caption.resolvedStyle.letterSpacing, 0.01, "HTML: .03em");
             Assert.AreEqual(new Color32(0x24, 0x18, 0x0E, 0xFF), (Color32)box.resolvedStyle.borderTopColor);
             Assert.AreEqual(new Color32(0xF4, 0xE7, 0xCB, 0xFF), (Color32)box.resolvedStyle.backgroundColor);

@@ -1,58 +1,75 @@
 /* H · tamanho do texto 150%. Gerado por Glasswright/UI/Generate Text Size Sheets: não editar à mão. */
 
 .gw-texto .gw-banner {
-    padding: 21px 0;
+    padding: 19.5px 115.5px;
 }
 
 .gw-texto .gw-banner__titulo {
-    margin: 0 0 6px 0;
-    font-size: 60px;
-    letter-spacing: 1.8px;
+    margin: -6px 0 0 0;
+    font-size: 72px;
+    letter-spacing: 3.6px;
+}
+
+.gw-texto .gw-banner__bilhete {
+    max-width: 2004px;
+    margin: 9px 0 39px 0;
+    padding: 25.5px 37.5px;
 }
 
 .gw-texto .gw-banner__recibo {
-    max-width: 1140px;
-    margin: 4.5px 0 16.5px 0;
-    padding: 13.5px 21px;
-    border-radius: 3px;
-    font-size: 39px;
+    font-size: 46.5px;
 }
 
 .gw-texto .gw-banner__valor {
-    margin-bottom: 12px;
+    margin-bottom: 15px;
 }
 
 .gw-texto .gw-banner__moeda {
-    width: 28.5px;
-    height: 28.5px;
-    margin-right: 9px;
+    width: 34.5px;
+    height: 34.5px;
+    margin-right: 10.5px;
 }
 
 .gw-texto .gw-banner__total {
-    max-width: 1350px;
-    font-size: 28.5px;
+    max-width: 1950px;
+    font-size: 38.3px;
+    letter-spacing: 0.8px;
 }
 
 .gw-texto .gw-banner__botao {
-    min-height: 61.5px;
-    padding: 7.5px 28.5px;
-    font-size: 27px;
+    min-height: 90px;
+    padding: 7.5px 39px;
     border-radius: 9px;
 }
 
+.gw-texto .gw-banner__botao-texto {
+    margin: 0 0 0 7.5px;
+    font-size: 45px;
+    letter-spacing: 1.1px;
+}
+
 .gw-texto .gw-banner--lado {
-    width: 456px;
-    padding: 27px 24px 28.5px 24px;
-    border-radius: 15px;
+    width: 547.5px;
+    padding: 33px 30px 36px 30px;
 }
 
 .gw-texto .gw-banner--lado .gw-banner__titulo {
-    font-size: 40.5px;
+    margin: -3px 0 12px 0;
+    font-size: 48.8px;
+    letter-spacing: 2.7px;
 }
 
 .gw-texto .gw-banner--lado .gw-banner__total {
-    max-width: 402px;
-    font-size: 27px;
+    max-width: 484.5px;
+    font-size: 36px;
+}
+
+.gw-texto .gw-banner--lado .gw-banner__botao {
+    min-height: 82.5px;
+}
+
+.gw-texto .gw-banner--lado .gw-banner__botao-texto {
+    font-size: 42px;
 }
 
 .gw-texto .gw-levantar {
@@ -5860,7 +5877,7 @@
 }
 
 .gw-texto.gw-forma .gw-banner__recibo {
-    font-size: 33px;
+    font-size: 39px;
 }
 
 .gw-texto.gw-forma .gw-loja__pergunta .gw-loja__nota {

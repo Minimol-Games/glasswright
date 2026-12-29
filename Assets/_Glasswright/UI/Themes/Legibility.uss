@@ -27,7 +27,7 @@
 }
 
 .gw-forma .gw-banner__recibo {
-    font-size: 22px;
+    font-size: 26px;
 }
 
 .gw-forma .gw-fim__cartao-lugar {
@@ -159,8 +159,8 @@
 }
 
 .gw-amplo .gw-banner__recibo {
-    letter-spacing: 0.78px;
-    word-spacing: 2.08px;
+    letter-spacing: 0.93px;
+    word-spacing: 2.48px;
 }
 
 .gw-amplo .gw-cad__texto {

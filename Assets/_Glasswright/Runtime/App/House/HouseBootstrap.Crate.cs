@@ -6,6 +6,7 @@ using Glasswright.Core.Windows;
 using Glasswright.Framework.Input;
 using Glasswright.Framework.Picking;
 using Glasswright.House;
+using Glasswright.UI.Hud;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -108,14 +109,14 @@ namespace Glasswright.App.House
                 return;
             }
             var lines = DeliveryLines(order);
-            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            OpenBanner();
             _captions.ShowScreenHint("");
             _banner.ShowText(Text(_dispatchedTitle), Format(_dispatchedBody, lines), Text(_dispatchedHome), () =>
             {
                 _bannerLayer?.Dispose();
                 _bannerLayer = null;
                 TurnDay();
-            });
+            }, BannerPlace.YardCard);
         }
 
         /// <summary>

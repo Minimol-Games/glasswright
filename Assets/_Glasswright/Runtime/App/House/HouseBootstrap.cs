@@ -1103,7 +1103,7 @@ namespace Glasswright.App.House
             foreach (var id in banner.OrderIds)
                 if (OrderTitle(id) is { } title && title != id) windows.Add(title);
             var total = Format(_paymentTotal, banner.Total, windows.Count > 0 ? " \u00B7 " + string.Join(" \u00B7 ", windows) : "");
-            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            OpenBanner();
             _captions.ShowScreenHint(""); // HTML: b_ com Oe.bannerCb → Oe.hint("")
             _banner.Show(Text(banner.GalleryVoucher ? _galleryVoucherTitle : _paymentTitle), string.Join("\n", receipts),
                 total, Text(_paymentKeep), () => KeepPayment(desk));
@@ -1133,7 +1133,7 @@ namespace Glasswright.App.House
                 var names = Names(_toolNames, item.Package);
                 text = names.Count > 0 ? Format(_packageLine, string.Join(", ", names)) + "\n<i>" + Text(_packageCaption) + "</i>" : "";
             }
-            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            OpenBanner();
             _captions.ShowScreenHint("");
             _banner.ShowText(Text(_parcelTitle), text, Text(_parcelKeep), () => KeepPayment(desk));
         }
@@ -1500,6 +1500,13 @@ namespace Glasswright.App.House
         // HTML: He("A"), o botão A pelo último dispositivo, com o nome dele no controle em uso (A08).
         private string GlyphA() =>
             Reading.LastVia == InputVia.Gamepad ? PadButtons.Name(Text(_glyphAPad)) : Text(_glyphAKeyboard);
+
+        // A camada do banner e a tecla que aperta o botão dele (HTML: He("A")).
+        private void OpenBanner()
+        {
+            _bannerLayer ??= Owner.Open(InputLayer.Banner);
+            _banner.SetKey(GlyphA(), WithGamepad);
+        }
 
         private void SetDayCardTap() =>
             _dayCard.SetTap(GlyphA(), Reading.LastVia == InputVia.Gamepad, Text(_dayCardTap) + " \u25BE");
