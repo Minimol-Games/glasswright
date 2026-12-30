@@ -4,7 +4,7 @@ using UnityEngine.UIElements;
 namespace Glasswright.UI.Paper
 {
     /// <summary>
-    /// O papel das folhas do caderno, por cima da cor do USS (HTML: .paper, a luz radial-gradient(circle at 20% 10%,
+    /// O papel das folhas do caderno e dos papéis soltos, por cima da cor do USS (HTML: .paper, a luz radial-gradient(circle at 20% 10%,
     /// rgba(255,255,255,.5), transparent 60%) e as linhas de 1 px a cada 4; .k-cad .pg, a sombra da lombada
     /// inset 22px 0 26px -18px rgba(60,40,20,.5)).
     /// </summary>
@@ -46,6 +46,15 @@ namespace Glasswright.UI.Paper
             // Os cantos da lombada são retos: sem o recorte, que afastaria a sombra do meio do livro.
             PaperGrid.Fill(ctx, size, Columns * 2, 1, 0, p => new Color(Spine.r, Spine.g, Spine.b,
                 SoftShadow.LinearAlpha(PaperGreen, Spine.g, SpineAt(left ? size.x - p.x : p.x))));
+        }
+
+        /// <summary>Desenha a luz e as linhas de um papel solto, sem lombada.</summary>
+        internal static void DrawLoose(MeshGenerationContext ctx)
+        {
+            var size = ctx.visualElement.layout.size;
+            if (!(size.x > 0) || !(size.y > 0)) return;
+            PaperGrid.Fill(ctx, size, Columns, Rows, 0, p => new Color(1, 1, 1, LightAt(p, size)));
+            Lines(ctx, size);
         }
 
         private static void Lines(MeshGenerationContext ctx, Vector2 size)

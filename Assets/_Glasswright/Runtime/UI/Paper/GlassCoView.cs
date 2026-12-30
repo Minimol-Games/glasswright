@@ -97,6 +97,21 @@ namespace Glasswright.UI.Paper
             return label.text;
         }
 
+        // HTML: o box-shadow de #rack, #gav, .paper e #tray. A parede e o balcão cobrem o palco e recebem a sombra do que está neles.
+        private static void CastShadows(VisualElement root)
+        {
+            VisualElement wall = root.Q("loja-parede"), counter = root.Q("loja-balcao"), book = root.Q("loja-livro");
+            PaperShadow.On(wall, root.Q("loja-estante"), new Vector2(0, 10), 24, 0.45f);
+            PaperShadow.On(wall, root.Q(className: "gw-loja__gavetas"), new Vector2(0, 10), 24, 0.45f);
+            PaperShadow.On(wall, root.Q(className: "gw-loja__cartaz"), new Vector2(0, 14), 30, 0.45f);
+            PaperShadow.On(counter, book, new Vector2(0, 14), 30, 0.45f);
+            foreach (var paper in new[] { root.Q(className: "gw-loja__etiqueta"), root.Q(className: "gw-loja__pergunta-papel") })
+                PaperShadow.Under(paper, new Vector2(0, 14), 30, 0.45f);
+            var tray = root.Q(className: "gw-loja__bandeja");
+            tray.generateVisualContent += ctx => InsetShade.Draw(ctx, 0, 30, 0.4f);
+            root.Query(className: "gw-loja__papel").ForEach(paper => paper.generateVisualContent += PaperSheet.DrawLoose);
+        }
+
         private void OnEnable()
         {
             var root = _document != null ? _document.rootVisualElement : null;
@@ -126,6 +141,7 @@ namespace Glasswright.UI.Paper
             root.Q("loja-fala").RegisterCallback<ClickEvent>(_ => _actions?.Talk?.Invoke());
             root.Q("loja-parede").generateVisualContent += GlassCoArt.DrawWall;
             root.Q("loja-balcao").generateVisualContent += GlassCoArt.DrawCounter;
+            CastShadows(root);
             root.Q("loja-lista").generateVisualContent += GlassCoArt.DrawTornList;
             root.Q("loja-sineta-desenho").generateVisualContent += GlassCoArt.DrawBell;
             root.Q("loja-gavetas-placa").generateVisualContent += GlassCoArt.DrawBrass;

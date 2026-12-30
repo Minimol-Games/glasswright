@@ -60,6 +60,14 @@ namespace Glasswright.UI.Paper
             var root = _document != null ? _document.rootVisualElement : null;
             if (root == null) return;
             _screen = root.Q("disco-tela");
+            _screen.generateVisualContent += PaperDesk.Draw;
+            // HTML: o box-shadow de .rack e .paper.
+            PaperShadow.Under(root.Q(className: "gw-disco__gabinete"), new Vector2(0, 12), 24, 0.5f);
+            foreach (var paper in new[] { root.Q(className: "gw-disco__catalogo"), root.Q(className: "gw-disco__canhoto-papel") })
+            {
+                paper.generateVisualContent += PaperSheet.DrawLoose;
+                PaperShadow.Under(paper, new Vector2(0, 14), 30, 0.45f);
+            }
             root.Q<Button>("disco-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("disco-pagina-antes").clicked += () => _actions?.Page?.Invoke(_page.PageIndex - 1);
             root.Q<Button>("disco-pagina-depois").clicked += () => _actions?.Page?.Invoke(_page.PageIndex + 1);

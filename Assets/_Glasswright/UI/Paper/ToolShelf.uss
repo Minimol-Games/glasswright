@@ -229,7 +229,7 @@
     padding: 14px 18px 14px 122px;
     border-width: 0;
     border-radius: 0;
-    background-color: rgb(243, 233, 209);
+    background-color: rgb(241, 230, 204);
     rotate: -1.6deg;
 }
 
@@ -287,7 +287,7 @@
     top: 76px;
     width: 562px;
     height: 768px;
-    background-color: rgb(243, 233, 209);
+    background-color: rgb(241, 230, 204);
 }
 
 .gw-ferr__ficha > .unity-scroll-view__content-and-vertical-scroll-container > .unity-scroll-view__content-viewport > .unity-scroll-view__content-container {

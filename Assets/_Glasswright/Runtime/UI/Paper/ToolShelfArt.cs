@@ -10,7 +10,7 @@ namespace Glasswright.UI.Paper
         private const float HoleStep = 38;
         private const float HoleRadius = 2.5f;
 
-        private static readonly Color Hole = new Color(0, 0, 0, 0.35f);
+        private static readonly Color Hole = new Color(0, 0, 0, SoftShadow.DarkAlpha(0.35f));
         private static readonly Color Ink = new Color32(58, 42, 28, 255);
         private static readonly Color TagPaper = new Color32(233, 215, 166, 255);
         private static readonly Color Red = new Color32(179, 38, 30, 255);

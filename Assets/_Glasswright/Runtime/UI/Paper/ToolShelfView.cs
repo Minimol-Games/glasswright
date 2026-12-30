@@ -66,6 +66,8 @@ namespace Glasswright.UI.Paper
             return label.text;
         }
 
+        private const float BoardFrame = 8;
+
         private void OnEnable()
         {
             var root = _document != null ? _document.rootVisualElement : null;
@@ -76,6 +78,16 @@ namespace Glasswright.UI.Paper
             root.Q<Button>("ferr-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("ferr-convite").clicked += GoToTheShop;
             root.Q<Button>("ferr-chave").clicked += () => _actions?.Toggle?.Invoke();
+            _screen.generateVisualContent += PaperDesk.Draw;
+            _sheet.generateVisualContent += PaperSheet.DrawLoose;
+            root.Q("ferr-convite").generateVisualContent += PaperSheet.DrawLoose;
+            // HTML: o box-shadow de #board, .paper, .tool e .ada.
+            PaperShadow.Under(root.Q(className: "gw-ferr__painel"), new Vector2(0, 14), 30, 0.5f);
+            PaperShadow.Under(_sheet, new Vector2(0, 14), 30, 0.45f);
+            PaperShadow.Under(root.Q("ferr-convite"), new Vector2(0, 14), 30, 0.45f);
+            PaperShadow.UnderChildren(root.Q("ferr-grade"), new Vector2(0, 6), 12, 0.4f);
+            PaperShadow.Under(root.Q("ferr-ada"), new Vector2(0, 3), 6, 0.2f);
+            root.Q("ferr-furos").generateVisualContent += ctx => InsetShade.Draw(ctx, BoardFrame, 60, 0.4f);
             root.Q("ferr-furos").generateVisualContent += ToolShelfArt.DrawHoles;
             root.Q("ferr-fachada").generateVisualContent += ToolShelfArt.DrawShopFront;
             root.Q("ferr-fio").generateVisualContent += RecordCatalogueArt.DrawRowLine;
@@ -183,6 +195,7 @@ namespace Glasswright.UI.Paper
             foreach (var lesson in _page.Lessons)
             {
                 var button = NewButton("gw-ferr__licao", () => _actions?.Lesson?.Invoke(lesson.Key));
+                button.generateVisualContent += GlassCoArt.DrawBrass;
                 button.Add(NewLabel(lesson.Value, "gw-ferr__placa-texto"));
                 list.Add(button);
             }
@@ -203,8 +216,12 @@ namespace Glasswright.UI.Paper
             var tile = NewButton("gw-ferr__peca", () => _actions?.Select?.Invoke(tool.Id));
             tile.EnableInClassList("gw-ferr__peca--on", tool.Selected);
             tile.EnableInClassList("gw-ferr__peca--vem", coming);
+            PaperShadow.Follow(tile);
             Add(tile, "gw-ferr__prego");
-            Add(tile, "gw-ferr__figura").style.backgroundImage = At(_icons, tool.Index);
+            var figure = Add(tile, "gw-ferr__figura");
+            figure.style.backgroundImage = At(_icons, tool.Index);
+            // HTML: .tool canvas; a que vem pelo correio não tem sombra.
+            if (!coming) PaperShadow.Under(figure, new Vector2(0, 6), 10, 0.4f);
             tile.Add(NewLabel(Caps(tool.Source), "gw-ferr__origem"));
             if (coming)
             {
@@ -213,7 +230,12 @@ namespace Glasswright.UI.Paper
                 tag.Add(NewLabel(tool.Name, "gw-ferr__etiqueta-nome"));
                 tag.Add(NewLabel(tool.Tag, "gw-ferr__etiqueta-texto"));
             }
-            else Add(tile, "gw-ferr__placa").Add(NewLabel(tool.Name, "gw-ferr__placa-texto"));
+            else
+            {
+                var plate = Add(tile, "gw-ferr__placa");
+                plate.generateVisualContent += GlassCoArt.DrawBrass;
+                plate.Add(NewLabel(tool.Name, "gw-ferr__placa-texto"));
+            }
             if (tool.Stamp != null) tile.Add(NewLabel(Caps(tool.Stamp), "gw-ferr__nova"));
             return tile;
         }
