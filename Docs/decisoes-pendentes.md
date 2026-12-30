@@ -25,6 +25,11 @@ o lugar certo (plano, convenções ou `desvios.md`).
   enquanto o HTML mostra um fogão a lenha de tijolo e uma porta de madeira de 1907. Opções: (a) trocar só o fogão e as
   portas pelas primitivas do HTML; (b) trocar todos os móveis da oficina; (c) manter os Kenney. Enquanto isso, eles
   ficam como estão.
+- 29/12/2026 · **A letra Georgia das telas de papel** (E01–E09, E13). No HTML, os textos, as abas e os botões do caderno, da
+  Glass Co. e das outras telas de papel usam a Georgia instalada no computador. Ela não vem no jogo nem pode ser
+  distribuída sem licença, e o porte usa a Cormorant Garamond um pouco maior, que é mais fina e clara mesmo no peso mais
+  forte. Opções: (a) incluir a Gelasio, livre (licença OFL) e com as mesmas medidas da Georgia; (b) comprar a licença da
+  Georgia; (c) manter a Cormorant. Enquanto isso, fica a Cormorant.
 
 ## Decididas
 
