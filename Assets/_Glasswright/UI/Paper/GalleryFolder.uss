@@ -1,4 +1,4 @@
-/* E09 · a pasta da galeria, em 1600 × 900 (HTML: T07 vestida por NV.pastaVestir e NV.pastaCortes). O papel é uma cor só e a
+/* E09 · a pasta da galeria, em 1600 × 900 (HTML: T07 vestida por NV.pastaVestir e NV.pastaCortes). O papel é desenhado pela FolderPaper, e a
    coluna da direita é mais larga, para tudo caber sem rolar. A Georgia do HTML vira Cormorant Garamond. */
 .gw-pasta {
     position: absolute;
@@ -17,13 +17,26 @@
 
 .gw-pasta__moldura {
     position: absolute;
-    left: 29px;
+    left: 28px;
     top: 12px;
-    right: 29px;
+    right: 28px;
     bottom: 12px;
     border-width: 2px;
-    border-radius: 3px;
+    border-radius: 4px;
     border-color: rgb(185, 154, 98);
+}
+
+/* HTML: .t07::after, inset 0 0 0 5px rgba(243,232,205,.6) e 6px rgba(185,154,98,.5), com as cores medidas na tela. */
+.gw-pasta__moldura-clara {
+    flex-grow: 1;
+    border-width: 4px;
+    border-color: rgba(243, 232, 205, 0.3);
+}
+
+.gw-pasta__moldura-fio {
+    flex-grow: 1;
+    border-width: 1px;
+    border-color: rgba(185, 154, 98, 0.4);
 }
 
 .gw-pasta__texto {
@@ -37,18 +50,32 @@
 .gw-pasta__cabeca {
     position: absolute;
     left: 100px;
-    top: 28px;
-    width: 920px;
+    top: 17px;
+    width: 940px;
 }
 
+/* HTML: .canto-voltar, desenhado pela BackButtonArt. */
 .gw-pasta__voltar {
     position: absolute;
-    right: 60px;
-    top: 30px;
+    left: 20px;
+    top: 20px;
+    width: 53px;
+    height: 53px;
+    margin: 0;
+    padding: 0;
+    border-width: 1px;
+    border-radius: 14px;
+    border-color: rgb(185, 154, 98);
+    background-color: rgb(249, 241, 221);
+    color: rgb(43, 28, 17);
+}
+
+.gw-pasta__voltar:hover {
+    background-color: rgb(255, 250, 235);
 }
 
 .gw-pasta__titulo {
-    font-size: 46px;
+    font-size: 44px;
     color: rgb(42, 28, 14);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
@@ -56,21 +83,24 @@
 .gw-pasta__sub {
     margin-top: 2px;
     font-size: 18px;
+    letter-spacing: 0.3px;
     color: rgb(74, 56, 36);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-pasta__bilhete {
-    margin-top: 4px;
-    font-size: 24px;
+    margin-top: 5px;
+    font-size: 18px;
+    letter-spacing: 0.3px;
     color: rgb(74, 56, 36);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-500-italic-latin.ttf");
+    -unity-font-style: italic;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-pasta__grade {
     position: absolute;
     left: 100px;
-    top: 176px;
+    top: 165px;
     width: 930px;
     flex-direction: row;
     flex-wrap: wrap;
@@ -81,9 +111,10 @@
     height: 300px;
     margin: 0 20px 22px 0;
     padding: 14px 7px 8px 7px;
-    border-width: 1px 1px 3px 1px;
+    border-width: 1px 1px 2px 1px;
     border-radius: 4px;
     border-color: rgb(201, 179, 134);
+    border-bottom-color: rgb(185, 162, 116);
     background-color: rgb(251, 244, 224);
     align-items: center;
 }
@@ -122,13 +153,19 @@
 .gw-pasta__lado {
     position: absolute;
     left: 1050px;
-    top: 80px;
+    top: 28px;
     width: 490px;
 }
 
+.gw-pasta__previa {
+    height: 82px;
+    background-size: contain;
+}
+
 .gw-pasta__escolhido {
-    margin-bottom: 6px;
-    font-size: 31px;
+    margin: 2px 0 6px 0;
+    font-size: 20px;
+    -unity-text-align: middle-center;
     color: rgb(42, 28, 14);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
 }
@@ -149,7 +186,7 @@
 
 .gw-pasta__corte {
     width: 94px;
-    height: 63px;
+    height: 59px;
     margin: 0 5px 5px 0;
     padding: 3px 1px 1px 1px;
     border-width: 1px;
@@ -193,11 +230,29 @@
     color: rgb(92, 80, 54);
 }
 
-.gw-pasta__legenda {
-    height: 42px;
+/* HTML: .gw-tarja, o carimbo, com a linha em itálico embaixo (lá, ao lado). A dica do corte fechado ocupa o lugar dos dois. */
+.gw-pasta__legenda-caixa {
+    height: 49px;
     margin-top: 1px;
+}
+
+.gw-pasta__tarja {
+    align-self: flex-start;
+    margin-bottom: 2px;
+    padding: 0 6px;
+    border-width: 2px;
+    border-radius: 2px;
+    border-color: rgb(122, 98, 67);
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    color: rgb(122, 98, 67);
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+}
+
+.gw-pasta__legenda {
     font-size: 15px;
     color: rgb(106, 85, 53);
+    -unity-font-style: italic;
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
@@ -283,7 +338,7 @@
 }
 
 .gw-pasta__painel {
-    margin: 6px 0 12px 0;
+    margin: 6px 0 10px 0;
     padding: 10px 16px 12px 16px;
     border-width: 1px;
     border-radius: 6px;
@@ -339,7 +394,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    min-height: 56px;
+    min-height: 52px;
     margin: 0;
     padding: 4px 16px;
     border-width: 1px 1px 3px 1px;
@@ -362,7 +417,7 @@
 }
 
 .gw-pasta__aviso {
-    margin-top: 8px;
+    margin-top: 6px;
     font-size: 17px;
     color: rgb(141, 47, 34);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");

@@ -3,8 +3,8 @@ namespace Glasswright.App.House
     /// <summary>E09 · os textos da pasta da galeria, na ordem do campo do Inspector.</summary>
     internal enum GalleryFolderText
     {
-        /// <summary>Volta à oficina.</summary>
-        Close,
+        /// <summary>O carimbo sob o mostruário; {0} é quantos só existem no jogo completo.</summary>
+        CutsStamp,
 
         /// <summary>HTML: livre.titulo.</summary>
         Title,
@@ -27,7 +27,7 @@ namespace Glasswright.App.House
         /// <summary>O rótulo do mostruário; {0} é quantos estão abertos.</summary>
         Cuts,
 
-        /// <summary>A linha sob o mostruário; {0} é quantos só existem no jogo completo.</summary>
+        /// <summary>A linha ao pé do carimbo.</summary>
         CutsNote,
 
         /// <summary>O corte {0} abre com a encomenda que o ensina.</summary>

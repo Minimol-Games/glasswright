@@ -51,6 +51,9 @@ namespace Glasswright.UI.Paper
         /// <summary>O que está na tela (testes).</summary>
         internal GalleryFolderPage Page => _page;
 
+        /// <summary>O pé de um elemento, em pontos da tela (testes).</summary>
+        internal float BottomOf(string name) => _screen.Q(name).worldBound.yMax;
+
         /// <summary>O texto de um rótulo pelo nome no UXML, ou null escondido (testes).</summary>
         internal string TextOf(string name)
         {
@@ -65,7 +68,12 @@ namespace Glasswright.UI.Paper
             var root = _document != null ? _document.rootVisualElement : null;
             if (root == null) return;
             _screen = root.Q("pasta-tela");
-            root.Q<Button>("pasta-fechar").clicked += () => _actions?.Leave?.Invoke();
+            _screen.generateVisualContent += FolderPaper.Draw;
+            var back = root.Q<Button>("pasta-fechar");
+            back.generateVisualContent += BackButtonArt.Draw;
+            back.clicked += () => _actions?.Leave?.Invoke();
+            // HTML: .t07-card, 0 4px 10px rgba(20,12,6,.3).
+            PaperShadow.UnderChildren(root.Q("pasta-grade"), new Vector2(0, 4), 10, 0.3f);
             root.Q<Button>("pasta-levar").clicked += () => _actions?.Main?.Invoke();
         }
 
@@ -87,11 +95,13 @@ namespace Glasswright.UI.Paper
         {
             _page = page;
             _hoveredCut = _hoveredSize = -1;
-            Set("pasta-fechar-texto", page.Close);
             Set("pasta-titulo", page.Title);
             Set("pasta-sub", page.Subtitle);
             Set("pasta-bilhete", page.AdasNote);
             Set("pasta-escolhido", page.DesignName);
+            var chosen = page.Designs.Find(d => d.Selected)?.Picture;
+            _screen.Q("pasta-previa").style.backgroundImage = chosen != null
+                ? new StyleBackground(Background.FromRenderTexture(chosen)) : new StyleBackground(StyleKeyword.None);
             Set("pasta-cortes-rotulo", Caps(page.CutsHeading));
             Set("pasta-tamanho-rotulo", Caps(page.SizeHeading));
             Set("pasta-fixo", page.FixedSize);
@@ -127,6 +137,7 @@ namespace Glasswright.UI.Paper
             _screen.AddToClassList(HiddenClass);
             // As pinturas são do App: a tela fechada não segura nenhuma.
             _screen.Q("pasta-grade").Clear();
+            _screen.Q("pasta-previa").style.backgroundImage = new StyleBackground(StyleKeyword.None);
             _designs.Clear();
             _actions = null;
         }
@@ -234,7 +245,9 @@ namespace Glasswright.UI.Paper
         private void ShowTips()
         {
             var cut = _hoveredCut >= 0 ? _hoveredCut : _group == Group.Cuts ? _index : -1;
-            Set("pasta-legenda", (cut >= 0 ? _page.Cuts[cut].Tip : null) ?? _page.CutsNote);
+            var opens = cut >= 0 ? _page.Cuts[cut].Tip : null;
+            Set("pasta-tarja", opens == null ? Caps(_page.CutsStamp) : null);
+            Set("pasta-legenda", opens ?? _page.CutsNote);
             var size = _hoveredSize >= 0 ? _hoveredSize : _group == Group.Sizes ? _index : -1;
             var tip = _screen.Q<Label>("pasta-tamanho-legenda");
             tip.text = (size >= 0 && size < _page.Sizes.Count ? _page.Sizes[size].Tip : null) ?? "";
@@ -251,7 +264,6 @@ namespace Glasswright.UI.Paper
 
         private void ShowKeys()
         {
-            Set("pasta-fechar-tecla", Glyph("B"));
             Set("pasta-levar-tecla", Glyph("A"));
         }
 
@@ -283,6 +295,7 @@ namespace Glasswright.UI.Paper
             var design = _page.Designs[index];
             var card = NewButton("gw-pasta__cartao", Group.Designs, index);
             card.EnableInClassList("gw-pasta__cartao--on", design.Selected);
+            PaperShadow.Follow(card);
             var picture = Add(card, "gw-pasta__pintura");
             if (design.Picture != null) picture.style.backgroundImage = Background.FromRenderTexture(design.Picture);
             card.Add(NewLabel(design.Name, "gw-pasta__nome"));

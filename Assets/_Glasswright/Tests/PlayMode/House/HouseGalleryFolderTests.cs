@@ -90,6 +90,8 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Para a Galeria Pembroke", Screen.TextOf("pasta-titulo"));
             StringAssert.StartsWith("“Refazer um desenho", Screen.TextOf("pasta-bilhete"));
             Assert.AreEqual("CORTES · 2 DE 20", Screen.TextOf("pasta-cortes-rotulo"));
+            Assert.AreEqual("16 CORTES · NÃO DISPONÍVEL NA DEMO", Screen.TextOf("pasta-tarja"));
+            Assert.AreEqual("No jogo completo: 20 cortes e vitrais de até 1.000 peças.", Screen.TextOf("pasta-legenda"));
             CollectionAssert.AreEqual(new[] { "1 combinação em Bath", "inédito em Bath", "inédito em Bath" }, Page.Designs.Select(d => d.Sold));
             CollectionAssert.AreEqual(new[] { "48", "109", "192", "300", "434", "600", "800", "1.000" }, Page.Sizes.Select(x => x.Pieces));
             Assert.AreEqual("A galeria paga 110 xelins", Screen.TextOf("pasta-paga"));
@@ -108,6 +110,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.rightArrowKey);
             yield return Tap(_keyboard.rightArrowKey);
             Assert.AreEqual("Estrutura primeiro · abre quando a encomenda que ensina este corte for entregue", Screen.TextOf("pasta-legenda"));
+            Assert.IsNull(Screen.TextOf("pasta-tarja"), "a dica ocupa o lugar do carimbo");
             yield return Tap(_keyboard.leftArrowKey);
             yield return Tap(_keyboard.enterKey);
             Assert.AreEqual("69 peças, fixo neste corte", Screen.TextOf("pasta-fixo"));
@@ -167,6 +170,11 @@ namespace Glasswright.PlayMode.Tests.House
             yield return Tap(_keyboard.enterKey);
             Assert.IsTrue(Screen.Shown);
             StringAssert.StartsWith("Essa prancha já está na estante", Screen.TextOf("pasta-aviso"));
+            yield return null;
+            Assert.LessOrEqual(Screen.BottomOf("pasta-aviso"), Screen.BottomOf("pasta-moldura"), "o aviso cabe na moldura");
+            s.Options[Glasswright.Core.Options.OptionsCatalog.TextSize] = "200";
+            for (var i = 0; i < 5; i++) yield return null;
+            Assert.LessOrEqual(Screen.BottomOf("pasta-aviso"), Screen.BottomOf("pasta-moldura"), "e com a letra maior");
             yield return Tap(_keyboard.escapeKey);
             yield return null;
             Assert.IsFalse(Screen.Shown);

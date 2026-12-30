@@ -58,6 +58,22 @@ namespace Glasswright.PlayMode.Tests
         [Test]
         public void Coin_HasTheThickRingOfTheHtml() => Assert.AreEqual(4.7f / 16.3f, CoinArt.RingShare, 0.002f);
 
+        // HTML: a cor lida no navegador em três pontos da pasta, com o grão do papel, que o porte não tem.
+        [TestCase(1000, 480, 231, 213, 174)]
+        [TestCase(50, 480, 221, 201, 155)]
+        [TestCase(760, 860, 223, 203, 158)]
+        public void FolderPaperAt_MatchesTheBrowser(float x, float y, float r, float g, float b)
+        {
+            var c = FolderPaper.At(new Vector2(x, y), new Vector2(1600, 900));
+            Assert.AreEqual(r, c.r * 255, 4f);
+            Assert.AreEqual(g, c.g * 255, 4f);
+            Assert.AreEqual(b, c.b * 255, 4f);
+        }
+
+        [Test]
+        public void BackButtonFoot_OfThePaperOfTheHtml_IsTheLowerColour() =>
+            AssertColour(new Color32(234, 220, 184, 255), BackButtonArt.Foot(new Color32(249, 241, 221, 255)));
+
         private static void AssertColour(Color expected, Color actual)
         {
             Assert.AreEqual(expected.r, actual.r, 0.003f);

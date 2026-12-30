@@ -7190,7 +7190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755527634812928
-    m_Localized: Back
+    m_Localized: "{0} cuts \xB7 Not in the demo"
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797760
@@ -7222,7 +7222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797767
-    m_Localized: "{0} cuts \xB7 Not in the demo. In the full game: 20 cuts and windows of up to 1,000 pieces."
+    m_Localized: 'In the full game: 20 cuts and windows of up to 1,000 pieces.'
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797768

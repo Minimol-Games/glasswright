@@ -119,13 +119,13 @@ namespace Glasswright.App.House
             var f = _folder;
             var page = new GalleryFolderPage
             {
-                Close = Folder(GalleryFolderText.Close),
                 Title = Folder(GalleryFolderText.Title),
                 Subtitle = Folder(GalleryFolderText.Subtitle),
                 AdasNote = _folderNote ? Folder(GalleryFolderText.AdasNote) : null,
                 DesignName = StainedGlassName(f.Design),
                 CutsHeading = Folder(GalleryFolderText.Cuts, f.OpenCuts),
-                CutsNote = Folder(GalleryFolderText.CutsNote, GalleryFolder.FullGameCuts),
+                CutsStamp = Folder(GalleryFolderText.CutsStamp, GalleryFolder.FullGameCuts),
+                CutsNote = Folder(GalleryFolderText.CutsNote),
                 SizeHeading = Folder(GalleryFolderText.Size),
                 GiantsHeading = Folder(GalleryFolderText.Giants),
                 FixedSize = f.SizeIsFixed ? Folder(GalleryFolderText.FixedSize, f.Pieces) : null,
