@@ -20,6 +20,7 @@ namespace Glasswright.Editor.Tests
         [TestCase("Paper/Notebook", ".gw-cad__caixa--cab > Label", "DMSans-400", TestName = "Font_09_Notebook", Description = "HTML: th, 400")]
         [TestCase("Paper/Notebook", ".gw-cad__na-lata", "CormorantGaramond-600", TestName = "Font_17_Notebook", Description = "HTML: .lata small, Georgia 400")]
         [TestCase("Paper/GalleryFolder", ".gw-pasta__corte-nome", "DMSans-400", TestName = "Font_10_GalleryFolder", Description = "HTML: .gw-corte span, 400")]
+        [TestCase("Paper/GalleryFolder", ".gw-pasta__bilhete", "DMSans-700", TestName = "Font_18_GalleryFolder", Description = "HTML: .gw-livre-sub, 600")]
         [TestCase("Paper/GalleryFolder", ".gw-pasta__pecas", "DMSans-500", TestName = "Font_11_GalleryFolder", Description = "HTML: .chip span, 500")]
         [TestCase("Paper/GalleryFolder", ".gw-pasta__tamanho--on .gw-pasta__pecas,\n.gw-pasta__tamanho--on .gw-pasta__preco", "DMSans-700", TestName = "Font_12_GalleryFolder", Description = "HTML: .chip.ativo, 700")]
         [TestCase("Paper/GalleryFolder", ".gw-pasta__vidro", "DMSans-400", TestName = "Font_13_GalleryFolder", Description = "HTML: .gw103v, 400")]

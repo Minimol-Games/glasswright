@@ -57,8 +57,9 @@ namespace Glasswright.UI.Paper
             _tabs = root.Q("op-abas");
             _list = root.Q<ScrollView>("op-lista");
             _screen.Q("op-fundo").generateVisualContent += DrawPlanks;
-            root.Q("op-seta").generateVisualContent += DrawArrow;
-            root.Q<Button>("op-voltar").clicked += () => _actions?.Leave?.Invoke();
+            var back = root.Q<Button>("op-voltar");
+            back.generateVisualContent += BackButtonArt.Draw;
+            back.clicked += () => _actions?.Leave?.Invoke();
         }
 
         /// <summary>Abre a tela.</summary>
@@ -326,25 +327,6 @@ namespace Glasswright.UI.Paper
             p.LineTo(new Vector2(x - lean, height));
             p.ClosePath();
             p.Fill();
-        }
-
-        private static void DrawArrow(MeshGenerationContext ctx)
-        {
-            var size = ctx.visualElement.contentRect.size;
-            var p = ctx.painter2D;
-            var c = size / 2;
-            var r = size.x * 0.25f;
-            p.strokeColor = new Color32(0x2B, 0x1C, 0x11, 255);
-            p.lineWidth = 2.4f;
-            p.lineCap = LineCap.Round;
-            p.lineJoin = LineJoin.Round;
-            p.BeginPath();
-            p.MoveTo(new Vector2(c.x + r, c.y));
-            p.LineTo(new Vector2(c.x - r, c.y));
-            p.MoveTo(new Vector2(c.x, c.y - r));
-            p.LineTo(new Vector2(c.x - r, c.y));
-            p.LineTo(new Vector2(c.x, c.y + r));
-            p.Stroke();
         }
     }
 }

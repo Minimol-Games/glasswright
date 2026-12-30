@@ -47,17 +47,14 @@
     margin: 0;
     padding: 0;
     border-width: 1px;
-    border-color: rgb(201, 179, 134);
-    border-radius: 14px;
-    background-color: rgb(241, 230, 204);
+    border-color: rgb(185, 154, 98);
+    border-radius: 17px;
+    background-color: rgb(249, 241, 221);
+    color: rgb(43, 28, 17);
 }
 
 .gw-op__voltar:hover {
-    background-color: rgb(251, 244, 224);
-}
-
-.gw-op__seta {
-    flex-grow: 1;
+    background-color: rgb(255, 250, 235);
 }
 
 .gw-op__titulo {

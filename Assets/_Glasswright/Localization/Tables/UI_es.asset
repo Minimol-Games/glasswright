@@ -7186,7 +7186,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755527634812928
-    m_Localized: Volver
+    m_Localized: "{0} cortes \xB7 No disponible en la demo"
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797760
@@ -7218,7 +7218,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797767
-    m_Localized: "{0} cortes \xB7 No disponible en la demo. En el juego completo: 20 cortes y vitrales de hasta 1.000 piezas."
+    m_Localized: 'En el juego completo: 20 cortes y vitrales de hasta 1.000 piezas.'
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797768

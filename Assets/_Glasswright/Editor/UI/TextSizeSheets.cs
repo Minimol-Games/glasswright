@@ -89,9 +89,10 @@ namespace Glasswright.Editor.UI
         };
 
         // A barra de dicas, mais larga, se centra no vão à esquerda do cartão da referência (x 1404); a grade da pasta
-        // desce com o cabeçalho.
+        // desce com o cabeçalho, e a miniatura encolhe para o aviso caber.
         private const string Extras = "\n.gw-texto .gw-dicas-faixa {\n    left: 150px;\n    right: 540px;\n}\n" +
-                                      "\n.gw-texto .gw-pasta__grade {\n    top: 190px;\n}\n";
+                                      "\n.gw-texto .gw-pasta__grade {\n    top: 176px;\n}\n" +
+                                      "\n.gw-texto .gw-pasta__previa {\n    height: 64px;\n}\n";
 
         // A coluna das ferramentas alarga para o nome caber.
         private static readonly string[] WideningBoxes = { ".t06-ferr", ".t06-ferr__botao" };

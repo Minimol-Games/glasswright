@@ -15,17 +15,34 @@ namespace Glasswright.UI.Paper
         {
             var parent = paper.parent;
             var color = new Color(0, 0, 0, SoftShadow.DarkAlpha(alpha));
+            parent.generateVisualContent += ctx => Cast(ctx, paper, offset, color, blur);
+            paper.RegisterCallback<GeometryChangedEvent>(_ => parent.MarkDirtyRepaint());
+        }
+
+        /// <summary>
+        /// O mesmo para todos os filhos de <paramref name="parent"/>, que são trocados com a tela aberta: chamar uma vez, e
+        /// <see cref="Follow"/> em cada filho novo.
+        /// </summary>
+        internal static void UnderChildren(VisualElement parent, Vector2 offset, float blur, float alpha)
+        {
+            var color = new Color(0, 0, 0, SoftShadow.DarkAlpha(alpha));
             parent.generateVisualContent += ctx =>
             {
-                var style = paper.resolvedStyle;
-                if (style.display == DisplayStyle.None) return;
-                var at = Place(paper.layout, style.translate);
-                var angle = style.rotate.angle.ToRadians();
-                // A sombra gira com o papel, e o deslocamento também.
-                var turned = new Rect(at.position + offset, at.size);
-                SoftShadow.Draw(ctx, turned, color, blur, angle, at.center);
+                foreach (var paper in parent.Children()) Cast(ctx, paper, offset, color, blur);
             };
-            paper.RegisterCallback<GeometryChangedEvent>(_ => parent.MarkDirtyRepaint());
+        }
+
+        /// <summary>Redesenha a sombra quando o papel ganha lugar.</summary>
+        internal static void Follow(VisualElement paper) =>
+            paper.RegisterCallback<GeometryChangedEvent>(_ => paper.parent?.MarkDirtyRepaint());
+
+        private static void Cast(MeshGenerationContext ctx, VisualElement paper, Vector2 offset, Color color, float blur)
+        {
+            var style = paper.resolvedStyle;
+            if (style.display == DisplayStyle.None) return;
+            var at = Place(paper.layout, style.translate);
+            // A sombra gira com o papel, e o deslocamento também.
+            SoftShadow.Draw(ctx, new Rect(at.position + offset, at.size), color, blur, style.rotate.angle.ToRadians(), at.center);
         }
 
         /// <summary>O lugar do papel no pai, com a aba puxada para fora.</summary>

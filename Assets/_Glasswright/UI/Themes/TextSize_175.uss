@@ -758,15 +758,17 @@
 }
 
 .gw-texto .gw-pasta__titulo {
-    font-size: 50.6px;
+    font-size: 48.4px;
 }
 
 .gw-texto .gw-pasta__sub {
     font-size: 19.8px;
+    letter-spacing: 0.3px;
 }
 
 .gw-texto .gw-pasta__bilhete {
-    font-size: 26.4px;
+    font-size: 19.8px;
+    letter-spacing: 0.3px;
 }
 
 .gw-texto .gw-pasta__nome {
@@ -778,7 +780,7 @@
 }
 
 .gw-texto .gw-pasta__escolhido {
-    font-size: 34.1px;
+    font-size: 22px;
 }
 
 .gw-texto .gw-pasta__rotulo {
@@ -788,6 +790,11 @@
 
 .gw-texto .gw-pasta__corte-nome {
     font-size: 14.3px;
+}
+
+.gw-texto .gw-pasta__tarja {
+    font-size: 15.4px;
+    letter-spacing: 0.9px;
 }
 
 .gw-texto .gw-pasta__legenda {
@@ -6054,7 +6061,11 @@
 }
 
 .gw-texto .gw-pasta__grade {
-    top: 190px;
+    top: 176px;
+}
+
+.gw-texto .gw-pasta__previa {
+    height: 64px;
 }
 
 .gw-texto .gw-cad__folha .gw-cad__carta {

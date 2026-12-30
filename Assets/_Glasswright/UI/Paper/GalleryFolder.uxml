@@ -4,22 +4,27 @@
     <Style src="project://database/Assets/_Glasswright/UI/Paper/GalleryFolder.uss" />
     <ui:VisualElement name="pasta-tela" class="gw-pasta gw-pasta--oculto">
         <ui:VisualElement class="gw-cad__palco">
-            <ui:VisualElement class="gw-pasta__moldura" picking-mode="Ignore" />
+            <ui:VisualElement name="pasta-moldura" class="gw-pasta__moldura" picking-mode="Ignore">
+                <ui:VisualElement class="gw-pasta__moldura-clara" picking-mode="Ignore">
+                    <ui:VisualElement class="gw-pasta__moldura-fio" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
             <ui:VisualElement class="gw-pasta__cabeca" picking-mode="Ignore">
                 <ui:Label name="pasta-titulo" class="gw-pasta__texto gw-pasta__titulo" picking-mode="Ignore" />
                 <ui:Label name="pasta-sub" class="gw-pasta__texto gw-pasta__sub" picking-mode="Ignore" />
                 <ui:Label name="pasta-bilhete" class="gw-pasta__texto gw-pasta__bilhete" picking-mode="Ignore" />
             </ui:VisualElement>
-            <ui:Button name="pasta-fechar" class="gw-cad__fechar gw-pasta__voltar" focusable="false">
-                <ui:Label name="pasta-fechar-tecla" class="gw-cad__tecla" picking-mode="Ignore" />
-                <ui:Label name="pasta-fechar-texto" class="gw-cad__pilula-texto" picking-mode="Ignore" />
-            </ui:Button>
+            <ui:Button name="pasta-fechar" class="gw-pasta__voltar" focusable="false" />
             <ui:VisualElement name="pasta-grade" class="gw-pasta__grade" />
             <ui:VisualElement class="gw-pasta__lado">
+                <ui:VisualElement name="pasta-previa" class="gw-pasta__previa" picking-mode="Ignore" />
                 <ui:Label name="pasta-escolhido" class="gw-pasta__texto gw-pasta__escolhido" picking-mode="Ignore" />
                 <ui:Label name="pasta-cortes-rotulo" class="gw-pasta__texto gw-pasta__rotulo" picking-mode="Ignore" />
                 <ui:VisualElement name="pasta-cortes" class="gw-pasta__cortes" />
-                <ui:Label name="pasta-legenda" class="gw-pasta__texto gw-pasta__legenda" picking-mode="Ignore" />
+                <ui:VisualElement class="gw-pasta__legenda-caixa" picking-mode="Ignore">
+                    <ui:Label name="pasta-tarja" class="gw-pasta__texto gw-pasta__tarja" picking-mode="Ignore" />
+                    <ui:Label name="pasta-legenda" class="gw-pasta__texto gw-pasta__legenda" picking-mode="Ignore" />
+                </ui:VisualElement>
                 <ui:Label name="pasta-tamanho-rotulo" class="gw-pasta__texto gw-pasta__rotulo" picking-mode="Ignore" />
                 <ui:VisualElement name="pasta-tamanhos" class="gw-pasta__tamanhos" />
                 <ui:Label name="pasta-fixo" class="gw-pasta__texto gw-pasta__fixo" picking-mode="Ignore" />

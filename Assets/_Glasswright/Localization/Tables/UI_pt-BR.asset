@@ -7190,7 +7190,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755527634812928
-    m_Localized: Voltar
+    m_Localized: "{0} cortes \xB7 N\xE3o dispon\xEDvel na demo"
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797760
@@ -7222,7 +7222,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797767
-    m_Localized: "{0} cortes \xB7 N\xE3o dispon\xEDvel na demo. No jogo completo: 20 cortes e vitrais de at\xE9 1.000 pe\xE7as."
+    m_Localized: "No jogo completo: 20 cortes e vitrais de at\xE9 1.000 pe\xE7as."
     m_Metadata:
       m_Items: []
   - m_Id: 8755528087797768

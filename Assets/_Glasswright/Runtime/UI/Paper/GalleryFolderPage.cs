@@ -5,7 +5,6 @@ namespace Glasswright.UI.Paper
     /// <summary>E09 · tudo o que a pasta da galeria mostra, já em texto; o que é null some.</summary>
     public sealed class GalleryFolderPage
     {
-        public string Close { get; set; }
         public string Title { get; set; }
         public string Subtitle { get; set; }
 
@@ -18,7 +17,10 @@ namespace Glasswright.UI.Paper
         public string CutsHeading { get; set; }
         public List<GalleryFolderCut> Cuts { get; } = new List<GalleryFolderCut>();
 
-        /// <summary>A linha sob o mostruário enquanto nenhum corte fechado está em foco.</summary>
+        /// <summary>O carimbo dos cortes que não estão na demo.</summary>
+        public string CutsStamp { get; set; }
+
+        /// <summary>A linha sob o carimbo enquanto nenhum corte fechado está em foco.</summary>
         public string CutsNote { get; set; }
 
         public string SizeHeading { get; set; }
