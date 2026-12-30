@@ -65,6 +65,7 @@ namespace Glasswright.App.House
             var now = Time.realtimeSinceStartupAsDouble;
             Reading.Close(now);
             var layer = Owner.Open(InputLayer.Takeover);
+            SetHudVisible(false);
             _gazetteView.Show(GazetteContent(issue), Reading.LastVia == InputVia.Gamepad, () => KeepCutting(issue, layer, then));
         }
 
@@ -75,6 +76,7 @@ namespace Glasswright.App.House
         {
             GazetteFlow.Keep(State, issue);
             _gazetteView.Close();
+            SetHudVisible(true);
             try
             {
                 // A camada sai no quadro seguinte, para a tecla do botão não chegar à casa.

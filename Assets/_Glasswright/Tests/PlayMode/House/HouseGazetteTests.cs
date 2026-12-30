@@ -86,6 +86,7 @@ namespace Glasswright.PlayMode.Tests.House
                 return paper.Shown;
             });
             Assert.AreEqual(InputLayer.Takeover, _boot.Owner.Top);
+            Assert.IsFalse(_boot.Captions.Visible, "o véu deixa ver a loja, sem o HUD");
             Assert.AreEqual("GAZETA DE MERROWBY", paper.TextOf("gaz-nome"));
             Assert.AreEqual("A Oficina Penrose tem nova oficial de vitrais", paper.TextOf("gaz-manchete"));
             StringAssert.Contains("Com “Pássaros na sala”, instalado ontem na casa dos Ellery, a cidade", paper.TextOf("gaz-abre"));
@@ -102,6 +103,7 @@ namespace Glasswright.PlayMode.Tests.House
             yield return null;
             Assert.IsFalse(paper.Shown);
             Assert.IsNull(_boot.Owner.Top);
+            Assert.IsTrue(_boot.Captions.Visible);
             Assert.IsNull(s.PendingTitleIndex);
             StringAssert.StartsWith("O recorte foi para o", Caption);
             _boot.Reading.Close(Time.realtimeSinceStartupAsDouble);

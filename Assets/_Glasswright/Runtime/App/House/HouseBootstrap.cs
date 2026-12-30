@@ -1864,14 +1864,14 @@ namespace Glasswright.App.House
             _controlsKey = key;
             var pad = key.Item5;
             _pills.Clear();
+            // HTML: body.gwContempla e a trava do jornal (GW94.lock), sem o voltar e sem as pílulas.
+            if (_hudHidden)
+            {
+                _controls.Hide();
+                return;
+            }
             if (Navigation.Screen != null)
             {
-                // HTML: body.gwContempla, sem o voltar e sem as pílulas.
-                if (_hudHidden)
-                {
-                    _controls.Hide();
-                    return;
-                }
                 if (!covered)
                 {
                     var spot = _input.Focused;

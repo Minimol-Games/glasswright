@@ -8,7 +8,6 @@
     bottom: 0;
     align-items: center;
     justify-content: center;
-    background-color: rgb(24, 15, 9);
 }
 
 .gw-gazeta--oculto {
@@ -66,7 +65,7 @@
 }
 
 .gw-gazeta__duplo {
-    height: 4px;
+    height: 3px;
     border-top-width: 1px;
     border-bottom-width: 1px;
     border-color: rgb(36, 26, 18);
@@ -213,25 +212,27 @@
     padding: 0 24px;
     border-width: 1px;
     border-radius: 27px;
-    border-color: rgb(201, 162, 90);
-    background-color: rgb(246, 233, 207);
+    border-color: rgb(171, 137, 77);
+    background-color: rgb(43, 28, 17);
 }
 
 .gw-gazeta__botao:hover {
-    background-color: rgb(255, 246, 224);
+    background-color: rgb(59, 39, 23);
 }
 
 .gw-gazeta__tecla {
     margin: 0 12px 0 0;
     padding: 2px 8px;
-    border-width: 2px;
-    border-radius: 6px;
-    border-color: rgb(36, 26, 18);
+    border-width: 0;
+    border-radius: 5px;
+    color: rgb(43, 28, 17);
+    background-color: rgb(226, 184, 102);
     font-size: 15px;
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-gazeta__botao-texto {
     font-size: 21px;
+    color: rgb(251, 244, 224);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }

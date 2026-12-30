@@ -88,6 +88,22 @@ namespace Glasswright.PlayMode.Tests
         }
 
         [Test]
+        public void NewsPaperLightAt_FadesFromTheTopLeft()
+        {
+            var sheet = new Vector2(900, 700);
+            Assert.AreEqual(0.35f, NewsPaper.LightAt(new Vector2(180, 70), sheet), 1e-4f);
+            Assert.AreEqual(0f, NewsPaper.LightAt(sheet, sheet), 1e-4f);
+        }
+
+        [Test]
+        public void NewsPaperVeilAt_LetsTheShopShowInTheMiddle()
+        {
+            var screen = new Vector2(1600, 900);
+            Assert.AreEqual(0.82f, NewsPaper.VeilAt(new Vector2(800, 378), screen).a, 1e-3f);
+            Assert.AreEqual(0.95f, NewsPaper.VeilAt(screen, screen).a, 1e-3f);
+        }
+
+        [Test]
         public void BackButtonFoot_OfThePaperOfTheHtml_IsTheLowerColour() =>
             AssertColour(new Color32(234, 220, 184, 255), BackButtonArt.Foot(new Color32(249, 241, 221, 255)));
 

@@ -354,7 +354,7 @@ namespace Glasswright.App.House
             LightTheWindow();
             VisitRoom.ReactToTheLight();
             _house.CutScreenPerspective(InstallView.RevealCamera, (float)InstallLayout.RevealFieldOfView);
-            SetInstallHud(false);
+            SetHudVisible(false);
             _cardAt = now + ContemplationSeconds;
             _captions.ShowScreenHint("");
             Offer(InstallView.AnywhereSpot, _seeCardVerb);
@@ -415,7 +415,7 @@ namespace Glasswright.App.House
             SyncInstall();
         }
 
-        private void SetInstallHud(bool on)
+        private void SetHudVisible(bool on)
         {
             _hudHidden = !on;
             _captions.SetVisible(on);
@@ -427,7 +427,7 @@ namespace Glasswright.App.House
         {
             if (double.IsPositiveInfinity(_cardAt)) return;
             _cardAt = double.PositiveInfinity;
-            SetInstallHud(true);
+            SetHudVisible(true);
             _input.SetHotspots(Array.Empty<Hotspot>());
             ShowClient(Installing.OrderId, CharacterExpression.Surprised);
             // HTML: GWBinst.retrato(…, !0), a cor do vitral aos pés do cliente.
@@ -476,7 +476,7 @@ namespace Glasswright.App.House
             if (Reading.Active != null) Reading.Close(Time.realtimeSinceStartupAsDouble);
             Installing.CloseCard();
             _cardAt = _clientSpeaksAt = double.PositiveInfinity;
-            SetInstallHud(true);
+            SetHudVisible(true);
             TurnDay();
         }
 
@@ -494,7 +494,7 @@ namespace Glasswright.App.House
             {
                 if (InstallView == null || !InstallView.Shown) return;
                 InstallView.Hide();
-                if (_hudHidden) SetInstallHud(true);
+                if (_hudHidden) SetHudVisible(true);
                 _captions.HideSeal();
                 ReleaseInstallArt();
                 return;
