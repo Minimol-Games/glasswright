@@ -14,6 +14,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Glasswright.PlayMode.Tests.House
 {
@@ -63,9 +64,10 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         /// <summary>A capela da Irene aceita sem vidro (rubis 0,2, âmbares 0,3 e azuis 0,2), e a ida à loja pelo mapa.</summary>
-        private IEnumerator EnterTheShop(int coins)
+        private IEnumerator EnterTheShop(int coins, string language = "pt-BR", bool withOrder = true)
         {
             yield return LoadScene();
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
             var s = _boot.State;
             s.Sheets.Clear();
             s.Day = 5;
@@ -89,6 +91,13 @@ namespace Glasswright.PlayMode.Tests.House
             s.Glass.Cargo = null;
             s.Glass.Guarded.Clear();
             s.Glass.AcceptedWithoutGlass = "E05";
+            if (!withOrder)
+            {
+                s.Orders["E05"] = OrderStage.NotArrived;
+                s.CurrentOrder = null;
+                s.Accepted = false;
+                s.Glass.AcceptedWithoutGlass = null;
+            }
             _boot.House.Find(RoomIds.Shop).Station("porta").Activate();
             yield return null;
             Assert.AreEqual(ScreenIds.Map, _boot.Navigation.Screen);
@@ -119,6 +128,21 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("60 xelins", Page.Drawers[0].Status);
             Assert.IsFalse(Page.BellEnabled);
             Assert.AreEqual("anote algo primeiro", Shop.TextOf("loja-sineta-nota"));
+        }
+
+        [UnityTest]
+        public IEnumerator Speech_NeverCoversTheGlassList([Values("pt-BR", "en", "es")] string language)
+        {
+            yield return EnterTheShop(900, language, false);
+            yield return null;
+            var root = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None)
+                .Select(d => d.rootVisualElement?.Q("loja-fala")).First(e => e != null).parent;
+            var rows = root.Q("loja-lista-linhas");
+            var speech = root.Q("loja-fala");
+            Assert.AreEqual(5, rows.childCount);
+            Assert.Greater(rows.worldBound.height, 0);
+            Assert.LessOrEqual(rows[4].worldBound.yMax, speech.worldBound.yMin + 0.5f, "a última cor aparece inteira");
+            Assert.LessOrEqual(speech.worldBound.yMax, root.Q("loja-balcao").worldBound.yMin, "sem encostar no balcão");
         }
 
         [UnityTest]

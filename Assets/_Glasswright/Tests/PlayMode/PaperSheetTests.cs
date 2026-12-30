@@ -95,6 +95,12 @@ namespace Glasswright.PlayMode.Tests
             Assert.AreEqual(0f, NewsPaper.LightAt(sheet, sheet), 1e-4f);
         }
 
+        [TestCase(480, 0, TestName = "SpeechDrop_ShortList_StaysPut")]
+        [TestCase(530, 38, TestName = "SpeechDrop_LongList_GoesDown")]
+        [TestCase(700, 86, TestName = "SpeechDrop_StopsAboveTheCounter")]
+        public void SpeechDrop(float listEnd, float drop) =>
+            Assert.AreEqual(drop, GlassCoView.SpeechDrop(listEnd, new Rect(1294, 500, 270, 100), 700), 0.01f);
+
         [Test]
         public void NewsPaperVeilAt_LetsTheShopShowInTheMiddle()
         {
