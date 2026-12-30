@@ -66,6 +66,30 @@ namespace Glasswright.PlayMode.Tests.Sandbox
             return new Vector2(screen.x, Screen.height - screen.y);
         }
 
+        [TestCase(150, 560, TestName = "UsageBar_ShortText_KeepsTheHtmlWidth")]
+        [TestCase(300, 468, TestName = "UsageBar_LongText_Shrinks")]
+        [TestCase(900, 280, TestName = "UsageBar_NeverUnderHalf")]
+        public void UsageBar(float text, float bar) => Assert.AreEqual(bar, CuttingTableCanvas.UsageBarFor(text), 0.01f);
+
+        [UnityTest]
+        public IEnumerator UsageText_StaysOnTheMat([Values("pt-BR", "en", "es")] string language)
+        {
+#if UNITY_EDITOR
+            yield return UnityEditor.SceneManagement.EditorSceneManager.LoadSceneAsyncInPlayMode(
+                ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
+#endif
+            yield return LocalizationSettings.InitializationOperation;
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
+            yield return null;
+            var view = Object.FindAnyObjectByType<CuttingTableView>();
+            var (table, art) = Table();
+            view.Open(table, art, "A cozinha");
+            for (var i = 0; i < 4; i++) yield return null;
+            var text = view.Element("cut-usage-text");
+            Assert.Greater(text.layout.width, 0);
+            Assert.LessOrEqual(text.layout.xMax, 1440, "a frase acaba no tapete, sem entrar no painel das folhas");
+        }
+
         [UnityTest]
         public IEnumerator Open_ChooseScoreAndHouseCut_ClosesWithTheSheets()
         {

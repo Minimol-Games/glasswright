@@ -23,6 +23,10 @@ namespace Glasswright.UI.Bench
     {
         private static readonly double4 Sheet = SheetLayout.Sheet;
 
+        // HTML: a barra de 560 px, com a frase 16 px depois. O tapete acaba em 1440.
+        private const float FullUsageBar = 560, UsageGap = 16, MatTextEnd = 1424;
+
+
         // HTML: textura(x, …, 40, 24) recortada no retângulo redondo de 32 × 18 da peça do monte.
         private const int ChipWidth = 40, ChipHeight = 24;
         private static readonly TriangleMesh Chip = TexturedShapes.RoundRect(-16, -9, 32, 18, 4);
@@ -60,6 +64,9 @@ namespace Glasswright.UI.Bench
 
         /// <summary>A folha da estante sob o ponteiro (HTML: st.hover "op" + j), ou −1.</summary>
         internal int HoverSheet { get; set; } = -1;
+
+        /// <summary>A largura da barra do rendimento.</summary>
+        internal float UsageBar { get; set; } = FullUsageBar;
 
         /// <summary>
         /// A cor do último texto da lista de cores, que o HTML deixa no fillStyle e usa nos buracos dos moldes que
@@ -159,13 +166,22 @@ namespace Glasswright.UI.Bench
             if (breaking) Falls(mgc, p, table, layout, color, glass);
             // quanto da folha vai
             var by = Sheet.y + Sheet.w + 22;
-            RoundRect(p, Sheet.x + 140, by + 2, 560, 18, 9);
+            RoundRect(p, Sheet.x + 140, by + 2, UsageBar, 18, 9);
             p.fillColor = new Color(243 / 255f, 234 / 255f, 216 / 255f, .15f);
             p.Fill();
-            RoundRect(p, Sheet.x + 140, by + 2, 560 * math.min(1, layout.Usage), 18, 9);
+            RoundRect(p, Sheet.x + 140, by + 2, UsageBar * math.min(1, layout.Usage), 18, 9);
             p.fillColor = Parse("#D9A847");
             p.Fill();
         }
+
+        /// <summary>
+        /// A barra encolhe para a frase do rendimento acabar dentro do tapete; no HTML a frase passa para o painel das folhas.
+        /// </summary>
+        internal static float UsageBarFor(float textWidth) =>
+            Mathf.Clamp(MatTextEnd - textWidth - UsageGap - (float)(Sheet.x + 140), FullUsageBar / 2, FullUsageBar);
+
+        /// <summary>Onde a frase começa.</summary>
+        internal float UsageTextLeft => (float)(Sheet.x + 140) + UsageBar + UsageGap;
 
         // HTML: o risco da roda: cada caneta anda pelo contorno dos seus moldes, e o cortador vai na ponta.
         private void Pens(Painter2D p, CuttingTable table, SheetLayout layout)

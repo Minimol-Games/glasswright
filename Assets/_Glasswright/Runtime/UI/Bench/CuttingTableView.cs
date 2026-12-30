@@ -162,6 +162,8 @@ namespace Glasswright.UI.Bench
                 _sheets[j].RegisterCallback<PointerLeaveEvent>(_ => { if (_canvas.HoverSheet == index) SetHoverSheet(-1); });
                 _sheetNameLabels[j] = _root.Q<Label>($"cut-sheet-{j}-name");
             }
+            var usage = _root.Q<Label>("cut-usage-text");
+            usage.RegisterCallback<GeometryChangedEvent>(_ => FitUsage(usage));
             // HTML: o wheel da tela não passa para a bancada.
             _root.RegisterCallback<WheelEvent>(e => e.StopPropagation());
             _root.RegisterCallback<GeometryChangedEvent>(_ => Fit());
@@ -348,6 +350,14 @@ namespace Glasswright.UI.Bench
             _root?.Q("cut-family-" + family + "-swatch").style.backgroundImage.value.renderTexture;
 
         private void SetText(string name, string text) => _root.Q<Label>(name).text = text;
+
+        private void FitUsage(Label usage)
+        {
+            if (usage.layout.width <= 0) return;
+            _canvas.UsageBar = CuttingTableCanvas.UsageBarFor(usage.layout.width);
+            usage.style.left = _canvas.UsageTextLeft;
+            _canvas.MarkDirtyRepaint();
+        }
 
         private void Show(string name, bool shown, string text) => Show(name, shown, () => text);
 
