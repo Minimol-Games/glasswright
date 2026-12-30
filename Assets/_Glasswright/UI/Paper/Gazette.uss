@@ -84,7 +84,7 @@
 .gw-gazeta__dado {
     font-size: 14px;
     letter-spacing: 1.2px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-gazeta__ante {
@@ -176,7 +176,7 @@
     font-size: 14px;
     letter-spacing: 1.8px;
     -unity-text-align: middle-center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-gazeta__titulo-nome {

@@ -113,7 +113,7 @@
     font-size: 19px;
     white-space: normal;
     color: var(--gw-tinta);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-pausa__ajuda--on {

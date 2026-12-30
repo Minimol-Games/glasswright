@@ -159,6 +159,7 @@
     border-color: #8E6124;
     background-color: #E4B252;
     color: #2A1806;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .t06-fim__btn--primario:hover,

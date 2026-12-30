@@ -117,7 +117,7 @@
     color: #55504A;
     white-space: normal;
     -unity-text-align: middle-center;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 /* HTML: #ficha .gwSelo, carimbo #a8322a no meio do desenho, girado −9°. */

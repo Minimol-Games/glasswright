@@ -281,7 +281,7 @@
 .gw-fim__pular-texto {
     font-size: 18px;
     color: rgb(185, 178, 162);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
 
 .gw-fim__obrigado {
