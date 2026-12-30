@@ -58,6 +58,23 @@ namespace Glasswright.PlayMode.Tests
         [Test]
         public void Coin_HasTheThickRingOfTheHtml() => Assert.AreEqual(4.7f / 16.3f, CoinArt.RingShare, 0.002f);
 
+        [Test]
+        public void InsetShadeAt_IsHalfOnTheEdge_AndFadesInside()
+        {
+            var box = new Vector2(960, 768);
+            Assert.AreEqual(0.5f, InsetShade.At(new Vector2(0, 384), box, 60), 1e-3f);
+            Assert.AreEqual(0.75f, InsetShade.At(Vector2.zero, box, 60), 1e-3f, "no canto as duas beiradas se somam");
+            Assert.Less(InsetShade.At(box / 2, box, 60), 0.001f);
+        }
+
+        [Test]
+        public void IsOpaque_TranslucentPaper_CastsNoShadow()
+        {
+            Assert.IsTrue(PaperShadow.IsOpaque(new Color32(47, 74, 58, 255)));
+            Assert.IsFalse(PaperShadow.IsOpaque(new Color(0.9f, 0.86f, 0.74f, 0.55f)), "a prancha nova");
+            Assert.IsFalse(PaperShadow.IsOpaque(Color.clear), "a ferramenta que vem pelo correio");
+        }
+
         // HTML: a cor lida no navegador em três pontos da pasta, com o grão do papel, que o porte não tem.
         [TestCase(1000, 480, 231, 213, 174)]
         [TestCase(50, 480, 221, 201, 155)]

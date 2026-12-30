@@ -57,6 +57,12 @@ namespace Glasswright.UI.Paper
             var root = _document != null ? _document.rootVisualElement : null;
             if (root == null) return;
             _screen = root.Q("pran-tela");
+            _screen.generateVisualContent += PaperDesk.Draw;
+            var sheet = root.Q(className: "gw-pran__ficha");
+            sheet.generateVisualContent += PaperSheet.DrawLoose;
+            // HTML: o box-shadow de .paper e .pr.
+            PaperShadow.Under(sheet, new Vector2(0, 14), 30, 0.45f);
+            PaperShadow.UnderChildren(root.Q("pran-fila"), new Vector2(0, 12), 24, 0.45f);
             root.Q<Button>("pran-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("pran-levar").clicked += () => _actions?.Main?.Invoke();
             root.Q<Button>("pran-desfazer").clicked += () => _actions?.Undo?.Invoke();
@@ -152,6 +158,7 @@ namespace Glasswright.UI.Paper
         private VisualElement NewCard(BoardShelfCard card, int index)
         {
             var tile = NewButton("gw-pran__folha", () => _actions?.Select?.Invoke(index));
+            PaperShadow.Follow(tile);
             tile.RegisterCallback<PointerEnterEvent>(_ => Hover(index));
             tile.EnableInClassList("gw-pran__folha--par", index % 2 == 1);
             tile.EnableInClassList("gw-pran__folha--on", index == _page.Selected);

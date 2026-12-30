@@ -83,7 +83,8 @@
 .gw-pran__folha--nova {
     justify-content: center;
     border-width: 0;
-    background-color: rgba(233, 220, 188, 0.55);
+    /* HTML: opacidade .55; em luz linear, o mesmo tom sobre a mesa pede .36. */
+    background-color: rgba(233, 220, 188, 0.36);
 }
 
 .gw-pran__tracejado {
@@ -165,7 +166,7 @@
     padding: 26px 30px;
     border-width: 0 0 2px 0;
     border-color: rgb(201, 179, 134);
-    background-color: rgb(243, 233, 209);
+    background-color: rgb(241, 230, 204);
 }
 
 .gw-pran__cab {

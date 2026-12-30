@@ -62,6 +62,13 @@ namespace Glasswright.UI.Paper
             root.Q<Button>("est-fechar").clicked += () => _actions?.Leave?.Invoke();
             root.Q<Button>("est-loja").clicked += () => _actions?.Shop?.Invoke();
             root.Q<Button>("est-galeria").clicked += () => _actions?.Gallery?.Invoke();
+            _screen.generateVisualContent += PaperDesk.Draw;
+            _sheet.generateVisualContent += PaperSheet.DrawLoose;
+            // HTML: o box-shadow de .clipb, .paper, .clipb:before e .note.
+            PaperShadow.Under(root.Q(className: "gw-est__prancheta"), new Vector2(0, 16), 34, 0.5f);
+            PaperShadow.Under(_sheet, new Vector2(0, 14), 30, 0.45f);
+            PaperShadow.On(_sheet, root.Q("est-clipe"), new Vector2(0, 3), 6, 0.4f);
+            PaperShadow.Under(root.Q("est-bilhete"), new Vector2(0, 6), 12, 0.35f);
             root.Q("est-movel").generateVisualContent += RackLedgerArt.DrawShelf;
             root.Q("est-clipe").generateVisualContent += RackLedgerArt.DrawClip;
             root.Q("est-tracejado").generateVisualContent +=
