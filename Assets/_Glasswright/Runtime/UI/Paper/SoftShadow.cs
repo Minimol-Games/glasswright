@@ -19,6 +19,16 @@ namespace Glasswright.UI.Paper
         internal static float DarkAlpha(float alpha) => 1 - Mathf.Pow(1 - alpha, 2.2f);
 
         /// <summary>
+        /// A opacidade que, em luz linear, põe o tom <paramref name="over"/> sobre <paramref name="under"/> como o navegador
+        /// põe com <paramref name="alpha"/>. Os tons são os bytes da cor, de 0 a 1.
+        /// </summary>
+        internal static float LinearAlpha(float under, float over, float alpha)
+        {
+            float from = Mathf.GammaToLinearSpace(under), to = Mathf.GammaToLinearSpace(over);
+            return (from - Mathf.GammaToLinearSpace(Mathf.Lerp(under, over, alpha))) / (from - to);
+        }
+
+        /// <summary>
         /// A mancha de <paramref name="rect"/> em volta de <paramref name="pivot"/>, girada <paramref name="angle"/> rad.
         /// </summary>
         internal static void Draw(MeshGenerationContext ctx, Rect rect, Color color, float blur, float angle = 0,
@@ -79,6 +89,6 @@ namespace Glasswright.UI.Paper
             Mathf.Clamp01(Normal((x - from) / sigma) - Normal((x - to) / sigma));
 
         // A normal acumulada, pela aproximação logística (erro < 0,01).
-        private static float Normal(float z) => 1 / (1 + Mathf.Exp(-1.702f * z));
+        internal static float Normal(float z) => 1 / (1 + Mathf.Exp(-1.702f * z));
     }
 }

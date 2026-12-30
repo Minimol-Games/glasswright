@@ -38,11 +38,11 @@
     padding-right: 10px;
 }
 
-/* HTML: .coin, .85em, #e6b24c com o aro de dentro #b9862c (desenhada no código). */
+/* HTML: .coin, .85em (desenhada pela CoinArt). */
 .gw-status__coin {
     width: 17px;
     height: 17px;
-    margin-right: 8px;
+    margin-right: 12px;
 }
 
 /* HTML: #gwCoins b, 700 1.3em na fonte de exibição. */

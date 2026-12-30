@@ -45,18 +45,11 @@ namespace Glasswright.UI.Paper
         private const float CraftStep = 120f;
         private const int NowIndex = -1;
 
-        // HTML: radial-gradient(1200px 700px at 40% 45%, #4a321f, #2b1c11 55%, #170f09).
-        private static readonly Color DeskLight = new Color32(74, 50, 31, 255);
-        private static readonly Color DeskMiddle = new Color32(43, 28, 17, 255);
-        private static readonly Color DeskDark = new Color32(23, 15, 9, 255);
-
-        // HTML: inset 22px 0 26px -18px rgba(60,40,20,.5), a sombra da lombada.
-        private static readonly Color Gutter = new Color(60 / 255f, 40 / 255f, 20 / 255f, 0.42f);
         private static readonly Color Ink = new Color32(58, 42, 28, 255);
         private static readonly Color Green = new Color32(63, 90, 69, 255);
         private static readonly Color Eyelet = new Color32(43, 28, 17, 255);
         private static readonly Color EyeletRing = new Color32(184, 138, 58, 255);
-        private const float GutterWidth = 26f;
+        private const float PageRadius = 4f;
 
         // HTML: janela(q, 150, 190), com 4 px de folga e a cruz a 52% da altura.
         private static readonly Color WindowFill = new Color32(239, 230, 207, 255);
@@ -67,7 +60,6 @@ namespace Glasswright.UI.Paper
         private const float DashLength = 5f;
         private const float PictureWidth = 150f;
         private const float PictureHeight = 190f;
-        private const int DeskSegments = 48;
 
         // HTML: mini(q, 82, 100) e a borda tracejada de .thumb i; .ros.on, radial-gradient(circle at 35% 30%).
         private const float ThumbWidth = 82f;
@@ -172,12 +164,26 @@ namespace Glasswright.UI.Paper
                 _leftPages[i] = root.Q("cad-esq-" + i);
                 _rightPages[i] = root.Q("cad-dir-" + i);
             }
-            _screen.generateVisualContent += DrawDesk;
+            _screen.generateVisualContent += PaperDesk.Draw;
             _left = root.Q<ScrollView>("cad-esq");
             _right = root.Q<ScrollView>("cad-dir");
-            _left.generateVisualContent += ctx => DrawGutter(ctx, true);
-            _right.generateVisualContent += ctx => DrawGutter(ctx, false);
+            _left.generateVisualContent += ctx => PaperSheet.Draw(ctx, true, PageRadius);
+            _right.generateVisualContent += ctx => PaperSheet.Draw(ctx, false, PageRadius);
+            CastShadows(root);
         }
+
+        // HTML: o box-shadow de .k-cad #book, .now, .slip, .letter e .tb.
+        private static void CastShadows(VisualElement root)
+        {
+            Cast(root, "gw-cad__livro", new Vector2(0, 20), 44, 0.6f);
+            Cast(root, "gw-cad__agora", new Vector2(0, 3), 8, 0.2f);
+            Cast(root, "gw-cad__papel", new Vector2(0, 3), 8, 0.25f);
+            Cast(root, "gw-cad__carta", new Vector2(0, 4), 12, 0.25f);
+            Cast(root, "gw-cad__aba", new Vector2(4, 4), 8, 0.4f);
+        }
+
+        private static void Cast(VisualElement root, string className, Vector2 offset, float blur, float alpha) =>
+            root.Query(className: className).ForEach(paper => PaperShadow.Under(paper, offset, blur, alpha));
 
         /// <summary>Abre o caderno na página Hoje. O caderno fecha antes de qualquer escolha.</summary>
         public void Show(NotebookToday today, bool pad, NotebookActions actions)
@@ -1034,64 +1040,6 @@ namespace Glasswright.UI.Paper
             row.Add(NewLabel(tag.Content, "gw-cad__etiqueta-texto"));
             row.Add(NewLabel(Upper(tag.Line), "gw-cad__etiqueta-linha"));
             return row;
-        }
-
-        // A luz da mesa: do centro claro a 40% × 45% até o escuro das bordas, com a cor por vértice.
-        private static void DrawDesk(MeshGenerationContext ctx)
-        {
-            var size = ctx.visualElement.layout.size;
-            if (size.x <= 0 || size.y <= 0) return;
-            var centre = new Vector2(size.x * 0.4f, size.y * 0.45f);
-            // HTML: a elipse de 1200 × 700 num palco de 1600 × 900.
-            var radius = new Vector2(size.x * 0.75f, size.y * 700f / 900f);
-            var mesh = ctx.Allocate(1 + DeskSegments * 2, DeskSegments * 9);
-            mesh.SetNextVertex(new Vertex { position = new Vector3(centre.x, centre.y, Vertex.nearZ), tint = DeskLight });
-            for (var ring = 0; ring < 2; ring++)
-            {
-                for (var i = 0; i < DeskSegments; i++)
-                {
-                    var a = i * Mathf.PI * 2 / DeskSegments;
-                    var p = centre + Vector2.Scale(radius, new Vector2(Mathf.Cos(a), Mathf.Sin(a))) * (ring == 0 ? 0.55f : 1f);
-                    p = Vector2.Max(Vector2.zero, Vector2.Min(size, p));
-                    mesh.SetNextVertex(new Vertex
-                    {
-                        position = new Vector3(p.x, p.y, Vertex.nearZ),
-                        tint = ring == 0 ? DeskMiddle : DeskDark,
-                    });
-                }
-            }
-            for (var i = 0; i < DeskSegments; i++)
-            {
-                var j = (i + 1) % DeskSegments;
-                Triangle(mesh, 0, 1 + i, 1 + j);
-                Triangle(mesh, 1 + i, 1 + DeskSegments + i, 1 + DeskSegments + j);
-                Triangle(mesh, 1 + i, 1 + DeskSegments + j, 1 + j);
-            }
-        }
-
-        private static void DrawGutter(MeshGenerationContext ctx, bool left)
-        {
-            var size = ctx.visualElement.layout.size;
-            if (size.x <= GutterWidth) return;
-            var dark = left ? size.x : 0f;
-            var clear = left ? size.x - GutterWidth : GutterWidth;
-            var none = new Color(Gutter.r, Gutter.g, Gutter.b, 0);
-            var x0 = Mathf.Min(dark, clear);
-            var x1 = Mathf.Max(dark, clear);
-            var mesh = ctx.Allocate(4, 6);
-            mesh.SetNextVertex(new Vertex { position = new Vector3(x0, 0, Vertex.nearZ), tint = left ? none : Gutter });
-            mesh.SetNextVertex(new Vertex { position = new Vector3(x1, 0, Vertex.nearZ), tint = left ? Gutter : none });
-            mesh.SetNextVertex(new Vertex { position = new Vector3(x1, size.y, Vertex.nearZ), tint = left ? Gutter : none });
-            mesh.SetNextVertex(new Vertex { position = new Vector3(x0, size.y, Vertex.nearZ), tint = left ? none : Gutter });
-            Triangle(mesh, 0, 1, 2);
-            Triangle(mesh, 0, 2, 3);
-        }
-
-        private static void Triangle(MeshWriteData mesh, int a, int b, int c)
-        {
-            mesh.SetNextIndex((ushort)a);
-            mesh.SetNextIndex((ushort)b);
-            mesh.SetNextIndex((ushort)c);
         }
 
         // HTML: clip-path polygon(16px 0, 100% 0, 100% 100%, 16px 100%, 0 50%) e o ilhó do .tag:before.
