@@ -49,6 +49,12 @@ namespace Glasswright.UI.Paper
             _screen = root.Q("gaz-tela");
             _button = root.Q<Button>("gaz-guardar");
             _button.clicked += Keep;
+            _screen.generateVisualContent += NewsPaper.DrawVeil;
+            // HTML: o box-shadow de .gw94Gz e .extra.
+            var sheet = root.Q(className: "gw-gazeta__folha");
+            sheet.generateVisualContent += NewsPaper.DrawSheet;
+            PaperShadow.Under(sheet, new Vector2(0, 26), 70, 0.65f);
+            PaperShadow.Under(root.Q("gaz-extra"), new Vector2(0, 2), 6, 0.35f);
             root.Q("gaz-trama").generateVisualContent += DrawHatching;
             root.Q("gaz-fio").generateVisualContent += DrawRule;
         }
