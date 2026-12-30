@@ -55,8 +55,8 @@
 .gw-cad__pilula-texto {
     margin: 0 0 0 6px;
     padding: 0;
-    font-size: 17px;
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
 
 .gw-cad__tecla {
@@ -838,7 +838,7 @@
     font-size: 15px;
     letter-spacing: 2px;
     color: rgb(90, 70, 48);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-cad__caixa > .gw-cad__caixa-dia {

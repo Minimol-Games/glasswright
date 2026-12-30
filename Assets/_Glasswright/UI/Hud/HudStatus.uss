@@ -1,13 +1,14 @@
 /* E10 · o canto do HUD da casa (HTML: #gwHud, right 1.3em, top 1.2em, gap .45em): a pílula da lata (#gwCoins, a
-   moeda e o saldo) colada à pílula da data (#gwDatePill, com o "·" latão-escuro na frente). Papel #F6EFDC → #EDE0C2
-   (aqui a cor de cima), borda #C9B386; DM Sans 600 e o número na fonte de exibição. Até aceitar a primeira encomenda
+   moeda e o saldo) colada à pílula da data (#gwDatePill, com o "·" latão-escuro na frente). Papel #F6EFDC → #EDE0C2,
+   borda #C9B386; a palavra "xelins" em DM Sans 600, a data e a Pausa em 400 (font: inherit) e o
+   número na fonte de exibição. O degradê, a lateral #B9A274 e a sombra saem do código (PillPaper). Até aceitar a primeira encomenda
    as duas somem (body.gwHudCedo); a pílula da Pausa (#gwPauseBtn) fica sempre, .45em à direita. */
 .gw-status {
     position: absolute;
     right: 26px;
     top: 24px;
     flex-direction: row;
-    align-items: stretch;
+    align-items: center;
 }
 
 .gw-status--cedo .gw-status__coins,
@@ -18,8 +19,8 @@
 .gw-status__pill {
     flex-direction: row;
     align-items: center;
-    min-height: 47px;
-    padding: 6px 19px;
+    min-height: 45px;
+    padding: 6px 18px;
     background-color: rgb(246, 239, 220);
     border-width: 1px;
     border-color: rgb(201, 179, 134);
@@ -33,13 +34,14 @@
     border-top-left-radius: 23px;
     border-bottom-left-radius: 23px;
     border-right-width: 0;
+    min-height: 47px;
     padding-right: 10px;
 }
 
 /* HTML: .coin, .85em, #e6b24c com o aro de dentro #b9862c (desenhada no código). */
 .gw-status__coin {
-    width: 18px;
-    height: 18px;
+    width: 17px;
+    height: 17px;
     margin-right: 8px;
 }
 
@@ -81,6 +83,8 @@
 .gw-status__date-text {
     margin: 0;
     padding: 0;
+    font-size: 19px;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 /* HTML: #gwDatePill.dobra:after, o cantinho dobrado (9px, #e9dcb8 sobre #8a6a3a) enquanto nada está pendente. */

@@ -578,6 +578,7 @@
     border-color: #8A6420;
     background-color: #D2A95A;
     color: #2B1C11;
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .t06-trilho__btn--primario:hover,

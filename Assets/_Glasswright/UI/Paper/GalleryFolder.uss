@@ -186,7 +186,7 @@
     font-size: 13px;
     -unity-text-align: middle-center;
     color: rgb(44, 33, 22);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-pasta__corte-nome--fechado {
@@ -237,7 +237,7 @@
 .gw-pasta__pecas {
     font-size: 17px;
     color: rgb(44, 33, 22);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
 }
 
 .gw-pasta__pecas--fechado {
@@ -249,6 +249,12 @@
     font-size: 14px;
     color: rgb(74, 56, 30);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+}
+
+/* HTML: .chip.ativo, 700. */
+.gw-pasta__tamanho--on .gw-pasta__pecas,
+.gw-pasta__tamanho--on .gw-pasta__preco {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-700-latin.ttf");
 }
 
 .gw-pasta__cadeado {
@@ -269,7 +275,7 @@
     margin-bottom: 6px;
     font-size: 18px;
     color: rgb(44, 33, 22);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-pasta__legenda--tamanho {
@@ -308,14 +314,14 @@
     font-size: 14px;
     letter-spacing: 1.4px;
     color: rgb(98, 82, 58);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-pasta__vidro {
     margin-top: 2px;
     font-size: 17px;
     color: rgb(44, 33, 22);
-    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-500-latin.ttf");
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/DMSans-400-latin.ttf");
 }
 
 .gw-pasta__situacao {

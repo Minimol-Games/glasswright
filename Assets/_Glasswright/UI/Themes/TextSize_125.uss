@@ -262,20 +262,21 @@
 }
 
 .gw-texto .gw-status__pill {
-    min-height: 58.8px;
-    padding: 7.5px 23.8px;
+    min-height: 56.3px;
+    padding: 7.5px 22.5px;
     font-size: 26.3px;
 }
 
 .gw-texto .gw-status__coins {
     border-top-left-radius: 28.8px;
     border-bottom-left-radius: 28.8px;
+    min-height: 58.8px;
     padding-right: 12.5px;
 }
 
 .gw-texto .gw-status__coin {
-    width: 22.5px;
-    height: 22.5px;
+    width: 21.3px;
+    height: 21.3px;
     margin-right: 10px;
 }
 
@@ -296,6 +297,10 @@
 
 .gw-texto .gw-status__dot {
     margin: 0 13.8px 0 0;
+}
+
+.gw-texto .gw-status__date-text {
+    font-size: 23.8px;
 }
 
 .gw-texto .gw-status__fold {
@@ -924,7 +929,7 @@
 
 .gw-texto .gw-cad__folha .gw-cad__pilula-texto {
     margin: 0 0 0 7.1px;
-    font-size: 20.2px;
+    font-size: 22.6px;
 }
 
 .gw-texto .gw-cad__folha .gw-cad__tecla {
@@ -1366,7 +1371,7 @@
 
 .gw-texto .gw-cad__abas .gw-cad__pilula-texto {
     margin: 0 0 0 6.7px;
-    font-size: 19px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-cad__abas .gw-cad__tecla {
@@ -1826,7 +1831,7 @@
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__pilula-texto {
     margin: 0 0 0 6.7px;
-    font-size: 19px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__tecla {
@@ -2286,7 +2291,7 @@
 
 .gw-texto .gw-loja__pergunta .gw-cad__pilula-texto {
     margin: 0 0 0 7.1px;
-    font-size: 20.2px;
+    font-size: 22.6px;
 }
 
 .gw-texto .gw-loja__pergunta .gw-cad__tecla {
@@ -3126,7 +3131,7 @@
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__pilula-texto {
     margin: 0 0 0 6.7px;
-    font-size: 19px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__tecla {
@@ -3966,7 +3971,7 @@
 
 .gw-texto .gw-ferr__ficha .gw-cad__pilula-texto {
     margin: 0 0 0 7.1px;
-    font-size: 20.2px;
+    font-size: 22.6px;
 }
 
 .gw-texto .gw-ferr__ficha .gw-cad__tecla {
@@ -4616,7 +4621,7 @@
 
 .gw-texto .gw-est__folha .gw-cad__pilula-texto {
     margin: 0 0 0 7.1px;
-    font-size: 20.2px;
+    font-size: 22.6px;
 }
 
 .gw-texto .gw-est__folha .gw-cad__tecla {

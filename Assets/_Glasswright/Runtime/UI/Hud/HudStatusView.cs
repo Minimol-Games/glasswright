@@ -54,6 +54,7 @@ namespace Glasswright.UI.Hud
             _unit = doc.Q<Label>("status-unit");
             _date = doc.Q("status-date");
             _dateText = doc.Q<Label>("status-date-text");
+            foreach (var pill in doc.Query(className: "gw-status__pill").ToList()) pill.generateVisualContent += PillPaper.Draw;
             var coin = doc.Q("status-coin");
             if (coin != null) coin.generateVisualContent += DrawCoin;
             var fold = doc.Q("status-fold");
