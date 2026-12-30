@@ -1,0 +1,68 @@
+using Glasswright.UI.Hud;
+using Glasswright.UI.Paper;
+using NUnit.Framework;
+using UnityEngine;
+
+namespace Glasswright.PlayMode.Tests
+{
+    /// <summary>E07, E10 · o papel e a mesa do caderno e a moeda do saldo, com os números do CSS do HTML.</summary>
+    public sealed class PaperSheetTests
+    {
+        private static readonly Vector2 Page = new Vector2(641, 736);
+
+        [Test]
+        public void LightAt_TheCentreOfTheCircle_IsHalf() =>
+            Assert.AreEqual(0.5f, PaperSheet.LightAt(new Vector2(Page.x * .2f, Page.y * .1f), Page), 1e-4f);
+
+        [Test]
+        public void LightAt_60PercentOfTheFarthestCorner_IsNone()
+        {
+            var centre = new Vector2(Page.x * .2f, Page.y * .1f);
+            var reach = (Page - centre).magnitude * .6f;
+            Assert.AreEqual(0.25f, PaperSheet.LightAt(centre + new Vector2(0, reach / 2), Page), 1e-3f);
+            Assert.AreEqual(0f, PaperSheet.LightAt(centre + new Vector2(0, reach), Page), 1e-4f);
+            Assert.AreEqual(0f, PaperSheet.LightAt(Page, Page), 1e-4f);
+        }
+
+        // HTML: inset 22px 0 26px -18px: a borda da sombra fica a 22 − 18 = 4 px da lombada, com metade da opacidade.
+        [Test]
+        public void SpineAt_4PixelsFromTheSpine_IsHalfTheShadow()
+        {
+            Assert.AreEqual(0.25f, PaperSheet.SpineAt(4), 1e-3f);
+            Assert.Greater(PaperSheet.SpineAt(0), 0.25f);
+            Assert.Less(PaperSheet.SpineAt(45), 0.01f);
+        }
+
+        [Test]
+        public void LinearAlpha_OfBlack_MatchesTheBrowserBlend()
+        {
+            var alpha = SoftShadow.LinearAlpha(0.9f, 0f, 0.5f);
+            var mixed = Mathf.LinearToGammaSpace(Mathf.GammaToLinearSpace(0.9f) * (1 - alpha));
+            Assert.AreEqual(0.45f, mixed, 0.005f);
+        }
+
+        [Test]
+        public void DeskAt_TheStopsOfTheGradient_AreTheColoursOfTheHtml()
+        {
+            var size = new Vector2(1600, 900);
+            var centre = new Vector2(640, 405);
+            AssertColour(new Color32(74, 50, 31, 255), PaperDesk.At(centre, size));
+            AssertColour(new Color32(43, 28, 17, 255), PaperDesk.At(centre + new Vector2(660, 0), size));
+            AssertColour(new Color32(23, 15, 9, 255), PaperDesk.At(new Vector2(1600, 900), size));
+        }
+
+        [Test]
+        public void Place_OfTheTabPulledOut_FollowsTheTranslate() =>
+            Assert.AreEqual(new Rect(92, 20, 140, 74), PaperShadow.Place(new Rect(100, 20, 140, 74), new Vector3(-8, 0)));
+
+        [Test]
+        public void Coin_HasTheThickRingOfTheHtml() => Assert.AreEqual(4.7f / 16.3f, CoinArt.RingShare, 0.002f);
+
+        private static void AssertColour(Color expected, Color actual)
+        {
+            Assert.AreEqual(expected.r, actual.r, 0.003f);
+            Assert.AreEqual(expected.g, actual.g, 0.003f);
+            Assert.AreEqual(expected.b, actual.b, 0.003f);
+        }
+    }
+}

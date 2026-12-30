@@ -277,7 +277,7 @@
 .gw-texto .gw-status__coin {
     width: 21.3px;
     height: 21.3px;
-    margin-right: 10px;
+    margin-right: 15px;
 }
 
 .gw-texto .gw-status__count {
@@ -949,8 +949,8 @@
     font-size: 35.6px;
 }
 
-.gw-texto .gw-cad__folha .gw-cad__data,
-.gw-texto .gw-cad__folha .gw-cad__na-lata {
+.gw-texto .gw-cad__folha .gw-cad__na-lata,
+.gw-texto .gw-cad__folha .gw-cad__data {
     margin: -4.7px 0 0 0;
     font-size: 20.2px;
     letter-spacing: 2.4px;
@@ -1391,8 +1391,8 @@
     font-size: 33.6px;
 }
 
-.gw-texto .gw-cad__abas .gw-cad__data,
-.gw-texto .gw-cad__abas .gw-cad__na-lata {
+.gw-texto .gw-cad__abas .gw-cad__na-lata,
+.gw-texto .gw-cad__abas .gw-cad__data {
     margin: -4.5px 0 0 0;
     font-size: 19px;
     letter-spacing: 2.2px;
@@ -1851,8 +1851,8 @@
     font-size: 33.6px;
 }
 
-.gw-texto .gw-cad__dica-faixa .gw-cad__data,
-.gw-texto .gw-cad__dica-faixa .gw-cad__na-lata {
+.gw-texto .gw-cad__dica-faixa .gw-cad__na-lata,
+.gw-texto .gw-cad__dica-faixa .gw-cad__data {
     margin: -4.5px 0 0 0;
     font-size: 19px;
     letter-spacing: 2.2px;
@@ -2311,8 +2311,8 @@
     font-size: 35.6px;
 }
 
-.gw-texto .gw-loja__pergunta .gw-cad__data,
-.gw-texto .gw-loja__pergunta .gw-cad__na-lata {
+.gw-texto .gw-loja__pergunta .gw-cad__na-lata,
+.gw-texto .gw-loja__pergunta .gw-cad__data {
     margin: -4.7px 0 0 0;
     font-size: 20.2px;
     letter-spacing: 2.4px;
@@ -3151,8 +3151,8 @@
     font-size: 33.6px;
 }
 
-.gw-texto .gw-loja__dica-faixa .gw-cad__data,
-.gw-texto .gw-loja__dica-faixa .gw-cad__na-lata {
+.gw-texto .gw-loja__dica-faixa .gw-cad__na-lata,
+.gw-texto .gw-loja__dica-faixa .gw-cad__data {
     margin: -4.5px 0 0 0;
     font-size: 19px;
     letter-spacing: 2.2px;
@@ -3991,8 +3991,8 @@
     font-size: 35.6px;
 }
 
-.gw-texto .gw-ferr__ficha .gw-cad__data,
-.gw-texto .gw-ferr__ficha .gw-cad__na-lata {
+.gw-texto .gw-ferr__ficha .gw-cad__na-lata,
+.gw-texto .gw-ferr__ficha .gw-cad__data {
     margin: -4.7px 0 0 0;
     font-size: 20.2px;
     letter-spacing: 2.4px;
@@ -4641,8 +4641,8 @@
     font-size: 35.6px;
 }
 
-.gw-texto .gw-est__folha .gw-cad__data,
-.gw-texto .gw-est__folha .gw-cad__na-lata {
+.gw-texto .gw-est__folha .gw-cad__na-lata,
+.gw-texto .gw-est__folha .gw-cad__data {
     margin: -4.7px 0 0 0;
     font-size: 20.2px;
     letter-spacing: 2.4px;

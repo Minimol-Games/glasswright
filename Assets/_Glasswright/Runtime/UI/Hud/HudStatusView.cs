@@ -15,9 +15,7 @@ namespace Glasswright.UI.Hud
         private const string EarlyClass = "gw-status--cedo";
         private const string FoldClass = "gw-status__date--dobra";
 
-        // HTML: .coin #e6b24c com o aro de dentro #b9862c; o cantinho #e9dcb8 sobre #8a6a3a.
-        private static readonly Color Coin = new Color(230 / 255f, 178 / 255f, 76 / 255f);
-        private static readonly Color CoinRing = new Color(185 / 255f, 134 / 255f, 44 / 255f);
+        // HTML: o cantinho #e9dcb8 sobre #8a6a3a.
         private static readonly Color FoldPaper = new Color(233 / 255f, 220 / 255f, 184 / 255f);
         private static readonly Color FoldShadow = new Color(138 / 255f, 106 / 255f, 58 / 255f);
 
@@ -56,7 +54,7 @@ namespace Glasswright.UI.Hud
             _dateText = doc.Q<Label>("status-date-text");
             foreach (var pill in doc.Query(className: "gw-status__pill").ToList()) pill.generateVisualContent += PillPaper.Draw;
             var coin = doc.Q("status-coin");
-            if (coin != null) coin.generateVisualContent += DrawCoin;
+            if (coin != null) coin.generateVisualContent += CoinArt.Draw;
             var fold = doc.Q("status-fold");
             if (fold != null) fold.generateVisualContent += DrawFold;
             _date?.RegisterCallback<ClickEvent>(OnDateClick);
@@ -140,22 +138,6 @@ namespace Glasswright.UI.Hud
         {
             e.StopPropagation(); // HTML: e.stopPropagation(), o clique não chega à cena
             DateClicked?.Invoke();
-        }
-
-        private static void DrawCoin(MeshGenerationContext ctx)
-        {
-            var size = ctx.visualElement.layout.width;
-            if (size <= 0) return;
-            var p = ctx.painter2D;
-            var c = new Vector2(size / 2, size / 2);
-            p.fillColor = CoinRing;
-            p.BeginPath();
-            p.Arc(c, size / 2, Angle.Degrees(0), Angle.Degrees(360));
-            p.Fill();
-            p.fillColor = Coin;
-            p.BeginPath();
-            p.Arc(c, size / 2 - size * 0.14f, Angle.Degrees(0), Angle.Degrees(360));
-            p.Fill();
         }
 
         // HTML: border-width 0 0 9px 9px com as cores transparent transparent #e9dcb8 #8a6a3a: a borda esquerda é o

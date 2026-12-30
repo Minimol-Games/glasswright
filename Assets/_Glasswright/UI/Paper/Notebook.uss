@@ -1,4 +1,4 @@
-/* E07 · o caderno da oficina, em 1600 × 900 (HTML: GWL8CSS, #stage e .k-cad). A mesa, as sombras da lombada e o
+/* E07 · o caderno da oficina, em 1600 × 900 (HTML: GWL8CSS, #stage e .k-cad). A mesa, o papel, as sombras e o
    recorte das etiquetas são desenhados pela NotebookView. A Georgia do HTML vira Cormorant Garamond, um pouco maior. */
 .gw-cad {
     position: absolute;
@@ -85,14 +85,19 @@
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
 
-.gw-cad__data,
-.gw-cad__na-lata {
+.gw-cad__na-lata,
+.gw-cad__data {
     margin: -4px 0 0 0;
     padding: 0;
     font-size: 17px;
     letter-spacing: 2px;
     color: rgb(201, 179, 134);
     -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-700-latin.ttf");
+}
+
+/* HTML: .lata small, 400. */
+.gw-cad__na-lata {
+    -unity-font: url("project://database/Assets/_Glasswright/Art/Fonts/Html/CormorantGaramond-600-latin.ttf");
 }
 
 .gw-cad__lata {

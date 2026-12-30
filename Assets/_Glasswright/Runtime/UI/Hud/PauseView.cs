@@ -35,9 +35,6 @@ namespace Glasswright.UI.Hud
         private static readonly int[] ScreenOrder = { ContinueButton, RestartButton, NotebookButton, OptionsButton, TidyButton,
             ControlsButton, LeaveButton };
 
-        // HTML: .coin, var(--gw-latao) com o aro de dentro var(--gw-latao-escuro).
-        private static readonly Color Coin = new Color(226 / 255f, 184 / 255f, 102 / 255f);
-        private static readonly Color CoinRing = new Color(154 / 255f, 116 / 255f, 50 / 255f);
 
         [SerializeField] private UIDocument _document;
 
@@ -105,7 +102,7 @@ namespace Glasswright.UI.Hud
                 _buttons[i].clicked += () => Press(n);
             }
             _coin = root.Q("pausa-moeda");
-            if (_coin != null) _coin.generateVisualContent += DrawCoin;
+            if (_coin != null) _coin.generateVisualContent += CoinArt.Draw;
         }
 
         /// <summary>Os textos fixos: o título, os sete botões, o "Sair é seguro" e a ajuda das teclas.</summary>
@@ -262,20 +259,5 @@ namespace Glasswright.UI.Hud
             else Press(_index);
         }
 
-        private static void DrawCoin(MeshGenerationContext ctx)
-        {
-            var size = ctx.visualElement.layout.width;
-            if (size <= 0) return;
-            var p = ctx.painter2D;
-            var c = new Vector2(size / 2, size / 2);
-            p.fillColor = CoinRing;
-            p.BeginPath();
-            p.Arc(c, size / 2, Angle.Degrees(0), Angle.Degrees(360));
-            p.Fill();
-            p.fillColor = Coin;
-            p.BeginPath();
-            p.Arc(c, size / 2 - size * 0.14f, Angle.Degrees(0), Angle.Degrees(360));
-            p.Fill();
-        }
     }
 }
