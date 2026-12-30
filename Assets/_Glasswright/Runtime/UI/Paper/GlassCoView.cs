@@ -105,11 +105,34 @@ namespace Glasswright.UI.Paper
             PaperShadow.On(wall, root.Q(className: "gw-loja__gavetas"), new Vector2(0, 10), 24, 0.45f);
             PaperShadow.On(wall, root.Q(className: "gw-loja__cartaz"), new Vector2(0, 14), 30, 0.45f);
             PaperShadow.On(counter, book, new Vector2(0, 14), 30, 0.45f);
+            // HTML: o box-shadow de .fala, que cai na lista e na parede; o Sr. Hale é o irmão que vem depois da lista.
+            PaperShadow.On(root.Q("loja-hale"), root.Q("loja-fala"), new Vector2(0, 6), 16, 0.35f);
             foreach (var paper in new[] { root.Q(className: "gw-loja__etiqueta"), root.Q(className: "gw-loja__pergunta-papel") })
                 PaperShadow.Under(paper, new Vector2(0, 14), 30, 0.45f);
             var tray = root.Q(className: "gw-loja__bandeja");
             tray.generateVisualContent += ctx => InsetShade.Draw(ctx, 0, 30, 0.4f);
             root.Query(className: "gw-loja__papel").ForEach(paper => paper.generateVisualContent += PaperSheet.DrawLoose);
+        }
+
+        // As linhas são mais altas que as do HTML, e a fala do Sr. Hale cobria o fim da lista: ela desce o que faltar.
+        private static void KeepTheListInSight(VisualElement root)
+        {
+            VisualElement list = root.Q("loja-lista"), rows = root.Q("loja-lista-linhas"), foot = root.Q("loja-lista-pe");
+            VisualElement speech = root.Q("loja-fala"), hale = root.Q("loja-hale"), counter = root.Q("loja-balcao");
+            void Fit(GeometryChangedEvent _)
+            {
+                var end = string.IsNullOrEmpty(((Label)foot).text) ? rows.layout.yMax : foot.layout.yMax;
+                speech.style.translate = new Translate(0, SpeechDrop(list.layout.y + end, speech.layout, counter.layout.y));
+                hale.MarkDirtyRepaint();
+            }
+            foreach (var element in new[] { list, rows, foot, speech }) element.RegisterCallback<GeometryChangedEvent>(Fit);
+        }
+
+        /// <summary>Quanto a fala desce para a lista aparecer inteira, sem encostar no balcão.</summary>
+        internal static float SpeechDrop(float listEnd, Rect speech, float counterTop)
+        {
+            const float Gap = 8, AboveCounter = 14;
+            return Mathf.Clamp(listEnd + Gap - speech.yMin, 0, Mathf.Max(0, counterTop - AboveCounter - speech.yMax));
         }
 
         private void OnEnable()
@@ -142,6 +165,7 @@ namespace Glasswright.UI.Paper
             root.Q("loja-parede").generateVisualContent += GlassCoArt.DrawWall;
             root.Q("loja-balcao").generateVisualContent += GlassCoArt.DrawCounter;
             CastShadows(root);
+            KeepTheListInSight(root);
             root.Q("loja-lista").generateVisualContent += GlassCoArt.DrawTornList;
             root.Q("loja-sineta-desenho").generateVisualContent += GlassCoArt.DrawBell;
             root.Q("loja-gavetas-placa").generateVisualContent += GlassCoArt.DrawBrass;
