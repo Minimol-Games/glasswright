@@ -673,8 +673,6 @@ namespace Glasswright.App.House
         private void OnDestroy()
         {
             DisposeSave();
-            DisposeDisplay();
-            DisposeLegibility();
             DisposeInstall();
             DisposeMemories();
             if (_status != null)
@@ -822,9 +820,8 @@ namespace Glasswright.App.House
         {
             Achievements.Check();
             UpdateSave();
-            WatchFullScreenKey();
-            SyncDisplay();
-            SyncLegibility();
+            if (_optionsController != null) _optionsController.WatchFullScreenKey(State);
+            SyncPreferences();
             if (BenchOpen)
             {
                 UpdateBench();
@@ -1785,7 +1782,7 @@ namespace Glasswright.App.House
             _attachmentPaper == null || desk.Current is not { } item ? LetterAttachment.None
             : MailDesk.Attachment(_content, item.Kind, item.OrderId) is var a && a == LetterAttachment.Plan ? LetterAttachment.None : a;
 
-        private static string Text(LocalizedString s) => s == null || s.IsEmpty ? "" : s.GetLocalizedString();
+        private static string Text(LocalizedString s) => LocalizedTexts.Of(s);
 
         /// <summary>
         /// Põe a mesa como a sessão diz: a pilha, o item do centro, o que se clica e a câmera (de perto com a carta
@@ -2507,7 +2504,7 @@ namespace Glasswright.App.House
         }
 
         private static string Format(LocalizedString format, params object[] args) =>
-            new LocalizedString(format.TableReference, format.TableEntryReference) { Arguments = args }.GetLocalizedString();
+            LocalizedTexts.Format(format, args);
 
         private string OrderTitle(string orderId)
         {
