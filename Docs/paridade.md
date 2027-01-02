@@ -51,7 +51,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | B15 | Livro-caixa | Diferente | Guarda o motivo e não o texto, para acompanhar a língua |
 | B16 | "A casa faz" | Igual | |
 | B17 | Ócio | Igual | |
-| B18 | Fim da demo | Afinada | Três botões da tela final esperam decisão |
+| B18 | Fim da demo | Afinada | Sem a lista de desejos e a pesquisa na tela final, por decisão do time; o "Menu principal" espera o menu |
 
 ## C · A casa
 
@@ -108,7 +108,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | E08 | Cartão de ferramenta | Afinada | As sombras da demonstração são aproximadas; o papel entra por corte |
 | E09 | Pasta da galeria | Afinada | |
 | E10 | HUD | Afinada | |
-| E11 | Pausa e opções | Diferente | Sem a aba Testes e as opções que não mudam nada na v10.3; a aba Áudio espera o áudio e o registro de jogo espera decisão |
+| E11 | Pausa e opções | Diferente | Sem a aba Testes e as opções que não mudam nada na v10.3; a aba Áudio espera o áudio; o registro de jogo não entra, por decisão do time |
 | E12 | Virar o dia | Afinada | |
 | E13 | Gazeta e cena final | Afinada | Sem a tesoura e o recorte voando |
 

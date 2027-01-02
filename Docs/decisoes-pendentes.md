@@ -15,15 +15,6 @@ o lugar certo (plano, convenções ou `desvios.md`).
   save no PC usa os dois nomes. Trocar depois de distribuir um build faz os saves de quem testou sumirem. Quais nomes
   usar? Enquanto isso, nada foi mudado.
   Decisão: Minimol Games para empresa e GlassWright para o jogo
-- 26/12/2026 · **Botões da tela final** (B18). A tela do obrigado do HTML tem "Lista de desejos", que só mostra o aviso "no jogo
-  real, abre a página da Steam", e "Cinco perguntas", uma pesquisa cujas respostas ficam só no save. Opções: (a) a lista
-  de desejos abre a página da Steam, e falta o endereço dela; (b) também a pesquisa, e falta dizer para onde vão as
-  respostas; (c) nenhum dos dois. Enquanto isso, a tela tem só "Continuar no modo livre" e "Voltar à oficina".
-  Decisão: Opção C
-- 27/12/2026 · **Registro de jogo** (H, `acesso.registro`). O HTML guarda no save, sem nome, o tempo de cada etapa e as ajudas
-  usadas, para o jogador exportar um arquivo e mandar a quem testa. Opções: (a) portar o registro e a exportação; (b) usar
-  um serviço de estatísticas depois do porte; (c) não ter. Enquanto isso, a opção não aparece e nada é registrado.
-  Decisão: Opção C
 - 28/12/2026 · **Móveis Kenney na oficina** (C02). Pela decisão 1 do plano, o fogão, as portas, os banquinhos e a mesa da
   oficina são modelos Kenney. Em foto, o fogão parece um fogão de cozinha moderno e a porta tem vidro e maçaneta atuais,
   enquanto o HTML mostra um fogão a lenha de tijolo e uma porta de madeira de 1907. Opções: (a) trocar só o fogão e as
@@ -39,6 +30,8 @@ o lugar certo (plano, convenções ou `desvios.md`).
 
 ## Decididas
 
+- 02/01/2027 · Botões da tela final (B18): sem "Lista de desejos" e sem "Cinco perguntas". Em [desvios.md](desvios.md).
+- 02/01/2027 · Registro de jogo (H, `acesso.registro`): não entra. Em [desvios.md](desvios.md).
 - 26/12/2026 · Conquistas de teste (D11, MT09): portar só a regra, disparando o aviso de que a conquista foi adquirida, para
   a Steam poder desbloquear a conquista real no futuro. Em [desvios.md](desvios.md).
 - 26/12/2026 · Gestos manuais do caixote (C15): para depois do porte. Em [pos-porte.md](pos-porte.md).
