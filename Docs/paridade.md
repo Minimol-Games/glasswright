@@ -26,7 +26,7 @@ O estado vem do código, dos testes e dos desvios. A comparação lado a lado co
 | A08 | Input | Diferente | Os nomes dos botões seguem o controle (Xbox, PlayStation, Nintendo) no jogo todo; no HTML, só na bancada. As frases das Opções citam os do Xbox, como lá |
 | A09 | Cursor | Igual | O do sistema, com as opções grande e enorme. A mão da Ada nunca aparece na v10.3 |
 | A10 | Movimento reduzido | Afinada | A preferência do sistema operacional não é lida |
-| A11 | Save | Diferente | Save completo pelo Platform Toolkit (decisão 4). O menu inicial e os 3 espaços esperam decisão; quando o save falha, só o console avisa |
+| A11 | Save | Diferente | Save completo pelo Platform Toolkit (decisão 4). Os 3 espaços existem; falta o menu inicial que os escolhe; quando o save falha, só o console avisa |
 | A12 | Auto-reparo | Afinada | O vigia de 3 s e a saída de quem fica sem vidro e sem xelins estão na casa; o Sr. Tobin só aparece na loja e no pátio, nos outros lugares a fala dele vem na legenda |
 | A13 | Trava de cena | Igual | |
 

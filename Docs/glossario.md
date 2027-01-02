@@ -188,3 +188,6 @@ Termos do jogo e o nome que eles têm no código (CONVENCOES §5: identificadore
 | Estado do jogo | `GameState` | `de` + `f.s` | |
 | Miniatura do peitoril | `SillMini` | `ge.sillMinis`, `sillRefresh` | C01: as seis do janelão da loja, que viram os vitrais entregues |
 | Escada de mão | `StepLadder` | o grupo ao lado da janela em `buildClient` | C07: nos três cômodos dos clientes |
+| Espaço de save (jogo salvo) | `SaveSlots`, `SlotSummary` | `espaco`, `espacos()`, `S6` | A11: os três jogos salvos |
+| Perfil comum | `SharedProfile` | `glasswright.novademo.global`, `_global` | A11: opções gerais, teclas e conquistas dos três jogos |
+| Tempo de jogo | `PlayClock`, `PlaySeconds` | `tempoDeJogo`, `notarEntrada` | A11: sem as pausas de mais de um minuto |

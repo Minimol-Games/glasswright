@@ -10,13 +10,14 @@ using Newtonsoft.Json.Linq;
 namespace Glasswright.Persistence
 {
     /// <summary>
-    /// <see cref="GameState"/> ↔ bytes do save (A11): JSON UTF-8 <c>{ "saveVersion": N, "state": { … } }</c>.
+    /// <see cref="GameState"/> ↔ bytes do save (A11): JSON UTF-8 <c>{ "saveVersion": N, "savedAt": ms, "state": { … } }</c>.
     /// O estado vai inteiro, propriedade por propriedade pelo nome em C# (R5: corrige as chaves que o HTML perde);
     /// enums vão pelo nome. Ao ler, aplica as migrações da versão do arquivo até a atual.
     /// </summary>
     public sealed class SaveSerializer
     {
         private const string VersionKey = "saveVersion";
+        private const string SavedAtKey = "savedAt";
         private const string StateKey = "state";
 
         public static readonly SaveSerializer Default = new SaveSerializer(SaveMigrations.CurrentVersion, SaveMigrations.All);
@@ -51,19 +52,25 @@ namespace Glasswright.Persistence
             });
         }
 
-        public byte[] Serialize(GameState state)
+        /// <param name="savedAt">A hora da gravação, guardada fora do estado (HTML: salvo).</param>
+        public byte[] Serialize(GameState state, DateTimeOffset? savedAt = null)
         {
             if (state == null) throw new ArgumentNullException(nameof(state));
             var root = new JObject
             {
                 [VersionKey] = _currentVersion,
-                [StateKey] = JObject.FromObject(state, _json),
             };
+            if (savedAt.HasValue) root[SavedAtKey] = savedAt.Value.ToUnixTimeMilliseconds();
+            root[StateKey] = JObject.FromObject(state, _json);
             return Utf8.GetBytes(root.ToString(Formatting.None));
         }
 
-        public GameState Deserialize(byte[] data)
+        public GameState Deserialize(byte[] data) => Deserialize(data, out _);
+
+        /// <param name="savedAt">A hora da gravação; null se o save não a tem.</param>
+        public GameState Deserialize(byte[] data, out DateTimeOffset? savedAt)
         {
+            savedAt = null;
             if (data == null) throw new ArgumentNullException(nameof(data));
 
             JObject root;
@@ -83,6 +90,9 @@ namespace Glasswright.Persistence
                 throw new SaveFormatException($"save da versão {version}; este jogo lê até a {_currentVersion}");
             if (root[StateKey] is not JObject state)
                 throw new SaveFormatException("o save não tem o objeto state");
+
+            if (root[SavedAtKey] is JValue { Type: JTokenType.Integer } time)
+                savedAt = DateTimeOffset.FromUnixTimeMilliseconds(time.Value<long>());
 
             for (var v = version; v < _currentVersion; v++) _migrations[v](state);
 

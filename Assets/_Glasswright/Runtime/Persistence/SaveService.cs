@@ -16,8 +16,10 @@ namespace Glasswright.Persistence
         private readonly ISaveStore _store;
         private readonly string _slot;
         private readonly SaveSerializer _serializer;
+        private readonly Func<DateTimeOffset> _now;
 
-        public SaveService(ISaveStore store, string slot = DefaultSlot, SaveSerializer serializer = null)
+        public SaveService(ISaveStore store, string slot = DefaultSlot, SaveSerializer serializer = null,
+            Func<DateTimeOffset> now = null)
         {
             _store = store ?? throw new ArgumentNullException(nameof(store));
             // O Platform Toolkit só aceita nomes de save ^[-a-z0-9]+$; falha aqui, e não na primeira gravação.
@@ -25,17 +27,22 @@ namespace Glasswright.Persistence
                 throw new ArgumentException("nome de espaço inválido (use [-a-z0-9]+): " + slot, nameof(slot));
             _slot = slot;
             _serializer = serializer ?? SaveSerializer.Default;
+            _now = now ?? (() => DateTimeOffset.Now);
         }
 
         public Task<bool> HasSave() => _store.Exists(_slot);
 
-        public Task Save(GameState state) => _store.Write(_slot, _serializer.Serialize(state));
+        public Task Save(GameState state) => _store.Write(_slot, _serializer.Serialize(state, _now()));
 
         /// <summary>O estado salvo, ou null se não houver save. Save ilegível lança <see cref="SaveFormatException"/>.</summary>
-        public async Task<GameState> Load()
+        public async Task<GameState> Load() => (await LoadWithTime()).state;
+
+        /// <summary>O mesmo que <see cref="Load"/>, com a hora da gravação.</summary>
+        public async Task<(GameState state, DateTimeOffset? savedAt)> LoadWithTime()
         {
-            if (!await _store.Exists(_slot)) return null;
-            return _serializer.Deserialize(await _store.Read(_slot));
+            if (!await _store.Exists(_slot)) return (null, null);
+            var state = _serializer.Deserialize(await _store.Read(_slot), out var savedAt);
+            return (state, savedAt);
         }
 
         /// <summary>
