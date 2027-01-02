@@ -13,6 +13,7 @@ using UnityEngine.InputSystem.Controls;
 using UnityEngine.Localization.Settings;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
+using UnityEngine.UIElements;
 
 namespace Glasswright.PlayMode.Tests.House
 {
@@ -290,6 +291,26 @@ namespace Glasswright.PlayMode.Tests.House
             Assert.AreEqual("Q E aba \u2190 \u2192 carta \u2191\u2193 lista Esc fechar", Notebook.HintText, "sem encomenda, sem o Enter");
             yield return Tap(_keyboard.enterKey);
             Assert.AreEqual(NotebookTab.Letters, Notebook.Tab);
+        }
+
+        [UnityTest]
+        public IEnumerator Tabs_HoldTheirNames([Values("pt-BR", "en", "es")] string language)
+        {
+            yield return LoadScene();
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
+            yield return null;
+            yield return Tap(_keyboard.yKey);
+            yield return null;
+            var tabs = Object.FindObjectsByType<UIDocument>(FindObjectsSortMode.None)
+                .Select(d => d.rootVisualElement?.Q(className: "gw-cad__abas")).First(e => e != null)
+                .Query(className: "gw-cad__aba").ToList();
+            Assert.AreEqual(4, tabs.Count);
+            foreach (var tab in tabs)
+                foreach (var label in tab.Query<Label>().ToList())
+                {
+                    var text = label.MeasureTextSize(label.text, 0, VisualElement.MeasureMode.Undefined, 0, VisualElement.MeasureMode.Undefined);
+                    Assert.LessOrEqual(label.layout.x + text.x, tab.layout.width - 4, label.text);
+                }
         }
 
         [UnityTest]

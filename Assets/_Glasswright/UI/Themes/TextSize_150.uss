@@ -1119,7 +1119,7 @@
 }
 
 .gw-texto .gw-cad__folha .gw-cad__aba {
-    width: 176px;
+    width: 192.5px;
     height: 101.8px;
     margin-bottom: 11px;
     padding-left: 24.8px;
@@ -1128,11 +1128,11 @@
 }
 
 .gw-texto .gw-cad__folha .gw-cad__aba--on {
-    width: 192.5px;
+    width: 209px;
 }
 
 .gw-texto .gw-cad__folha .gw-cad__aba-nome {
-    font-size: 28.9px;
+    font-size: 26.1px;
 }
 
 .gw-texto .gw-cad__folha .gw-cad__aba-sub {
@@ -1561,7 +1561,7 @@
 }
 
 .gw-texto .gw-cad__abas .gw-cad__aba {
-    width: 143.4px;
+    width: 156.8px;
     height: 82.9px;
     margin-bottom: 9px;
     padding-left: 20.2px;
@@ -1570,11 +1570,11 @@
 }
 
 .gw-texto .gw-cad__abas .gw-cad__aba--on {
-    width: 156.8px;
+    width: 170.2px;
 }
 
 .gw-texto .gw-cad__abas .gw-cad__aba-nome {
-    font-size: 23.5px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-cad__abas .gw-cad__aba-sub {
@@ -2021,7 +2021,7 @@
 }
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__aba {
-    width: 143.4px;
+    width: 156.8px;
     height: 82.9px;
     margin-bottom: 9px;
     padding-left: 20.2px;
@@ -2030,11 +2030,11 @@
 }
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__aba--on {
-    width: 156.8px;
+    width: 170.2px;
 }
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__aba-nome {
-    font-size: 23.5px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-cad__dica-faixa .gw-cad__aba-sub {
@@ -2481,7 +2481,7 @@
 }
 
 .gw-texto .gw-loja__pergunta .gw-cad__aba {
-    width: 176px;
+    width: 192.5px;
     height: 101.8px;
     margin-bottom: 11px;
     padding-left: 24.8px;
@@ -2490,11 +2490,11 @@
 }
 
 .gw-texto .gw-loja__pergunta .gw-cad__aba--on {
-    width: 192.5px;
+    width: 209px;
 }
 
 .gw-texto .gw-loja__pergunta .gw-cad__aba-nome {
-    font-size: 28.9px;
+    font-size: 26.1px;
 }
 
 .gw-texto .gw-loja__pergunta .gw-cad__aba-sub {
@@ -3321,7 +3321,7 @@
 }
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__aba {
-    width: 143.4px;
+    width: 156.8px;
     height: 82.9px;
     margin-bottom: 9px;
     padding-left: 20.2px;
@@ -3330,11 +3330,11 @@
 }
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__aba--on {
-    width: 156.8px;
+    width: 170.2px;
 }
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__aba-nome {
-    font-size: 23.5px;
+    font-size: 21.3px;
 }
 
 .gw-texto .gw-loja__dica-faixa .gw-cad__aba-sub {
@@ -4161,7 +4161,7 @@
 }
 
 .gw-texto .gw-ferr__ficha .gw-cad__aba {
-    width: 176px;
+    width: 192.5px;
     height: 101.8px;
     margin-bottom: 11px;
     padding-left: 24.8px;
@@ -4170,11 +4170,11 @@
 }
 
 .gw-texto .gw-ferr__ficha .gw-cad__aba--on {
-    width: 192.5px;
+    width: 209px;
 }
 
 .gw-texto .gw-ferr__ficha .gw-cad__aba-nome {
-    font-size: 28.9px;
+    font-size: 26.1px;
 }
 
 .gw-texto .gw-ferr__ficha .gw-cad__aba-sub {
@@ -4811,7 +4811,7 @@
 }
 
 .gw-texto .gw-est__folha .gw-cad__aba {
-    width: 176px;
+    width: 192.5px;
     height: 101.8px;
     margin-bottom: 11px;
     padding-left: 24.8px;
@@ -4820,11 +4820,11 @@
 }
 
 .gw-texto .gw-est__folha .gw-cad__aba--on {
-    width: 192.5px;
+    width: 209px;
 }
 
 .gw-texto .gw-est__folha .gw-cad__aba-nome {
-    font-size: 28.9px;
+    font-size: 26.1px;
 }
 
 .gw-texto .gw-est__folha .gw-cad__aba-sub {
