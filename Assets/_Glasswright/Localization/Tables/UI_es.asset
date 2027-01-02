@@ -1554,7 +1554,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 5476990442176514
-    m_Localized: Com a flanela do Sr. Hale, uma passada limpa a bandeja inteira.
+    m_Localized: "Con la franela del se\xF1or Hale, una pasada limpia la bandeja entera."
     m_Metadata:
       m_Items: []
   - m_Id: 5476990442176515
@@ -3690,7 +3690,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7739333658181632
-    m_Localized: "o p\xEDer"
+    m_Localized: "el espig\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 7739335059079168
@@ -3730,7 +3730,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7739335063273475
-    m_Localized: 400 jardas
+    m_Localized: 400 yardas
     m_Metadata:
       m_Items: []
   - m_Id: 7739335063273476
@@ -3754,7 +3754,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7750563399630850
-    m_Localized: entregue
+    m_Localized: entregado
     m_Metadata:
       m_Items: []
   - m_Id: 7750563399630851
@@ -3762,7 +3762,7 @@ MonoBehaviour:
     m_Metadata:
       m_Items: []
   - m_Id: 7750563399630852
-    m_Localized: "instala\xE7\xE3o"
+    m_Localized: "instalaci\xF3n"
     m_Metadata:
       m_Items: []
   - m_Id: 7750563399630853

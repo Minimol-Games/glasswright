@@ -19,6 +19,10 @@ namespace Glasswright.UI.House
         private const float SealMaxHeight = 62;
         private const float SealCentre = Width - 14 - 30;
 
+        // O nome encolhe para acabar 6 px antes do selo (HTML: a 76 px da direita); no HTML ele passa por baixo.
+        private const float NameSize = 30;
+        private const float NameRoom = Width - 76 - 6 - 14;
+
         [SerializeField] private UIDocument _document;
 
         [Tooltip("O plano da etiqueta que recebe a textura.")]
@@ -50,6 +54,7 @@ namespace Glasswright.UI.House
         {
             _root = _document.rootVisualElement.Q("etiqueta");
             _name = _root?.Q<Label>("etiqueta-nome");
+            _name?.RegisterCallback<GeometryChangedEvent>(_ => FitName());
             _line = _root?.Q<Label>("etiqueta-linha");
             _seal = _root?.Q("etiqueta-selo");
             _sealArt = _root?.Q("etiqueta-selo-arte");
@@ -72,6 +77,7 @@ namespace Glasswright.UI.House
             if (_seal == null) return;
             var on = art != null;
             _seal.style.display = _sealArt.style.display = on ? DisplayStyle.Flex : DisplayStyle.None;
+            FitName();
             if (!on) return;
             _seal.style.borderTopColor = _seal.style.borderRightColor = color;
             _seal.style.borderBottomColor = _seal.style.borderLeftColor = color;
@@ -90,6 +96,16 @@ namespace Glasswright.UI.House
             _name.text = name;
             _line.text = line;
             _root.EnableInClassList(LitClass, lit);
+        }
+
+        private void FitName()
+        {
+            var width = _name.layout.width;
+            var size = _name.resolvedStyle.fontSize;
+            if (float.IsNaN(width) || width <= 0 || size <= 0) return;
+            var full = width * NameSize / size;
+            var fitted = HasSeal && full > NameRoom ? Mathf.Floor(NameSize * NameRoom / full) : NameSize;
+            if (!Mathf.Approximately(fitted, size)) _name.style.fontSize = fitted;
         }
 
         private void OnDestroy() => _paperTexture?.Release();

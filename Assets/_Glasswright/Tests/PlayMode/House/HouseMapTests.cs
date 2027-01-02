@@ -175,6 +175,28 @@ namespace Glasswright.PlayMode.Tests.House
         }
 
         [UnityTest]
+        public IEnumerator Tag_LongName_EndsBeforeTheSeal([Values("pt-BR", "en", "es")] string language)
+        {
+            yield return LoadScene();
+            LocalizationSettings.SelectedLocale = LocalizationSettings.AvailableLocales.GetLocale(language);
+            var s = _boot.State;
+            s.Sheets.Clear();
+            s.Mail.Clear();
+            s.Day = 4;
+            s.Orders["E05"] = OrderStage.Delivered;
+            _boot.Navigation.Enter(RoomIds.Yard);
+            yield return null;
+            _boot.House.Find(RoomIds.Yard).Station("portao").Activate();
+            for (var i = 0; i < 6; i++) yield return null;
+            var tag = _boot.MapView.Pin("E05").GetComponentInChildren<Glasswright.UI.House.MapTagView>();
+            Assert.IsTrue(tag.HasSeal);
+            var root = tag.GetComponent<UnityEngine.UIElements.UIDocument>().rootVisualElement;
+            var name = UnityEngine.UIElements.UQueryExtensions.Q(root, "etiqueta-nome").layout;
+            Assert.Greater(name.width, 0);
+            Assert.LessOrEqual(name.xMax, UnityEngine.UIElements.UQueryExtensions.Q(root, "etiqueta-selo").layout.xMin, tag.NameText);
+        }
+
+        [UnityTest]
         public IEnumerator Gate_OpensTheMap_DeliveredClientPointsToTheMemories()
         {
             yield return LoadScene();

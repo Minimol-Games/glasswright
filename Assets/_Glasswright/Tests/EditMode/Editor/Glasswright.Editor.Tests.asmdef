@@ -8,6 +8,7 @@
         "Glasswright.Core",
         "Glasswright.Core.Tests",
         "Unity.Mathematics",
+        "Unity.Localization",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

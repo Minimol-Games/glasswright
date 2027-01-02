@@ -1,6 +1,7 @@
 using Glasswright.Core.Options;
 using NUnit.Framework;
 using UnityEditor;
+using UnityEngine.TextCore.LowLevel;
 using UnityEngine.TextCore.Text;
 using UnityEngine.UIElements;
 
@@ -20,9 +21,15 @@ namespace Glasswright.Editor.Tests
             foreach (var button in new[] { "A", "B", "X", "Y" })
             {
                 var symbol = PadButtonNames.Of(PadFamily.PlayStation, button)[0];
-                Assert.IsTrue(fallback.Exists(f => f != null && f.HasCharacter(symbol)), "U+" + ((int)symbol).ToString("X4"));
+                Assert.IsTrue(fallback.Exists(f => Supplies(f, symbol)), "U+" + ((int)symbol).ToString("X4"));
             }
         }
+
+        // A lista de caracteres da fonte dinâmica é só um cache, que a Unity esvazia sozinha: vale o que o arquivo da fonte tem.
+        static bool Supplies(FontAsset font, char symbol) =>
+            font != null && font.sourceFontFile != null
+            && FontEngine.LoadFontFace(font.sourceFontFile) == FontEngineError.Success
+            && FontEngine.TryGetGlyphIndex(symbol, out var glyph) && glyph != 0;
 
         [Test]
         public void Font_KeepsItsSource_SoTheTextGeneratorUsesIt()
