@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &1435261918395841237
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7042594664849391188}
+  - component: {fileID: 310791627971744411}
+  m_Layer: 0
+  m_Name: ScreenPreferences
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7042594664849391188
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435261918395841237}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &310791627971744411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1435261918395841237}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 95e10980d8506934d8565bec4568ab79, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Glasswright.App::Glasswright.App.ScreenPreferences
+  _legibilitySheet: {fileID: 7433441132597879392, guid: ae6399eaccb557945971ab2eacffa3eb, type: 3}
+  _textSizeSheets:
+  - {fileID: 7433441132597879392, guid: 15616cab6bddcb747aa51c04a7f87941, type: 3}
+  - {fileID: 7433441132597879392, guid: 8cb938177a4e3de4c8c6f28c05249b11, type: 3}
+  - {fileID: 7433441132597879392, guid: d44fd8d15f9a543448ba9831f26b7603, type: 3}
+  - {fileID: 7433441132597879392, guid: 05e1ec348008c984eb5bc83d4d5a33e8, type: 3}
+  _largeCursor: {fileID: 2800000, guid: aa0a683b4a106c347bfd3b22ce2f95c9, type: 3}
+  _hugeCursor: {fileID: 2800000, guid: 4eeb42e2c0ab97c4aa2584bd05c5f8b0, type: 3}
+  _largeHotspot: {x: 4, y: 2}
+  _hugeHotspot: {x: 6, y: 3}
+  _correctedPanels: []
+  _panelCorrection: {fileID: 11400000, guid: cda8b74e11ef4184abae403dea6d57e4, type: 2}

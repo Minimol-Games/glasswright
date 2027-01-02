@@ -533,7 +533,7 @@ namespace Glasswright.App.House
         private string NotebookFormat(NotebookText text, params object[] args) => At(_notebookTexts, (int)text, args);
 
         private static string At(LocalizedString[] list, int i, params object[] args) =>
-            i < 0 || i >= list.Length ? "" : args.Length > 0 ? Format(list[i], args) : list[i].GetLocalizedString();
+            LocalizedTexts.At(list, i, args);
 
         // HTML: xelT.
         private string CoinsText(int n) => NotebookFormat(n == 1 ? NotebookText.OneShilling : NotebookText.Shillings, n);

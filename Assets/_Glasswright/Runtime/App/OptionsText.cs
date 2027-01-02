@@ -1,4 +1,4 @@
-namespace Glasswright.App.House
+namespace Glasswright.App
 {
     /// <summary>E11 · os textos das Opções, na ordem do campo do Inspector.</summary>
     internal enum OptionsText
