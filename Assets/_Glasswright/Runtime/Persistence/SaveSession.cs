@@ -13,18 +13,26 @@ namespace Glasswright.Persistence
     public sealed class SaveSession
     {
         private readonly SaveService _service;
+        private readonly SharedProfileStore _shared;
         private bool _requested;
         private Task _writing = Task.CompletedTask;
 
-        private SaveSession(SaveService service, GameState state, bool isNew, Exception loadError)
+        private SaveSession(SaveService service, GameState state, bool isNew, Exception loadError,
+            SharedProfileStore shared = null, SharedProfile profile = null, int slot = 1)
         {
             _service = service;
+            _shared = shared;
+            Slot = slot;
+            profile?.ApplyTo(state);
             State = state;
             IsNew = isNew;
             LoadError = loadError;
         }
 
         public GameState State { get; }
+
+        /// <summary>O espaço desta partida, de 1 a 3.</summary>
+        public int Slot { get; }
 
         /// <summary>O jogo começou agora, sem save para continuar (HTML: NV.load → true).</summary>
         public bool IsNew { get; private set; }
@@ -45,7 +53,8 @@ namespace Glasswright.Persistence
         /// Continua o jogo salvo ou começa um novo. Um save que não abre é copiado para outro espaço antes de o jogo novo
         /// gravar por cima; sem a cópia, a partida não grava.
         /// </summary>
-        public static async Task<SaveSession> Open(SaveService service, IGameContent content)
+        public static async Task<SaveSession> Open(SaveService service, IGameContent content, SharedProfileStore shared = null,
+            SharedProfile profile = null, int slot = 1)
         {
             GameState state;
             try
@@ -55,9 +64,9 @@ namespace Glasswright.Persistence
             catch (Exception e)
             {
                 var kept = await service.TrySetAside();
-                return new SaveSession(kept ? service : null, NewGameFactory.Create(content), true, e);
+                return new SaveSession(kept ? service : null, NewGameFactory.Create(content), true, e, shared, profile, slot);
             }
-            if (state == null) return new SaveSession(service, NewGameFactory.Create(content), true, null);
+            if (state == null) return new SaveSession(service, NewGameFactory.Create(content), true, null, shared, profile, slot);
             try
             {
                 ResumeFlow.Resume(state, content);
@@ -65,9 +74,30 @@ namespace Glasswright.Persistence
             catch (Exception e)
             {
                 // HTML: console.warn("carga", e): o jogo segue com o que foi lido.
-                return new SaveSession(service, state, false, e);
+                return new SaveSession(service, state, false, e, shared, profile, slot);
             }
-            return new SaveSession(service, state, false, null);
+            return new SaveSession(service, state, false, null, shared, profile, slot);
+        }
+
+        /// <summary>
+        /// Começa um jogo novo por cima do que houver no espaço. Um save que não abre é copiado antes; sem a cópia, a
+        /// partida não grava.
+        /// </summary>
+        public static async Task<SaveSession> StartNew(SaveService service, IGameContent content, SharedProfileStore shared = null,
+            SharedProfile profile = null, int slot = 1)
+        {
+            Exception error = null;
+            var canSave = true;
+            try
+            {
+                await service.Load();
+            }
+            catch (Exception e)
+            {
+                error = e;
+                canSave = await service.TrySetAside();
+            }
+            return new SaveSession(canSave ? service : null, NewGameFactory.Create(content), true, error, shared, profile, slot);
         }
 
         /// <summary>Um jogo novo que não grava, quando a plataforma não tem onde guardar.</summary>
@@ -99,6 +129,7 @@ namespace Glasswright.Persistence
                 try
                 {
                     await _service.Save(State);
+                    if (_shared != null) await _shared.Save(SharedProfile.Of(State, Slot));
                 }
                 catch (Exception e)
                 {

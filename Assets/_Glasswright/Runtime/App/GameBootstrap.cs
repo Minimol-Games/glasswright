@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 namespace Glasswright.App
 {
     /// <summary>
-    /// A11 · a entrada do jogo (cena <c>Boot</c>): abre o save, ou começa um jogo novo, e carrega a casa, que recebe a
+    /// A11 · a entrada do jogo (cena <c>Boot</c>): abre o último jogo salvo, ou começa um novo, e carrega a casa, que recebe a
     /// partida por <see cref="Session"/>. HTML: GW.toHouse → NV.load, NV.boot.
     /// </summary>
     public sealed class GameBootstrap : MonoBehaviour
@@ -51,7 +51,8 @@ namespace Glasswright.App
             SaveSession session;
             try
             {
-                session = await SaveSession.Open(new SaveService(await OpenStore()), _content);
+                var slots = new SaveSlots(await OpenStore(), _content);
+                session = await slots.Open(await slots.LastUsed());
             }
             catch (Exception e)
             {

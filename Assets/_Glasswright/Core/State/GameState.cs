@@ -23,6 +23,9 @@ namespace Glasswright.Core.State
         /// <summary>Hora do dia: 0 manhã, 1 tarde, 2 noite (de.hour).</summary>
         public int Hour { get; set; }
 
+        /// <summary>Segundos de jogo, sem o tempo parado (f.s.tempoDeJogo; ver <see cref="PlayClock"/>).</summary>
+        public double PlaySeconds { get; set; }
+
         /// <summary>A demo terminou: as seis janelas acesas já foram vistas (de.fim).</summary>
         public bool End { get; set; }
 

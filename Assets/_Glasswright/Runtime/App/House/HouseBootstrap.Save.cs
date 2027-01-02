@@ -30,6 +30,7 @@ namespace Glasswright.App.House
         [Tooltip("O nome da cidade no cartão da chegada (NV.enterHouse, dayCard(\"Merrowby-on-Sea\", …)).")]
         [SerializeField] private LocalizedString _arrivalTown;
 
+        private readonly PlayClock _playClock = new PlayClock();
         private SaveSession _session;
         private (string room, string screen, InputLayer? top, bool bench, int day, int coins, string order, PanelsLocation panels) _saveKey;
         private float _nextTableSave;
@@ -80,6 +81,8 @@ namespace Glasswright.App.House
         private void UpdateSave()
         {
             if (_session == null) return;
+            _playClock.Pass(Time.unscaledDeltaTime);
+            if (PlayerActivity.ThisFrame()) _playClock.NoteInput(State);
             var key = (Navigation.Current, Navigation.Screen, Owner.Top, BenchOpen, State.Day, State.Coins, State.CurrentOrder,
                 State.Panels);
             var tableDue = BenchOpen && Time.unscaledTime >= _nextTableSave;
@@ -105,6 +108,7 @@ namespace Glasswright.App.House
         {
             if (_session == null) return Task.CompletedTask;
             KeepTable();
+            _playClock.Collect(State);
             return _session.Flush();
         }
 
